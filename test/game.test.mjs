@@ -191,6 +191,7 @@ function guestEvent56Fixture(fami = 3) {
   Object.assign(actor, {
     guest: true,
     fami,
+    nativeFlags: [],
     eventNum: 56,
     eventTime: 0,
     enemies: [target.id],
@@ -15993,7 +15994,7 @@ test('event 58 removes stale refriends, lowers the selected person feel and writ
   assert.deepEqual(target.nativeHistoryEvents.at(-1).payload, [58, target.id, actor.fami, actor.id]);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [58, target.id, actor.fami, actor.id]);
   assert.deepEqual(actor.refriends, [target.id]);
-  assert.equal(calls, 1, 'the family-three shared tail does not consume another RNG draw');
+  assert.equal(calls, 3, 'the event-58 selection is followed by the non-seven selector and delay draws');
   assert.equal(isValidGameSave(state), true,
     'the generated personal and sect event-58 history records must survive save validation');
 });
@@ -16059,7 +16060,7 @@ test('event 58 removes a selected refriend when that person no longer lists the 
   assert.deepEqual(target.nativeHistoryEvents, []);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 55), false,
     'event 55 writes no sect history on this no-candidate route');
-  assert.equal(calls, 1);
+  assert.equal(calls, 3, 'the selected-refriend path is followed by the non-seven selector and delay draws');
 });
 
 test('event 58 preserves the native actor-friends lookup using the selected list index', () => {
@@ -16075,14 +16076,14 @@ test('event 58 preserves the native actor-friends lookup using the selected list
 
   const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
 
-  assert.equal(result.status, 'native-noop-known-gate');
+  assert.equal(result.status, 'applied');
   assert.equal(result.branch, 'actor-friends-contains-selected-index');
   assert.equal(target.feel, 20);
   assert.deepEqual(state.nativeHistoryEvents, []);
-  assert.equal(calls, 1);
+  assert.equal(calls, 3, 'the shared non-seven selector and delay run after the selected-index gate');
 });
 
-test('event 58 clearrefriends revisits shifted dead/self entries without an RNG draw', () => {
+test('event 58 clearrefriends revisits shifted dead/self entries without a selection draw', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventNum = 58;
   actor.eventTime = 0;
@@ -16096,7 +16097,7 @@ test('event 58 clearrefriends revisits shifted dead/self entries without an RNG 
   assert.equal(result.branch, 'no-live-refriends');
   assert.deepEqual(result.removedRefriendIds, [target.id, actor.id]);
   assert.deepEqual(actor.refriends, []);
-  assert.equal(calls, 0);
+  assert.equal(calls, 2, 'the empty-refriends route skips refriend selection but still runs root.guestevent');
 });
 
 test('event 58 applies clearrefriends removals before an unknown actor family or later missing key', () => {
@@ -16170,10 +16171,10 @@ test('event 58 takes the empty-refriends tail without requiring the actor friend
 
   const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
 
-  assert.equal(result.status, 'native-noop-known-gate');
+  assert.equal(result.status, 'applied');
   assert.equal(result.branch, 'no-live-refriends');
-  assert.equal(result.guestEventFollowup.status, 'family-seven-gate-noop');
-  assert.equal(calls, 0, 'the empty-refriends tail consumes no selection draw');
+  assert.equal(result.guestEventFollowup.status, 'scheduled-event-54');
+  assert.equal(calls, 2, 'the empty-refriends tail skips selection but re-enters root.guestevent');
 });
 
 test('event 58 removes a nonreciprocal refriend before requiring the actor friends list', () => {
@@ -16195,7 +16196,7 @@ test('event 58 removes a nonreciprocal refriend before requiring the actor frien
   assert.equal(result.branch, 'selected-person-no-longer-reciprocates');
   assert.deepEqual(actor.refriends, []);
   assert.equal(target.feel, 20);
-  assert.equal(calls, 1, 'selection occurs before the reciprocal-friend gate');
+  assert.equal(calls, 3, 'selection precedes the reciprocal-friend gate and shared selector/delay');
 });
 
 test('advanceSeason dispatches guest event 58 expiry through the modeled handler', () => {
@@ -16258,7 +16259,7 @@ test('event 56 clears invalid enemy entries, chooses a target and applies the de
   assert.equal(target.nativeOnChange, true);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [56, target.id, 3, actor.id]);
   assert.equal(target.nativeHistoryEvents.at(-1).eventId, 56);
-  assert.equal(calls, 1, 'fami below 4 skips the compensation draw and the non-7 guestevent gate uses no RNG');
+  assert.equal(calls, 3, 'fami below 4 skips compensation; the non-seven guestevent selector still draws');
   assert.equal(rescuer.fami, 5);
 });
 
@@ -17354,7 +17355,7 @@ test('event 56 can write rescue event 137 and re-enter the family-7 guest select
 test('event 56 family-four compensation writes event 172 and credits the native money ledger', () => {
   const { state, actor, target } = guestEvent56Fixture(4);
   target.refriends = [];
-  const draws = [0, 0.05, 0.5];
+  const draws = [0, 0.05, 0.5, 0.99, 0.5];
 
   const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => draws.shift());
 
@@ -17372,7 +17373,7 @@ test('event 56 family-four compensation writes event 172 and credits the native 
 test('event 56 family six remains inside the compensation gate', () => {
   const { state, actor, target } = guestEvent56Fixture(6);
   target.refriends = [];
-  const draws = [0, 0.05, 0.5];
+  const draws = [0, 0.05, 0.5, 0.99, 0.5];
 
   const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => draws.shift());
 

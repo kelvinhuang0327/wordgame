@@ -12910,7 +12910,7 @@ export function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
     }
   }
 
-  const guestEventFollowup = () => scheduleNativeGuestExpiryFollowup(person, rng);
+  const guestEventFollowup = () => scheduleNativeGuestExpiryFollowup(game, person, rng);
   if (!selected || !nativeCheckLive(game, selected.candidate.id)) {
     const followup = guestEventFollowup();
     return {
@@ -13152,7 +13152,7 @@ export function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
   }
 
   // All native event-62 branches converge on root.guestevent after the scan.
-  const guestEventFollowup = scheduleNativeGuestExpiryFollowup(person, rng);
+  const guestEventFollowup = scheduleNativeGuestExpiryFollowup(game, person, rng);
   return {
     personId: person.id,
     eventNum: 62,
@@ -13387,7 +13387,7 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   // item at the same index after RemoveAt.
   const remainingRefriends = [...person.refriends];
 
-  const followup = () => scheduleNativeGuestExpiryFollowup(person, rng);
+  const followup = () => scheduleNativeGuestExpiryFollowup(game, person, rng);
   const finish = (branch, extra = {}, branchApplied = false) => {
     if (!Number.isInteger(person.fami)) {
       return unresolved('event58-actor-family-unknown', {
@@ -13516,17 +13516,10 @@ function applyNativePersonSetEnemy(actor, target) {
   return { actorEnemyAdded, targetEnemyAdded };
 }
 
-function scheduleNativeGuestExpiryFollowup(person, rng) {
-  if (!Number.isInteger(person?.fami)) {
-    return { status: 'unknown-family', scheduled: false, remainingGuestEventUnknown: true };
-  }
-  if (person.fami !== 7) {
-    return { status: 'family-seven-gate-noop', scheduled: false, remainingGuestEventUnknown: false };
-  }
-  if (typeof rng !== 'function') {
-    return { status: 'unknown-rng', scheduled: false, remainingGuestEventUnknown: true };
-  }
-  return scheduleNativeGuestEventSelection(person, rng, { familySeven: true });
+function scheduleNativeGuestExpiryFollowup(game, person, rng) {
+  // These expiry tails call the complete root.guestevent method. Its non-seven
+  // branch can schedule event 179 before falling through to the selector.
+  return scheduleNativeAddayGuestFollowup(game, person, rng);
 }
 
 export function advanceNativeGuestEvent56Expiry(game, person, rng) {
@@ -13587,7 +13580,7 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
     index += 1;
   }
 
-  const followup = () => scheduleNativeGuestExpiryFollowup(person, rng);
+  const followup = () => scheduleNativeGuestExpiryFollowup(game, person, rng);
   const markResolved = () => { person.nativeGuestEvent56Resolved = true; };
   if (person.enemies.length === 0) {
     const guestEventFollowup = followup();
@@ -14759,7 +14752,7 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
   const finish = (status, extra = {}, { scheduleFollowup = true } = {}) => {
     const guestEventFollowup = scheduleFollowup
       ? Number.isInteger(person.fami)
-        ? scheduleNativeGuestExpiryFollowup(person, rng)
+        ? scheduleNativeGuestExpiryFollowup(game, person, rng)
         : { status: 'family-seven-gate-unknown', scheduled: false, remainingGuestEventUnknown: true }
       : { status: 'not-scheduled-rng-order-unknown', scheduled: false, remainingGuestEventUnknown: true };
     const followupUnknown = !scheduleFollowup || isNativeGuestEventScheduleUnknown(guestEventFollowup);
@@ -14892,7 +14885,7 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
   const guestEventFollowup = rngOrderUnknown
     ? { status: 'not-scheduled-rng-order-unknown', scheduled: false, remainingGuestEventUnknown: true }
     : Number.isInteger(person.fami)
-      ? scheduleNativeGuestExpiryFollowup(person, rng)
+      ? scheduleNativeGuestExpiryFollowup(game, person, rng)
       : { status: 'family-seven-gate-unknown', scheduled: false, remainingGuestEventUnknown: true };
   const unresolvedEffects = [
     ...leavec0.unresolvedEffects,

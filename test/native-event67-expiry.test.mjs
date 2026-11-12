@@ -121,7 +121,17 @@ test('event 67 expiry departs the eligible first friend and records native state
     < state.nativeHistoryEvents.findIndex(({ eventId }) => eventId === 74),
   'event-67 history precedes the leavec0 job-vacancy history');
   assert.equal(expiry.candidateResolution.leavec0.status, 'applied-known-leavec0');
-  assert.equal(expiry.guestEventFollowup.status, 'family-seven-gate-noop');
+  assert.deepEqual(expiry.guestEventFollowup, {
+    status: 'scheduled-no-event',
+    scheduled: false,
+    fallbackRoll: Math.fround(0.99),
+    selectorRoll: Math.fround(0.99),
+    eventTime: 7131,
+    eventNum: 0,
+    remainingGuestEventUnknown: false,
+  });
+  assert.equal(actor.eventNum, 0);
+  assert.equal(actor.eventTime, 7131);
   assert.equal(isValidGameSave(state), true);
 
   const reloaded = migrateGameSave(JSON.parse(JSON.stringify(state)));
