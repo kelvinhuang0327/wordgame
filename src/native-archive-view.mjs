@@ -1579,7 +1579,11 @@ export function projectNativeDeadPersonArchive(archive, game) {
   // the local roster. This is a decoded JSON projection; it does not encode a
   // native save directory or claim that the original app will accept it.
   for (const person of peopleById.values()) {
-    if (person.alive !== true || queuedIdSet.has(person.id)) continue;
+    // set_live(true) returns before touching dns.deadperson. If a person dies
+    // and is revived before qsavegame flushes that queue, the pending death
+    // snapshot and the still-live roster row are independent save effects.
+    // Keep an existing live source row eligible for projection in that case.
+    if (person.alive !== true) continue;
     const index = lastLiveIndexById.get(person.id);
     const source = index === undefined ? null : liveRecords[index];
     if (!source || !person.nativeImportedRecord || person.nativeImportedRecord.id !== person.id) {
@@ -1749,7 +1753,11 @@ export function projectNativeDeadPersonArchive(archive, game) {
     if (fieldSkipped) skippedDeathRelationPersonIds.add(person.id);
   }
 
-  const liveIdsToRemove = projectedIds;
+  // The death queue can still contain an ID after set_live(true); that setter
+  // does not remove it. Its pending death snapshot is serialized separately,
+  // while a person whose current _live value is true remains on the live roster.
+  const liveIdsToRemove = new Set([...projectedIds]
+    .filter((id) => peopleById.get(id)?.alive !== true));
   const retainedLiveIndexes = projectedLiveRecords
     ? projectedLiveRecords.map((record, index) => ({ record, index }))
       .filter(({ record }) => !liveIdsToRemove.has(record?.id))

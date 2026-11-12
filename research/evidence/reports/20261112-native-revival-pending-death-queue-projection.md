@@ -1,0 +1,25 @@
+# Native revival while a death snapshot is pending
+
+Date: 2026-11-12 (Asia/Taipei)
+
+## Finding
+
+The save projection previously treated every ID in `nativeDeadPersonIds` as absent from the live roster, even if the current local person had already been revived. It consequently removed a revived person from `livepersons_n_value` while also appending that person to `deadpersons_n_value`.
+
+The hash-pinned `person.set_live(true)` path writes `_live=true` and returns before reading or changing `dns.deadperson`. The pinned `root.qsavegame` dead-person writer separately copies that queue, filters IDs only by whether `dns.persons` contains them, serializes each matching person, appends the rows, and clears the queue after writing. Thus a death followed by revival before the save can leave the ID queued while its current person is alive. The source analysis does not establish every detail of the live-person table writer, so retaining an existing live source row in this case is an evidence-based projection inference, not a runtime-confirmed writer rule.
+
+## Repair
+
+`projectNativeDeadPersonArchive` now projects an existing live row whenever the current person is alive, even if that ID is also queued for a death snapshot. It appends the pending snapshot independently and removes a queued ID from the live table only when the current person is not alive. If no native live source row exists, this change does not synthesize a full row.
+
+The existing archive rows remain immutable. Repeated save/flush behavior and queue clearing in the local persistence lifecycle remain open.
+
+## Evidence and verification
+
+- `research/evidence/native-person-death-analysis.json` pins that `person.set_live(true)` stores `_live` and returns before the dead-person-list operation; its `qsavegame_reader` section pins queue deduplication, `dns.persons` membership filtering, person serialization, append, and clear.
+- `research/evidence/native-dead-snapshot-delta-analysis.json` supports removal of newly archived deceased IDs from the live roster for one captured snapshot pair. It does not cover revive-before-save behavior.
+- Regression: `a revived person still queued for death keeps its live row and pending death snapshot`.
+- `node --test --test-reporter=spec test/native-archive-view.test.mjs test/native-archive-ui.test.mjs`: PASS, 77/77.
+- `node --check src/native-archive-view.mjs`, `node --check test/native-archive-view.test.mjs`, and `git diff --check`: PASS.
+
+The original 1.368 build-4 app was unavailable for a controlled revive/save/reload comparison. Row 6 remains partial.

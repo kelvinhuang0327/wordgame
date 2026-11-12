@@ -1900,6 +1900,33 @@ test('local death projection removes dead IDs from the live roster and appends s
   assert.equal(originalEquipmentRows[1]._owner, 4, 'source equipment rows remain unchanged');
 });
 
+test('a revived person still queued for death keeps its live row and pending death snapshot', () => {
+  const sourceLiveRow = { id: 12, _live: false, onchange: false, _age: 31 };
+  const archive = {
+    livepersons_n_value: { records: [sourceLiveRow] },
+    deadpersons_n_value: { records: [] },
+  };
+  const person = {
+    id: 12,
+    alive: true,
+    nativeOnChange: true,
+    nativeImportedRecord: { id: 12, _live: false, onchange: false, _age: 31 },
+  };
+
+  const projection = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [12],
+    disciples: [person],
+  });
+
+  assert.deepEqual(projection.archive.livepersons_n_value.records, [
+    { id: 12, _live: true, onchange: true, _age: 31 },
+  ], 'set_live(true) projects the living state even while the independent death queue is pending');
+  assert.deepEqual(projection.archive.deadpersons_n_value.records, [
+    { id: 12, _live: true, onchange: true, _age: 31 },
+  ]);
+  assert.equal(sourceLiveRow._live, false, 'projection keeps the imported live row immutable');
+});
+
 test('native death projection preserves malformed source equipment slots and skips unknown gear ownership', () => {
   const archive = {
     deadpersons_n_value: { records: [] },
