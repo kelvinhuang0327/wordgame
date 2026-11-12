@@ -3121,84 +3121,143 @@ function fallIn(game, source, candidate, rng) {
   return setNativeFriends(source, candidate);
 }
 
-function nativeClearFriendsMayMutateCandidate(source, candidate) {
-  if (!candidate || candidate.alive !== true || candidate.id === source.id) return true;
-  if (candidate.sexCode !== 3 && candidate.sexCode !== 4) return true;
-  if (candidate.sexCode === source.sexCode) return true;
-  if (![source.fatherId, source.motherId, source.enemy0].every(Number.isInteger)
-    || !Array.isArray(source.childrenIds) || !source.childrenIds.every(Number.isInteger)) return true;
-  if (source.enemy0 !== -1 && !Number.isInteger(candidate.fami)) return true;
-  return (source.enemy0 !== -1 && candidate.fami === 7)
-    || candidate.id === source.fatherId
-    || candidate.id === source.motherId
-    || source.childrenIds.includes(candidate.id);
-}
-
-export function clearNativeFriends(game, discipleId) {
-  const source = getDisciple(game, discipleId);
-  if (!nativeGuestEvent56ListKnown(source, 'friends', 'friends')) return null;
-  if (source.friends.length === 0) return 0;
-  if (!Number.isInteger(source.fatherId) || !Number.isInteger(source.motherId)
-    || !Number.isInteger(source.enemy0)
-    || !Array.isArray(source.childrenIds) || !source.childrenIds.every(Number.isInteger)
-    || (source.sexCode !== 3 && source.sexCode !== 4)) return null;
-  for (const candidateId of source.friends) {
-    const candidate = getDisciple(game, candidateId);
-    if (candidate && !hasKnownNativePartner0(candidate)
-      && nativeClearFriendsMayMutateCandidate(source, candidate)) return null;
+function clearNativeFriendsInNativeOrder(game, source) {
+  if (!nativeGuestEvent56ListKnown(source, 'friends', 'friends')) {
+    return { status: 'unknown-inputs', reason: 'source-relationship-inputs-unknown', friendsRemoved: 0 };
   }
+  if (source.friends.length === 0) return { status: 'complete', friendsRemoved: 0 };
   let removed = 0;
   let index = 0;
   while (index < source.friends.length) {
     const candidateId = source.friends[index];
+    if (!Number.isInteger(candidateId)) {
+      return { status: 'unknown-inputs', reason: 'friend-person-id-unknown', friendsRemoved: removed };
+    }
     const candidate = getDisciple(game, candidateId);
-    if (!candidate || !hasKnownNativePartner0(candidate) || candidate.partner0 !== -1) {
+    if (!candidate) {
+      throwNativeMissingPersonDictionaryKeyIfProven(game, candidateId);
+      return {
+        status: 'unknown-inputs', reason: 'referenced-person-missing',
+        missingPersonId: candidateId, friendsRemoved: removed,
+      };
+    }
+    if (!hasKnownNativePartner0(candidate)) {
+      return { status: 'unknown-inputs', reason: 'friend-partner-state-unknown', friendsRemoved: removed };
+    }
+    if (candidate.partner0 !== -1) {
       index += 1;
       continue;
+    }
+    if (typeof candidate.alive !== 'boolean') {
+      return { status: 'unknown-inputs', reason: 'friend-live-state-unknown', friendsRemoved: removed };
     }
     // person.clearfriends checks the stored _live byte directly; root.checklive
     // is a broader roster predicate that also excludes guests, pets, leavers,
     // onevent records, and flying people, so it would prune valid friendships.
-    const removeOnlyFromFriends = candidate.alive !== true
-      || candidate.id === source.id
-      || (Number.isInteger(source.sexCode) && Number.isInteger(candidate.sexCode) && source.sexCode === candidate.sexCode);
-    const defriend = !removeOnlyFromFriends && (
-      (source.enemy0 !== -1 && candidate.fami === 7)
-        || candidate.id === source.fatherId
-        || candidate.id === source.motherId
-        || source.childrenIds.includes(candidate.id)
-    );
-    if (!removeOnlyFromFriends && !defriend) {
+    const removeOnlyFromFriends = candidate.alive !== true || candidate.id === source.id;
+    if (removeOnlyFromFriends) {
+      // Dead and self entries use List.RemoveAt on source.friends only.
+      source.friends.splice(index, 1);
+      removed += 1;
+      continue;
+    }
+    if ((source.sexCode !== 3 && source.sexCode !== 4)
+      || (candidate.sexCode !== 3 && candidate.sexCode !== 4)) {
+      return { status: 'unknown-inputs', reason: 'friend-sex-state-unknown', friendsRemoved: removed };
+    }
+    if (candidate.sexCode === source.sexCode) {
+      // Same-sex entries also take the source-list-only RemoveAt path.
+      source.friends.splice(index, 1);
+      removed += 1;
+      continue;
+    }
+
+    if (!Number.isInteger(source.enemy0)) {
+      return { status: 'unknown-inputs', reason: 'source-enemy0-unknown', friendsRemoved: removed };
+    }
+    let defriend = false;
+    if (source.enemy0 !== -1) {
+      if (!Number.isInteger(candidate.fami)) {
+        return { status: 'unknown-inputs', reason: 'friend-family-state-unknown', friendsRemoved: removed };
+      }
+      defriend = candidate.fami === 7;
+    }
+    if (!defriend) {
+      if (!Number.isInteger(source.fatherId)) {
+        return { status: 'unknown-inputs', reason: 'source-father-state-unknown', friendsRemoved: removed };
+      }
+      defriend = candidate.id === source.fatherId;
+    }
+    if (!defriend) {
+      if (!Number.isInteger(source.motherId)) {
+        return { status: 'unknown-inputs', reason: 'source-mother-state-unknown', friendsRemoved: removed };
+      }
+      defriend = candidate.id === source.motherId;
+    }
+    if (!defriend) {
+      if (!Array.isArray(source.childrenIds) || !source.childrenIds.every(Number.isInteger)) {
+        return { status: 'unknown-inputs', reason: 'source-children-state-unknown', friendsRemoved: removed };
+      }
+      defriend = source.childrenIds.includes(candidate.id);
+    }
+    if (!defriend) {
       index += 1;
       continue;
     }
     source.friends.splice(index, 1);
-    // The dead/self/same-sex branch is native List.RemoveAt on friends only.
-    // defriends(id) is called for the enemy-family and kin exclusions and
-    // clears both directions.
-    if (defriend && Array.isArray(candidate.refriends)) {
+    removed += 1;
+    // The enemy-family and kin exclusions call defriends(id), which removes
+    // the reciprocal entry when the candidate's refriends list is available.
+    if (defriend && !nativeGuestEvent56ListKnown(candidate, 'refriends', 'refriends')) {
+      return { status: 'unknown-inputs', reason: 'friend-refriends-state-unknown', friendsRemoved: removed };
+    }
+    if (defriend) {
       const reciprocalIndex = candidate.refriends.indexOf(source.id);
       if (reciprocalIndex >= 0) candidate.refriends.splice(reciprocalIndex, 1);
       source.nativeOnChange = true;
       candidate.nativeOnChange = true;
     }
-    removed += 1;
   }
-  return removed;
+  return { status: 'complete', friendsRemoved: removed };
+}
+
+export function clearNativeFriends(game, discipleId) {
+  const source = getDisciple(game, discipleId);
+  const result = clearNativeFriendsInNativeOrder(game, source);
+  return result.status === 'complete' ? result.friendsRemoved : null;
 }
 
 export function clearNativeRefriends(game, discipleId) {
   const source = getDisciple(game, discipleId);
-  if (!nativeGuestEvent56ListKnown(source, 'refriends', 'refriends')) return null;
-  if (source.refriends.length === 0) return 0;
-  let removed = 0;
+  const result = clearNativeRefriendsInNativeOrder(game, source);
+  return result.status === 'complete' ? result.refriendsRemoved : null;
+}
+
+function clearNativeRefriendsInNativeOrder(game, source) {
+  if (!nativeGuestEvent56ListKnown(source, 'refriends', 'refriends')) {
+    return { status: 'unknown-inputs', reason: 'source-refriends-list-unknown', refriendsRemoved: 0 };
+  }
   let index = 0;
+  let removed = 0;
   while (index < source.refriends.length) {
     const candidateId = source.refriends[index];
-    const candidate = getDisciple(game, candidateId);
-    if (!candidate) {
-      index += 1;
-      continue;
+    if (!Number.isInteger(candidateId)) {
+      return { status: 'unknown-inputs', reason: 'refriend-person-id-unknown', refriendsRemoved: removed };
+    }
+    const matches = game.disciples.filter((candidate) => candidate?.id === candidateId);
+    if (matches.length === 0) {
+      throwNativeMissingPersonDictionaryKeyIfProven(game, candidateId);
+      return {
+        status: 'unknown-inputs', reason: 'referenced-person-missing',
+        missingPersonId: candidateId, refriendsRemoved: removed,
+      };
+    }
+    if (matches.length !== 1) {
+      return { status: 'unknown-inputs', reason: 'duplicate-refriend-person-id', refriendsRemoved: removed };
+    }
+    const candidate = matches[0];
+    if (typeof candidate.alive !== 'boolean') {
+      return { status: 'unknown-inputs', reason: 'refriend-live-state-unknown', refriendsRemoved: removed };
     }
     // person.clearrefriends reads the stored _live byte, then removes self
     // references. It does not call defriends or alter candidate.friends.
@@ -3209,23 +3268,46 @@ export function clearNativeRefriends(game, discipleId) {
     source.refriends.splice(index, 1);
     removed += 1;
   }
-  return removed;
+  return { status: 'complete', refriendsRemoved: removed };
 }
 
 function clearNativeEnemies(game, source) {
-  if (!Array.isArray(source?.enemies) || !Array.isArray(source?.friends)) return null;
-  for (const enemyId of source.enemies) {
-    const candidate = getDisciple(game, enemyId);
-    if (!candidate || !Number.isInteger(candidate.id) || !hasKnownNativePersonList(candidate, 'tags')
-      || typeof candidate.alive !== 'boolean') return null;
+  if (!nativeGuestEvent56ListKnown(source, 'enemies', 'enemy')) {
+    return { status: 'unknown-inputs', reason: 'source-enemy-list-unknown', enemiesRemoved: 0 };
   }
   let removed = 0;
   let index = 0;
   while (index < source.enemies.length) {
     const enemyId = source.enemies[index];
-    const candidate = getDisciple(game, enemyId);
-    const shouldRemove = candidate.alive !== true || candidate.id === source.id
-      || candidate.tags.includes(19) || source.friends.includes(enemyId);
+    if (!Number.isInteger(enemyId)) {
+      return { status: 'unknown-inputs', reason: 'enemy-person-id-unknown', enemiesRemoved: removed };
+    }
+    const matches = game.disciples.filter((candidate) => candidate?.id === enemyId);
+    if (matches.length === 0) {
+      throwNativeMissingPersonDictionaryKeyIfProven(game, enemyId);
+      return {
+        status: 'unknown-inputs', reason: 'referenced-person-missing',
+        missingPersonId: enemyId, enemiesRemoved: removed,
+      };
+    }
+    if (matches.length !== 1) {
+      return { status: 'unknown-inputs', reason: 'duplicate-enemy-person-id', enemiesRemoved: removed };
+    }
+    const candidate = matches[0];
+    if (typeof candidate.alive !== 'boolean') {
+      return { status: 'unknown-inputs', reason: 'enemy-live-state-unknown', enemiesRemoved: removed };
+    }
+    let shouldRemove = candidate.alive !== true || candidate.id === source.id;
+    if (!shouldRemove) {
+      if (!hasKnownNativePersonList(candidate, 'tags') || !candidate.tags.every(Number.isInteger)) {
+        return { status: 'unknown-inputs', reason: 'enemy-tags-unknown', enemiesRemoved: removed };
+      }
+      shouldRemove = candidate.tags.includes(19);
+    }
+    if (!shouldRemove && !nativeGuestEvent56ListKnown(source, 'friends', 'friends')) {
+      return { status: 'unknown-inputs', reason: 'source-friends-list-unknown', enemiesRemoved: removed };
+    }
+    if (!shouldRemove) shouldRemove = source.friends.includes(enemyId);
     if (shouldRemove) {
       // person.clearenemy calls List.RemoveAt(index), then increments index;
       // the item shifted into this position is therefore skipped.
@@ -3234,60 +3316,7 @@ function clearNativeEnemies(game, source) {
     }
     index += 1;
   }
-  return removed;
-}
-
-function nativeClearFriendsInputStatus(game, source, { includeRefriends = false } = {}) {
-  if (!nativeGuestEvent56ListKnown(source, 'friends', 'friends')
-    || (includeRefriends && !nativeGuestEvent56ListKnown(source, 'refriends', 'refriends'))) {
-    return 'source-relationship-inputs-unknown';
-  }
-  if (source.friends.length === 0 && (!includeRefriends || source.refriends.length === 0)) return 'complete';
-  if (source.friends.length > 0 && (
-    (source.sexCode !== 3 && source.sexCode !== 4)
-      || !Number.isInteger(source.fatherId) || !Number.isInteger(source.motherId)
-      || !Number.isInteger(source.enemy0)
-      || !Array.isArray(source.childrenIds) || !source.childrenIds.every(Number.isInteger)
-  )) {
-    return 'source-relationship-inputs-unknown';
-  }
-  const candidates = new Map();
-  const candidateIds = includeRefriends
-    ? new Set([...source.friends, ...source.refriends])
-    : new Set(source.friends);
-  for (const candidateId of candidateIds) {
-    const candidate = getDisciple(game, candidateId);
-    if (!candidate || candidate.id !== candidateId) return 'referenced-person-missing';
-    candidates.set(candidateId, candidate);
-  }
-  if (includeRefriends) {
-    for (const candidateId of source.refriends) {
-      if (typeof candidates.get(candidateId)?.alive !== 'boolean') return 'refriend-live-state-unknown';
-    }
-  }
-  for (const candidateId of source.friends) {
-    const candidate = candidates.get(candidateId);
-    const partner0Known = hasKnownNativePartner0(candidate);
-    if (partner0Known && candidate.partner0 !== -1) continue;
-    if (!partner0Known) {
-      if (nativeClearFriendsMayMutateCandidate(source, candidate)) return 'friend-partner-state-unknown';
-      continue;
-    }
-    if (typeof candidate.alive !== 'boolean') return 'friend-live-state-unknown';
-    if (candidate.alive !== true || candidate.id === source.id) continue;
-    if (candidate.sexCode !== 3 && candidate.sexCode !== 4) return 'friend-sex-state-unknown';
-    if (candidate.sexCode !== source.sexCode) {
-      if (source.enemy0 !== -1 && !Number.isInteger(candidate.fami)) return 'friend-family-state-unknown';
-      const defriends = (source.enemy0 !== -1 && candidate.fami === 7)
-        || candidate.id === source.fatherId
-        || candidate.id === source.motherId
-        || source.childrenIds.includes(candidate.id);
-      if (defriends && !nativeGuestEvent56ListKnown(candidate, 'refriends', 'refriends')) {
-        return 'friend-reciprocal-list-unknown';
-      }
-    }
-  }
-  return 'complete';
+  return { status: 'complete', enemiesRemoved: removed };
 }
 
 const NATIVE_GUEST_PARTNER_EVENT = 63;
@@ -10178,7 +10207,7 @@ function createNativeEvent81GeneratedGuest(game, source, rng, reservedPeople = [
 
 export function advanceNativeEvent81Proposal(game, source, persons0, rng = nativeUnityRandom, reservedPeople = []) {
   if (!game || !Array.isArray(game.disciples) || !source || !Array.isArray(persons0)
-    || typeof rng !== 'function' || !Array.isArray(reservedPeople)) {
+    || !Array.isArray(reservedPeople)) {
     return { status: 'unknown-event81-inputs', randomDraws: 0 };
   }
   if (!Number.isSafeInteger(source.id) || getDisciple(game, source.id) !== source) {
@@ -10192,35 +10221,57 @@ export function advanceNativeEvent81Proposal(game, source, persons0, rng = nativ
   if (sourceAge < 15 || source.onevent || source.leave) {
     return { status: 'event81-entry-gate-failed', randomDraws: 0 };
   }
+  if (!Number.isInteger(source.nativeJob)) {
+    return { status: 'unknown-event81-cleanup-inputs', randomDraws: 0 };
+  }
+  const mappedJob = nativeRejobtDiscriminator(source.nativeJob);
+  const enemyCleanup = clearNativeEnemies(game, source);
+  if (enemyCleanup === null || enemyCleanup.status !== 'complete') {
+    return {
+      status: 'unknown-event81-enemy-cleanup', randomDraws: 0,
+      reason: enemyCleanup?.reason ?? 'enemy-list-unknown',
+      ...(enemyCleanup?.missingPersonId !== undefined ? { personId: enemyCleanup.missingPersonId } : {}),
+      cleanup: { enemiesRemoved: enemyCleanup?.enemiesRemoved ?? 0, refriendsRemoved: 0, friendsRemoved: 0 },
+    };
+  }
+  const enemiesRemoved = enemyCleanup.enemiesRemoved;
+  const refriendCleanup = clearNativeRefriendsInNativeOrder(game, source);
+  if (refriendCleanup.status !== 'complete') {
+    return {
+      status: 'unknown-event81-refriend-cleanup', randomDraws: 0,
+      reason: refriendCleanup.reason,
+      ...(refriendCleanup.missingPersonId !== undefined ? { personId: refriendCleanup.missingPersonId } : {}),
+      cleanup: { enemiesRemoved, refriendsRemoved: refriendCleanup.refriendsRemoved, friendsRemoved: 0 },
+    };
+  }
+  const refriendsRemoved = refriendCleanup.refriendsRemoved;
+  const friendCleanup = clearNativeFriendsInNativeOrder(game, source);
+  if (friendCleanup.status !== 'complete') {
+    return {
+      status: 'unknown-event81-friend-cleanup-partner0', randomDraws: 0,
+      reason: friendCleanup.reason,
+      ...(friendCleanup.missingPersonId !== undefined ? { personId: friendCleanup.missingPersonId } : {}),
+      cleanup: { enemiesRemoved, refriendsRemoved, friendsRemoved: friendCleanup.friendsRemoved },
+    };
+  }
+  const friendsRemoved = friendCleanup.friendsRemoved;
   if (!hasNativeRelationshipData(source) || !hasKnownNativePersonList(source, 'tags')
     || !hasKnownNativePartner(source)
     || !Number.isInteger(source.masterId)
-    || !Number.isInteger(source.nativeLevelL) || !Number.isInteger(source.nativeJob)
-    || !Number.isInteger(source.linggenId)
+    || !Number.isInteger(source.nativeLevelL) || !Number.isInteger(source.linggenId)
     || !Number.isInteger(source.fatherId) || !Number.isInteger(source.motherId)
     || !Number.isInteger(source.enemy0) || !Array.isArray(source.childrenIds)) {
-    return { status: 'unknown-event81-cleanup-inputs', randomDraws: 0 };
+    return {
+      status: 'unknown-event81-cleanup-inputs', randomDraws: 0,
+      cleanup: { enemiesRemoved, refriendsRemoved, friendsRemoved },
+    };
   }
-  const cleanupIds = [...source.enemies, ...source.refriends, ...source.friends];
-  for (const id of cleanupIds) {
-    if (!getDisciple(game, id)) return { status: 'unknown-event81-cleanup-person', personId: id, randomDraws: 0 };
+  if (typeof rng !== 'function') {
+    return {
+      status: 'unknown-event81-rng', reason: 'selector-rng-unknown', randomDraws: 0,
+      cleanup: { enemiesRemoved, refriendsRemoved, friendsRemoved },
+    };
   }
-  for (const id of [...source.friends, ...source.refriends]) {
-    const person = getDisciple(game, id);
-    if (!Array.isArray(person.refriends) || !Array.isArray(person.friends)
-      || !hasKnownNativePartner0(person) || !Number.isInteger(person.fatherId)
-      || !Number.isInteger(person.motherId) || !Number.isInteger(person.enemy0)
-      || !Number.isInteger(person.fami) || typeof person.alive !== 'boolean') {
-      return { status: 'unknown-event81-cleanup-person-state', personId: id, randomDraws: 0 };
-    }
-  }
-
-  const mappedJob = nativeRejobtDiscriminator(source.nativeJob);
-  const enemiesRemoved = clearNativeEnemies(game, source);
-  if (enemiesRemoved === null) return { status: 'unknown-event81-enemy-cleanup', randomDraws: 0 };
-  const refriendsRemoved = clearNativeRefriends(game, source.id);
-  const friendsRemoved = clearNativeFriends(game, source.id);
-  if (friendsRemoved === null) return { status: 'unknown-event81-friend-cleanup-partner0', randomDraws: 0 };
   let randomDraws = 0;
   let randomFailure = null;
   const nextRoll = () => {
@@ -12355,12 +12406,20 @@ function nativeRealmLayerCompare(first, second) {
 }
 
 function resolveNativeGuestPartnerEvent(game, source, rng) {
-  const cleanupInputs = nativeClearFriendsInputStatus(game, source);
-  if (cleanupInputs !== 'complete') {
-    return { status: 'unknown-inputs', reason: `clearfriends-${cleanupInputs}` };
+  const cleanup = clearNativeFriendsInNativeOrder(game, source);
+  if (cleanup.status !== 'complete') {
+    return {
+      status: 'unknown-inputs',
+      reason: `clearfriends-${cleanup.reason ?? cleanup.status}`,
+      relationshipCleanup: {
+        status: cleanup.friendsRemoved > 0 ? 'partial-known-prefix' : 'unknown-inputs',
+        ...(cleanup.reason ? { reason: cleanup.reason } : {}),
+        friendsRemoved: cleanup.friendsRemoved,
+        ...(Number.isInteger(cleanup.missingPersonId) ? { missingPersonId: cleanup.missingPersonId } : {}),
+      },
+    };
   }
-  const friendsRemoved = clearNativeFriends(game, source.id);
-  if (friendsRemoved === null) return { status: 'unknown-inputs', reason: 'clearfriends-partner0-unknown' };
+  const friendsRemoved = cleanup.friendsRemoved;
   if (!hasKnownNativePersonList(source, 'tags')) {
     return { status: 'unknown-inputs', reason: 'source-tags-unknown', friendsRemoved };
   }
@@ -12632,14 +12691,16 @@ function appendNativeGuestEvent60History(game, person, fami) {
 }
 
 function advanceNativeGuestEvent60Expiry(game, person, rng) {
+  const unresolved = (reason, extra = {}) => ({
+    personId: person.id,
+    eventNum: 60,
+    eventTime: person.eventTime,
+    status: 'expiry-effect-unresolved',
+    reason,
+    ...extra,
+  });
   if (!Number.isInteger(person.enemy0)) {
-    return {
-      personId: person.id,
-      eventNum: 60,
-      eventTime: person.eventTime,
-      status: 'expiry-effect-unresolved',
-      reason: 'event60-enemy0-unknown',
-    };
+    return unresolved('event60-enemy0-unknown');
   }
   if (person.enemy0 !== -1) {
     return {
@@ -12650,27 +12711,33 @@ function advanceNativeGuestEvent60Expiry(game, person, rng) {
       reason: 'event60-enemy0-not-minus-one',
     };
   }
-  if (!Number.isInteger(person.id) || !Number.isInteger(person.fami)
-    || !Number.isInteger(person.nativeJob)
-    || !hasKnownNativePersonList(person, 'tags') || !person.tags.every(Number.isInteger)
-    || typeof rng !== 'function') {
-    return {
-      personId: person.id,
-      eventNum: 60,
-      eventTime: person.eventTime,
-      status: 'expiry-effect-unresolved',
-      reason: 'event60-required-person-state-unknown',
-    };
+  if (!hasKnownNativePersonList(person, 'tags') || !person.tags.every(Number.isInteger)) {
+    return unresolved('event60-tags-unknown');
   }
 
-  const previousFami = person.fami;
-  const previousNativeJob = person.nativeJob;
   // person.addtag appends to the native tag list, then person.addhistorya
   // receives the three-slot event-60 payload before fami is changed to 7.
   person.tags.push(15);
+  if (!Number.isInteger(person.fami) || !Number.isInteger(person.id)) {
+    return unresolved('event60-history-fields-unknown', {
+      tagAdded: 15,
+      previousFami: Number.isInteger(person.fami) ? person.fami : null,
+      personIdKnown: Number.isInteger(person.id),
+    });
+  }
+  const previousFami = person.fami;
   const sectHistoryRecorded = appendNativeGuestEvent60History(game, person, previousFami);
   person.fami = 7;
 
+  if (!Number.isInteger(person.nativeJob)) {
+    return unresolved('event60-job-unknown', {
+      tagAdded: 15,
+      previousFami,
+      fami: 7,
+      sectHistoryRecorded,
+    });
+  }
+  const previousNativeJob = person.nativeJob;
   let jobCleanup = null;
   if (previousNativeJob >= 2) {
     // Native event 60 calls root.setjob(oldJob, -1) before person.set_job(0).
@@ -13156,7 +13223,6 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   if (person.guest !== true || person.eventNum !== 58 || expiredEventTime !== 0) {
     return unresolved('event58-expiry-entry-state-unknown');
   }
-  if (!Number.isInteger(person.fami)) return unresolved('event58-actor-family-unknown');
   if (!nativeGuestEvent56ListKnown(person, 'refriends', 'refriends')) {
     return unresolved('event58-refriends-list-unknown');
   }
@@ -13197,6 +13263,13 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
 
   const followup = () => scheduleNativeGuestExpiryFollowup(person, rng);
   const finish = (branch, extra = {}, branchApplied = false) => {
+    if (!Number.isInteger(person.fami)) {
+      return unresolved('event58-actor-family-unknown', {
+        branch,
+        removedRefriendIds,
+        ...extra,
+      });
+    }
     const guestEventFollowup = followup();
     const scheduleUnknown = isNativeGuestEventScheduleUnknown(guestEventFollowup);
     const cleanupApplied = removedRefriendIds.length > 0;
@@ -13281,6 +13354,16 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
 
   const previousFeel = target.feel;
   target.feel = (target.feel - 5) | 0;
+  if (!Number.isInteger(person.fami)) {
+    return unresolved('event58-actor-family-unknown', {
+      branch: 'unrequited-refriend',
+      removedRefriendIds,
+      selectedIndex,
+      selectedPersonId,
+      previousFeel,
+      feel: target.feel,
+    });
+  }
   const history = appendNativeGuestEvent56History(game, 58, person, target, [], { personalFirst: true });
   return finish('unrequited-refriend', {
     selectedIndex,
@@ -13308,6 +13391,9 @@ function applyNativePersonSetEnemy(actor, target) {
 }
 
 function scheduleNativeGuestExpiryFollowup(person, rng) {
+  if (!Number.isInteger(person?.fami)) {
+    return { status: 'unknown-family', scheduled: false, remainingGuestEventUnknown: true };
+  }
   if (person.fami !== 7) {
     return { status: 'family-seven-gate-noop', scheduled: false, remainingGuestEventUnknown: false };
   }
@@ -13332,45 +13418,48 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   if (!Array.isArray(game?.disciples) || !Number.isInteger(person?.id)
     || game.disciples.filter((candidate) => candidate?.id === person.id).length !== 1
     || getDisciple(game, person.id) !== person) return unresolved('event56-self-record-unknown');
-  if (!Number.isInteger(person.fami) || !Number.isInteger(person.nativeLevelL)) {
-    return unresolved('event56-actor-family-or-level-unknown');
-  }
   if (!nativeGuestEvent56ListKnown(person, 'enemies', 'enemy')) {
     return unresolved('event56-enemy-list-unknown');
   }
-  if (typeof rng !== 'function') return unresolved('event56-rng-unknown');
 
   // person.clearenemy uses a forward index while removing the current item.
   // The following item is skipped after RemoveAt; preserve that list behavior.
-  const remainingEnemies = [...person.enemies];
+  const enemies = person.enemies;
   const removedEnemyIds = [];
   let index = 0;
-  while (index < remainingEnemies.length) {
-    const enemyId = remainingEnemies[index];
+  while (index < enemies.length) {
+    const enemyId = enemies[index];
     const matches = game.disciples.filter((candidate) => candidate?.id === enemyId);
-    if (matches.length !== 1) return unresolved('event56-clear-enemy-target-unknown', { enemyId });
+    if (matches.length === 0) {
+      throwNativeMissingPersonDictionaryKeyIfProven(game, enemyId);
+      return unresolved('event56-clear-enemy-target-unknown', { enemyId, removedEnemyIds });
+    }
+    if (matches.length !== 1) {
+      return unresolved('event56-clear-enemy-target-duplicate-id', { enemyId, removedEnemyIds });
+    }
     const candidate = matches[0];
-    if (typeof candidate.alive !== 'boolean') return unresolved('event56-clear-enemy-live-state-unknown', { enemyId });
+    if (typeof candidate.alive !== 'boolean') {
+      return unresolved('event56-clear-enemy-live-state-unknown', { enemyId, removedEnemyIds });
+    }
     let remove = candidate.alive !== true || candidate.id === person.id;
     if (!remove) {
       if (!hasKnownNativePersonList(candidate, 'tags') || !candidate.tags.every(Number.isInteger)) {
-        return unresolved('event56-clear-enemy-tags-unknown', { enemyId });
+        return unresolved('event56-clear-enemy-tags-unknown', { enemyId, removedEnemyIds });
       }
       remove = candidate.tags.includes(19);
     }
     if (!remove) {
       if (!nativeGuestEvent56ListKnown(person, 'friends', 'friends')) {
-        return unresolved('event56-actor-friend-list-unknown', { enemyId });
+        return unresolved('event56-actor-friend-list-unknown', { enemyId, removedEnemyIds });
       }
       remove = person.friends.includes(enemyId);
     }
     if (remove) {
-      remainingEnemies.splice(index, 1);
+      enemies.splice(index, 1);
       removedEnemyIds.push(enemyId);
     }
     index += 1;
   }
-  person.enemies.splice(0, person.enemies.length, ...remainingEnemies);
 
   const followup = () => scheduleNativeGuestExpiryFollowup(person, rng);
   const markResolved = () => { person.nativeGuestEvent56Resolved = true; };
@@ -13392,6 +13481,7 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
     };
   }
 
+  if (typeof rng !== 'function') return unresolved('event56-rng-unknown', { removedEnemyIds });
   const selectionRawSample = rng();
   if (!isNativeUnityRandomValue(selectionRawSample)) {
     return unresolved('event56-enemy-selection-rng', { removedEnemyIds, invalidRandomValue: selectionRawSample });
@@ -13431,6 +13521,9 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
       selectedIndex,
       guestEventFollowup,
     };
+  }
+  if (!Number.isInteger(person.nativeLevelL)) {
+    return unresolved('event56-actor-level-unknown', { removedEnemyIds, selectedEnemyId, selectedIndex });
   }
   if (target.nativeLevelL > person.nativeLevelL + 1) {
     const guestEventFollowup = followup();
@@ -13477,6 +13570,11 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   }
 
   if (rescuer) {
+    if (!Number.isInteger(person.fami)) {
+      return unresolved('event56-actor-family-unknown', {
+        removedEnemyIds, selectedEnemyId, selectedIndex, rescuerId: rescuer.id, rescuerRolls,
+      });
+    }
     const history = appendNativeGuestEvent56History(game, 137, person, target, [rescuer.id], { personalFirst: true });
     const guestEventFollowup = followup();
     markResolved();
@@ -13501,6 +13599,9 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   let compensationAwarded = false;
   let compensationRoll = null;
   // The native unsigned compare admits family codes 4 through 6 only.
+  if (!Number.isInteger(person.fami)) {
+    return unresolved('event56-actor-family-unknown', { removedEnemyIds, selectedEnemyId, selectedIndex, rescuerRolls });
+  }
   if (person.fami >= 4 && person.fami <= 6) {
     const compensationSample = rng();
     if (!isNativeUnityRandomValue(compensationSample)) {
@@ -13742,23 +13843,29 @@ export function advanceNativeGuestEvent55Expiry(
   if (person.guest !== true || person.eventNum !== 55 || expiredEventTime !== 0) {
     return unresolved('event55-expiry-entry-state-unknown');
   }
-  if (!Number.isInteger(person.fami) || person.fami < -1 || person.fami > 7
-    || !Number.isInteger(person.par0) || person.par0 < -1
-    || !Number.isInteger(person.nativeLevelL) || person.nativeLevelL < 0 || person.nativeLevelL > 7
-    || !hasKnownNativePersonList(person, 'tags') || !person.tags.every(Number.isInteger)
-    || typeof rng !== 'function') return unresolved('event55-required-person-state-unknown');
-
-  const cleanupInputs = nativeClearFriendsInputStatus(game, person);
-  if (cleanupInputs !== 'complete') {
-    return unresolved('event55-clearfriends-inputs-unknown', { cleanupReason: cleanupInputs });
+  const cleanup = clearNativeFriendsInNativeOrder(game, person);
+  if (cleanup.status !== 'complete') {
+    return unresolved('event55-clearfriends-inputs-unknown', {
+      relationshipCleanup: {
+        status: cleanup.friendsRemoved > 0 ? 'partial-known-prefix' : 'unknown-inputs',
+        reason: cleanup.reason,
+        friendsRemoved: cleanup.friendsRemoved,
+      },
+      cleanupReason: cleanup.reason,
+      ...(cleanup.missingPersonId !== undefined ? { missingPersonId: cleanup.missingPersonId } : {}),
+    });
   }
   const relationshipCleanup = {
     status: 'applied-known-inputs',
-    friendsRemoved: clearNativeFriends(game, person.id),
+    friendsRemoved: cleanup.friendsRemoved,
   };
 
   const draws = [];
   const draw = (name, details = {}) => {
+    if (typeof rng !== 'function') {
+      draws.push({ name, ...details, reason: 'random-source-missing' });
+      return null;
+    }
     const sample = rng();
     if (!isNativeUnityRandomValue(sample)) {
       draws.push({ name, ...details, sample });
@@ -13768,7 +13875,13 @@ export function advanceNativeGuestEvent55Expiry(
     draws.push({ name, ...details, value });
     return value;
   };
-  const hasTag13 = person.tags.includes(13);
+  let hasTag13 = false;
+  if (person.friends.length > 0) {
+    if (!hasKnownNativePersonList(person, 'tags') || !person.tags.every(Number.isInteger)) {
+      return unresolved('event55-source-tags-unknown', { relationshipCleanup });
+    }
+    hasTag13 = person.tags.includes(13);
+  }
   let targetIndex = 0;
   let candidateIndex = null;
   let candidateIndexUpperBound = null;
@@ -13914,6 +14027,11 @@ export function advanceNativeGuestEvent55Expiry(
 
   const levelRoll = draw('equipment-level-roll');
   if (levelRoll === null) return unresolved('event55-equipment-level-rng-unknown', { relationshipCleanup, targetId, targetIndex, draws });
+  if (!Number.isInteger(person.nativeLevelL) || person.nativeLevelL < 0 || person.nativeLevelL > 7) {
+    return unresolved('event55-source-level-unknown', {
+      relationshipCleanup, targetId, targetIndex, draws, reciprocalRoute, reciprocalRoll,
+    });
+  }
   const itemLevel = levelRoll < nativeFloat(0.25)
     ? Math.max(0, person.nativeLevelL - 1)
     : person.nativeLevelL < 6 && levelRoll < nativeFloat(0.5)
@@ -13944,6 +14062,12 @@ export function advanceNativeGuestEvent55Expiry(
   }
   if (!generated?.item) return unresolved('event55-createquip-unresolved', { relationshipCleanup, targetId, targetIndex, draws, itemLevel });
   const item = generated.item;
+  if (!Number.isInteger(person.par0) || person.par0 < -1) {
+    return unresolved('event55-source-par0-unknown', {
+      relationshipCleanup, targetId, targetIndex, draws, itemLevel,
+      equipmentCreated: { id: item.id, categoryId: item.categoryId, nativeOwnerKnown: false },
+    });
+  }
   item.nativeOwner = person.par0;
 
   let autoEquipped = null;
@@ -13963,6 +14087,13 @@ export function advanceNativeGuestEvent55Expiry(
     }
   }
 
+  if (!Number.isInteger(person.fami) || person.fami < -1 || person.fami > 7) {
+    return unresolved('event55-source-family-unknown', {
+      relationshipCleanup, targetId, targetIndex, draws, itemLevel,
+      equipment: { id: item.id, name: item.name, categoryId: item.categoryId, forgeLevel: item.forgeLevel },
+      autoEquipped, equipmentSlotStatus,
+    });
+  }
   const histories = appendNativeGuestEvent55GiftHistory(game, person, target, item);
   const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, target, rng);
   const scheduleUnknown = isNativeGuestEventScheduleUnknown(guestEventFollowup);
@@ -14038,20 +14169,21 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
     || person.guest !== true || person.eventNum !== 65 || expiredEventTime !== 0) {
     return unresolved('event65-expiry-entry-state-unknown');
   }
-  const cleanupInputStatus = nativeClearFriendsInputStatus(game, person);
-  if (cleanupInputStatus !== 'complete') {
+  const cleanup = clearNativeFriendsInNativeOrder(game, person);
+  if (cleanup.status !== 'complete') {
     return unresolved('event65-clearfriends-inputs-unknown', {
-      relationshipCleanup: { status: 'unknown-inputs', reason: cleanupInputStatus },
-    });
-  }
-  const friendsRemoved = clearNativeFriends(game, person.id);
-  if (friendsRemoved === null) {
-    return unresolved('event65-clearfriends-inputs-unknown', {
-      relationshipCleanup: { status: 'unknown-inputs', reason: 'clearfriends-inputs-unknown' },
+      relationshipCleanup: cleanup.friendsRemoved > 0
+        ? {
+          status: 'partial-known-prefix', reason: cleanup.reason,
+          friendsRemoved: cleanup.friendsRemoved,
+        }
+        : { status: 'unknown-inputs', reason: cleanup.reason },
     });
   }
 
-  const relationshipCleanup = { status: 'applied-known-inputs', friendsRemoved };
+  const relationshipCleanup = {
+    status: 'applied-known-inputs', friendsRemoved: cleanup.friendsRemoved,
+  };
   const randomDraws = [];
   const finish = (status, route, candidate = null, histories = null, extra = {}) => {
     if (typeof rng !== 'function') {
@@ -14482,21 +14614,22 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
     || person.guest !== true || person.eventNum !== 67 || expiredEventTime !== 0) {
     return unresolved('event67-expiry-entry-state-unknown');
   }
-  if (typeof rng !== 'function') return unresolved('event67-rng-unknown');
-
-  const cleanupInputStatus = nativeClearFriendsInputStatus(game, person);
-  if (cleanupInputStatus !== 'complete') {
+  const cleanup = clearNativeFriendsInNativeOrder(game, person);
+  const relationshipCleanup = cleanup.status === 'complete'
+    ? { status: 'applied-known-inputs', friendsRemoved: cleanup.friendsRemoved }
+    : {
+      status: cleanup.friendsRemoved > 0 ? 'partial-known-prefix' : 'unknown-inputs',
+      reason: cleanup.reason,
+      friendsRemoved: cleanup.friendsRemoved,
+    };
+  if (cleanup.status !== 'complete') {
     return unresolved('event67-clearfriends-inputs-unknown', {
-      relationshipCleanup: { status: 'unknown-inputs', reason: cleanupInputStatus },
+      relationshipCleanup,
+      cleanupReason: cleanup.reason,
+      ...(cleanup.missingPersonId !== undefined ? { missingPersonId: cleanup.missingPersonId } : {}),
     });
   }
-  const friendsRemoved = clearNativeFriends(game, person.id);
-  if (friendsRemoved === null) {
-    return unresolved('event67-clearfriends-inputs-unknown', {
-      relationshipCleanup: { status: 'unknown-inputs', reason: 'clearfriends-inputs-unknown' },
-    });
-  }
-  const relationshipCleanup = { status: 'applied-known-inputs', friendsRemoved };
+  if (typeof rng !== 'function') return unresolved('event67-rng-unknown', { relationshipCleanup });
   const finish = (status, extra = {}, { scheduleFollowup = true } = {}) => {
     const guestEventFollowup = scheduleFollowup
       ? Number.isInteger(person.fami)
@@ -14702,17 +14835,41 @@ function advanceNativeUnresolvedGuestFollowupEvent(
   if (person.eventNum === 34) {
     const levelGatePassed = Number.isInteger(person.nativeLevelL) && person.nativeLevelL >= 2;
     const tagsGatePassed = hasKnownNativePersonList(person, 'tags') && !person.tags.includes(14);
-    const inputStatus = !levelGatePassed || !tagsGatePassed
-      ? 'event34-gate-inputs-unknown'
-      : nativeClearFriendsInputStatus(game, person, { includeRefriends: true });
-    if (inputStatus === 'complete') {
-      relationshipCleanup = {
-        status: 'applied-known-inputs',
-        friendsRemoved: clearNativeFriends(game, person.id),
-        refriendsRemoved: clearNativeRefriends(game, person.id),
-      };
+    if (!levelGatePassed || !tagsGatePassed) {
+      relationshipCleanup = { status: 'unknown-inputs', reason: 'event34-gate-inputs-unknown' };
     } else {
-      relationshipCleanup = { status: 'unknown-inputs', reason: inputStatus };
+      const friendCleanup = clearNativeFriendsInNativeOrder(game, person);
+      if (friendCleanup.status !== 'complete') {
+        relationshipCleanup = {
+          status: friendCleanup.friendsRemoved > 0 ? 'partial-known-prefix' : 'unknown-inputs',
+          reason: friendCleanup.reason,
+          ...(friendCleanup.friendsRemoved > 0 ? { friendsRemoved: friendCleanup.friendsRemoved } : {}),
+          ...(friendCleanup.missingPersonId !== undefined
+            ? { missingPersonId: friendCleanup.missingPersonId } : {}),
+        };
+      } else {
+        const refriendCleanup = clearNativeRefriendsInNativeOrder(game, person);
+        if (refriendCleanup.status !== 'complete') {
+          relationshipCleanup = {
+            status: friendCleanup.friendsRemoved + refriendCleanup.refriendsRemoved > 0
+              ? 'partial-known-prefix' : 'unknown-inputs',
+            reason: refriendCleanup.reason,
+            ...(friendCleanup.friendsRemoved + refriendCleanup.refriendsRemoved > 0
+              ? {
+                friendsRemoved: friendCleanup.friendsRemoved,
+                refriendsRemoved: refriendCleanup.refriendsRemoved,
+              } : {}),
+            ...(refriendCleanup.missingPersonId !== undefined
+              ? { missingPersonId: refriendCleanup.missingPersonId } : {}),
+          };
+        } else {
+          relationshipCleanup = {
+            status: 'applied-known-inputs',
+            friendsRemoved: friendCleanup.friendsRemoved,
+            refriendsRemoved: refriendCleanup.refriendsRemoved,
+          };
+        }
+      }
     }
   }
   const candidateResolution = person.eventNum === 34 && relationshipCleanup?.status === 'applied-known-inputs'
@@ -18869,7 +19026,18 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         // The event switch dispatches the timer value captured on entry. If an
         // expiry handler calls root.guestevent, its newly selected timer starts
         // on the next xun and must not be decremented again in this adday call.
-        if (eventNum === NATIVE_GUEST_PARTNER_EVENT) advanceNativeGuestPartnerEvent(game, person, rng);
+        if (eventNum === NATIVE_GUEST_PARTNER_EVENT) {
+          const partnerEvent = advanceNativeGuestPartnerEvent(game, person, rng);
+          if (partnerEvent?.status === 'unknown-inputs') {
+            nativeGuestUnresolvedEventExpirations.push({
+              ...partnerEvent,
+              personId: person.id,
+              eventNum,
+              eventTime: person.eventTime,
+              status: 'expiry-effect-unresolved',
+            });
+          }
+        }
         if (eventNum === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT) {
           const nativeGuestEvent179 = advanceNativeAddayGuestEvent179(game, person, rng);
           if (nativeGuestEvent179) nativeGuestEvent179Resolutions.push(nativeGuestEvent179);

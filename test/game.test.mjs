@@ -13348,6 +13348,34 @@ test('departed guests count down event 63 and a successful formation hit reduces
   assert.equal(isValidGameSave(state), true);
 });
 
+test('event 63 keeps clearfriends removals before a later missing friend key', () => {
+  const { state, source, firstCandidate } = makeNativeGuestPartnerEventState({ defense: 100 });
+  firstCandidate.alive = false;
+  source.friends = [firstCandidate.id, 0x7ffffffe];
+  state.nativeSaveMaps = { ints: { work01lv: 4, def: 100 }, floats: {}, flags: {} };
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.deepEqual(source.friends, [0x7ffffffe],
+    'event 63 calls clearfriends before resolving its friends[0] incident candidate');
+  assert.deepEqual(result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id), {
+    personId: source.id,
+    eventNum: 63,
+    eventTime: 0,
+    status: 'expiry-effect-unresolved',
+    reason: 'clearfriends-referenced-person-missing',
+    relationshipCleanup: {
+      status: 'partial-known-prefix',
+      reason: 'referenced-person-missing',
+      friendsRemoved: 1,
+      missingPersonId: 0x7ffffffe,
+    },
+  });
+  assert.equal(state.guardFormation.defense, 100, 'candidate gates and formation RNG stop after cleanup becomes unresolved');
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 63 || eventId === 64), false);
+  assert.equal(isValidGameSave(state), true);
+});
+
 test('a breach of the formation captures only friends[0] and records the partner0 departure', () => {
   const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
   state.nativeSaveMaps = { ints: { work01lv: 4, def: 2 }, floats: {}, flags: {} };
@@ -15665,14 +15693,54 @@ test('guest event 60 leaves its expiry unresolved when required native person st
     eventNum: 60,
     eventTime: 0,
     status: 'expiry-effect-unresolved',
-    reason: 'event60-required-person-state-unknown',
+    reason: 'event60-history-fields-unknown',
+    tagAdded: 15,
+    previousFami: null,
+    personIdKnown: true,
   }]);
-  assert.deepEqual(guest.tags, [1], 'the incomplete path does not apply the first native mutation partially');
+  assert.deepEqual(guest.tags, [1, 15], 'person.addtag precedes the family-dependent history writer');
   assert.equal(guest.fami, null);
   assert.equal(guest.nativeJob, 2);
   assert.equal(guest.eventNum, 60);
   assert.equal(guest.eventTime, 0);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 60 || eventId === 74), false);
+});
+
+test('guest event 60 preserves tag, history and family writes before unknown native job stops cleanup', () => {
+  const state = game();
+  const source = state.disciples[0];
+  const guest = createNativeAddayGuest(state, source, () => 0).person;
+  state.disciples.forEach((person) => { person.age = 17; });
+  Object.assign(guest, {
+    age: 17,
+    enemy0: -1,
+    eventNum: 60,
+    eventTime: 1,
+    fami: 4,
+    nativeJob: null,
+    tags: [1],
+  });
+  state.disciples.push(guest);
+
+  const result = advanceSeason(state, () => 0.99);
+
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === guest.id);
+  assert.deepEqual(expiry, {
+    personId: guest.id,
+    eventNum: 60,
+    eventTime: 0,
+    status: 'expiry-effect-unresolved',
+    reason: 'event60-job-unknown',
+    tagAdded: 15,
+    previousFami: 4,
+    fami: 7,
+    sectHistoryRecorded: true,
+  });
+  assert.deepEqual(guest.tags, [1, 15]);
+  assert.equal(guest.fami, 7);
+  assert.equal(guest.nativeJob, null);
+  assert.deepEqual(state.nativeHistoryEvents.find(({ eventId }) => eventId === 60)?.payload, [60, 4, guest.id]);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 74), false);
 });
 
 test('guest event 61 rejects a coercible non-number before applying candidate or reward effects', () => {
@@ -15915,6 +15983,48 @@ test('event 58 clearrefriends revisits shifted dead/self entries without an RNG 
   assert.equal(calls, 0);
 });
 
+test('event 58 applies clearrefriends removals before an unknown actor family or later missing key', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.fami = undefined;
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id, 999];
+  target.alive = false;
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event58-refriend-record-unknown');
+  assert.deepEqual(result.removedRefriendIds, [target.id]);
+  assert.deepEqual(actor.refriends, [999]);
+  assert.equal(calls, 0, 'native clearrefriends reaches the later dictionary lookup before fami is read');
+});
+
+test('event 58 applies feel before an unknown actor family blocks history and shared-tail effects', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.fami = undefined;
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id];
+  target.age = 17;
+  target.feel = 20;
+  target.friends = [actor.id];
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0.4; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event58-actor-family-unknown');
+  assert.equal(result.branch, 'unrequited-refriend');
+  assert.equal(result.previousFeel, 20);
+  assert.equal(result.feel, 15);
+  assert.equal(target.feel, 15, 'person.set_feel precedes the native actor-fami history read');
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.deepEqual(target.nativeHistoryEvents, []);
+  assert.equal(calls, 1, 'the refriend-selection draw precedes feel and history resolution');
+});
+
 test('event 58 keeps a missing refriend unresolved after applying its known cleanup prefix', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventNum = 58;
@@ -16060,6 +16170,134 @@ test('event 56 keeps a missing selected enemy unresolved when dictionary complet
   assert.equal(actor.nativeGuestEvent56Resolved, false);
   assert.equal(target.attack, 40);
   assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 preserves clearenemy removals before a later missing enemy key', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  const dead = { ...target, id: 100, alive: false, tags: [], fami: 1 };
+  state.disciples.push(dead);
+  actor.enemies = [dead.id, target.id, 999];
+  actor.fami = undefined;
+  actor.nativeLevelL = undefined;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-clear-enemy-target-unknown');
+  assert.equal(result.enemyId, 999);
+  assert.deepEqual(result.removedEnemyIds, [dead.id]);
+  assert.deepEqual(actor.enemies, [target.id, 999],
+    'clearenemy mutates each completed RemoveAt before the later key lookup');
+  assert.equal(draws, 0, 'cleanup stops at the missing key before the selection draw');
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 throws a native missing-key error after preserving clearenemy removals', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  state.disciples.forEach((person, index) => { person.id = index; });
+  for (const person of state.disciples) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+    });
+  }
+  const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
+  state.disciples.push(dead);
+  actor.enemies = [dead.id, target.id, 999];
+  actor.fami = undefined;
+  actor.nativeLevelL = undefined;
+  const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    peopleImported: importedPersonIdsInOrder.length,
+    peopleAfterNativeLoadRepair: importedPersonIdsInOrder.length,
+    peopleLoadRepairApplied: 0,
+    peopleRejected: 0,
+    nativeLoadRepairPlan: { status: 'not-required' },
+    nativePostLoadCreatedPersonIds: [],
+    persons0OrderProvenance: {
+      status: 'proven',
+      build: '1.368/4',
+      reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+      importedPersonIdsInOrder,
+    },
+  };
+  let draws = 0;
+
+  assert.throws(() => gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.99;
+  }), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+
+  assert.deepEqual(actor.enemies, [target.id, 999],
+    'the earlier dead entry is removed before Dictionary.get_Item throws on key 999');
+  assert.equal(draws, 0, 'native cleanup throws before the enemy-selection draw');
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 completes clearenemy before an unknown-family followup when the list empties', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  const dead = { ...target, id: 100, alive: false, tags: [], fami: 1 };
+  state.disciples.push(dead);
+  actor.enemies = [dead.id];
+  actor.fami = undefined;
+  actor.nativeLevelL = undefined;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, undefined);
+
+  assert.equal(result.status, 'effects-applied-schedule-unknown');
+  assert.deepEqual(result.removedEnemyIds, [dead.id]);
+  assert.deepEqual(actor.enemies, []);
+  assert.equal(result.guestEventFollowup.status, 'unknown-family');
+  assert.equal(actor.nativeGuestEvent56Resolved, true);
+});
+
+test('event 56 consumes enemy selection before stopping at an unknown actor level', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.enemies = [target.id];
+  actor.nativeLevelL = undefined;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => { draws += 1; return 0; });
+
+  assert.equal(result.reason, 'event56-actor-level-unknown');
+  assert.equal(result.selectedEnemyId, target.id);
+  assert.deepEqual(result.removedEnemyIds, []);
+  assert.equal(draws, 1, 'native reads the actor level only after clearenemy and enemy selection');
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 completes rescuer draws before stopping at an unknown actor family', () => {
+  const { state, actor, target, rescuer } = guestEvent56Fixture(3);
+  actor.enemies = [target.id];
+  actor.fami = undefined;
+  target.refriends = [rescuer.id];
+  const draws = [0, 0.1];
+  let drawCount = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    drawCount += 1;
+    return draws.shift();
+  });
+
+  assert.equal(result.reason, 'event56-actor-family-unknown');
+  assert.equal(result.rescuerId, rescuer.id);
+  assert.equal(drawCount, 2, 'the selected target and family-5 rescue roll precede source family use');
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.equal(target.attack, 40);
 });
 
 test('event 56 throws the native missing-key type when complete dictionary provenance proves absence', () => {
@@ -16335,6 +16573,120 @@ test('event 55 without tag 13 uses the first surviving friend and records the eq
   assert.equal(state.nativeHistoryEvents.at(-1).eventId, 55);
   assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, creator.id);
   assert.equal(isValidGameSave(state), true);
+});
+
+test('event 55 clearfriends keeps its ordered cleanup prefix before a missing person key', () => {
+  const makeState = (proveCompleteDictionary) => {
+    const state = game();
+    state.disciples.forEach((person, index) => {
+      person.id = index;
+      Object.assign(person, {
+        alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+        fami: 2, nativeRelationshipsKnown: true, nativePartner0Known: true,
+        sexCode: index === 0 ? 3 : 4, partner0: -1, enemy0: -1,
+        fatherId: -1, motherId: -1, childrenIds: [], friends: [], refriends: [], tags: [],
+      });
+    });
+    const [actor, deadFriend] = state.disciples;
+    Object.assign(actor, {
+      guest: true, fami: 3, par0: -1, nativeLevelL: 1,
+      eventNum: 55, eventTime: 0, friends: [deadFriend.id, 999],
+    });
+    deadFriend.alive = false;
+    if (proveCompleteDictionary) {
+      const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
+      state.nativeImportMetadata = {
+        sourceBuild: '1.368',
+        peopleImported: importedPersonIdsInOrder.length,
+        peopleAfterNativeLoadRepair: importedPersonIdsInOrder.length,
+        peopleLoadRepairApplied: 0,
+        peopleRejected: 0,
+        nativeLoadRepairPlan: { status: 'not-required' },
+        nativePostLoadCreatedPersonIds: [],
+        persons0OrderProvenance: {
+          status: 'proven',
+          build: '1.368/4',
+          reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+          importedPersonIdsInOrder,
+        },
+      };
+    }
+    return { state, actor, deadFriend };
+  };
+
+  const partial = makeState(false);
+  partial.actor.fami = undefined;
+  let partialDraws = 0;
+  const partialResult = gameApi.advanceNativeGuestEvent55Expiry(
+    partial.state, partial.actor, () => { partialDraws += 1; return 0.9; },
+  );
+  assert.equal(partialResult.status, 'expiry-effect-unresolved');
+  assert.equal(partialResult.reason, 'event55-clearfriends-inputs-unknown');
+  assert.deepEqual(partial.actor.friends, [999]);
+  assert.equal(partialResult.relationshipCleanup.status, 'partial-known-prefix');
+  assert.equal(partialResult.relationshipCleanup.friendsRemoved, 1);
+  assert.equal(partialDraws, 0, 'selection stops at the missing key after clearfriends cleanup');
+
+  const complete = makeState(true);
+  complete.actor.fami = undefined;
+  let completeDraws = 0;
+  assert.throws(() => gameApi.advanceNativeGuestEvent55Expiry(
+    complete.state,
+    complete.actor,
+    () => { completeDraws += 1; return 0.9; },
+  ), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+  assert.deepEqual(complete.actor.friends, [999]);
+  assert.equal(completeDraws, 0, 'the native exception occurs before event-55 selection RNG');
+});
+
+test('event 55 cleans an emptying friend list before discovering the RNG source is unavailable', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.guest = true;
+  actor.eventNum = 55;
+  actor.eventTime = 0;
+  actor.fami = 2;
+  actor.par0 = -1;
+  actor.nativeLevelL = 1;
+  actor.tags = [];
+  actor.friends = [target.id];
+  target.alive = false;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, undefined, []);
+
+  assert.equal(result.reason, 'event55-candidate-index-rng-unknown');
+  assert.equal(result.relationshipCleanup.friendsRemoved, 1);
+  assert.deepEqual(actor.friends, []);
+  assert.deepEqual(result.draws, [{ name: 'friend-candidate-index-roll', reason: 'random-source-missing' }]);
+});
+
+test('event 55 empty-friend fallback does not pre-read actor tags before its persons0 scan', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.guest = true;
+  actor.eventNum = 55;
+  actor.eventTime = 0;
+  actor.fami = 2;
+  actor.par0 = -1;
+  actor.nativeLevelL = 1;
+  actor.tags = [];
+  actor.friends = [target.id];
+  actor.refriends = [];
+  actor.nativeRelationshipsKnown = false;
+  actor.nativeConstructorListsKnown = false;
+  actor.nativeImportedRecord = { friends: [target.id], refriends: [] };
+  target.alive = false;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => 0.99, []);
+
+  assert.equal(result.candidateSearch.status, 'no-candidate');
+  assert.equal(result.relationshipCleanup.friendsRemoved, 1);
+  assert.deepEqual(actor.friends, []);
+  assert.equal(result.status, 'effects-applied-schedule-unknown',
+    'the empty-friend fallback uses candidate tags and reaches the actor guestevent tail');
 });
 
 test('event 55 with no friends searches persons0 in order, applies the tag-0 threshold and records the gift', () => {
@@ -17022,6 +17374,9 @@ test('event 34 resolves a known reciprocal refriend into a saved proposal and ap
   candidate.fami = source.fami;
   source.alive = false;
   source.leave = true;
+  // Let the expiring guest resolve before this roster reaches the candidate's
+  // own adday clearfriends pass, which removes dead friend IDs in native order.
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
   source.nativeOnChange = false;
   candidate.nativeOnChange = false;
   const sourceFeel = source.feel;
@@ -18585,7 +18940,35 @@ test('event 34 applies its proven friends and refriends cleanup before the unres
   assert.equal(isValidGameSave(state), true);
 });
 
-test('event 34 leaves relationship lists unchanged when reciprocal defriends data is incomplete', () => {
+test('event 34 preserves clearfriends removals before a later missing friend key', () => {
+  const state = game();
+  const [guest, departed, live] = state.disciples;
+  for (const person of [guest, departed, live]) {
+    markCompleteNativeRelationships(person);
+    person.sexCode = person.id === guest.id ? 3 : 4;
+  }
+  Object.assign(guest, {
+    guest: true, alive: true, leave: true, age: 17, nativeLevelL: 2, tags: [1],
+    eventNum: 34, eventTime: 1, friends: [departed.id, 0x7ffffffe], refriends: [live.id],
+  });
+  departed.alive = false;
+  live.alive = true;
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === guest.id);
+
+  assert.equal(expiry?.eventNum, 34);
+  assert.equal(expiry?.relationshipCleanup.status, 'partial-known-prefix');
+  assert.equal(expiry?.relationshipCleanup.reason, 'referenced-person-missing');
+  assert.equal(expiry?.relationshipCleanup.friendsRemoved, 1);
+  assert.equal(expiry?.relationshipCleanup.missingPersonId, 0x7ffffffe);
+  assert.deepEqual(guest.friends, [0x7ffffffe],
+    'the departed friend is removed before the later lookup blocks the expiry body');
+  assert.deepEqual(guest.refriends, [live.id], 'clearrefriends follows clearfriends and is not reached');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 34 preserves source-side defriends before reciprocal refriends data becomes unknown', () => {
   const state = game();
   const [benefactor, candidate] = state.disciples;
   const guest = createNativeAddayGuest(state, benefactor, () => 0).person;
@@ -18616,11 +18999,12 @@ test('event 34 leaves relationship lists unchanged when reciprocal defriends dat
     eventTime: 0,
     status: 'expiry-effect-unresolved',
     relationshipCleanup: {
-      status: 'unknown-inputs',
-      reason: 'friend-reciprocal-list-unknown',
+      status: 'partial-known-prefix',
+      reason: 'friend-refriends-state-unknown',
+      friendsRemoved: 1,
     },
   });
-  assert.deepEqual(guest.friends, [candidate.id]);
+  assert.deepEqual(guest.friends, [], 'person.defriends removes the source friendship before its reciprocal lookup');
   assert.deepEqual(candidate.refriends, [benefactor.id]);
   assert.equal(isValidGameSave(state), true);
 });

@@ -85,7 +85,7 @@ function sequence(values) {
   return withExplicitTestIntegerRange(rng);
 }
 
-test('event81 leaves state and RNG untouched when source sex is unknown', () => {
+test('event81 applies known enemy cleanup before an unknown source sex blocks selection', () => {
   const { state, source, candidate, persons0 } = setup();
   const deadEnemy = { ...candidate, id: 99, alive: false, friends: [], refriends: [], enemies: [] };
   state.disciples.push(deadEnemy);
@@ -98,9 +98,10 @@ test('event81 leaves state and RNG untouched when source sex is unknown', () => 
   assert.equal(result.status, 'unknown-event81-cleanup-inputs');
   assert.equal(result.randomDraws, 0);
   assert.equal(rng.drawCount(), 0);
-  assert.deepEqual(source.enemies, [deadEnemy.id], 'unknown source sex does not run clearenemy');
+  assert.deepEqual(source.enemies, [], 'clearenemy runs before the later source-sex selection gate');
   assert.deepEqual(source.friends, []);
   assert.deepEqual(source.refriends, []);
+  assert.deepEqual(result.cleanup, { enemiesRemoved: 1, refriendsRemoved: 0, friendsRemoved: 0 });
   assert.equal(source.onevent, false);
   assert.equal(candidate.onevent, false);
   assert.deepEqual(state.pendingNativeRelationshipProposals, []);
@@ -150,6 +151,100 @@ test('event81 clearenemy removes at the current index and skips the shifted entr
   assert.deepEqual(source.enemies, [deadShifted.id, liveEnemy.id],
     'person.clearenemy increments after RemoveAt and retains the shifted dead entry');
   assert.equal(isValidGameSave(state), true);
+});
+
+test('event81 preserves the enemy-cleanup prefix before a later missing friend key', () => {
+  const { state, source, candidate, persons0 } = setup();
+  const deadEnemy = { ...candidate, id: 100, alive: false, tags: [], friends: [], refriends: [], enemies: [] };
+  state.disciples.push(deadEnemy);
+  source.enemies = [deadEnemy.id];
+  source.friends = [999];
+  let draws = 0;
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, () => {
+    draws += 1;
+    return 0.1;
+  });
+
+  assert.equal(result.status, 'unknown-event81-friend-cleanup-partner0');
+  assert.equal(result.reason, 'referenced-person-missing');
+  assert.equal(result.personId, 999);
+  assert.deepEqual(result.cleanup, { enemiesRemoved: 1, refriendsRemoved: 0, friendsRemoved: 0 });
+  assert.deepEqual(source.enemies, [], 'clearenemy completes before clearfriends reaches the missing key');
+  assert.deepEqual(source.friends, [999]);
+  assert.equal(draws, 0, 'cleanup stops before event81 selector RNG');
+  assert.equal(source.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+});
+
+test('event81 preserves clearenemy removals before a later missing enemy key', () => {
+  const { state, source, candidate, persons0 } = setup();
+  const deadEnemy = { ...candidate, id: 100, alive: false, tags: [], friends: [], refriends: [], enemies: [] };
+  state.disciples.push(deadEnemy);
+  source.enemies = [deadEnemy.id, candidate.id, 999];
+  let draws = 0;
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, () => {
+    draws += 1;
+    return 0.1;
+  });
+
+  assert.equal(result.status, 'unknown-event81-enemy-cleanup');
+  assert.equal(result.reason, 'referenced-person-missing');
+  assert.equal(result.personId, 999);
+  assert.deepEqual(result.cleanup, { enemiesRemoved: 1, refriendsRemoved: 0, friendsRemoved: 0 });
+  assert.deepEqual(source.enemies, [candidate.id, 999],
+    'clearenemy removes the dead entry before the later Dictionary lookup');
+  assert.equal(draws, 0, 'cleanup stops before event81 selector RNG');
+  assert.equal(source.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+});
+
+test('event81 preserves earlier cleanup before a complete-dictionary missing-key exception', () => {
+  const { state, source, candidate, persons0 } = setup();
+  state.disciples.forEach((person, index) => { person.id = index; });
+  for (const person of state.disciples) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+    });
+  }
+  const deadEnemy = { ...candidate, id: state.disciples.length, alive: false, tags: [], friends: [], refriends: [], enemies: [] };
+  state.disciples.push(deadEnemy);
+  source.enemies = [deadEnemy.id];
+  source.friends = [999];
+  const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    peopleImported: importedPersonIdsInOrder.length,
+    peopleAfterNativeLoadRepair: importedPersonIdsInOrder.length,
+    peopleLoadRepairApplied: 0,
+    peopleRejected: 0,
+    nativeLoadRepairPlan: { status: 'not-required' },
+    nativePostLoadCreatedPersonIds: [],
+    persons0OrderProvenance: {
+      status: 'proven',
+      build: '1.368/4',
+      reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+      importedPersonIdsInOrder,
+    },
+  };
+  let draws = 0;
+
+  assert.throws(() => advanceNativeEvent81Proposal(state, source, persons0, () => {
+    draws += 1;
+    return 0.1;
+  }), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+
+  assert.deepEqual(source.enemies, [], 'the earlier clearenemy effects remain applied');
+  assert.deepEqual(source.friends, [999]);
+  assert.equal(draws, 0, 'Dictionary.get_Item throws before event81 selector RNG');
+  assert.equal(source.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
 });
 
 test('event81 rejects invalid raw RNG samples instead of coercing or clamping them', () => {

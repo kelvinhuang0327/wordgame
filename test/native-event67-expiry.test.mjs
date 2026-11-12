@@ -199,3 +199,23 @@ test('event 67 expiry fails closed without mutating when the first friend record
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
   assert.equal(isValidGameSave(state), true);
 });
+
+test('event 67 preserves clearfriends removals before a later missing friend key', () => {
+  const { state, actor, candidate } = event67Fixture({ candidateSex: 3 });
+  actor.friends = [candidate.id, 0x7ffffffe];
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.deepEqual(actor.friends, [0x7ffffffe],
+    'clearfriends removes the known same-sex entry before resolving the later ID');
+  assert.ok(result.nativeGuestUnresolvedEventExpirations.some((expiry) => (
+    expiry.eventNum === 67
+      && expiry.status === 'expiry-effect-unresolved'
+      && expiry.reason === 'event67-clearfriends-inputs-unknown'
+      && expiry.relationshipCleanup.status === 'partial-known-prefix'
+      && expiry.relationshipCleanup.friendsRemoved === 1
+      && expiry.missingPersonId === 0x7ffffffe
+  )));
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
+  assert.equal(isValidGameSave(state), true);
+});
