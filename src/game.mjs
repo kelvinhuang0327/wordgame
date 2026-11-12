@@ -1240,6 +1240,14 @@ function ensureNativeWorkRosterCounts(game) {
 export function getNativeWorkRosterSlotCount(game, jobId, targetIndex = 0) {
   if (!WORKFORCE_JOB_IDS.includes(jobId) || !Number.isInteger(targetIndex)
     || targetIndex < 0 || targetIndex > 9) return 0;
+  const workType = NATIVE_WORK_TYPE_BY_JOB[jobId];
+  const nativeInts = game?.nativeSaveMaps?.ints;
+  if (isRecord(nativeInts) && workType) {
+    const key = `work${workType}tar${targetIndex}lv`;
+    const savedCount = Object.hasOwn(nativeInts, key) ? nativeInts[key] : 0;
+    return Number.isInteger(savedCount) && savedCount >= 0 && savedCount <= NATIVE_WORK_MEMBER_SLOT_LIMIT
+      ? savedCount : 0;
+  }
   const count = game?.nativeWorkRosterCounts?.[jobId]?.[String(targetIndex)];
   return Number.isInteger(count) && count >= 0 && count <= NATIVE_WORK_MEMBER_SLOT_LIMIT ? count : 0;
 }
@@ -21615,16 +21623,57 @@ export function calculateNativeWorkTeamRate(game, jobId, targetIndex = 0) {
   if (!workType || !requirement || !Number.isInteger(targetIndex) || targetIndex < 0 || targetIndex > 9
     || !Array.isArray(game?.disciples)) return null;
 
-  const manager = getWorkManager(game, jobId, targetIndex);
-  const peakMaster = getPeakMaster(game, workType);
-  const memberSlotCount = getNativeWorkRosterSlotCount(game, jobId, targetIndex);
+  const nativeInts = game?.nativeSaveMaps?.ints;
+  const hasNativeIntMap = isRecord(nativeInts);
+  let manager = hasNativeIntMap ? null : getWorkManager(game, jobId, targetIndex);
+  if (hasNativeIntMap) {
+    const managerKey = `work${workType}tar${targetIndex}boss`;
+    const managerId = Object.hasOwn(nativeInts, managerKey) ? nativeInts[managerKey] : 0;
+    if (!Number.isSafeInteger(managerId) || managerId < -1 || managerId > 0x7fffffff) return null;
+    if (managerId !== -1) {
+      manager = game.disciples.find((candidate) => candidate?.id === managerId) ?? null;
+      if (!manager) return null;
+    }
+  }
+  let peakMaster = hasNativeIntMap ? null : getPeakMaster(game, workType);
+  if (hasNativeIntMap) {
+    const baseBossKey = `work${workType}boss`;
+    if (Object.hasOwn(nativeInts, baseBossKey)) {
+      const baseBossId = nativeInts[baseBossKey];
+      if (!Number.isSafeInteger(baseBossId) || baseBossId < -1 || baseBossId > 0x7fffffff) return null;
+      if (baseBossId !== -1) {
+        peakMaster = game.disciples.find((candidate) => candidate?.id === baseBossId) ?? null;
+        if (!peakMaster) return null;
+      }
+    }
+  }
+  const memberBoundKey = `work${workType}tar${targetIndex}lv`;
+  const memberSlotCount = hasNativeIntMap
+    ? (Object.hasOwn(nativeInts, memberBoundKey) ? nativeInts[memberBoundKey] : 0)
+    : getNativeWorkRosterSlotCount(game, jobId, targetIndex);
+  if (!Number.isSafeInteger(memberSlotCount) || memberSlotCount < 0 || memberSlotCount > NATIVE_WORK_MEMBER_SLOT_LIMIT) {
+    return null;
+  }
   const memberSlots = Array.from({ length: memberSlotCount }, (_, slotIndex) => {
+    if (hasNativeIntMap) {
+      const memberKey = `work${workType}tar${targetIndex}p${slotIndex}`;
+      // retarspeed reads each saved p slot through mydicint.get_Item; an
+      // absent key is therefore native person ID 0, not an inferred _job slot.
+      const personId = Object.hasOwn(nativeInts, memberKey) ? nativeInts[memberKey] : 0;
+      if (!Number.isSafeInteger(personId) || personId < -1 || personId > 0x7fffffff) {
+        return { slotIndex, personId: null, person: null, unresolvedMapValue: true };
+      }
+      if (personId === -1) return { slotIndex, personId: null, person: null };
+      const person = game.disciples.find((candidate) => candidate?.id === personId) ?? null;
+      return { slotIndex, personId: person?.id ?? null, person };
+    }
     const code = encodeNativeWorkRoleCode(workType, targetIndex, slotIndex);
     const person = game.disciples.find((candidate) => candidate.alive && !candidate.leave
       && candidate.job === jobId && candidate.nativeJob === code
       && getNativeJobRole(candidate.nativeJob)?.id === requirement.workerRoleFamily) ?? null;
-    return { slotIndex, person };
+    return { slotIndex, personId: person?.id ?? null, person };
   });
+  if (memberSlots.some(({ unresolvedMapValue }) => unresolvedMapValue === true)) return null;
   const roleContributors = [
     ...(manager ? [{ person: manager, nativeSlotIndex: null }] : []),
     ...memberSlots.filter(({ person }) => person).map(({ slotIndex, person }) => ({
@@ -21646,7 +21695,7 @@ export function calculateNativeWorkTeamRate(game, jobId, targetIndex = 0) {
     workType,
     targetIndex,
     memberSlotCount,
-    memberSlots: memberSlots.map(({ slotIndex, person }) => ({ slotIndex, personId: person?.id ?? null })),
+    memberSlots: memberSlots.map(({ slotIndex, personId }) => ({ slotIndex, personId })),
     basePersonId: peakMaster?.id ?? null,
     targetBossPersonId: manager?.id ?? null,
     baseRate: aggregate.baseRate,
@@ -21660,7 +21709,7 @@ export function calculateNativeWorkTeamRate(game, jobId, targetIndex = 0) {
       estimated: contributorResults[index].estimated,
     })),
     estimated: Boolean(baseResult?.estimated || contributorResults.some((result) => result.estimated)),
-    roleSelectionComplete: Number.isSafeInteger(game?.nativeSaveMaps?.ints?.[`work${workType}tar${targetIndex}lv`]),
+    roleSelectionComplete: hasNativeIntMap,
     settlementLinked: true,
   };
 }

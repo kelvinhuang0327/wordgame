@@ -3195,7 +3195,10 @@ test('native retarspeed uses imported _work values and flashworknum stores the p
   assistant.job = 'alchemy';
   assistant.nativeJob = 500;
   state.nativeWorkRosterCounts.alchemy['0'] = 1;
-  state.nativeSaveMaps = { ints: { work51lv: 1, work5tar0lv: 1 } };
+  state.nativeSaveMaps = { ints: {
+    work51lv: 1, work5boss: peakMaster.id, work5tar0boss: manager.id,
+    work5tar0lv: 1, work5tar0p0: assistant.id,
+  } };
   state.nativeFloats = {};
   for (const [person, value] of [[manager, 120.9], [assistant, 95.8], [peakMaster, 111.9]]) {
     person.nativeWork = Array(8).fill(0);
@@ -3209,6 +3212,165 @@ test('native retarspeed uses imported _work values and flashworknum stores the p
   assert.equal(rate.estimated, false, 'imported _work vectors provide the native values');
   assert.equal(rate.roleSelectionComplete, true, 'the native per-slot lv key establishes the loop bound');
   assert.equal(state.nativeFloats.work5tar0speed, Math.fround(1.26));
+});
+
+test('native retarspeed uses imported p-slot IDs instead of rebuilding them from current role codes', () => {
+  const state = game();
+  const [roleCodedMember, mappedMember] = state.disciples;
+  for (const person of state.disciples) {
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  }
+  roleCodedMember.job = 'herbs';
+  roleCodedMember.nativeJob = 300;
+  roleCodedMember.nativeWork[3] = 180;
+  mappedMember.nativeWork[3] = 125;
+  state.nativeWorkRosterCounts.herbs['0'] = 1;
+  state.nativeSaveMaps = { ints: {
+    work31lv: 0,
+    work3tar0boss: -1,
+    work3tar0lv: 1,
+    work3tar0p0: mappedMember.id,
+  } };
+
+  const rate = calculateNativeWorkTeamRate(state, 'herbs', 0);
+
+  assert.deepEqual(rate.memberSlots, [{ slotIndex: 0, personId: mappedMember.id }]);
+  assert.deepEqual(rate.contributors.map(({ personId }) => personId), [mappedMember.id]);
+  assert.equal(rate.rate, 125,
+    'retarspeed resolves the imported work3tar0p0 person ID even when that person has a different _job code');
+});
+
+test('native retarspeed resolves the imported base-boss ID and its missing-key default', () => {
+  const state = game();
+  const [roleCodedMaster, mappedMaster] = state.disciples;
+  for (const person of state.disciples) {
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  }
+  roleCodedMaster.job = 'peak-master';
+  roleCodedMaster.nativeJob = 3;
+  roleCodedMaster.nativeWork[3] = 180;
+  mappedMaster.nativeWork[3] = 130;
+  state.nativeSaveMaps = { ints: {
+    work3boss: mappedMaster.id, work3tar0boss: -1, work3tar0lv: 0,
+  } };
+
+  const mapped = calculateNativeWorkTeamRate(state, 'herbs', 0);
+  assert.equal(mapped.basePersonId, mappedMaster.id);
+  assert.equal(mapped.baseRate, 130,
+    'the saved work3boss person ID controls the base _work[3] input even when role codes differ');
+  assert.equal(mapped.rate, 130);
+
+  state.nativeSaveMaps.ints = { work3tar0boss: -1, work3tar0lv: 0 };
+  const missing = calculateNativeWorkTeamRate(state, 'herbs', 0);
+  assert.equal(missing.basePersonId, null);
+  assert.equal(missing.baseRate, 100,
+    'a missing work3boss key takes root.retarspeed’s native base value of 100');
+});
+
+test('native retarspeed resolves the imported target-boss ID instead of the role-code match', () => {
+  const state = game();
+  const [roleCodedManager, mappedManager] = state.disciples;
+  for (const person of state.disciples) {
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  }
+  roleCodedManager.job = 'herbs';
+  roleCodedManager.nativeJob = 30;
+  roleCodedManager.nativeWork[3] = 180;
+  mappedManager.nativeWork[3] = 125;
+  state.nativeWorkRosterCounts.herbs['0'] = 0;
+  state.nativeSaveMaps = { ints: {
+    work3boss: -1,
+    work3tar0boss: mappedManager.id,
+    work3tar0lv: 0,
+  } };
+
+  const rate = calculateNativeWorkTeamRate(state, 'herbs', 0);
+
+  assert.equal(rate.targetBossPersonId, mappedManager.id);
+  assert.deepEqual(rate.contributors.map(({ personId }) => personId), [mappedManager.id]);
+  assert.equal(rate.rate, 125,
+    'the saved work3tar0boss person ID controls the target manager input when role codes disagree');
+});
+
+test('native retarspeed treats a missing imported target-boss key as the native zero ID', () => {
+  const state = game();
+  state.disciples.forEach((person, index) => {
+    person.id = index;
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  });
+  const personZero = state.disciples[0];
+  personZero.nativeWork[3] = 145;
+  state.nativeSaveMaps = { ints: {
+    work3boss: -1,
+    work3tar0lv: 0,
+  } };
+
+  const rate = calculateNativeWorkTeamRate(state, 'herbs', 0);
+
+  assert.equal(rate.targetBossPersonId, personZero.id);
+  assert.deepEqual(rate.contributors.map(({ personId }) => personId), [personZero.id]);
+  assert.equal(rate.rate, 145,
+    'mydicint.get_Item supplies zero when work3tar0boss is absent, so native ID 0 is the target manager');
+});
+
+test('native retarspeed treats a missing imported p-slot key as the native zero ID', () => {
+  const state = game();
+  state.disciples.forEach((person, index) => {
+    person.id = index;
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  });
+  const personZero = state.disciples[0];
+  personZero.nativeWork[3] = 115;
+  state.nativeWorkRosterCounts.herbs['0'] = 1;
+  state.nativeSaveMaps = { ints: { work3tar0boss: -1, work3tar0lv: 1 } };
+
+  const rate = calculateNativeWorkTeamRate(state, 'herbs', 0);
+
+  assert.deepEqual(rate.memberSlots, [{ slotIndex: 0, personId: personZero.id }]);
+  assert.deepEqual(rate.contributors.map(({ personId }) => personId), [personZero.id]);
+  assert.equal(rate.rate, 115);
+});
+
+test('native retarspeed uses the saved zero default when the imported lv bound is absent', () => {
+  const state = game();
+  const roleCodedMember = state.disciples[0];
+  for (const person of state.disciples) {
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+    person.nativeWork = Array(8).fill(100);
+    person.nativeWorkProjectionStatus = 'saved-native-work';
+  }
+  roleCodedMember.job = 'herbs';
+  roleCodedMember.nativeJob = 300;
+  roleCodedMember.nativeWork[3] = 160;
+  state.nativeWorkRosterCounts.herbs['0'] = 1;
+  state.nativeSaveMaps = { ints: { work3tar0boss: -1 } };
+
+  assert.equal(getNativeWorkRosterSlotCount(state, 'herbs', 0), 0,
+    'the imported page uses the native zero default instead of an _job-derived slot count');
+  const rate = calculateNativeWorkTeamRate(state, 'herbs', 0);
+
+  assert.equal(rate.memberSlotCount, 0);
+  assert.deepEqual(rate.memberSlots, []);
+  assert.deepEqual(rate.contributors, []);
+  assert.equal(rate.rate, 100,
+    'mydicint.get_Item returns zero when work3tar0lv is missing, so inferred _job codes do not extend the loop');
+  assert.equal(rate.roleSelectionComplete, true);
 });
 
 test('native death gates use the post-breakthrough realm and layer, including special realm eight', () => {
