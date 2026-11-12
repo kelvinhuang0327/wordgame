@@ -8796,6 +8796,34 @@ test('native W3-W6 assignments mirror member IDs and role changes leave indexed 
     'releasing a previously assigned target member clears that raw slot');
 });
 
+test('native W3-W6 assignments append at saved lv when imported p slots disagree with job codes', () => {
+  const state = game();
+  const [newMember, savedMember] = state.disciples;
+  for (const person of state.disciples) {
+    person.job = 'cultivate';
+    person.nativeJob = 0;
+  }
+  newMember.nativeJob = 1;
+  state.nativeWorkRosterCounts.herbs['0'] = 0;
+  state.nativeSaveMaps = { ints: {
+    work3boss: -1,
+    work3tar0boss: -1,
+    work3tar0lv: 1,
+    work3tar0p0: savedMember.id,
+  } };
+
+  assert.equal(getNativeWorkRosterSlotCount(state, 'herbs', 0), 1,
+    'the imported lv bound is authoritative even though no current role code projects p0');
+  assert.equal(assignJob(state, newMember.id, 'herbs', 0), true);
+  assert.equal(newMember.nativeJob, 301,
+    'the next native job code uses the saved slot index one');
+  assert.equal(state.nativeSaveMaps.ints.work3tar0lv, 2);
+  assert.equal(state.nativeSaveMaps.ints.work3tar0p0, savedMember.id,
+    'assigning a new member preserves the existing saved p0 person ID');
+  assert.equal(state.nativeSaveMaps.ints.work3tar0p1, newMember.id);
+  assert.equal(state.nativeWorkRosterCounts.herbs['0'], 2);
+});
+
 test('native member roster appends after holes and retarspeed preview visits only p0 through p(lv-1)', () => {
   const state = game();
   const newMember = state.disciples[0];
@@ -9438,6 +9466,13 @@ test('native housecost and main-peak upgrade match the funded root callback', ()
   assert.equal(freshPreview.level, 0);
   assert.equal(freshPreview.balance, 0);
   assert.equal(freshPreview.canUpgrade, false);
+  assert.equal(Object.hasOwn(fresh.nativeSaveMaps.ints, 'work0lv'), false,
+    'root.startgame leaves the key absent instead of serializing an explicit zero');
+  fresh.nativeFloats.money = 70;
+  fresh.nativeSaveMaps.floats.money = 70;
+  assert.equal(gameApi.upgradeNativeMainPeak(fresh).ok, true);
+  assert.equal(fresh.nativeSaveMaps.ints.work0lv, 1,
+    'the funded upgrade setter materializes the key after fresh startup');
   assert.equal(gameApi.getNativeMainPeakUpgrade(game()).known, false,
     'prototype-only games do not invent native upgrade balances');
 });

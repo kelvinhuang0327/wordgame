@@ -1256,9 +1256,19 @@ function appendNativeWorkMemberSlot(game, jobId, targetIndex) {
   if (!WORKFORCE_JOB_IDS.includes(jobId) || !Number.isInteger(targetIndex)
     || targetIndex < 0 || targetIndex > 9) return null;
   const counts = ensureNativeWorkRosterCounts(game);
-  const slotIndex = counts[jobId][String(targetIndex)];
+  const workType = NATIVE_WORK_TYPE_BY_JOB[jobId];
+  const nativeInts = game?.nativeSaveMaps?.ints;
+  let slotIndex = counts[jobId][String(targetIndex)];
+  if (isRecord(nativeInts) && workType) {
+    const countKey = `work${workType}tar${targetIndex}lv`;
+    const savedCount = Object.hasOwn(nativeInts, countKey) ? nativeInts[countKey] : 0;
+    if (!Number.isSafeInteger(savedCount) || savedCount < 0 || savedCount > NATIVE_WORK_MEMBER_SLOT_LIMIT) {
+      return null;
+    }
+    slotIndex = savedCount;
+  }
   if (slotIndex >= NATIVE_WORK_MEMBER_SLOT_LIMIT) return null;
-  const code = encodeNativeWorkRoleCode(NATIVE_WORK_TYPE_BY_JOB[jobId], targetIndex, slotIndex);
+  const code = encodeNativeWorkRoleCode(workType, targetIndex, slotIndex);
   if (code === null || game.disciples.some((person) => person.nativeJob === code)) return null;
   return { code, slotIndex };
 }

@@ -555,7 +555,6 @@ export const NATIVE_STATIC_FIELD_CANDIDATES = Object.freeze({
 // peoples remains absent: mydicint.get_Item returns zero until the first
 // root.ctoday update writes the aggregate key.
 export const NATIVE_FRESH_START_INT_DEFAULTS = Object.freeze({
-  work0lv: 0,
   writer: -1,
   work2boss: -1,
   work3boss: -1,
