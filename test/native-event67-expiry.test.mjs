@@ -25,6 +25,14 @@ function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 
       nativeRelationshipsKnown: true,
       nativePartnerKnown: true,
       nativePartner0Known: true,
+      nativePar0Known: true,
+      nativeEnemy0Known: true,
+      nativeMasterKnown: true,
+      nativeFatherKnown: true,
+      nativeMotherKnown: true,
+      nativeChildrenKnown: true,
+      nativeApprenticesKnown: true,
+      nativeFriendsKnown: true,
       partnerId: null,
       partner0: -1,
       masterId: -1,
@@ -143,11 +151,11 @@ test('event 67 preserves relationship effects before invalid master RNG and leav
 
   const result = advanceSeason(state, () => {
     draws += 1;
-    return draws === 53 ? null : 0.99;
+    return draws === 32 ? null : 0.99;
   });
   const [expiry] = result.nativeGuestEvent67Resolutions;
 
-  assert.equal(draws, 53, 'the invalid value reaches the leavec master-probability draw');
+  assert.equal(draws, 32, 'the invalid value reaches the leavec master-probability draw');
   assert.equal(candidate.alive, false, 'event-67 departure state written before leavec remains applied');
   assert.equal(partner.feel, -10, 'the relation visited before the invalid master draw remains applied');
   assert.equal(master.feel, 0, 'null is not coerced into a low sample that applies the master penalty');

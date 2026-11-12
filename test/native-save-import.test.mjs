@@ -560,6 +560,8 @@ test('sparse native load repair recreates missing people with the pinned partial
     'json-string', 'json-string', 'json-string',
   ]);
   const repairCandidate = archiveProjection.archive.livepersons_n_value.records.find(({ id }) => id === 1);
+  assert.equal(Object.keys(repairCandidate).length, 64,
+    'the mapped import-to-archive fixture emits a value for every observed live-person row field');
   assert.deepEqual({
     type1: repairCandidate.type1,
     _onstar: repairCandidate._onstar,
@@ -657,10 +659,81 @@ test('sparse native load repair binds saved target faces after rekey and lets la
   assert.equal(Object.hasOwn(repaired.nativeOrphanPersonFaceVectors, '1'), false,
     'a source face moved from the orphan cache once the target person exists');
   assert.deepEqual(repaired.nativeOrphanPersonFaceVectors['3'], creatorIdFace,
-    'a later imported face row overrides the earlier temporary creator cache at the same key');
+    'the later /persons_face load replaces the earlier temporary creator cache at the same key');
+  assert.deepEqual(decoded.tables.persons_face.records.at(-1), { re: creatorIdFace },
+    'the original decoded persons_face table remains unchanged while the runtime cache is overwritten');
   assert.equal(repaired.nativeImportMetadata.nativeAppearanceVectorsImported, 1,
     'the imported target vector is counted; source fixture face IDs 11 and 12 are outside this sparse roster');
   assert.equal(isValidGameSave(repaired), true);
+});
+
+test('sparse repair carries a temporary creator face into a later hole only when no saved face row replaces it', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].id = 0;
+  decoded.tables.livepersons_n_value.records[1].id = 4;
+  const targetFaces = [1, 2, 3].map((id) => generateNativePersonAppearance(3, id, (minimum) => minimum));
+  decoded.tables.persons_face.records.push(...targetFaces.map((re) => ({ re })));
+  const sourceFaces = structuredClone(decoded.tables.persons_face.records);
+
+  const imported = convertNativeSaveToGame(decoded);
+  assert.deepEqual(imported.report.nativeLoadRepairPlan.missingTargetIds, [1, 2, 3]);
+  assert.deepEqual(imported.report.nativeLoadRepairPlan.creatorIdsInOrder, [2, 3, 5]);
+  const result = applyNativeLoadRepairs(
+    imported.game,
+    createNativeUnityRandom([11111103, 68888889, 29999997, 88888887]).clone(),
+  );
+  assert.equal(result.status, 'applied-partial');
+
+  for (const id of [1, 2, 3]) {
+    assert.deepEqual(result.game.disciples.find(({ id: personId }) => personId === id).nativeAppearance,
+      targetFaces[id - 1], `the later persons_face row for repaired ID ${id} wins`);
+  }
+  assert.equal(Object.hasOwn(result.game.nativeOrphanPersonFaceVectors, '2'), false,
+    'creator ID 2 first occupies target ID 2, then that target face is consumed by the next repair');
+  assert.equal(Object.hasOwn(result.game.nativeOrphanPersonFaceVectors, '3'), false,
+    'creator ID 3 first occupies target ID 3, then that target face is consumed by the next repair');
+  assert.deepEqual(decoded.tables.persons_face.records, sourceFaces,
+    'sparse repair does not mutate the serialized source rows');
+  assert.equal(isValidGameSave(result.game), true);
+});
+
+test('sparse repair reuses a prior temporary creator face when a later hole has no saved face row', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].id = 0;
+  decoded.tables.livepersons_n_value.records[1].id = 4;
+  const sourceFaces = structuredClone(decoded.tables.persons_face.records);
+  const imported = convertNativeSaveToGame(decoded);
+  assert.deepEqual(imported.report.nativeLoadRepairPlan.creatorIdsInOrder, [2, 3, 5]);
+
+  const result = applyNativeLoadRepairs(
+    imported.game,
+    createNativeUnityRandom([11111103, 68888889, 29999997, 88888887]).clone(),
+  );
+  assert.equal(result.status, 'applied-partial');
+
+  const targetOne = result.game.disciples.find(({ id }) => id === 1);
+  const targetTwo = result.game.disciples.find(({ id }) => id === 2);
+  const targetThree = result.game.disciples.find(({ id }) => id === 3);
+  assert.equal(targetOne.nativeAppearance, undefined,
+    'target 1 remains a true face-key miss when no earlier creator populated key 1');
+  assert.deepEqual(targetTwo.nativeAppearance, targetOne.nativeLoadRepairGeneratedAppearance,
+    'temporary creator ID 2 remains cached and is found when target 2 is processed');
+  assert.deepEqual(targetThree.nativeAppearance, targetTwo.nativeLoadRepairGeneratedAppearance,
+    'temporary creator ID 3 remains cached and is found when target 3 is processed');
+  assert.deepEqual(result.game.nativeFaceSaveQueue.map(({ personId, serializedJson, vector }) => ({
+    personId,
+    serializedJson,
+    vector: vector ? vector[0] : undefined,
+  })), [
+    { personId: 0, serializedJson: '', vector: undefined },
+    { personId: 4, serializedJson: '', vector: undefined },
+    { personId: 1, serializedJson: '', vector: undefined },
+    { personId: 2, serializedJson: undefined, vector: 2 },
+    { personId: 3, serializedJson: undefined, vector: 3 },
+  ], 'the ordered savenewface queue distinguishes a true miss from a prior creator-key hit');
+  assert.deepEqual(decoded.tables.persons_face.records, sourceFaces,
+    'cache reuse does not mutate the original persons_face rows');
+  assert.equal(isValidGameSave(result.game), true);
 });
 
 test('sparse repair target face survives archive projection and local directory round-trip', () => {

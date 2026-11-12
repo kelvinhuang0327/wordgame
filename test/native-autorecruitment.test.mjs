@@ -43,14 +43,23 @@ function eligibleRouteState() {
   return { game, caller, target, persons0: [...game.disciples] };
 }
 
-function nativeCreationRng(highBranchRoll = null, invalidDraw = null, invalidSample = '0.5') {
+function nativeCreationRng(
+  highBranchRoll = null,
+  invalidDraw = null,
+  invalidSample = '0.5',
+  growthPrelude = false,
+  onDraw = null,
+) {
   let draw = 0;
   let drawingRange = false;
   const rng = () => {
     draw += 1;
+    onDraw?.(draw);
     if (draw === invalidDraw) return invalidSample;
     if (drawingRange) return Math.fround(0.999999);
-    return draw === 55 && highBranchRoll !== null ? highBranchRoll : 0;
+    if (growthPrelude && draw <= 2) return 0.99;
+    const recruitmentGateDraw = growthPrelude ? 57 : 55;
+    return draw === recruitmentGateDraw && highBranchRoll !== null ? highBranchRoll : 0;
   };
   rng.rangeFloat = (min, max) => {
     drawingRange = true;
@@ -312,11 +321,13 @@ test('advanceSeason runs each person cday before adday and keeps a fixed persons
     if (Array.isArray(person.nativeAppearance)) person.nativeAppearance[0] = index;
   }
   game.nextDiscipleId = game.disciples.length;
+  game.equipment = [];
   if (nativeIdByLocalId.has(game.sectMasterId)) {
     game.sectMasterId = nativeIdByLocalId.get(game.sectMasterId);
   }
   game.nativeImportMetadata = {
     sourceBuild: '1.368',
+    equipmentCollectionKnown: true,
     persons0OrderProvenance: {
       status: 'proven',
       build: '1.368/4',
@@ -331,7 +342,15 @@ test('advanceSeason runs each person cday before adday and keeps a fixed persons
   target.nativeLinggenFlags = Array(8).fill(false);
   target.nativeLinggenWork = Array(8).fill(0);
 
-  const result = advanceSeason(game, nativeCreationRng());
+  const result = advanceSeason(game, nativeCreationRng(null, null, '0.5', true, (draw) => {
+    // Inject the imported counter only at person.adday's event-branch draw,
+    // after both root.createquip calls have created their items. An incomplete
+    // native map earlier in the pass intentionally stops other mapped routes.
+    if (draw === 57) {
+      game.nativeSaveMaps = { ints: { freeequip: 0 } };
+      game.nativeImportMetadata.equipmentCollectionKnown = true;
+    }
+  }));
   const creation = result.nativeAutoRecruitmentCreations.find(({ callerId }) => callerId === caller.id);
   const created = game.disciples.find(({ id }) => id === creation?.personId);
   assert.ok(creation, 'the scripted trigger enters the mapped adday creator route');
@@ -350,6 +369,8 @@ test('advanceSeason runs each person cday before adday and keeps a fixed persons
   const generatedEquipment = game.equipment.filter((item) => created.nativeAutoRecruitmentEquipmentIds.includes(item.id));
   assert.equal(generatedEquipment.length, 2, 'both reached root.createquip calls create persistent records');
   assert.ok(generatedEquipment.every((item) => item.categoryId === 0));
+  assert.equal(game.nativeSaveMaps.ints.freeequip, 2,
+    'root.ctoday recounts the two undamaged creator items after same-xun adday creation');
   assert.equal(created.equipmentIds[0], generatedEquipment.at(-1).id, 'the later same-category setequip call overwrites only the slot');
   assert.equal(created.equipmentIds.filter((id) => id !== null).length, 1);
   assert.ok(game.nativeImportMetadata.nativePostLoadCreatedPersonIds.includes(created.id),

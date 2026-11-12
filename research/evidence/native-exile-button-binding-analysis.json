@@ -257,6 +257,20 @@
       }
     }
   },
+  "confirmation_countdown": {
+    "status": "STATIC_ROUTE_DIFFERENCE_VERIFIED",
+    "exile_confirmation_path": "root.showinfo callback -> root.showask -> Yes/No listeners; the complete hash-pinned root.showask body contains no root.autoselect call or StartCoroutine call.",
+    "countdown_prompt_path": "root.showaskwhitname -> root.autoselect -> StartCoroutine; the matching 60-second/immediate mode behavior is pinned by native-autoselect-analysis.json.",
+    "exile_countdown": "NOT_STARTED_BY_ROOT_SHOWASK",
+    "autoselect_mode_changes_exile_prompt": false,
+    "showask_native_call_target": "0xb92b70",
+    "showaskwhitname_autoselect_call": {
+      "site": "0xbd63d8",
+      "target": "0xbdcbec"
+    },
+    "showaskwhitname_startcoroutine_call": "0x00BD63E8",
+    "runtime_limit": "This resolves the native call-path behavior statically; it does not claim a live original-app exile prompt was triggered or visually compared."
+  },
   "year_capture": {
     "status": "DERIVED_PRE_REFRESH_CACHE_CAPTURE",
     "value_source": "The current root.ints['year'] cache at the root.exile call; the UnityEvent confirmation callback runs in EventSystem.Update before the WaitForSeconds coroutine continuation that invokes mainloop0/showlrect0/redate.",

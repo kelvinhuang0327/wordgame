@@ -26,6 +26,8 @@ function preparePair() {
       leave: false,
       onevent: false,
       nativeJob: 0,
+      linggenId: 0,
+      exp: 0,
       nativeLevelL: 0,
       nativeLevelS: 0,
       sexCode: 3,
@@ -33,6 +35,15 @@ function preparePair() {
       nativeTagsKnown: true,
       nativeRelationshipsKnown: true,
       nativePartnerKnown: true,
+      nativePartner0Known: true,
+      nativePar0Known: true,
+      nativeEnemy0Known: true,
+      nativeMasterKnown: true,
+      nativeFatherKnown: true,
+      nativeMotherKnown: true,
+      nativeChildrenKnown: true,
+      nativeApprenticesKnown: true,
+      nativeFriendsKnown: true,
       nativeEnemyListKnown: true,
       par0: -1,
       partner0: -1,
@@ -53,7 +64,7 @@ function preparePair() {
     sexCode: 4,
     age: 41,
     nativeLvupsrate: 46.25,
-    nativeImportedRecord: { id: source.id, _lvupsrate: 46.25, tags: [] },
+    nativeImportedRecord: { id: source.id, _lvupsrate: 46.25, tags: [], apprentices: [] },
     partner0: partner.id,
     partnerId: partner.id,
   });
@@ -169,7 +180,8 @@ test('event 91 tags by sex, forces lvup rate to 100, then follows the native par
   });
   assert.deepEqual(source.enemies, [], 'relasetenemy does not fabricate a reciprocal enemy relationship');
   assert.deepEqual(partner.enemies, []);
-  assert.equal(rng.drawCount(), 4);
+  assert.equal(rng.drawCount(), 3,
+    'the accepted native lvup path skips its rejection-only death-risk sample');
 });
 
 test('relasetenemy removes the killer from the dead partner’s live relatives in native traversal order', () => {
@@ -264,10 +276,12 @@ test('event 92 begins at the strict 0.3 boundary, skips lvup, and calls dead(-1)
 test('advanceSeason interleaves a source adday before the next person cday', () => {
   const { game, source, partner } = preparePair();
   game.disciples = [source, partner];
+  source.nativeJob = 30;
   let drawCount = 0;
+  const rolls = [0.99, 0.99, 0.99, 0.3, 0.3];
   const rng = () => {
     drawCount += 1;
-    return Math.fround(0.3);
+    return Math.fround(rolls.shift() ?? 0.3);
   };
 
   const result = advanceSeason(game, rng);
@@ -335,6 +349,7 @@ test('native job, tag, live, and relative-level gates miss without drawing RNG',
 test('advanceSeason wires the eligible partner event after the mapped proposal-event pass', () => {
   const { game, source, partner } = preparePair();
   game.disciples = [source, partner];
+  source.nativeJob = 30;
 
   const result = advanceSeason(game, () => 0.99);
 

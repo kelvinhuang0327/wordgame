@@ -48,6 +48,10 @@ function noPartnerEventFixture({ trigger = true, sexCode = 1 } = {}) {
   };
 }
 
+function nativeFace(person, sexCode = person.sexCode) {
+  return [person.id, sexCode, ...Array(20).fill(0)];
+}
+
 test('native no-partner event 121 applies its feel and history effects before any RNG draw', () => {
   const { game, source, apprentice } = noPartnerEventFixture();
   const result = createNativeAddayPet(game, source, () => {
@@ -98,8 +102,42 @@ test('no-partner route stops before the guest when the pet-gate flag input is un
   source.partnerId = -1;
   source.nativePartnerKnown = true;
   source.nativeRelationshipsKnown = true;
-  source.apprenticeIds = [];
-  source.friends = [];
+  Object.assign(source, {
+    nativePartner0Known: true,
+    nativePar0Known: true,
+    nativeEnemy0Known: true,
+    nativeMasterKnown: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeChildrenKnown: true,
+    nativeApprenticesKnown: true,
+    nativeFriendsKnown: true,
+    nativeEnemyListKnown: true,
+    nativeLevelL: 2,
+    nativeJob: 1,
+    linggenId: 0,
+    sexCode: 3,
+    tags: [],
+    nativeTagsKnown: true,
+    nativeFlags: undefined,
+    partner0: -1,
+    par0: -1,
+    masterId: -1,
+    fatherId: -1,
+    motherId: -1,
+    enemy0: -1,
+    friends: [],
+    refriends: [],
+    enemies: [],
+    childrenIds: [],
+    apprenticeIds: [],
+  });
+  source.nativeAppearance = nativeFace(source, 3);
+  for (const person of game.disciples) {
+    if (person.id !== source.id && [3, 4].includes(person.sexCode)) {
+      person.nativeAppearance = nativeFace(person);
+    }
+  }
 
   const result = advanceSeason(game, () => 0.99);
 
@@ -125,6 +163,16 @@ test('advanceSeason applies event 121 and returns before the per-person adday re
   Object.assign(source, {
     nativeRelationshipsKnown: true,
     nativePartnerKnown: true,
+    nativePartner0Known: true,
+    nativePar0Known: true,
+    nativeEnemy0Known: true,
+    nativeMasterKnown: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeChildrenKnown: true,
+    nativeApprenticesKnown: true,
+    nativeFriendsKnown: true,
+    nativeEnemyListKnown: true,
     partnerId: -1,
     partner0: -1,
     feel: 50,
@@ -134,15 +182,28 @@ test('advanceSeason applies event 121 and returns before the per-person adday re
     enemies: [],
     childrenIds: [],
     tags: [],
+    nativeTagsKnown: true,
+    nativeLevelL: 2,
+    nativeJob: 1,
+    linggenId: 0,
+    sexCode: 3,
+    par0: -1,
+    masterId: -1,
+    fatherId: -1,
+    motherId: -1,
+    enemy0: -1,
     exp: 17,
     nativeHistoryEvents: [],
   });
+  source.nativeAppearance = nativeFace(source, 3);
+  apprentice.nativeAppearance = nativeFace(apprentice, 3);
   const expBefore = source.exp;
 
   const result = advanceSeason(state, () => 0.99);
 
   assert.equal(source.feel, 40);
-  assert.equal(source.exp, expBefore, 'event 121 returns before the later per-person adday callbacks');
+  assert.ok(source.exp > expBefore,
+    'cday experience applies before event 121 returns from the later adday callbacks');
   assert.equal(source.nativeHistoryEvents.some(({ eventId }) => eventId === 121), true);
   assert.equal(result.nativeAddayNoPartnerEvents.some(({ personId }) => personId === source.id), true);
   assert.equal(result.nativeGuestCreations.some(({ sourcePersonId }) => sourcePersonId === source.id), false);

@@ -263,8 +263,14 @@ def main() -> None:
         raise ValueError("ctoday freeequip five-category undamaged-item counter changed")
     if (ctoday.get(0x00BCDCE8) != "BL 0xBD1224"
             or ctoday.get(0x00BCDCF0) != "BL 0xBD2298"
+            or ctoday.get(0x00BCEBC4) != "BL 0xB41070"
+            or ctoday.get(0x00BCEBD0) != "BL 0xB0CDA8"
+            or ctoday.get(0x00BCEDE4) != "BL 0xB41070"
+            or ctoday.get(0x00BCEE24) != "BL 0xB0CDA8"
+            or not (0x00BCDCF0 < 0x00BCEBC4 < 0x00BCEBD0 < 0x00BCFAC8
+                    and 0x00BCDCF0 < 0x00BCEDE4 < 0x00BCEE24 < 0x00BCFAC8)
             or not (0x00BCDCE8 < 0x00BCFCE0 < 0x00BCFD90)):
-        raise ValueError("ctoday ccrect0/ccrect1 and later freeequip recount anchors changed")
+        raise ValueError("ctoday ccrect0/ccrect1, person.addday, and later freeequip recount order changed")
     equip_class = equip_class_bytes.decode()
     if not re.search(r"public bool mar; //Field offset: 0x40", equip_class):
         raise ValueError("equip.mar field offset changed")
@@ -442,6 +448,21 @@ def main() -> None:
         "waimen_literal_reference_sites": waimen_reference_sites,
         "championship_entry_literal_reference_sites": championship_entry_reference_sites,
         "freeequip_recount_literal_reference_sites": freeequip_references,
+        "freeequip_refresh_order": {
+            "status": "PASS_HASH_PINNED_CTODAY_CALL_ORDER",
+            "native_order": [
+                "root.ctoday -> root.ccrect0 at 0x00BCDCE8",
+                "root.ctoday -> root.ccrect1 at 0x00BCDCF0",
+                "person.cday call site at 0x00BCEBC4",
+                "person.addday call site at 0x00BCEBD0",
+                "alternate person.cday call site at 0x00BCEDE4",
+                "alternate person.addday call site at 0x00BCEE24",
+                "root.ctoday initializes the five-category freeequip accumulator at 0x00BCFAC8",
+                "root.ctoday writes ints[freeequip] at 0x00BCFD90",
+            ],
+            "interpretation": "The per-xun freeequip recount runs after the ccrect0/ccrect1 work and the person.addday call sites. Undamaged equipment created on a same-xun adday path is therefore visible to the refreshed counter before ctoday returns.",
+            "controlled_original_app_replay": "NOT_PERFORMED",
+        },
         "countdown_tick_path": {
             "single_xun_call_chain": ["root.mainloop0", "root.ctoday", "root.ccrect0"],
             "mainloop0_to_ctoday_calls": 1,
@@ -452,7 +473,7 @@ def main() -> None:
         "limitations": [
             "The countdown decrement is mapped to one call per processed xun; exact original-app phase and displayed suffix semantics have not been compared at runtime.",
             "The challenge entry, dialog accept/cancel callbacks, and state-4 reset call are hash-pinned. Exact coroutine wall-clock timing, opponent/round generation, accepted-challenge outcome, and controlled runtime replay remain unresolved.",
-            "The static freeequip recount and complete-table local projection are mapped; original-app timing/parity relative to same-xun equipment mutations and save/reload remain unvalidated. Candidate generation parity, match schedule, result, prize transfer timing, and recruitment remain incomplete.",
+            "The hash-pinned ctoday call order places freeequip recount after person.adday, including same-xun creator equipment. Controlled original-app replay and save/reload parity remain unvalidated. Candidate generation parity, match schedule, result, prize transfer timing, and recruitment remain incomplete.",
             "No controlled original-app input/output comparison was performed.",
         ],
     }

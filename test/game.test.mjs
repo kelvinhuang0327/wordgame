@@ -115,6 +115,9 @@ function markKnownNoPartner(person) {
   Object.assign(person, {
     nativeRelationshipsKnown: true,
     nativePartnerKnown: true,
+    nativePartner0Known: true,
+    nativePar0Known: true,
+    nativeEnemy0Known: true,
     sexCode: person.sexCode === 3 || person.sexCode === 4
       ? person.sexCode : person.color === 'rose' ? 3 : 4,
     partnerId: null,
@@ -449,6 +452,7 @@ function prepareEvent34KnownScenario() {
       childrenIds: [],
       nativeEnemyListKnown: true,
     });
+    markCompleteNativeRelationships(person);
   }
   Object.assign(source, {
     guest: true,
@@ -1205,6 +1209,8 @@ test('native event 59 selects a known friend, deducts compensation, and writes i
       childrenIds: [],
       apprenticeIds: [],
     });
+    markCompleteNativeRelationships(person);
+    person.fami = person === actor ? 4 : 2;
   }
   actor.friends = [target.id];
   state.resources.stones = 150;
@@ -1398,7 +1404,7 @@ test('advanceSeason exposes event 59 partial post-history RNG outcomes in its re
   actor.friends = [target.id];
   state.resources.stones = 10_000;
   state.nativeFloats = { money: 10_000 };
-  const draws = [0.00001, 0.5, '0.1'];
+  const draws = [0.99, 0.99, 0.00001, 0.5, '0.1'];
 
   const result = advanceSeason(state, () => draws.shift());
 
@@ -1428,7 +1434,7 @@ test('advanceSeason consumes event 59 randomness before the later automatic-recr
   state.nativeFloats = { money: 10_000 };
 
   let drawIndex = 0;
-  const rolls = [0.00001, 0.999, 0.999, 0.999];
+  const rolls = [0.99, 0.99, 0.99, 0.00001, 0.999, 0.999, 0.999];
   const result = advanceSeason(state, () => rolls[drawIndex++] ?? 0.999);
 
   assert.equal(result.nativeGuestEvent59Resolutions.length, 1);
@@ -1449,6 +1455,8 @@ test('native event 59 captures the prior root year cache before the year-boundar
       fatherId: -1, motherId: -1, enemy0: -1,
       friends: [], refriends: [], enemies: [], childrenIds: [], apprenticeIds: [],
     });
+    markCompleteNativeRelationships(person);
+    person.fami = person === actor ? 4 : 2;
   }
   actor.friends = [target.id];
   state.seasonCount = 360;
@@ -1863,7 +1871,8 @@ test('native lvup fails closed when its tianti integer Range draw is unavailable
   const unavailable = run(() => valueOnly.shift());
   assert.equal(unavailable.result.nativeTiantiProgress.status, 'unknown-native-tianti-random-draw');
   assert.equal(unavailable.result.nativeTiantiProgress.reason, 'raw-uint32-source-unavailable');
-  assert.deepEqual(valueOnly, [0.5], 'missing raw integer input does not consume a later Random.value sample');
+  assert.deepEqual(valueOnly, [0.25, 0.5],
+    'the caller supplied the success roll, so a missing integer Range leaves the Unity float stream untouched');
   assert.equal(unavailable.state.nativeSaveMaps.ints.tianti, undefined,
     'Random.value cannot be substituted for the missing integer Range draw');
   assert.equal(unavailable.state.equipment.length, unavailable.initialEquipmentCount,
@@ -1883,6 +1892,9 @@ test('native season progression connects successful lvup results to tianti and g
   const state = game();
   const person = state.disciples[0];
   state.disciples = [person];
+  const family = person.fami;
+  markCompleteNativeRelationships(person);
+  person.fami = family;
   state.nativeSaveMaps = { ints: {} };
   Object.assign(person, {
     nativeLevelL: 0,
@@ -1896,8 +1908,11 @@ test('native season progression connects successful lvup results to tianti and g
   const rangeCalls = [];
   const rng = () => 0.5;
   rng.rangeInt = (minInclusive, maxExclusive) => {
-    rangeCalls.push([minInclusive, maxExclusive]);
-    return 10;
+    if (minInclusive === 7 && maxExclusive === 14) {
+      rangeCalls.push([minInclusive, maxExclusive]);
+      return 10;
+    }
+    return minInclusive;
   };
   const result = gameApi.advanceSeason(state, rng);
 
@@ -2113,7 +2128,7 @@ test('native freeequip recount counts undamaged equipment across all five catego
   xunState.equipment = state.equipment.map((item) => ({ ...item }));
   advanceSeason(xunState, () => 0.5);
   assert.equal(xunState.nativeSaveMaps.ints.freeequip, 3,
-    'the native-map xun refresh writes the recount before person processing');
+    'the native-map xun refresh writes the recount after person processing');
 
   state.nativeSaveMaps.ints.freeequip = 99;
   state.equipment[0].nativeMarKnown = false;
@@ -2994,6 +3009,20 @@ test('native _work[2] certainty requires a complete person refresh and known non
     'the saved _work[2] value retains its exact per-rate provenance');
 });
 
+test('advanceSeason applies exact person.cday work-rate writes before adday', () => {
+  const state = createGame('旬內原生工作率', { initialTraits: [3, 8] });
+  const founder = state.disciples[0];
+
+  advanceSeason(state, () => 0.99);
+
+  assert.deepEqual(founder.nativeWork.slice(2, 7), [100, 110, 110, 200, 100],
+    'person.cday writes _work[2] and _work[3..6] from known vectors and selected traits');
+  assert.equal(founder.nativeWorkProjectionStatus, 'partial-cday-refresh');
+  assert.deepEqual(founder.nativeWorkProjectionEstimates.slice(2, 7),
+    [false, false, false, false, false],
+    'the exact fresh-start cday rates are not labeled as estimates');
+});
+
 test('native _work[2] stays estimated when the global book collection is unknown', () => {
   const state = game();
   const person = state.disciples[0];
@@ -3008,6 +3037,38 @@ test('native _work[2] stays estimated when the global book collection is unknown
   assert.equal(refreshed.effectsComplete, false);
   assert.equal(person.nativeEffectsRefreshComplete, false);
   assert.equal(calculateNativeExplorationEfficiency(state, person).estimated, true);
+});
+
+test('native cday preserves an imported _work[2] when its refresh inputs are incomplete', () => {
+  const state = game();
+  const person = state.disciples[0];
+  person.guest = false;
+  person.nativeEffectsKnown = true;
+  person.nativeEffectsRefreshComplete = true;
+  person.nativeEquipmentEffectsSynchronized = true;
+  state.nativeRootEffectKnown = false;
+  person.nativeWork = Array(8).fill(100);
+  person.nativeWork[2] = 137.5;
+  person.nativeImportedRecord = { _work: [...person.nativeWork] };
+  delete person.nativeWorkProjectionStatus;
+  delete person.nativeWorkProjectionEstimates;
+
+  const cday = applyNativeCdayRefresh(state, person);
+  const work2 = cday.workRates.find(({ workType }) => workType === 2);
+
+  assert.equal(person.nativeWork[2], 137.5,
+    'an incomplete local formula must not replace the exact imported native cache with a guessed value');
+  assert.deepEqual(work2, { workType: 2, efficiency: 137.5, estimated: true },
+    'the preserved prior value is explicitly stale/estimated after the modeled cday');
+  assert.equal(person.nativeWorkProjectionStatus, 'partial-cday-refresh');
+  assert.equal(person.nativeWorkProjectionEstimates[2], true);
+  assert.deepEqual(calculateNativeExplorationEfficiency(state, person), {
+    efficiency: 137.5,
+    estimated: true,
+    vectorsComplete: true,
+    equipmentComplete: true,
+    source: 'partial-cday-projection',
+  });
 });
 
 test('native personal work efficiencies follow cday effect vectors and confirmed trait bonuses', () => {
@@ -3771,16 +3832,17 @@ test('native guest failed lvup death uses set_live and rejoins the common failur
 test('automatic xun breakthrough carries the supplied RNG through death resolution and skips dead-person recovery', () => {
   const state = game();
   const person = markPartnerUnresolved(markKnownNoPartner(state.disciples[0]));
+  state.disciples = [person];
   Object.assign(person, {
     realm: 2,
     layer: 1,
-    exp: PROTOTYPE_CONFIG.expThresholds[2] - 1,
+    exp: PROTOTYPE_CONFIG.expThresholds[2],
     age: 40,
     agecount: 1,
     tags: [],
   });
   person.effects[0][9] = 100;
-  const rolls = [0.99, 0.99, 0.99, 0, 0];
+  const rolls = [0, 0, 0];
 
   advanceSeason(state, () => rolls.shift() ?? 0.99);
 
@@ -5322,8 +5384,8 @@ test('fresh native founder without selected sex fails closed at the event81 clea
   const event81Unknown = result.nativeEvent81ProposalUnknowns.find(({ personId }) => personId === founder.id);
   assert.equal(event81Unknown?.status, 'unknown-event81-cleanup-inputs',
     'the direct createGame fixture omits identity selection, so it cannot claim complete relationship inputs');
-  assert.equal(founder.exp, 0,
-    'experience is not guessed after the adday path stops at the unresolved event81 gate');
+  assert.equal(founder.exp, expected,
+    'the cday-derived experience update happens before the later unresolved event81 gate');
 });
 
 test('root.ctoday charges lv_money before cday and updates nomoney from the money balance', () => {
@@ -5446,6 +5508,30 @@ test('native guest cultivation pays the cday fee once from the retained money ba
     'guest adday does not duplicate the cday lv_money debit');
   assert.equal(state.nativeFloats.money, expectedRemaining);
   assert.equal(state.resources.stones, expectedRemaining);
+});
+
+test('native imports with a missing _job retain unknown cday payment instead of assuming cultivation', () => {
+  const state = createGame('原生職務缺漏扣費測試', { initialTraits: [], founderSexCode: 3 });
+  const founder = state.disciples[0];
+  founder.job = 'cultivate';
+  founder.nativeJob = undefined;
+  founder.nativeImportedRecord = { _level_l: founder.nativeLevelL };
+  state.nativeImportMetadata = { sourceBuild: '1.368' };
+  state.nativeFloats = { money: 100 };
+  state.nativeSaveMaps.floats.money = 100;
+
+  const direct = nativeGameApi.applyNativeCdayMoneyMaintenance(state, founder);
+  assert.equal(direct.status, 'unknown-native-job');
+  assert.equal(direct.jobSource, 'missing-imported-native-job');
+  assert.equal(state.nativeFloats.money, 100,
+    'the UI fallback label does not authorize a native fee when the source _job is absent');
+
+  const result = advanceSeason(state, createNativeUnityRandom([1, 2, 3, 4]));
+  assert.equal(result.nativeCdayMoneyMaintenance.some(({ personId }) => personId === founder.id), false,
+    'an unknown imported job is left out of the exact native fee report');
+  assert.equal(state.nativeFloats.money, 100,
+    'native-map seasons do not apply the local prototype one-stone fallback');
+  assert.equal(state.nativeSaveMaps.floats.money, 100);
 });
 
 test('root.ctoday checklive prepass retires a flying guest before cday maintenance', () => {
@@ -6132,20 +6218,35 @@ test('native addday breakthrough chance events 29–31 preserve gate order and p
 
 test('advanceSeason records a native rare awakening for an eligible original-shape person', () => {
   const state = game();
-  const person = markKnownNoPartner(state.disciples[0]);
+  const person = markCompleteNativeRelationships(state.disciples[0]);
+  const candidate = markCompleteNativeRelationships(state.disciples[1]);
+  state.disciples = [person, candidate];
   Object.assign(person, {
     age: 15,
     exp: 0,
     linggenId: 7,
     linggen: LINGGEN_GRADES[7],
-    tags: [4],
+    tags: [4, 13],
+    nativeLevelL: 2,
+    friends: [candidate.id],
+    refriends: [candidate.id],
     nativeLinggenFlags: [false, false, false, false, false, false, false, true],
+  });
+  Object.assign(candidate, {
+    onevent: true,
+    age: 18,
+    fami: 1,
+    tags: [],
+    guest: false,
   });
 
   const result = advanceSeason(state, () => 0);
   assert.equal(result.nativeRareAwakenings.length, 1);
   assert.equal(result.nativeRareAwakenings[0].personId, person.id);
   assert.equal(result.nativeRareAwakenings[0].eventId, 99);
+  assert.equal(result.nativeRelationshipProposalEvents.some(({ sourceId }) => sourceId === person.id), false,
+    'a successful rare awakening returns from person.adday before the later event-78 route');
+  assert.equal(state.pendingNativeRelationshipProposals.some(({ sourceId }) => sourceId === person.id), false);
   assert.match(state.log.find((entry) => entry.title === '上古血脈覺醒')?.body ?? '', /上古血脈/);
   assert.equal(isValidGameSave(state), true);
 });
@@ -6172,7 +6273,7 @@ test('advanceSeason writes event 30 for native job 1 before the later auto-legac
   let draws = 0;
   const result = advanceSeason(state, () => {
     draws += 1;
-    return draws <= 4 ? 0.99 : 0;
+    return draws === 1 ? 0.99 : 0;
   });
   assert.equal(result.nativeRareAwakenings.length, 0);
   assert.equal(result.nativeAddayBreakthroughChanceEvents[0]?.eventId, 30);
@@ -6190,28 +6291,32 @@ test('advanceSeason writes event 30 for native job 1 before the later auto-legac
 test('advanceSeason applies a triggered breakthrough chance event before and instead of auto-legacy', () => {
   const state = game();
   const person = markCompleteNativeRelationships(state.disciples[0]);
-  state.disciples = [person];
+  const candidate = markCompleteNativeRelationships(state.disciples[1]);
+  state.disciples = [person, candidate];
   Object.assign(person, {
     age: 15,
     exp: 0,
     linggenId: 0,
     feel: 20,
-    tags: [4],
+    tags: [4, 13],
     nativeFlags: [],
     nativeJob: 3,
-    nativeLevelL: 1,
     job: 'peak-master',
     nativeLegacyId: -1,
     nativeLegacyIdKnown: true,
     nativeLinggenFlags: Array(8).fill(false),
     nativeEquipmentSlotsKnown: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(true),
     nativeEquipmentSlot4Known: true,
+    friends: [candidate.id],
+    refriends: [candidate.id],
+    nativeLevelL: 2,
   });
+  Object.assign(candidate, { onevent: true, age: 18, fami: 1, tags: [] });
 
   let draws = 0;
   const result = advanceSeason(state, () => {
     draws += 1;
-    return draws <= 4 ? 0.99 : 0;
+    return draws === 1 ? 0.99 : 0;
   });
   assert.deepEqual(result.nativeAddayBreakthroughChanceEvents.map(({ eventId, personId }) => [eventId, personId]), [
     [29, person.id],
@@ -6219,6 +6324,9 @@ test('advanceSeason applies a triggered breakthrough chance event before and ins
   assert.equal(result.nativeAddayBreakthroughChanceUnknowns.length, 0);
   assert.equal(result.nativeLegacyCreations.length, 0,
     'a successful adday event returns before the downstream automatic legacy branch');
+  assert.equal(result.nativeRelationshipProposalEvents.some(({ sourceId }) => sourceId === person.id), false,
+    'the event-29 branch returns before the later event-78 route');
+  assert.equal(state.pendingNativeRelationshipProposals.some(({ sourceId }) => sourceId === person.id), false);
   assert.equal(result.nativeAddayBreakthroughChanceEvents[0].feel, 25,
     'the result captures the exact set_feel value at the event branch');
   assert.equal(person.feel >= 25, true,
@@ -11397,6 +11505,7 @@ test('combat rewards update the retained native float map when the projected led
   assert.equal(result.status, 'victory');
   assert.deepEqual(state.nativeSaveMaps.floats, {
     atk: 10_000,
+    peoplespeed: 0,
     money: 0,
     people: 0,
     grass0: 0,
@@ -11544,6 +11653,7 @@ test('combat defeat applies tag-12 event 102 protection and native death handlin
   squadMember.apprenticeIds = [];
   squadMember.nativeLegacyId = -1;
   squadMember.nativeLegacyIdKnown = true;
+  markCompleteNativeRelationships(squadMember);
   const started = fight(state, 'target-1', [squadMember.id], () => 0.99);
   assert.equal(started.preview.status, 'ordinary');
 
@@ -13895,7 +14005,8 @@ test('event 64 consumes the master roll when its apprentice list is unknown with
   assert.equal(unknown.spareCandidate.feel, 0, 'unknown list membership keeps the event-68 effect unresolved');
   assert.equal(known.draws, unknown.draws,
     'person.leavec consumes its master Random.value call in both known- and unknown-list cases');
-  assert.ok(unknown.draws >= 8, 'the event-64 master call occurs after the known checkprot and leave-event prefix');
+  assert.equal(unknown.draws, 6,
+    'both paths consume two event rolls, one leave-event roll, the master roll, and two later event rolls');
   assert.equal(unknown.state.nativeHistoryEvents.some((entry) => entry.eventId === 68), false);
   assert.equal(isValidGameSave(known.state), true);
   assert.equal(isValidGameSave(unknown.state), true);
@@ -13910,7 +14021,7 @@ test('event 64 does not coerce an invalid master relationship RNG sample into an
   let draws = 0;
   const rng = () => {
     draws += 1;
-    return draws === 8 ? null : 0.99;
+    return draws === 4 ? null : 0.99;
   };
   rng.rangeInt = (minInclusive, maxExclusive) => (
     minInclusive < maxExclusive ? maxExclusive - 1 : minInclusive
@@ -13918,7 +14029,7 @@ test('event 64 does not coerce an invalid master relationship RNG sample into an
 
   advanceSeason(state, rng);
 
-  assert.ok(draws >= 8, 'event 64 reaches its leavec master-probability draw');
+  assert.equal(draws, 6, 'the invalid master draw stops relationship fallout but preserves later known event draws');
   assert.equal(firstCandidate.alive, false, 'event 64 capture effects before the relation roll remain applied');
   assert.equal(spareCandidate.feel, 0, 'null must not coerce to a low roll that penalizes the master');
   assert.equal(state.nativeHistoryEvents.some((entry) => entry.eventId === 68), false);
@@ -15080,6 +15191,9 @@ test('native person.adday event-567 guest and B14344 creator paths stay independ
   const integrated = game();
   integrated.disciples.forEach((disciple) => { disciple.age = 17; });
   integrated.disciples[0].age = 18;
+  // Keep earlier per-person callbacks on their known leave path so the
+  // deterministic zero sample reaches the B20144 creator integration below.
+  integrated.disciples[0].leave = true;
   const seasonResult = advanceSeason(integrated, () => 0);
   assert.equal(seasonResult.nativeGuestCreations.length, 1);
   assert.deepEqual(seasonResult.nativeGuestCreations[0], {
@@ -15137,6 +15251,9 @@ test('native adday guest creator fails closed on invalid RNG and stops its later
   const integrated = game();
   integrated.disciples.forEach((disciple) => { disciple.age = 17; });
   integrated.disciples[0].age = NATIVE_ADDAY_GUEST_MIN_AGE;
+  // The leave callback has a known early return and keeps the scripted
+  // invalid sample inside the B20144 creator instead of event 30/31.
+  integrated.disciples[0].leave = true;
   let rawDraws = 0;
   const seasonRng = () => {
     rawDraws += 1;
@@ -15271,9 +15388,8 @@ test('event 567 schedules event 179 only through the recovered guestevent gates'
   guest.age = 17;
   guest.eventTime = 1;
   state.disciples.push(guest);
-  // Three preceding eligible records consume both relationship gates, both
-  // breakthrough-history gates, and the auto-legacy gate before this guest.
-  const rolls = [...Array(15).fill(0.99), 0.25, 0.5];
+  // Three preceding live non-guest records consume six draws before this guest.
+  const rolls = [...Array(6).fill(0.99), 0.25, 0.5];
 
   const result = advanceSeason(state, () => rolls.shift() ?? 0.99);
 
@@ -15306,9 +15422,8 @@ test('root.guestevent applies the verified non-family selector, enemy-list check
       enemies,
     });
     state.disciples.push(guest);
-    // Each of the two live non-guest callbacks consumes two relationship
-    // gates, two breakthrough-history gates, and the auto-legacy gate.
-    const draws = [...Array(10).fill(0.99), selectorRoll, 0.5];
+    // The two live non-guest callbacks consume four draws before root.guestevent.
+    const draws = [...Array(4).fill(0.99), selectorRoll, 0.5];
     const observed = [];
     const result = advanceSeason(state, () => {
       if (draws.length > 0) {
@@ -15355,7 +15470,7 @@ test('root.guestevent keeps the separate fami-7 thresholds, including event 63',
     state.disciples.forEach((disciple) => { disciple.age = 17; });
     Object.assign(guest, { age: 17, eventTime: 1, fami: 7, enemies: [source.id] });
     state.disciples.push(guest);
-    const draws = [...Array(10).fill(0.99), selectorRoll, 0.5];
+    const draws = [...Array(4).fill(0.99), selectorRoll, 0.5];
     const result = advanceSeason(state, () => draws.shift() ?? 0.99);
     return { guest, followup: result.nativeGuestEvent567Resolutions[0].guestEventFollowup };
   };
@@ -15423,10 +15538,9 @@ test('guest event 60 expires through its enemy gate, native history, job vacancy
   });
   state.disciples.push(guest);
   state.nativeSaveMaps = { ints: { work2boss: guest.id, year: 1, time: 0 }, floats: {} };
-  // Three existing non-guest callbacks consume two relationship gates, two
-  // breakthrough-history gates, and the auto-legacy gate apiece.
-  // Event 60 then picks native event 63 and its standard [360, 7200) delay.
-  const draws = [...Array(15).fill(0.99), 0.74, 0.5];
+  // The three live non-guest callbacks consume six draws before event 60's
+  // family-seven selector and standard [360, 7200) delay.
+  const draws = [...Array(6).fill(0.99), 0.74, 0.5];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15489,7 +15603,7 @@ test('guest event 60 keeps jobs below code 2 and leaves its native reschedule vi
     tags: [1],
   });
   state.disciples.push(guest);
-  const draws = [...Array(15).fill(0.99), 0.3];
+  const draws = [...Array(6).fill(0.99), 0.3];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15622,8 +15736,9 @@ test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
     nativeEnemyListKnown: true,
   });
   state.disciples.push(guest);
-  // The two earlier live non-guest callbacks consume five known draws each.
-  const draws = [...Array(10).fill(0.99), 0.05, 0.5];
+  // The two earlier live non-guest callbacks consume four draws before the
+  // family-seven selector and standard delay.
+  const draws = [...Array(4).fill(0.99), 0.05, 0.5];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15860,6 +15975,23 @@ test('event 56 clears invalid enemy entries, chooses a target and applies the de
   assert.equal(target.nativeHistoryEvents.at(-1).eventId, 56);
   assert.equal(calls, 1, 'fami below 4 skips the compensation draw and the non-7 guestevent gate uses no RNG');
   assert.equal(rescuer.fami, 5);
+});
+
+test('advanceSeason dispatches event 56 expiry through the ordinary xun path', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventTime = 1;
+  target.refriends = [];
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.equal(result.nativeGuestEvent56Resolutions.length, 1,
+    'the xun dispatcher records the event-56 expiry result');
+  assert.equal(result.nativeGuestEvent56Resolutions[0].branch, 'injured-event-56');
+  assert.equal(result.nativeGuestUnresolvedEventExpirations.length, 0);
+  assert.equal(target.attack, 2,
+    'the event sets attack to 1, then the target’s later adday recovery runs in roster order');
+  assert.equal(target.nativeHistoryEvents.at(-1).eventId, 56);
+  assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [56, target.id, 3, actor.id]);
 });
 
 test('event 56 rejects malformed enemy-selection and rescuer Random.value samples', () => {
@@ -17314,6 +17446,11 @@ test('event 113 refusal writes event 114 only to the source with a captured nati
 test('event 145 wedding transfers the first eligible master item and keeps family histories saveable', () => {
   const state = game();
   const [source, candidate, master] = state.disciples;
+  for (const person of [source, candidate, master]) {
+    const family = person.fami;
+    markCompleteNativeRelationships(person);
+    person.fami = family;
+  }
   source.onevent = true;
   candidate.onevent = true;
   source.nativeRelationshipsKnown = true;
@@ -17363,6 +17500,11 @@ test('event 145 wedding rejects malformed refriend RNG before writing events 157
   const makePendingMarriage = (guest) => {
     const state = game();
     const [source, candidate] = state.disciples;
+    for (const person of [source, candidate]) {
+      const family = person.fami;
+      markCompleteNativeRelationships(person);
+      person.fami = family;
+    }
     source.onevent = true;
     candidate.onevent = true;
     source.nativeRelationshipsKnown = true;
@@ -17440,6 +17582,11 @@ test('event 146 refusal lowers both feelings and records the refusal without wed
 test('event 78 adday trigger uses the recovered tag gate and schedules a reciprocal refriend', () => {
   const state = game();
   const [source, candidate] = state.disciples;
+  for (const person of [source, candidate]) {
+    const family = person.fami;
+    markCompleteNativeRelationships(person);
+    person.fami = family;
+  }
   for (const person of [source, candidate]) {
     person.nativeRelationshipsKnown = true;
     person.nativePartnerKnown = true;
@@ -17750,6 +17897,7 @@ test('event 78 adday trigger applies the recovered 90% gate to a direct master p
 function prepareNativeAddayReplacementSpousePair(state, sourceSexCode, oldPartnerMasterId = 100) {
   const [source, candidate, oldPartner] = state.disciples;
   for (const person of [source, candidate, oldPartner]) {
+    markCompleteNativeRelationships(person);
     Object.assign(person, {
       nativeRelationshipsKnown: true,
       nativePartnerKnown: true,
@@ -17791,6 +17939,7 @@ test('adday event 142 transfers the first uniquely eligible free item and writes
   const state = game();
   const [source, recipient, oldPartner] = state.disciples;
   for (const person of [source, recipient, oldPartner]) {
+    markCompleteNativeRelationships(person);
     Object.assign(person, {
       nativeRelationshipsKnown: true,
       nativePartnerKnown: true,
@@ -17890,6 +18039,7 @@ test('adday event 145 consumes the preceding 1-in-360 gate and queues the native
   const state = game();
   const [source, candidate, oldPartner] = state.disciples;
   for (const person of [source, candidate, oldPartner]) {
+    markCompleteNativeRelationships(person);
     Object.assign(person, {
       nativeRelationshipsKnown: true,
       nativePartnerKnown: true,
@@ -18007,6 +18157,7 @@ test('adday event 143 applies recovered guest and leave effects with an explicit
       state, 3, scenario.oldPartnerMasterId,
     );
     const relative = state.disciples[3];
+    markCompleteNativeRelationships(relative);
     Object.assign(source, {
       tags: [15], fami: 2,
       nativeEquipmentSlotsKnown: [true, true, true, true, true],
@@ -18080,6 +18231,7 @@ test('adday event 143 fails closed at the leavec master RNG draw after preservin
   const state = game();
   const { source, candidate } = prepareNativeAddayReplacementSpousePair(state, 3, 100);
   const master = state.disciples[3];
+  markCompleteNativeRelationships(master);
   Object.assign(source, {
     tags: [15], fami: 2,
     nativeEquipmentSlotsKnown: [true, true, true, true, true],
@@ -18125,12 +18277,8 @@ test('advanceSeason schedules a saved event-78 proposal for a fully known native
   const state = game();
   const [source, candidate] = state.disciples;
   for (const [index, person] of [source, candidate].entries()) {
-    person.nativeRelationshipsKnown = true;
-    person.nativePartnerKnown = true;
-    person.partnerId = null;
+    markCompleteNativeRelationships(person);
     person.sexCode = index === 0 ? 3 : 4;
-    person.childrenIds = [];
-    person.enemies = [];
     person.onevent = false;
     person.masterId = -1;
     person.nativeLevelL = 2;
@@ -18223,16 +18371,8 @@ test('event 34 applies its proven friends and refriends cleanup before the unres
   const state = game();
   const [guest, departed, live] = state.disciples;
   for (const person of [guest, departed, live]) {
-    person.nativeRelationshipsKnown = true;
+    markCompleteNativeRelationships(person);
     person.sexCode = person.id === guest.id ? 3 : 4;
-    person.partner0 = -1;
-    person.fatherId = -1;
-    person.motherId = -1;
-    person.enemy0 = -1;
-    person.childrenIds = [];
-    person.friends = [];
-    person.refriends = [];
-    person.enemies = [];
   }
   Object.assign(guest, {
     guest: true, age: 17, nativeLevelL: 2, tags: [1], eventNum: 34, eventTime: 1,
@@ -18276,16 +18416,9 @@ test('event 34 leaves relationship lists unchanged when reciprocal defriends dat
   const guest = createNativeAddayGuest(state, benefactor, () => 0).person;
   state.disciples.push(guest);
   for (const person of [guest, benefactor]) {
-    person.nativeRelationshipsKnown = true;
+    markCompleteNativeRelationships(person);
     person.sexCode = person.id === guest.id ? 3 : 3;
-    person.partner0 = -1;
-    person.fatherId = -1;
-    person.motherId = -1;
     person.enemy0 = 99;
-    person.childrenIds = [];
-    person.friends = [];
-    person.refriends = [];
-    person.enemies = [];
   }
   Object.assign(guest, {
     guest: true, age: 17, nativeLevelL: 2, tags: [1], eventNum: 34, eventTime: 1,
@@ -18381,6 +18514,7 @@ test('root.guestevent eventNum 0 is an inert guest sentinel and returns before g
 
 test('event 179 counts down, applies known fallin calls, gifts equipment, and re-enters guestevent at expiry', () => {
   const state = game();
+  state.disciples.forEach(markCompleteNativeRelationships);
   const source = state.disciples[0];
   Object.assign(source, { nativeRelationshipsKnown: true, sexCode: 3 });
   const guest = createNativeAddayGuest(state, source, () => 0).person;
@@ -18393,6 +18527,7 @@ test('event 179 counts down, applies known fallin calls, gifts equipment, and re
     nativeRelationshipsKnown: true,
     sexCode: 4,
   });
+  markCompleteNativeRelationships(guest);
   state.disciples.push(guest);
 
   let result = advanceSeason(state, () => 0);
@@ -18434,7 +18569,9 @@ test('event 179 uses one level roll, preserves occupied gear slots, and validate
   const resolveGift = (levelRoll, occupyCategoryZero = false) => {
     const state = game();
     const source = state.disciples[0];
+    state.disciples.forEach(markCompleteNativeRelationships);
     const guest = createNativeAddayGuest(state, source, () => 0).person;
+    markCompleteNativeRelationships(guest);
     source.sexCode = guest.sexCode;
     let occupiedGearId = null;
     for (const person of state.disciples) {
@@ -18461,7 +18598,7 @@ test('event 179 uses one level roll, preserves occupied gear slots, and validate
       occupiedGearId = existingGear.id;
     }
     state.disciples.push(guest);
-    const rolls = [...Array(15).fill(0.99), levelRoll, ...Array(240).fill(0.99)];
+    const rolls = [...Array(6).fill(0.99), levelRoll, ...Array(240).fill(0.99)];
     const result = advanceSeason(state, () => rolls.shift() ?? 0.99);
     return { state, source, guest, occupiedGearId, resolution: result.nativeGuestEvent179Resolutions[0] };
   };

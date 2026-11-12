@@ -18,6 +18,28 @@ function setup() {
     age: 25,
     onevent: false,
     leave: false,
+    nativeJob: 30,
+    nativeLevelL: 2,
+    linggenId: 0,
+    sexCode: 3,
+    nativeRelationshipsKnown: true,
+    nativePartner0Known: true,
+    nativePar0Known: true,
+    nativeEnemy0Known: true,
+    nativeMasterKnown: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeChildrenKnown: true,
+    nativeApprenticesKnown: true,
+    nativeFriendsKnown: true,
+    nativeEnemyListKnown: true,
+    masterId: -1,
+    fatherId: -1,
+    motherId: -1,
+    enemy0: -1,
+    childrenIds: [],
+    refriends: [],
+    enemies: [],
     nativeFlags: [1],
     nativePartnerKnown: true,
     partnerId: null,
@@ -511,7 +533,7 @@ test('advanceSeason routes the event115 partner=-1 branch into the live event113
     apprenticeIds: [],
   });
   const rng = trace(...[
-    ...Array(8).fill(0.99), // upstream pet selector misses
+    ...Array(18).fill(0.99), // cday, adday growth and earlier selector gates miss
     1, 1, 1, 0, // C258, event113 preselector/rarity misses, then event115 hit
     ...Array(6).fill(0.99), // later people continue their own adday gates
   ]);
@@ -528,7 +550,7 @@ test('advanceSeason routes the event115 partner=-1 branch into the live event113
   assert.deepEqual(game.pendingNativeRelationshipProposals.map(({ eventId, sourceId, candidateId }) => (
     [eventId, sourceId, candidateId]
   )), [[113, source.id, candidate.id]]);
-  assert.deepEqual(rng.consumed.slice(8, 12), [1, 1, 1, 0]);
+  assert.deepEqual(rng.consumed.slice(18, 22), [1, 1, 1, 0]);
   assert.equal(isValidGameSave(game), true);
 });
 

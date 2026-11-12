@@ -63,6 +63,7 @@ SHOWASK_YES_CALLBACK_ENTRY = 0x00BF41F8
 ROOT_EXILE_ENTRY = 0x00B857F0
 SHOWINFO0_SIGNATURE = "System.Void showinfo0(System.Int32 type = 0)"
 ROOT_SHOWASK_SIGNATURE = "System.Void showask(System.String text, System.String yesfunc, System.Object yeselm = null, System.String nofunc = , System.Object noelm = null)"
+ROOT_SHOWASK_WITH_NAME_SIGNATURE = "System.Void showaskwhitname(System.String[] text, System.String yesfunc, System.Object yeselm = null, System.String nofunc = , System.Object noelm = null, System.Int32 type = 0)"
 EXPECTED_CALL_TARGETS = {
     0x00B89294: 0x016F8F94,  # Transform.Find
     0x00B892AC: 0x00C211A4,  # GetComponent<Button>
@@ -401,6 +402,19 @@ def main() -> None:
     if "\nISIL:\n" not in showask_body:
         raise ValueError("root.showask is missing its ISIL argument/closure flow")
     showask_isil = showask_body.split("\nISIL:\n", 1)[1]
+    if "Call root.autoselect" in showask_isil or "Call MonoBehaviour.StartCoroutine" in showask_isil:
+        raise ValueError("root.showask unexpectedly starts the native auto-select coroutine")
+    showask_whitname_body = method_body(root_text, ROOT_SHOWASK_WITH_NAME_SIGNATURE)
+    if "\nISIL:\n" not in showask_whitname_body:
+        raise ValueError("root.showaskwhitname is missing its ISIL body")
+    showask_whitname_isil = showask_whitname_body.split("\nISIL:\n", 1)[1]
+    autoselect_call = showask_whitname_body.find("0x00BD63D8 BL 0xBDCBEC")
+    startcoroutine_native_call = showask_whitname_body.find("0x00BD63E8 BL 0x16EE078")
+    coroutine_call = showask_whitname_isil.find("Call root.autoselect, X0, X1, X2")
+    coroutine_start = showask_whitname_isil.find("Call MonoBehaviour.StartCoroutine, X0, X1", coroutine_call)
+    if (autoselect_call < 0 or startcoroutine_native_call < autoselect_call
+            or coroutine_call < 0 or coroutine_start < 0 or coroutine_call > coroutine_start):
+        raise ValueError("root.showaskwhitname no longer starts root.autoselect before StartCoroutine")
     for operation in (
         "015 Move X25, X3",   # yeselm argument
         "016 Move X24, X2",   # yesfunc argument
@@ -569,6 +583,17 @@ def main() -> None:
                 "confirmation_prompt_key": askexile_literal,
                 "sendmessage_action_name": yesfunc_literal,
             },
+        },
+        "confirmation_countdown": {
+            "status": "STATIC_ROUTE_DIFFERENCE_VERIFIED",
+            "exile_confirmation_path": "root.showinfo callback -> root.showask -> Yes/No listeners; the complete hash-pinned root.showask body contains no root.autoselect call or StartCoroutine call.",
+            "countdown_prompt_path": "root.showaskwhitname -> root.autoselect -> StartCoroutine; the matching 60-second/immediate mode behavior is pinned by native-autoselect-analysis.json.",
+            "exile_countdown": "NOT_STARTED_BY_ROOT_SHOWASK",
+            "autoselect_mode_changes_exile_prompt": False,
+            "showask_native_call_target": call_targets[hex(SHOWASK_CALL)],
+            "showaskwhitname_autoselect_call": {"site": "0xbd63d8", "target": "0xbdcbec"},
+            "showaskwhitname_startcoroutine_call": "0x00BD63E8",
+            "runtime_limit": "This resolves the native call-path behavior statically; it does not claim a live original-app exile prompt was triggered or visually compared.",
         },
         "year_capture": {
             "status": "DERIVED_PRE_REFRESH_CACHE_CAPTURE",

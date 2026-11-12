@@ -4229,6 +4229,9 @@ export function applyNativeLoadRepairs(game, stagedRng) {
       if (restoredTargetFace) delete repairedGame.nativeOrphanPersonFaceVectors[targetFaceKey];
       const presentUnrenderableTargetFace = targetFacePresent && !restoredTargetFace;
       const creatorFaceKey = String(creatorId);
+      // root.creatperson first writes dns.randomface under the temporary ID.
+      // root.loadgame then loads /persons_face by vector[0], so a saved row
+      // with that ID is the later Dictionary.set_Item and must win.
       if (!Object.hasOwn(repairedGame.nativeOrphanPersonFaceVectors, creatorFaceKey)) {
         repairedGame.nativeOrphanPersonFaceVectors[creatorFaceKey] = [...generatedAppearance];
       }
@@ -15357,9 +15360,19 @@ function nativeExperienceSpeedProjectionInputsKnown(game, person) {
 export function applyNativeCdayMoneyMaintenance(game, person) {
   if (!isRecord(person)) return { status: 'invalid-person', known: false };
   const hasNumericJob = Number.isInteger(person.nativeJob);
-  const nativeJob = hasNumericJob ? person.nativeJob : nativeJobCodeForAction(person.job);
+  const importedRow = isRecord(person.nativeImportedRecord) ? person.nativeImportedRecord : null;
+  const importedNativeJob = Number.isInteger(importedRow?._job) ? importedRow._job : null;
+  // Native imports retain the untouched source row. If its _job field is
+  // absent or malformed, jobForNativeCode falls back to the prototype's
+  // "cultivate" label; that display fallback is not evidence of native _job.
+  if (!hasNumericJob && importedRow && importedNativeJob === null) {
+    return { status: 'unknown-native-job', known: false, jobSource: 'missing-imported-native-job' };
+  }
+  const nativeJob = hasNumericJob ? person.nativeJob
+    : importedNativeJob ?? nativeJobCodeForAction(person.job);
   if (!Number.isInteger(nativeJob)) return { status: 'unknown-native-job', known: false };
-  const jobSource = hasNumericJob ? 'native-job-id' : 'mapped-action-sign';
+  const jobSource = hasNumericJob ? 'native-job-id'
+    : importedRow ? 'native-imported-record' : 'mapped-action-sign';
   if (nativeJob >= 1) {
     person.nomoney = false;
     return { status: 'job-exempt', known: true, jobSource, fee: 0, balance: null, remaining: null };
@@ -18336,11 +18349,6 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   // checklive/person-processing pass. Keep book completion here so event 12
   // precedes per-person adday callbacks and consumes Unity RNG in that order.
   const nativeBookWriting = advanceSectBookWriting(game, rng);
-  // root.ctoday recounts freeequip after ccrect0/ccrect1 and before adday.
-  // Count undamaged items in all five complete equipment dictionaries,
-  // regardless of owner, but preserve the saved value when an import is partial.
-  refreshNativeFreeEquipmentCount(game);
-
   const nativeGuestCreations = [];
   const nativeAddayGuestUnknowns = [];
   const nativeAddayPetCreations = [];
@@ -18491,6 +18499,11 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     const nativeCdayMoney = cdayEligible
       ? applyNativeCdayMoneyMaintenance(game, person)
       : { status: 'not-cday-eligible', known: false };
+    const hasNativeCdaySnapshot = isRecord(game?.nativeImportMetadata)
+      || isRecord(game?.nativeSaveMaps?.ints)
+      || isRecord(game?.nativeSaveMaps?.floats)
+      || isRecord(game?.nativeFloats);
+    const prototypeCdayMoneyFallback = !nativeCdayMoney.known && !hasNativeCdaySnapshot;
     if (nativeCdayMoney.known) {
       nativeCdayMoneyMaintenance.push({ personId: person.id, ...nativeCdayMoney });
     }
@@ -18507,6 +18520,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         // Hash-pinned root.ctoday invokes this person's cday immediately before
         // adday. Refresh mapped cday caches in that same position, preserving
         // event-91's later _lvupsrate=100 override.
+        refreshNativeCdayWorkRates(game, person);
         refreshNativeLinggenWork(person);
         const levelUpSuccessRate = refreshNativeLevelUpRateCache(game, person);
         person.nativeLvupsrateKnown = Number.isFinite(levelUpSuccessRate?.rate)
@@ -18563,7 +18577,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     const assigned = person.job === 'cultivate';
     const canPay = nativeCdayMoney.known
       ? person.nomoney !== true
-      : nativeResourceBalance(game, 0) > 0;
+      : prototypeCdayMoneyFallback && nativeResourceBalance(game, 0) > 0;
     if (person.alive && !person.leave && person.guest !== true) {
       const nativeExpSpeed = cdayExperienceSpeedRefreshed
         ? cdayExperienceSpeed
@@ -18622,7 +18636,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           reason: automaticBreakthrough.reason,
           randomFailure: automaticBreakthrough.randomFailure ?? null,
         });
-        if (assigned && canPay && !nativeCdayMoney.known) {
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
           writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
         }
         // The native success/failure branch is unknown; do not run its mutually
@@ -18638,7 +18652,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           stage: 'automatic-breakthrough-native-inputs',
           reason: automaticBreakthrough.reason ?? automaticBreakthrough.status,
         });
-        if (assigned && canPay && !nativeCdayMoney.known) {
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
           writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
         }
         // The success/failure branch is unknown. Do not run either branch's
@@ -18657,7 +18671,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         });
       }
       if (automaticBreakthrough?.success) {
-        if (assigned && canPay && !nativeCdayMoney.known) {
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
           writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
         }
         continue;
@@ -18683,6 +18697,49 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         });
       }
       person.injury = person.attack < maxAttack ? 1 : 0;
+      // person.adday reaches the rare-awakening gate immediately after its
+      // age/recovery block (0x00B0DEB4), before the later relationship and
+      // guest routes can return from the method.
+      const awakening = advanceNativeRareAwakening(game, person, rng);
+      if (awakening.status === 'applied') nativeRareAwakenings.push(awakening);
+      if (awakening.status === 'applied') {
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
+          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
+        }
+        continue;
+      }
+      if (awakening.status === 'invalid-random-value') {
+        nativeRareAwakeningUnknowns.push({ personId: person.id, ...awakening });
+        stopNativeAddayRngOrder(person, 'rare-awakening', awakening, true);
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
+          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
+        }
+        continue;
+      }
+      const breakthroughChance = advanceNativeBreakthroughChanceHistory(game, person, rng);
+      if (breakthroughChance.status === 'applied'
+        || breakthroughChance.status === 'applied-without-history-unknown-year') {
+        nativeAddayBreakthroughChanceEvents.push(breakthroughChance);
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
+          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
+        }
+        continue;
+      }
+      if (breakthroughChance.triggered
+        || breakthroughChance.status === 'invalid-random-value'
+        || breakthroughChance.status === 'unknown-native-tags') {
+        nativeAddayBreakthroughChanceUnknowns.push({ personId: person.id, ...breakthroughChance });
+        stopNativeAddayRngOrder(
+          person,
+          'breakthrough-chance-history',
+          breakthroughChance,
+          breakthroughChance.status === 'unknown-native-tags',
+        );
+        if (assigned && canPay && prototypeCdayMoneyFallback) {
+          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
+        }
+        continue;
+      }
     }
     if (nativeRelationshipProposalParticipantIds.has(person.id)) continue;
     // root.ctoday calls person.leaveevent for non-pets that are not guests or
@@ -19198,29 +19255,21 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     // unresolved alternate route requires a stop above.
     if (nativePet.status === 'applied-event-121') continue;
     if (!person.alive || person.leave) continue;
-    const awakening = advanceNativeRareAwakening(game, person, rng);
-    if (awakening.status === 'applied') nativeRareAwakenings.push(awakening);
-    if (awakening.status === 'invalid-random-value') {
-      nativeRareAwakeningUnknowns.push({ personId: person.id, ...awakening });
-    } else if (awakening.status !== 'applied') {
-      const breakthroughChance = advanceNativeBreakthroughChanceHistory(game, person, rng);
-      if (breakthroughChance.status === 'applied'
-        || breakthroughChance.status === 'applied-without-history-unknown-year') {
-        nativeAddayBreakthroughChanceEvents.push(breakthroughChance);
-      } else if (breakthroughChance.triggered) {
-        nativeAddayBreakthroughChanceUnknowns.push({ personId: person.id, ...breakthroughChance });
-      } else if (breakthroughChance.status !== 'invalid-random-value') {
-        const legacyCreation = advanceNativeAutoLegacyCreation(game, person, rng);
-        if (legacyCreation.status === 'created') nativeLegacyCreations.push(legacyCreation);
-        else if (legacyCreation.status === 'invalid-random-value') {
-          nativeAutoLegacyUnknowns.push({ personId: person.id, ...legacyCreation });
-        }
-      }
+    const legacyCreation = advanceNativeAutoLegacyCreation(game, person, rng);
+    if (legacyCreation.status === 'created') nativeLegacyCreations.push(legacyCreation);
+    else if (legacyCreation.status === 'invalid-random-value') {
+      nativeAutoLegacyUnknowns.push({ personId: person.id, ...legacyCreation });
+      stopNativeAddayRngOrder(person, 'auto-legacy-creation', legacyCreation);
     }
-    if (assigned && canPay && !nativeCdayMoney.known) {
+    if (assigned && canPay && prototypeCdayMoneyFallback) {
       writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
     }
   }
+
+  // Hash-pinned root.ctoday calls person.addday before recounting freeequip.
+  // This includes undamaged equipment created by same-xun adday branches.
+  // Preserve the imported counter whenever the equipment collection is partial.
+  refreshNativeFreeEquipmentCount(game);
 
   // root.ctoday resolves ints["job1"] after the per-person callbacks, then
   // appends the job1dead sentinel when that sect master is dead, a guest, or
@@ -21748,6 +21797,58 @@ export function refreshNativeLinggenWork(person) {
   return { status: 'updated', activeLinggenCount, values: [...values], updatedIndexes };
 }
 
+function previousNativeCdayWorkRateIsKnown(person, workType) {
+  const savedRate = person?.nativeWork?.[workType];
+  if (!Number.isFinite(savedRate)) return false;
+  if (person.nativeWorkProjectionStatus === 'partial-cday-refresh') {
+    return person.nativeWorkProjectionEstimates?.[workType] === false;
+  }
+  const importedWork = person.nativeImportedRecord?._work;
+  return person.nativeWorkProjectionStatus === undefined
+    && isRecord(person.nativeImportedRecord)
+    && Array.isArray(importedWork)
+    && Number.isFinite(importedWork[workType])
+    && importedWork[workType] === savedRate;
+}
+
+/** Recompute only the individual _work values written by person.cday. */
+function refreshNativeCdayWorkRates(game, person) {
+  if (!Array.isArray(person?.nativeWork) || person.nativeWork.length !== 8
+    || !person.nativeWork.every(Number.isFinite)) {
+    return { status: 'unknown-native-work-vector', workRates: [] };
+  }
+
+  const workProjectionEstimates = Array.isArray(person.nativeWorkProjectionEstimates)
+    && person.nativeWorkProjectionEstimates.length === 8
+    && person.nativeWorkProjectionEstimates.every((value) => typeof value === 'boolean')
+    ? [...person.nativeWorkProjectionEstimates]
+    : Array(8).fill(true);
+  const workRates = [];
+  const applyRate = (workType, efficiency, estimated) => {
+    if (!Number.isFinite(efficiency) || typeof estimated !== 'boolean') return;
+    const preservePrevious = estimated && previousNativeCdayWorkRateIsKnown(person, workType);
+    // Imported and previously exact cday caches are the last known native
+    // values. Keep them when this cday's formula inputs are incomplete, while
+    // marking the post-cday projection estimated.
+    if (!preservePrevious) person.nativeWork[workType] = nativeFloat(efficiency);
+    workProjectionEstimates[workType] = estimated;
+    workRates.push({ workType, efficiency: person.nativeWork[workType], estimated });
+  };
+
+  const exploration = calculateNativeExplorationEfficiencyFromEffectVectors(game, person);
+  if (exploration) applyRate(2, exploration.efficiency, exploration.estimated);
+  for (const workType of [3, 4, 5, 6]) {
+    const result = calculateNativeWorkEfficiency(game, person, workType);
+    if (result) applyRate(workType, result.efficiency, result.estimated);
+  }
+
+  if (workRates.length > 0) {
+    person.nativeWorkProjectionStatus = 'partial-cday-refresh';
+    person.nativeWorkProjectionEstimates = workProjectionEstimates;
+  }
+  return { status: workRates.length > 0 ? 'applied' : 'no-work-rate-values', workRates };
+}
+
 /**
  * Apply the mapped person.cday derived-cache writes after the native
  * championship gift route. Inputs produced by the prototype candidate
@@ -21760,25 +21861,7 @@ export function applyNativeCdayRefresh(game, person) {
     return { status: 'unknown-native-work-vector', workRates: [], experienceSpeed: null };
   }
 
-  const workRates = [];
-  const workProjectionEstimates = Array(8).fill(true);
-  const exploration = calculateNativeExplorationEfficiencyFromEffectVectors(game, person);
-  if (exploration && Number.isFinite(exploration.efficiency)) {
-    person.nativeWork[2] = nativeFloat(exploration.efficiency);
-    workProjectionEstimates[2] = exploration.estimated;
-    workRates.push({ workType: 2, efficiency: person.nativeWork[2], estimated: exploration.estimated });
-  }
-  for (const workType of [3, 4, 5, 6]) {
-    const result = calculateNativeWorkEfficiency(game, person, workType);
-    if (!result || !Number.isFinite(result.efficiency)) continue;
-    person.nativeWork[workType] = nativeFloat(result.efficiency);
-    workProjectionEstimates[workType] = result.estimated;
-    workRates.push({
-      workType,
-      efficiency: person.nativeWork[workType],
-      estimated: result.estimated,
-    });
-  }
+  const { workRates } = refreshNativeCdayWorkRates(game, person);
 
   const experienceSpeed = calculateNativeExperienceSpeed(game, person, {
     applyNativeCheckliveSideEffects: isRecord(game.nativeSaveMaps?.ints),
@@ -21811,11 +21894,6 @@ export function applyNativeCdayRefresh(game, person) {
     }
   }
   const nativeLinggenWork = refreshNativeLinggenWork(person);
-  if (workRates.length > 0) {
-    person.nativeWorkProjectionStatus = 'partial-cday-refresh';
-    person.nativeWorkProjectionEstimates = workProjectionEstimates;
-  }
-
   return {
     status: 'partial-cache-refresh',
     experienceSpeed: Number.isFinite(experienceSpeed)

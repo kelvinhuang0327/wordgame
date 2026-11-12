@@ -37,3 +37,15 @@ The native loader checks the deserialized vector reference and its length before
 - The static loader evidence does not establish generated `.sa` acceptance or controlled original-app save/reload.
 
 Matrix row 15 remains `PARTIAL_MODELED`.
+
+## Follow-up: sparse-repair creator-key collisions
+
+The sparse-load chronology is different from a normal later creator call: `root.loadgame` creates and rekeys missing people first, then reads `/persons_face`. For a repeated key, the subsequent face-table `Dictionary.set_Item` replaces the temporary creator vector. The importer already has the completed face table when it models this route, so it preserves an existing row at a temporary creator key and lets the corresponding later repair consume that saved vector.
+
+A collision-chain regression uses imported live IDs `[0, 4]`. The missing targets are `[1, 2, 3]`, while the temporary creator IDs are `[2, 3, 5]`; the first two creator IDs collide with future missing target IDs. With saved rows for targets 1–3, those later table rows replace the temporary creator vectors and are restored to the matching repaired people. With no such saved rows, the temporary vectors at keys 2 and 3 remain in the cache and are found by the later target lookups; target 1 remains a true miss. The tests also verify the resulting ordered `savenewface` queue and source-row immutability. This adds coverage for the ordering interaction without changing runtime behavior.
+
+- `node --test --test-reporter=spec test/native-save-import.test.mjs test/native-archive-view.test.mjs test/native-archive-ui.test.mjs`: PASS, 142/142.
+- `git diff --check`, `node --check src/game.mjs`, and `node --check test/native-save-import.test.mjs`: PASS.
+- Existing hash-pinned chronology is documented in `research/evidence/reports/20261110-sparse-native-load-repair-current-tree.md`.
+
+This closes a local regression-coverage gap for sparse repair ordering. Generated `.sa` acceptance, original-app save/reload, and the other sparse-load equivalence gaps remain unresolved; row 15 remains `PARTIAL_MODELED`.

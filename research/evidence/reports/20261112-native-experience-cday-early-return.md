@@ -27,10 +27,10 @@ The same early return had also suppressed the approximate progression for a loca
 
 ## Current source hashes
 
-- `src/game.mjs`: `e51e38413af9136fc3a672a150ee29bf93101bb7d09a2df9738e0f8c6ce064f7`
+- `src/game.mjs`: `d5b9fc10d2c4b7e4b2a7c3e8ce9d9e662919bc75d2ec6583c4a89aa360bcc470`
 - `src/main.mjs`: `d51ca703b84911fc458490a0b66ca9b6aad5b93a14ed24149501e718aacaf0ac`
-- `test/game.test.mjs`: `8943b62412248d7108dec90f3f2a921d8566ce5256a24de1f256ee0402e502f6`
-- `test/ui.test.mjs`: `b208aeada565ab097d74f15a5a37ea02c04c653a9a7a1a4de508147cbe02a9aa`
+- `test/game.test.mjs`: `06ac2007e2b13ee048264ef4fdaa838a10c3567f547faf780e75865228bbcc0c`
+- `test/ui.test.mjs`: `da59d49c4d22801a0b4156c654f61fe1efb8e2ac9f18fa16736ed23a0219f55b`
 - `test/native-event81-producer.test.mjs`: `b33c6a85baafab7c38a92d5a41f93939a4e6b4e1fce7d35b94e4fdc4a113dba4`
-- `test/native-autorecruitment.test.mjs`: `58e3a0cedc5b61d5b17164844c910d058e0886af410f64d61eceb191b59ab3d0`
+- `test/native-autorecruitment.test.mjs`: `770605e06a4520830902e41748d87e87f18c311e85bf78c2381a2b0f9cc3d3d2`
 - `test/native-adday-fallback.test.mjs`: `e8b28d0292dae3c520398cd705af7b008bc166f092c5787b9253ac5a90f8f358`

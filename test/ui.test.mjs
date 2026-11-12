@@ -3286,17 +3286,35 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
     dataset: { equipPerson: '2', equipSlot: '3' },
     value: '1',
   } });
+  const savedBeforeExileCountdownCheck = saved;
+  const exileCountdownState = JSON.parse(saved);
+  exileCountdownState.nativeAutoSelectMode = NATIVE_AUTOSELECT_MODE.countdown;
+  saved = JSON.stringify(exileCountdownState);
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'disciples' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'select-person', id: '2' } }) } });
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'expel-person', id: '2' } }) } });
   assert.match(app.innerHTML, /data-native-exile-confirmation/);
   assert.match(app.innerHTML, /確定要將此人逐出師門嗎？/);
   assert.match(app.innerHTML, /data-action="native-exile-confirm"/);
   assert.match(app.innerHTML, /data-action="native-exile-cancel"/);
+  const exileModalStart = app.innerHTML.indexOf('<div class="native-choice-modal native-exile-confirm-modal"');
+  const exileModalSectionEnd = app.innerHTML.indexOf('</section>', exileModalStart);
+  assert.ok(exileModalStart >= 0 && exileModalSectionEnd > exileModalStart,
+    'the exile prompt should render its own confirmation modal');
+  const exileConfirmationMarkup = app.innerHTML.slice(exileModalStart, exileModalSectionEnd);
+  assert.doesNotMatch(exileConfirmationMarkup, /native-choice-countdown|倒數|秒後拒絕/,
+    'the exile path uses root.showask and does not start root.autoselect even when the setting is countdown');
   assert.equal(JSON.parse(saved).disciples.find((person) => person.id === 2).leave, false,
     'opening the native confirmation does not change the save');
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-exile-cancel' } }) } });
   assert.doesNotMatch(app.innerHTML, /data-native-exile-confirmation/);
   assert.equal(JSON.parse(saved).disciples.find((person) => person.id === 2).leave, false,
     'the native No choice closes the prompt without changing the save');
+  saved = savedBeforeExileCountdownCheck;
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'disciples' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'select-person', id: '2' } }) } });
 
   const exileRolls = [0.9, 0.2, 0.72, 0.5];
   const restoreNativeRandom = withNativeRandom(exileRolls);
