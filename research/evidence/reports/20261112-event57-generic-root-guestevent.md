@@ -1,10 +1,10 @@
-# Native event 57 expiry revalidation
+# Native event 57 expiry: generic root.guestevent follow-up
 
 Date: 2026-11-12 (Asia/Taipei)
 
 ## Finding
 
-The hash-pinned event-57 expiry path resolves the current person by ID and calls `root.guestevent` at `0x00B85B28` through the shared tail. The previous prototype treated every known non-seven family as a no-op. That omitted the non-seven branch in `root.guestevent`: it checks `flags.Contains(30)` and `root.checklive(person.par0)`, schedules event 179 on strict `Random.value < 0.5` with a `[360, 3600)` delay, and otherwise falls through to the ordinary non-seven selector.
+The hash-pinned event-57 expiry path resolves the current person by ID and calls `root.guestevent` at `0x00B85B28` through the shared tail. The prior prototype treated every known non-seven family as a no-op. That omitted the non-seven branch in `root.guestevent`: it checks `flags.Contains(30)` and `root.checklive(person.par0)`, schedules event 179 on strict `Random.value < 0.5` with a `[360, 3600)` delay, and otherwise falls through to the ordinary non-seven selector.
 
 ## Repair
 
@@ -20,6 +20,6 @@ The event-66 no-candidate tail was corrected in the same increment to use this f
 
 ## Verification and limits
 
-- Focused event-57/61/62/66 tests: **8 passed**, 475 unrelated tests filtered from `test/game.test.mjs`.
+- Focused event-57/61/62/66 game tests: **8 passed**, 475 unrelated tests filtered from `test/game.test.mjs`.
 - `node --check src/game.mjs`, `node --check test/game.test.mjs`, `git diff --check`, and 27-row matrix parsing: **PASS**.
 - The native app is unavailable. Unity global RNG parity, controlled original-app behavior, exact rendered output, and full gameplay equivalence remain unverified; replica-matrix row 24 remains `PARTIAL_MODELED`.
