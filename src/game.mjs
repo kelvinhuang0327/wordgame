@@ -13282,20 +13282,9 @@ function advanceNativeGuestEvent57Expiry(game, person, rng) {
     return unresolved('event57-self-record-unknown');
   }
   if (!Number.isInteger(person.fami)) return unresolved('event57-family-unknown');
-  // The event-57 adday handler resolves the current person by ID and calls
-  // root.guestevent. That helper returns before drawing RNG for non-family-7.
-  if (person.fami !== 7) {
-    return {
-      personId: person.id,
-      eventNum: 57,
-      eventTime: expiredEventTime,
-      status: 'native-noop-known-gate',
-      reason: 'root-guestevent-requires-family-7',
-    };
-  }
-  if (typeof rng !== 'function') return unresolved('event57-rng-unknown');
-
-  const guestEventFollowup = scheduleNativeGuestEventSelection(person, rng, { familySeven: true });
+  // Event 57 re-enters the full root.guestevent method. Non-seven families
+  // still run the flag-30/par0 event-179 gate or its selector fallback.
+  const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, person, rng);
   return {
     personId: person.id,
     eventNum: 57,

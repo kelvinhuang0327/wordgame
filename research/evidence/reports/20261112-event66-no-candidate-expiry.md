@@ -21,7 +21,7 @@ The event-62 handler also now defers an unknown normalized job result until its 
 - `research/evidence/native-legacy-creation-analysis.json`, SHA-256 `a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b`: maps event 66 to handler `0x00B0EC30`.
 - `.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt`, SHA-256 `e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be`: records the candidate gates and the no-candidate sentinel path at `0x00B11340–0x00B11360`; `0x00B12FA0` calls `root.guestevent` at `0x00B12FF4`.
 - `.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt`, SHA-256 `04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4`: identifies `0x00B85B28` as `root.guestevent(person)` and shows the non-seven flag-30/par0 checks, strict `.5` gate, event-179 assignment, and selector fallback.
-- `research/evidence/native-legacy-creation-analysis.json`: records the same `root.guestevent` gates, event-179 assignment, and `[360, 3600)` delay.
+- `research/evidence/native-legacy-creation-analysis.json`, SHA-256 `a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b`: records the same `root.guestevent` gates, event-179 assignment, and `[360, 3600)` delay.
 - `test/game.test.mjs`: verifies the strict event-66 `.1` miss, followed by the non-seven `.25` gate and event-179 delay; also verifies that advanceSeason leaves event 66 unresolved without proven `persons0` order.
 
 ## Verification and limits

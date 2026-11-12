@@ -15940,9 +15940,10 @@ test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
   assert.equal(isValidGameSave(state), true);
 });
 
-test('event 57 expiry stops at root.guestevent when the family-seven gate is known to miss', () => {
+test('event 57 expiry uses the non-seven root.guestevent selector when the event-179 gate is unavailable', () => {
   const state = game();
   const source = state.disciples[0];
+  source.leave = true;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((person) => { person.age = 17; });
   Object.assign(guest, { age: 17, eventNum: 57, eventTime: 1, fami: 4 });
@@ -15950,15 +15951,23 @@ test('event 57 expiry stops at root.guestevent when the family-seven gate is kno
 
   const result = advanceSeason(state, () => 0.99);
 
-  assert.deepEqual(result.nativeGuestKnownNoopEventExpirations, [{
+  assert.deepEqual(result.nativeGuestEvent57Resolutions, [{
     personId: guest.id,
     eventNum: 57,
     eventTime: 0,
-    status: 'native-noop-known-gate',
-    reason: 'root-guestevent-requires-family-7',
+    status: 'applied',
+    guestEventFollowup: {
+      status: 'scheduled-no-event',
+      scheduled: false,
+      fallbackRoll: Math.fround(0.99),
+      selectorRoll: Math.fround(0.99),
+      eventTime: 7131,
+      eventNum: 0,
+      remainingGuestEventUnknown: false,
+    },
   }]);
-  assert.equal(guest.eventNum, 57);
-  assert.equal(guest.eventTime, 0);
+  assert.equal(guest.eventNum, 0);
+  assert.equal(guest.eventTime, 7131, 'the non-seven selector fallback assigns the standard root.guestevent delay');
   assert.deepEqual(result.nativeGuestUnresolvedEventExpirations, []);
   assert.equal(isValidGameSave(state), true);
 });
