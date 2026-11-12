@@ -105,20 +105,21 @@
     "cwtime compares target progress with worktime[type][target]; the alchemy and equipment branches create the selected pill or equipment after the threshold is reached.",
     "cwtime constructs the slot rate key work{type}tar{slot}speed and the selected-target progress key work{type}tar{slot}time{selectedTarget}; it adds the saved rate-map value to that progress value each xun.",
     "When progress reaches worktime[type][selectedTarget], cwtime writes zero to that progress key. The type-5 branch then increments dan{selectedTarget} by one; type 6 enters the native equipment-creation branch.",
-    "The recovered static worktime rows contain 11 alchemy thresholds [3, 10, 30, 60, 300, 600, 900, 1200, 2400, 3600, 7200] and 8 forging thresholds [60, 300, 1200, 2400, 4500, 9000, 18000, 36000]."
+    "The recovered static worktime rows contain 11 alchemy thresholds [3, 10, 30, 60, 300, 600, 900, 1200, 2400, 3600, 7200] and 8 forging thresholds [60, 300, 1200, 2400, 4500, 9000, 18000, 36000].",
+    "Before reading slot counts, root.cwtime builds work{type}build and reads it from mydicbool; the method returns immediately when that Boolean is false or its key is absent. The same-build mydicbool.get_Item body returns false for an absent key."
   ],
   "prototype_changes": [
-    "Automatic alchemy and forging use float32(dancost or equipcost amount / worktime) as the cwtime recipe input per xun for each affordable estimated slot.",
-    "The prototype reduces the active slot count to the number that can afford all modeled cwtime inputs; it does not yet include the additional work5/work6 float-ledger effects.",
-    "Progress speed remains an explicit estimate; current manager/worker assignment-to-native-slot mapping is not proven."
+    "Imported W5/W6 settlements apply the recovered fixed work ledgers and per-slot recipe/progress rules only when the corresponding work{type}build flag is true.",
+    "Imported W5/W6 settlement now returns without charging a recipe, advancing progress, or creating output when the build flag is absent or false.",
+    "Per-slot speed values are read from the saved float map; exact runtime speed computation and manager/worker-to-native-slot mapping remain unresolved."
   ],
   "unresolved": [
     "Exact native worker and manager slot identity, including whether the appointed manager occupies a productive slot.",
     "How manager, assistant, facility, trait, and equipment efficiency combine into the speed and cost multipliers.",
     "The full cwtime listing reports bad instruction data at the sliced function boundary; conclusions are limited to the recovered cost/worktime and threshold branches.",
     "Native resource-ID meaning, the calculation and lifecycle of per-slot speed values, and output/event ordering require additional evidence or controlled original-app replay.",
-    "Numeric values and runtime initialization source for dns.work5_grass, dns.work5_drug, dns.work6_rock, and dns.work6_money remain unknown; exact ledger keys and flow direction are documented in native-work-resource-keys.json.",
-    "These work5/work6 fixed-work effects are not included in the prototype total xun accounting."
+    "Original-app build activation, real-time cadence, exact slot-speed generation, and visible inventory conversion remain unverified.",
+    "Controlled original-app comparison and save/reload acceptance remain unavailable."
   ],
   "rea_evidence_records": [
     {

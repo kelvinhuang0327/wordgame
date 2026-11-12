@@ -27,6 +27,11 @@
       "scope": "createquip condition-array and Unity quality-roll behavior"
     },
     {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicbool.txt",
+      "sha256": "2f4d7a5c78b03307dae5d5a27e06548f6568fada87d44fad42bd4bf31258b55b",
+      "scope": "same-build mydicbool.get_Item behavior used by root.cwtime build gate"
+    },
+    {
       "path": "research/evidence/equipment-generation-analysis.json",
       "scope": "createquip category, effect-table, and generated effect-value behavior"
     }
@@ -81,7 +86,8 @@
     "implemented": [
       "Imported W6 completion passes the saved p0 maker ID (or the native missing-key default zero) into equipment creation.",
       "Newly created gear preserves its maker and native category-scoped ID while retaining a separate local UI ID.",
-      "The recovered creator side effect writes the exact four-integer event-11 payload and the local gear list refreshes the equipment panel."
+      "The recovered creator side effect writes the exact four-integer event-11 payload and the local gear list refreshes the equipment panel.",
+      "Imported W5/W6 cwtime reads work{type}build through mydicbool.get_Item and returns before recipe settlement when the value is false or absent."
     ],
     "estimated": [
       "UnityEngine.Random state and exact sampling distribution.",

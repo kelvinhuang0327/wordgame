@@ -9395,7 +9395,7 @@ test('imported W5 cwtime settles the saved slot speed, pill-input ledgers, progr
     work5tar0time1: 8,
   };
   state.nativeSaveMaps = {
-    flags: {}, floats0: {}, floats, helps: {},
+    flags: { work5build: true }, floats0: {}, floats, helps: {},
     ints: { work51lv: 1, work5tar0: 1, work5tar0lv: 0, w5: 0 },
     sf: {},
   };
@@ -9431,7 +9431,7 @@ test('imported W6 cwtime records the native p0 maker, gear ID, and event 11 payl
     work6tar0time2: worktime - 2.5,
   };
   state.nativeSaveMaps = {
-    flags: {}, floats0: {}, floats, helps: {},
+    flags: { work6build: true }, floats0: {}, floats, helps: {},
     ints: { work61lv: 1, work6tar0: 2, work6tar0lv: 1, work6tar0p0: 42, w6: 0 },
     sf: {},
   };
@@ -9535,7 +9535,9 @@ test('imported W5/W6 cwtime treats a missing saved speed key as native zero', ()
       [scenario.workType === 5 ? 'w5' : 'w6']: 0,
       ...(scenario.makerKey ? { [scenario.makerKey]: 42 } : {}),
     };
-    state.nativeSaveMaps = { flags: {}, floats0: {}, floats, helps: {}, ints, sf: {} };
+    state.nativeSaveMaps = {
+      flags: { [`work${scenario.workType}build`]: true }, floats0: {}, floats, helps: {}, ints, sf: {},
+    };
     state.nativeFloats = floats;
     state.workforceCounts[scenario.jobId] = 0;
     const equipmentCount = state.equipment.length;

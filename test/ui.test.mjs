@@ -6942,7 +6942,7 @@ test('native xun completion discloses estimated W6 equipment output', async () =
     floats.work6tar0speed = 100_000;
     floats.work6tar0time2 = 0;
     fixture.nativeSaveMaps = {
-      flags: {}, floats0: {}, floats, helps: {},
+      flags: { work6build: true }, floats0: {}, floats, helps: {},
       ints: { work61lv: 1, work6tar0: 2, work6tar0lv: 1, work6tar0p0: 42, w6: 0 },
       sf: {},
     };

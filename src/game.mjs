@@ -816,11 +816,19 @@ export function getNativeChampionshipMasterEligibility(game, candidate) {
   // checklivewithonevent, age >= 15, and a 30-row cap. That helper deliberately
   // does not reject onevent; showchoosemaster's later checklive does.
   for (const master of game.disciples) {
+    if (!hasKnownNativeChampionshipPickerState(master)) {
+      unresolvedMasterIds.push({ id: master?.id ?? null, reason: 'unknown-picker-live-state' });
+      // Unknown eligibility may consume one of the native 30 rows. Later local
+      // array entries cannot safely be offered as though the picker had room.
+      break;
+    }
     if (!isNativeChampionshipPickerRowEligible(master, game)) continue;
     const masterAge = getNativeKnownAge(master);
     if (masterAge === null) {
       unresolvedMasterIds.push({ id: master.id, reason: 'unknown-master-age' });
-      continue;
+      // The age gate runs before the row counter. An unknown age can change
+      // whether later people appear before the native 30-row cutoff.
+      break;
     }
     if (masterAge < NATIVE_CHAMPIONSHIP_MASTER_MIN_AGE) continue;
     pickerRows.push(master);
@@ -828,6 +836,10 @@ export function getNativeChampionshipMasterEligibility(game, candidate) {
   }
 
   for (const master of pickerRows) {
+    if (!hasKnownNativeCheckliveState(master)) {
+      unresolvedMasterIds.push({ id: master.id, reason: 'unknown-master-checklive-state' });
+      continue;
+    }
     if (!isNativeCheckliveEligible(master, game) || master.id === candidate.id) continue;
     if (!Number.isInteger(master.nativeLevelL) || master.nativeLevelL < 0
       || master.nativeLevelL >= NATIVE_AUTO_RECRUITMENT_APPRENTICE_LIMITS.length) {
@@ -872,6 +884,13 @@ function isNativeChampionshipPickerRowEligible(person, game) {
     return false;
   }
   return Boolean(person.alive && !person.isPet && !person.leave && !person.guest);
+}
+
+function hasKnownNativeChampionshipPickerState(person) {
+  if (person?.nativeOverviewEligibilityKnown === true) return true;
+  if (person?.nativeOverviewEligibilityKnown === false) return false;
+  return person !== null && typeof person === 'object'
+    && ['alive', 'isPet', 'guest', 'fly', 'leave'].every((key) => typeof person[key] === 'boolean');
 }
 
 function isResolvedNativeChampionship(event) {
@@ -13344,10 +13363,16 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   const selectedEnemyId = person.enemies[selectedIndex];
   const selectedMatches = game.disciples.filter((candidate) => candidate?.id === selectedEnemyId);
   if (selectedMatches.length > 1) return unresolved('event56-selected-enemy-duplicate-id', { removedEnemyIds, selectedEnemyId });
-  const target = selectedMatches[0] ?? null;
-  const enemyLive = target ? nativeCheckLive(game, target.id) : false;
-  if (!enemyLive || !target || !Number.isInteger(target.nativeLevelL)) {
-    if (target && !Number.isInteger(target.nativeLevelL)) {
+  const target = selectedMatches[0];
+  // The native path indexes dns.persons directly with Dictionary.get_Item.
+  // A dangling enemy ID throws before checklive or the guest-event tail; keep
+  // this branch unresolved instead of treating a missing row as merely dead.
+  if (!target) {
+    return unresolved('event56-selected-enemy-record-missing', { removedEnemyIds, selectedEnemyId, selectedIndex });
+  }
+  const enemyLive = nativeCheckLive(game, target.id);
+  if (!enemyLive || !Number.isInteger(target.nativeLevelL)) {
+    if (!Number.isInteger(target.nativeLevelL)) {
       return unresolved('event56-selected-enemy-level-unknown', { removedEnemyIds, selectedEnemyId });
     }
     const guestEventFollowup = followup();
@@ -13358,7 +13383,7 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
       eventTime: person.eventTime,
       status: isNativeGuestEventScheduleUnknown(guestEventFollowup)
         ? 'effects-applied-schedule-unknown' : 'applied',
-      branch: target ? 'selected-enemy-not-live' : 'selected-enemy-record-missing',
+      branch: 'selected-enemy-not-live',
       removedEnemyIds,
       selectedEnemyId,
       selectedIndex,
@@ -21381,9 +21406,25 @@ function appendNativeForgeHistory(game, slotIndex, item) {
 function applyNativeCwtime(game, jobId, rng = nativeUnityRandom) {
   const workType = NATIVE_WORK_TYPE_BY_JOB[jobId];
   const ints = game?.nativeSaveMaps?.ints;
+  const flags = game?.nativeSaveMaps?.flags;
   const floats = game?.nativeFloats;
   if (![5, 6].includes(workType) || !isRecord(ints) || !isRecord(floats)) {
     return { applied: false, workType, activeSlots: 0, completedSlots: 0, slots: [] };
+  }
+  if (!isRecord(flags)) {
+    return {
+      applied: false, reason: 'incomplete-native-work-flags', workType,
+      activeSlots: 0, completedSlots: 0, slots: [],
+    };
+  }
+  // root.cwtime reads mydicbool["work" + type + "build"] and returns before
+  // the slot loop when the key is absent or false. Do not charge recipes,
+  // advance progress, or create outputs for a disabled native workshop.
+  if (flags[`work${workType}build`] !== true) {
+    return {
+      applied: true, reason: `native-work${workType}build-disabled`, workType,
+      activeSlots: 0, completedSlots: 0, slots: [],
+    };
   }
   const savedSlotCount = ints[`work${workType}1lv`];
   const slotCount = Number.isSafeInteger(savedSlotCount) && savedSlotCount >= 0
