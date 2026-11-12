@@ -197,6 +197,57 @@ test('event 67 expiry stops at the native no-candidate result after clearfriends
   assert.equal(isValidGameSave(state), true);
 });
 
+test('event 67 follow-up keeps an unknown flag-30 par0 check unresolved', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  actor.nativeFlags = [30];
+  actor.par0 = 999;
+  actor.nativePar0Known = false;
+  actor.nativeRelationshipsKnown = false;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestEvent67Resolutions;
+
+  assert.equal(expiry.status, 'effects-applied-schedule-unknown');
+  assert.equal(expiry.guestEventFollowup.status, 'unknown-par0');
+  assert.equal(actor.eventNum, 67, 'an unresolved checklive gate does not invent a selector result');
+  assert.equal(actor.eventTime, 0);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 does not treat a missing par0 target as dead without complete roster evidence', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    persons0OrderProvenance: { build: '1.368/4', status: 'unknown' },
+  };
+  actor.nativeFlags = [30];
+  actor.par0 = 0x7ffffffe;
+  actor.nativePar0Known = true;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestEvent67Resolutions;
+
+  assert.equal(expiry.status, 'effects-applied-schedule-unknown');
+  assert.equal(expiry.guestEventFollowup.status, 'unknown-par0-target');
+  assert.equal(actor.eventNum, 67, 'an incomplete dictionary projection cannot prove a missing par0 is absent');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 treats a known par0 sentinel as checklive false and proceeds to the selector', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  actor.nativeFlags = [30];
+  actor.par0 = -1;
+  actor.nativePar0Known = true;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestKnownNoopEventExpirations;
+
+  assert.equal(expiry.eventNum, 67);
+  assert.equal(expiry.guestEventFollowup.status, 'scheduled-no-event');
+  assert.equal(actor.eventNum, 0);
+  assert.equal(isValidGameSave(state), true);
+});
+
 test('event 67 expiry fails closed without mutating when the first friend record is missing', () => {
   const { state, actor } = event67Fixture();
   actor.friends = [0x7ffffffe];

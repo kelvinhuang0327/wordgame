@@ -13233,9 +13233,11 @@ test('root.guestevent rejects invalid selector and delay draws without replacing
 test('adday guestevent rejects invalid family gate and fallback selector draws', () => {
   const resolveInvalidRoll = (invalidIndex, invalidRoll) => {
     const state = game();
+    for (const candidate of state.disciples) candidate.fly = false;
     const person = state.disciples[1];
     person.nativeFlags = [30];
     person.par0 = state.disciples[0].id;
+    person.nativePar0Known = true;
     person.eventNum = 42;
     person.eventTime = 123;
     const rolls = [0.9, 0.1, 0, 0.5, 0.5];
@@ -13268,9 +13270,11 @@ test('adday guestevent rejects invalid family gate and fallback selector draws',
   assert.equal(invalidFallback.draws, 5, 'an invalid fallback selector must not consume the delay');
 
   const invalidDelayState = game();
+  for (const candidate of invalidDelayState.disciples) candidate.fly = false;
   const invalidDelayPerson = invalidDelayState.disciples[1];
   invalidDelayPerson.nativeFlags = [30];
   invalidDelayPerson.par0 = invalidDelayState.disciples[0].id;
+  invalidDelayPerson.nativePar0Known = true;
   invalidDelayPerson.eventNum = 42;
   invalidDelayPerson.eventTime = 123;
   const invalidDelayRolls = [0.9, 0.1, 0, 0.1, -0.01];
@@ -15336,6 +15340,7 @@ test('new adday people refresh the confirmed global native book collection', () 
 test('event 567 counts down, resolves creator state, applies feel and writes native histories', () => {
   const state = game();
   const source = state.disciples[0];
+  source.fly = false;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   assert.equal(guest.nativeFaceSaveQueued, true);
   state.disciples.forEach((disciple) => { disciple.age = 17; });
@@ -15417,6 +15422,7 @@ test('event 567 counts down, resolves creator state, applies feel and writes nat
 test('event 567 schedules event 179 only through the recovered guestevent gates', () => {
   const state = game();
   const source = state.disciples[0];
+  source.fly = false;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((disciple) => { disciple.age = 17; });
   guest.age = 17;
@@ -15445,6 +15451,7 @@ test('root.guestevent applies the verified non-family selector, enemy-list check
   const resolve = (selectorRoll, { enemies = [], enemiesKnown = true, fami = 17 } = {}) => {
     const state = game();
     const source = state.disciples[0];
+    source.fly = false;
     source.leave = true;
     const guest = createNativeAddayGuest(state, source, () => 0).person;
     state.disciples.forEach((disciple) => { disciple.age = 17; });
@@ -15944,6 +15951,7 @@ test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
 test('event 57 expiry uses the non-seven root.guestevent selector when the event-179 gate is unavailable', () => {
   const state = game();
   const source = state.disciples[0];
+  source.fly = false;
   source.leave = true;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((person) => { person.age = 17; });
@@ -19192,6 +19200,7 @@ test('event 179 counts down, applies known fallin calls, gifts equipment, and re
   const state = game();
   state.disciples.forEach(markCompleteNativeRelationships);
   const source = state.disciples[0];
+  source.fly = false;
   Object.assign(source, { nativeRelationshipsKnown: true, sexCode: 3 });
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((disciple) => { disciple.age = 17; });
@@ -19245,6 +19254,7 @@ test('event 179 uses one level roll, preserves occupied gear slots, and validate
   const resolveGift = (levelRoll, occupyCategoryZero = false) => {
     const state = game();
     const source = state.disciples[0];
+    source.fly = false;
     state.disciples.forEach(markCompleteNativeRelationships);
     const guest = createNativeAddayGuest(state, source, () => 0).person;
     markCompleteNativeRelationships(guest);
@@ -19410,6 +19420,7 @@ test('event 567 applies the native -10 feel branch and distinct 571/572 history 
   ]) {
     const state = game();
     const source = state.disciples[0];
+    source.fly = false;
     Object.assign(source, creatorState);
     const guest = createNativeAddayGuest(state, source, () => 0).person;
     guest.feel = 25;

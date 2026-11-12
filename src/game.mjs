@@ -11577,7 +11577,8 @@ const NATIVE_GUEST_EVENT_SCHEDULE_UNKNOWN_STATUSES = new Set([
 ]);
 
 function isNativeGuestEventScheduleUnknown(result) {
-  return NATIVE_GUEST_EVENT_SCHEDULE_UNKNOWN_STATUSES.has(result?.status);
+  return NATIVE_GUEST_EVENT_SCHEDULE_UNKNOWN_STATUSES.has(result?.status)
+    || result?.status?.startsWith('unknown-par0') === true;
 }
 
 function isNativeUnityRandomValue(sample) {
@@ -11708,42 +11709,79 @@ function scheduleNativeAddayGuestFollowup(game, person, rng) {
   if (!Number.isInteger(person.fami)) return { status: 'unknown-family', remainingGuestEventUnknown: true };
   if (!Array.isArray(person.nativeFlags)) return { status: 'unknown-flags', remainingGuestEventUnknown: true };
 
-  if (person.nativeFlags.includes(30) && nativeCheckLive(game, person.par0)) {
-    const gateSample = readNativeGuestEventRandomSample(rng);
-    if (!gateSample.ok) {
-      return unknownNativeGuestEventScheduleRng(`adday-guest-followup-gate-${gateSample.reason}`, {
-        ...(gateSample.sample === undefined ? {} : { gateRoll: gateSample.sample }),
-      });
+  if (person.nativeFlags.includes(30)) {
+    if (person.nativePar0Known !== true || !Number.isInteger(person.par0)
+      || person.par0 < -1 || person.par0 > 0x7fffffff) {
+      return { status: 'unknown-par0', remainingGuestEventUnknown: true };
     }
-    const gateRoll = gateSample.value;
-    if (gateRoll < 0.5) {
-      const delayResult = readNativeGuestEventDelay(rng, NATIVE_ADDAY_GUEST_EVENT_DELAY);
-      if (!delayResult.ok) {
-        return unknownNativeGuestEventScheduleRng(`adday-guest-followup-delay-${delayResult.reason}`, {
-          gateRoll,
-          candidateEventNum: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
+    let par0Live = false;
+    if (person.par0 !== -1) {
+      const targetMatches = (game?.disciples ?? []).filter((candidate) => candidate?.id === person.par0);
+      if (targetMatches.length > 1) {
+        return { status: 'unknown-par0-target-duplicate', remainingGuestEventUnknown: true };
+      }
+      if (targetMatches.length === 0) {
+        const hasNativeRosterSnapshot = isRecord(game?.nativeImportMetadata)
+          || isRecord(game?.nativeSaveMaps?.ints)
+          || isRecord(game?.nativeSaveMaps?.floats)
+          || isRecord(game?.nativeSaveMaps?.flags)
+          || isRecord(game?.nativeFloats);
+        if (hasNativeRosterSnapshot) {
+          const dictionaryOrder = getProvenNativePersonsDictionaryOrder(game, game?.disciples);
+          if (!dictionaryOrder || dictionaryOrder.includes(person.par0)) {
+            return { status: 'unknown-par0-target', remainingGuestEventUnknown: true };
+          }
+        }
+      } else {
+        const liveCheck = nativeCheckLiveWithKnownPrefix(game, person.par0);
+        if (liveCheck.status !== 'known') {
+          return {
+            status: 'unknown-par0-target-state',
+            reason: liveCheck.unknownField,
+            remainingGuestEventUnknown: true,
+          };
+        }
+        par0Live = liveCheck.eligible;
+      }
+    }
+
+    if (par0Live) {
+      const gateSample = readNativeGuestEventRandomSample(rng);
+      if (!gateSample.ok) {
+        return unknownNativeGuestEventScheduleRng(`adday-guest-followup-gate-${gateSample.reason}`, {
+          ...(gateSample.sample === undefined ? {} : { gateRoll: gateSample.sample }),
         });
       }
-      const eventTime = delayResult.eventTime;
-      person.eventTime = eventTime;
-      person.eventNum = NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT;
-      return {
-        status: 'scheduled-event-179',
-        scheduled: true,
-        gateRoll,
-        eventTime,
-        eventNum: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
-        remainingGuestEventUnknown: false,
-      };
+      const gateRoll = gateSample.value;
+      if (gateRoll < 0.5) {
+        const delayResult = readNativeGuestEventDelay(rng, NATIVE_ADDAY_GUEST_EVENT_DELAY);
+        if (!delayResult.ok) {
+          return unknownNativeGuestEventScheduleRng(`adday-guest-followup-delay-${delayResult.reason}`, {
+            gateRoll,
+            candidateEventNum: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
+          });
+        }
+        const eventTime = delayResult.eventTime;
+        person.eventTime = eventTime;
+        person.eventNum = NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT;
+        return {
+          status: 'scheduled-event-179',
+          scheduled: true,
+          gateRoll,
+          eventTime,
+          eventNum: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
+          remainingGuestEventUnknown: false,
+        };
+      }
+      const fallbackSample = readNativeGuestEventRandomSample(rng);
+      if (!fallbackSample.ok) {
+        return unknownNativeGuestEventScheduleRng(`adday-guest-followup-selector-${fallbackSample.reason}`, {
+          gateRoll,
+          ...(fallbackSample.sample === undefined ? {} : { fallbackRoll: fallbackSample.sample }),
+        });
+      }
+      return scheduleNativeGuestEventSelection(person, rng, { gateRoll, selectorRoll: fallbackSample.value });
     }
-    const fallbackSample = readNativeGuestEventRandomSample(rng);
-    if (!fallbackSample.ok) {
-      return unknownNativeGuestEventScheduleRng(`adday-guest-followup-selector-${fallbackSample.reason}`, {
-        gateRoll,
-        ...(fallbackSample.sample === undefined ? {} : { fallbackRoll: fallbackSample.sample }),
-      });
-    }
-    return scheduleNativeGuestEventSelection(person, rng, { gateRoll, selectorRoll: fallbackSample.value });
   }
 
   return scheduleNativeGuestEventSelection(person, rng);
