@@ -15818,18 +15818,21 @@ test('guest event 62 preserves checklive flying-death before a later unknown can
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 62), false);
 });
 
-test('guest event 66 preserves the strict candidate miss and re-enters guestevent', () => {
+test('guest event 66 preserves the strict candidate miss and runs the non-seven event-179 followup', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventNum = 66;
   actor.eventTime = 0;
   actor.nativeLevelL = 1;
   actor.enemies = [];
+  actor.nativeFlags = [30];
+  actor.par0 = target.id;
   target.nativeJob = 0;
   target.nativeLevelL = 1;
-  let draws = 0;
+  const draws = [0.1, 0.25, 0.5];
+  let drawCount = 0;
 
   const result = gameApi.advanceNativeGuestEvent66Expiry(
-    state, actor, [target], () => { draws += 1; return 0.1; }, true,
+    state, actor, [target], () => { drawCount += 1; return draws.shift(); }, true,
   );
 
   assert.equal(result.status, 'native-no-candidate');
@@ -15838,12 +15841,17 @@ test('guest event 66 preserves the strict candidate miss and re-enters guesteven
     roll: Math.fround(0.1),
     threshold: Math.fround(0.1),
   }], 'the strict native threshold rejects equality');
-  assert.equal(draws, 1);
+  assert.equal(drawCount, 3, 'candidate miss, event-179 gate, and native integer delay consume in order');
   assert.deepEqual(result.guestEventFollowup, {
-    status: 'family-seven-gate-noop', scheduled: false, remainingGuestEventUnknown: false,
+    status: 'scheduled-event-179',
+    scheduled: true,
+    gateRoll: Math.fround(0.25),
+    eventTime: 1980,
+    eventNum: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
+    remainingGuestEventUnknown: false,
   });
-  assert.equal(actor.eventNum, 66);
-  assert.equal(actor.eventTime, 0);
+  assert.equal(actor.eventNum, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT);
+  assert.equal(actor.eventTime, 1980);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 66), false);
 });
 

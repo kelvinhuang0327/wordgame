@@ -13254,8 +13254,9 @@ export function advanceNativeGuestEvent66Expiry(
     }
   }
 
-  // The mapped no-selection tail re-enters root.guestevent(source).
-  const guestEventFollowup = scheduleNativeGuestExpiryFollowup(person, rng);
+  // The mapped no-selection tail re-enters root.guestevent(source), which has
+  // both the fami-7 selector and the non-seven flag-30/par0/event-179 path.
+  const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, person, rng);
   return {
     personId: person.id,
     eventNum: 66,
