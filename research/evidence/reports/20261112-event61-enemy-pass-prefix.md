@@ -18,6 +18,6 @@ The installed 1.368 event switch maps event 61 to handler `0x00B0EE18`. The hand
 
 ## Verification and limits
 
-- Focused event-61 game tests: **2 passed**, 479 unrelated tests filtered in the current test file.
+- Focused event-61 game tests: **2 passed**, 481 unrelated tests filtered in the current test file.
 - `node --check src/game.mjs`, `node --check test/game.test.mjs`, and `git diff --check`: **PASS**.
 - The native app was unavailable. Candidate selection, bounty/history branches, whole-xun Unity RNG state, and controlled runtime parity remain unresolved; replica-matrix row 4 remains partial.

@@ -6,11 +6,11 @@ Date: 2026-11-12 (Asia/Taipei)
 
 The installed 1.368 switch maps event 62 to `0x00B0EA40`. In the candidate scan, after reading the candidate's native job discriminator, the handler calls `root.checklive(candidateId)` at `0x00B0EB3C` before later level, relationship, tag, and random gates. The hash-pinned `root.checklive` body first reads the fly flag at `person + 0x68` and calls `person.set_live(false)` when it is true; it then evaluates pet, live, leave, onevent, and guest flags.
 
-The previous event-62 model required all six live-state flags to be known before calling its checklive model. A candidate with a known `fly=true` and an unknown later flag therefore skipped the earlier native death write.
+The previous event-62 model required all six live-state flags to be known before calling its checklive model. A candidate with a known `fly=true` and an unknown later flag therefore skipped the earlier native death write. The model also returned immediately when the normalized job discriminator was unknown, even though the native job value gate follows `root.checklive`, the level comparison, and the source relationship-list checks.
 
 ## Repair
 
-Event 62 now evaluates the checklive prefix in native order. It applies the known `set_live(false)` transition for a flying candidate and records it in `candidateLiveEffects`. That setter makes the live gate false, so the scan advances. A later unknown candidate input remains unresolved while the earlier death prefix stays applied. For non-flying candidates, an unknown checklive flag stops at its actual gate.
+Event 62 now evaluates the checklive prefix in native order. It applies the known `set_live(false)` transition for a flying candidate and records it in `candidateLiveEffects`. That setter makes the live gate false, so the scan advances. A later unknown candidate input remains unresolved while the earlier death prefix stays applied. For non-flying candidates, an unknown checklive flag stops at its actual gate. An unknown job discriminator is now reported only at the native job gate, after checklive, level, and relationship checks have run.
 
 ## Evidence
 
@@ -21,6 +21,6 @@ Event 62 now evaluates the checklive prefix in native order. It applies the know
 
 ## Verification and limits
 
-- Focused event-61/62 game tests: **4 passed**, 477 unrelated tests filtered.
+- Focused event-61/62 game tests: **4 passed**, 479 unrelated tests filtered in the current test file.
 - `node --check src/game.mjs`, `node --check test/game.test.mjs`, and `git diff --check`: **PASS**.
 - The native app was unavailable. Full event-62 candidate/order parity, whole-xun Unity RNG state, and controlled runtime comparison remain unresolved; replica-matrix row 4 remains partial.

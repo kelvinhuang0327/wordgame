@@ -13037,9 +13037,6 @@ export function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
       return unresolved('event62-candidate-record-unknown', { candidateIndex: index, randomDraws });
     }
     const normalizedJob = nativeRejobtDiscriminator(candidate.nativeJob);
-    if (normalizedJob === null) {
-      return unresolved('event62-candidate-job-unknown', { candidateId: candidate.id, candidateIndex: index, randomDraws });
-    }
     const candidateLive = nativeCheckLiveWithKnownPrefix(game, candidate.id);
     if (candidateLive.liveTransition) {
       candidateLiveEffects.push({ candidateId: candidate.id, ...candidateLive.liveTransition });
@@ -13066,6 +13063,9 @@ export function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
     }
     if (person.friends.includes(candidate.id)) continue;
     if (person.enemies.includes(candidate.id)) continue;
+    if (normalizedJob === null) {
+      return unresolved('event62-candidate-job-unknown', { candidateId: candidate.id, candidateIndex: index, randomDraws });
+    }
     // Native computes (rejobt + 1) as uint32 and skips only values above 3
     // or exactly 2. In addition to 0 and 2, this admits rejobt(-1) === -1.
     const jobPlusOne = (normalizedJob + 1) >>> 0;
@@ -13165,6 +13165,104 @@ export function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
           : resolution.status === 'no-candidate' ? 'native-no-candidate' : resolution.status
         : 'expiry-effect-unresolved',
     resolution,
+    ...(candidateLiveEffects.length ? { candidateLiveEffects } : {}),
+    guestEventFollowup,
+  };
+}
+
+export function advanceNativeGuestEvent66Expiry(
+  game, person, persons0, rng, persons0OrderParityKnown = false,
+) {
+  const expiredEventTime = person?.eventTime;
+  const candidateLiveEffects = [];
+  const unresolved = (reason, extra = {}) => ({
+    personId: person?.id,
+    eventNum: 66,
+    eventTime: expiredEventTime,
+    status: 'expiry-effect-unresolved',
+    reason,
+    ...(candidateLiveEffects.length ? { candidateLiveEffects } : {}),
+    ...extra,
+  });
+  const randomDraws = [];
+  if (!Number.isInteger(person?.id) || getDisciple(game, person.id) !== person
+    || person.guest !== true || person.eventNum !== 66 || expiredEventTime !== 0) {
+    return unresolved('event66-expiry-entry-state-unknown', { randomDraws });
+  }
+  if (!Array.isArray(persons0)) return unresolved('event66-persons0-roster-unknown', { randomDraws });
+  if (persons0OrderParityKnown !== true) {
+    return unresolved('event66-persons0-order-unknown', { randomDraws });
+  }
+
+  for (let candidateIndex = 0; candidateIndex < persons0.length; candidateIndex += 1) {
+    const candidate = persons0[candidateIndex];
+    if (!candidate || !Number.isInteger(candidate.id)) {
+      return unresolved('event66-candidate-record-unknown', { candidateIndex, randomDraws });
+    }
+
+    // The native handler obtains the rejobt discriminator, then calls
+    // root.checklive before using that discriminator at the later job gate.
+    const normalizedJob = nativeRejobtDiscriminator(candidate.nativeJob);
+    const candidateLive = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (candidateLive.liveTransition) {
+      candidateLiveEffects.push({ candidateId: candidate.id, ...candidateLive.liveTransition });
+    }
+    if (candidateLive.status === 'unknown') {
+      return unresolved('event66-candidate-live-state-unknown', {
+        candidateId: candidate.id, candidateIndex, randomDraws,
+        unknownField: candidateLive.unknownField,
+      });
+    }
+    if (!candidateLive.eligible) continue;
+
+    if (!Number.isInteger(candidate.nativeLevelL)) {
+      return unresolved('event66-candidate-level-unknown', { candidateId: candidate.id, candidateIndex, randomDraws });
+    }
+    if (!Number.isInteger(person.nativeLevelL)) {
+      return unresolved('event66-source-level-unknown', { candidateId: candidate.id, candidateIndex, randomDraws });
+    }
+    if (candidate.nativeLevelL < person.nativeLevelL) continue;
+    if (!nativeGuestEvent56ListKnown(person, 'enemies', 'enemies')) {
+      return unresolved('event66-source-enemy-list-unknown', { candidateId: candidate.id, candidateIndex, randomDraws });
+    }
+    if (person.enemies.includes(candidate.id)) continue;
+    if (normalizedJob === null) {
+      return unresolved('event66-candidate-job-unknown', { candidateId: candidate.id, candidateIndex, randomDraws });
+    }
+
+    // Native rejobt candidates 0, 2 and -1 reach the strict 0.1 roll.
+    const jobPlusOne = (normalizedJob + 1) >>> 0;
+    if (![0, 1, 3].includes(jobPlusOne)) continue;
+    const sample = readNativeUnityRandomSample(rng);
+    if (!sample.ok) {
+      randomDraws.push({
+        candidateId: candidate.id, roll: null, status: 'unknown-rng', randomReason: sample.reason,
+        ...(Object.hasOwn(sample, 'sample') ? { invalidRandomValue: sample.sample } : {}),
+      });
+      return unresolved('event66-invalid-candidate-random-value', {
+        candidateId: candidate.id, candidateIndex, randomDraws, randomReason: sample.reason,
+        ...(Object.hasOwn(sample, 'sample') ? { invalidRandomValue: sample.sample } : {}),
+      });
+    }
+    const roll = sample.value;
+    const threshold = Math.fround(0.1);
+    randomDraws.push({ candidateId: candidate.id, roll, threshold });
+    if (roll < threshold) {
+      return unresolved('event66-selected-candidate-tail-unknown', {
+        selectedCandidateId: candidate.id, candidateIndex, normalizedJob, roll, threshold, randomDraws,
+      });
+    }
+  }
+
+  // The mapped no-selection tail re-enters root.guestevent(source).
+  const guestEventFollowup = scheduleNativeGuestExpiryFollowup(person, rng);
+  return {
+    personId: person.id,
+    eventNum: 66,
+    eventTime: 0,
+    status: isNativeGuestEventScheduleUnknown(guestEventFollowup)
+      ? 'effects-applied-schedule-unknown' : 'native-no-candidate',
+    randomDraws,
     ...(candidateLiveEffects.length ? { candidateLiveEffects } : {}),
     guestEventFollowup,
   };
@@ -14853,6 +14951,9 @@ function advanceNativeUnresolvedGuestFollowupEvent(
   if (person.eventNum === 58) return advanceNativeGuestEvent58Expiry(game, person, rng);
   if (person.eventNum === 61) return advanceNativeGuestEvent61Expiry(game, person, persons0, rng);
   if (person.eventNum === 62) return advanceNativeGuestEvent62Expiry(game, person, persons0, rng);
+  if (person.eventNum === 66) {
+    return advanceNativeGuestEvent66Expiry(game, person, persons0, rng, persons0OrderParityKnown);
+  }
   if (person.eventNum === 60) return advanceNativeGuestEvent60Expiry(game, person, rng);
   if (person.eventNum === 57) return advanceNativeGuestEvent57Expiry(game, person, rng);
   if (person.eventNum === 56) return advanceNativeGuestEvent56Expiry(game, person, rng);

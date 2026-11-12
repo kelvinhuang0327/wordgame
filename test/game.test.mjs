@@ -91,6 +91,7 @@ const testIntegerRangeArgumentIndex = new Map([
   ['advanceNativeGuestEvent58Expiry', 2],
   ['advanceNativeGuestEvent61Expiry', 3],
   ['advanceNativeGuestEvent62Expiry', 3],
+  ['advanceNativeGuestEvent66Expiry', 3],
   ['advanceNativeGuestEvent59', 2],
   ['advanceNativeRareAwakening', 2],
   ['advanceNativeType0CheckprotEvent', 1],
@@ -15793,7 +15794,7 @@ test('guest event 62 preserves checklive flying-death before a later unknown can
   const { state, actor, target, rescuer } = guestEvent56Fixture(3);
   actor.eventNum = 62;
   actor.eventTime = 0;
-  target.nativeJob = 0;
+  target.nativeJob = null;
   target.fly = true;
   target.guest = undefined;
   rescuer.nativeJob = null;
@@ -15804,6 +15805,8 @@ test('guest event 62 preserves checklive flying-death before a later unknown can
 
   assert.equal(result.status, 'expiry-effect-unresolved');
   assert.equal(result.reason, 'event62-candidate-job-unknown');
+  assert.equal(result.candidateId, rescuer.id,
+    'the first candidate’s unknown job is skipped after checklive proves it non-live; the later candidate reaches the job gate');
   assert.deepEqual(result.candidateLiveEffects, [{
     candidateId: target.id,
     status: 'applied-known-deadperson-append',
@@ -15813,6 +15816,51 @@ test('guest event 62 preserves checklive flying-death before a later unknown can
   assert.equal(target.nativeOnChange, true);
   assert.deepEqual(state.nativeDeadPersonIds, [target.id]);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 62), false);
+});
+
+test('guest event 66 preserves the strict candidate miss and re-enters guestevent', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 66;
+  actor.eventTime = 0;
+  actor.nativeLevelL = 1;
+  actor.enemies = [];
+  target.nativeJob = 0;
+  target.nativeLevelL = 1;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent66Expiry(
+    state, actor, [target], () => { draws += 1; return 0.1; }, true,
+  );
+
+  assert.equal(result.status, 'native-no-candidate');
+  assert.deepEqual(result.randomDraws, [{
+    candidateId: target.id,
+    roll: Math.fround(0.1),
+    threshold: Math.fround(0.1),
+  }], 'the strict native threshold rejects equality');
+  assert.equal(draws, 1);
+  assert.deepEqual(result.guestEventFollowup, {
+    status: 'family-seven-gate-noop', scheduled: false, remainingGuestEventUnknown: false,
+  });
+  assert.equal(actor.eventNum, 66);
+  assert.equal(actor.eventTime, 0);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 66), false);
+});
+
+test('advanceSeason dispatches guest event 66 and keeps unknown persons0 order unresolved', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  actor.eventNum = 66;
+  actor.eventTime = 1;
+  actor.enemies = [];
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ eventNum }) => eventNum === 66);
+
+  assert.equal(expiry?.reason, 'event66-persons0-order-unknown');
+  assert.equal(expiry?.eventTime, 0);
+  assert.deepEqual(expiry?.randomDraws, []);
+  assert.equal(actor.eventTime, 0);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 66), false);
 });
 
 test('guest event 62 rejects a coercible non-number before applying enemy or history effects', () => {
