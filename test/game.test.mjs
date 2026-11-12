@@ -89,6 +89,8 @@ const testIntegerRangeArgumentIndex = new Map([
   ['advanceNativeGuestEvent55Expiry', 2],
   ['advanceNativeGuestEvent56Expiry', 2],
   ['advanceNativeGuestEvent58Expiry', 2],
+  ['advanceNativeGuestEvent61Expiry', 3],
+  ['advanceNativeGuestEvent62Expiry', 3],
   ['advanceNativeGuestEvent59', 2],
   ['advanceNativeRareAwakening', 2],
   ['advanceNativeType0CheckprotEvent', 1],
@@ -15762,6 +15764,55 @@ test('guest event 61 rejects a coercible non-number before applying candidate or
   assert.equal(target.alive, true);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 61), false);
   assert.equal(isValidGameSave(state), true);
+});
+
+test('guest event 61 preserves its enemy-pass draw before unknown persons0 input', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 61;
+  actor.eventTime = 0;
+  actor.enemies = [target.id];
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent61Expiry(
+    state, actor, null, () => { draws += 1; return 0.95; },
+  );
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event61-persons0-unknown');
+  assert.equal(result.randomDraws.length, 1);
+  assert.deepEqual(result.randomDraws[0], {
+    phase: 'enemy-list-gate', enemyId: target.id, roll: Math.fround(0.95),
+  });
+  assert.equal(draws, 1, 'the first native enemy pass samples before the persons0 candidate read');
+  assert.equal(actor.alive, true);
+  assert.equal(target.alive, true);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 61), false);
+});
+
+test('guest event 62 preserves checklive flying-death before a later unknown candidate', () => {
+  const { state, actor, target, rescuer } = guestEvent56Fixture(3);
+  actor.eventNum = 62;
+  actor.eventTime = 0;
+  target.nativeJob = 0;
+  target.fly = true;
+  target.guest = undefined;
+  rescuer.nativeJob = null;
+
+  const result = gameApi.advanceNativeGuestEvent62Expiry(
+    state, actor, [target, rescuer], undefined,
+  );
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event62-candidate-job-unknown');
+  assert.deepEqual(result.candidateLiveEffects, [{
+    candidateId: target.id,
+    status: 'applied-known-deadperson-append',
+    alive: false,
+  }]);
+  assert.equal(target.alive, false, 'root.checklive first calls set_live(false) for a flying candidate');
+  assert.equal(target.nativeOnChange, true);
+  assert.deepEqual(state.nativeDeadPersonIds, [target.id]);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 62), false);
 });
 
 test('guest event 62 rejects a coercible non-number before applying enemy or history effects', () => {

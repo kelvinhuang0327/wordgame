@@ -2136,6 +2136,29 @@ function nativeCheckLive(game, personId) {
   return person.alive && !person.isPet && !person.leave && !person.onevent && !person.guest;
 }
 
+function nativeCheckLiveWithKnownPrefix(game, personId) {
+  if (personId === -1) return { status: 'known', eligible: false };
+  const person = getDisciple(game, personId);
+  if (!person) return { status: 'known', eligible: false };
+  if (typeof person.fly !== 'boolean') return { status: 'unknown', unknownField: 'fly' };
+
+  const liveTransition = person.fly === true
+    ? applyNativePersonSetLive(game, person, false) : null;
+  // The setter makes _live false, which proves checklive returns false even
+  // when later eligibility fields are unavailable.
+  if (person.alive === false) return { status: 'known', eligible: false, liveTransition };
+  if (person.isPet === true) return { status: 'known', eligible: false, liveTransition };
+  if (typeof person.isPet !== 'boolean') return { status: 'unknown', unknownField: 'isPet', liveTransition };
+  if (person.alive !== true) return { status: 'unknown', unknownField: 'alive', liveTransition };
+  if (person.leave === true) return { status: 'known', eligible: false, liveTransition };
+  if (typeof person.leave !== 'boolean') return { status: 'unknown', unknownField: 'leave', liveTransition };
+  if (person.onevent === true) return { status: 'known', eligible: false, liveTransition };
+  if (typeof person.onevent !== 'boolean') return { status: 'unknown', unknownField: 'onevent', liveTransition };
+  if (person.guest === true) return { status: 'known', eligible: false, liveTransition };
+  if (typeof person.guest !== 'boolean') return { status: 'unknown', unknownField: 'guest', liveTransition };
+  return { status: 'known', eligible: true, liveTransition };
+}
+
 // person.adday calls root.checklive0 for the rare partner/master branch. The
 // recovered body checks _live and onevent; it does not share nativeCheckLive's
 // pet/leave/guest exclusions or flying-person side effect.
@@ -12782,7 +12805,7 @@ function appendNativeGuestEvent62History(game, source, winner) {
   return { personalPayload, sectPayload, yearCapture, season };
 }
 
-function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
+export function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
   const expiredEventTime = person?.eventTime;
   const unresolved = (reason, extra = {}) => ({
     personId: person?.id,
@@ -12798,9 +12821,6 @@ function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
   }
   if (!nativeGuestEvent56ListKnown(person, 'enemies', 'enemies')) {
     return unresolved('event61-source-enemy-list-unknown');
-  }
-  if (!Array.isArray(persons0) || typeof rng !== 'function') {
-    return unresolved('event61-persons0-or-rng-unknown');
   }
 
   const randomDraws = [];
@@ -12834,6 +12854,13 @@ function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
       }
       nativeCheckLive(game, enemyId);
     }
+  }
+
+  // The native handler completes its source-enemy pass before it reads the
+  // persons0 candidate sequence. Preserve that pass and its known effects
+  // when the later candidate sequence cannot be reconstructed.
+  if (!Array.isArray(persons0)) {
+    return unresolved('event61-persons0-unknown', { randomDraws });
   }
 
   const selectedRandomDraws = [];
@@ -12984,14 +13011,16 @@ function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
   };
 }
 
-function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
+export function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
   const expiredEventTime = person?.eventTime;
+  const candidateLiveEffects = [];
   const unresolved = (reason, extra = {}) => ({
     personId: person?.id,
     eventNum: 62,
     eventTime: expiredEventTime,
     status: 'expiry-effect-unresolved',
     reason,
+    ...(candidateLiveEffects.length ? { candidateLiveEffects } : {}),
     ...extra,
   });
   if (!Number.isInteger(person?.id) || getDisciple(game, person.id) !== person
@@ -13011,11 +13040,19 @@ function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
     if (normalizedJob === null) {
       return unresolved('event62-candidate-job-unknown', { candidateId: candidate.id, candidateIndex: index, randomDraws });
     }
-    if (['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']
-      .some((field) => typeof candidate[field] !== 'boolean')) {
-      return unresolved('event62-candidate-live-state-unknown', { candidateId: candidate.id, candidateIndex: index, randomDraws });
+    const candidateLive = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (candidateLive.liveTransition) {
+      candidateLiveEffects.push({ candidateId: candidate.id, ...candidateLive.liveTransition });
     }
-    if (!nativeCheckLive(game, candidate.id)) continue;
+    if (candidateLive.status === 'unknown') {
+      return unresolved('event62-candidate-live-state-unknown', {
+        candidateId: candidate.id,
+        candidateIndex: index,
+        randomDraws,
+        unknownField: candidateLive.unknownField,
+      });
+    }
+    if (!candidateLive.eligible) continue;
     if (!Number.isInteger(candidate.nativeLevelL)) {
       return unresolved('event62-candidate-level-unknown', { candidateId: candidate.id, candidateIndex: index, randomDraws });
     }
@@ -13128,6 +13165,7 @@ function advanceNativeGuestEvent62Expiry(game, person, persons0, rng) {
           : resolution.status === 'no-candidate' ? 'native-no-candidate' : resolution.status
         : 'expiry-effect-unresolved',
     resolution,
+    ...(candidateLiveEffects.length ? { candidateLiveEffects } : {}),
     guestEventFollowup,
   };
 }
