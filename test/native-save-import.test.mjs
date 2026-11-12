@@ -6,7 +6,7 @@ import { nativePersonFaceLayers } from '../src/native-person-face-renderer.mjs';
 import { generateNativeEquipmentSoulFace, generateNativePersonAppearance } from '../src/native-person-appearance.mjs';
 import { projectNativeDeadPersonArchive } from '../src/native-archive-view.mjs';
 import { decodeNativeSaveDirectory, encodeNativeSaveDirectory } from '../scripts/native_save_format.mjs';
-import { advanceSeason as nativeAdvanceSeason, applyNativeLoadRepairs, attemptBreakthrough, createGame, createNativeAutoRecruitment, equipItem, expelDisciple as nativeExpelDisciple, getGuardFormationUpgradePreview, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeBookWritingCapacity, getNativeMarketPreview, isValidGameSave, loadNativeSaveArchiveAsync, loadSavedGame, loadSavedGameAsync, saveGame, saveGameAsync, SAVE_KEY, unequipItem, upgradeBreakthroughMerit, upgradeGuardFormation, usePill } from '../src/game.mjs';
+import { advanceNativeGuestEvent56Expiry, advanceNativeGuestEvent58Expiry, advanceSeason as nativeAdvanceSeason, applyNativeLoadRepairs, attemptBreakthrough, createGame, createNativeAutoRecruitment, equipItem, expelDisciple as nativeExpelDisciple, getGuardFormationUpgradePreview, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeBookWritingCapacity, getNativeMarketPreview, isValidGameSave, loadNativeSaveArchiveAsync, loadSavedGame, loadSavedGameAsync, saveGame, saveGameAsync, SAVE_KEY, unequipItem, upgradeBreakthroughMerit, upgradeGuardFormation, usePill } from '../src/game.mjs';
 import { createNativeUnityRandom } from '../src/native-unity-rng.mjs';
 import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
@@ -108,6 +108,113 @@ function nativeFixture() {
     expectedEquipmentFaces: { category0: storedStyleFace, category4: importedFace, category4Conflict: conflictingFaceVariant },
   };
 }
+
+test('imported complete native dictionary preserves event56 missing-key exception', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].id = 0;
+  decoded.tables.livepersons_n_value.records[1].id = 1;
+  const { game: imported, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0);
+  assert.deepEqual(report.persons0OrderProvenance.importedPersonIdsInOrder, [0, 1]);
+
+  const [actor, target] = imported.disciples;
+  Object.assign(actor, {
+    fami: 3,
+    nativeLevelL: 1,
+    nativeEnemyListKnown: true,
+    enemies: [target.id, 999],
+  });
+  Object.assign(target, { alive: false });
+  let draws = 0;
+
+  assert.throws(() => advanceNativeGuestEvent56Expiry(imported, actor, () => {
+    draws += 1;
+    return 0.99;
+  }), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+  assert.equal(draws, 1);
+  assert.deepEqual(actor.enemies, [999]);
+  assert.deepEqual(imported.nativeHistoryEvents, []);
+});
+
+test('event56 keeps a missing-key lookup unresolved after an untracked roster mutation', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].id = 0;
+  decoded.tables.livepersons_n_value.records[1].id = 1;
+  const { game: imported, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0);
+
+  const [actor, target] = imported.disciples;
+  Object.assign(actor, {
+    fami: 3,
+    nativeLevelL: 1,
+    nativeEnemyListKnown: true,
+    enemies: [target.id, 999],
+  });
+  Object.assign(target, { alive: false });
+  imported.disciples.push({
+    id: 2,
+    alive: true,
+    fly: false,
+    isPet: false,
+    leave: false,
+    onevent: false,
+    guest: false,
+  });
+  let draws = 0;
+
+  const result = advanceNativeGuestEvent56Expiry(imported, actor, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-selected-enemy-record-missing');
+  assert.equal(result.selectedEnemyId, 999);
+  assert.equal(draws, 1);
+  assert.deepEqual(actor.enemies, [999]);
+  assert.deepEqual(imported.nativeHistoryEvents, []);
+});
+
+test('event58 clearrefriends preserves its removal prefix before a proven missing-key exception', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].id = 0;
+  decoded.tables.livepersons_n_value.records[1].id = 1;
+  const { game: imported, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0);
+
+  const [actor, staleRefriend] = imported.disciples;
+  Object.assign(actor, {
+    guest: true,
+    fami: 3,
+    eventNum: 58,
+    eventTime: 0,
+    nativeRelationshipsKnown: true,
+    friends: [],
+    refriends: [staleRefriend.id, 999],
+  });
+  Object.assign(staleRefriend, { alive: false });
+  let draws = 0;
+
+  assert.throws(() => advanceNativeGuestEvent58Expiry(imported, actor, () => {
+    draws += 1;
+    return 0;
+  }), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+
+  assert.deepEqual(actor.refriends, [999],
+    'the native clearrefriends loop removes a known dead entry before looking up the missing key');
+  assert.equal(draws, 0, 'selection and the shared guest-event tail occur after clearrefriends');
+  assert.deepEqual(imported.nativeHistoryEvents, []);
+});
 
 test('native person order provenance allows repeated dense live IDs but rejects sparse keys', () => {
   const dense = nativeFixture();

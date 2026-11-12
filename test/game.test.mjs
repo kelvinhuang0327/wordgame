@@ -15979,7 +15979,7 @@ test('event 56 clears invalid enemy entries, chooses a target and applies the de
   assert.equal(rescuer.fami, 5);
 });
 
-test('event 56 stops at a missing selected enemy after the native clearenemy skip', () => {
+test('event 56 keeps a missing selected enemy unresolved when dictionary completeness is unknown', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   const dead = { ...target, id: 100, alive: false, tags: [], fami: 1 };
   const missingEnemyId = 999;
@@ -16002,6 +16002,96 @@ test('event 56 stops at a missing selected enemy after the native clearenemy ski
   assert.equal(draws, 1, 'the event consumes the mapped enemy-selection draw before the dictionary lookup');
   assert.equal(actor.nativeGuestEvent56Resolved, false);
   assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 throws the native missing-key type when complete dictionary provenance proves absence', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  state.disciples.forEach((person, index) => { person.id = index; });
+  for (const person of state.disciples) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+    });
+  }
+  const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
+  state.disciples.push(dead);
+  actor.enemies = [dead.id, 999];
+  const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    peopleImported: importedPersonIdsInOrder.length,
+    peopleAfterNativeLoadRepair: importedPersonIdsInOrder.length,
+    peopleLoadRepairApplied: 0,
+    peopleRejected: 0,
+    nativeLoadRepairPlan: { status: 'not-required' },
+    nativePostLoadCreatedPersonIds: [],
+    persons0OrderProvenance: {
+      status: 'proven',
+      build: '1.368/4',
+      reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+      importedPersonIdsInOrder,
+    },
+  };
+  let draws = 0;
+
+  assert.throws(() => gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.99;
+  }), (error) => {
+    assert.equal(error.name, 'KeyNotFoundException');
+    assert.equal(error.nativeType, 'System.Collections.Generic.KeyNotFoundException');
+    assert.equal(error.key, 999);
+    return true;
+  });
+
+  assert.deepEqual(actor.enemies, [999],
+    'the native clearenemy forward-index skip leaves the dangling ID for selection');
+  assert.equal(draws, 1, 'the event consumes the enemy-selection draw before Dictionary.get_Item');
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 keeps a missing selected enemy unresolved when import rejected person rows', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  state.disciples.forEach((person, index) => { person.id = index; });
+  for (const person of state.disciples) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+    });
+  }
+  const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
+  state.disciples.push(dead);
+  actor.enemies = [dead.id, 999];
+  const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    peopleImported: importedPersonIdsInOrder.length,
+    peopleAfterNativeLoadRepair: importedPersonIdsInOrder.length,
+    peopleLoadRepairApplied: 0,
+    peopleRejected: 1,
+    nativeLoadRepairPlan: { status: 'not-required' },
+    nativePostLoadCreatedPersonIds: [],
+    persons0OrderProvenance: {
+      status: 'proven',
+      build: '1.368/4',
+      reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+      importedPersonIdsInOrder,
+    },
+  };
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-selected-enemy-record-missing');
+  assert.equal(result.selectedEnemyId, 999);
+  assert.equal(draws, 1);
+  assert.deepEqual(actor.enemies, [999]);
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
   assert.deepEqual(state.nativeHistoryEvents, []);
 });
 

@@ -5758,6 +5758,36 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
   return orderedPeople;
 }
 
+function hasProvenCompleteNativePersonsDictionary(game) {
+  const metadata = game?.nativeImportMetadata;
+  const plan = metadata?.nativeLoadRepairPlan;
+  const baseCount = metadata?.peopleAfterNativeLoadRepair;
+  const applied = metadata?.peopleLoadRepairApplied;
+  const postLoadCreatedIds = metadata?.nativePostLoadCreatedPersonIds;
+  const repairCount = plan?.status === 'not-required'
+    ? 0
+    : plan?.status === 'applied' && Array.isArray(plan.missingTargetIds)
+      ? plan.missingTargetIds.length
+      : null;
+  return metadata?.sourceBuild === '1.368'
+    && metadata.peopleRejected === 0
+    && Number.isInteger(baseCount) && baseCount >= 0
+    && metadata.peopleImported === baseCount
+    && Number.isInteger(applied) && repairCount === applied
+    && Array.isArray(postLoadCreatedIds)
+    && baseCount + postLoadCreatedIds.length === game?.disciples?.length
+    && getProvenNativePersonsDictionaryOrder(game, game.disciples) !== null;
+}
+
+function throwNativeMissingPersonDictionaryKeyIfProven(game, key) {
+  if (!hasProvenCompleteNativePersonsDictionary(game)) return false;
+  const error = new Error('Native person dictionary lookup failed.');
+  error.name = 'KeyNotFoundException';
+  error.nativeType = 'System.Collections.Generic.KeyNotFoundException';
+  error.key = key;
+  throw error;
+}
+
 function resolveNativeEvent70Expiry(game, source, rng, persons0, persons0OrderParityKnown = false) {
   if (!Number.isInteger(source?.id) || source.nativeLevelKnown === false
     || !Number.isInteger(source.nativeLevelL)
@@ -13135,34 +13165,38 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   }
 
   const refriendRecords = new Map();
-  for (const refriendId of person.refriends) {
+  const removedRefriendIds = [];
+  let cleanupIndex = 0;
+  while (cleanupIndex < person.refriends.length) {
+    const refriendId = person.refriends[cleanupIndex];
     if (!Number.isInteger(refriendId)) return unresolved('event58-refriend-id-unknown', { refriendId });
     const matches = game.disciples.filter((candidate) => candidate?.id === refriendId);
+    if (matches.length === 0) {
+      throwNativeMissingPersonDictionaryKeyIfProven(game, refriendId);
+      return unresolved('event58-refriend-record-unknown', {
+        refriendId,
+        removedRefriendIds,
+      });
+    }
     if (matches.length !== 1 || matches[0] !== getDisciple(game, refriendId)) {
       return unresolved('event58-refriend-record-unknown', { refriendId });
     }
     if (typeof matches[0].alive !== 'boolean') {
-      return unresolved('event58-refriend-live-state-unknown', { refriendId });
+      return unresolved('event58-refriend-live-state-unknown', { refriendId, removedRefriendIds });
     }
     refriendRecords.set(refriendId, matches[0]);
-  }
-
-  // person.clearrefriends removes dead/self entries and rechecks the shifted
-  // item at the same index after RemoveAt.
-  const remainingRefriends = [...person.refriends];
-  const removedRefriendIds = [];
-  let cleanupIndex = 0;
-  while (cleanupIndex < remainingRefriends.length) {
-    const refriendId = remainingRefriends[cleanupIndex];
-    const candidate = refriendRecords.get(refriendId);
+    const candidate = matches[0];
     if (candidate.alive !== true || candidate.id === person.id) {
-      remainingRefriends.splice(cleanupIndex, 1);
+      person.refriends.splice(cleanupIndex, 1);
       removedRefriendIds.push(refriendId);
       continue;
     }
     cleanupIndex += 1;
   }
-  person.refriends.splice(0, person.refriends.length, ...remainingRefriends);
+
+  // person.clearrefriends removes dead/self entries and rechecks the shifted
+  // item at the same index after RemoveAt.
+  const remainingRefriends = [...person.refriends];
 
   const followup = () => scheduleNativeGuestExpiryFollowup(person, rng);
   const finish = (branch, extra = {}, branchApplied = false) => {
@@ -13365,9 +13399,12 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   if (selectedMatches.length > 1) return unresolved('event56-selected-enemy-duplicate-id', { removedEnemyIds, selectedEnemyId });
   const target = selectedMatches[0];
   // The native path indexes dns.persons directly with Dictionary.get_Item.
-  // A dangling enemy ID throws before checklive or the guest-event tail; keep
-  // this branch unresolved instead of treating a missing row as merely dead.
+  // A dangling enemy ID throws before checklive or the guest-event tail. Only
+  // throw when the imported/current roster provenance proves the dictionary
+  // membership complete; a missing row in a partial local projection is not
+  // enough evidence that the native key is absent.
   if (!target) {
+    throwNativeMissingPersonDictionaryKeyIfProven(game, selectedEnemyId);
     return unresolved('event56-selected-enemy-record-missing', { removedEnemyIds, selectedEnemyId, selectedIndex });
   }
   const enemyLive = nativeCheckLive(game, target.id);
