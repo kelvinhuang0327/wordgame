@@ -15979,6 +15979,32 @@ test('event 56 clears invalid enemy entries, chooses a target and applies the de
   assert.equal(rescuer.fami, 5);
 });
 
+test('event 56 stops at a missing selected enemy after the native clearenemy skip', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  const dead = { ...target, id: 100, alive: false, tags: [], fami: 1 };
+  const missingEnemyId = 999;
+  state.disciples.push(dead);
+  actor.enemies = [dead.id, missingEnemyId];
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-selected-enemy-record-missing');
+  assert.deepEqual(result.removedEnemyIds, [dead.id]);
+  assert.equal(result.selectedEnemyId, missingEnemyId);
+  assert.equal(result.selectedIndex, 0);
+  assert.deepEqual(actor.enemies, [missingEnemyId],
+    'clearenemy removes the dead row and skips the shifted missing ID for that pass');
+  assert.equal(draws, 1, 'the event consumes the mapped enemy-selection draw before the dictionary lookup');
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
 test('advanceSeason dispatches event 56 expiry through the ordinary xun path', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventTime = 1;
