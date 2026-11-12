@@ -15933,6 +15933,45 @@ test('event 58 keeps a missing refriend unresolved after applying its known clea
   assert.deepEqual(state.nativeHistoryEvents, []);
 });
 
+test('event 58 takes the empty-refriends tail without requiring the actor friends list', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [];
+  actor.nativeRelationshipsKnown = false;
+  actor.nativeImportedRecord = { refriends: [] };
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'native-noop-known-gate');
+  assert.equal(result.branch, 'no-live-refriends');
+  assert.equal(result.guestEventFollowup.status, 'family-seven-gate-noop');
+  assert.equal(calls, 0, 'the empty-refriends tail consumes no selection draw');
+});
+
+test('event 58 removes a nonreciprocal refriend before requiring the actor friends list', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id];
+  actor.nativeRelationshipsKnown = false;
+  actor.nativeImportedRecord = { refriends: [target.id] };
+  target.age = 17;
+  target.nativeAgeKnown = true;
+  target.feel = 20;
+  target.friends = [];
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'applied');
+  assert.equal(result.branch, 'selected-person-no-longer-reciprocates');
+  assert.deepEqual(actor.refriends, []);
+  assert.equal(target.feel, 20);
+  assert.equal(calls, 1, 'selection occurs before the reciprocal-friend gate');
+});
+
 test('advanceSeason dispatches guest event 58 expiry through the modeled handler', () => {
   const state = game();
   const [actor, target] = state.disciples;

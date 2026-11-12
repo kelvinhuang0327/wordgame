@@ -13160,9 +13160,6 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   if (!nativeGuestEvent56ListKnown(person, 'refriends', 'refriends')) {
     return unresolved('event58-refriends-list-unknown');
   }
-  if (!nativeGuestEvent56ListKnown(person, 'friends', 'friends')) {
-    return unresolved('event58-actor-friends-list-unknown');
-  }
 
   const refriendRecords = new Map();
   const removedRefriendIds = [];
@@ -13252,6 +13249,14 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   }
   if (targetAge < 15) {
     return finish('selected-person-under-age-gate', { selectedIndex, selectedPersonId });
+  }
+
+  if (!nativeGuestEvent56ListKnown(person, 'friends', 'friends')) {
+    return unresolved('event58-actor-friends-list-unknown', {
+      removedRefriendIds,
+      selectedIndex,
+      selectedPersonId,
+    });
   }
 
   // The native instruction passes W22 (the random list index) here, rather
