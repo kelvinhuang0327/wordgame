@@ -3730,6 +3730,7 @@ async function exportNativeSaveZip() {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
     return;
   }
+  const exportGame = structuredClone(game);
   const {
     archive, projectedNewEquipmentKeys, skippedNewEquipmentKeys,
     projectedEquipmentFaceKeys, skippedEquipmentFaceKeys,
@@ -3738,7 +3739,7 @@ async function exportNativeSaveZip() {
     skippedIds, projectedPartialLivePersonIds, skippedLivePersonIds,
     skippedLiveEquipmentSlotIds, skippedEquipmentSlotIds,
     skippedEquipmentOwnerKeys, skippedDeathRelationPersonIds,
-  } = projectNativeDeadPersonArchive(sourceArchive, game);
+  } = projectNativeDeadPersonArchive(sourceArchive, exportGame);
   if (projectedPartialLivePersonIds.size > 0) {
     announce(`原生存檔 ZIP 未匯出：${projectedPartialLivePersonIds.size} 位稀疏載入修復人物只有部分候選列，建立器的其他欄位仍未確認。請保留目前本機進度；目前尚不支援把這些部分人物列寫回原生格式。`, 'warning');
     return;
@@ -3766,11 +3767,23 @@ async function exportNativeSaveZip() {
     announce(`原生存檔 ZIP 未匯出：${skippedPersonFaceIds.size} 筆已排入的人物外觀無法依已確認的資料表格式與向量投影；匯出會漏掉外觀變更。請保留目前本機進度，並先確認 persons_face 來源表與佇列資料。`, 'warning');
     return;
   }
+
+  const flushedDeadPersonCount = Array.isArray(exportGame.nativeDeadPersonIds)
+    ? exportGame.nativeDeadPersonIds.length : 0;
+  const flushedFaceEntries = Array.isArray(exportGame.nativeFaceSaveQueue)
+    ? structuredClone(exportGame.nativeFaceSaveQueue)
+    : exportGame.disciples
+      .filter((person) => person?.nativeFaceSaveQueued === true)
+      .map((person) => ({ personId: person.id, vector: person.nativeAppearance }));
+  const flushedFacePersonIds = new Set(flushedFaceEntries
+    .map(({ personId }) => personId).filter(Number.isInteger));
+  nativeImportBusy = true;
+  syncNativeMainLoopScheduler();
   try {
     const response = await fetch('/api/native-save/export', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tables: archive, maps: game.nativeSaveMaps ?? {} }),
+      body: JSON.stringify({ tables: archive, maps: exportGame.nativeSaveMaps ?? {} }),
     });
     if (!response.ok) {
       const result = await response.json().catch(() => ({}));
@@ -3779,15 +3792,46 @@ async function exportNativeSaveZip() {
     const blob = await response.blob();
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
-    const filenamePrefix = String(game.sectName ?? '宗門').replace(/[\\/:*?"<>|]/g, '_').trim() || '宗門';
+    const filenamePrefix = String(exportGame.sectName ?? '宗門').replace(/[\\/:*?"<>|]/g, '_').trim() || '宗門';
     link.href = url;
     link.download = `${filenamePrefix}-原生存檔.zip`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+
+    // qsavegame clears the transient death and face queues after their rows
+    // have been written. Persist the new archive and the same cleared queue
+    // state together so the next save appends only newly queued changes.
+    const flushedGame = structuredClone(game);
+    if (flushedDeadPersonCount > 0) {
+      flushedGame.nativeDeadPersonIds = (flushedGame.nativeDeadPersonIds ?? [])
+        .slice(flushedDeadPersonCount);
+    }
+    const currentFaceQueue = Array.isArray(flushedGame.nativeFaceSaveQueue)
+      ? flushedGame.nativeFaceSaveQueue : [];
+    flushedGame.nativeFaceSaveQueue = currentFaceQueue.slice(flushedFaceEntries.length);
+    const pendingFacePersonIds = new Set(flushedGame.nativeFaceSaveQueue
+      .map(({ personId }) => personId).filter(Number.isInteger));
+    for (const person of flushedGame.disciples) {
+      if (flushedFacePersonIds.has(person.id)) {
+        person.nativeFaceSaveQueued = pendingFacePersonIds.has(person.id);
+      }
+    }
+    if (!await persistGame(flushedGame, archive)) {
+      announce('ZIP 已匯出，但瀏覽器未能同步本機封存與存檔佇列；目前進度保留，待存佇列仍在。', 'warning');
+      return;
+    }
+    game = flushedGame;
+    nativeArchiveCache = archive;
+    render();
+
     const fileCount = Number(response.headers.get('X-Native-Save-File-Count')) || 0;
-    announce(`已匯出 ${fileCount} 個原生 .sa 檔案的 ZIP，包含 ${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量與 ${projectedPersonalHistoryRows.size} 筆個人記事列${skippedNewEquipmentKeys.size || skippedEquipmentFaceKeys.size || skippedPersonFaceIds.size || skippedPersonalHistoryRows.size ? `；另有 ${skippedNewEquipmentKeys.size} 件法器列、${skippedEquipmentFaceKeys.size} 組法器外觀、${skippedPersonFaceIds.size} 筆人物外觀及 ${skippedPersonalHistoryRows.size} 筆記事因順序、欄位或來源表不完整而略過` : ''}。內容尚未由原 App 載入驗收；匯出過程未修改 App Documents。`);
+    announce(`已匯出 ${fileCount} 個原生 .sa 檔案的 ZIP，包含 ${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量與 ${projectedPersonalHistoryRows.size} 筆個人記事列${skippedNewEquipmentKeys.size || skippedEquipmentFaceKeys.size || skippedPersonFaceIds.size || skippedPersonalHistoryRows.size ? `；另有 ${skippedNewEquipmentKeys.size} 件法器列、${skippedEquipmentFaceKeys.size} 組法器外觀、${skippedPersonFaceIds.size} 筆人物外觀及 ${skippedPersonalHistoryRows.size} 筆記事因順序、欄位或來源表不完整而略過` : ''}。本機封存與已寫入佇列已同步；內容尚未由原 App 載入驗收，匯出未修改 App Documents。`);
   } catch (error) {
     announce(error instanceof Error ? error.message : '原生存檔 ZIP 匯出失敗。', 'warning');
+  } finally {
+    nativeImportBusy = false;
+    syncNativeMainLoopScheduler();
+    render();
   }
 }
 

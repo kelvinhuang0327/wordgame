@@ -5,6 +5,7 @@ import { createGame, SAVE_KEY } from '../src/game.mjs';
 
 const handlers = new Map();
 let downloadedBlob = null;
+let failNextDatabaseWrite = false;
 const app = {
   innerHTML: '',
   querySelector() { return null; },
@@ -62,19 +63,39 @@ const storeValues = new Map([
 
 const database = {
   objectStoreNames: { contains: () => true },
-  transaction(storeName) {
+  transaction(storeName, mode) {
     const name = Array.isArray(storeName) ? storeName[0] : storeName;
-    return {
+    const expectedWrites = Array.isArray(storeName) ? storeName.length : 1;
+    const failThisTransaction = mode === 'readwrite' && failNextDatabaseWrite;
+    if (failThisTransaction) failNextDatabaseWrite = false;
+    const stagedWrites = [];
+    let settled = false;
+    const transaction = {
       objectStore(requestedName) {
+        const store = requestedName ?? name;
         return {
           get(key) {
-            const request = { result: storeValues.get(requestedName ?? name) ?? null };
+            const request = { result: storeValues.get(store) ?? null };
             queueMicrotask(() => request.onsuccess?.());
             return request;
+          },
+          put(record) {
+            stagedWrites.push([store, record]);
+            if (stagedWrites.length !== expectedWrites || settled) return;
+            settled = true;
+            queueMicrotask(() => {
+              if (failThisTransaction) {
+                transaction.onabort?.();
+                return;
+              }
+              for (const [targetStore, value] of stagedWrites) storeValues.set(targetStore, value);
+              transaction.oncomplete?.();
+            });
           },
         };
       },
     };
+    return transaction;
   },
 };
 
@@ -257,6 +278,24 @@ test('shows a local death as an appended archive projection and removes it from 
     id: game.nextEquipmentId++, categoryId: 0, nativeId: 31, nativeOwner: -1,
     name: '轉交法器', kind: '髮冠', attack: 0, hp: 0,
   });
+  const facePerson = game.disciples[0];
+  const queuedFaceVector = Array(22).fill(0);
+  queuedFaceVector[0] = facePerson.id;
+  queuedFaceVector[1] = 3;
+  queuedFaceVector[11] = 34;
+  queuedFaceVector[12] = 63;
+  queuedFaceVector[14] = 20;
+  queuedFaceVector[15] = 20;
+  queuedFaceVector[17] = 20;
+  queuedFaceVector[18] = 20;
+  queuedFaceVector[20] = 20;
+  queuedFaceVector[21] = 20;
+  facePerson.sexCode = 3;
+  facePerson.nativeAppearance = queuedFaceVector;
+  facePerson.nativeFaceSaveQueued = true;
+  game.nativeFaceSaveQueue = [{ personId: facePerson.id, vector: queuedFaceVector }];
+  archive.persons_face = { format: 'bare-json-sequence', records: [], recordEncodings: [] };
+  storeValues.set('native-archive', { version: 1, serialized: JSON.stringify(archive) });
   game.nativeDeadPersonIds = [888];
   storeValues.set('saves', { version: 23, savedAt: 3, serialized: JSON.stringify(game) });
 
@@ -297,6 +336,44 @@ test('shows a local death as an appended archive projection and removes it from 
   const originalFetch = globalThis.fetch;
   let exportRequest;
   downloadedBlob = null;
+  globalThis.fetch = async () => ({ ok: false, json: async () => ({ message: 'test export failure' }) });
+  try {
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const failedExportGame = JSON.parse(storeValues.get('saves').serialized);
+  assert.deepEqual(failedExportGame.nativeDeadPersonIds, [888],
+    'a failed ZIP request leaves the death queue pending');
+  assert.equal(failedExportGame.nativeFaceSaveQueue.length, 1,
+    'a failed ZIP request leaves the face queue pending');
+  assert.equal(JSON.parse(storeValues.get('native-archive').serialized).deadpersons_n_value.records.length, 1,
+    'a failed ZIP request does not advance the saved archive baseline');
+
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, '/api/native-save/export');
+    exportRequest = JSON.parse(options.body);
+    return {
+      ok: true,
+      headers: { get: (name) => name === 'X-Native-Save-File-Count' ? '30' : null },
+      blob: async () => new Blob(['zip-content'], { type: 'application/zip' }),
+    };
+  };
+  failNextDatabaseWrite = true;
+  try {
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const failedPersistGame = JSON.parse(storeValues.get('saves').serialized);
+  assert.deepEqual(failedPersistGame.nativeDeadPersonIds, [888],
+    'a failed local persistence transaction leaves the death queue pending');
+  assert.equal(failedPersistGame.nativeFaceSaveQueue.length, 1,
+    'a failed local persistence transaction leaves the face queue pending');
+  assert.equal(JSON.parse(storeValues.get('native-archive').serialized).deadpersons_n_value.records.length, 1,
+    'a failed local persistence transaction leaves the archive baseline unchanged');
+  assert.match(toast.textContent, /ZIP 已匯出，但瀏覽器未能同步本機封存/);
+
   globalThis.fetch = async (url, options) => {
     assert.equal(url, '/api/native-save/export');
     exportRequest = JSON.parse(options.body);
@@ -308,9 +385,27 @@ test('shows a local death as an appended archive projection and removes it from 
   };
   try {
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+    const flushedGame = JSON.parse(storeValues.get('saves').serialized);
+    const flushedArchive = JSON.parse(storeValues.get('native-archive').serialized);
+    assert.deepEqual(flushedGame.nativeDeadPersonIds, [],
+      'a successful native ZIP save clears the death queue in the persisted game state');
+    assert.deepEqual(flushedGame.nativeFaceSaveQueue, [],
+      'a successful native ZIP save clears the ordered face queue');
+    assert.equal(flushedGame.disciples.find(({ id }) => id === facePerson.id).nativeFaceSaveQueued, false,
+      'the compatibility marker clears after its queued face row is flushed');
+    assert.equal(flushedArchive.deadpersons_n_value.records.length, 2,
+      'the newly written death snapshot becomes the next local archive baseline');
+    assert.equal(flushedArchive.persons_face.records.length, 1,
+      'the newly written face row becomes the next local archive baseline');
+
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
   } finally {
     globalThis.fetch = originalFetch;
   }
+  assert.equal(exportRequest.tables.deadpersons_n_value.records.length, 2,
+    're-exporting without new queue entries does not append the same death snapshot again');
+  assert.equal(exportRequest.tables.persons_face.records.length, 1,
+    're-exporting without new face entries does not duplicate the flushed face row');
   assert.equal(exportRequest.tables.deadpersons_n_value.records.at(-1).equip.join(','), '-1,-1,-1,-1,-1');
   assert.deepEqual(exportRequest.maps, {});
   assert.equal(await downloadedBlob.text(), 'zip-content');

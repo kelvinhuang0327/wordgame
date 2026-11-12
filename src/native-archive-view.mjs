@@ -1641,8 +1641,21 @@ export function projectNativeDeadPersonArchive(archive, game) {
       partnerSetterSourceId: partnerSetterSourceByTargetId.get(person.id) ?? null,
       partnerSetterTargetAmbiguous: partnerSetterAmbiguousTargetIds.has(person.id),
     });
+    const equipmentProjection = projectNativePersonEquipmentSlots(
+      scalarProjection.record,
+      person,
+      equipmentByLocalId,
+      effectiveEquipmentRowsByKey,
+    );
+    if (equipmentProjection.projectedSlots.length > 0) projectedEquipmentSlotIds.add(id);
+    const allEquipmentSlotsKnown = Array.isArray(person.nativeEquipmentSlotsKnown)
+      && person.nativeEquipmentSlotsKnown.length === 5
+      && person.nativeEquipmentSlotsKnown.every((known) => known === true);
+    if (equipmentProjection.skippedSlots.length > 0 || !allEquipmentSlotsKnown) {
+      skippedEquipmentSlotIds.add(id);
+    }
     const projected = {
-      ...scalarProjection.record,
+      ...equipmentProjection.record,
       _live: Boolean(person.alive),
       onchange: scalarProjection.nativeSetterChanged
         ? true
@@ -1650,14 +1663,6 @@ export function projectNativeDeadPersonArchive(archive, game) {
     };
     if (nativeInt32(person.attack)) projected._atk = person.attack;
     if (nativeInt32(person.nativeJob)) projected._job = person.nativeJob;
-    if (Array.isArray(source.equip) && source.equip.length === 5
-      && source.equip.every((nativeId) => Number.isInteger(nativeId) && nativeId >= -1 && nativeId <= 0x7fffffff)) {
-      // Hash-pinned deadfly stores -1 at person.equip offsets +0x20..+0x30.
-      projected.equip = Array(5).fill(-1);
-      projectedEquipmentSlotIds.add(id);
-    } else {
-      skippedEquipmentSlotIds.add(id);
-    }
 
     // Native saves retain prior dead-person snapshots and append each newly
     // flushed ID; they do not rewrite the earlier history rows by ID.

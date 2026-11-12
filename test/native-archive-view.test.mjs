@@ -1855,8 +1855,10 @@ test('local death projection removes dead IDs from the live roster and appends s
     nativeDeadPersonIds: [4, 6, 6, 7],
     disciples: [
       { id: 4, alive: false, nativeOnChange: true, attack: 0, nativeJob: 0,
+        equipmentIds: Array(5).fill(null), nativeEquipmentSlotsKnown: Array(5).fill(true),
         nativeImportedRecord: { id: 4, namel: '青', namef: '山', _live: true, _age: 49, equip: [31, -1, -1, -1, -1], customNativeField: [3, 9] } },
       { id: 6, alive: false, attack: 17, nativeJob: 3,
+        equipmentIds: Array(5).fill(null), nativeEquipmentSlotsKnown: Array(5).fill(true),
         nativeImportedRecord: { id: 6, namel: '玄', namef: '月', _live: true, _age: 33, equip: [-1, 41, -1, -1, -1] } },
       { id: 7, alive: false },
     ],
@@ -1925,6 +1927,39 @@ test('a revived person still queued for death keeps its live row and pending dea
     { id: 12, _live: true, onchange: true, _age: 31 },
   ]);
   assert.equal(sourceLiveRow._live, false, 'projection keeps the imported live row immutable');
+});
+
+test('a queued set-live transition preserves equipment when deadfly did not clear the local slots', () => {
+  const sourceRow = { id: 18, _live: true, onchange: false, equip: [51, -1, -1, -1, -1] };
+  const archive = {
+    livepersons_n_value: { records: [sourceRow] },
+    deadpersons_n_value: { records: [] },
+    equips0_n_value: { records: [{ id: 51, _owner: 18 }] },
+  };
+
+  const projection = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [18],
+    disciples: [{
+      id: 18,
+      alive: false,
+      nativeOnChange: true,
+      equipmentIds: [501, null, null, null, null],
+      nativeEquipmentSlotsKnown: [true, true, true, true, true],
+      nativeImportedRecord: { id: 18, _live: true, onchange: false, equip: [51, -1, -1, -1, -1] },
+    }],
+    equipment: [{
+      id: 501, categoryId: 0, nativeId: 51, nativeOwner: 18,
+      nativeOwnerKnown: true, nativeOwnerRaw: 18,
+    }],
+  });
+
+  assert.deepEqual(projection.archive.deadpersons_n_value.records[0].equip, [51, -1, -1, -1, -1],
+    'the dead-person queue alone does not prove that person.deadfly cleared equipment');
+  assert.deepEqual(projection.archive.equips0_n_value.records, [{ id: 51, _owner: 18 }],
+    'a set_live(false) path does not transfer the item owner');
+  assert.deepEqual([...projection.projectedEquipmentSlotIds], []);
+  assert.deepEqual([...projection.skippedEquipmentSlotIds], []);
+  assert.equal(sourceRow._live, true, 'projection keeps the imported live row immutable');
 });
 
 test('native death projection preserves malformed source equipment slots and skips unknown gear ownership', () => {
