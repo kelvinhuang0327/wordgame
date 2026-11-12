@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { advanceSeason, createGame, isValidGameSave, migrateGameSave } from '../src/game.mjs';
+import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
 function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 } = {}) {
   const state = createGame('event67 驗收');
@@ -69,6 +70,7 @@ function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 
     onevent: false,
     guest: true,
     fami: 2,
+    nativeFlags: [],
     sexCode: 3,
     nativeLevelL: 2,
     nativeLevelS: 0,
@@ -99,7 +101,7 @@ function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 
 
 test('event 67 expiry departs the eligible first friend and records native state and histories', () => {
   const { state, actor, candidate } = event67Fixture();
-  const result = advanceSeason(state, () => 0.99);
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
   const [expiry] = result.nativeGuestEvent67Resolutions;
 
   assert.ok(expiry, JSON.stringify(result.nativeGuestUnresolvedEventExpirations));
@@ -183,7 +185,7 @@ test('event 67 preserves relationship effects before invalid master RNG and leav
 
 test('event 67 expiry stops at the native no-candidate result after clearfriends', () => {
   const { state, actor, candidate } = event67Fixture({ candidateSex: 3 });
-  const result = advanceSeason(state, () => 0.99);
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
 
   assert.deepEqual(actor.friends, [], 'clearfriends removes a same-sex friend before event selection');
   assert.equal(candidate.alive, true);

@@ -13388,7 +13388,7 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
   const remainingRefriends = [...person.refriends];
 
   const followup = () => scheduleNativeGuestExpiryFollowup(game, person, rng);
-  const finish = (branch, extra = {}, branchApplied = false) => {
+  const finish = (branch, extra = {}) => {
     if (!Number.isInteger(person.fami)) {
       return unresolved('event58-actor-family-unknown', {
         branch,
@@ -13398,12 +13398,9 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
     }
     const guestEventFollowup = followup();
     const scheduleUnknown = isNativeGuestEventScheduleUnknown(guestEventFollowup);
-    const cleanupApplied = removedRefriendIds.length > 0;
     const status = scheduleUnknown
       ? 'effects-applied-schedule-unknown'
-      : !branchApplied && !cleanupApplied && guestEventFollowup.status === 'family-seven-gate-noop'
-        ? 'native-noop-known-gate'
-        : 'applied';
+      : 'applied';
     return {
       personId: person.id,
       eventNum: 58,
@@ -13439,7 +13436,7 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
     const removedSelectedId = remainingRefriends.splice(selectedIndex, 1)[0];
     person.refriends.splice(0, person.refriends.length, ...remainingRefriends);
     removedRefriendIds.push(removedSelectedId);
-    return finish('selected-person-no-longer-reciprocates', { selectedIndex, selectedPersonId }, true);
+    return finish('selected-person-no-longer-reciprocates', { selectedIndex, selectedPersonId });
   }
 
   const targetAge = getNativeKnownAge(target);
@@ -13591,10 +13588,7 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
       eventTime: person.eventTime,
       status: isNativeGuestEventScheduleUnknown(guestEventFollowup)
         ? 'effects-applied-schedule-unknown'
-        : removedEnemyIds.length === 0 && guestEventFollowup.status === 'family-seven-gate-noop'
-          ? 'native-noop-known-gate'
-          : 'applied',
-      ...(guestEventFollowup.status === 'family-seven-gate-noop' ? { reason: 'root-guestevent-requires-family-7' } : {}),
+        : 'applied',
       removedEnemyIds,
       guestEventFollowup,
     };
