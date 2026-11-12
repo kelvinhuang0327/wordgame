@@ -16,10 +16,10 @@ This closes the W3–W6 base-boss, target-boss, and assistant p-slot sources for
 ## Changed behavior
 
 - `src/game.mjs`: imported base-boss, target-boss, `lv`, and `p` keys now control the people, shared roster-slot count, and assistant contributor IDs for `calculateNativeWorkTeamRate`. Existing local-only role-code resolution remains for saves without native integer maps.
-- `test/game.test.mjs`: added regressions for saved base-boss and p-slot IDs that disagree with current role codes, missing base-boss/p/lv defaults, and retained the imported `_work` rate test with explicit native mappings.
+- `test/game.test.mjs`: added regressions for saved base-boss and p-slot IDs that disagree with current role codes, missing base-boss/target-boss/p/lv defaults, and retained the imported `_work` rate test with explicit native mappings.
 
 ## Verification
 
-- Focused retarspeed, role-slot, and rate-refresh tests: **11 passed, 0 failed** (`test/game.test.mjs`).
+- Focused retarspeed, role-slot, and rate-refresh tests: **12 passed, 0 failed** (`test/game.test.mjs`).
 - `node --check src/game.mjs`, `node --check test/game.test.mjs`, and `git diff --check`: **PASS**.
 - Full suite and original-app comparison: **not run**. The original App is unavailable in this environment.
