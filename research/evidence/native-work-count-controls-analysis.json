@@ -1,0 +1,143 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "rea_evidence": {
+    "bundle": "research/evidence/native-work-showwork-adjusters-rea-evidence.json",
+    "increment_handler": {
+      "evidence_id": "ev_b1bc5f46a6cb9828be3ad2fa893b3adfa577467836a3f37dea6ad299e7c73a2f",
+      "address": "0x00BEE988",
+      "slice": ".research-cache/rea-focus/root.showwork-b2.bin",
+      "slice_sha256": "1335415783a1e39e3a0f0e7544b7fe57eae5c33c0c870c76a392824d1166297e",
+      "method": "root.<showwork>b__2"
+    },
+    "decrement_handler": {
+      "method": "root.<showwork>b__1",
+      "evidence_id": "ev_b1778a4a83efb72504e80ea2e2d340cef3d4a7709a78b35e6c917db51f598654",
+      "address": "0x00BEE6CC",
+      "slice": ".research-cache/rea-focus/root.showwork-b1.bin",
+      "slice_sha256": "31dbce86381a30cf2574a34bdd818edd25d32ae7ae6d479ce60e8b57b6403b07",
+      "rea_bundle": "research/evidence/native-work-count-controls-rea-evidence.json"
+    },
+    "resource_key_flows": "research/evidence/native-work-resource-keys.json",
+    "role_assignment": "research/evidence/native-job-role-analysis.json",
+    "previously_mislabeled_handler": {
+      "method": "root.<showwork>b__4",
+      "evidence_id": "ev_aa1264cd436e3e8fb3d8c187cf5edfe0f043c914829f324ee85a8b0abaf7f55b",
+      "address": "0x00BEED18",
+      "slice": ".research-cache/rea-focus/root.showwork-b4.bin",
+      "slice_sha256": "bbb3924fe0759b46e7945da2f39720979980892faf13c695f2d8de6de72f37fb",
+      "correction": "This callback does not construct the w+num key and is not the generic decrement control; it has a separate cost/float/target path."
+    }
+  },
+  "verified_behavior": [
+    "The showwork count callbacks build the key from the exact native string prefix w plus the selected numeric category, then read/write the root integer dictionary at root offset +0xA8. Category 2 therefore selects ints.w2, the same key read by cw2speed.",
+    "root.<showwork>b__1 returns unchanged when the selected count is below one; otherwise it writes count-1. Its raw ARM64 instruction slice is byte-matched to the pinned UnityFramework.",
+    "root.<showwork>b__2 updates cxianzhiwaimen and performs additional capacity checks before writing count+1.",
+    "These aggregate counter callbacks do not directly assign named disciple nativeJob codes. The exact count-to-person/role relation remains unproven.",
+    "The previous decrement label on root.<showwork>b__4 was incorrect. That callback has a separate cost/float/target path and does not use the native w+num key prefix.",
+    "Pinned work-rate methods map w3 to herb ledger flow, w4 to ore ledger flow, w5 to alchemy input/output, and w6 to forging input/output.",
+    "Localized helpw20 describes the 伏魔峰外門弟子 group as producing 靈石 and 庇護民眾 each xun; pinned cw2speed evidence confirms the w2-driven money/people ledger rates and update order.",
+    "root.cxianzhiwaimen reads ints.waimen and ints.w2–w6, computes waimen - w2 - w3 - w4 - w5 - w6, and writes the result to ints.xianzhiwaimen. Missing mydicint keys read as zero.",
+    "Before a plus action, root.<showwork>b__2 requires the current w{num} value to be strictly less than work{num}lv × dns.houselvup; dns.houselvup is initialized to 30. Equality blocks the increment.",
+    "The plus action also requires ints.xianzhiwaimen >= 1 after cxianzhiwaimen refreshes it. The local w2 control now applies both recovered gates and persists the refreshed derived value before an accepted or rejected increment.",
+    "root.showwork builds work{num}1lv and iterates zero-based indices below that count, calling showworktar(num, index); for category 2, work21lv determines the number of rendered work2 target-roster slots. The separate work{num}lv key remains the w-count capacity multiplier.",
+    "The pinned b4 handler increments work{num}1lv, disables its plus UI at a new count of 9 or more, then calls showworktar(num, count-1). For category 2, the ninth roster slot uses the per-slot integer key work2tar8; that integer stores the selected target option value. The localization key work2tar8 separately labels option 8 as 鎖妖塔, so the shared key text does not prove slot 8 selected option 8.",
+    "dns.officecost returns 992, 1984, 3968, 7936, 15872, 31744, 63488, 126976, and 253952 for current slot counts 0 through 8; b4 subtracts that amount from rock0 before incrementing work{num}1lv.",
+    "In build 1.368.4, dns.housecost(10) returns 2000, exceeding the b4 branch threshold 299 and selecting the normal officecost charge path; the alternative branch sets rock0 to zero and returns before the slot count changes.",
+    "The pinned b4 callback has no rock0-balance-versus-officecost rejection check: it subtracts the computed amount and writes the resulting float balance.",
+    "root.showcrect1 directly opens native work categories 2, 3, 4, 5, and 6 through the same root.showwork(num) renderer. That renderer and its b4 plus callback use the shared work{num}1lv key pattern, so the costed target-slot control is generic across those categories; only work2tar0–8 names have been recovered."
+  ],
+  "prototype_v19": {
+    "state": "workforceCounts.herbs/mining/alchemy/forge",
+    "mapping": {
+      "herbs": "w3",
+      "mining": "w4",
+      "alchemy": "w5",
+      "forge": "w6"
+    },
+    "behavior": "Each count has an accessible one-step increment/decrement control and is persisted with the local save. Harvest output and workshop progress/input usage consume the corresponding count; per-count yield and xun pacing remain estimates.",
+    "compatibility": "v18 saves migrate to v19. Missing counts in legacy saves are backfilled from matching active prototype roles; new-game defaults use the same roster-based estimate.",
+    "native_w2_flow": "Imported native int/float maps apply cw2speed from ints.w2 once per xun before w3-w6. It updates money/moneyspeed only for w2 >= 1 and people/peoplespeed every update using float32 products. Imported-save w2 controls reproduce the outer-pool and work2lv × 30 increment gates. Separately, showwork uses work21lv to render indexed target-roster slots through showworktar; work2lv is the distinct w-count capacity multiplier, and the aggregate w2 count is not mapped to named disciples. Fresh-game defaults and missing-float visible-people fallback remain unresolved."
+  },
+  "local_validation": {
+    "tests": "Full Node test suite passes 226/226. Regression coverage verifies categories 2–6 use distinct slot keys, exact officecost debits, a nine-slot cap, and no disciple.nativeJob mutation.",
+    "browser": "The local preview server returns HTTP 200 at localhost:4173. DOM tests verify the imported W2–W6 slot controls and disclose unresolved W3–W6 names. No original-app interaction was used."
+  },
+  "unresolved": [
+    "Native aggregate work-count starting values/caps for w3–w6 and their exact user-facing work groups remain unestablished; the separate target-slot expander has a recovered nine-slot UI cap.",
+    "The exact relationship between w2-w6 aggregate counts and assigned people, managers, assistants, and peak masters remains unknown; work21lv establishes the numbered target-roster slot count, while work2lv feeds the separate w2 capacity gate.",
+    "Individual work-rate aggregation, native update interval, float-ledger rounding, and conversion to visible inventory remain unknown.",
+    "Full target-specific UI/gameplay state created by every showworktar index is partially modeled; no controlled original-app input/output comparison was available.",
+    "W2 slot option values are modeled separately from roster-slot indices; categories 3–6 still have unresolved target option names and valid selection ranges, and exact slot-to-person assignment remains unknown."
+  ],
+  "status": "PARTIAL_STATIC_MAPPING_AND_LOCAL_REGRESSION",
+  "code_evidence": "research/evidence/native-work-count-controls-code-evidence.json",
+  "prototype_current": {
+    "state": "imported nativeSaveMaps.ints.work{num}1lv and nativeFloats.rock0 for categories 2–6",
+    "behavior": "For each directly opened category 2–6, a valid imported slot counter exposes a one-step target-slot control. Increment subtracts dns.officecost(current slots) from rock0 and increments only that category’s work{num}1lv key, up to nine slots. For W2, each work2tar{slot} integer is read as a selected option value (missing values default to 0), and an accessible selector edits it among the recovered localized option values 0–8. W3–W6 display their saved numeric values with names unresolved. No operation changes disciple.nativeJob.",
+    "limitations": "Fresh-game slot defaults; target names and valid option values for categories 3–6; the exact mapping from aggregate counts or numbered slots to named disciples/nativeJob codes; complete showworktar target gameplay; and controlled original-app comparison remain unresolved."
+  },
+  "capacity_gate": {
+    "helper": {
+      "method": "root.cxianzhiwaimen()",
+      "address": "0x00BA2320",
+      "end_exclusive": "0x00BA24A8",
+      "unityframework_slice_sha256": "ee30ac7a36eb6d46c177f648e8dc7d23a352267e6efa2ae317f718dccfcf552f",
+      "formula": "ints.xianzhiwaimen = ints.waimen - ints.w2 - ints.w3 - ints.w4 - ints.w5 - ints.w6",
+      "keys": {
+        "pool": "waimen",
+        "counts": [
+          "w2",
+          "w3",
+          "w4",
+          "w5",
+          "w6"
+        ],
+        "derived": "xianzhiwaimen"
+      },
+      "raw_instruction_evidence": "research/evidence/native-work-count-controls-code-evidence.json"
+    },
+    "per_category_limit": {
+      "key_pattern": "work{num}lv",
+      "predicate": "ints.w{num} < ints.work{num}lv * dns.houselvup",
+      "strict_comparison": "At equality the plus callback returns without incrementing.",
+      "dns_field": "houselvup",
+      "field_offset": "0x2A0",
+      "initialized_value": 30,
+      "initializer_slice": "0x00B30EC4–0x00B30EDC"
+    },
+    "remaining_pool_gate": "ints.xianzhiwaimen >= 1 after refresh",
+    "raw_instruction_evidence": "research/evidence/native-work-count-controls-code-evidence.json"
+  },
+  "resource_key_evidence": "research/evidence/native-work-resource-keys.json",
+  "target_slot_iteration": {
+    "code_evidence": "research/evidence/native-work-count-controls-code-evidence.json",
+    "method": "root.showwork(System.Int32 num)",
+    "count_key_pattern": "work{num}1lv",
+    "category_2_behavior": "work21lv determines how many numbered work2 target-roster slots are rendered; showwork calls showworktar(2, index) from index 0 to work21lv-1. work2lv is the separate w2 capacity multiplier.",
+    "scope_limit": "work{num}1lv establishes the rendered target-slot count. It does not prove a one-to-one mapping between aggregate w2 counts and named disciples."
+  },
+  "target_slot_expansion": {
+    "counter_key_pattern": "work{num}1lv for directly opened categories 2–6",
+    "maximum_slots": 9,
+    "cost_function": "dns.officecost(current slot count)",
+    "rock0_cost_by_current_slot_count": [
+      992,
+      1984,
+      3968,
+      7936,
+      15872,
+      31744,
+      63488,
+      126976,
+      253952
+    ],
+    "route_gate": "dns.housecost(10) = 2000 > 299 for build 1.368.4",
+    "cost_evidence": "research/evidence/native-work-count-controls-code-evidence.json#/handlers/target_slot_add",
+    "prototype": "Imported-save target-slot controls for categories 2–6 subtract the exact cost from nativeFloats.rock0, increment the corresponding work{num}1lv key, and stop at nine. W2 reads the selected option integer from work2tar{slot} and exposes the recovered 0–8 localized options; W3–W6 display saved numeric values and unresolved target names. Slot expansion does not assign a disciple or reproduce all target-specific behavior."
+  }
+}

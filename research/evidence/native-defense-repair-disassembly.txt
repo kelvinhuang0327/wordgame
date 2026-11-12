@@ -1,0 +1,126 @@
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  bec730: a9bd57f6     	stp	x22, x21, [sp, #-0x30]!
+  bec734: a9014ff4     	stp	x20, x19, [sp, #0x10]
+  bec738: a9027bfd     	stp	x29, x30, [sp, #0x20]
+  bec73c: 910083fd     	add	x29, sp, #0x20
+  bec740: aa0003f3     	mov	x19, x0
+  bec744: f000a294     	adrp	x20, 0x203f000 <_write+0x203f000>
+  bec748: 39757288     	ldrb	w8, [x20, #0xd5c]
+  bec74c: 37000188     	tbnz	w8, #0x0, 0xbec77c <il2cpp+0x11bb78>
+  bec750: b0009420     	adrp	x0, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bec754: 91262000     	add	x0, x0, #0x988
+  bec758: 97f9a06d     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bec75c: d00093e0     	adrp	x0, 0x1e6a000 <_UnityPLCrashReportHostArchitecture+0x6f11c>
+  bec760: 91158000     	add	x0, x0, #0x560
+  bec764: 97f9a06a     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bec768: d0009260     	adrp	x0, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bec76c: 9132c000     	add	x0, x0, #0xcb0
+  bec770: 97f9a067     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bec774: 52800028     	mov	w8, #0x1                ; =1
+  bec778: 39357288     	strb	w8, [x20, #0xd5c]
+  bec77c: f9400a60     	ldr	x0, [x19, #0x10]
+  bec780: b4000c20     	cbz	x0, 0xbec904 <il2cpp+0x11bd00>
+  bec784: d2800001     	mov	x1, #0x0                ; =0
+  bec788: 97ffc153     	bl	0xbdccd4 <il2cpp+0x10c0d0>
+  bec78c: f9401660     	ldr	x0, [x19, #0x28]
+  bec790: b4000ba0     	cbz	x0, 0xbec904 <il2cpp+0x11bd00>
+  bec794: d0009274     	adrp	x20, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bec798: 9132c294     	add	x20, x20, #0xcb0
+  bec79c: 52800001     	mov	w1, #0x0                ; =0
+  bec7a0: d2800002     	mov	x2, #0x0                ; =0
+  bec7a4: 943533d6     	bl	0x19396fc <il2cpp+0xe68af8>
+  bec7a8: f9400280     	ldr	x0, [x20]
+  bec7ac: b940e008     	ldr	w8, [x0, #0xe0]
+  bec7b0: 35000068     	cbnz	w8, 0xbec7bc <il2cpp+0x11bbb8>
+  bec7b4: 97f9a0ab     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  bec7b8: f9400280     	ldr	x0, [x20]
+  bec7bc: f9400a68     	ldr	x8, [x19, #0x10]
+  bec7c0: b4000a28     	cbz	x8, 0xbec904 <il2cpp+0x11bd00>
+  bec7c4: f9405508     	ldr	x8, [x8, #0xa8]
+  bec7c8: b40009e8     	cbz	x8, 0xbec904 <il2cpp+0x11bd00>
+  bec7cc: b0009429     	adrp	x9, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bec7d0: 91262129     	add	x9, x9, #0x988
+  bec7d4: f9405c0a     	ldr	x10, [x0, #0xb8]
+  bec7d8: f940e154     	ldr	x20, [x10, #0x1c0]
+  bec7dc: f9400121     	ldr	x1, [x9]
+  bec7e0: aa0803e0     	mov	x0, x8
+  bec7e4: d2800002     	mov	x2, #0x0                ; =0
+  bec7e8: 97fcfae8     	bl	0xb2b388 <il2cpp+0x5a784>
+  bec7ec: b40008d4     	cbz	x20, 0xbec904 <il2cpp+0x11bd00>
+  bec7f0: b9401a88     	ldr	w8, [x20, #0x18]
+  bec7f4: 6b08001f     	cmp	w0, w8
+  bec7f8: 54000882     	b.hs	0xbec908 <il2cpp+0x11bd04>
+  bec7fc: f9400a68     	ldr	x8, [x19, #0x10]
+  bec800: b4000828     	cbz	x8, 0xbec904 <il2cpp+0x11bd00>
+  bec804: f9405508     	ldr	x8, [x8, #0xa8]
+  bec808: b40007e8     	cbz	x8, 0xbec904 <il2cpp+0x11bd00>
+  bec80c: d00093f5     	adrp	x21, 0x1e6a000 <_UnityPLCrashReportHostArchitecture+0x6f11c>
+  bec810: 911582b5     	add	x21, x21, #0x560
+  bec814: 8b20ca89     	add	x9, x20, w0, sxtw #2
+  bec818: b9402134     	ldr	w20, [x9, #0x20]
+  bec81c: f94002a1     	ldr	x1, [x21]
+  bec820: aa0803e0     	mov	x0, x8
+  bec824: d2800002     	mov	x2, #0x0                ; =0
+  bec828: 97fcfad8     	bl	0xb2b388 <il2cpp+0x5a784>
+  bec82c: 4b000296     	sub	w22, w20, w0
+  bec830: 710006df     	cmp	w22, #0x1
+  bec834: 5400060b     	b.lt	0xbec8f4 <il2cpp+0x11bcf0>
+  bec838: f9400a60     	ldr	x0, [x19, #0x10]
+  bec83c: b4000640     	cbz	x0, 0xbec904 <il2cpp+0x11bd00>
+  bec840: d2800001     	mov	x1, #0x0                ; =0
+  bec844: 97fd8227     	bl	0xb4d0e0 <il2cpp+0x7c4dc>
+  bec848: 1e6302c1     	ucvtf	d1, w22
+  bec84c: 1e612000     	fcmp	d0, d1
+  bec850: 54000165     	b.pl	0xbec87c <il2cpp+0x11bc78>
+  bec854: f9400a60     	ldr	x0, [x19, #0x10]
+  bec858: b4000560     	cbz	x0, 0xbec904 <il2cpp+0x11bd00>
+  bec85c: d2800001     	mov	x1, #0x0                ; =0
+  bec860: 97fd8220     	bl	0xb4d0e0 <il2cpp+0x7c4dc>
+  bec864: 1e780008     	fcvtzs	w8, d0
+  bec868: d2effe09     	mov	x9, #0x7ff0000000000000 ; =9218868437227405312
+  bec86c: 9e670121     	fmov	d1, x9
+  bec870: 1e612000     	fcmp	d0, d1
+  bec874: 52b00009     	mov	w9, #-0x80000000        ; =-2147483648
+  bec878: 1a880136     	csel	w22, w9, w8, eq
+  bec87c: f9400a68     	ldr	x8, [x19, #0x10]
+  bec880: b4000428     	cbz	x8, 0xbec904 <il2cpp+0x11bd00>
+  bec884: f9405514     	ldr	x20, [x8, #0xa8]
+  bec888: b40003f4     	cbz	x20, 0xbec904 <il2cpp+0x11bd00>
+  bec88c: f94002a1     	ldr	x1, [x21]
+  bec890: aa1403e0     	mov	x0, x20
+  bec894: d2800002     	mov	x2, #0x0                ; =0
+  bec898: 97fcfabc     	bl	0xb2b388 <il2cpp+0x5a784>
+  bec89c: f94002a1     	ldr	x1, [x21]
+  bec8a0: 8b36c002     	add	x2, x0, w22, sxtw
+  bec8a4: aa1403e0     	mov	x0, x20
+  bec8a8: d2800003     	mov	x3, #0x0                ; =0
+  bec8ac: 97fd401e     	bl	0xb3c924 <il2cpp+0x6bd20>
+  bec8b0: f9400a74     	ldr	x20, [x19, #0x10]
+  bec8b4: b4000294     	cbz	x20, 0xbec904 <il2cpp+0x11bd00>
+  bec8b8: aa1403e0     	mov	x0, x20
+  bec8bc: d2800001     	mov	x1, #0x0                ; =0
+  bec8c0: 97fd8208     	bl	0xb4d0e0 <il2cpp+0x7c4dc>
+  bec8c4: 1e6202c1     	scvtf	d1, w22
+  bec8c8: 1e613800     	fsub	d0, d0, d1
+  bec8cc: aa1403e0     	mov	x0, x20
+  bec8d0: d2800001     	mov	x1, #0x0                ; =0
+  bec8d4: 97fd8219     	bl	0xb4d138 <il2cpp+0x7c534>
+  bec8d8: f9400a60     	ldr	x0, [x19, #0x10]
+  bec8dc: b4000140     	cbz	x0, 0xbec904 <il2cpp+0x11bd00>
+  bec8e0: d2800001     	mov	x1, #0x0                ; =0
+  bec8e4: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+  bec8e8: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+  bec8ec: a8c357f6     	ldp	x22, x21, [sp], #0x30
+  bec8f0: 17fef226     	b	0xba9188 <il2cpp+0xd8584>
+  bec8f4: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+  bec8f8: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+  bec8fc: a8c357f6     	ldp	x22, x21, [sp], #0x30
+  bec900: d65f03c0     	ret
+  bec904: 97f9a0a5     	bl	0xa54b98 <_mono_class_get_checked+0x13b8>
+  bec908: 97f9a0a7     	bl	0xa54ba4 <_mono_class_get_checked+0x13c4>
+  bec90c: d100c3ff     	sub	sp, sp, #0x30

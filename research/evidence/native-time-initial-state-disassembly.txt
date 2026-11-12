@@ -1,0 +1,45 @@
+Native initial time analysis
+============================
+
+Target
+------
+  /Applications/建立门派.app/Wrapper/ProductName.app
+  bundle com.hydrozoa.bac, version 1.368, build 4, ARM64
+
+Reproduction
+------------
+  python3 scripts/decode_native_time_initial_state.py
+
+Verified static path
+--------------------
+  root.startgame9 @ 0x00B594C8 calls root.varinit @ 0x00B4EE50, then
+  root.startgame @ 0x00B566D0. In root.varinit, a new mydicint is constructed
+  at 0x00B4F508 and stored at root+0xA8 at 0x00B4F510. The time key resolves
+  to IL2CPP string-literal handle 0x1e70d58.
+
+  mydicint.get_Item @ 0x00B2B388 branches to a zero return when the key is not
+  present: CBZ at 0x00B2B3EC targets 0x00B2B428, which executes MOVZ X0, #0.
+  root.startgame itself calls root.varinit at 0x00B5700C. A raw ADRP/ADD scan
+  found no direct time-key handle references inside startgame9, varinit,
+  startgame, or newgame. Both observed candidate routes reach startgame's
+  dictionary reset, deriving time=0 before the first root.addday call.
+
+First processed event year cache
+--------------------------------
+  New-game confirmation reaches root.startgame1 through root.disstartgame.
+  startgame1 calls showlrect -> showlrect0 -> redate before mainloop0 can
+  process an xun. Both root.newgame and root.startgame9 set onloop false; the
+  mainloop0 guard returns while that flag is false. With fresh time=0, redate
+  stores year=1.
+
+  On a loaded game, root+<loadgame>d__46.MoveNext calls preloopgame, which
+  follows the same showlrect -> showlrect0 -> redate path. The cache is thus
+  floor(loaded_time / 36) + 1 before the first processed event 12.
+
+Path boundary
+-------------
+  The scene callback choosing between startgame9 and newgame, and automatic
+  load selection, remain unmapped. The conclusions apply to the verified
+  startup handlers and are static derivations; controlled runtime comparison
+  remains unavailable.
+

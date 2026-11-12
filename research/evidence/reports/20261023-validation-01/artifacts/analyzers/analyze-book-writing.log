@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:book-writing
+> python3 scripts/analyze_native_book_writing.py
+
+Verified native writing progress/key, completion event-12 payloads, per-level limits and auto-stop; wrote research/evidence/native-book-writing-analysis.json

@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:lifespan-pill
+> python3 scripts/analyze_native_lifespan_pill.py
+
+Wrote research/evidence/native-lifespan-pill-analysis.json

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "VAL-001",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "Person-history formatter analyzer pinned an obsolete token-resolution report hash.",
+    "resolution": "Updated the expected hash to the freshly regenerated upstream evidence; analyzer and final suite pass.",
+    "evidence": [
+      "artifacts/analyzers/analyze-native-person-history-formatter.log"
+    ]
+  },
+  {
+    "id": "VAL-002",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "History-text analyzer pinned an obsolete formatter report hash after evidence regeneration.",
+    "resolution": "Updated the upstream hash pin and reran the history analyzer successfully.",
+    "evidence": [
+      "artifacts/analyzers/analyze-native-history-text.log"
+    ]
+  },
+  {
+    "id": "VAL-003",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "Legacy-creation analyzer compared raw JSON including a volatile date field.",
+    "resolution": "Changed validation to canonical content hashing with the date excluded; both raw and stable hashes are retained as evidence.",
+    "evidence": [
+      "artifacts/analyzers/analyze-legacy-creation.log"
+    ]
+  },
+  {
+    "id": "VAL-004",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "Book-generation analyzer retained a stale hash for regenerated legacy-creation evidence.",
+    "resolution": "Updated the evidence dependency pin and reran both analyzers successfully.",
+    "evidence": [
+      "artifacts/analyzers/analyze-book-generation.log"
+    ]
+  },
+  {
+    "id": "VAL-005",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "First browser run asserted persistence before asynchronous IndexedDB synchronization completed.",
+    "resolution": "Browser harness now waits for the committed IndexedDB snapshot before asserting persisted values.",
+    "evidence": [
+      "artifacts/browser-e2e-final.log",
+      "artifacts/browser-e2e.json"
+    ]
+  },
+  {
+    "id": "VAL-006",
+    "classification": "TEST_HARNESS_BUG",
+    "status": "FIXED",
+    "finding": "Scene-startup analyzer was first invoked with system Python, which lacks UnityPy.",
+    "resolution": "Updated the runner to use the project virtual environment; the analyzer passes there.",
+    "evidence": [
+      "artifacts/direct-scripts/analyze_native_scene_startup_binding.log"
+    ]
+  },
+  {
+    "id": "VAL-007",
+    "classification": "TEST_DATA_PROBLEM",
+    "status": "FIXED",
+    "finding": "After fresh cache regeneration, the combat evidence generator omitted verified progress initialization/normalization fields and caused one of 300 tests to fail.",
+    "resolution": "The generator now rebuilds those fields from hash-pinned Cpp2IL instructions, Ghidra evidence, and recovered static data; its analyzer and the complete suite pass.",
+    "evidence": [
+      "artifacts/analyzers/analyze-combat-gofight.log",
+      "artifacts/npm-test-final.log"
+    ]
+  }
+]

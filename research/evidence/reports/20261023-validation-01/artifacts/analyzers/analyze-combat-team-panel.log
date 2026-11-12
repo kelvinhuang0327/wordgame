@@ -1,0 +1,17 @@
+
+> sect-recreation-research@0.1.0 analyze:combat-team-panel
+> .venv/bin/python scripts/analyze_native_combat_team_panel_layout.py
+
+{
+  "output": "research/evidence/native-combat-team-panel-layout.json",
+  "root_path_id": 1614,
+  "nodes": 12,
+  "labels": {
+    "Canvas1/allc/fightteam/healbt/Text": "治疗全部",
+    "Canvas1/allc/fightteam/enterbt/Text": "确定"
+  },
+  "source_hashes": {
+    "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+    "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+  }
+}

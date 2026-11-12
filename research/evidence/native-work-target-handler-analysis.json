@@ -1,0 +1,744 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "inputs": {
+    "unity_framework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "global_metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "cpp2il_listing": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "cpp2il_count_callback_listing": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass210_0.txt",
+      "sha256": "c775147bab7858cd6eadab0e213b1148a8f4a6398193a3f914c667b32fc3a5de"
+    },
+    "cpp2il_target_selector_callback_listing": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass216_0.txt",
+      "sha256": "e7e57bd90e62438c9fc160479c12a6df463a7edda50b3e82da261b55e0b38043"
+    },
+    "localization_extraction": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "entry": {
+        "key": "work2tar8",
+        "value": "鎖妖塔",
+        "scope": "localized target option 8"
+      },
+      "work2_target_options": [
+        {
+          "option_value": 0,
+          "localization_key": "work2tar0",
+          "name": "百森秘境"
+        },
+        {
+          "option_value": 1,
+          "localization_key": "work2tar1",
+          "name": "幻狐秘境"
+        },
+        {
+          "option_value": 2,
+          "localization_key": "work2tar2",
+          "name": "飛沙秘境"
+        },
+        {
+          "option_value": 3,
+          "localization_key": "work2tar3",
+          "name": "海蜃秘境"
+        },
+        {
+          "option_value": 4,
+          "localization_key": "work2tar4",
+          "name": "空隱秘境"
+        },
+        {
+          "option_value": 5,
+          "localization_key": "work2tar5",
+          "name": "火獄秘境"
+        },
+        {
+          "option_value": 6,
+          "localization_key": "work2tar6",
+          "name": "惑心秘境"
+        },
+        {
+          "option_value": 7,
+          "localization_key": "work2tar7",
+          "name": "墮仙秘境"
+        },
+        {
+          "option_value": 8,
+          "localization_key": "work2tar8",
+          "name": "鎖妖塔"
+        }
+      ]
+    }
+  },
+  "native_target_value_control": {
+    "method": "root.<showworktar>b__1/b__2()",
+    "listing": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass216_0.txt",
+      "sha256": "e7e57bd90e62438c9fc160479c12a6df463a7edda50b3e82da261b55e0b38043"
+    },
+    "decrement_callback": {
+      "method": "root.<showworktar>b__1()",
+      "behavior": "Decrements the saved per-slot target value; values at or below zero are rewritten to zero before changeworktar refreshes the slot.",
+      "instruction_sites": [
+        "0x00BEF678",
+        "0x00BEF6E0",
+        "0x00BEF6E4",
+        "0x00BEF73C",
+        "0x00BEF79C"
+      ]
+    },
+    "increment_callback": {
+      "method": "root.<showworktar>b__2()",
+      "behavior": "Increments the saved per-slot value, chooses maximum 10 for category 5 and 7 for every other category, then clamps values at or above that maximum before calling changeworktar.",
+      "instruction_sites": [
+        "0x00BEF878",
+        "0x00BEF880",
+        "0x00BEF884",
+        "0x00BEF888",
+        "0x00BEF88C",
+        "0x00BEF8E4",
+        "0x00BEF8E8",
+        "0x00BEF938",
+        "0x00BEF940"
+      ]
+    },
+    "selection_bounds_by_category": {
+      "2": [
+        0,
+        7
+      ],
+      "3": [
+        0,
+        7
+      ],
+      "4": [
+        0,
+        7
+      ],
+      "5": [
+        0,
+        10
+      ],
+      "6": [
+        0,
+        7
+      ]
+    },
+    "category_2_conclusion": "The ordinary native W2 target selector cannot set value 8; work2tar8 is a localization string but category 2's callback clamps to 0–7. An imported W2 slot already containing 8 still reaches the separately confirmed out-of-range worklock path when rendered.",
+    "confidence": "Hash-pinned Cpp2IL ISIL callback instructions; callback ordering writes the clamped value before calling root.changeworktar."
+  },
+  "target_8_route": {
+    "status": "CONDITIONALLY_CONFIRMED",
+    "condition": {
+      "category_num": 2,
+      "count_before_increment": 8,
+      "count_after_increment": 9,
+      "target_slot_index_opened": 8,
+      "count_key_pattern": "work{num}1lv",
+      "slot_selection_key_pattern": "work{num}tar{slot_index}",
+      "resolved_slot_selection_key": "work2tar8",
+      "stored_target_value": "not established by this route"
+    },
+    "steps": [
+      {
+        "method": "root.showcrect1",
+        "evidence": "Five direct calls invoke root.showwork with category num 2, 3, 4, 5, and 6.",
+        "call_sites": [
+          "0x00BA5C4C",
+          "0x00BA5C58",
+          "0x00BA5C64",
+          "0x00BA5C70",
+          "0x00BA5C7C"
+        ],
+        "category_immediates_raw_arm64": {
+          "0x00BA5C48": 2,
+          "0x00BA5C54": 3,
+          "0x00BA5C60": 4,
+          "0x00BA5C6C": 5,
+          "0x00BA5C78": 6
+        }
+      },
+      {
+        "method": "root.showwork",
+        "evidence": "Builds and reads work{num}1lv; its loop passes indices 0 through count-1 to root.showworktar.",
+        "count_key_literals": {
+          "showwork_count_prefix": {
+            "reference_instructions": [
+              "0x00BA8D34",
+              "0x00BA8D38"
+            ],
+            "storage_address": "0x1e71980",
+            "encoded_usage": "0xa00065bd",
+            "usage_kind": "StringLiteral",
+            "literal_index": 13022,
+            "literal_length_bytes": 4,
+            "value": "work"
+          },
+          "showwork_count_suffix": {
+            "reference_instructions": [
+              "0x00BA8D40",
+              "0x00BA8D44"
+            ],
+            "storage_address": "0x1e5a470",
+            "encoded_usage": "0xa0000871",
+            "usage_kind": "StringLiteral",
+            "literal_index": 1080,
+            "literal_length_bytes": 3,
+            "value": "1lv"
+          },
+          "add_callback_count_prefix": {
+            "reference_instructions": [
+              "0x00BEEE4C",
+              "0x00BEEE50"
+            ],
+            "storage_address": "0x1e71980",
+            "encoded_usage": "0xa00065bd",
+            "usage_kind": "StringLiteral",
+            "literal_index": 13022,
+            "literal_length_bytes": 4,
+            "value": "work"
+          },
+          "add_callback_count_suffix": {
+            "reference_instructions": [
+              "0x00BEEE58",
+              "0x00BEEE5C"
+            ],
+            "storage_address": "0x1e5a470",
+            "encoded_usage": "0xa0000871",
+            "usage_kind": "StringLiteral",
+            "literal_index": 1080,
+            "literal_length_bytes": 3,
+            "value": "1lv"
+          }
+        },
+        "loop_call_site": "0x00BA8DC0",
+        "loop_call_target": "root.showworktar"
+      },
+      {
+        "method": "root.<showwork>b__4",
+        "evidence": "The plus callback increments work{num}1lv, disables the plus control when the new value is at least 9, then calls root.showworktar(num, count-1).",
+        "increment_call_site": "0x00BEEF10",
+        "plus_control_threshold_instruction": "0x00BEEF54",
+        "target_call_site": "0x00BEF138"
+      },
+      {
+        "method": "root.showworktar",
+        "evidence": "Builds and reads the per-slot work{num}tar{slot_index} key, then calls root.changeworktar with the category and slot index. The handler reads the slot's stored option value separately; see ghidra_function_evidence.changeworktar.per_slot_selection_value_flow.",
+        "target_key_literals": {
+          "showworktar_target_component": {
+            "reference_instructions": [
+              "0x00BAE060",
+              "0x00BAE064"
+            ],
+            "storage_address": "0x1e706c8",
+            "encoded_usage": "0xa000610f",
+            "usage_kind": "StringLiteral",
+            "literal_index": 12423,
+            "literal_length_bytes": 3,
+            "value": "tar"
+          },
+          "showworktar_prefix": {
+            "reference_instructions": [
+              "0x00BAE08C",
+              "0x00BAE090"
+            ],
+            "storage_address": "0x1e71980",
+            "encoded_usage": "0xa00065bd",
+            "usage_kind": "StringLiteral",
+            "literal_index": 13022,
+            "literal_length_bytes": 4,
+            "value": "work"
+          }
+        },
+        "dictionary_read_call_site": "0x00BAE0B8",
+        "handler_call_site": "0x00BAE0C8"
+      },
+      {
+        "method": "root.changeworktar",
+        "evidence": "The category-2 target-label path enters LAB_00bb0d00 and, when the shared UI object is present, funnels through LAB_00bb0d48 to the first root.worklock call.",
+        "worklock_call_site": "0x00BB0D8C",
+        "worklock_call_target": "root.worklock",
+        "option_8_path": "For category 2, worklock reads the selected option value and compares it with the eight-entry dns.worklock[2] row. Value 8 fails the row-length guard and reaches the shared native bounds helper; see worklock_bounds_error_path for the statically traced exception-type path. The player-visible result remains unobserved."
+      }
+    ],
+    "conditional_result": "When category 2 has count 8 before the plus callback, it writes count 9 and opens roster slot 8 by constructing the per-slot key work2tar8 before entering root.changeworktar. The key's localized-name collision does not prove that slot 8 selects target option 8. If the separately stored selected option value is 8, category 2 enters worklock, fails the eight-entry worklock[2] row-length guard, and follows a statically traced System.IndexOutOfRangeException helper path; whether the player sees a message, log, or termination remains unobserved.",
+    "limit_note": "The callback disables its plus control at count >= 9; the evidence does not establish a hard clamp against other state changes.",
+    "gameplay_scope": "This proves the conditional key-construction and shared category-2 worklock route and identifies the exception type supplied by the bounds helper. Exception handling/visibility, Lock Tower eligibility, combat, progress, and rewards remain unobserved."
+  },
+  "verified_call_graph": {
+    "authority": "hash-pinned Cpp2IL ISIL plus raw ARM64 BL/MOVZ decoding and IL2CPP v31 string-literal resolution",
+    "relationships": [
+      {
+        "caller": "root.showcrect1",
+        "call_sites": [
+          "0x00BA5C4C",
+          "0x00BA5C58",
+          "0x00BA5C64",
+          "0x00BA5C70",
+          "0x00BA5C7C"
+        ],
+        "callee": "root.showwork",
+        "arguments": "Raw ARM64 MOVZ instructions pass category values 2 through 6."
+      },
+      {
+        "caller": "root.showwork",
+        "call_site": "0x00BA8DC0",
+        "callee": "root.showworktar",
+        "arguments": "The loop index starts at zero and advances until it reaches the work{num}1lv count."
+      },
+      {
+        "caller": "root.<showwork>b__4",
+        "call_site": "0x00BEEF10",
+        "callee": "mydicint.set_Item",
+        "arguments": "Writes the incremented work{num}1lv count."
+      },
+      {
+        "caller": "root.<showwork>b__4",
+        "call_site": "0x00BEF138",
+        "callee": "root.showworktar",
+        "arguments": "Passes num and the updated count minus one."
+      },
+      {
+        "caller": "root.setjob",
+        "call_site": "0x00B9E704",
+        "callee": "root.showworktarboss"
+      },
+      {
+        "caller": "root.showworktar",
+        "call_site": "0x00BADD1C",
+        "callee": "root.showworktarboss"
+      },
+      {
+        "caller": "root.showworktar",
+        "call_site": "0x00BAE0C8",
+        "callee": "root.changeworktar"
+      },
+      {
+        "caller": "root.showworktarboss",
+        "call_site": "0x00B9F37C",
+        "callee": "root.changeworktar",
+        "arguments": "The caller restores the original num and tar values into W1 and W2."
+      }
+    ],
+    "handler_direct_calls": {
+      "worklock": [
+        {
+          "site": "0x00BB0D8C",
+          "target": "0x00BAF4EC"
+        },
+        {
+          "site": "0x00BB1B04",
+          "target": "0x00BAF4EC"
+        }
+      ],
+      "retarspeed": [
+        {
+          "site": "0x00BB0E78",
+          "target": "0x00BAFACC"
+        },
+        {
+          "site": "0x00BB27B4",
+          "target": "0x00BAFACC"
+        },
+        {
+          "site": "0x00BB3074",
+          "target": "0x00BAFACC"
+        }
+      ],
+      "retaratk": [
+        {
+          "site": "0x00BB1C3C",
+          "target": "0x00BAF1A0"
+        }
+      ],
+      "rereward": [
+        {
+          "site": "0x00BB18D0",
+          "target": "0x00BB3400"
+        },
+        {
+          "site": "0x00BB1A80",
+          "target": "0x00BB3400"
+        }
+      ]
+    },
+    "raw_arm64_call_targets": {
+      "0x00B9E704": "0x00B9ED14",
+      "0x00BADD1C": "0x00B9ED14",
+      "0x00BAE0A4": "0x00E00DC8",
+      "0x00BAE0B8": "0x00B2B388",
+      "0x00BAE0C8": "0x00BB057C",
+      "0x00BA5C4C": "0x00BA77DC",
+      "0x00BA5C58": "0x00BA77DC",
+      "0x00BA5C64": "0x00BA77DC",
+      "0x00BA5C70": "0x00BA77DC",
+      "0x00BA5C7C": "0x00BA77DC",
+      "0x00BA8D50": "0x00E00B40",
+      "0x00BA8D64": "0x00B2B388",
+      "0x00BA8DC0": "0x00BAD054",
+      "0x00BEEE68": "0x00E00B40",
+      "0x00BEEE7C": "0x00B2B388",
+      "0x00BEEEFC": "0x00B2B388",
+      "0x00BEEF10": "0x00B3C924",
+      "0x00BEEF3C": "0x00E00B40",
+      "0x00BEEF50": "0x00B2B388",
+      "0x00BEF050": "0x00E00B40",
+      "0x00BEF064": "0x00B2B388",
+      "0x00BEF138": "0x00BAD054",
+      "0x00B9F37C": "0x00BB057C",
+      "0x00BB0D8C": "0x00BAF4EC",
+      "0x00BB1B04": "0x00BAF4EC",
+      "0x00BB0E78": "0x00BAFACC",
+      "0x00BB27B4": "0x00BAFACC",
+      "0x00BB3074": "0x00BAFACC",
+      "0x00BB1C3C": "0x00BAF1A0",
+      "0x00BB18D0": "0x00BB3400",
+      "0x00BB1A80": "0x00BB3400"
+    },
+    "raw_arm64_category_arguments": {
+      "0x00BA5C48": 2,
+      "0x00BA5C54": 3,
+      "0x00BA5C60": 4,
+      "0x00BA5C6C": 5,
+      "0x00BA5C78": 6
+    },
+    "interpretation": "For category 2, the native plus callback conditionally maps a prior count of 8 to roster slot 8. showworktar constructs and reads the per-slot work2tar8 key, then calls changeworktar(2, 8). A same-named localization entry is the option label 鎖妖塔; the route does not establish that slot 8 currently selects that option."
+  },
+  "verified_key_literals": {
+    "count_key_components": {
+      "showwork_count_prefix": {
+        "reference_instructions": [
+          "0x00BA8D34",
+          "0x00BA8D38"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 13022,
+        "literal_length_bytes": 4,
+        "value": "work"
+      },
+      "showwork_count_suffix": {
+        "reference_instructions": [
+          "0x00BA8D40",
+          "0x00BA8D44"
+        ],
+        "storage_address": "0x1e5a470",
+        "encoded_usage": "0xa0000871",
+        "usage_kind": "StringLiteral",
+        "literal_index": 1080,
+        "literal_length_bytes": 3,
+        "value": "1lv"
+      },
+      "add_callback_count_prefix": {
+        "reference_instructions": [
+          "0x00BEEE4C",
+          "0x00BEEE50"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 13022,
+        "literal_length_bytes": 4,
+        "value": "work"
+      },
+      "add_callback_count_suffix": {
+        "reference_instructions": [
+          "0x00BEEE58",
+          "0x00BEEE5C"
+        ],
+        "storage_address": "0x1e5a470",
+        "encoded_usage": "0xa0000871",
+        "usage_kind": "StringLiteral",
+        "literal_index": 1080,
+        "literal_length_bytes": 3,
+        "value": "1lv"
+      }
+    },
+    "target_key_components": {
+      "showworktar_target_component": {
+        "reference_instructions": [
+          "0x00BAE060",
+          "0x00BAE064"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "usage_kind": "StringLiteral",
+        "literal_index": 12423,
+        "literal_length_bytes": 3,
+        "value": "tar"
+      },
+      "showworktar_prefix": {
+        "reference_instructions": [
+          "0x00BAE08C",
+          "0x00BAE090"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 13022,
+        "literal_length_bytes": 4,
+        "value": "work"
+      }
+    }
+  },
+  "localized_w2_target_options": {
+    "entries": [
+      {
+        "option_value": 0,
+        "localization_key": "work2tar0",
+        "name": "百森秘境"
+      },
+      {
+        "option_value": 1,
+        "localization_key": "work2tar1",
+        "name": "幻狐秘境"
+      },
+      {
+        "option_value": 2,
+        "localization_key": "work2tar2",
+        "name": "飛沙秘境"
+      },
+      {
+        "option_value": 3,
+        "localization_key": "work2tar3",
+        "name": "海蜃秘境"
+      },
+      {
+        "option_value": 4,
+        "localization_key": "work2tar4",
+        "name": "空隱秘境"
+      },
+      {
+        "option_value": 5,
+        "localization_key": "work2tar5",
+        "name": "火獄秘境"
+      },
+      {
+        "option_value": 6,
+        "localization_key": "work2tar6",
+        "name": "惑心秘境"
+      },
+      {
+        "option_value": 7,
+        "localization_key": "work2tar7",
+        "name": "墮仙秘境"
+      },
+      {
+        "option_value": 8,
+        "localization_key": "work2tar8",
+        "name": "鎖妖塔"
+      }
+    ],
+    "mapping_basis": "The hash-pinned localization extraction supplies nine category-2 option labels under work2tar0..8. Separately, root.showwork calls showworktar with a roster-slot index, and changeworktar reads the corresponding work{num}tar{slot_index} integer as a separate target option value.",
+    "scope_limit": "The localized strings work2tar0..8 and per-slot value semantics are established. The native target-value callback clamps category 2 to 0..7, so localized index 8 is not reachable through that selector. The player's visible handling of imported value 8 and Lock Tower eligibility, progression, combat, and settlement remain unresolved."
+  },
+  "ghidra_function_evidence": {
+    "changeworktar": {
+      "path": "research/evidence/native-lock-tower-changeworktar-ghidra-bundle.json",
+      "sha256": "d9b2d4a50ee23c308beb4ce074737cbe6b78bdda395202a76ed9a9c086d58725",
+      "evidence_id": "ev_68de5ef8ed8a88eee99d8b7da494e23c0fe97d891155052db6a23a42f40eacab",
+      "provider": "Ghidra 12.1.4",
+      "function_body": {
+        "start": "0x00BB057C",
+        "end_inclusive": "0x00BB3287",
+        "bytes": 11532
+      },
+      "per_slot_selection_value_flow": {
+        "method": "root.changeworktar(num, slotIndex)",
+        "key_pattern": "work{num}tar{slotIndex}",
+        "read": "The function builds the per-slot key and reads its integer from the native integer dictionary.",
+        "use": "The retrieved integer is retained separately from num and slotIndex, then bounds-checked and used as a target-data index.",
+        "meaning": "The stored integer is the selected target option value; the roster-slot index only chooses which work{num}tar{slotIndex} field to read.",
+        "evidence": "Hash-pinned complete Ghidra pseudocode: function parameters are kept in distinct local fields; the work/tar key is built from the category and slot arguments; dictionary return is stored in a separate value field and used in target-table indexing.",
+        "confidence": "observed static data flow"
+      },
+      "category_2_worklock_route": {
+        "category": 2,
+        "worklock_call_site": "0x00BB0D8C",
+        "arguments": "root.worklock(instance, category, slotIndex); selectedOptionValue is read by worklock from work{category}tar{slotIndex}.",
+        "control_flow": "The category-2 target-label path enters LAB_00bb0d00 and, when the shared UI object is present, funnels through LAB_00bb0d48 to the first root.worklock call.",
+        "option_8": "For category 2, worklock reads the selected option value and compares it with the eight-entry dns.worklock[2] row. Value 8 fails the row-length guard and reaches the shared native bounds helper; see worklock_bounds_error_path for the statically traced exception-type path. The player-visible result remains unobserved.",
+        "evidence": "Hash-pinned complete changeworktar/worklock Ghidra bodies and Cpp2IL ISIL sequence, plus raw ARM64 validation of the shared bounds-helper and exception-type path.",
+        "confidence": "static control flow confirmed; runtime error-path effect unresolved"
+      }
+    },
+    "worklock": {
+      "path": "research/evidence/native-lock-tower-worklock-ghidra-bundle.json",
+      "sha256": "8fa249b3b0446e6815c292e4377a5b0b1599d07d778aede4cd1561bdd405d3e9",
+      "evidence_id": "ev_5f980274c8033125ca4ba4c9a758b1b58fa15fcc85c7206cd25a22b831cbde81",
+      "provider": "Ghidra 12.1.4",
+      "function_body": {
+        "start": "0x00BAF4EC",
+        "end_inclusive": "0x00BAF92B",
+        "bytes": 1088
+      },
+      "target_gate_value_flow": {
+        "method": "root.worklock(num, slotIndex)",
+        "selected_option_key": "work{num}tar{slotIndex}",
+        "selected_option_value": "The integer read from the per-slot key indexes dns.worklock[num].",
+        "category_2_result_codes": {
+          "3": "The per-target assigned-person integer is negative.",
+          "2": "The resolved person's realm value is below dns.worklock[2][selectedOptionValue].",
+          "0": "The assigned person exists and meets the selected target's realm threshold."
+        },
+        "evidence": "Hash-pinned Ghidra pseudocode stores num and slotIndex separately, reads the per-slot selection integer, bounds-checks it against the selected worklock row, then compares the resolved person's realm field with that indexed threshold.",
+        "limitations": "The exact runtime result for a missing person record and the bounds-failure side effects are not established by this static path.",
+        "confidence": "observed static data flow"
+      }
+    }
+  },
+  "worklock_target_gate": {
+    "source": "ghidra_function_evidence.worklock.target_gate_value_flow",
+    "worklock_row_2_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ordinary_work2_table_lengths": {
+      "worklock[2]": 8,
+      "worktime[2]": 8,
+      "work2atk": 8,
+      "work2reward": 8
+    },
+    "option_8": {
+      "has_worklock_threshold": false,
+      "bounds_path": "root.worklock checks selectedOptionValue < row length; option value 8 is outside the eight-entry row.",
+      "native_error_path": "Statically passes through the shared helper chain and supplies System.IndexOutOfRangeException as the exception type.",
+      "runtime_effect": "player-visible propagation, handling, or logging is not observed; no Lock Tower eligibility or failure behavior is inferred"
+    }
+  },
+  "worklock_bounds_error_path": {
+    "raw_arm64_call_sites": {
+      "0x00BAF924": "0x00A54BA4",
+      "0x00BAF928": "0x00A54B98",
+      "0x00A54BAC": "0x00A97C18",
+      "0x00A97C54": "0x00A98494"
+    },
+    "literal_arguments": {
+      "namespace": {
+        "reference_instructions": [
+          "0x00A97C40",
+          "0x00A97C44"
+        ],
+        "address": "0x01C2D399",
+        "value": "System"
+      },
+      "exception_type": {
+        "reference_instructions": [
+          "0x00A97C48",
+          "0x00A97C4C"
+        ],
+        "address": "0x01C2DA03",
+        "value": "IndexOutOfRangeException"
+      }
+    },
+    "rea_function_evidence": {
+      "bounds_helper": {
+        "path": "research/evidence/native-worklock-bounds-helper-rea-evidence.json",
+        "evidence_id": "ev_167349faa7acf926baa0df0acb088c7d9dcf3d4cc088e74fa500453e0e1f0853",
+        "provider": "Ghidra",
+        "provider_version": "12.1.4",
+        "source_slice": {
+          "start_va": "0x00A54B80",
+          "size_bytes": 256,
+          "sha256": "f89150c139b69b06f6aafc759722e2d4182b41acdec7e3514adff8e77c061b98"
+        },
+        "procedure": "0xA54BA4",
+        "required_pseudocode_fragment": "func_0x00a97c18();"
+      },
+      "exception_helper": {
+        "path": "research/evidence/native-worklock-bounds-exception-rea-evidence.json",
+        "evidence_id": "ev_ec77b8c2db4b218c3113b942dbc15d9e0126a994640c9280197b712533edb98a",
+        "provider": "Ghidra",
+        "provider_version": "12.1.4",
+        "source_slice": {
+          "start_va": "0x00A97C00",
+          "size_bytes": 256,
+          "sha256": "a095de631f5abbdd8fb84c83ea9125ddb5dcc98f1776b569e90408dfa14f9562"
+        },
+        "procedure": "0xA97C18",
+        "required_pseudocode_fragment": "func_0x00a98494(uVar1,0x1c2d399,0x1c2da03,&uStack_30);"
+      },
+      "exception_factory": {
+        "path": "research/evidence/native-worklock-bounds-exception-factory-rea-evidence.json",
+        "evidence_id": "ev_9c8a41fd3c3202eb3f48b0f1718ac29176993cbe4a20d6db24df4f5529735c42",
+        "provider": "Ghidra",
+        "provider_version": "12.1.4",
+        "source_slice": {
+          "start_va": "0x00A98400",
+          "size_bytes": 1024,
+          "sha256": "467e643ffd2d375a69d3d4cd4b39b9c864f950401da7e533ea2002d093cb6fd2"
+        },
+        "procedure": "0xA98494",
+        "required_pseudocode_fragment": "lVar1 = func_0x00a8837c();"
+      }
+    },
+    "interpretation": "The selected option value outside worklock[2] reaches a shared bounds helper. Hash-pinned helper pseudocode and raw ARM64 call targets trace the path through 0xA54BA4 and 0xA97C18 to 0xA98494, which receives the namespace System and type name IndexOutOfRangeException. This confirms the native exception-type construction/dispatch path statically; it does not establish whether the exception is caught, logged, or visible to the player.",
+    "limitation": "The 0xA54BA4 slice ends with a Ghidra bad-instruction truncation warning. Treat that warning as an analysis boundary, not a runtime result; exact exception propagation and original-app UI behavior remain unobserved."
+  },
+  "scope": {
+    "confirmed": [
+      "The localization extraction contains strings under work2tar0..8, including work2tar8 = 鎖妖塔; the category-2 native target-value callback clamps the selectable value at 7.",
+      "The root.showworktar decrement callback clamps saved target values below zero to 0 before refreshing the slot.",
+      "The root.showworktar increment callback uses maximum 10 for category 5 and 7 for other categories; it writes the clamped value before calling root.changeworktar.",
+      "The root.showworktar save key uses the roster-slot index; the slot key's stored selection is a separate integer value.",
+      "The hash-pinned changeworktar body reads the per-slot integer and uses it as a target-data index; it is distinct from the roster-slot index.",
+      "root.showcrect1 directly opens work categories 2 through 6 via root.showwork.",
+      "root.showwork reads work{num}1lv and loops over indices below that count.",
+      "The root.showwork plus callback increments work{num}1lv, disables its plus control at 9, then calls showworktar(num, count-1).",
+      "For category 2, the native target selector reaches only values 0–7. A value 8 can enter the previously traced worklock bounds path only when it is already present in saved state or otherwise supplied outside the picker.",
+      "Given category 2's pre-increment count of 8, the callback opens roster slot 8, whose per-slot key is work2tar8; this does not establish the selected option value.",
+      "root.setjob and root.showworktar both call root.showworktarboss.",
+      "root.showworktar and root.showworktarboss both call root.changeworktar.",
+      "The category-2 target-label path funnels through root.worklock; selected option value 8 fails the eight-entry worklock[2] guard and the shared native helper path supplies the System.IndexOutOfRangeException type.",
+      "The changeworktar category-2 path uses the generic worklock gate rather than a dedicated option-8 gate.",
+      "The complete handler also has other branch-dependent worklock/retarspeed calls, a retaratk call, and rereward display-refresh calls."
+    ],
+    "unresolved": [
+      "Whether the IndexOutOfRangeException path is caught, logged, or shown to the player when worklock[2] option value 8 reaches it.",
+      "Lock Tower eligibility, combat, progress, and reward settlement.",
+      "Controlled original-app input/output parity."
+    ],
+    "confidence": "The category/count route, selector callback clamp, per-slot key/call path, and worklock bounds helper chain are hash-pinned and instruction checked. The actual player-visible exception handling, current saved values, and Lock Tower eligibility/branch behavior remain unresolved."
+  },
+  "verification": {
+    "status": "PASS",
+    "method": "npm run analyze:work-target-handler",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "listing_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "callback_listing_sha256": "c775147bab7858cd6eadab0e213b1148a8f4a6398193a3f914c667b32fc3a5de",
+    "target_selector_callback_listing_sha256": "e7e57bd90e62438c9fc160479c12a6df463a7edda50b3e82da261b55e0b38043",
+    "localization_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "localized_w2_option_count": 9,
+    "verified_call_sites": 31,
+    "raw_arm64_targets_verified": true,
+    "worklock_bounds_error_helper_verified": true,
+    "native_target_option_bounds_verified": true,
+    "bounds_error_ghidra_evidence_ids": {
+      "bounds_helper": "ev_167349faa7acf926baa0df0acb088c7d9dcf3d4cc088e74fa500453e0e1f0853",
+      "exception_helper": "ev_ec77b8c2db4b218c3113b942dbc15d9e0126a994640c9280197b712533edb98a",
+      "exception_factory": "ev_9c8a41fd3c3202eb3f48b0f1718ac29176993cbe4a20d6db24df4f5529735c42"
+    },
+    "checked_at": "2026-11-04T02:18:41+00:00"
+  }
+}

@@ -1,0 +1,28 @@
+
+> sect-recreation-research@0.1.0 analyze:linggen-percent
+> python3 scripts/analyze_native_linggen_percent_initializer.py
+
+{
+  "status": "PASS_STATIC_INITIALIZER_AND_FIELDRVA_MAPPING",
+  "root_percent_field": {
+    "name": "root.percent",
+    "type": "Int32[8]",
+    "native_field_offset": "0x128",
+    "constructor_store_va": "0xbe14e0",
+    "creatperson_read_va": "0x00B55F20"
+  },
+  "candidate_weights": [
+    39,
+    20,
+    20,
+    7,
+    7,
+    3,
+    3,
+    1
+  ],
+  "candidate_sha256": "a2d33d013c908ccbde591782e65a50d8e72d26181a84683d86ff7576fbf9d50c",
+  "candidate_association": "CONFIRMED_BY_FIELDREF_FIELDDEF_AND_FIELDRVA",
+  "field_handle_resolution": "resolved",
+  "evidence": "research/evidence/native-linggen-percent-initializer-analysis.json"
+}

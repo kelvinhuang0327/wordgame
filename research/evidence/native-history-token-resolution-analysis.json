@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_NATIVE_HISTORY_INFO_NAME_BOOK_AND_LEGACY_TOKEN_RESOLUTION",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "renderer": {
+    "method": "root.showtextwithbt(UnityEngine.GameObject, System.String[], System.Int32)",
+    "entry_va": "0xb783b8",
+    "body_end_exclusive": "0xb79fe8",
+    "body_size": 7216,
+    "focused_rea_analysis": {
+      "provider": "Ghidra 12.1.4",
+      "evidence_id": "ev_8c30a0dce4fa8088712eecc150895f94b1097a1e018b4aabaa981b79f74e00e7",
+      "raw_slice_path": ".research-cache/rea-focus/unityframework-root-showtextwithbt.bin",
+      "raw_slice_sha256": "f0f070d928a061d24038cff152c5a2d14f90cc399a9a03db86576f8b921019d0",
+      "snapshot_path": ".research-cache/rea-focus/unityframework-root-showtextwithbt-2026-10-22.snapshot.json",
+      "snapshot_sha256": "73b229bdebb1f8be574523589e5fd73afac250d3e9e702ea3061348961b33e48",
+      "observed_body_range": [
+        "0xb783b8",
+        "0xb79fe7"
+      ],
+      "note": "Focused decompilation corroborates the complete 7,216-byte body; labels and field identities below are independently pinned through raw ARM64, metadata, and Cpp2IL declarations."
+    }
+  },
+  "history_view_router": {
+    "method": "root.gethistoty1(System.String[], System.Int32)",
+    "entry_va": "0xb77728",
+    "body_end_exclusive": "0xb778d0",
+    "body_size": 424,
+    "raw_arm64_instruction_words": {
+      "0xb77740": "0xaa0203f5",
+      "0xb77744": "0xaa0103f3",
+      "0xb77748": "0xaa0003f4",
+      "0xb777e0": "0x34000295",
+      "0xb77898": "0xaa1403e0",
+      "0xb7789c": "0xaa1503e1",
+      "0xb778a0": "0xaa1303e2",
+      "0xb778a4": "0x52800003",
+      "0xb778a8": "0x940002c4"
+    },
+    "call_site_va": "0xb778a8",
+    "call_target_va": "0xb783b8",
+    "argument_flow": {
+      "text_parameter_register": "X1",
+      "saved_register": "X19",
+      "forwarded_to_showtextwithbt_parameter": "X2",
+      "type_parameter_register": "X2",
+      "type_selects_history_view_prefab": true
+    },
+    "array_handling": "gethistoty1 selects/instantiates the history-view prefab by type, then passes the original String[] reference directly to showtextwithbt with renderer type 0; it does not reorder or concatenate segments.",
+    "evidence": "Hash-pinned root.txt method body and matching raw ARM64 argument moves/call target."
+  },
+  "shared_token_input": {
+    "id_parse": {
+      "substring_call_va": "0xb788d8",
+      "substring_call_target_va": "0xe04e2c",
+      "int32_parse_call_va": "0xb788e0",
+      "int32_parse_target_va": "0xf59908",
+      "int32_parse_method": "System.Int32.Parse(System.String)",
+      "stored_id_source": "The parsed decimal suffix is saved in the renderer's working item and reused as the integer dictionary key in the info, name, book and legacy branches."
+    },
+    "dictionary_methods": {
+      "contains_key_target_va": "0xcc0de4",
+      "indexer_target_va": "0xcc027c",
+      "evidence": "Hash-pinned System.Collections.Generic.Dictionary`2 Cpp2IL listing plus matching raw BL targets at all four resolver branches."
+    }
+  },
+  "token_resolvers": {
+    "info": {
+      "token_format": "info{personId}",
+      "marker": {
+        "global_slot_va": "0x1e6cf80",
+        "handle": "0xa000533d",
+        "metadata_literal_index": 10654,
+        "literal": "info",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 302921,
+        "instructions": {
+          "0xb78a94": "0x900097a8",
+          "0xb78a98": "0x913e0108",
+          "0xb78a9c": "0xf9400101"
+        }
+      },
+      "behavior": [
+        "Recognizes the info marker and looks up the parsed integer ID in the native person table.",
+        "Reads person.namel at +0x18 and person.namef at +0x20, then concatenates them in that order.",
+        "This resolver branch does not call root.censor or person.get_onstar before forwarding the resolved value.",
+        "A missing person ID branches to the shared String.Empty fallback."
+      ],
+      "call_sites": {
+        "marker_compare": "0xb78aa4",
+        "contains_key": "0xb78ae4",
+        "missing_key_branch": "0xb78ae8",
+        "indexer": [
+          "0xb78b28",
+          "0xb78b64"
+        ],
+        "namel_load": "0xb78b44",
+        "namef_load": "0xb78b70",
+        "concat": "0xb78b7c"
+      }
+    },
+    "name": {
+      "token_format": "name{personId}",
+      "marker": {
+        "global_slot_va": "0x1e6e478",
+        "handle": "0xa000587b",
+        "metadata_literal_index": 11325,
+        "literal": "name",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 310175,
+        "instructions": {
+          "0xb78918": "0xd00097a8",
+          "0xb7891c": "0x9111e108",
+          "0xb78920": "0xf9400101"
+        }
+      },
+      "behavior": [
+        "Recognizes the name marker and probes the integer-keyed native person table with ContainsKey and get_Item.",
+        "Reads person.namel at +0x18 and person.namef at +0x20, then concatenates them in that order.",
+        "Passes the concatenated name through root.censor(System.String).",
+        "Calls person.get_onstar(); if true, appends the native star literal ★ to the censored name."
+      ],
+      "call_sites": {
+        "marker_compare": "0xb78928",
+        "contains_key": "0xb78968",
+        "indexer": [
+          "0xb789ac",
+          "0xb789e8",
+          "0xb78a3c"
+        ],
+        "namel_load": "0xb789c8",
+        "namef_load": "0xb789f4",
+        "concat": "0xb78a00",
+        "censor": "0xb78a08",
+        "onstar": "0xb78a4c",
+        "conditional_star_concat": "0xb78a68"
+      }
+    },
+    "book": {
+      "token_format": "book{bookId}",
+      "marker": {
+        "global_slot_va": "0x1e69330",
+        "handle": "0xa0004429",
+        "metadata_literal_index": 8724,
+        "literal": "book",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 280063,
+        "instructions": {
+          "0xb78d44": "0xb0009788",
+          "0xb78d48": "0x910cc108",
+          "0xb78d4c": "0xf9400101"
+        }
+      },
+      "behavior": [
+        "Recognizes the book marker and probes the integer-keyed native book table with ContainsKey and get_Item.",
+        "Calls book.get_name() on the resolved book object.",
+        "Passes the title through root.censor(System.String)."
+      ],
+      "call_sites": {
+        "marker_compare": "0xb78d54",
+        "contains_key": "0xb78d94",
+        "indexer": "0xb78ddc",
+        "book_get_name": "0xb78dec",
+        "censor": "0xb78ec4"
+      }
+    },
+    "legacy": {
+      "token_format": "legacy{legacyId}",
+      "marker": {
+        "global_slot_va": "0x1e6d9e8",
+        "handle": "0xa00055d7",
+        "metadata_literal_index": 10987,
+        "literal": "legacy",
+        "utf8_byte_length": 6,
+        "metadata_data_index": 306505,
+        "instructions": {
+          "0xb78e14": "0xb00097a8",
+          "0xb78e18": "0x9127a108",
+          "0xb78e1c": "0xf9400101"
+        }
+      },
+      "behavior": [
+        "Recognizes the legacy marker and probes the integer-keyed legacy dictionary loaded through root.helps at +0xB8, object offset +0x68.",
+        "Calls legacy.get_name() on the resolved record; the getter returns a saved _name or lazily initializes the native name.",
+        "Passes the resolved legacy name through root.censor(System.String)."
+      ],
+      "call_sites": {
+        "marker_compare": "0xb78e24",
+        "contains_key": "0xb78e64",
+        "indexer": "0xb78eac",
+        "legacy_get_name": "0xb78ebc",
+        "censor": "0xb78ec4"
+      }
+    }
+  },
+  "missing_dictionary_key_behavior": {
+    "person_info": {
+      "contains_key_call_va": "0xb78ae4",
+      "missing_key_branch_va": "0xb78ae8",
+      "missing_key_target_va": "0xb78f0c",
+      "initial_and_common_fallback_value": {
+        "global_slot_va": "0x1e582b0",
+        "handle": "0xa0000001",
+        "metadata_literal_index": 0,
+        "literal": "",
+        "utf8_byte_length": 0,
+        "metadata_data_index": 0,
+        "instructions": {
+          "0xb78f0c": "0x90009708",
+          "0xb78f10": "0x910ac108",
+          "0xb78f14": "0xf9400101"
+        }
+      },
+      "result": "A missing info-person ID leaves the dynamic value as String.Empty; it does not substitute a placeholder."
+    },
+    "person_name": {
+      "contains_key_call_va": "0xb78968",
+      "missing_key_branch_va": "0xb7896c",
+      "missing_key_target_va": "0xb78f0c",
+      "initial_and_common_fallback_value": {
+        "global_slot_va": "0x1e582b0",
+        "handle": "0xa0000001",
+        "metadata_literal_index": 0,
+        "literal": "",
+        "utf8_byte_length": 0,
+        "metadata_data_index": 0,
+        "instructions": {
+          "0xb78f0c": "0x90009708",
+          "0xb78f10": "0x910ac108",
+          "0xb78f14": "0xf9400101"
+        }
+      },
+      "common_empty_check": {
+        "call_va": "0xb78f20",
+        "target_va": "0xe00530",
+        "empty_result_branch_va": "0xb78f24",
+        "target": "0xb78788"
+      },
+      "result": "A missing person ID leaves the dynamic value as String.Empty; the shared renderer follows its empty-value branch, so it does not substitute a person-name placeholder."
+    },
+    "book_title": {
+      "contains_key_call_va": "0xb78d94",
+      "missing_key_branch_va": "0xb78da4",
+      "missing_key_target_va": "0xb78ed0",
+      "fallback": {
+        "root_field": "root.helps at +0xB8",
+        "dictionary_field": "mydicstring.re at object offset +0x18 (declared field offset +0x10)",
+        "key": {
+          "global_slot_va": "0x1e6eed8",
+          "handle": "0xa0005b13",
+          "metadata_literal_index": 11657,
+          "literal": "pblank0",
+          "utf8_byte_length": 7,
+          "metadata_data_index": 313892,
+          "instructions": {
+            "0xb78ee8": "0xd00097a8",
+            "0xb78eec": "0x913b6108",
+            "0xb78ef0": "0xf9400101"
+          }
+        },
+        "localized_value": "不詳",
+        "dictionary_get_item_call_va": "0xb78f04",
+        "dictionary_get_item_target_va": "0xcc027c"
+      },
+      "result": "A missing book ID falls back to root.helps.re[\"pblank0\"], whose hash-pinned Traditional Chinese resource value is 不詳, then reaches the shared dynamic-value renderer."
+    },
+    "legacy_name": {
+      "contains_key_call_va": "0xb78e64",
+      "missing_key_branch_va": "0xb78e74",
+      "missing_key_target_va": "0xb78ed0",
+      "fallback": {
+        "root_field": "root.helps at +0xB8",
+        "dictionary_field": "legacy lookup storage at root.helps object offset +0x68",
+        "key": {
+          "global_slot_va": "0x1e6eed8",
+          "handle": "0xa0005b13",
+          "metadata_literal_index": 11657,
+          "literal": "pblank0",
+          "utf8_byte_length": 7,
+          "metadata_data_index": 313892,
+          "instructions": {
+            "0xb78ee8": "0xd00097a8",
+            "0xb78eec": "0x913b6108",
+            "0xb78ef0": "0xf9400101"
+          }
+        },
+        "localized_value": "不詳",
+        "dictionary_get_item_call_va": "0xb78f04",
+        "dictionary_get_item_target_va": "0xcc027c"
+      },
+      "result": "A missing legacy ID falls back to root.helps.re[\"pblank0\"], whose hash-pinned Traditional Chinese resource value is 不詳."
+    }
+  },
+  "raw_arm64_instruction_words": {
+    "0xb77740": "0xaa0203f5",
+    "0xb77744": "0xaa0103f3",
+    "0xb77748": "0xaa0003f4",
+    "0xb777e0": "0x34000295",
+    "0xb77898": "0xaa1403e0",
+    "0xb7789c": "0xaa1503e1",
+    "0xb778a0": "0xaa1303e2",
+    "0xb778a4": "0x52800003",
+    "0xb778a8": "0x940002c4",
+    "0xb78900": "0x90009709",
+    "0xb78904": "0x910ac129",
+    "0xb78908": "0xf9400138",
+    "0xb7896c": "0x34002d00",
+    "0xb78da4": "0x34000968",
+    "0xb78edc": "0xf9405c08",
+    "0xb78ee0": "0xf9400d00",
+    "0xb78ee8": "0xd00097a8",
+    "0xb78eec": "0x913b6108",
+    "0xb78ef0": "0xf9400101",
+    "0xb78f04": "0x94051cde",
+    "0xb78f08": "0xf9401ff8",
+    "0xb78f0c": "0x90009708",
+    "0xb78f10": "0x910ac108",
+    "0xb78f14": "0xf9400101",
+    "0xb78f20": "0x940a1d84",
+    "0xb78f24": "0x34ffc320",
+    "0xb78aa8": "0x340006e0",
+    "0xb78ac4": "0xf9401900",
+    "0xb78ae4": "0x940520c0",
+    "0xb78ae8": "0x34002120",
+    "0xb78b28": "0x94051dd5",
+    "0xb78b44": "0xf9400d18",
+    "0xb78b64": "0x94051dc6",
+    "0xb78b70": "0xf9401101",
+    "0xb78b7c": "0x9409eebc",
+    "0xb788d8": "0x940a3155",
+    "0xb788e0": "0x940f840a",
+    "0xb78928": "0x940a1eef",
+    "0xb78968": "0x9405211f",
+    "0xb789ac": "0x94051e34",
+    "0xb789c8": "0xf9400d18",
+    "0xb789e8": "0x94051e25",
+    "0xb789f4": "0xf9401101",
+    "0xb78a00": "0x9409ef1b",
+    "0xb78a08": "0x97ff84c4",
+    "0xb78a3c": "0x94051e10",
+    "0xb78a4c": "0x97ff19df",
+    "0xb78a50": "0x340025e0",
+    "0xb78a68": "0x9409ef01",
+    "0xb78d54": "0x940a1de4",
+    "0xb78d94": "0x94052014",
+    "0xb78ddc": "0x94051d28",
+    "0xb78dec": "0x97feef28",
+    "0xb78ec4": "0x97ff8395",
+    "0xb78e28": "0x34000720",
+    "0xb78e44": "0xf9403500",
+    "0xb78e64": "0x94051fe0",
+    "0xb78e74": "0x340002e8",
+    "0xb78e88": "0xf9403500",
+    "0xb78eac": "0x94051cf4",
+    "0xb78ebc": "0x97feee03"
+  },
+  "marker_dispatch_words": {
+    "0xb7892c": "0x34000a40",
+    "0xb78aa8": "0x340006e0",
+    "0xb78ae8": "0x34002120",
+    "0xb78d58": "0x340004e0",
+    "0xb78a50": "0x340025e0",
+    "0xb78e28": "0x34000720",
+    "0xb78e74": "0x340002e8"
+  },
+  "native_call_targets": {
+    "0xb778a8": "0xb783b8",
+    "0xb78f04": "0xcc027c",
+    "0xb78f20": "0xe00530",
+    "0xb788d8": "0xe04e2c",
+    "0xb788e0": "0xf59908",
+    "0xb78928": "0xe004e4",
+    "0xb78aa4": "0xe004e4",
+    "0xb78ae4": "0xcc0de4",
+    "0xb78b28": "0xcc027c",
+    "0xb78b64": "0xcc027c",
+    "0xb78b7c": "0xdf466c",
+    "0xb78968": "0xcc0de4",
+    "0xb789ac": "0xcc027c",
+    "0xb789e8": "0xcc027c",
+    "0xb78a00": "0xdf466c",
+    "0xb78a08": "0xb59d18",
+    "0xb78a3c": "0xcc027c",
+    "0xb78a4c": "0xb3f1c8",
+    "0xb78a68": "0xdf466c",
+    "0xb78d54": "0xe004e4",
+    "0xb78d94": "0xcc0de4",
+    "0xb78ddc": "0xcc027c",
+    "0xb78dec": "0xb34a8c",
+    "0xb78ec4": "0xb59d18",
+    "0xb78e24": "0xe004e4",
+    "0xb78e64": "0xcc0de4",
+    "0xb78eac": "0xcc027c",
+    "0xb78ebc": "0xb346c8"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/book.txt": "d19777eadf1079933c86a428212d896a6ec32d8c9ca29b30f14a09d05f9bb604",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Int32.txt": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2.txt": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/book.cs": "19908993326e5b1f0362ed46268bea57d934b4485e9f915075c5acb9f253bd7b",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/legacy.txt": "249c0cafa84c837f785fd90f054b38d669bb13da5fba754398dd06482cdb1a40",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/legacy.cs": "947db4a972a264f71dd55686fea148fb92312ed13c27a7819bfc7a7ce0d73942",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicstring.txt": "d684875b887ede57e4337da890ab48d4c1f6a8e1e54f3f8c291d3926abb2eb6a",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicstring.cs": "7c3968ff8af6dd874cdd60b6dcecfb83f8b60da344f68deb81e1948e6a2d912e",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "limits": [
+    "The hash-pinned formatter reports establish event-12 String[] segment order, and gethistoty1 forwards the array unchanged; exact visual wrapping, spacing, and UI layout inside showtextwithbt remain uncharacterized.",
+    "Missing person IDs resolve to an empty dynamic value and missing book IDs resolve through pblank0 to 不詳; malformed nonnumeric token suffix behavior and exact visual treatment remain uncharacterized.",
+    "The persons_log.sa serialization binding is confirmed; event-call year refresh order and controlled original-app output parity remain unresolved.",
+    "The info{ID} resolver returns the concatenated person name fields without the censor/onstar steps used by name{ID}; the prototype preserves that distinction. Clickable-person visual behavior is not reproduced.",
+    "The code slice was analyzed as a raw ARM64 image. The saved Ghidra decompilation is corroborating evidence only; semantic labels and literals are hash-pinned independently against the original UnityFramework and global metadata."
+  ]
+}

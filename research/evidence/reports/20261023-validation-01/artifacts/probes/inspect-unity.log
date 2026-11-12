@@ -1,0 +1,103 @@
+
+> sect-recreation-research@0.1.0 inspect:unity
+> .venv/bin/python scripts/inspect_unity_assets.py
+
+{
+  "object_count": 10877,
+  "type_counts": {
+    "Material": 17,
+    "Texture2D": 54,
+    "Shader": 5,
+    "TextAsset": 7,
+    "AudioClip": 5,
+    "Font": 2,
+    "Sprite": 442,
+    "GameObject": 1883,
+    "Transform": 61,
+    "Camera": 6,
+    "AudioListener": 2,
+    "Animator": 290,
+    "SpriteRenderer": 45,
+    "CanvasRenderer": 1633,
+    "RectTransform": 1822,
+    "CanvasGroup": 9,
+    "SpriteAtlas": 4,
+    "MonoBehaviour": 2427,
+    "PreloadData": 2,
+    "AnimationClip": 37,
+    "RenderTexture": 3,
+    "AnimatorController": 14,
+    "PlayerSettings": 1,
+    "InputManager": 1,
+    "TagManager": 1,
+    "AudioManager": 1,
+    "ScriptMapper": 1,
+    "MonoManager": 1,
+    "GraphicsSettings": 1,
+    "TimeManager": 1,
+    "DelayedCallManager": 1,
+    "PhysicsManager": 1,
+    "BuildSettings": 1,
+    "QualitySettings": 1,
+    "ResourceManager": 1,
+    "NavMeshProjectSettings": 1,
+    "Physics2DSettings": 1,
+    "RuntimeInitializeOnLoadManager": 1,
+    "UnityConnectSettings": 1,
+    "StreamingManager": 1,
+    "VFXManager": 1,
+    "MonoScript": 2064,
+    "AudioSource": 3,
+    "RenderSettings": 1,
+    "LightmapSettings": 1,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 5,
+    "ParticleSystemRenderer": 5,
+    "Canvas": 7,
+    "LightingSettings": 1
+  },
+  "text_assets": [
+    {
+      "name": "lan",
+      "bytes": 51,
+      "json_entries": 2
+    },
+    {
+      "name": "BillingMode",
+      "bytes": 29,
+      "json_entries": 1
+    },
+    {
+      "name": "af",
+      "bytes": 60412,
+      "json_entries": 1194
+    },
+    {
+      "name": "LineBreaking Leading Characters",
+      "bytes": 95,
+      "json_entries": null
+    },
+    {
+      "name": "font_chars",
+      "bytes": 7981,
+      "json_entries": null
+    },
+    {
+      "name": "af",
+      "bytes": 60415,
+      "json_entries": 1194
+    },
+    {
+      "name": "LineBreaking Following Characters",
+      "bytes": 269,
+      "json_entries": null
+    }
+  ],
+  "samples": [
+    "research/private/samples/resources.assets-37-af.json",
+    "research/private/samples/resources.assets-40-af.json",
+    "research/private/samples/sprite-111-c1_body0.png",
+    "research/private/samples/game-logo.png"
+  ],
+  "error_count": 0
+}

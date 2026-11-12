@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT83_PERSONAL_AND_SECT_WRITERS_FORMATTERS_WITH_OPAQUE_W22",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "research/evidence/native-history-token-resolution-analysis.json": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
+    "research/evidence/native-person-history-year-analysis.json": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029"
+  },
+  "dispatch": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_table_va": "0x1a9a452",
+    "event_id": 83,
+    "entry_va": "0x1a9a45c",
+    "entry_halfword": "0xea6",
+    "branch_base_va": "0xaf89e4",
+    "branch_target_va": "0xafc47c",
+    "basis": "raw Mach-O dispatch halfword plus hash-pinned method listing"
+  },
+  "formatter": {
+    "input_shape": [
+      "nativeYear",
+      83,
+      "sourcePersonId",
+      "opaqueW22LowWord"
+    ],
+    "output_segment_count": 7,
+    "output_slots": [
+      {
+        "index": 0,
+        "recipe": [
+          "event0",
+          "Int32.ToString(list[0])",
+          "event1"
+        ]
+      },
+      {
+        "index": 1,
+        "recipe": [
+          "name{list[2]}"
+        ],
+        "name_person_id_input_index": 2
+      },
+      {
+        "index": 2,
+        "recipe": [
+          "eventt830"
+        ]
+      },
+      {
+        "index": 3,
+        "recipe": [
+          "name{list[3]}"
+        ],
+        "name_person_id_input_index": 3
+      },
+      {
+        "index": 4,
+        "recipe": [
+          "eventt831"
+        ]
+      },
+      {
+        "index": 5,
+        "recipe": [
+          "name{list[3]}"
+        ],
+        "name_person_id_input_index": 3
+      },
+      {
+        "index": 6,
+        "recipe": [
+          "eventt832"
+        ]
+      }
+    ],
+    "verified_output_store_calls": [
+      {
+        "output_index": 0,
+        "index_instruction_va": "0xafc540",
+        "index_instruction_word": "0xd2800001",
+        "store_call_va": "0xafc544",
+        "store_call_instruction_word": "0x97f9281e",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 1,
+        "index_instruction_va": "0xafc580",
+        "index_instruction_word": "0x52800021",
+        "store_call_va": "0xafc584",
+        "store_call_instruction_word": "0x97f9280e",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 2,
+        "index_instruction_va": "0xafc5b8",
+        "index_instruction_word": "0x52800041",
+        "store_call_va": "0xafc5bc",
+        "store_call_instruction_word": "0x97f92800",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 3,
+        "index_instruction_va": "0xafc5f0",
+        "index_instruction_word": "0x52800061",
+        "store_call_va": "0xafc5f4",
+        "store_call_instruction_word": "0x97f927f2",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 4,
+        "index_instruction_va": "0xafc628",
+        "index_instruction_word": "0x52800081",
+        "store_call_va": "0xafc62c",
+        "store_call_instruction_word": "0x97f927e4",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 5,
+        "index_instruction_va": "0xafc660",
+        "index_instruction_word": "0x528000a1",
+        "store_call_va": "0xafc664",
+        "store_call_instruction_word": "0x97f927d6",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 6,
+        "index_instruction_va": "0xafc698",
+        "index_instruction_word": "0x528000c1",
+        "store_call_va": "0xafc69c",
+        "store_call_instruction_word": "0x97f927c8",
+        "store_helper_target_va": "0x9465bc"
+      }
+    ],
+    "literal_bindings": {
+      "event0": {
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "literal": "event0",
+        "resource_text": "第",
+        "raw_instruction_words": {
+          "0xafc4bc": "0xd0009b68",
+          "0xafc4c0": "0x913cc108",
+          "0xafc4c4": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "event1": {
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "literal": "event1",
+        "resource_text": "年 ",
+        "raw_instruction_words": {
+          "0xafc508": "0xd0009b68",
+          "0xafc50c": "0x913d0108",
+          "0xafc510": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "name": {
+        "global_string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_string_literal_index": 11325,
+        "literal": "name",
+        "resource_text": "姓名 ",
+        "raw_instruction_words": {
+          "0xafc564": "0xd0009b95",
+          "0xafc568": "0x9111e2b5",
+          "0xafc56c": "0xf94002a0"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt830": {
+        "global_string_literal_slot_va": "0x1e6b8b8",
+        "string_literal_handle": "0xa0004d8b",
+        "metadata_string_literal_index": 9925,
+        "literal": "eventt830",
+        "resource_text": "在",
+        "raw_instruction_words": {
+          "0xafc598": "0xf0009b68",
+          "0xafc59c": "0x9122e108",
+          "0xafc5a0": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt831": {
+        "global_string_literal_slot_va": "0x1e6b8c0",
+        "string_literal_handle": "0xa0004d8d",
+        "metadata_string_literal_index": 9926,
+        "literal": "eventt831",
+        "resource_text": "和別人結為道侶後，輾轉反側，日夜煎熬，終成心魔。竟突有一日擄走了",
+        "raw_instruction_words": {
+          "0xafc608": "0xf0009b68",
+          "0xafc60c": "0x91230108",
+          "0xafc610": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt832": {
+        "global_string_literal_slot_va": "0x1e6b8c8",
+        "string_literal_handle": "0xa0004d8f",
+        "metadata_string_literal_index": 9927,
+        "literal": "eventt832",
+        "resource_text": "，遁入魔域，不知所蹤",
+        "raw_instruction_words": {
+          "0xafc678": "0xf0009b68",
+          "0xafc67c": "0x91232108",
+          "0xafc680": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      }
+    },
+    "name_token_resolution": {
+      "format": "name{personId}",
+      "missing_id_behavior": "A missing person ID leaves the dynamic value as String.Empty; the shared renderer follows its empty-value branch, so it does not substitute a person-name placeholder.",
+      "evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
+      "evidence_report_sha256": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2"
+    },
+    "raw_arm64_instruction_words": {
+      "0xafc554": "0x9100a260",
+      "0xafc5cc": "0x9100b260",
+      "0xafc63c": "0x9100b260",
+      "0xb21b8c": "0xf0009896",
+      "0xb21b90": "0x910022d6",
+      "0xb21b94": "0xf94002c0",
+      "0xb21e20": "0xb9002429",
+      "0xb21e30": "0xb9002829",
+      "0xb21e3c": "0xb9002c36",
+      "0xb21e78": "0xb9002029",
+      "0xb21e88": "0xb9002429",
+      "0xb21e94": "0xb9002836",
+      "0xb21ecc": "0xb9002429",
+      "0xb21edc": "0xb9002829",
+      "0xb21ee8": "0xb9002c36"
+    },
+    "basis": "hash-pinned infohistory.re ISIL, raw dispatch and String[] store instructions, literal handles, metadata, and extracted TextAsset"
+  },
+  "sect_formatter": {
+    "method": "history.re(System.Int32[] list)",
+    "dispatch": {
+      "dispatch_table_va": "0x1a99fc6",
+      "event_id": 83,
+      "entry_va": "0x1a99fe6",
+      "entry_halfword": "0x13ff",
+      "branch_base_va": "0xad9404",
+      "branch_target_va": "0xade400",
+      "basis": "raw ARM64 ADRP/ADD/LDRH/ADR/ADD/BR dispatch; the Cpp2IL ADRP operand is not used as the table address"
+    },
+    "input_shape": [
+      83,
+      "sourcePersonId",
+      "opaqueW22LowWord"
+    ],
+    "year_source": "root.ints['year'] read by root.addhistorya -> history.re",
+    "output_segment_count": 7,
+    "output_slots": [
+      {
+        "index": 0,
+        "recipe": [
+          "event0",
+          "root.ints['year'].ToString()",
+          "event1"
+        ]
+      },
+      {
+        "index": 1,
+        "recipe": [
+          "name{list[1]}"
+        ],
+        "name_person_id_input_index": 1
+      },
+      {
+        "index": 2,
+        "recipe": [
+          "eventt830"
+        ]
+      },
+      {
+        "index": 3,
+        "recipe": [
+          "name{list[2]}"
+        ],
+        "name_person_id_input_index": 2
+      },
+      {
+        "index": 4,
+        "recipe": [
+          "eventt831"
+        ]
+      },
+      {
+        "index": 5,
+        "recipe": [
+          "name{list[2]}"
+        ],
+        "name_person_id_input_index": 2
+      },
+      {
+        "index": 6,
+        "recipe": [
+          "eventt832"
+        ]
+      }
+    ],
+    "verified_output_store_calls": [
+      {
+        "output_index": 0,
+        "index_instruction_va": "0xade4b4",
+        "index_instruction_word": "0xd2800001",
+        "store_call_va": "0xade4b8",
+        "store_call_instruction_word": "0x97f9a041",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 1,
+        "index_instruction_va": "0xade4f4",
+        "index_instruction_word": "0x52800021",
+        "store_call_va": "0xade4f8",
+        "store_call_instruction_word": "0x97f9a031",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 2,
+        "index_instruction_va": "0xade52c",
+        "index_instruction_word": "0x52800041",
+        "store_call_va": "0xade530",
+        "store_call_instruction_word": "0x97f9a023",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 3,
+        "index_instruction_va": "0xade564",
+        "index_instruction_word": "0x52800061",
+        "store_call_va": "0xade568",
+        "store_call_instruction_word": "0x97f9a015",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 4,
+        "index_instruction_va": "0xade59c",
+        "index_instruction_word": "0x52800081",
+        "store_call_va": "0xade5a0",
+        "store_call_instruction_word": "0x97f9a007",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 5,
+        "index_instruction_va": "0xade5d8",
+        "index_instruction_word": "0x528000a1",
+        "store_call_va": "0xade5dc",
+        "store_call_instruction_word": "0x97f99ff8",
+        "store_helper_target_va": "0x9465bc"
+      },
+      {
+        "output_index": 6,
+        "index_instruction_va": "0xade610",
+        "index_instruction_word": "0x528000c1",
+        "store_call_va": "0xade614",
+        "store_call_instruction_word": "0x97f99fea",
+        "store_helper_target_va": "0x9465bc"
+      }
+    ],
+    "literal_bindings": {
+      "event0": {
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "literal": "event0",
+        "resource_text": "第",
+        "raw_instruction_words": {
+          "0xade438": "0x90009c68",
+          "0xade43c": "0x913cc108",
+          "0xade440": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "event1": {
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "literal": "event1",
+        "resource_text": "年 ",
+        "raw_instruction_words": {
+          "0xade47c": "0x90009c68",
+          "0xade480": "0x913d0108",
+          "0xade484": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "name": {
+        "global_string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_string_literal_index": 11325,
+        "literal": "name",
+        "resource_text": "姓名 ",
+        "raw_instruction_words": {
+          "0xade4d8": "0x90009c93",
+          "0xade4dc": "0x9111e273",
+          "0xade4e0": "0xf9400260"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt830": {
+        "global_string_literal_slot_va": "0x1e6b8b8",
+        "string_literal_handle": "0xa0004d8b",
+        "metadata_string_literal_index": 9925,
+        "literal": "eventt830",
+        "resource_text": "在",
+        "raw_instruction_words": {
+          "0xade50c": "0xb0009c68",
+          "0xade510": "0x9122e108",
+          "0xade514": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt831": {
+        "global_string_literal_slot_va": "0x1e6b8c0",
+        "string_literal_handle": "0xa0004d8d",
+        "metadata_string_literal_index": 9926,
+        "literal": "eventt831",
+        "resource_text": "和別人結為道侶後，輾轉反側，日夜煎熬，終成心魔。竟突有一日擄走了",
+        "raw_instruction_words": {
+          "0xade57c": "0xb0009c68",
+          "0xade580": "0x91230108",
+          "0xade584": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      },
+      "eventt832": {
+        "global_string_literal_slot_va": "0x1e6b8c8",
+        "string_literal_handle": "0xa0004d8f",
+        "metadata_string_literal_index": 9927,
+        "literal": "eventt832",
+        "resource_text": "，遁入魔域，不知所蹤",
+        "raw_instruction_words": {
+          "0xade5f0": "0xb0009c68",
+          "0xade5f4": "0x91232108",
+          "0xade5f8": "0xf9400101"
+        },
+        "basis": "raw ARM64 ADRP/ADD/LDR plus hash-pinned IL2CPP metadata literal and extracted TextAsset"
+      }
+    },
+    "name_token_resolution": {
+      "format": "name{personId}",
+      "missing_id_behavior": "A missing person ID leaves the dynamic value as String.Empty; the shared renderer follows its empty-value branch, so it does not substitute a person-name placeholder.",
+      "evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
+      "evidence_report_sha256": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2"
+    },
+    "basis": "hash-pinned root.addhistorya -> history.re call, raw switch dispatch and seven String[] store instructions, literal handles, metadata, and extracted TextAsset"
+  },
+  "writer": {
+    "method": "person.addday()",
+    "event143_state_transition": {
+      "register_roles": {
+        "X19": "source",
+        "X20": "candidate"
+      },
+      "calls_in_order": [
+        {
+          "call": "source.addtag(15)",
+          "va": "0xb21d14",
+          "target_va": "0xb3f434"
+        },
+        {
+          "call": "source.set_fami(7)",
+          "va": "0xb21d24",
+          "target_va": "0xb3f424"
+        },
+        {
+          "call": "source.set_guest(true)",
+          "va": "0xb21d34",
+          "target_va": "0xb402ac"
+        },
+        {
+          "call": "source.set_leave(true)",
+          "va": "0xb21d44",
+          "target_va": "0xb4027c"
+        },
+        {
+          "call": "source.leavec0()",
+          "va": "0xb21d50",
+          "target_va": "0xb48910"
+        },
+        {
+          "call": "candidate.set_live(false)",
+          "va": "0xb21db0",
+          "target_va": "0xb3f0c0"
+        },
+        {
+          "call": "candidate.set_leave(true)",
+          "va": "0xb21dc0",
+          "target_va": "0xb4027c"
+        },
+        {
+          "call": "root.leaveevent(0, candidate)",
+          "va": "0xb21de0",
+          "target_va": "0xbdab5c"
+        },
+        {
+          "call": "candidate.set_partner0(source.id)",
+          "va": "0xb21df0",
+          "target_va": "0xb402dc"
+        },
+        {
+          "call": "candidate.addhistory(event83)",
+          "va": "0xb21e48",
+          "target_va": "0xb452a4"
+        },
+        {
+          "call": "root.addhistorya(event83)",
+          "va": "0xb21ea4",
+          "target_va": "0xb72b70"
+        },
+        {
+          "call": "source.addhistory(event83)",
+          "va": "0xb21ef4",
+          "target_va": "0xb452a4"
+        },
+        {
+          "call": "candidate.leavec(-1)",
+          "va": "0xb21f04",
+          "target_va": "0xb491c4"
+        }
+      ],
+      "candidate_live_leave_arguments": {
+        "set_live_receiver": "X20",
+        "set_live_value": false,
+        "set_live_va": "0xb21db0",
+        "set_leave_receiver": "X20",
+        "set_leave_value": true,
+        "set_leave_va": "0xb21dc0",
+        "leaveevent_va": "0xb21de0"
+      },
+      "basis": "hash-pinned person.adday() instruction listing and raw ARM64 call-target verification"
+    },
+    "personal_history_writes": [
+      {
+        "owner": "X20 candidate",
+        "event_id": 83,
+        "input_fields_after_year_prefix": [
+          "eventId",
+          "X19 source person ID",
+          "low 32 bits of X22"
+        ],
+        "addhistory_call_va": "0xb21e48",
+        "call_target_va": "0xb452a4"
+      },
+      {
+        "owner": "X19 source",
+        "event_id": 83,
+        "input_fields_after_year_prefix": [
+          "eventId",
+          "X19 source person ID",
+          "low 32 bits of X22"
+        ],
+        "addhistory_call_va": "0xb21ef4",
+        "call_target_va": "0xb452a4"
+      }
+    ],
+    "sect_history_write": {
+      "input_fields": [
+        83,
+        "X19 source person ID",
+        "low 32 bits of X22"
+      ],
+      "addhistorya_call_va": "0xb21ea4",
+      "call_target_va": "0xb72b70",
+      "direct_history_re_forwarding": true
+    },
+    "w22_provenance": {
+      "address_register": "X22",
+      "preferred_image_slot_va": "0x1e34008",
+      "runtime_low_word": "UNKNOWN; ASLR/runtime relocation is not available from the pinned file",
+      "stored_fields": [
+        "candidate personal row",
+        "sect row",
+        "source personal row"
+      ],
+      "person_id_semantics": "not proven to be a person ID; value is the low word of the static-slot address register"
+    },
+    "native_person_addhistory_year_prefix": {
+      "behavior": "prepends root.ints['year'] at input element 0 before storing personal history",
+      "evidence_report": "research/evidence/native-person-history-year-analysis.json",
+      "evidence_report_sha256": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029"
+    },
+    "basis": "raw writer stores/call targets plus hash-pinned person.adday(), root.addhistorya(), and person.addhistory() evidence"
+  },
+  "prototype_representation": {
+    "opaque_name_reference_surrogate": -2147483648,
+    "surrogate_meaning": "guaranteed missing-key marker in the local nonnegative person-ID domain; renders as an empty name",
+    "raw_native_field_exact": false,
+    "display_assumption": "the runtime low word of the static slot does not collide with a live person ID; the relocated numeric value is unobserved"
+  },
+  "limitations": [
+    "The W22 field is an address-derived low word, not a verified person ID. The runtime value after ASLR is unknown, so the prototype stores a marked nonmatching surrogate; raw persons_log bytes are not reproduced exactly for this field.",
+    "Both personal and sect event-83 formatters use seven mapped segments; the runtime W22 value and the corresponding resolved name remain unknown.",
+    "No controlled original-app event-143 replay was available to observe the actual W22 value or rendered event-83 rows."
+  ]
+}

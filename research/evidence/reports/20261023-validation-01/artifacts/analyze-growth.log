@@ -1,0 +1,262 @@
+
+> sect-recreation-research@0.1.0 analyze:growth
+> sh scripts/analyze_growth.sh
+
+===Cpp2IL by Samboy063===
+A Tool to Reverse Unity's "il2cpp" Build Process.
+Version 2022.1.0-pre-release.21+58fc404ac503f4e512055cafc48c03088fc6e224
+
+[Warn] [Program] NO_COLOR set, disabling ANSI color codes as you requested.
+[Info] [Program] Running on Unix
+[Info] [Plugins] Loading plugins from /Users/kelvin/VibeCoding-WorkSpace/wordgame/Plugins...
+[Info] [Plugins] Using Plugin: Cpp2IL Built-In
+[Warn] [Program] Using force options, I sure hope you know what you're doing!
+[Info] [Library] Initializing Metadata...
+[Info] [Library] 	Using actual IL2CPP Metadata version 31.1
+[Info] [Library] Initialized Metadata in 159ms
+[Info] [Library] Using binary type Mach-O File (from LibCppIL)
+[Info] [Library] Searching Binary for Required Data...
+[Warn] [Library] Mach-O Support is experimental. Please open an issue if anything seems incorrect.
+[Info] [Library] Got Binary codereg: 0x1D1E460, metareg: 0x1D57C58 in 407ms.
+[Info] [Library] Initializing Binary...
+[Info] [Library] Initialized Binary in 70ms
+[Info] [Library] Mapping pointers to Il2CppMethodDefinitions...Processed 52181 OK (86ms)
+[Info] [Program] Creating application model...
+[Info] [Program] Application model created in 767.355ms
+[Info] [Program] Pre-processing processing layers...
+[Info] [Program] Invoking processing layers...
+[Info] [Program] Outputting as Diffable C# to /Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/cpp2il-output...
+[Info] [DiffableCsOutputFormat] Removing old DiffableCs output directory...
+[Info] [DiffableCsOutputFormat] Building C# files and directory structure...
+[Info] [DiffableCsOutputFormat] Writing C# files...
+[Info] [Program] Finished outputting in 33388.797ms
+[Info] [Program] Done. Total execution time: 34953ms
+===Cpp2IL by Samboy063===
+A Tool to Reverse Unity's "il2cpp" Build Process.
+Version 2022.1.0-pre-release.21+58fc404ac503f4e512055cafc48c03088fc6e224
+
+[Warn] [Program] NO_COLOR set, disabling ANSI color codes as you requested.
+[Info] [Program] Running on Unix
+[Info] [Plugins] Loading plugins from /Users/kelvin/VibeCoding-WorkSpace/wordgame/Plugins...
+[Info] [Plugins] Using Plugin: Cpp2IL Built-In
+[Warn] [Program] Using force options, I sure hope you know what you're doing!
+[Info] [Library] Initializing Metadata...
+[Info] [Library] 	Using actual IL2CPP Metadata version 31.1
+[Info] [Library] Initialized Metadata in 248ms
+[Info] [Library] Using binary type Mach-O File (from LibCppIL)
+[Info] [Library] Searching Binary for Required Data...
+[Warn] [Library] Mach-O Support is experimental. Please open an issue if anything seems incorrect.
+[Info] [Library] Got Binary codereg: 0x1D1E460, metareg: 0x1D57C58 in 453ms.
+[Info] [Library] Initializing Binary...
+[Info] [Library] Initialized Binary in 72ms
+[Info] [Library] Mapping pointers to Il2CppMethodDefinitions...Processed 52181 OK (93ms)
+[Info] [Program] Creating application model...
+[Info] [Program] Application model created in 848.44ms
+[Info] [Program] Pre-processing processing layers...
+[Info] [Program] Invoking processing layers...
+[Info] [Program] Outputting as ISIL Dump to /Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/cpp2il-isil...
+[Info] [IsilOutputFormat] Processing assembly 1 of 66: mscorlib
+[Info] [IsilOutputFormat] Processing assembly 2 of 66: UnityEngine.UIElementsModule
+[Info] [IsilOutputFormat] Processing assembly 3 of 66: System.Xml
+[Info] [IsilOutputFormat] Processing assembly 4 of 66: System
+[Info] [IsilOutputFormat] Processing assembly 5 of 66: System.Data
+[Info] [IsilOutputFormat] Processing assembly 6 of 66: Assembly-CSharp
+[Info] [IsilOutputFormat] Processing assembly 7 of 66: Newtonsoft.Json
+[Info] [IsilOutputFormat] Processing assembly 8 of 66: System.Core
+[Info] [IsilOutputFormat] Processing assembly 9 of 66: Unity.TextMeshPro
+[Info] [IsilOutputFormat] Processing assembly 10 of 66: UnityEngine.CoreModule
+[Info] [IsilOutputFormat] Processing assembly 11 of 66: UnityEngine.UI
+[Info] [IsilOutputFormat] Processing assembly 12 of 66: Unity.Purchasing.Stores
+[Info] [IsilOutputFormat] Processing assembly 13 of 66: UnityEngine.TextCoreTextEngineModule
+[Info] [IsilOutputFormat] Processing assembly 14 of 66: Unity.Purchasing
+[Info] [IsilOutputFormat] Processing assembly 15 of 66: Mono.Security
+[Info] [IsilOutputFormat] Processing assembly 16 of 66: UnityEngine.IMGUIModule
+[Info] [IsilOutputFormat] Processing assembly 17 of 66: Unity.Purchasing.PaymentProviderService
+[Info] [IsilOutputFormat] Processing assembly 18 of 66: UniWebView-CSharp
+[Info] [IsilOutputFormat] Processing assembly 19 of 66: UnityEngine
+[Info] [IsilOutputFormat] Processing assembly 20 of 66: UnityEngine.AndroidJNIModule
+[Info] [IsilOutputFormat] Processing assembly 21 of 66: UnityEngine.PropertiesModule
+[Info] [IsilOutputFormat] Processing assembly 22 of 66: System.Drawing
+[Info] [IsilOutputFormat] Processing assembly 23 of 66: Unity.2D.Animation.Runtime
+[Info] [IsilOutputFormat] Processing assembly 24 of 66: Unity.Collections
+[Info] [IsilOutputFormat] Processing assembly 25 of 66: Unity.Purchasing.LiveContentAdapterService
+[Info] [IsilOutputFormat] Processing assembly 26 of 66: Unity.Purchasing.WebshopService
+[Info] [IsilOutputFormat] Processing assembly 27 of 66: System.Numerics
+[Info] [IsilOutputFormat] Processing assembly 28 of 66: System.Xml.Linq
+[Info] [IsilOutputFormat] Processing assembly 29 of 66: Unity.Services.Core.Internal
+[Info] [IsilOutputFormat] Processing assembly 30 of 66: Unity.Burst
+[Info] [IsilOutputFormat] Processing assembly 31 of 66: UnityEngine.UnityWebRequestModule
+[Info] [IsilOutputFormat] Processing assembly 32 of 66: Unity.Purchasing.Security
+[Info] [IsilOutputFormat] Processing assembly 33 of 66: UnityEngine.TextCoreFontEngineModule
+[Info] [IsilOutputFormat] Processing assembly 34 of 66: UnityEngine.GameCenterModule
+[Info] [IsilOutputFormat] Processing assembly 35 of 66: UnityEngine.UIModule
+[Info] [IsilOutputFormat] Processing assembly 36 of 66: Unity.Purchasing.Utilities
+[Info] [IsilOutputFormat] Processing assembly 37 of 66: UnityEngine.TextRenderingModule
+[Info] [IsilOutputFormat] Processing assembly 38 of 66: UnityEngine.InputLegacyModule
+[Info] [IsilOutputFormat] Processing assembly 39 of 66: UnityEngine.AnimationModule
+[Info] [IsilOutputFormat] Processing assembly 40 of 66: Unity.Mathematics
+[Info] [IsilOutputFormat] Processing assembly 41 of 66: Unity.Services.Core.Registration
+[Info] [IsilOutputFormat] Processing assembly 42 of 66: UnityEngine.AudioModule
+[Info] [IsilOutputFormat] Processing assembly 43 of 66: UnityEngine.ParticleSystemModule
+[Info] [IsilOutputFormat] Processing assembly 44 of 66: UnityEngine.PhysicsModule
+[Info] [IsilOutputFormat] Processing assembly 45 of 66: UnityEngine.UnityAnalyticsModule
+[Info] [IsilOutputFormat] Processing assembly 46 of 66: UnityEngine.JSONSerializeModule
+[Info] [IsilOutputFormat] Processing assembly 47 of 66: UnityEngine.Physics2DModule
+[Info] [IsilOutputFormat] Processing assembly 48 of 66: UnityEngine.SharedInternalsModule
+[Info] [IsilOutputFormat] Processing assembly 49 of 66: UnityEngine.TilemapModule
+[Info] [IsilOutputFormat] Processing assembly 50 of 66: Unity.Services.Core.Configuration
+[Info] [IsilOutputFormat] Processing assembly 51 of 66: Unity.Services.Core
+[Info] [IsilOutputFormat] Processing assembly 52 of 66: Unity.Services.Core.Scheduler
+[Info] [IsilOutputFormat] Processing assembly 53 of 66: UnityEngine.GridModule
+[Info] [IsilOutputFormat] Processing assembly 54 of 66: UnityEngine.ImageConversionModule
+[Info] [IsilOutputFormat] Processing assembly 55 of 66: UnityEngine.SpriteShapeModule
+[Info] [IsilOutputFormat] Processing assembly 56 of 66: Unity.Purchasing.Apple
+[Info] [IsilOutputFormat] Processing assembly 57 of 66: Unity.Purchasing.SecurityCore
+[Info] [IsilOutputFormat] Processing assembly 58 of 66: Unity.Services.Core.Device
+[Info] [IsilOutputFormat] Processing assembly 59 of 66: System.Runtime.Serialization
+[Info] [IsilOutputFormat] Processing assembly 60 of 66: Unity.Services.Core.Telemetry
+[Info] [IsilOutputFormat] Processing assembly 61 of 66: Unity.InternalAPIEngineBridge.001
+[Info] [IsilOutputFormat] Processing assembly 62 of 66: Unity.Purchasing.AppleMacosStub
+[Info] [IsilOutputFormat] Processing assembly 63 of 66: Unity.Services.Core.Environments.Internal
+[Info] [IsilOutputFormat] Processing assembly 64 of 66: Unity.Services.Core.Threading
+[Info] [IsilOutputFormat] Processing assembly 65 of 66: Unity.Burst.Unsafe
+[Info] [IsilOutputFormat] Processing assembly 66 of 66: __Generated
+[Info] [Program] Finished outputting in 10421.231ms
+[Info] [Program] Done. Total execution time: 12228.159ms
+{
+  "output": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/recovered-static-game-data.json",
+  "exp_thresholds": [
+    100,
+    218,
+    810,
+    1260,
+    2520,
+    6480,
+    10040,
+    43200,
+    144000,
+    144000
+  ],
+  "initializer_coverage": {
+    "native_runtimehelpers_initializearray_calls": 147,
+    "field_rva_blobs_resolved": 147,
+    "unique_field_rva_blob_hashes": 115,
+    "calls_associated_with_direct_dns_field_stores": 40,
+    "calls_with_unresolved_metadata_handle": 0,
+    "direct_field_stores_verified_against_raw_arm64": 40,
+    "initializer_calls_mapped_to_typed_named_table_slots": 147,
+    "initializer_calls_still_without_typed_table_slot_mapping": 0
+  },
+  "lvup_row_lengths": [
+    10,
+    10,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "tables": {
+    "lvup": {
+      "field_ref_index": 12,
+      "field_token": "0x400037b",
+      "blob_name": "12B4F865D445AEB8D4E724DB42B92F0A1578CF9B3A998A100EADC34D1DF88A5A",
+      "blob_size": 16,
+      "native_array_length": 4,
+      "native_array_length_matches_static_blob": true
+    },
+    "exp": {
+      "field_ref_index": 1,
+      "field_token": "0x4000370",
+      "blob_name": "03ADFA3C2D4D53920FDDBCA0F98BAF9549FC56869A36D142E3E682A76A3500A8",
+      "blob_size": 40,
+      "native_array_length": 10,
+      "native_array_length_matches_static_blob": true
+    },
+    "danger": {
+      "field_ref_index": 126,
+      "field_token": "0x40003ed",
+      "blob_name": "ED48A9F1C1036B0E38091E27A7F1E91977748F3FAD199CB0CD79ACCA144F9582",
+      "blob_size": 40,
+      "native_array_length": 10,
+      "native_array_length_matches_static_blob": true
+    },
+    "lg_atkmax": {
+      "field_ref_index": 120,
+      "field_token": "0x40003e7",
+      "blob_name": "E2F6FA1EAF09B0B3B6C5778BE53DDBA3BA003DB01A7372DCD6AF59FEEFF12EAE",
+      "blob_size": 32,
+      "native_array_length": 8,
+      "native_array_length_matches_static_blob": true
+    },
+    "lg_exp": {
+      "field_ref_index": 96,
+      "field_token": "0x40003cf",
+      "blob_name": "B97B33117EF31FCDF452F1D6356BA5875316968EC2AD88C0DC41C1457A866A1C",
+      "blob_size": 32,
+      "native_array_length": 8,
+      "native_array_length_matches_static_blob": true
+    },
+    "soul": {
+      "field_ref_index": 122,
+      "field_token": "0x40003e9",
+      "blob_name": "E42D32BF8CED8093214A7EDFA365685B98450C34A36806B46BFC0BD546AF591B",
+      "blob_size": 36,
+      "native_array_length": 9,
+      "native_array_length_matches_static_blob": true
+    },
+    "lv_soul": {
+      "field_ref_index": 61,
+      "field_token": "0x40003ac",
+      "blob_name": "6C85D1DBE341E28EBD059F48B5EDAA8C1178C9E69CF702FBBD52A22F5BE45317",
+      "blob_size": 44,
+      "native_array_length": 11,
+      "native_array_length_matches_static_blob": true
+    }
+  },
+  "scalar_fields": {
+    "infopn": 5,
+    "championtime": 360,
+    "parbuff": 5,
+    "fighttime": 6,
+    "lg_work6": 30.0,
+    "writetime": 360,
+    "shopmoney": 1000000000,
+    "danbuff": 5,
+    "equipeffectbasem": 3.0,
+    "bookeffectbasem": 2.0,
+    "effectlength": 11
+  }
+}
+{
+  "methods": {
+    "person.canlvup": {
+      "signature": "System.Boolean canlvup()",
+      "virtual_address": "0x00B44FE8",
+      "file_offset": "0x00B44FE8",
+      "instruction_count": 48
+    },
+    "person.lvupl": {
+      "signature": "System.Int32 lvupl()",
+      "virtual_address": "0x00B450A8",
+      "file_offset": "0x00B450A8",
+      "instruction_count": 35
+    },
+    "person.lvup": {
+      "signature": "System.Int32 lvup()",
+      "virtual_address": "0x00B42180",
+      "file_offset": "0x00B42180",
+      "instruction_count": 2487
+    },
+    "person.getlvupsrate": {
+      "signature": "System.Void getlvupsrate()",
+      "virtual_address": "0x00B44CA8",
+      "file_offset": "0x00B44CA8",
+      "instruction_count": 208
+    }
+  },
+  "evidence": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence"
+}

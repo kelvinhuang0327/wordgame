@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-29",
+  "status": "PASS_HASH_PINNED_ROOT_CTODAY_GD_PREFIX_AND_CACHE_TIMING",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "sources": {
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "mydicint_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+      "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    "root_fields": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+    },
+    "dns_fields": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    "mydicint_fields": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicint.cs",
+      "sha256": "a4e634940a922d008af6be45808ab5335312e18289358de65d0b63607c6b03b7"
+    },
+    "static_candidates": {
+      "path": "research/evidence/native-static-data-candidates.json",
+      "sha256": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6"
+    }
+  },
+  "native_rule": {
+    "method": "root.ctoday",
+    "method_address": "0xbcd9cc",
+    "formula": "root.rooteffect[i] = float32(dns.gongdeeffect[i] * float32(root.sf[\"gd\" + i.ToString()]))",
+    "loop_bound": "root.rooteffect.Length; root constructor allocates Single[11], so indexes are 0 through 10",
+    "missing_sf_key": "mydicint.get_Item returns Int64 zero when the key is absent",
+    "fields": {
+      "root.rooteffect": "+0xA0",
+      "root.sf": "+0xB0",
+      "dns.gongdeeffect": "static +0x350"
+    },
+    "prefix": {
+      "value": "gd",
+      "literal_index": 10233,
+      "usage_handle": "0xa0004ff3",
+      "reference_instructions": [
+        "0xbd0014",
+        "0xbd0018"
+      ],
+      "storage_address": "0x1e6c258"
+    },
+    "coefficient_values": [
+      5.0,
+      0.0,
+      3.0,
+      0.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      1.0,
+      -0.25,
+      4.0,
+      6.0
+    ],
+    "instruction_words": {
+      "0xbcffe8": "0xf9405275",
+      "0xbcfff0": "0x52800016",
+      "0xbcfff4": "0xb9401aa8",
+      "0xbcfffc": "0x5400428a",
+      "0xbd0000": "0xf9405a74",
+      "0xbd000c": "0x940e2554",
+      "0xbd0014": "0x900094e8",
+      "0xbd0018": "0x91096108",
+      "0xbd0024": "0x94089192",
+      "0xbd0038": "0x97fd6cd4",
+      "0xbd0058": "0xf941a909",
+      "0xbd007c": "0x9e220280",
+      "0xbd0084": "0xbd402121",
+      "0xbd0088": "0x1e200820",
+      "0xbd0090": "0xbd002120",
+      "0xbd0094": "0x11000516",
+      "0xbd00a0": "0xb5fffab5",
+      "0xbe0504": "0x52800161",
+      "0xbe0508": "0x97f9d12f",
+      "0xbe0514": "0xf80a0c01"
+    },
+    "call_targets": {
+      "int32_to_string": "0xf5955c",
+      "string_concat": "0xdf466c",
+      "mydicint_get_item": "0xb2b388",
+      "new_single_array": "0xa549c4"
+    }
+  },
+  "cache_timing": {
+    "constructor": "root..ctor allocates a new Single[11] and stores it at root+0xA0; CLR array elements begin at zero",
+    "load": "loadgame restores dictionaries and reaches preloopgame/showlrect, with no root.ctoday call before the first processed xun",
+    "first_processed_xun": "root.ctoday writes gd0..gd10 effects near its end, after person processing; mainloop0 then calls showlrect0 and root.addday",
+    "prototype": "Native import begins with an exact zero cache, then refreshes the full vector after xun processing and before addday/dayevent behavior"
+  },
+  "implementation": {
+    "module": "src/native-save-import.mjs and src/game.mjs",
+    "behavior": "Imported saves start with a known constructor-zero vector. After each processed xun, the prototype reads only gd0 through gd10, defaults absent keys to zero, applies Single conversions and multiplication, and marks the cache unknown if map completeness or integer precision is unavailable.",
+    "prototype_merit_board": "The local breakthrough merit action remains an explicit formula override until its native sf writer is mapped."
+  },
+  "limitations": [
+    "This confirms the static cache formula and scheduling from the pinned 1.368 build; it does not prove pixel parity or controlled runtime equality against the original app.",
+    "Unsafe Int64 values outside JavaScript's safe-integer range remain unknown rather than being rounded."
+  ]
+}

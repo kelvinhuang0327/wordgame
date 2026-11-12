@@ -1,0 +1,57 @@
+建立門派 1.368 build 4 — 人物靈根組成（精選指令）
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Authority: Cpp2IL-generated ARM64 listing and generated IL2CPP field layout.
+Addresses are target-relative virtual addresses. This is static evidence, not
+an original-app runtime observation.
+
+Source listing hashes:
+  root.txt   04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+  person.txt e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+  person.cs  19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7
+
+1. Person fields and entry point
+
+Generated field layout: person.linggen is Int32 at +0x80; person.lgs is
+Boolean[] at +0x88. `person..ctor` allocates lgs as Boolean[8] at
+0x00B4CBE4–0x00B4CC04. `person.set_linggen(value)` stores the scalar at
+0x00B3F3E4–0x00B3F400 and clamps values above 7 to 7.
+
+`root.creatperson(type, level)` runs at 0x00B55A30–0x00B56330. It first sets
+the person scalar from the root.percent weighted-selection path, then generates
+the lgs flags. This excerpt documents only the post-selection composition;
+the weighted-selection logic and level-priority order are documented in the
+companion `native-linggen-selection-analysis.json`. Its eight weights are a
+high-confidence static inference from the unique matching 100-point
+initializer; the direct FieldRVA handle association and the full random-draw
+sequence remain unverified.
+
+2. Special scalar values 0 and 2
+
+At 0x00B55FD8 the method tests `(linggen | 2) == 2`, which selects scalar 0 or
+2. It calls Random.Range(5, 7.99) at 0x00B55FFC, converts the float toward zero
+at 0x00B56008, bounds-checks the result against lgs length, and writes Boolean
+true at 0x00B56030–0x00B56034. Thus one of lgs[5..7] becomes true.
+
+3. Other scalar values
+
+For scalars other than 0 and 2, 0x00B56078–0x00B560BC chooses a start with
+Random.Range(0, 4.99), converts toward zero, and sets a count of
+`linggen > 3 ? linggen - 2 : 1`. The loop at 0x00B560C0–0x00B560F0 sets that
+many consecutive Boolean entries among lgs[0..4]. `CSINC W8, W31, W8, GE` at
+0x00B560E8 selects zero when the incremented index is at least five; otherwise
+it increments the index. Therefore the cycle is 0,1,2,3,4,0.
+
+  linggen 1 or 3 -> one flag in lgs[0..4]
+  linggen 4      -> two consecutive assignments
+  linggen 5      -> three consecutive assignments
+  linggen 6      -> four consecutive assignments
+  linggen 7      -> five consecutive assignments
+
+The prototype helper `generateNativeLinggenFlags(linggenId, rng)` reproduces
+this post-selection composition. `generateNativeLinggenId(level, rng)` models
+the weighted scalar selection and dynamic level-priority list documented in
+the companion analysis. Injected RNG callbacks make tests deterministic, but
+neither helper claims Unity RNG stream parity or reproduces the earlier draws
+inside the complete method. The seeded prototype roster does not carry
+verified scalar indices, so the helpers are not used to invent flags for those
+records.

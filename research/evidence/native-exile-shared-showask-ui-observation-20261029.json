@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SHARED_ROOT_SHOWASK_VISUAL_AND_YES_NO_CONTROLS_OBSERVED; PASS_PROTOTYPE_REUSES_MATCHING_SHOWASK_SURFACE; PARTIAL_EXILE_SPECIFIC_LIVE_BEHAVIOR",
+  "checked_at": "2026-10-29T16:55:50+08:00",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_observation": {
+    "screenshot": "research/evidence/native-ui-observation-20261029.png",
+    "screenshot_sha256": "fc159a8a60e6c750d072182bd2e3623f4f0a08a78241e10869e3ef578215190e",
+    "source_report": "research/evidence/native-ui-observation-20261029.json",
+    "observed_prompt": "A relationship proposal displayed through the shared native confirmation surface.",
+    "visible_controls": [
+      "是",
+      "否"
+    ],
+    "remaining_countdown_sample_seconds": 34,
+    "surface": "Centered flat blue-gray panel over a darkened three-column game screen, with outlined native-style Yes/No buttons.",
+    "scope": "The prompt was not the exile prompt. No native dialog control was pressed."
+  },
+  "exile_linkage": {
+    "evidence": "research/evidence/native-exile-button-binding-analysis.json",
+    "call_chain": "root.showinfo detail listener -> localized askexile -> root.showask with the exile confirmation callback -> SendMessage(\"exile\", root.infonum).",
+    "localized_prompt": "確定要將此人逐出師門嗎？",
+    "inference": "The exile callback uses the same root.showask helper whose generic confirmation surface is visibly captured above; shared panel and button captions are therefore supported. The exile-specific prompt instance itself was not triggered."
+  },
+  "prototype_comparison": {
+    "files": [
+      "src/main.mjs",
+      "src/styles.css"
+    ],
+    "component": "nativeExileConfirmationModal() reuses native-choice-modal, native-choice-panel, native-choice-prompt, native-choice-actions and native-choice-button.",
+    "responsive_geometry": {
+      "panel_width": "min(39.1vw, calc(100vw - 32px))",
+      "panel_min_height": "26.7vh",
+      "button_width": "8.7vw",
+      "button_min_height": "5.3vh"
+    },
+    "visual_review": "The prototype modal and captured native shared prompt use the same centered flat panel, dark overlay, and outlined 是／否 controls. This is a component-level visual comparison, not a pixel-diff measurement.",
+    "code_change_this_increment": false
+  },
+  "verification": {
+    "focused_ui_from_implementation_increment": {
+      "command": "node --test --test-reporter=spec test/ui.test.mjs",
+      "passed": 93,
+      "failed": 0
+    },
+    "focused_game_from_implementation_increment": {
+      "command": "node --test --test-reporter=spec --test-name-pattern='expulsion applies|expulsion preserves|native expulsion applies' test/game.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 287
+    },
+    "current_increment": "Evidence-only comparison; no tests rerun because product code was unchanged."
+  },
+  "limitations": [
+    "The live exile button was not activated, and the exact askexile prompt was not presented by the installed app.",
+    "The observed 34-second value is a remaining-time sample for a different prompt; exile-specific countdown behavior is unknown and is not modeled.",
+    "Pixel-level matching across different viewport sizes was not measured.",
+    "Exile callback execution, Unity RNG parity, and year-boundary history timing remain unverified."
+  ]
+}

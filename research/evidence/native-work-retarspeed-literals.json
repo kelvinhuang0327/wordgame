@@ -1,0 +1,389 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "method": {
+    "managed_signature": "System.Int32 retarspeed(System.Int32 num, System.Int32 tar)",
+    "entry_address": "0xbafacc",
+    "string_literal_references": [
+      {
+        "name": "work",
+        "reference_instructions": [
+          "0xbafafc",
+          "0xbafb00"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 13022,
+        "literal_length_bytes": 4,
+        "value": "work"
+      },
+      {
+        "name": "boss",
+        "reference_instructions": [
+          "0xbafb04",
+          "0xbafb08"
+        ],
+        "storage_address": "0x1e693f0",
+        "encoded_usage": "0xa0004459",
+        "usage_kind": "StringLiteral",
+        "literal_index": 8748,
+        "literal_length_bytes": 4,
+        "value": "boss"
+      },
+      {
+        "name": "tar",
+        "reference_instructions": [
+          "0xbafd04",
+          "0xbafd08"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "usage_kind": "StringLiteral",
+        "literal_index": 12423,
+        "literal_length_bytes": 3,
+        "value": "tar"
+      },
+      {
+        "name": "lv",
+        "reference_instructions": [
+          "0xbafb64",
+          "0xbafb68"
+        ],
+        "storage_address": "0x1e6de38",
+        "encoded_usage": "0xa00056eb",
+        "usage_kind": "StringLiteral",
+        "literal_index": 11125,
+        "literal_length_bytes": 2,
+        "value": "lv"
+      },
+      {
+        "name": "p",
+        "reference_instructions": [
+          "0xbafb34",
+          "0xbafb38"
+        ],
+        "storage_address": "0x1e6ecd8",
+        "encoded_usage": "0xa0005a93",
+        "usage_kind": "StringLiteral",
+        "literal_index": 11593,
+        "literal_length_bytes": 1,
+        "value": "p"
+      }
+    ],
+    "all_raw_string_literal_references": [
+      {
+        "name": "work",
+        "reference_instructions": [
+          "0xbafafc",
+          "0xbafb00"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "value": "work"
+      },
+      {
+        "name": "boss",
+        "reference_instructions": [
+          "0xbafb04",
+          "0xbafb08"
+        ],
+        "storage_address": "0x1e693f0",
+        "encoded_usage": "0xa0004459",
+        "literal_index": 8748,
+        "value": "boss"
+      },
+      {
+        "name": "p",
+        "reference_instructions": [
+          "0xbafb34",
+          "0xbafb38"
+        ],
+        "storage_address": "0x1e6ecd8",
+        "encoded_usage": "0xa0005a93",
+        "literal_index": 11593,
+        "value": "p"
+      },
+      {
+        "name": "work",
+        "reference_instructions": [
+          "0xbafb40",
+          "0xbafb44"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "value": "work"
+      },
+      {
+        "name": "boss",
+        "reference_instructions": [
+          "0xbafb4c",
+          "0xbafb50"
+        ],
+        "storage_address": "0x1e693f0",
+        "encoded_usage": "0xa0004459",
+        "literal_index": 8748,
+        "value": "boss"
+      },
+      {
+        "name": "tar",
+        "reference_instructions": [
+          "0xbafb58",
+          "0xbafb5c"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "literal_index": 12423,
+        "value": "tar"
+      },
+      {
+        "name": "lv",
+        "reference_instructions": [
+          "0xbafb64",
+          "0xbafb68"
+        ],
+        "storage_address": "0x1e6de38",
+        "encoded_usage": "0xa00056eb",
+        "literal_index": 11125,
+        "value": "lv"
+      },
+      {
+        "name": "tar",
+        "reference_instructions": [
+          "0xbafd04",
+          "0xbafd08"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "literal_index": 12423,
+        "value": "tar"
+      },
+      {
+        "name": "lv",
+        "reference_instructions": [
+          "0xbaffc0",
+          "0xbaffc4"
+        ],
+        "storage_address": "0x1e6de38",
+        "encoded_usage": "0xa00056eb",
+        "literal_index": 11125,
+        "value": "lv"
+      },
+      {
+        "name": "p",
+        "reference_instructions": [
+          "0xbb0020",
+          "0xbb0024"
+        ],
+        "storage_address": "0x1e6ecd8",
+        "encoded_usage": "0xa0005a93",
+        "literal_index": 11593,
+        "value": "p"
+      },
+      {
+        "name": "lv",
+        "reference_instructions": [
+          "0xbb00f0",
+          "0xbb00f4"
+        ],
+        "storage_address": "0x1e6de38",
+        "encoded_usage": "0xa00056eb",
+        "literal_index": 11125,
+        "value": "lv"
+      }
+    ],
+    "target_keyed_records": {
+      "patterns": [
+        {
+          "value_pattern": "work{num}boss",
+          "components_in_order": [
+            "work",
+            "num.toString()",
+            "boss"
+          ],
+          "concat_method": "System.String Concat(System.String str0, System.String str1, System.String str2)",
+          "array_length": null,
+          "representative_array_allocation_instruction": null,
+          "representative_concat_instruction": "0xbafba8",
+          "all_concat_instructions": [
+            "0xbafba8",
+            "0xbafc0c"
+          ]
+        },
+        {
+          "value_pattern": "work{num}tar{target}boss",
+          "components_in_order": [
+            "work",
+            "num.toString()",
+            "tar",
+            "target.toString()",
+            "boss"
+          ],
+          "concat_method": "System.String Concat(System.String[] values)",
+          "array_length": 5,
+          "representative_array_allocation_instruction": "0xbafca0",
+          "representative_concat_instruction": "0xbafd70",
+          "all_concat_instructions": [
+            "0xbafd70",
+            "0xbafe84"
+          ]
+        },
+        {
+          "value_pattern": "work{num}tar{target}lv",
+          "components_in_order": [
+            "work",
+            "num.toString()",
+            "tar",
+            "target.toString()",
+            "lv"
+          ],
+          "concat_method": "System.String Concat(System.String[] values)",
+          "array_length": 5,
+          "representative_array_allocation_instruction": "0xbaff10",
+          "representative_concat_instruction": "0xbaffe0",
+          "all_concat_instructions": [
+            "0xbaffe0",
+            "0xbb0110"
+          ]
+        },
+        {
+          "value_pattern": "work{num}tar{target}p{index}",
+          "components_in_order": [
+            "work",
+            "num.toString()",
+            "tar",
+            "target.toString()",
+            "p",
+            "index.toString()"
+          ],
+          "concat_method": "System.String Concat(System.String[] values)",
+          "array_length": 6,
+          "representative_array_allocation_instruction": "0xbb015c",
+          "representative_concat_instruction": "0xbb0250",
+          "all_concat_instructions": [
+            "0xbb0250",
+            "0xbb03ac",
+            "0xbb0530"
+          ]
+        }
+      ],
+      "array_allocations": [
+        {
+          "instruction": "0xbafca4",
+          "length": 5,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbafdc0",
+          "length": 5,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbaff14",
+          "length": 5,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbb0010",
+          "length": 5,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbb0044",
+          "length": 5,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbb0160",
+          "length": 6,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbb02bc",
+          "length": 6,
+          "branch_target": "0xa549c4"
+        },
+        {
+          "instruction": "0xbb0440",
+          "length": 6,
+          "branch_target": "0xa549c4"
+        }
+      ],
+      "concat_targets": {
+        "0xbafba8": "0xe00b40",
+        "0xbafc0c": "0xe00b40",
+        "0xbafd70": "0xe00eb4",
+        "0xbafe84": "0xe00eb4",
+        "0xbaffe0": "0xe00eb4",
+        "0xbb0110": "0xe00eb4",
+        "0xbb0250": "0xe00eb4",
+        "0xbb03ac": "0xe00eb4",
+        "0xbb0530": "0xe00eb4"
+      },
+      "interpretation": {
+        "lv_key_role": "The target-specific lv key is read as an integer bound compared with the zero-based contributor index.",
+        "p_key_role": "The target-specific p{index} key is read for contributor indices before the person lookup and work-rate contribution path.",
+        "boss_key_role": "The target-specific boss key is read on a separate path that resolves a person and reads the selected work rate.",
+        "user_facing_role_names": "Not established by these key strings alone."
+      }
+    },
+    "first_native_map_key": {
+      "value_pattern": "work{num}boss",
+      "raw_instructions": {
+        "save_num_and_tar": "0x00BAFAF0",
+        "convert_num_to_string": "0x00BAFB8C-0x00BAFB94",
+        "load_work_literal": "0x00BAFB9C",
+        "load_boss_literal": "0x00BAFBA0",
+        "concatenate": "0x00BAFBA8",
+        "lookup": "0x00BAFBC4"
+      },
+      "instruction_words": {
+        "0xbafaf0": "0x290107e2",
+        "0xbafb8c": "0x910033e0",
+        "0xbafb90": "0xd2800001",
+        "0xbafb98": "0xaa0003e1",
+        "0xbafb9c": "0xf9400320",
+        "0xbafba0": "0xf9400342",
+        "0xbafba4": "0xd2800003"
+      },
+      "call_targets": {
+        "int32_to_string": "0xf5955c",
+        "string_concat": "0xe00b40",
+        "mydicint_get_item": "0xb2b388"
+      },
+      "initial_stack_argument_mapping": {
+        "entry_registers": {
+          "X1": "num",
+          "X2": "tar"
+        },
+        "instruction": "STP W2, W1, [X31 + 0x8]",
+        "stored_values": {
+          "[X31+0x8]": "tar",
+          "[X31+0xC]": "num"
+        }
+      }
+    },
+    "remaining_dynamic_key_semantics": "The target-specific keys and indexed lookup families are resolved as strings. Their exact user-facing role labels and parity of the complete selection/settlement flow are not established."
+  },
+  "analysis": {
+    "method": "Resolve every raw ARM64 ADRP/ADD string-literal reference in the complete method body using IL2CPP v31 metadata; cross-check key-construction sites, array lengths, and String.Concat overloads against hash-pinned Cpp2IL ISIL and the raw ARM64 branch targets.",
+    "script": "scripts/decode_native_retarspeed_literals.py",
+    "cpp2il_isil": {
+      "root_method_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "string_overloads_sha256": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+      "role": "Pinned ISIL supplies complete method instruction coordinates and managed overload names; raw ARM64 determines literal addresses, instructions, and branch targets."
+    },
+    "limitations": [
+      "The exact user-facing role names associated with boss, lv, and p are not proven by the key strings alone.",
+      "The full roster-selection ordering, malformed/missing-entry branches, and indirect/shared-state effects remain only partially analyzed. A separate hash-pinned flashworknum analysis confirms the retarspeed-derived per-slot speed key is read by cwtime.",
+      "No original app execution or controlled input/output observation was performed."
+    ]
+  }
+}

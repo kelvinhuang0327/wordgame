@@ -1,0 +1,118 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT58_EXPIRY_EFFECTS",
+  "target": {
+    "application_version": "1.368",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "architecture": "arm64"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "dispatch": {
+    "managed_method": "person.addday()",
+    "method_index": 31569,
+    "rea_metadata_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "switch_base_va": "0x001A9A570",
+    "switch_index_expression": "eventNum - 0x22",
+    "event_num": 58,
+    "index": 24,
+    "entry_va": "0x001A9A5A0",
+    "signed_halfword_offset": "0x0BF4",
+    "branch_base_va": "0x00B0D37C",
+    "handler_va": "0x00B1034C"
+  },
+  "static_behavior": {
+    "cleanup": {
+      "method": "person.clearrefriends",
+      "list_offset": "0x148",
+      "remove_if": [
+        "referenced person is not live",
+        "referenced person is self"
+      ],
+      "iteration": "RemoveAt revisits the shifted entry at the same index; unlike clearenemy, this loop does not increment after removal."
+    },
+    "selection": {
+      "random_range": "UnityEngine.Random.Range(0.0f, refriends.Count - 0.01f)",
+      "index_conversion": "FCVTZS truncation toward zero",
+      "lookup": "Selected refriends ID resolves through the native person dictionary before root.checklive."
+    },
+    "gates": {
+      "reciprocal_friend": "Selected person's friends list must contain the expiring person's ID; otherwise the selected refriends entry is removed by index and the shared tail runs.",
+      "age": "Selected person age must be at least 15.",
+      "expiring_person_friend_list": "The native handler tests actor.friends.Contains(selectedIndex), where selectedIndex is the random list index held in W22. This exact operand is retained as a native quirk.",
+      "live": "root.checklive(selectedPersonId) must pass."
+    },
+    "effects": {
+      "feel": "Selected person's feel at +0x138 is decremented by 5 via person.set_feel.",
+      "personal_history_input": [
+        0,
+        58,
+        "selectedPersonId",
+        "expiringPersonFami",
+        "expiringPersonId"
+      ],
+      "personal_history_writer": "person.addhistory replaces the leading zero with the native year and appends to the selected person's personal history.",
+      "sect_history_payload": [
+        58,
+        "selectedPersonId",
+        "expiringPersonFami",
+        "expiringPersonId"
+      ],
+      "sect_history_writer": "root.addhistorya"
+    },
+    "shared_tail": "The event-58 handler branches to the root.guestevent expiry tail at 0x00B11A8C after either a resolved effect or a known gate miss."
+  },
+  "localized_resources": {
+    "eventt580": "對",
+    "eventt581": "一往情深，奈何落花有意流水無情，",
+    "eventt582": "黯然神傷，突破率降低5%"
+  },
+  "prototype": {
+    "implementation": "src/game.mjs advanceNativeGuestEvent58Expiry",
+    "history_renderer": "Event-58 display formatter still requires an independently pinned infohistory.re/history.re mapping."
+  },
+  "limitations": [
+    "This is static shipped-artifact analysis; no controlled original-app event-58 replay or rendered-history comparison was performed.",
+    "Unity global RNG state and per-save dictionary/list enumeration parity remain unverified.",
+    "Event-58 personal/sect history formatter output order is not claimed by this expiry-handler analysis."
+  ],
+  "disassembly": {
+    "file": "research/evidence/native-guest-event58-expiry-disassembly.txt",
+    "sha256": "d1d6e672f8c6e4a97d4fa102140979588abcc9a9acc0cd62d4513e718d1f2f8b",
+    "ranges": [
+      {
+        "name": "event58-handler",
+        "start": "0x00b1034c",
+        "end_exclusive": "0x00b10588"
+      },
+      {
+        "name": "shared-refriend-removal-and-tail",
+        "start": "0x00b11a6c",
+        "end_exclusive": "0x00b11ad0"
+      },
+      {
+        "name": "person-clearrefriends",
+        "start": "0x00b46da0",
+        "end_exclusive": "0x00b46f20"
+      },
+      {
+        "name": "person-addhistory",
+        "start": "0x00b452a4",
+        "end_exclusive": "0x00b45484"
+      },
+      {
+        "name": "person-set-feel",
+        "start": "0x00b4028c",
+        "end_exclusive": "0x00b402a0"
+      }
+    ],
+    "lldb_version": "lldb-2103.0.34.407"
+  },
+  "checked_at": "2026-11-11T22:28:18+08:00"
+}

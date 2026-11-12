@@ -1,0 +1,19 @@
+Pinned Cpp2IL dns field-layout excerpt.
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Target global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+Cpp2IL version: 2022.1.0-pre-release.21+58fc404ac503f4e512055cafc48c03088fc6e224
+Cpp2IL executable SHA-256: 6670ddb93f28d4e7f329251d2597d2abbc6ba23e46382f7ca7b5e437ec93606a
+Generated dns.cs SHA-256: 12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701
+This file contains only the eight generated field declarations below, extracted from a fresh Cpp2IL run against the pinned target.
+
+	public static float work2_money; //Field offset: 0x2A4
+	public static float work2_people; //Field offset: 0x2A8
+	public static float work3_grass; //Field offset: 0x2AC
+	public static float work4_rock; //Field offset: 0x2B0
+	public static float work5_drug; //Field offset: 0x2B4
+	public static float work5_grass; //Field offset: 0x2B8
+	public static float work6_money; //Field offset: 0x2BC
+	public static float work6_rock; //Field offset: 0x2C0
+
+ISIL limitation observed on the same run:
+The Cpp2IL ISIL output SHA-256 is 04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4. It emits ADRP X20, 0x146C000 at 0x00BD31F8, but the pinned UnityFramework word there is 0x9000A374, which `llvm-objdump` decodes as ADRP X20, 0x203F000. Use this generated output for field layout only; use the pinned raw disassembly for method behavior.

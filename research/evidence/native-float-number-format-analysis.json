@@ -1,0 +1,240 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_FLOAT_FORMAT_WITH_RUNTIME_RATE_OBSERVATION",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "sources": {
+    "showfloats_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/showfloats.txt",
+      "sha256": "57b7d7bafdc1092b0f944fc1210561b210ccd60b116be3e3e7060b1d6b909f2f"
+    },
+    "mydicfloat_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicfloat.txt",
+      "sha256": "f3a98d77741970620da5bcd547fdafd1a08b1925b5b04494dc9ae9f8203c03cd"
+    },
+    "showfloats_cs": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/showfloats.cs",
+      "sha256": "1c66915b7f74e239074725c49ed0efe7e5b71ff704affe1ff3305986de5462df"
+    },
+    "mydicfloat_cs": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicfloat.cs",
+      "sha256": "1872de23db6eb3ead197d89707a2f72aac918c68fd60bf6c3a2b3d6aeaf89743"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "native_resource_keys": {
+      "path": "research/evidence/native-work-resource-keys.json",
+      "sha256": "17374fa4964aa6b8f06cb9ff58fd39dbabaaa5f1f4dc6ea5d726fd4709a08065"
+    },
+    "localization": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "runtime_screen": {
+      "path": "research/private/runtime/native-window-20261025.png",
+      "sha256": "dfb7302ff9b7199940e4a7005d9d9abaa7337cf1775051553d4881344dd2514f"
+    }
+  },
+  "display_path": {
+    "component": "showfloats",
+    "update_method": "System.Void Update()",
+    "value_source": "root.floats[id] via mydicfloat.get_Item(System.String)",
+    "formatter": "showfloats.shownumf(System.Double)",
+    "update_calls": {
+      "float_getter": "0x00C0FFD0 -> 0x00B3C18C",
+      "formatter": "0x00C0FFD4 -> 0x00C0FDD4"
+    }
+  },
+  "format": {
+    "threshold": 10000,
+    "threshold_raw_words": {
+      "0xc0fe3c": "0xd2d10009",
+      "0xc0fe40": "0xf2e81869",
+      "0xc0fe44": "0x9e670120"
+    },
+    "comparison_branch": "B.PL to the compact branch when the input is >= 10,000",
+    "below_threshold": "Double.ToString(\"f2\"): fixed-point with two decimal places; no grouping or suffix",
+    "at_or_above_threshold": "divide by 10,000, format with f2, append the localized wan string",
+    "format_semantics_reference": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings",
+    "format_literal_references": {
+      "f2_static_initialization": {
+        "name": "f2",
+        "reference_instructions": [
+          "0xc0fe08",
+          "0xc0fe0c"
+        ],
+        "storage_address": "0x1e6bb00",
+        "encoded_usage": "0xa0004e1d",
+        "literal_index": 9998,
+        "value": "f2"
+      },
+      "f2_format_use": {
+        "name": "f2",
+        "reference_instructions": [
+          "0xc0fe34",
+          "0xc0fe38"
+        ],
+        "storage_address": "0x1e6bb00",
+        "encoded_usage": "0xa0004e1d",
+        "literal_index": 9998,
+        "value": "f2"
+      }
+    },
+    "suffix_literal_references": {
+      "wan_static_initialization": {
+        "name": "wan",
+        "reference_instructions": [
+          "0xc0fe14",
+          "0xc0fe18"
+        ],
+        "storage_address": "0x1e718a0",
+        "encoded_usage": "0xa0006585",
+        "literal_index": 12994,
+        "value": "wan"
+      },
+      "wan_compact_concatenation": {
+        "name": "wan",
+        "reference_instructions": [
+          "0xc0febc",
+          "0xc0fec0"
+        ],
+        "storage_address": "0x1e718a0",
+        "encoded_usage": "0xa0006585",
+        "literal_index": 12994,
+        "value": "wan"
+      }
+    },
+    "suffix": "萬"
+  },
+  "resource_keys": {
+    "stones": {
+      "float_key": "money",
+      "native_label": "靈石"
+    },
+    "protectedPeople": {
+      "float_key": "people",
+      "native_label": "庇護民眾"
+    }
+  },
+  "missing_key_behavior": {
+    "method": "mydicfloat.get_Item(System.String)",
+    "return_value": 0.0,
+    "verified_instructions": {
+      "lookup_missing": "0x00B3C1F4 CBZ W0, 0xB3C21C",
+      "zero_return_register": "0x00B3C1F0 FMOV D0, X31"
+    }
+  },
+  "people_rate_display": {
+    "method": "root.peoplespeeds()",
+    "showlrect0_call": "0x00B65CE0 -> 0x00B666F8",
+    "source": "root.floats[peoplespeed] via mydicfloat.get_Item; missing key is 0.0",
+    "static_format": "prefix +, Double.ToString(\"f2\"), then /s; no threshold, scaling, or grouping",
+    "literal_references": {
+      "key": {
+        "name": "peoplespeed",
+        "reference_instructions": [
+          "0xb6674c",
+          "0xb66750"
+        ],
+        "storage_address": "0x1e6ef18",
+        "encoded_usage": "0xa0005b23",
+        "literal_index": 11665,
+        "value": "peoplespeed"
+      },
+      "f2": {
+        "name": "f2",
+        "reference_instructions": [
+          "0xb66734",
+          "0xb66738"
+        ],
+        "storage_address": "0x1e6bb00",
+        "encoded_usage": "0xa0004e1d",
+        "literal_index": 9998,
+        "value": "f2"
+      },
+      "plus": {
+        "name": "+",
+        "reference_instructions": [
+          "0xb66728",
+          "0xb6672c"
+        ],
+        "storage_address": "0x1e595c8",
+        "encoded_usage": "0xa00004c7",
+        "literal_index": 611,
+        "value": "+"
+      },
+      "slash": {
+        "name": "/",
+        "reference_instructions": [
+          "0xb66740",
+          "0xb66744"
+        ],
+        "storage_address": "0x1e59c18",
+        "encoded_usage": "0xa000065b",
+        "literal_index": 813,
+        "value": "/"
+      },
+      "seconds": {
+        "name": "s",
+        "reference_instructions": [
+          "0xb66758",
+          "0xb6675c"
+        ],
+        "storage_address": "0x1e6f718",
+        "encoded_usage": "0xa0005d23",
+        "literal_index": 11921,
+        "value": "s"
+      }
+    },
+    "static_output_shape": "+{peoplespeed formatted to two decimals}/s",
+    "runtime_observation": {
+      "authority": "controlled-replay",
+      "confidence": "observed",
+      "rea_evidence_id": "ev_6bb3e11187cdd90052a2b50b2c509916388edda0450401396ae73038728a3b62",
+      "capture_target_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+      "screenshot_sha256": "abb9b889ec582c425bb56343adb41fa4c39519fac6165de6d10f5f905c3aea00",
+      "app_version": "1.368",
+      "app_build": "4",
+      "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "local_reference_screenshot": {
+        "path": "research/private/runtime/native-window-20261025.png",
+        "sha256": "dfb7302ff9b7199940e4a7005d9d9abaa7337cf1775051553d4881344dd2514f",
+        "observed_text": "庇護民眾 439.55萬 +32.40/旬"
+      },
+      "observed_output_shape": "+{peoplespeed displayed to two decimals}/旬",
+      "reconciliation": "Runtime UI output conflicts with the root.peoplespeeds static string literal /s. The screen output is observed; the transformation or alternate binding that produces /旬 is unresolved."
+    }
+  },
+  "raw_instruction_words": {
+    "0xc0fe3c": 3536912393,
+    "0xc0fe40": 4075296873,
+    "0xc0fe44": 2657550624,
+    "0xc0fe48": 509616384,
+    "0xc0fe4c": 1409286469,
+    "0xc0fe5c": 2483861678,
+    "0xc0fe80": 509614336,
+    "0xc0fe94": 2483861664,
+    "0xc0ffd0": 2549919855,
+    "0xc0ffd4": 2550136704,
+    "0xb3c1f0": 2657551328,
+    "0xb3c1f4": 872415552,
+    "0xb65ce0": 2483028614,
+    "0xb667a0": 2550093435,
+    "0xb667b4": 2484035160,
+    "0xb66820": 2483710314
+  },
+  "prototype": "Native floats.money and floats.people use showfloats formatting in the status resource list when an imported float map exists; missing keys display 0.00. The people row follows the observed native UI and shows +{f2}/旬; a missing speed key displays +0.00/旬. The static root.peoplespeeds literal still resolves to /s, so its route to the observed UI string remains unresolved. Local-only saves keep prototype values and omit the native rate.",
+  "limitations": [
+    "The generic showfloats id-to-ledger behavior is verified; exact serialized scene bindings for each visible resource row were not recovered in this increment.",
+    "The root.peoplespeeds static /s literal conflicts with the controlled native UI /旬 observation; the conversion or alternate binding remains unresolved.",
+    "Native runtime midpoint formatting and unusual non-finite values are not independently compared against controlled original-app output."
+  ],
+  "checked_at": "2026-10-26T04:45:09+08:00"
+}

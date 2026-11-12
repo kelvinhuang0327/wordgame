@@ -1,0 +1,122 @@
+Native time tick, automatic breakthrough, recovery, and age counter
+==================================================================
+
+Provenance
+----------
+Target: /Applications/建立门派.app/Wrapper/ProductName.app
+Code source: .research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt and root.txt
+Method: Cpp2IL ARM64 instruction dump, checked against the original IL2CPP method/field mapping.
+This is static disassembly evidence; no controlled original-app input/output comparison was available.
+
+Time-tick call path
+-------------------
+root.mainloop0 calls root.ctoday:
+  0x00BCD284 BL 0xBCD9CC       ; root.ctoday
+
+root.ctoday reaches person.addday for each person through the applicable iteration branch:
+  0x00BCEBD0 BL 0xB0CDA8       ; person.addday
+  0x00BCEE24 BL 0xB0CDA8       ; person.addday
+
+The prototype's advanceSeason action models one native xun/date tick, so it applies one
+person.addday-equivalent age/recovery pass per living disciple. The local labels date3,
+date4, and date5 are 上旬, 中旬, and 下旬. The method name addday does not imply ten
+calls are made by one xun action: the observed root.ctoday call path performs the update
+on the current tick.
+
+Automatic breakthrough inside person.addday
+--------------------------------------------
+After updating experience, person.addday checks canlvup and calls lvup when the native
+experience threshold has been reached:
+  0x00B0D800 MOV X0, X19
+  0x00B0D804 MOVZ X1, 0x0
+  0x00B0D808 BL 0xB44FE8        ; person.canlvup
+  0x00B0D80C CBZ W0, 0xB0D824    ; below threshold skips the attempt
+  0x00B0D810 MOV X0, X19
+  0x00B0D814 MOVZ X1, 0x0
+  0x00B0D818 BL 0xB42180        ; person.lvup
+  0x00B0D81C CMP W0, 0x1
+  0x00B0D820 B.NE 0xB0D37C      ; successful result 0 exits before age/recovery
+
+The recovered person.lvup result mapping records success as 0 and failure as 1. Both
+outcomes clear experience; success also clears pill and mood bonuses, while failure
+preserves the pill bonus. The prototype now attempts a breakthrough during each xun tick
+when its experience gate is met. A successful attempt returns before age/recovery; a failed
+attempt continues into those branches. Its random stream remains a prototype RNG and has
+not been compared with Unity Random.
+
+Age counter initialization and annual transition
+------------------------------------------------
+person..ctor initializes agecount (field offset 0x74) to 36:
+  0x00B4CBDC MOVZ W8, 0x24
+  0x00B4CBE0 STR W8, [X19 + 0x74]
+
+person.addday decrements agecount before the recovery branch. If the remaining count is
+positive, age is unchanged. At zero or below, it resets agecount to 36 and increments age
+(field offset 0x6C):
+  0x00B0D824 LDR W8, [X19 + 0x74]
+  0x00B0D82C SUB W1, W8, 0x1
+  0x00B0D838 BL 0xB3F3B4        ; person.set_agecount
+  0x00B0D83C LDR W8, [X19 + 0x74]
+  0x00B0D844 B.GT 0xB0D894      ; positive count skips the age increment
+  0x00B0D848 MOVZ W1, 0x24
+  0x00B0D854 BL 0xB3F3B4        ; reset agecount to 36
+  0x00B0D858 LDR W8, [X19 + 0x6C]
+  0x00B0D860 ADD W1, W8, 0x1
+  0x00B0D86C BL 0xB3F384        ; person.set_age
+
+Maximum-age gate
+----------------
+Immediately after the age-count transition, person.addday calls person.agemax and
+skips automatic force recovery when age >= maximum age:
+  0x00B0D87C LDR W21, [X19 + 0x6C]
+  0x00B0D888 BL 0xB40AAC        ; person.agemax
+  0x00B0D88C CMP W21, W0
+  0x00B0D890 B.GE 0xB0E0B8
+
+person.agemax selects dns.age[realm][layer], clamps the layer to the last row, adds
+agedrug * 100, and adds another 200 when the native property value is 17:
+  0x00B40B68 LDR W9, [X19 + 0x70] ; agedrug
+  0x00B40B6C MOVZ W10, 0x64
+  0x00B40B70 MADD W8, W9, W10, W8 ; age-table value + agedrug*100
+  0x00B40B78 ADD W10, W8, 0xC8
+  0x00B40B7C CMP W9, 0x11
+  0x00B40B80 CSEL W0, W10, W8, EQ ; +200 for property 17
+
+Recovery threshold and rate
+---------------------------
+Current force is _atk at 0xEC; maximum force is _atkmax at 0x11C. Recovery is skipped
+when current force is at least 60% of maximum. The threshold multiplication uses the
+double constant 0x3FE3333333333333 (0.6):
+  0x00B0D894 LDR W8, [X19 + 0xEC]
+  0x00B0D898 LDR W9, [X19 + 0x11C]
+  0x00B0D89C SCVTF D0, W8
+  0x00B0D8A0 SCVTF D1, W9
+  0x00B0D8A4 ORR X10, X31, 0x3333333333333333
+  0x00B0D8A8 MOVK X10, 0x3FE30000
+  0x00B0D8AC FMOV D2, X10
+  0x00B0D8B0 FMUL D1, D1, D2
+  0x00B0D8B4 FCMP D1, D0
+  0x00B0D8B8 B.LE 0xB0D908      ; skip when _atk >= 60% of _atkmax
+
+One recovery increment is calculated with float32 operations:
+  0x00B0D8BC SCVTF S0, W9
+  0x00B0D8C0 MOVZ W9, 0x999A
+  0x00B0D8C4 MOVK W9, 0x3F190000
+  0x00B0D8C8 FMOV S1, W9        ; float32(0.6) = 0x3F19999A
+  0x00B0D8CC FMUL S0, S0, S1
+  0x00B0D8D0 MOVZ W9, 0x45610000
+  0x00B0D8D4 FMOV S1, W9        ; float32(3600.0)
+  0x00B0D8D8 FDIV S0, S0, S1
+  0x00B0D8DC FCVTZS W9, S0      ; truncate toward zero
+  0x00B0D8E0 CMP W9, 0x1
+  0x00B0D8E4 CSINC W9, W9, W31, GT ; minimum increment is 1
+  0x00B0D8F8 ADD W1, W9, W8
+  0x00B0D904 BL 0xB40234        ; person.set_atk
+
+Prototype mapping
+-----------------
+For a living person below the 60% threshold and younger than agemax, apply once per xun:
+  recovery = max(1, trunc(float32(float32(maxAttack) * float32(0.6)) / float32(3600)))
+The increment is not clamped to the threshold; the next tick is skipped once current force
+is at or above 60%. Missing agecount in legacy saves defaults to the observed constructor
+value 36. No age-death behavior is inferred from this method excerpt.

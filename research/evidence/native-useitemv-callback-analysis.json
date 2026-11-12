@@ -1,0 +1,102 @@
+{
+  "status": "PASS_HASH_PINNED_NO_STOCK_CALLBACKS_RESOLVED",
+  "target": {
+    "application": "/Applications/建立門派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "sources": {
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "iap_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/MyIAPManager.txt",
+      "sha256": "891ad50ff056d94893b0f56443ed4b70e678df6284a1a47f2a3486efc8e5bb02"
+    },
+    "localization": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "analyzer": {
+      "path": "scripts/analyze_native_useitemv_callbacks.py",
+      "sha256": "bd1ddaa0e5fb3cb5b7ba0e10e66c4ef19a8141201524bb3b6fe0f7938a02b3f8"
+    }
+  },
+  "no_stock_prompt": {
+    "slot": 1,
+    "localized_key": "asknodrug1",
+    "localized_text": "當前未持有仙靈延寿丹，要前往商店購買嗎？",
+    "native_key_construction": "asknodrug + num; useitemv converts its num argument to text before dictionary lookup",
+    "native_useitemv_calls": "root.showask(text, yesfunc, null, nofunc, null)",
+    "yes_callback": {
+      "global_va": "0x1e6fc10",
+      "file_offset": "0x1e6fc10",
+      "usage_handle": "0xa0005e61",
+      "usage_kind": "StringLiteral",
+      "literal_index": 12080,
+      "literal": "showbuyfish",
+      "utf8_bytes": 11,
+      "metadata_data_index": 318295,
+      "reference_instructions": [
+        "0xb95424",
+        "0xb95428"
+      ]
+    },
+    "no_callback": {
+      "global_va": "0x1e6ea90",
+      "file_offset": "0x1e6ea90",
+      "usage_handle": "0xa0005a01",
+      "usage_kind": "StringLiteral",
+      "literal_index": 11520,
+      "literal": "ondayevent",
+      "utf8_bytes": 10,
+      "metadata_data_index": 312551,
+      "reference_instructions": [
+        "0xb95430",
+        "0xb95434"
+      ]
+    }
+  },
+  "yes_callback_chain": {
+    "callback": "root.showbuyfish()",
+    "next_call": "MyIAPManager.showitems()",
+    "offline_tip_key": "helpnonet1",
+    "offline_tip": "未能連接到伺服器，請稍後再試。\n如網絡通暢依然無法連接，請截圖發送到hydrozoa@foxmail.com",
+    "platform_store_or_transaction": "UNRESOLVED_EXTERNAL_IAP_BEHAVIOR"
+  },
+  "no_callback_chain": {
+    "callback": "root.ondayevent()",
+    "gate_key": "ondayevent",
+    "gate_literal": {
+      "global_va": "0x1e6ea90",
+      "file_offset": "0x1e6ea90",
+      "usage_handle": "0xa0005a01",
+      "usage_kind": "StringLiteral",
+      "literal_index": 11520,
+      "literal": "ondayevent",
+      "utf8_bytes": 10,
+      "metadata_data_index": 312551,
+      "reference_instructions": [
+        "0xb93260",
+        "0xb93264"
+      ]
+    },
+    "when_gate_true": "root.dayevent()",
+    "pending_event_queue_order_and_dispatch": "UNRESOLVED"
+  },
+  "local_no_shop_resource": {
+    "key": "noshop",
+    "text": "測試版暫不開放這個功能",
+    "native_showbuyfish_binding": "NOT_PROVEN_BY_THIS_ANALYSIS"
+  },
+  "limitations": [
+    "The callback names and immediate direct callees are statically resolved from hash-pinned ARM64 and metadata; no original-app click was replayed.",
+    "The callback reaches the Unity IAP/store interface, but product availability, receipts, transaction results, and server effects remain unobserved.",
+    "The no callback invokes ondayevent; effects when flags['ondayevent'] is true depend on the pending root.events queue, whose full runtime order is not modeled in the replica.",
+    "The localized noshop string exists in the shipped resources, but this analysis does not prove which IAP runtime branch displays it."
+  ]
+}

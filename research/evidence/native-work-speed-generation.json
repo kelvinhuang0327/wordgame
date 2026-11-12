@@ -1,0 +1,144 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "question": "How does root.flashworknum turn a work-roster slot's retarspeed score into the value used by root.cwtime?",
+  "evidence_inputs": {
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_version": "2022.1.0-pre-release.21"
+  },
+  "flashworknum": {
+    "managed_method": "System.Void flashworknum(System.Int32 num)",
+    "entry_address": "0x00B9FD10",
+    "slot_argument": "The loop index is loaded into W2; the method's work type num is loaded into W1 before the call.",
+    "retarspeed_call": {
+      "address": "0x00BA089C",
+      "target": "root.retarspeed(System.Int32 num, System.Int32 tar)",
+      "arguments": [
+        "work type num",
+        "zero-based roster slot"
+      ]
+    },
+    "rate_key": "work{num}tar{slot}speed",
+    "rate_key_components": [
+      "work",
+      "num string",
+      "tar",
+      "slot string",
+      "speed"
+    ],
+    "rate_key_concat_sites": [
+      "0x00BA08D8",
+      "0x00BA09CC"
+    ],
+    "stored_value": "float32(retarspeed(num, slot) / 100.0f)",
+    "division_and_write": {
+      "divide_by_100_instruction": "0x00BA09E8",
+      "float_ledger_setter_call": "0x00BA09F8"
+    },
+    "decoded_literals": {
+      "work_prefix": {
+        "name": "work",
+        "reference_instructions": [
+          "0xb9fd94",
+          "0xb9fd98"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "value": "work"
+      },
+      "tar_component": {
+        "name": "tar",
+        "reference_instructions": [
+          "0xb9ff20",
+          "0xb9ff24"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "literal_index": 12423,
+        "value": "tar"
+      },
+      "speed_suffix": {
+        "name": "speed",
+        "reference_instructions": [
+          "0xba09ac",
+          "0xba09b0"
+        ],
+        "storage_address": "0x1e6ffa0",
+        "encoded_usage": "0xa0005f45",
+        "literal_index": 12194,
+        "value": "speed"
+      }
+    }
+  },
+  "cwtime": {
+    "managed_method": "System.Void cwtime(System.Int32 type)",
+    "entry_address": "0x00BDAE18",
+    "speed_key": "work{type}tar{slot}speed",
+    "progress_key": "work{type}tar{slot}time{selectedTarget}",
+    "slot_count_key": "work{type}1lv",
+    "slot_iteration": "cwtime reads the saved slot count, starts at slot 0, and processes while slot < count",
+    "missing_speed_key": "root.mydicfloat.get_Item returns initialized zero when the requested key is absent; cwtime does not recalculate the rate in this path",
+    "missing_speed_key_evidence": "research/evidence/native-work-resource-keys.json#native_indexed_inventory_display.missing_key_evidence",
+    "speed_read_call": "0x00BDB1FC",
+    "progress_key_concat_site": "0x00BDB2E4",
+    "decoded_literals": {
+      "work_prefix": {
+        "name": "work",
+        "reference_instructions": [
+          "0xbdae4c",
+          "0xbdae50"
+        ],
+        "storage_address": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "value": "work"
+      },
+      "tar_component": {
+        "name": "tar",
+        "reference_instructions": [
+          "0xbdaf8c",
+          "0xbdaf90"
+        ],
+        "storage_address": "0x1e706c8",
+        "encoded_usage": "0xa000610f",
+        "literal_index": 12423,
+        "value": "tar"
+      },
+      "speed_suffix": {
+        "name": "speed",
+        "reference_instructions": [
+          "0xbdb1c8",
+          "0xbdb1cc"
+        ],
+        "storage_address": "0x1e6ffa0",
+        "encoded_usage": "0xa0005f45",
+        "literal_index": 12194,
+        "value": "speed"
+      },
+      "time_suffix": {
+        "name": "time",
+        "reference_instructions": [
+          "0xbdaf08",
+          "0xbdaf0c"
+        ],
+        "storage_address": "0x1e70d58",
+        "encoded_usage": "0xa00062b3",
+        "literal_index": 12633,
+        "value": "time"
+      }
+    }
+  },
+  "conclusion": "The shipped static call/data flow connects retarspeed directly to the cwtime speed input through the per-type, per-roster-slot float key. The slot digit is distinct from the selected output target stored in work{type}tar{slot}.",
+  "confidence": "derived-static",
+  "limitations": [
+    "Cpp2IL ISIL is hash-pinned static intermediate representation, not original source.",
+    "This proves key/value linkage in the shipped binary, not controlled runtime parity or the real-time interval between calls.",
+    "W6 equipment object creation side effects and Unity RNG parity remain separate unknowns."
+  ]
+}

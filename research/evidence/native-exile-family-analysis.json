@@ -1,0 +1,61 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "shipped ARM64 code and constant pool, with hash-pinned Cpp2IL symbol listings",
+  "family_branch": {
+    "method": "root.exile(System.Int32 num)",
+    "address_range": "0x00B85A80-0x00B85AFC",
+    "random_source": "UnityEngine.Random.value, converted to Single",
+    "family_path_condition": "Random.value < 0.2",
+    "family_path": {
+      "range": [
+        4.0,
+        6.989999771118164
+      ],
+      "selection": "UnityEngine.Random.Range(float,float), then FCVTZS integer truncation",
+      "setter": "person.set_fami(selected integer)"
+    },
+    "fallback_path": {
+      "fami": 7,
+      "tag_added": 15,
+      "tag_behavior": "person.addtag appends to its integer list; no duplicate check in the mapped method"
+    },
+    "shared_followup": "root.guestevent(person) is called after either family path",
+    "tag_append": "person.addtag passes tag 15 to List<int>.Add without a preceding membership check",
+    "verified_threshold_constant_address": "0x1a45b70",
+    "verified_threshold_constant": 0.2,
+    "verified_range_max_float32": 6.989999771118164,
+    "instruction_words": {
+      "0xb85a80": "0x942d8372",
+      "0xb85a88": "0x90007608",
+      "0xb85a8c": "0xfd45b901",
+      "0xb85a90": "0x1e612000",
+      "0xb85a94": "0x54000225",
+      "0xb85a98": "0x5295c288",
+      "0xb85a9c": "0x72a81be8",
+      "0xb85aa4": "0x1e221000",
+      "0xb85aac": "0x942d831e",
+      "0xb85ab0": "0x1e380008",
+      "0xb85ad0": "0x97fee655",
+      "0xb85adc": "0x528000e1",
+      "0xb85ae4": "0x97fee650",
+      "0xb85aec": "0x528001e1",
+      "0xb85af4": "0x97fee650",
+      "0xb85afc": "0x9400000b"
+    }
+  },
+  "prototype_boundary": {
+    "modeled": "fami threshold/range and fami=7 plus tag 15 mutation",
+    "estimated": "Unity RNG state/call order and range draw; local injected RNG only reproduces branch shape/distribution",
+    "unresolved": "root.guestevent scheduling and its downstream event/state effects"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "cpp2il_root_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_person_dump": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+  }
+}

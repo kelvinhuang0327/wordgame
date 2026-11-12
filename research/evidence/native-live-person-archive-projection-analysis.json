@@ -1,0 +1,318 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned IL2CPP field declarations and native-save importer mapping, plus local prototype regression tests; this report establishes decoded JSON projection only.",
+  "source_layout": {
+    "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+    "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "fields": {
+      "_live": {
+        "type": "bool",
+        "offset": "0x60",
+        "local": "person.alive"
+      },
+      "_job": {
+        "type": "int",
+        "offset": "0x90",
+        "local": "person.nativeJob"
+      },
+      "_exp": {
+        "type": "float",
+        "offset": "0xD4",
+        "local": "person.exp"
+      },
+      "_level_l": {
+        "type": "int",
+        "offset": "0xD8",
+        "local": "person.nativeLevelL"
+      },
+      "_level_s": {
+        "type": "int",
+        "offset": "0xE8",
+        "local": "person.nativeLevelS"
+      },
+      "_atk": {
+        "type": "int",
+        "offset": "0xEC",
+        "local": "person.attack"
+      },
+      "_feel": {
+        "type": "int",
+        "offset": "0x138",
+        "local": "person.feel"
+      },
+      "_age": {
+        "type": "int",
+        "offset": "0x6C",
+        "local": "person.age"
+      },
+      "_agedrug": {
+        "type": "int",
+        "offset": "0x70",
+        "local": "person.agedrug"
+      },
+      "_agecount": {
+        "type": "int",
+        "offset": "0x74",
+        "local": "person.agecount"
+      },
+      "_eventtime": {
+        "type": "int",
+        "offset": "0x15C",
+        "local": "person.eventTime"
+      },
+      "eventnum": {
+        "type": "int",
+        "offset": "0x160",
+        "local": "person.eventNum"
+      },
+      "_guest": {
+        "type": "bool",
+        "offset": "0x158",
+        "local": "person.guest"
+      },
+      "_leave": {
+        "type": "bool",
+        "offset": "0x136",
+        "local": "person.leave"
+      },
+      "_fly": {
+        "type": "bool",
+        "offset": "0x68",
+        "local": "person.fly"
+      },
+      "ispet": {
+        "type": "bool",
+        "offset": "0x78",
+        "local": "person.isPet"
+      },
+      "onevent": {
+        "type": "bool",
+        "offset": "0x13C",
+        "local": "person.onevent"
+      },
+      "nomoney": {
+        "type": "bool",
+        "offset": "0x69",
+        "local": "person.nomoney"
+      },
+      "onchange": {
+        "type": "bool",
+        "offset": "0x10",
+        "local": "person.nativeOnChange"
+      },
+      "_onstar": {
+        "type": "bool",
+        "offset": "0x6A",
+        "local": "person.nativeOnStar"
+      },
+      "born": {
+        "type": "bool",
+        "offset": "0x134",
+        "local": "person.nativeBorn"
+      },
+      "dojob1": {
+        "type": "bool",
+        "offset": "0x135",
+        "local": "person.nativeDojob1"
+      },
+      "equip": {
+        "type": "System.Int32[]",
+        "offset": "0xC8",
+        "local": "person.equipmentIds"
+      },
+      "_linggen": {
+        "type": "int",
+        "offset": "0x80",
+        "local": "person.linggenId"
+      },
+      "lgs": {
+        "type": "Boolean[]",
+        "length": 8,
+        "offset": "0x88",
+        "local": "person.nativeLinggenFlags"
+      },
+      "_lvupsrate": {
+        "type": "float",
+        "offset": "0x110",
+        "local": "person.nativeLvupsrate"
+      }
+    }
+  },
+  "import_mapping": {
+    "path": "src/native-save-import.mjs",
+    "sha256": "9ae085eadaf74202beabe176845a9f24fc3c7047fb8b9f878cc6d157bf57c85e",
+    "converter": "convertNativeSaveToGame",
+    "notes": [
+      "Imported native source rows are retained as nativeImportedRecord.",
+      "The listed fields are imported into the matching local person properties; native level/job indices are preserved separately from presentation fields.",
+      "Age, annual countdown, and lifespan-pill bonus import directly from _age, _agecount, and _agedrug as nonnegative integers; the prototype applies one adday-equivalent decrement per xun and increments age/reset count at 36.",
+      "The native person._linggen Int32 and eight-Boolean lgs array map to linggenId and nativeLinggenFlags.",
+      "Imported linggen certainty requires an Int32 grade and exactly eight native Boolean flags; malformed raw lgs entries are not coerced into wash-eligible roots.",
+      "Finite native _lvupsrate Float32 values map to person.nativeLvupsrate; absent or malformed cache values remain unknown instead of being defaulted."
+    ]
+  },
+  "projection": {
+    "path": "src/native-archive-view.mjs",
+    "sha256": "cbd7705fa4fe144860616f3bcbc9d802185631bee601820918bca6fa4a11e297",
+    "method": "projectNativeDeadPersonArchive",
+    "live_rows": "For an imported person that remains alive, update only existing fields with valid matching source types in a copied live-person table row. This includes confirmed progression scalars including Float32 _lvupsrate, age counters, event timer/event number, mapped booleans, and the exact _linggen/lgs counterparts when the source and local values validate. Only changed IDs are reported as projected. Missing rows are reported separately. Known living-person equipment slots also project when the source five-Int32 array, slot provenance, local category, and existing native equipment row all validate; details are recorded separately. Every xun, eligible live non-pet persons now refresh mapped nativeLvupsrate in the recovered per-person cday position before adday; incomplete formula inputs preserve the previous cache, and later event 91 retains its confirmed 100 override.",
+    "queued_deaths": "Continue to append each unique queued death snapshot and remove its ID from the copied live roster. Overlay confirmed progression including the _lvupsrate Float32 cache, age and event state, onchange behavior, linggen grade/root flags, and the established empty-equipment-slot projection.",
+    "source_preservation": "Input archive rows and tables are not mutated. Unmapped keys are retained from the source row.",
+    "fields": [
+      "_live",
+      "_exp",
+      "_lvupsrate",
+      "_level_l",
+      "_level_s",
+      "_atk",
+      "_feel",
+      "_job",
+      "_age",
+      "_agecount",
+      "_agedrug",
+      "_eventtime",
+      "eventnum",
+      "_guest",
+      "_leave",
+      "_fly",
+      "ispet",
+      "onevent",
+      "nomoney",
+      "onchange",
+      "_onstar",
+      "born",
+      "dojob1",
+      "_linggen",
+      "lgs"
+    ],
+    "limitations": [
+      "This JSON artifact is not itself the native .sa directory format; separate native .sa ZIP packaging is documented in research/evidence/native-save-zip-export-analysis.json.",
+      "Original-app acceptance, native directory write-back, full relation/history/resource conversion, and cross-device UUID behavior remain unverified.",
+      "Malformed, absent, or incompatible fields are preserved rather than synthesized. Linggen grade/root projection requires an existing Int32 _linggen field and matching eight-Boolean lgs array; original-app acceptance, generated local equipment without source rows, collection-valued person state, and full relation/history/resource conversion remain outside this projection."
+    ],
+    "field_validation": "Int32 fields require matching Int32 values; age and event-time counters require nonnegative Int32; booleans require boolean source/local values. Absent, malformed, or incompatible source fields remain unchanged. _linggen requires a valid Int32 on both sides; lgs requires exactly eight Boolean values on both sides and is copied as a fresh array. _lvupsrate requires finite Float32 values on both sides and is rounded with Math.fround; absent or malformed source values are left unchanged.",
+    "evidence": [
+      "research/evidence/native-combat-treatment-analysis.json",
+      "research/evidence/native-daily-recovery-disassembly.txt",
+      "research/evidence/native-legacy-creation-analysis.json",
+      "research/evidence/native-wash-marrow-analysis.json",
+      "research/evidence/native-equipment-sale-analysis.json"
+    ],
+    "equipment_projection": {
+      "report": "research/evidence/native-live-equipment-archive-projection-analysis.json",
+      "field": "person.equip[0..4]",
+      "rules": "Known local null slots map to -1; known equipped local IDs map to an existing same-category nativeId. Unknown slots and items without an existing source row are retained.",
+      "owner": "Known native equipment _owner updates target only the effective last-write-wins ID row when the original raw owner matches the source row. A confirmed sale keeps the record and projects the native -2 sold-owner sentinel when the imported raw owner matches."
+    },
+    "related_native_equipment": "research/evidence/native-live-equipment-archive-projection-analysis.json"
+  },
+  "verification": {
+    "focused_tests": {
+      "status": "PASS",
+      "command": "node --test test/native-archive-view.test.mjs test/native-archive-ui.test.mjs",
+      "passed": 37,
+      "failed": 0,
+      "checked_at": "2026-10-29T02:31:02+08:00",
+      "duration_ms": 3429.705333
+    },
+    "regressions": [
+      "Projection runs when the death queue is empty.",
+      "Live and death rows are copied without mutating the imported archive.",
+      "Malformed fields and absent rows retain explicit skip behavior.",
+      "Existing death snapshot and native archive UI behavior remain covered.",
+      "Age, 36-xun countdown and agedrug project to matching int fields for both live people and queued death snapshots.",
+      "Negative and non-integer age source fields are preserved instead of being overwritten with normalized local defaults.",
+      "The death-snapshot age projection survives a native table encode/decode round-trip.",
+      "Changed guest event numbers/countdowns and known person-state booleans project only into same-type source fields.",
+      "Malformed event timer, event number, and boolean fields remain unchanged; valid sibling fields still project.",
+      "Event timer and event number updates on a queued death snapshot survive a native table encode/decode round-trip.",
+      "Known live person equipment slots map to same-category native IDs; explicit empty slots map to -1.",
+      "Changed native item owners project only into existing effective last-write-wins rows when the raw source owner matches.",
+      "Live slot and owner updates survive an in-memory native table encode/decode round-trip; duplicate IDs retain earlier rows unchanged.",
+      "Unknown or malformed live equipment slots remain unchanged.",
+      "A successful wash pill projects _linggen and lgs into both the live row and its queued death snapshot.",
+      "Malformed linggen scalars and non-Boolean or wrong-length lgs arrays are retained unchanged.",
+      "A confirmed sale sets the retained native equipment row owner to -2 and survives native table encode/decode.",
+      "Malformed imported lgs entries remain unknown and cannot enable wash marrow or consume inventory.",
+      "A finite native _lvupsrate cache imports to nativeLvupsrate; missing, nonnumeric or non-finite caches remain unknown.",
+      "The companion-breakthrough event-91 branch stores the native Float32 100 override on the local person before lvup.",
+      "Existing live and queued-death rows project _lvupsrate as Float32 and preserve the input archive.",
+      "Projected _lvupsrate survives JSON-string native table encode/decode.",
+      "A complete cday formula refreshes the per-person cache before adday; incomplete formula inputs retain the previous cache."
+    ],
+    "full_suite": {
+      "status": "PASS",
+      "command": "npm test",
+      "passed": 598,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 7602.544917,
+      "checked_at": "2026-10-29T02:52:46+08:00"
+    },
+    "checked_at": "2026-10-29T02:52:46+08:00",
+    "focused_import_tests": {
+      "status": "PASS",
+      "command": "node --test --test-reporter=tap test/native-save-import.test.mjs test/game.test.mjs",
+      "passed": 319,
+      "failed": 0,
+      "skipped": 0,
+      "checked_at": "2026-10-29T02:52:46+08:00",
+      "duration_ms": 303.007208
+    },
+    "focused_end_to_end": {
+      "status": "PASS",
+      "command": "node --test --test-reporter=tap test/native-archive-view.test.mjs test/native-archive-ui.test.mjs test/game.test.mjs test/native-save-import.test.mjs test/native-adday-partner-breakthrough.test.mjs",
+      "passed": 365,
+      "failed": 0,
+      "skipped": 0,
+      "checked_at": "2026-10-29T02:52:46+08:00",
+      "duration_ms": 3460.282292
+    },
+    "test_source_sha256": {
+      "test/native-save-import.test.mjs": "ac00803ad6b9de0923612462611ff42fd87d9f45ee632ea2424c8dcb8062a7b8",
+      "test/native-archive-view.test.mjs": "0b70fc750828226cd97b042154b866ca4a5c289be8a8c01030400e5dff02ac1a",
+      "test/native-adday-partner-breakthrough.test.mjs": "07a7638c6789ca82e522e610bf9d443374fb2427b5625a587796b720f456f195",
+      "test/game.test.mjs": "756a7afa2876a084163ac3ecc2d4b4b5c76a297f16a6077c655e7d1368f7be6e"
+    },
+    "syntax_checks": [
+      "node --check src/game.mjs",
+      "node --check src/native-save-import.mjs",
+      "node --check src/native-archive-view.mjs",
+      "node --check test/game.test.mjs"
+    ],
+    "localhost": {
+      "url": "http://localhost:4174/",
+      "status": 200,
+      "checked_at": "2026-10-29T02:52:46+08:00"
+    }
+  },
+  "rea_static_field_name_check": {
+    "evidence_report": "research/evidence/rea-native-age-field-metadata.json",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "person_type_index": 4158,
+    "matched_fields": 15,
+    "scope": "REA confirms field-name identity and owner only; Cpp2IL layout confirms types/offsets."
+  },
+  "checked_at": "2026-10-29T02:52:46+08:00",
+  "related_native_save_export": {
+    "report": "research/evidence/native-save-zip-export-analysis.json",
+    "scope": "The separate exporter packages reconstructed .sa files but does not establish original-app acceptance or change this report’s decoded-JSON projection scope."
+  },
+  "native_sample_observation": {
+    "path": ".research-cache/original-app-sandbox-documents-20261021/livepersons_n_value.sa",
+    "sha256": "3a1981c30ca706a19871a3df1b19e46c94bdc788940bdb281c6f9ac5655b5bd6",
+    "rows": 1972,
+    "finite_numeric_cache_rows": 1972,
+    "minimum": -49.0,
+    "maximum": 100.0,
+    "scope": "The pinned 1.368 build-4 save snapshot only; this is sample evidence, not a claim about every save version."
+  }
+}

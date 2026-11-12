@@ -1,0 +1,1656 @@
+{
+  "schema_version": 1,
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "architecture": "arm64",
+    "cpp2il_method": "System.Void addday()",
+    "person_adday_callsite_range": [
+      "0x00B1BC84",
+      "0x00B1D3CC"
+    ]
+  },
+  "source_hashes": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "dns.cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "Dictionary`2.txt": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+    "Dictionary`2_NestedType_Enumerator.txt": "0e88b69c280e737109877723d950c86c74a7bbdba79bf48b17425218bd6234f2",
+    "List`1.txt": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "MetadataUsageType.cs": "b827d28241c7e7cfef90347794ac40746d069c69648e9e51bbac540a4f427f77",
+    "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "native-event21-history-schema-analysis.json": "4de60c650b356f1f7ca36a0962237971edbadbe54ccf8be54c60cc677af99bc2",
+    "native-event53-sect-history-analysis.json": "f95ad2ac4818cc2c87f6e1c450b1816111e1546e2ae78815f7ad6489cccb6f15",
+    "native-person-face-generation-analysis.json": "d51406524f76b72d60892b476cde326c824f29d0875c8da1bf8a246bc2170ef6",
+    "native-event81-113-prompt-analysis.json": "4480bf9da17370fb30a64eeab409e3ec98b5f04a71a6d2589d59e0a70b67c1de"
+  },
+  "source_hash_scope": {
+    "included_exact_files": [
+      "Dictionary`2.txt",
+      "Dictionary`2_NestedType_Enumerator.txt",
+      "List`1.txt",
+      "MetadataUsageType.cs",
+      "UnityFramework",
+      "dns.cs",
+      "dns.txt",
+      "global-metadata.dat",
+      "infohistory.txt",
+      "native-event21-history-schema-analysis.json",
+      "native-event53-sect-history-analysis.json",
+      "native-event81-113-prompt-analysis.json",
+      "native-person-face-generation-analysis.json",
+      "person.cs",
+      "person.txt",
+      "resources.assets-40-af.json",
+      "root.txt"
+    ],
+    "excluded": [
+      "pinned-source __pycache__ generated at 2026-10-30 11:29; this generated directory was not read or included in any digest."
+    ]
+  },
+  "analysis": {
+    "no_partner_upstream_schedule": {
+      "status": "HASH_PINNED_SELECTED_BRANCHES_AND_EVENT121_122_123_EFFECTS; D10_THRESHOLD_SOURCE_VERIFIED; D9_REACHING_DEFINITION_UNRESOLVED; PROTOTYPE_SCHEDULED_PARTIAL_NO_PARTNER_GATES; OTHER_ALTERNATE_ROUTES_UNRESOLVED",
+      "d10_threshold": {
+        "definition_va": "0x00B0DDE0",
+        "raw_instruction_word": "0xfd42910a",
+        "literal_va": "0x1a9a520",
+        "value": 0.0002777777777777778,
+        "rational": "1/3600",
+        "definitions_through_comparison": [
+          "0xb0dde0"
+        ],
+        "comparison_va": "0x00B1841C"
+      },
+      "d9_register_evidence": {
+        "selector_va": "0x00B18474",
+        "selector_instruction": "FCSEL D1, D9, D10, NE",
+        "effective_value_at_tag13_select": "UNRESOLVED_REACHING_DEFINITION",
+        "observed_method_load_sites": [
+          {
+            "load_va": "0xb0dec4",
+            "raw_load_word": "0xfd429909",
+            "literal_va": "0x1a9a530",
+            "value": 2.777777777777778e-05,
+            "rational_or_exact": "1/36000"
+          },
+          {
+            "load_va": "0xb138c8",
+            "raw_load_word": "0xfd44e509",
+            "literal_va": "0x1a3c9c8",
+            "value": 0.1,
+            "rational_or_exact": "0.1"
+          }
+        ],
+        "control_flow": {
+          "method_entry_va": "0xb0cda8",
+          "selector_va": "0xb18474",
+          "reachable_instruction_count": 26265,
+          "type_switch": {
+            "dispatch_va": "0xb0d96c",
+            "table_va": "0x1a9a570",
+            "relative_target_base_va": "0xb0d37c",
+            "index_range": [
+              0,
+              145
+            ],
+            "entry_count": 146,
+            "unique_reachable_targets": 16,
+            "table_sha256": "980e8409fa30432dfc65eba93beb5c87ba7efec6e6fc80635c65f80888b26746"
+          },
+          "d9_write_sites": [
+            {
+              "va": "0xb0d398",
+              "instruction": "LDP D9, D8, [X31 + 0x20]",
+              "reaches_selector": false
+            },
+            {
+              "va": "0xb0dec4",
+              "instruction": "LDR D9, [X8 + 0x530]",
+              "reaches_selector": true
+            },
+            {
+              "va": "0xb138c8",
+              "instruction": "LDR D9, [X8 + 0x9C8]",
+              "reaches_selector": false
+            }
+          ],
+          "reaching_definitions": [
+            "0xb0dec4",
+            "METHOD_ENTRY"
+          ],
+          "non_reaching_load_sites": [
+            "0xb138c8"
+          ],
+          "entry_value_condition": "At the selector, tag-13 lookup nonzero selects D9; zero selects D10. The static CFG retains METHOD_ENTRY as a reaching D9 value, so the tag-13 condition on that path still needs semantic proof."
+        },
+        "limitation": "Pinned adday CFG plus its indexed type switch shows 0x00B138C8 (D9=0.1) cannot reach 0x00B18474. The only explicit reaching load is 0x00B0DEC4 (D9=1/36000), but METHOD_ENTRY also reaches the selector. FCSEL chooses D9 only when the tag-13 lookup is nonzero; proving that condition cannot occur on METHOD_ENTRY paths remains necessary before fixing the probability."
+      },
+      "entry": {
+        "partner_field_offset": "0xA4",
+        "minus_one_branch": "0x00B1840C -> 0x00B18D74",
+        "source_apprentice_count_call": "0x00B18D7C -> person.apprenticescount() at 0x00B409B0",
+        "zero_count": "count < 1 falls through to 0x00B18410"
+      },
+      "apprentice_friend_intersection": {
+        "source_friends_field_offset": "0x140",
+        "source_apprentices_field_offset": "0xB0",
+        "count_semantics": "apprenticescount iterates apprentices and sums root.checklive results; it is not the raw List.Count",
+        "scan": "When the live apprentice count is nonzero, adday scans source.friends and checks whether each friend ID is in source.apprentices. A match diverts to 0x00B19924; exhausting the scan reaches 0x00B18410."
+      },
+      "friend_apprentice_event_121": {
+        "status": "HASH_PINNED_EFFECTS_RETURN_AND_PERSONAL_FORMATTER_DISPATCH",
+        "trigger": "The first source.friends ID also present in source.apprentices, after person.apprenticescount() reports at least one live apprentice.",
+        "feel_effect": "Reads person._feel at +0x138, subtracts 10, and calls person.set_feel at 0x00B40294; the setter stores the value and marks onchange.",
+        "personal_history": {
+          "callsite": "0x00B199B0 -> person.addhistory(System.Int32[]) at 0x00B452A4",
+          "payload_without_year": [
+            121,
+            "sourcePersonId",
+            "firstMatchingFriendId"
+          ],
+          "year_behavior": "person.addhistory overwrites input slot 0 from root.ints['year']; independently pinned by native-event21-history-schema-analysis.json",
+          "prototype_archive_projection": {
+            "source_file": "src/native-archive-view.mjs",
+            "persons_log_row": [
+              "sourcePersonId",
+              "nativeYear",
+              121,
+              "sourcePersonId",
+              "firstMatchingFriendId"
+            ],
+            "ordering": "nextNativeHistorySequence shared with projected personal-history writers",
+            "round_trip": "native-save encode/decode regression verifies the event-121 row survives serialization"
+          }
+        },
+        "sect_history": {
+          "callsite": "0x00B19A40 -> root.addhistorya(System.Int32[]) at 0x00B72B70",
+          "payload": [
+            121,
+            "sourcePersonId",
+            "firstMatchingFriendId"
+          ],
+          "writer_behavior_evidence": "native-event53-sect-history-analysis.json"
+        },
+        "return": "0x00B19A44 -> 0x00B0D37C exits this adday route before the shared pet gate and later guest creator.",
+        "unity_random_value_calls_in_block": {},
+        "verified_call_targets": {
+          "0xb19934": "0xb40294",
+          "0xb199b0": "0xb452a4",
+          "0xb19a40": "0xb72b70"
+        },
+        "personal_formatter_dispatch": {
+          "table_entry_va": "0x1a9a4a8",
+          "halfword": "0x197a",
+          "table_va": "0x1a9a452",
+          "dispatch_table": "infohistory second formatter table; event ID 121 uses index 121 - 78",
+          "branch_base_va": "0x00AF89E4",
+          "branch_target_va": "0xafefcc",
+          "method": "infohistory.re(System.Int32[] list)",
+          "output_array_length": 5,
+          "branch_target_present_in_hash_pinned_isil": true,
+          "resources": {
+            "event0": {
+              "slot_va": "0x1e6af30",
+              "metadata_literal_index": 9620,
+              "key": "event0",
+              "text": "第",
+              "role": "localized-resource"
+            },
+            "event1": {
+              "slot_va": "0x1e6af40",
+              "metadata_literal_index": 9622,
+              "key": "event1",
+              "text": "年 ",
+              "role": "localized-resource"
+            },
+            "eventt1210": {
+              "slot_va": "0x1e6b0d8",
+              "metadata_literal_index": 9673,
+              "key": "eventt1210",
+              "text": "一廂情願的愛上了自己的弟子",
+              "role": "localized-resource"
+            },
+            "eventt1201": {
+              "slot_va": "0x1e6b0d0",
+              "metadata_literal_index": 9672,
+              "key": "eventt1201",
+              "text": "，這般禁忌感情卻無法宣之於口，內心苦痛，突破機率-10%",
+              "role": "localized-resource"
+            },
+            "name": {
+              "slot_va": "0x1e6e478",
+              "metadata_literal_index": 11325,
+              "key": "name",
+              "text": "姓名 ",
+              "role": "dynamic-name-token"
+            }
+          },
+          "output_order": [
+            "event0 + native year + event1",
+            "name{list[2]} (source person)",
+            "eventt1210",
+            "name{list[3]} (matching apprentice friend)",
+            "eventt1201"
+          ],
+          "resource_source": "hash-pinned IL2CPP StringLiteral handles and research/private/samples/resources.assets-40-af.json"
+        },
+        "prototype_integration": {
+          "status": "WIRED_EVENT121_AND_PARTIAL_NO_PARTNER_GATES",
+          "file": "src/game.mjs",
+          "helper": "resolveNativeAddayNoPartnerEvent121",
+          "effects": "feel -10, personal event 121, sect event 121, personal persons_log projection, and return before pet gates/adday guest creator; on a miss, selected D10/tag10/shared gates may continue through pet creation",
+          "unknown_inputs": "When native apprentice/friend lists or source feel are not authoritative, the caller records an unknown and stops later adday effects.",
+          "remaining_no_partner_scope": "When events 121/122/123 do not trigger, the prototype runs the selected D10/D9 entry, tag-10 divisor and shared gates where the D9 reaching definition is not selected. It records an unknown and stops before guest creation at the unresolved D9 comparison, rare side routes, or unknown pet inputs."
+        }
+      },
+      "family_seven_friend_events_122_123": {
+        "status": "HASH_PINNED_EFFECTS_RETURN_HISTORY_RESOURCES_AND_PERSONAL_FORMATTER_DISPATCH",
+        "trigger": "The no-partner route enters the ordered family-7 scan when its 1/3600 gate is low and source.enemy0 != -1. A second entry comes from the event-78 neighboring gate: when Random.value < 1/3600, source.friends is nonempty, and source.enemy0 == -1, 0x00B18440 branches to the same scan at 0x00B18A30. In either entry, the first friend whose _fami equals 7 reaches the shared effects at 0x00B18C34; the event-78 no-match path resumes at 0x00B18444 without the second Random.value draw.",
+        "event78_neighbor_entry": {
+          "first_gate_call_va": "0x00B18414",
+          "first_gate_threshold": "double(1/3600)",
+          "friends_count_gate_va": "0x00B18430",
+          "enemy0_equal_minus_one_branch_va": "0x00B18440",
+          "family_scan_entry_va": "0x00B18A30",
+          "family_load_va": "0x00B18AB0",
+          "family_value": 7,
+          "family_match_branch_va": "0x00B18AB8",
+          "shared_event122_123_effect_entry_va": "0x00B18C34",
+          "no_match_resume_va": "0x00B18444",
+          "authority": "UnityFramework ARM64; matching person.adday ISIL and raw instruction words are hash-pinned in native-partner-history-analysis.json"
+        },
+        "random_gate": {
+          "callsite": "0x00B18C38 -> UnityEngine.Random.value",
+          "threshold": "float32(0.9), loaded from 0x3F666666 words",
+          "branch": "B.PL at 0x00B18C50 routes values >= 0.9 to event 123; values < 0.9 reach event 122"
+        },
+        "event_122": {
+          "feel_effect": "Reads source._feel at +0x138, subtracts 5, and calls person.set_feel at 0x00B40294; the setter marks onchange.",
+          "personal_history": {
+            "callsite": "0x00B18CDC -> person.addhistory(System.Int32[]) at 0x00B452A4",
+            "payload_without_year": [
+              122,
+              "sourcePersonId",
+              "firstFamilySevenFriendId"
+            ],
+            "year_behavior": "person.addhistory fills slot 0 from root.ints['year']; pinned by native-event21-history-schema-analysis.json"
+          },
+          "sect_history": {
+            "callsite": "0x00B18D6C -> root.addhistorya(System.Int32[]) at 0x00B72B70",
+            "payload": [
+              122,
+              "sourcePersonId",
+              "firstFamilySevenFriendId"
+            ]
+          },
+          "return": "0x00B18D70 -> 0x00B0D37C exits adday before shared pet gates and later guest creation."
+        },
+        "event_123": {
+          "feel_effect": "Reads source._feel at +0x138, adds 30, and calls person.set_feel at 0x00B40294; the setter marks onchange.",
+          "personal_history": {
+            "callsite": "0x00B18E78 -> person.addhistory(System.Int32[]) at 0x00B452A4",
+            "payload_without_year": [
+              123,
+              "sourcePersonId",
+              "firstFamilySevenFriendId"
+            ],
+            "year_behavior": "person.addhistory fills slot 0 from root.ints['year']; pinned by native-event21-history-schema-analysis.json"
+          },
+          "sect_history": {
+            "callsite": "0x00B18F08 -> root.addhistorya(System.Int32[]) at 0x00B72B70",
+            "payload": [
+              123,
+              "sourcePersonId",
+              "firstFamilySevenFriendId"
+            ]
+          },
+          "relationship_effect": "Calls person.defriends(firstFamilySevenFriendId) at 0x00B18F30 -> 0x00B4056C, then returns to 0x00B0D37C. The reciprocal refriends removal is applied only when that target relationship list is known."
+        },
+        "verified_call_targets": {
+          "0xb18c60": "0xb40294",
+          "0xb18cdc": "0xb452a4",
+          "0xb18d6c": "0xb72b70",
+          "0xb18dfc": "0xb40294",
+          "0xb18e78": "0xb452a4",
+          "0xb18f08": "0xb72b70",
+          "0xb18f30": "0xb4056c"
+        },
+        "personal_formatter_dispatch": {
+          "122": {
+            "table_entry_va": "0x1a9a4aa",
+            "halfword": "0x475",
+            "table_va": "0x1a9a452",
+            "dispatch_table": "infohistory second formatter table; event ID uses index eventId - 78",
+            "branch_base_va": "0x00AF89E4",
+            "branch_target_va": "0xaf9bb8",
+            "method": "infohistory.re(System.Int32[] list)",
+            "output_array_length": 5
+          },
+          "123": {
+            "table_entry_va": "0x1a9a4ac",
+            "halfword": "0x827",
+            "table_va": "0x1a9a452",
+            "dispatch_table": "infohistory second formatter table; event ID uses index eventId - 78",
+            "branch_base_va": "0x00AF89E4",
+            "branch_target_va": "0xafaa80",
+            "method": "infohistory.re(System.Int32[] list)",
+            "output_array_length": 7
+          }
+        },
+        "formatter_resources": {
+          "event0": {
+            "slot_va": "0x1e6af30",
+            "metadata_literal_index": 9620,
+            "key": "event0",
+            "text": "第",
+            "role": "localized-resource"
+          },
+          "event1": {
+            "slot_va": "0x1e6af40",
+            "metadata_literal_index": 9622,
+            "key": "event1",
+            "text": "年 ",
+            "role": "localized-resource"
+          },
+          "eventt1220": {
+            "slot_va": "0x1e6b0e0",
+            "metadata_literal_index": 9674,
+            "key": "eventt1220",
+            "text": "對魔域的",
+            "role": "localized-resource"
+          },
+          "eventt1221": {
+            "slot_va": "0x1e6b0e8",
+            "metadata_literal_index": 9675,
+            "key": "eventt1221",
+            "text": "心懷愛慕，奈何正邪有別，心中黯然，突破機率減少5%",
+            "role": "localized-resource"
+          },
+          "name": {
+            "slot_va": "0x1e6e478",
+            "metadata_literal_index": 11325,
+            "key": "name",
+            "text": "姓名 ",
+            "role": "dynamic-name-token"
+          },
+          "info": {
+            "slot_va": "0x1e6cf80",
+            "metadata_literal_index": 10654,
+            "key": "info",
+            "text": null,
+            "role": "dynamic-info-token"
+          },
+          "eventt1230": {
+            "slot_va": "0x1e6b0f0",
+            "metadata_literal_index": 9676,
+            "key": "eventt1230",
+            "text": "本對魔域的",
+            "role": "localized-resource"
+          },
+          "eventt1231": {
+            "slot_va": "0x1e6b0f8",
+            "metadata_literal_index": 9677,
+            "key": "eventt1231",
+            "text": "心懷愛慕，一日在山下見到魔修殘害無辜，殺盡這些魔修之後，當年拜入宗門時定要一生剷除妖邪的誓言仿若洪鐘大呂在耳邊響起，",
+            "role": "localized-resource"
+          },
+          "eventt1232": {
+            "slot_va": "0x1e6b100",
+            "metadata_literal_index": 9678,
+            "key": "eventt1232",
+            "text": "立時迷途知返，放下了這本不該存在的感情，胸中豁然，突破機率增加30%",
+            "role": "localized-resource"
+          },
+          "name_event123": {
+            "slot_va": "0x1e6e478",
+            "metadata_literal_index": 11325,
+            "key": "name",
+            "text": "姓名 ",
+            "role": "dynamic-name-token"
+          },
+          "info_event123": {
+            "slot_va": "0x1e6cf80",
+            "metadata_literal_index": 10654,
+            "key": "info",
+            "text": null,
+            "role": "dynamic-info-token"
+          }
+        },
+        "output_order": {
+          "122": [
+            "event0 + native year + event1",
+            "name{list[2]} (source person)",
+            "eventt1220",
+            "info{list[3]} (family-7 friend)",
+            "eventt1221"
+          ],
+          "123": [
+            "event0 + native year + event1",
+            "name{list[2]} (source person)",
+            "eventt1230",
+            "info{list[3]} (family-7 friend)",
+            "eventt1231",
+            "name{list[2]} (source person)",
+            "eventt1232"
+          ]
+        },
+        "prototype_integration": {
+          "status": "WIRED_EVENT122_AND_EVENT123_WITH_KNOWN_RELATIONSHIP_BOUNDARY",
+          "file": "src/game.mjs",
+          "helper": "applyNativeAddayFamilySevenFriendEvent",
+          "effects": "Applies feel delta, personal and sect history with native year, event formatter payload, early return, and the event-123 friend removal; marks reciprocal state only when that saved relationship list is authoritative.",
+          "unknown_effect": "Event 123 records a partial unresolved effect when the target refriends list is not authoritative."
+        }
+      },
+      "selected_gate_chain": [
+        {
+          "entry": "0x00B18410",
+          "draw": "UnityEngine.Random.value at 0x00B18414",
+          "comparison": "D0 against D10 at 0x00B1841C; B.PL continues to 0x00B18444",
+          "miss_side_routes": [
+            "0x00B18A30",
+            "0x00B18444"
+          ],
+          "low_roll_side_route": "source.friends.Count >= 1 and source.enemy0 != -1 divert to 0x00B18A30 and scan friend IDs in order for person._fami == 7. If none match, control returns to 0x00B18444 without another Random.value draw. The first family-7 match consumes Random.value at 0x00B18C38 against float32(0.9): values below 0.9 apply event 122 (feel -5, personal and sect history, early return); values at least 0.9 apply event 123 (feel +30, histories, defriends, early return).",
+          "threshold_status": "D10 is Float64 1/3600 loaded at 0x00B0DDE0 from 0x001A9A520; raw-page decoding and no intervening D10 definition through this comparison are verified"
+        },
+        {
+          "entry": "0x00B18444",
+          "predicate": "source.tags.Contains(13) selects D9 or D10; a Random.value comparison branches to 0x00B184CC on B.LE",
+          "lower_roll_checks": "partner == -1, tag 14, friends count and native level can divert to 0x00B19110",
+          "threshold_register_values": "tag 13 selects D9; its hash-pinned adday literal loads are 1/36000 at 0x00B0DEC4 and 0.1 at 0x00B138C8, but the reaching definition at 0x00B18474 is unresolved. Without tag 13, D10=1/3600 is selected.",
+          "low_roll_side_route": "when tag 13 is absent, D10=1/3600 is selected; a hit reaches 0x00B19110 only when tag 14 is absent, friend count >= 1 and native level >= 2. With tag 13, D9 is selected but its reaching value is unresolved; a low roll can reach 0x00B19110 under the same tag-14/friends/native-level predicates."
+        },
+        {
+          "entry": "0x00B184CC",
+          "predicate": "tag 10 selects a divisor built from Float64 bit patterns 0x4101000000009400 or 0x40BC000000002000; tag 13 multiplies that divisor by approximately 8",
+          "random_call": "0x00B1852C",
+          "pet_gate_branch": "B.LE at 0x00B18550 reaches shared pet gate 0x00B1BC30 when the random value is at least the computed reciprocal threshold",
+          "divisor": "tag 10 selects Float64 139264.0000011027 or 7168.000000007451; tag 13 multiplies by 8.000000000465661",
+          "lower_roll_side_route": "on a low roll, partner -1, tag 14 absent, native level >= 2, friends count == 0 and age >= 15 reach another 0.7 draw; >=0.7 diverts to 0x00B188E4, otherwise the side route continues from 0x00B185D0"
+        },
+        {
+          "entry": "0x00B1BC30",
+          "draws": [
+            {
+              "callsite": "0x00B1BC34",
+              "threshold": "float32(1/3600)",
+              "no_partner_low_roll_route": "job != 1 and tag 13 absent reach 0x00B1DE94"
+            },
+            {
+              "callsite": "0x00B1BC88",
+              "threshold": "float32(1/36000)",
+              "no_partner_low_roll_route": "tags 4/13 absent, job != 1 and enemy0 == -1 reach 0x00B1E838"
+            },
+            {
+              "callsite": "0x00B1BD08",
+              "threshold": "float32(1/3600)",
+              "partner_minus_one": "both hit and miss converge to pet gate 0x00B1BFD4"
+            }
+          ],
+          "prototype": "All three draws are scheduled for the no-partner route; the first two side-route effects remain explicit stop points."
+        }
+      ],
+      "prototype_boundary": "Event-121 friend/apprentice and family-7 events 122/123 are modeled as early-return effects before the mapped no-partner entry and shared gates. The tag-13 D9 comparison and other alternate no-partner side effects remain explicit stop points; known no-partner paths can now create pets or continue to the guest route.",
+      "remaining": [
+        "the effective tag-13 D9 reaching definition at 0x00B18474 and alternate no-partner side-route outputs",
+        "lower-roll side-route outputs and early returns other than the mapped events 121/122/123",
+        "whole-xun RNG and live dictionary order",
+        "controlled original-app comparison"
+      ]
+    },
+    "pre_pet_ingress": {
+      "candidate_enumeration": {
+        "collection_access": {
+          "native_type_info_slot": "0x1e3acb0",
+          "raw_type_info_usage": {
+            "slot_va": "0x1e3acb0",
+            "raw_usage": "0x20008b6d",
+            "metadata_version": 31,
+            "usage_type": "TypeInfo",
+            "usage_type_value": 1,
+            "encoded_index": "0x8b6d",
+            "decoded_index": "0x45b6",
+            "type_name_resolution": "UNRESOLVED"
+          },
+          "static_fields_pointer_offset": "0xB8",
+          "collection_field_offset": "0x38",
+          "collection_name": "dns.persons0",
+          "collection_type": "Dictionary<Int32, person>",
+          "identity_status": "RAW_TYPEINFO_SLOT_AND_METADATA_USAGE_VERIFIED; DNS_STATIC_FIELD_OWNER_INFERRED_FROM_MATCHING_LAYOUT; TYPEINFO_INDEX_TO_MANAGED_NAME_UNRESOLVED",
+          "corroborating_sibling_field": {
+            "native_instruction": "0x00B1AF5C",
+            "offset": "0x30",
+            "source_field": "dns.persons"
+          }
+        },
+        "enumerator": {
+          "get_enumerator_callsite": "0x00B1AEBC",
+          "get_enumerator_target": "0x00CC1724",
+          "target_signature": "System.Collections.Generic.Dictionary`2+Enumerator<TKey, TValue> GetEnumerator()",
+          "move_next_callsite": "0x00B1AF08",
+          "move_next_target": "0x00CD65B0",
+          "move_next_signature": "System.Boolean MoveNext()",
+          "false_exit": "0x00B1AF0C -> 0x00B1B140",
+          "loop_back": "0x00B1AFB8 -> 0x00B1AF00",
+          "candidate_job_read": {
+            "instruction": "0x00B1AF30",
+            "person_field_offset": "0x90"
+          },
+          "candidate_job_normalizer": {
+            "callsite": "0x00B1AF4C",
+            "target": "0x00B2C9C8",
+            "signature": "dns.rejobt(System.Int32)"
+          },
+          "candidate_record_lookup": {
+            "callsite": "0x00B1AF84",
+            "target": "0x00CC027C",
+            "signature": "System.Collections.Generic.Dictionary`2.get_Item(TKey)",
+            "dictionary_field_offset": "0x30",
+            "dictionary_name": "dns.persons (inferred from matching dns static-field layout)"
+          },
+          "no_accepted_candidate_default": {
+            "instructions": [
+              "0x00B1AE84",
+              "0x00B1AE88"
+            ],
+            "value": -1,
+            "meaning": "If the enumerator exhausts without an accepted entry, the method retains the no-candidate sentinel."
+          },
+          "ordered_candidate_filters": [
+            {
+              "site": "0x00B1AFB4",
+              "predicate": "root.checklive(candidateKey) == true",
+              "target": "0x00B727B0"
+            },
+            {
+              "sites": [
+                "0x00B1AFCC",
+                "0x00B1AFD0",
+                "0x00B1AFD8"
+              ],
+              "predicate": "candidate._level_l <= source._level_l"
+            },
+            {
+              "sites": [
+                "0x00B1AFE8",
+                "0x00B1B008",
+                "0x00B1B00C"
+              ],
+              "predicate": "source.enemy does not contain candidateKey",
+              "contains_target": "0x00D028EC"
+            },
+            {
+              "sites": [
+                "0x00B1B010",
+                "0x00B1B014",
+                "0x00B1B018",
+                "0x00B1B01C",
+                "0x00B1B020"
+              ],
+              "predicate": "unsigned(dns.rejobt(candidate._job) + 1) <= 3 and != 2"
+            },
+            {
+              "sites": [
+                "0x00B1B034",
+                "0x00B1B038",
+                "0x00B1B03C"
+              ],
+              "predicate": "candidate.partner == -1"
+            },
+            {
+              "sites": [
+                "0x00B1B050",
+                "0x00B1B058",
+                "0x00B1B05C"
+              ],
+              "predicate": "candidate.friends.Count == 0",
+              "person_field_offset": "0x140",
+              "list_count_offset": "0x18"
+            },
+            {
+              "sites": [
+                "0x00B1B06C",
+                "0x00B1B07C",
+                "0x00B1B080",
+                "0x00B1B084"
+              ],
+              "predicate": "candidate.get_sex() != source.get_sex()",
+              "method_target": "0x00B3EF28"
+            },
+            {
+              "sites": [
+                "0x00B1B098",
+                "0x00B1B09C",
+                "0x00B1B0A0"
+              ],
+              "predicate": "candidate.age >= 15",
+              "person_field_offset": "0x6C"
+            },
+            {
+              "sites": [
+                "0x00B1B0B4",
+                "0x00B1B0D4",
+                "0x00B1B0D8"
+              ],
+              "predicate": "candidate.tags does not contain 14",
+              "person_field_offset": "0xC0",
+              "contains_target": "0x00D028EC"
+            },
+            {
+              "sites": [
+                "0x00B1B0EC",
+                "0x00B1B10C",
+                "0x00B1B110"
+              ],
+              "predicate": "candidate.tags does not contain 9",
+              "person_field_offset": "0xC0",
+              "contains_target": "0x00D028EC"
+            },
+            {
+              "sites": [
+                "0x00B1B118",
+                "0x00B1B11C",
+                "0x00B1B120",
+                "0x00B1B124",
+                "0x00B1B128",
+                "0x00B1B12C"
+              ],
+              "predicate": "UnityEngine.Random.value < float32(0.1)",
+              "otherwise": "branch back to the next dictionary entry at 0x00B1AF00"
+            }
+          ],
+          "first_accepted_candidate_key": {
+            "read_callsite": "0x00B1B138",
+            "store": "0x00B1B13C -> [X29 - 0xDC]",
+            "selection_rule": "The first enumerated entry that passes every preceding filter and the conditional 0.1 roll is selected; a roll >= 0.1 continues to the next entry."
+          },
+          "coverage_limit": "The predicate sequence is now pinned. The exact owner of type-info slot 0x0132ECB0 remains inferred from the matching dns field layout, and the live persons0 dictionary contents/order are not captured."
+        }
+      },
+      "candidate_relationship_context": {
+        "candidate_id": {
+          "field_offset": "0x28",
+          "read_at": "0x00B1BA68"
+        },
+        "same_father_route": {
+          "source_father_field": "0x9C",
+          "candidate_father_field": "0x9C",
+          "candidate_source_match_compare": "0x00B1BB04",
+          "mismatch_branch": "0x00B1BB08 -> 0x00B1BB28",
+          "random_callsite": "0x00B1BB10",
+          "threshold_float32": 0.800000011920929,
+          "below_threshold_branch": "0x00B1BB24 -> 0x00B1BC28"
+        },
+        "same_mother_route": {
+          "source_mother_field": "0xA0",
+          "candidate_mother_field": "0xA0",
+          "candidate_source_match_compare": "0x00B1BB90",
+          "mismatch_branch": "0x00B1BB94 -> 0x00B1BBB4",
+          "random_callsite": "0x00B1BB9C",
+          "threshold_float32": 0.800000011920929,
+          "below_threshold_branch": "0x00B1BBB0 -> 0x00B1BC28"
+        },
+        "candidate_sex_check": {
+          "candidate_get_sex_callsite": "0x00B1BC0C",
+          "source_get_sex_callsite": "0x00B1BC1C",
+          "comparison": "candidate.get_sex() == source.get_sex()",
+          "mismatch_branch": "0x00B1BC24 -> 0x00B20E68"
+        },
+        "scope_limit": "The candidate collection, ordered eligibility predicates and conditional 0.1 retry roll are pinned before the parent-match and sex checks. The static type-info slot owner and live dictionary contents/order remain inferred or unobserved; complete addday RNG order remains unresolved."
+      },
+      "candidate_sex_check": {
+        "comparison": "candidate.get_sex() == source.get_sex()",
+        "branch_site": "0x00B1BC24",
+        "mismatch_target": "0x00B20E68"
+      },
+      "preliminary_random_route": {
+        "random_callsite": "0x00B1BC34",
+        "threshold": "1/3600",
+        "branch_site": "0x00B1BC48",
+        "random_at_or_above_threshold_target": "0x00B1BC84",
+        "below_threshold_checks": [
+          "source._job == 1 branches to 0x00B1BC84",
+          "source.tags.Contains(13) branches to 0x00B1BC84",
+          "otherwise source.partner == -1 branches to 0x00B1DE94; other values fall through to 0x00B1BC84"
+        ]
+      },
+      "conditional_1_in_36000_side_route": {
+        "random_callsite": "0x00B1BC88",
+        "branch_site": "0x00B1BC9C",
+        "random_at_or_above_threshold_target": "0x00B1BD04",
+        "below_threshold_checks": [
+          "source.tags.Contains(4) branches to 0x00B1BD04",
+          "source.tags.Contains(13) branches to 0x00B1BD04",
+          "source._job == 1 branches to 0x00B1BD04",
+          "source.enemy0 != -1 branches to 0x00B1BD04",
+          "if all prior checks pass and source.partner == -1, branch to 0x00B1E838",
+          "all remaining paths reach 0x00B1BD04 and its 1/3600 gate"
+        ]
+      },
+      "partner_master_ingress": {
+        "shared_pet_gate": "0x00B1BFD4",
+        "direct_conditions": [
+          "source.partner == -1",
+          "partner.ispet == true",
+          "root.checklive0(source.partner) == false",
+          "source.friends.Contains(source.partner) == true",
+          "source.master == -1",
+          "partner.master == -1"
+        ],
+        "when_all_direct_conditions_fail": {
+          "random_callsite": "0x00B1BE84",
+          "threshold_float64": 0.3,
+          "threshold_bits": "0x3FD3333333333333",
+          "branch_site": "0x00B1BE9C",
+          "random_at_or_above_target": "0x00B1EAB0",
+          "random_below_threshold_effect": "writes relation-history entries tagged 0x68 and returns at 0x00B1BFD0 -> 0x00B0D37C",
+          "random_at_or_above_effect": "writes relation-history entries tagged 0x67 and returns at 0x00B1EBD0 -> 0x00B0D37C",
+          "either_outcome_reaches_pet_gate": false
+        }
+      },
+      "scope_limit": "The candidate dictionary/enumerator, ordered candidate filters, conditional 0.1 retry roll and immediate parent-match/sex-check context are pinned. The collection owner is an explicit inference and live dictionary contents/order are unobserved. The report also pins conditional ingress from 0x00B1BC20 through 0x00B1BE9C and both direct side-route return tails; whole-xun RNG ordering remains outside this slice."
+    },
+    "root_ctoday_call_sites": {
+      "method": "root.ctoday()",
+      "source": "root.txt (Cpp2IL arm64 disassembly and ISIL)",
+      "pet_route": {
+        "predicate": "person.ispet (+0x78) == true",
+        "branch": "0x00BCEBA4 -> 0x00BCEA74 (enumerator advance)",
+        "effect": "Runs person.addage; bypasses both person.addday sites."
+      },
+      "guest_route": {
+        "predicate": "non-pet, _guest (+0x158) == true, _live (+0x60) == true",
+        "calls": [
+          {
+            "method": "person.cday",
+            "isil_index": 1038,
+            "native_callsite": "0x00BCEBC4"
+          },
+          {
+            "method": "person.addday",
+            "isil_index": 1041,
+            "native_callsite": "0x00BCEBD0"
+          }
+        ],
+        "other_paths": "Dead guests branch to enumerator advance; after the guest addday call, an unconditional branch advances the enumerator."
+      },
+      "non_guest_route": {
+        "predicate": "non-pet, _guest == false, _fly (+0x68) == false, _live (+0x60) == true, _leave (+0x136) == false",
+        "calls": [
+          {
+            "method": "person.cday",
+            "isil_index": 1187,
+            "native_callsite": "0x00BCEDE4"
+          },
+          {
+            "method": "person.addday",
+            "isil_index": 1201,
+            "native_callsite": "0x00BCEE24"
+          }
+        ],
+        "other_paths": "Flying people, dead non-leavers, and leavers run no second addday; leavers call leaveevent then advance the enumerator."
+      },
+      "site_selection": "The guest route advances the enumerator after its call, so one person does not execute both addday sites in this method.",
+      "prototype_gate_parity": "The prototype's pet early-continue and cdayEligible predicate match these high-level callsite gates.",
+      "limit": "Static control flow only; dns.persons0 live contents/order and whole-xun RNG parity remain unresolved."
+    },
+    "entry_gates": [
+      {
+        "callsite": "0x00B1BC88",
+        "threshold_bits": "0x37E90453",
+        "threshold_float32": 2.7777778086601757e-05,
+        "threshold_fraction": "1/36000",
+        "branch_site": "0x00B1BC9C",
+        "branch_target": "0x00B1BD04",
+        "interpretation": "This is one conditional predecessor route; other direct predecessors also enter 0x00B1BD04."
+      },
+      {
+        "callsite": "0x00B1BD08",
+        "threshold_bits": "0x3991A2B4",
+        "threshold_float32": 0.00027777778450399637,
+        "threshold_fraction": "1/3600",
+        "branch_site": "0x00B1BD1C",
+        "branch_target": "0x00B1BFD4",
+        "interpretation": "A miss branches directly to the tag-4 pet gate; a hit continues through partner/master checks."
+      }
+    ],
+    "pet_gates": [
+      {
+        "entry": "0x00B1BFD4",
+        "tag4_test": "source.tags.Contains(4)",
+        "random_call": "0x00B1BFF8",
+        "threshold_registers": {
+          "tag4": "D9",
+          "otherwise": "D12"
+        },
+        "threshold_values": {
+          "tag4": "1/36000",
+          "otherwise": "1/360000"
+        },
+        "additional_conditions": [
+          "source.tags.Contains(20) or source.tags.Contains(21) diverts to 0x00B1C074",
+          "nativeFlags.Contains(0) controls fallthrough versus the alternate path"
+        ]
+      },
+      {
+        "entry": "0x00B1C074",
+        "tag4_test": "source.tags.Contains(4)",
+        "random_call": "0x00B1C098",
+        "threshold_registers": {
+          "tag4": "D10",
+          "otherwise": "D9"
+        },
+        "threshold_values": {
+          "tag4": "1/3600",
+          "otherwise": "1/36000"
+        },
+        "required_flag": "nativeFlags.Contains(0); the route removes flag 0 before person creation",
+        "creator_entry": "0x00B1C0F8"
+      }
+    ],
+    "pet_gate_direct_predecessors": [
+      "0x00B1BD1C",
+      "0x00B1BD28",
+      "0x00B1BD78",
+      "0x00B1BDA8",
+      "0x00B1BDC8",
+      "0x00B1BDD4",
+      "0x00B1BE20"
+    ],
+    "created_person": {
+      "constructor_callsite": "0x00B1C104",
+      "persons_dictionary_add_callsite": "0x00B1C1D8",
+      "fields": {
+        "fami": {
+          "callsite": "0x00B1C1E8",
+          "value": -1
+        },
+        "ispet": {
+          "store": "0x00B1C1F0",
+          "value": true
+        },
+        "age": {
+          "callsite": "0x00B1C200",
+          "value": 0
+        },
+        "master": {
+          "store": "0x00B1C208",
+          "source": "source.id"
+        }
+      },
+      "face": {
+        "type_selection": "source.get_sex() == 3 ? 4 : 3",
+        "randomface_callsite": "0x00B1CF94",
+        "randomface_table_draws": 7,
+        "randomface_fixed_range_draws": 11,
+        "known_overrides": {
+          "slot_12": 110,
+          "slot_10": 0,
+          "slot_11": 80,
+          "slot_16": 15,
+          "slot_17": 200,
+          "slot_18": 133
+        },
+        "packed_literal_pairs": {
+          "slots_10_11": {
+            "adrp_pc": "0xb1cfe4",
+            "adrp_page_from_raw_binary": "0x1a73000",
+            "load_pc": "0xb1cfe8",
+            "load_offset": "0x3c8",
+            "effective_literal_va": "0x1a733c8",
+            "destination_slots": [
+              10,
+              11
+            ],
+            "int32_values": [
+              0,
+              80
+            ]
+          },
+          "slots_16_17": {
+            "adrp_pc": "0xb1d2a4",
+            "adrp_page_from_raw_binary": "0x1a9a000",
+            "load_pc": "0xb1d2a8",
+            "load_offset": "0x560",
+            "effective_literal_va": "0x1a9a560",
+            "destination_slots": [
+              16,
+              17
+            ],
+            "int32_values": [
+              15,
+              200
+            ]
+          }
+        },
+        "beauty_callsite": "0x00B1D2E0",
+        "saveface_callsite": "0x00B1D2FC"
+      },
+      "tag_and_history_effects": {
+        "coin_callsite": "0x00B1CFF4",
+        "source_tags": [
+          20,
+          21
+        ],
+        "pet_tags": [
+          22,
+          23
+        ],
+        "post_saveface_random_range_calls": [
+          "0x00B1D37C",
+          "0x00B1D39C"
+        ],
+        "shared_return": "0x00B1D3CC -> 0x00B0D37C"
+      }
+    },
+    "verified_raw_instruction_words": {
+      "0xb0dddc": "0xb0007c68",
+      "0xb0dde0": "0xfd42910a",
+      "0xb0dde4": "0xb0007c68",
+      "0xb0dde8": "0xfd42950b",
+      "0xb0dec0": "0xb0007c68",
+      "0xb0dec4": "0xfd429909",
+      "0xb0d958": "0xb0007c68",
+      "0xb0d95c": "0x9115c108",
+      "0xb0d960": "0x10ffd0ea",
+      "0xb0d964": "0x7869790b",
+      "0xb0d968": "0x8b0b094a",
+      "0xb0d96c": "0xd61f0140",
+      "0xb138c4": "0xb0007948",
+      "0xb138c8": "0xfd44e509",
+      "0xb18440": "0x54002f80",
+      "0xb18c3c": "0xb9413a68",
+      "0xb18c54": "0x51001501",
+      "0xb18c60": "0x94009d8d",
+      "0xb18c8c": "0x52800f49",
+      "0xb18c9c": "0xb9402a68",
+      "0xb18cdc": "0x9400b172",
+      "0xb18d18": "0x52800f49",
+      "0xb18d28": "0xb9402a68",
+      "0xb18d6c": "0x94016781",
+      "0xb18d70": "0x17ffd183",
+      "0xb18df0": "0x11007901",
+      "0xb18dfc": "0x94009d26",
+      "0xb18e28": "0x52800f69",
+      "0xb18e38": "0xb9402a68",
+      "0xb18e78": "0x9400b10b",
+      "0xb18eb4": "0x52800f69",
+      "0xb18ec4": "0xb9402a68",
+      "0xb18ef0": "0xb94013e8",
+      "0xb18f08": "0x9401671a",
+      "0xb18f30": "0x94009d8f",
+      "0xb18f34": "0x17ffd112",
+      "0xb18ab0": "0xb9409508",
+      "0xb18ab4": "0x71001d1f",
+      "0xb18ab8": "0x54000be0",
+      "0xb18c38": "0x942f3704",
+      "0xb18c40": "0x528cccc9",
+      "0xb18c44": "0x72a7ecc9",
+      "0xb18c4c": "0x1e212000",
+      "0xb18c50": "0x54000d05",
+      "0xb1cfe4": "0xf0007aa8",
+      "0xb1cfe8": "0xfd41e500",
+      "0xb0cde0": "0xd0009979",
+      "0xb0cde4": "0x9132c339",
+      "0xbceba0": "0x3941e2a8",
+      "0xbceba4": "0x3707f688",
+      "0xbceba8": "0x394562a8",
+      "0xbcebac": "0x36000168",
+      "0xbcebb0": "0x394182a8",
+      "0xbcebb4": "0x7100051f",
+      "0xbcebb8": "0x54fff641",
+      "0xbcebc4": "0x97fdc92b",
+      "0xbcebd0": "0x97fcf876",
+      "0xbcebd4": "0x17ffffab",
+      "0xbcebd8": "0x3941a2a8",
+      "0xbcebdc": "0x3707f528",
+      "0xbcebe0": "0x394182a9",
+      "0xbcebe4": "0x3944daa8",
+      "0xbcebe8": "0x36000549",
+      "0xbcebec": "0x37000548",
+      "0xbcec90": "0x3607ef88",
+      "0xbcec94": "0xaa1503e0",
+      "0xbcec9c": "0x97fde0a2",
+      "0xbceca0": "0x17ffff78",
+      "0xbcede4": "0x97fdc8a3",
+      "0xbcee24": "0x97fcf7e1",
+      "0xbcee28": "0x17ffff16",
+      "0xb1bc20": "0x6b00029f",
+      "0xb1bc24": "0x54029221",
+      "0xb1aea0": "0xf9405c08",
+      "0xb1aea4": "0xf9401d00",
+      "0xb1aebc": "0x94069a1a",
+      "0xb1ae84": "0x12800008",
+      "0xb1ae88": "0xb81243a8",
+      "0xb1af08": "0x9406edaa",
+      "0xb1af30": "0xb9409014",
+      "0xb1af4c": "0x9400469f",
+      "0xb1af5c": "0xf9401914",
+      "0xb1b034": "0xb940a408",
+      "0xb1b038": "0x3100051f",
+      "0xb1b010": "0x110006a8",
+      "0xb1b014": "0x71000d1f",
+      "0xb1b01c": "0x7100091f",
+      "0xb1b050": "0xf940a008",
+      "0xb1b058": "0xb9401908",
+      "0xb1b09c": "0x71003d1f",
+      "0xb1b0c8": "0x528001c8",
+      "0xb1b100": "0x52800128",
+      "0xb1b118": "0x942f2dcc",
+      "0xb1b11c": "0x529999a8",
+      "0xb1b120": "0x72a7b988",
+      "0xb1b124": "0x1e270101",
+      "0xb1b128": "0x1e212000",
+      "0xb1bc34": "0x942f2b05",
+      "0xb1bc38": "0x52945688",
+      "0xb1bc3c": "0x72a73228",
+      "0xb1bc48": "0x540001e5",
+      "0xb1bc50": "0x7100051f",
+      "0xb1bc54": "0x54000180",
+      "0xb1bc74": "0x37000080",
+      "0xb1bc80": "0x540110a0",
+      "0xb1bc84": "0xd2800000",
+      "0xb1bc88": "0x942f2af0",
+      "0xb1bc8c": "0x52808a68",
+      "0xb1bc90": "0x72a6fd28",
+      "0xb1bc9c": "0x54000345",
+      "0xb1bcbc": "0x37000240",
+      "0xb1bcdc": "0x37000140",
+      "0xb1bce8": "0x540000e0",
+      "0xb1bcf4": "0x54000081",
+      "0xb1bd00": "0x540159c0",
+      "0xb1bd28": "0x54001560",
+      "0xb1bd78": "0x370012e8",
+      "0xb1bda4": "0x9402fa13",
+      "0xb1bda8": "0x36001160",
+      "0xb1bdc4": "0x94079aca",
+      "0xb1bdc8": "0x37001060",
+      "0xb1bdd4": "0x54001000",
+      "0xb1be20": "0x54000da0",
+      "0xb1be84": "0x942f2a71",
+      "0xb1be8c": "0xb200e7e8",
+      "0xb1be90": "0xf2e7fa68",
+      "0xb1be94": "0x9e670101",
+      "0xb1be9c": "0x540160a5",
+      "0xb1bed8": "0x52800d09",
+      "0xb1bfd0": "0x17ffc4eb",
+      "0xb1ead8": "0x52800ce9",
+      "0xb1ebd0": "0x17ffb9eb",
+      "0xb1bd04": "0xd2800000",
+      "0xb1bd0c": "0x52945688",
+      "0xb1bd10": "0x72a73228",
+      "0xb1bd1c": "0x540015c5",
+      "0xb1bfd4": "0xf9406260",
+      "0xb1bff8": "0x942f2a14",
+      "0xb1c014": "0x5400030d",
+      "0xb1c074": "0xf9406260",
+      "0xb1c098": "0x942f29ec",
+      "0xb1c0ac": "0x54000c4d",
+      "0xb1c0c8": "0x36000b60",
+      "0xb1c0e8": "0x9407a098",
+      "0xb1c104": "0x9400c251",
+      "0xb1c1d8": "0x9406909b",
+      "0xb1c1e8": "0x94008c8f",
+      "0xb1c1f0": "0x3901e288",
+      "0xb1c200": "0x94008c61",
+      "0xb1c208": "0xb9009a88",
+      "0xb1c21c": "0x94008b43",
+      "0xb1cf94": "0x94003ae6",
+      "0xb1cfdc": "0x52800dc8",
+      "0xb1cfe0": "0xb90052a8",
+      "0xb1cfec": "0xfd0026a0",
+      "0xb1cff4": "0x942f2615",
+      "0xb1d010": "0x94008909",
+      "0xb1d12c": "0x940088c2",
+      "0xb1d168": "0x940088b3",
+      "0xb1d284": "0x9400886c",
+      "0xb1d2ac": "0x528010a8",
+      "0xb1d2b0": "0xb9006aa8",
+      "0xb1d2b4": "0xfd0032a0",
+      "0xb1d2e0": "0x9400e416",
+      "0xb1d2fc": "0x9401127e",
+      "0xb1d2a4": "0xb0007be8",
+      "0xb1d2a8": "0xfd42b100",
+      "0xb1d37c": "0x942f2501",
+      "0xb1d39c": "0x942f24f9",
+      "0xb1d3cc": "0x17ffbfec",
+      "0xb1ba68": "0xb9402a88",
+      "0xb1baa8": "0xb9409e68",
+      "0xb1bafc": "0xb9409d08",
+      "0xb1bb04": "0x6b09011f",
+      "0xb1bb08": "0x54000101",
+      "0xb1bb10": "0x942f2b4e",
+      "0xb1bb20": "0x1e212000",
+      "0xb1bb24": "0x54000824",
+      "0xb1bb34": "0xb940a268",
+      "0xb1bb88": "0xb940a108",
+      "0xb1bb90": "0x6b09011f",
+      "0xb1bb94": "0x54000101",
+      "0xb1bb9c": "0x942f2b2b",
+      "0xb1bbac": "0x1e212000",
+      "0xb1bbb0": "0x540003c4",
+      "0xb1bc0c": "0x94008cc7",
+      "0xb1bc1c": "0x94008cc3"
+    },
+    "verified_direct_call_targets": {
+      "0xbcebc4": "0xb41070",
+      "0xbcebd0": "0xb0cda8",
+      "0xbcec9c": "0xb46f24",
+      "0xbcede4": "0xb41070",
+      "0xbcee24": "0xb0cda8",
+      "0xb1aebc": "0xcc1724",
+      "0xb1af08": "0xcd65b0",
+      "0xb1af4c": "0xb2c9c8",
+      "0xb1af84": "0xcc027c",
+      "0xb1afb4": "0xb727b0",
+      "0xb1b008": "0xd028ec",
+      "0xb1b06c": "0xb3ef28",
+      "0xb1b07c": "0xb3ef28",
+      "0xb1b0d4": "0xd028ec",
+      "0xb1b10c": "0xd028ec",
+      "0xb1b118": "0x16e6848",
+      "0xb1bb10": "0x16e6848",
+      "0xb1bb9c": "0x16e6848",
+      "0xb1bc0c": "0xb3ef28",
+      "0xb1bc1c": "0xb3ef28",
+      "0xb1bc34": "0x16e6848",
+      "0xb1bc88": "0x16e6848",
+      "0xb1bda4": "0xbda5f0",
+      "0xb1bdc4": "0xd028ec",
+      "0xb1be84": "0x16e6848",
+      "0xb1bd08": "0x16e6848",
+      "0xb1bff8": "0x16e6848",
+      "0xb1c098": "0x16e6848",
+      "0xb1c0e8": "0xd04348",
+      "0xb1c104": "0xb4ca48",
+      "0xb1c1d8": "0xcc0444",
+      "0xb1c1e8": "0xb3f424",
+      "0xb1c200": "0xb3f384",
+      "0xb1c21c": "0xb3ef28",
+      "0xb1cf94": "0xb2bb2c",
+      "0xb1cff4": "0x16e6848",
+      "0xb1d010": "0xb3f434",
+      "0xb1d12c": "0xb3f434",
+      "0xb1d168": "0xb3f434",
+      "0xb1d284": "0xb3f434",
+      "0xb1d2e0": "0xb56338",
+      "0xb1d2fc": "0xb61cf4",
+      "0xb1d37c": "0x16e6780",
+      "0xb1d39c": "0x16e6780",
+      "0xb19934": "0xb40294",
+      "0xb199b0": "0xb452a4",
+      "0xb19a40": "0xb72b70",
+      "0xb18c60": "0xb40294",
+      "0xb18cdc": "0xb452a4",
+      "0xb18d6c": "0xb72b70",
+      "0xb18dfc": "0xb40294",
+      "0xb18e78": "0xb452a4",
+      "0xb18f08": "0xb72b70",
+      "0xb18f30": "0xb4056c",
+      "0xb18d7c": "0xb409b0"
+    },
+    "verified_direct_branch_targets": {
+      "0xbceba4": "0xbcea74",
+      "0xbcebac": "0xbcebd8",
+      "0xbcebb8": "0xbcea80",
+      "0xbcebd4": "0xbcea80",
+      "0xbcebdc": "0xbcea80",
+      "0xbcebe8": "0xbcec90",
+      "0xbcebec": "0xbcec94",
+      "0xbcec90": "0xbcea80",
+      "0xbceca0": "0xbcea80",
+      "0xbcee28": "0xbcea80",
+      "0xb1afd8": "0xb1af00",
+      "0xb1b018": "0xb1af00",
+      "0xb1b020": "0xb1af00",
+      "0xb1b03c": "0xb1af00",
+      "0xb1b084": "0xb1af00",
+      "0xb1b0a0": "0xb1af00",
+      "0xb1b12c": "0xb1af00",
+      "0xb1bb08": "0xb1bb28",
+      "0xb1bb24": "0xb1bc28",
+      "0xb1bb94": "0xb1bbb4",
+      "0xb1bbb0": "0xb1bc28",
+      "0xb1bc48": "0xb1bc84",
+      "0xb1bd28": "0xb1bfd4",
+      "0xb1bdd4": "0xb1bfd4",
+      "0xb1be20": "0xb1bfd4",
+      "0xb1be9c": "0xb1eab0",
+      "0xb1bc9c": "0xb1bd04",
+      "0xb1bd1c": "0xb1bfd4",
+      "0xb1c014": "0xb1c074",
+      "0xb1c0ac": "0xb1c234",
+      "0xb1af0c": "0xb1b140",
+      "0xb1afb8": "0xb1af00",
+      "0xb1b00c": "0xb1af00",
+      "0xb1b05c": "0xb1af00",
+      "0xb1b0d8": "0xb1af00",
+      "0xb1b110": "0xb1af00",
+      "0xb1bc74": "0xb1bc84",
+      "0xb1bd78": "0xb1bfd4",
+      "0xb1bda8": "0xb1bfd4",
+      "0xb1bdc8": "0xb1bfd4",
+      "0xb1bcbc": "0xb1bd04",
+      "0xb1bcdc": "0xb1bd04",
+      "0xb1c0c8": "0xb1c234",
+      "0xb1840c": "0xb18d74",
+      "0xb18420": "0xb18444",
+      "0xb18440": "0xb18a30",
+      "0xb18434": "0xb18444",
+      "0xb18a4c": "0xb18444",
+      "0xb18ab8": "0xb18c34",
+      "0xb18c50": "0xb18df0",
+      "0xb1847c": "0xb184cc",
+      "0xb18488": "0xb184cc",
+      "0xb184bc": "0xb184cc",
+      "0xb184c8": "0xb19110",
+      "0xb18550": "0xb1bc30",
+      "0xb1855c": "0xb1bc30",
+      "0xb18588": "0xb1bc30",
+      "0xb185a4": "0xb1bc30",
+      "0xb18d84": "0xb18410",
+      "0xb18da4": "0xb18410",
+      "0xb184a8": "0xb184cc",
+      "0xb1857c": "0xb1bc30",
+      "0xb18dd8": "0xb19924",
+      "0xb1bfd0": "0xb0d37c",
+      "0xb1ebd0": "0xb0d37c",
+      "0xb19a44": "0xb0d37c",
+      "0xb18d70": "0xb0d37c",
+      "0xb18f34": "0xb0d37c"
+    },
+    "threshold_evidence": {
+      "report": "research/evidence/native-event81-113-prompt-analysis.json",
+      "report_sha256": "4480bf9da17370fb30a64eeab409e3ec98b5f04a71a6d2589d59e0a70b67c1de",
+      "decoded_literals": {
+        "D9": 2.777777777777778e-05,
+        "D10": 0.0002777777777777778,
+        "D12": 2.777777777777778e-06
+      },
+      "candidate_retry_float32_0_1": 0.10000000149011612
+    }
+  },
+  "coverage": {
+    "static_route": "HASH_PINNED_INSTRUCTIONS_AND_SELECTED_RAW_ARM64_WORDS",
+    "root_ctoday_callsite_gates": "EXACT_STATIC_ARM64_BRANCH_AND_CALLSITE_MAP",
+    "prototype_scheduled": true,
+    "prototype_schedule_scope": "PARTIAL: same-sex partner route, rare partner relationship-break branch, no-partner events 121/122/123, D10 entry, tag-10 divisor, and three shared gates are wired through pet creation. The tag-13 D9 reaching definition and other alternate side-route effects remain explicit unknowns; full xun RNG and controlled original-app comparison remain unresolved.",
+    "pet_name_generator": "Integrated into the scheduled pet creator; source key values and bounded namef draws remain hash-pinned.",
+    "original_app_controlled_pet_creation": false
+  },
+  "prototype_model": {
+    "status": "PARTIALLY_SCHEDULED_AND_TESTED",
+    "file": "src/game.mjs",
+    "call_order": [
+      "event-81 handling",
+      "native pet route and creator",
+      "adday guest creator"
+    ],
+    "success_return": "A created pet is committed to the xun-local roster and skips the later guest creator, matching 0x00B1D3CC -> 0x00B0D37C.",
+    "modeled_gates": [
+      "same-sex source/partner check",
+      "1/3600, 1/36000 and 1/3600 pre-gates",
+      "no-partner event-121 precheck, 1/3600 entry gate, tag-13 D9 stop, tag-10 divisor gate, and shared 1/3600, 1/36000 and 1/3600 gates",
+      "known no-partner pet-gate miss continues to the guest route; resolved pet-gate success creates a pet and returns before the guest call",
+      "rare non-pet partner path: checklive0, source-friend and both-master gates; reciprocal defriends/departner effects; 0.3 event 103/104 split and early return",
+      "tag-4-dependent first and second pet gates",
+      "nativeFlags flag-0 check and removal"
+    ],
+    "modeled_creation": [
+      "person constructor, first-free ID, fami=-1, ispet=true, age=0 and master=source.id",
+      "22-slot face, coin-selected slot 3, source/pet tags, pet13/pet14 and two soulname draws",
+      "the rare non-pet partner route's known checklive0/friend/master checks, relationship mutations, event-103/104 split and early return",
+      "events 107/108/109 are recorded with related IDs, but native payload/timestamp parity remains unverified"
+    ],
+    "verification": {
+      "latest_no_partner_and_pet_creation_tests": "PASS 23/23; node --test test/native-adday-pet-creation.test.mjs test/native-adday-no-partner-event121.test.mjs",
+      "latest_full_suite": "PASS 797/797; npm test"
+    },
+    "unresolved": [
+      "effective tag-13 D9 reaching definition at 0x00B18474 and alternate no-partner side-route outputs",
+      "native personal-history timestamp/formatter parity for events 103/104/107/108/109",
+      "whole-xun Unity RNG, live dictionary state and controlled original-app output"
+    ]
+  },
+  "supplemental_hash_pinned_findings": {
+    "source_pet_link_and_coin_branches": "Read directly from the existing hash-pinned Cpp2IL ISIL files; source hashes above were rechecked against disk during this continuation.",
+    "prototype_model": "The game model names person._pet as nativePetId, imports/exports the scalar field, and uses it for the event-113 linked-pet lookup. The 0x00B1C19C creator call itself remains unscheduled.",
+    "pet_name_field_generation": {
+      "source_hashes": {
+        "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+        "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+        "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "MetadataUsage.cs": "2cdda0f9562ed8262b85b4f9d85e3e9800d4af6edf8270a721c611fc358d240d",
+        "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+      },
+      "finding": "Exact static name fields are resolved from raw ARM64 address arithmetic and version-31 metadata-usage entries. person.namel uses \"pet1\" plus selected type (type 3 -> pet13 -> 鳳君; type 4 -> pet14 -> 鳳女). After saveface, person.namef loads \"soulname\", splits on comma into 93 entries, makes two independent bounded draws, concatenates them, and stores the result.",
+      "scope": "Exact name keys, localized namel values, pool, separator, and local draw order only; pet creator remains unscheduled and whole-xun Unity RNG ordering remains unresolved.",
+      "prototype_helper": {
+        "source": "src/native-person-names.mjs",
+        "source_sha256": "c0274f918a5d627c773bd078e5dfe1d70d1abc1974f0a13e3ad3f7719c792947",
+        "test": "test/native-adday-pet-name.test.mjs",
+        "test_sha256": "6cf9da7d9912e89fe5d11f7aba04441f9c013fc5d305bf46db9a2c7270212080",
+        "latest_focused_test": "3 passed, 0 failed"
+      }
+    },
+    "root_ctoday_person_addday_call_context": {
+      "source": "root.txt",
+      "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "method": "root.ctoday()",
+      "person_addday_isil_call_indices": [
+        1041,
+        1201
+      ],
+      "adjacent_observed_calls": "The first call follows person.cday at ISIL index 1038; the second follows person.cday at index 1187 and person counter updates.",
+      "limit": "These are two call sites with branch-dependent reachability; this does not establish that both execute for every person or provide the full-xun RNG schedule. The pet creator is still not wired.",
+      "callsite_predicates": {
+        "method": "root.ctoday()",
+        "source": "root.txt (Cpp2IL arm64 disassembly + ISIL)",
+        "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "pet_route": {
+          "native_test": "0x00BCEBA0 reads person.ispet (+0x78); TBNZ at 0x00BCEBA4 branches to enumerator advance 0x00BCEA74.",
+          "effect": "Calls person.addage; bypasses both person.addday sites."
+        },
+        "guest_route": {
+          "predicate": "non-pet, _guest (+0x158) true, _live (+0x60) == true",
+          "calls": [
+            {
+              "method": "person.cday",
+              "isil_index": 1038,
+              "native_callsite": "0x00BCEBC4",
+              "target": "0x00B41070"
+            },
+            {
+              "method": "person.addday",
+              "isil_index": 1041,
+              "native_callsite": "0x00BCEBD0",
+              "target": "0x00B0CDA8"
+            }
+          ],
+          "other_paths": "Dead guests branch to enumerator advance; after a live guest addday call, unconditional branch 0x00BCEBD4 -> 0x00BCEA80 advances the enumerator."
+        },
+        "non_guest_route": {
+          "predicate": "non-pet, _guest false, _fly (+0x68) false, _live (+0x60) true, _leave (+0x136) false",
+          "calls": [
+            {
+              "method": "person.cday",
+              "isil_index": 1187,
+              "native_callsite": "0x00BCEDE4",
+              "target": "0x00B41070"
+            },
+            {
+              "method": "person.addday",
+              "isil_index": 1201,
+              "native_callsite": "0x00BCEE24",
+              "target": "0x00B0CDA8"
+            }
+          ],
+          "other_paths": "Flying people advance immediately. Dead non-leavers advance; live or dead leavers call leaveevent at 0x00BCEC9C and then advance. Only the live, non-leaving continuation reaches the second cday/addday pair; addday then branches 0x00BCEE28 -> 0x00BCEA80."
+        },
+        "site_selection": "The guest route advances the enumerator after its call, so one person cannot execute both addday sites during root.ctoday.",
+        "prototype_gate_parity": {
+          "source": "src/game.mjs",
+          "expression": "alive && (guest || (!fly && !leave)); pet early-continue",
+          "assessment": "Matches the high-level root.ctoday cday/addday gates."
+        },
+        "limit": "Static control flow only. Native dns.persons0 live contents/order, all RNG interactions, and original-app observations remain unresolved."
+      }
+    },
+    "native_adday_scheduler_order": {
+      "status": "HASH_PINNED_SELECTED_GATE_CONTINUATIONS; PROTOTYPE_PARTIALLY_SCHEDULED; UPSTREAM_AND_ALTERNATE_ROUTE_COVERAGE_PARTIAL",
+      "method": "person.addday()",
+      "sites": {
+        "event81_producer_callsite": "0x00B18938",
+        "pet_candidate_enumerator_callsite": "0x00B1AEBC",
+        "pet_creator_entry": "0x00B1C0F8",
+        "pet_creator_success_return": "0x00B1D3CC -> 0x00B0D37C",
+        "adday_guest_creator_callsite": "0x00B20144",
+        "partner_breakthrough_path_entry": "0x00B216C0"
+      },
+      "interpretation": "The pet creation instructions lie in the same addday body between event-81 and guest call-site addresses. Selected CFG checks show the post-event81 continuation can reach pet gates and guest; the pet-success route returns before guest. At the second pet gate, a miss or missing flag 0 reaches 0x00B1C234, which can reach guest. A separate hit path without tags 20/21 and without flag 0 writes event 107 and returns. The B1AEBC candidate enumerator did not directly reach pet gates in its selected CFG walk, so its relationship remains unproved.",
+      "prototype_gap": {
+        "file": "src/game.mjs",
+        "event81_handling_lines": "12173-12208",
+        "pet_creator": "createNativeAddayPet after event-81 handling",
+        "guest_creator": "createNativeAddayGuest after the pet route",
+        "observation": "The same-sex partner route and pet creator are wired. No-partner events 121/122/123 are modeled as early returns; when they miss, the D10 entry gate, unresolved tag-13/D9 reaching definition, tag-10 divisor gate, and three shared gates feed the same tag-4 pet creator. Other alternate side-route effects and whole-xun RNG order remain partial."
+      },
+      "limitations": [
+        "The branch/fallthrough walk is a selected static CFG check, not a full semantic proof of every route, indirect edge, or callee effect.",
+        "The dns.persons0 collection identity is inferred from matching dns static-field layout; live dictionary slot order and contents are not independently observed.",
+        "The exact continuation taken by every pet-gate miss/early-return path remains unresolved.",
+        "Whole-xun Unity RNG ordering, controlled original-app pet creation, and exact name-key literals remain unresolved."
+      ],
+      "implementation_gate": "Core partner and no-partner pet-creation gates are integrated through the shared creator. The tag-13 route stops with an explicit unknown because different D9 loads exist and the reaching definition is not resolved; other alternate no-partner side routes also remain explicit stops.",
+      "control_flow_followup": {
+        "post_event81_continuation": "0x00B1893C",
+        "reachable_from_post_event81_continuation": [
+          "pet gates at 0x00B1BC88/0x00B1BD08/0x00B1BFD4/0x00B1C074",
+          "pet creator at 0x00B1C104",
+          "adday guest creator at 0x00B20144"
+        ],
+        "pet_creator_to_guest": "A direct branch/fallthrough walk starting at 0x00B1C104 did not reach 0x00B20144; the captured success tail branches from 0x00B1D3CC to shared addday return 0x00B0D37C.",
+        "candidate_enumerator_to_pet_gate": "A direct branch/fallthrough walk starting at 0x00B1AEBC did not reach the pet gates; its captured route ends at 0x00B1B39C -> 0x00B0D37C.",
+        "scope": "Static site and selected CFG reachability only. This does not establish that all pet-gate misses continue to the guest creator, nor that the candidate enumerator is an input to the pet creator.",
+        "pet_gate_miss_paths": "The 1/36000 side-gate miss continues to the 1/3600 gate; the latter miss reaches the first pet gate. At the second pet gate, a probability miss or absent flag 0 reaches 0x00B1C234, whose direct CFG path reaches the adday guest creator. A first-pet-gate hit without tags 20/21 and without flag 0 takes the history-107 early-return route. A successful creator takes the shared addday return and skips the guest creator."
+      },
+      "gate_continuations": {
+        "first_side_gate": {
+          "random_call": "0x00B1BC88",
+          "threshold": "1/36000",
+          "miss_branch": "0x00B1BC9C -> 0x00B1BD04",
+          "next_gate": "0x00B1BD08"
+        },
+        "second_side_gate": {
+          "random_call": "0x00B1BD08",
+          "threshold": "1/3600",
+          "miss_branch": "0x00B1BD1C -> 0x00B1BFD4",
+          "next_gate": "first_pet_gate"
+        },
+        "first_pet_gate": {
+          "entry": "0x00B1BFD4",
+          "tag4_thresholds": {
+            "tag4": "1/36000",
+            "without_tag4": "1/360000"
+          },
+          "miss_branch": "0x00B1C014 -> 0x00B1C074",
+          "hit_with_tag20_or_21": "branches to 0x00B1C074",
+          "hit_without_tag20_or_21_and_without_native_flag_0": {
+            "branch": "0x00B1C070 -> 0x00B1DDE4",
+            "alternate_effect": "writes history code 0x6B (107) and returns via 0x00B1DE90 -> 0x00B0D37C"
+          }
+        },
+        "second_pet_gate": {
+          "entry": "0x00B1C074",
+          "tag4_thresholds": {
+            "tag4": "1/3600",
+            "without_tag4": "1/36000"
+          },
+          "miss_branch": "0x00B1C0AC -> 0x00B1C234",
+          "missing_native_flag_0_branch": "0x00B1C0C8 -> 0x00B1C234",
+          "hit_with_native_flag_0": "removes flag 0, then enters creator at 0x00B1C0F8"
+        },
+        "continuation_checks": {
+          "0x00B1C234": "Direct CFG walk reaches guest creator at 0x00B20144 and does not reach the pet creator.",
+          "0x00B1DDE4": "Alternate history-107 route returns through 0x00B0D37C before guest creation.",
+          "0x00B1C104": "Pet creator success reaches 0x00B1D3CC -> 0x00B0D37C and does not reach guest creator."
+        },
+        "scope": "These are selected gate paths and direct CFG reachability outcomes. Other upstream entry branches and every alternate condition are not claimed as fully modeled."
+      },
+      "prototype_integration": {
+        "status": "PARTIAL",
+        "modeled_entry": "same-sex source/partner route with verified 1/3600, 1/36000, 1/3600 pre-gates",
+        "modeled_pet_gates": "tag-4-dependent 1/36000 or 1/360000, then 1/3600 or 1/36000; flag 0 is required and removed before creation",
+        "success_return": "0x00B1D3CC -> 0x00B0D37C skips guest creator 0x00B20144",
+        "verification": "Focused pet/name/face tests and the selected native-save, game and UI test files passed; see native_adday_pet_generation_route_refinement for the exact commands.",
+        "unresolved": [
+          "effective no-partner D9 reaching definition, alternate side-route effects, and whole-xun draw chronology",
+          "personal-history timestamp/formatter parity for events 103/104/107/108/109",
+          "whole-xun RNG and controlled original-app creation output"
+        ]
+      }
+    },
+    "raw_arm64_metadata_usage_resolution": {
+      "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "global_metadata_version": 31,
+      "address_correction": "ISIL rendered ADRP targets as 0x001351F78/0x001352F28/0x00133C5F0; raw ARM64 ADRP+ADD words resolve the relevant globals to 0x001E6EF78/0x001E6FF28/0x001E595F0. The corrected targets fall in the mapped data segment.",
+      "metadata_usage_decode_rule": "type = (raw & 0xE0000000) >> 29; for metadata version >= 27, string literal index = (raw & 0x1FFFFFFF) >> 1, cross-checked against the pinned LibCpp2IL MetadataUsage implementation.",
+      "globals": {
+        "pet_namel_prefix": {
+          "address": "0x001E6EF78",
+          "raw_usage": "0xA0005B3B",
+          "literal_index": 11677,
+          "literal": "pet1"
+        },
+        "pet_namef_key": {
+          "address": "0x001E6FF28",
+          "raw_usage": "0xA0005F27",
+          "literal_index": 12179,
+          "literal": "soulname"
+        },
+        "pet_namef_separator": {
+          "address": "0x001E595F0",
+          "raw_usage": "0xA00004D1",
+          "literal_index": 616,
+          "literal": ","
+        },
+        "dns_type_info_slot": {
+          "address": "0x001E3ACB0",
+          "raw_usage": "0x20008B6D",
+          "metadata_version": 31,
+          "usage_type": "TypeInfo",
+          "usage_type_value": 1,
+          "encoded_index": "0x8B6D",
+          "decoded_index": "0x45B6",
+          "managed_type_name": "UNRESOLVED",
+          "metadata_table_limit": {
+            "metadata_type_definition_count": 8146,
+            "decoded_usage_index_decimal": 17846,
+            "direct_type_definition_index": "NO: decoded index 0x45B6 exceeds the metadata type-definition row count.",
+            "managed_type_name": "UNRESOLVED; native registration link unavailable because this Mach-O uses chained fixups unsupported by the metadata-linking provider."
+          }
+        }
+      },
+      "raw_instruction_words": {
+        "0x00B1D234": "0xB0009A88",
+        "0x00B1D238": "0x913DE108",
+        "0x00B1D310": "0xD0009A88",
+        "0x00B1D314": "0x913CA108",
+        "0x00B1D34C": "0x900099E8",
+        "0x00B1D350": "0x9117C108"
+      },
+      "resource": {
+        "path": "research/private/samples/resources.assets-40-af.json",
+        "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+        "soulname_entries": 93,
+        "soulname_value_sha256": "75dcbf83da5cc7f268c373753fedb6173bed8687b0084c936c4b6a7a1cc7b25d"
+      },
+      "isil_adrp_operand_profile": {
+        "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "dump_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+        "raw_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "checked_ADRP_rows": 1188,
+        "rows_where_actual_page_equals_displayed_operand_plus_instruction_page": 1188,
+        "relation": "raw ADRP page = displayed operand + (instruction VA & ~0xFFF)",
+        "sample": {
+          "pc": "0x00B1D310",
+          "displayed_operand": "0x001352000",
+          "raw_page": "0x001E6F000",
+          "following_add_imm": "0xF28",
+          "resolved_global": "0x001E6FF28"
+        },
+        "scope_note": "Empirical normalization profile for this pinned person.txt dump and UnityFramework build. Analysis helpers that compute ADRP from raw words remain authoritative; do not treat the displayed ADRP operand as an absolute target."
+      },
+      "metadata_usage_type_enum_source_sha256": "b827d28241c7e7cfef90347794ac40746d069c69648e9e51bbac540a4f427f77",
+      "analysis_script": {
+        "path": "scripts/analyze_native_adday_pet_generation.py",
+        "sha256": "4f10ab24a098e80eeb1ef69c3cefa2027c760a852a27ce8da7a9a6ed781ad2ba",
+        "reproducible_check": "raw ADRP+ADD slot, metadata TypeInfo usage, root.ctoday raw words, branches, and call targets"
+      },
+      "root_ctoday_call_context": {
+        "source": "root.txt",
+        "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "method": "root.ctoday()",
+        "pet_routing": "ISIL index 1024 reads person.ispet (+0x78); true reaches person.addage at 933 and advances the dictionary enumerator, bypassing both person.addday callsites.",
+        "first_addday_call": {
+          "isil_index": 1041,
+          "condition": "non-null non-pet person and _guest == true at index 1029 (+0x158)",
+          "preceded_by": "person.cday at index 1038"
+        },
+        "second_addday_call": {
+          "isil_index": 1201,
+          "condition": "branch-dependent continuation after fly/live/leave/event/stat processing",
+          "preceded_by": "person.cday at index 1187"
+        },
+        "limit": "Static Cpp2IL control flow establishes two callsites and their visible gates; it does not prove both execute for every person or resolve whole-xun RNG order."
+      }
+    },
+    "root_ctoday_call_context": {
+      "method": "root.ctoday()",
+      "source": "root.txt (Cpp2IL arm64 disassembly + ISIL)",
+      "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "pet_route": {
+        "native_test": "0x00BCEBA0 reads person.ispet (+0x78); TBNZ at 0x00BCEBA4 branches to enumerator advance 0x00BCEA74.",
+        "effect": "Calls person.addage; bypasses both person.addday sites."
+      },
+      "guest_route": {
+        "predicate": "non-pet, _guest (+0x158) true, _live (+0x60) == true",
+        "calls": [
+          {
+            "method": "person.cday",
+            "isil_index": 1038,
+            "native_callsite": "0x00BCEBC4",
+            "target": "0x00B41070"
+          },
+          {
+            "method": "person.addday",
+            "isil_index": 1041,
+            "native_callsite": "0x00BCEBD0",
+            "target": "0x00B0CDA8"
+          }
+        ],
+        "other_paths": "Dead guests branch to enumerator advance; after a live guest addday call, unconditional branch 0x00BCEBD4 -> 0x00BCEA80 advances the enumerator."
+      },
+      "non_guest_route": {
+        "predicate": "non-pet, _guest false, _fly (+0x68) false, _live (+0x60) true, _leave (+0x136) false",
+        "calls": [
+          {
+            "method": "person.cday",
+            "isil_index": 1187,
+            "native_callsite": "0x00BCEDE4",
+            "target": "0x00B41070"
+          },
+          {
+            "method": "person.addday",
+            "isil_index": 1201,
+            "native_callsite": "0x00BCEE24",
+            "target": "0x00B0CDA8"
+          }
+        ],
+        "other_paths": "Flying people advance immediately. Dead non-leavers advance; live or dead leavers call leaveevent at 0x00BCEC9C and then advance. Only the live, non-leaving continuation reaches the second cday/addday pair; addday then branches 0x00BCEE28 -> 0x00BCEA80."
+      },
+      "site_selection": "The guest route advances the enumerator after its call, so one person cannot execute both addday sites during root.ctoday.",
+      "prototype_gate_parity": {
+        "source": "src/game.mjs",
+        "expression": "alive && (guest || (!fly && !leave)); pet early-continue",
+        "assessment": "Matches the high-level root.ctoday cday/addday gates."
+      },
+      "limit": "Static control flow only. Native dns.persons0 live contents/order, all RNG interactions, and original-app observations remain unresolved."
+    }
+  },
+  "unresolved": [
+    "Exact static type-info owner for the inferred dns.persons0 collection and its live dictionary contents/order; whole-xun Unity RNG ordering across unrelated branches.",
+    "No-partner route is partially mapped: the effective D9 reaching definition and alternate side-route effects remain unresolved; other event-history timing/formatters and creator side effects also remain incomplete.",
+    "Controlled original-app pet-creation output and visual comparison."
+  ]
+}

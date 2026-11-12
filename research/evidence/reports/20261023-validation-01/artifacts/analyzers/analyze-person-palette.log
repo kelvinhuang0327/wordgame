@@ -1,0 +1,12 @@
+
+> sect-recreation-research@0.1.0 analyze:person-palette
+> python3 scripts/analyze_native_person_palette.py
+
+{
+  "status": "PASS_STATIC_PERSON_COLOR_TABLES_AND_PALETTES",
+  "bodycolor_rows": 8,
+  "eyecolor_rows": 9,
+  "body_palette_rows": 8,
+  "eye_palette_rows": 9,
+  "evidence": "research/evidence/native-person-palette-analysis.json"
+}

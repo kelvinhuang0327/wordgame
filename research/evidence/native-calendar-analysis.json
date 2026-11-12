@@ -1,0 +1,446 @@
+{
+  "status": "STATIC_CALENDAR_AND_FIRST_EVENT_YEAR_CACHE_CONFIRMED_RUNTIME_ENTRY_UNVERIFIED",
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "sources": [
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": "Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "authority": "derived-static-dump"
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "authority": "shipped-localization-extraction"
+    },
+    {
+      "path": "research/evidence/native-time-initial-state-analysis.json",
+      "sha256": "98bafc2f61896136c2830763c76a9b86885025e8124480019935f4e6db00b21c",
+      "authority": "hash-pinned-startup-path-analysis"
+    },
+    {
+      "path": "research/evidence/native-time-loop-analysis.json",
+      "sha256": "115f8c177f0d551d1021ca3491ef11ca547e13ab8d7c48610491739a10b58298",
+      "authority": "hash-pinned-main-loop-call-order-analysis"
+    }
+  ],
+  "native_date_mapping": {
+    "state_dictionary_field_offset": "0xA8",
+    "counter": {
+      "key": "time",
+      "global_va": "0x1e70d58",
+      "advance": "root.addday increments the integer value by exactly one per call",
+      "method_va": "0x00BD0954",
+      "increment_sequence": [
+        "get_Item(time)",
+        "old_value + 1",
+        "set_Item(time, new_value)"
+      ],
+      "evidence_instruction_addresses": [
+        "0x00BD0A70",
+        "0x00BD0A74",
+        "0x00BD0A84",
+        "0x00BD0A8C",
+        "0x00BD0A98"
+      ]
+    },
+    "display_formatter": {
+      "method": "root.redate",
+      "method_va": "0x00B65F6C",
+      "reads_counter_key": "time",
+      "writes_derived_year_key": "year",
+      "fresh_game_time_value": 0
+    },
+    "year": {
+      "native_key": "year",
+      "formula": "floor(time / 36) + 1",
+      "xuns_per_year": 36,
+      "evidence_instruction_addresses": [
+        "0x00B66090",
+        "0x00B66094",
+        "0x00B66098",
+        "0x00B660A0",
+        "0x00B660A4",
+        "0x00B660AC"
+      ]
+    },
+    "month": {
+      "formula": "floor((time mod 36) / 3) + 1",
+      "xuns_per_month": 3,
+      "months_per_year": 12,
+      "evidence_instruction_addresses": [
+        "0x00B66114",
+        "0x00B66118",
+        "0x00B6611C",
+        "0x00B66120",
+        "0x00B66128",
+        "0x00B6612C",
+        "0x00B66130"
+      ]
+    },
+    "xun": {
+      "formula": "(time mod 36) mod 3",
+      "index_base": 0,
+      "localized_label_by_index": {
+        "0": "上旬",
+        "1": "中旬",
+        "2": "下旬"
+      },
+      "localization_key_by_index": {
+        "0": "date3",
+        "1": "date4",
+        "2": "date5"
+      },
+      "evidence_instruction_addresses": [
+        "0x00B66188",
+        "0x00B6618C",
+        "0x00B66198",
+        "0x00B6619C",
+        "0x00B661A0",
+        "0x00B661BC",
+        "0x00B661E0",
+        "0x00B66204"
+      ]
+    },
+    "localized_date_labels": {
+      "date0": "第",
+      "date1": "年",
+      "date2": "月",
+      "date3": "上旬",
+      "date4": "中旬",
+      "date5": "下旬"
+    },
+    "season_grouping": {
+      "status": "not-established-by-redate",
+      "note": "root.redate renders year, month, and xun only. The prototype's four-season grouping is a separate gameplay model and remains an inference."
+    },
+    "initial_time": {
+      "status": "derived-for-startgame9-and-newgame-paths-through-startgame",
+      "value": 0,
+      "display_if_zero": "第 1 年 1 月上旬",
+      "ui_entrypoint": "unresolved"
+    },
+    "first_processed_event12_year_cache": {
+      "status": "DERIVED_FOR_FRESH_AND_LOAD_INITIALIZATION_PATHS",
+      "fresh_game_value": 1,
+      "loaded_game_formula": "floor(loaded_time / 36) + 1",
+      "refresh_paths": {
+        "fresh_game": [
+          "root.disstartgame -> root.startgame1",
+          "root.startgame1 -> root.showlrect",
+          "root.showlrect -> root.showlrect0",
+          "root.showlrect0 -> root.redate writes ints['year']"
+        ],
+        "loaded_game": [
+          "root+<loadgame>d__46.MoveNext -> root.preloopgame",
+          "root.preloopgame -> root.showlrect",
+          "root.showlrect -> root.showlrect0",
+          "root.showlrect0 -> root.redate writes ints['year']"
+        ]
+      },
+      "evidence": "research/evidence/native-time-initial-state-analysis.json"
+    },
+    "event12_year_cache_order": {
+      "status": "confirmed-static-call-order-and-startup-refresh",
+      "order": [
+        "ccrect1 -> person.addhistory(event 12)",
+        "showlrect0 -> root.redate updates ints[year]",
+        "root.addday increments ints[time]"
+      ],
+      "event_reads": "the year cache left by the preceding redate call",
+      "first_fresh_game_event_cache_value": 1,
+      "first_loaded_game_event_cache_formula": "floor(loaded_time / 36) + 1",
+      "evidence": "research/evidence/native-time-loop-analysis.json"
+    }
+  },
+  "string_usage_references": [
+    {
+      "name": "time_addday",
+      "global_va": "0x1e70d58",
+      "file_offset": "0x1e70d58",
+      "encoded_usage": "0xa00062b3",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12633,
+      "metadata_data_index": 325960,
+      "byte_length": 4,
+      "literal": "time",
+      "reference_instruction_addresses": [
+        "0xbd0a04",
+        "0xbd0a08"
+      ]
+    },
+    {
+      "name": "time_redate",
+      "global_va": "0x1e70d58",
+      "file_offset": "0x1e70d58",
+      "encoded_usage": "0xa00062b3",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12633,
+      "metadata_data_index": 325960,
+      "byte_length": 4,
+      "literal": "time",
+      "reference_instruction_addresses": [
+        "0xb65fb8",
+        "0xb65fbc"
+      ]
+    },
+    {
+      "name": "year_redate",
+      "global_va": "0x1e71d98",
+      "file_offset": "0x1e71d98",
+      "encoded_usage": "0xa00066c3",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 13153,
+      "metadata_data_index": 332469,
+      "byte_length": 4,
+      "literal": "year",
+      "reference_instruction_addresses": [
+        "0xb65fac",
+        "0xb65fb0"
+      ]
+    },
+    {
+      "name": "date0",
+      "global_va": "0x1e6a448",
+      "file_offset": "0x1e6a448",
+      "encoded_usage": "0xa000486f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9271,
+      "metadata_data_index": 287154,
+      "byte_length": 5,
+      "literal": "date0",
+      "reference_instruction_addresses": [
+        "0xb65fd0",
+        "0xb65fd4"
+      ]
+    },
+    {
+      "name": "date1",
+      "global_va": "0x1e6a450",
+      "file_offset": "0x1e6a450",
+      "encoded_usage": "0xa0004871",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9272,
+      "metadata_data_index": 287159,
+      "byte_length": 5,
+      "literal": "date1",
+      "reference_instruction_addresses": [
+        "0xb65fdc",
+        "0xb65fe0"
+      ]
+    },
+    {
+      "name": "date2",
+      "global_va": "0x1e6a458",
+      "file_offset": "0x1e6a458",
+      "encoded_usage": "0xa0004873",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9273,
+      "metadata_data_index": 287164,
+      "byte_length": 5,
+      "literal": "date2",
+      "reference_instruction_addresses": [
+        "0xb65ff4",
+        "0xb65ff8"
+      ]
+    },
+    {
+      "name": "date3",
+      "global_va": "0x1e6a460",
+      "file_offset": "0x1e6a460",
+      "encoded_usage": "0xa0004875",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9274,
+      "metadata_data_index": 287169,
+      "byte_length": 5,
+      "literal": "date3",
+      "reference_instruction_addresses": [
+        "0xb65fe8",
+        "0xb65fec"
+      ]
+    },
+    {
+      "name": "date4",
+      "global_va": "0x1e6a468",
+      "file_offset": "0x1e6a468",
+      "encoded_usage": "0xa0004877",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9275,
+      "metadata_data_index": 287174,
+      "byte_length": 5,
+      "literal": "date4",
+      "reference_instruction_addresses": [
+        "0xb65fc4",
+        "0xb65fc8"
+      ]
+    },
+    {
+      "name": "date5",
+      "global_va": "0x1e6a470",
+      "file_offset": "0x1e6a470",
+      "encoded_usage": "0xa0004879",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9276,
+      "metadata_data_index": 287179,
+      "byte_length": 5,
+      "literal": "date5",
+      "reference_instruction_addresses": [
+        "0xb65fa0",
+        "0xb65fa4"
+      ]
+    }
+  ],
+  "raw_arm64_instruction_words": [
+    {
+      "address": "0xbd0a70",
+      "word": "0x90009515",
+      "role": "root.addday loads the native time string-key handle"
+    },
+    {
+      "address": "0xbd0a74",
+      "word": "0x913562b5",
+      "role": "root.addday completes the raw ADRP/ADD reference to time"
+    },
+    {
+      "address": "0xbd0a84",
+      "word": "0x97fd6a41",
+      "role": "root.addday reads the old time value from root's integer dictionary"
+    },
+    {
+      "address": "0xbd0a8c",
+      "word": "0x91000402",
+      "role": "root.addday computes old time plus one"
+    },
+    {
+      "address": "0xbd0a98",
+      "word": "0x97fdafa3",
+      "role": "root.addday writes the incremented time value"
+    },
+    {
+      "address": "0xb66090",
+      "word": "0x5291c729",
+      "role": "redate begins signed reciprocal division by 36"
+    },
+    {
+      "address": "0xb66094",
+      "word": "0x72a71c69",
+      "role": "redate completes the 2^35/36 reciprocal multiplier"
+    },
+    {
+      "address": "0xb66098",
+      "word": "0x9b297e89",
+      "role": "redate multiplies time by the reciprocal"
+    },
+    {
+      "address": "0xb6609c",
+      "word": "0xd37ffd2a",
+      "role": "redate applies signed-division correction"
+    },
+    {
+      "address": "0xb660a0",
+      "word": "0x9363fd29",
+      "role": "redate shifts the product to obtain time div 36"
+    },
+    {
+      "address": "0xb660a4",
+      "word": "0xb0a0138",
+      "role": "redate completes the year quotient"
+    },
+    {
+      "address": "0xb660ac",
+      "word": "0x11000715",
+      "role": "redate adds one for the displayed year number"
+    },
+    {
+      "address": "0xb66114",
+      "word": "0x1b085315",
+      "role": "redate computes time minus 36 times the year quotient"
+    },
+    {
+      "address": "0xb66118",
+      "word": "0x528aaac8",
+      "role": "redate begins reciprocal division by 3"
+    },
+    {
+      "address": "0xb6611c",
+      "word": "0x72aaaaa8",
+      "role": "redate completes the 2^32/3 reciprocal multiplier"
+    },
+    {
+      "address": "0xb66120",
+      "word": "0x9b287ea8",
+      "role": "redate multiplies the year remainder by the reciprocal"
+    },
+    {
+      "address": "0xb66124",
+      "word": "0xd37ffd09",
+      "role": "redate applies signed-division correction"
+    },
+    {
+      "address": "0xb66128",
+      "word": "0xd360fd08",
+      "role": "redate shifts the product to obtain month quotient"
+    },
+    {
+      "address": "0xb6612c",
+      "word": "0xb090118",
+      "role": "redate completes the month quotient"
+    },
+    {
+      "address": "0xb66130",
+      "word": "0x11000708",
+      "role": "redate adds one for the displayed month number"
+    },
+    {
+      "address": "0xb66188",
+      "word": "0x4b180b08",
+      "role": "redate computes negative three times the month quotient"
+    },
+    {
+      "address": "0xb6618c",
+      "word": "0xb150109",
+      "role": "redate derives the xun index in the three-xun month"
+    },
+    {
+      "address": "0xb66198",
+      "word": "0x7100053f",
+      "role": "redate tests the middle-xun label branch"
+    },
+    {
+      "address": "0xb6619c",
+      "word": "0x54000160",
+      "role": "redate routes xun index 1 to date4"
+    },
+    {
+      "address": "0xb661a0",
+      "word": "0x35000269",
+      "role": "redate routes nonzero, non-one xun index to date5"
+    }
+  ],
+  "decoder": {
+    "method": "Resolve ADRP/ADD global addresses from raw UnityFramework ARM64 bytes; decode IL2CPP string-literal usage handles from global-metadata.dat.",
+    "disassembly_caveat": "Cpp2IL's rendered ADRP page annotations are not used for global-address resolution; raw instruction words are independently checked against the shipped Mach-O."
+  },
+  "controlled_runtime_comparison": "NOT_AVAILABLE",
+  "limitations": [
+    "The scene callback selecting root.startgame9 versus root.newgame and automatic load selection remain unresolved; the derived cache applies to the verified startgame1 and preloopgame handlers.",
+    "The native polling phase is approximated by the browser one-shot timer, as documented in native-time-loop-analysis.json.",
+    "The four-season gameplay grouping is not proved by the displayed date formatter.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

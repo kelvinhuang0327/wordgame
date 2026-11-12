@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_NATIVE_SECT_EVENT60_HISTORY_FORMATTER",
+  "subject": "history.re sect-history event 60 formatter",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "writer": {
+    "method": "person.adday scheduled guest event 60 expiry",
+    "report": "research/evidence/native-guest-event60-expiry-analysis.json",
+    "report_sha256": "2dd0e5250f698c904e575a37d13d9beca33ff86de8c6313075c9e20baea0c221",
+    "sect_payload": [
+      60,
+      "person._fami before transition",
+      "person.id"
+    ],
+    "source_isil": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt"
+  },
+  "dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "jump_table_va": "0x1a99f40",
+    "jump_table_entry_count": 67,
+    "input_index": 0,
+    "event60_entry": 6280,
+    "branch_origin_va": "0xad1d1c",
+    "event60_branch_target_va": "0xad7f3c",
+    "event63_crosscheck_target_va": "0xad8b84",
+    "maximum_event_id": 66
+  },
+  "formatter": {
+    "payload": "[60, fami-before-change, personId]",
+    "outer_segment_count": 3,
+    "segments": [
+      "event0 + root.ints['year'] + event1 + fami + fami{list[1]} + de",
+      "info{list[2]} (source person name)",
+      "eventt600"
+    ],
+    "expanded_segments": [
+      "第{native root year}年 出身 {fami{list[1]}} 的",
+      "info{list[2]}",
+      "無法突破心魔，墮為魔修，正氣盟發布了他的懸賞令"
+    ],
+    "inner_segment_count": 5,
+    "inner_segment_order": [
+      "event0",
+      "year",
+      "event1",
+      "fami + fami{list[1]}",
+      "de"
+    ],
+    "inner_string_concat_call_site_va": "0xad80b0",
+    "inner_string_concat_call_target_va": "0xe00eb4",
+    "outer_stores": [
+      {
+        "index": 0,
+        "call_site_va": "0xad80c4",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0xd2800001"
+      },
+      {
+        "index": 1,
+        "call_site_va": "0xad8108",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800021"
+      },
+      {
+        "index": 2,
+        "call_site_va": "0xad8140",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800041"
+      }
+    ],
+    "inner_stores": [
+      {
+        "index": 0,
+        "call_site_va": "0xad7fb4",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0xd2800001"
+      },
+      {
+        "index": 1,
+        "call_site_va": "0xad7fd0",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800021"
+      },
+      {
+        "index": 2,
+        "call_site_va": "0xad8008",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800041"
+      },
+      {
+        "index": 3,
+        "call_site_va": "0xad806c",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800061"
+      },
+      {
+        "index": 4,
+        "call_site_va": "0xad80a4",
+        "call_target_va": "0x9465bc",
+        "raw_index_word": "0x52800081"
+      }
+    ],
+    "localized_resource_bindings": [
+      {
+        "key": "event0",
+        "role": "localized-resource-key",
+        "string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_literal_index": 9620,
+        "raw_instruction_words": {
+          "0xad7f84": "0xf0009c88",
+          "0xad7f88": "0x913cc108",
+          "0xad7f8c": "0xf9400101",
+          "0xad7fa0": "0x9407a0b7"
+        },
+        "localized_text": "第"
+      },
+      {
+        "key": "event1",
+        "role": "localized-resource-key",
+        "string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_literal_index": 9622,
+        "raw_instruction_words": {
+          "0xad7fe4": "0xf0009c88",
+          "0xad7fe8": "0x913d0108",
+          "0xad7fec": "0xf9400101",
+          "0xad7ff8": "0x9407a0a1"
+        },
+        "localized_text": "年 "
+      },
+      {
+        "key": "fami",
+        "role": "dynamic-resource-prefix",
+        "string_literal_slot_va": "0x1e6bd40",
+        "string_literal_handle": "0xa0004ead",
+        "metadata_literal_index": 10070,
+        "raw_instruction_words": {
+          "0xad8034": "0xf0009c88",
+          "0xad8038": "0x91350108",
+          "0xad803c": "0xf9400100",
+          "0xad8044": "0x940c718a"
+        },
+        "localized_text": "出身 "
+      },
+      {
+        "key": "de",
+        "role": "localized-resource-key",
+        "string_literal_slot_va": "0x1e6a4f0",
+        "string_literal_handle": "0xa0004899",
+        "metadata_literal_index": 9292,
+        "raw_instruction_words": {
+          "0xad8080": "0xd0009c88",
+          "0xad8084": "0x9113c108",
+          "0xad8088": "0xf9400101",
+          "0xad8094": "0x9407a07a"
+        },
+        "localized_text": "的"
+      },
+      {
+        "key": "info",
+        "role": "dynamic-person-token-prefix",
+        "string_literal_slot_va": "0x1e6cf80",
+        "string_literal_handle": "0xa000533d",
+        "metadata_literal_index": 10654,
+        "raw_instruction_words": {
+          "0xad80e8": "0x90009ca8",
+          "0xad80ec": "0x913e0108",
+          "0xad80f0": "0xf9400100",
+          "0xad80f8": "0x940c715d"
+        }
+      },
+      {
+        "key": "eventt600",
+        "role": "localized-resource-key",
+        "string_literal_slot_va": "0x1e6b778",
+        "string_literal_handle": "0xa0004d3b",
+        "metadata_literal_index": 9885,
+        "raw_instruction_words": {
+          "0xad811c": "0xf0009c88",
+          "0xad8120": "0x911de108",
+          "0xad8124": "0xf9400101",
+          "0xad8130": "0x9407a053"
+        },
+        "localized_text": "無法突破心魔，墮為魔修，正氣盟發布了他的懸賞令"
+      }
+    ],
+    "family_7_resource": {
+      "key": "fami7",
+      "text": "魔域"
+    }
+  },
+  "prototype_transition": {
+    "implementation": "src/native-history-display.mjs nativeSectGuestEvent60Display",
+    "chronicle_route": "src/main.mjs event-60 sect chronicle panel",
+    "focused_regressions": "test/game.test.mjs event-60 annual boundary; test/native-history-display.test.mjs event-60 formatter; test/ui.test.mjs event-60 chronicle",
+    "year_cache_timing": {
+      "status": "PASS_HASH_PINNED_EVENT60_PRE_REDATE_YEAR_CACHE_ORDER",
+      "writer": "person.addday event 60 expiry -> root.addhistorya",
+      "history_formatter": "root.addhistorya synchronously calls history.re(list)",
+      "formatter_year_source": "root.ints['year'] at history.re call time",
+      "ctoday_person_callback": "root.ctoday calls person.addday before returning to mainloop0",
+      "mainloop_order": [
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD284",
+          "calls": "System.Void ctoday()"
+        },
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD28C",
+          "calls": "System.Void showlrect0()"
+        },
+        {
+          "method": "System.Void showlrect0()",
+          "call_address": "0x00B65404",
+          "calls": "root.redate"
+        },
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD444",
+          "calls": "root.addday"
+        }
+      ],
+      "conclusion": "Event 60 history formats synchronously during ctoday, before this mainloop cycle's showlrect0 -> root.redate refresh; the preceding root.ints['year'] is authoritative. The prototype captures that cache before refreshing it after person callbacks.",
+      "runtime_boundary": "The static call order and formatter read are pinned; controlled original-app annual-boundary output remains unobserved.",
+      "time_loop_analysis_sha256": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+      "sect_history_lifecycle_analysis_sha256": "6cc68397bb2edf6c3440f2eeefa044a47dc2b19fd3e07cf9ddd1dbb7b48a5895",
+      "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "limitations": [
+      "The static pre-redate year-cache order is pinned; controlled original-app annual-boundary output and live scheduling remain unobserved.",
+      "The source person's info token omits the censored-name/on-star formatting used by name{ID}; missing IDs retain the native empty-token behavior.",
+      "The exact Unity view layout, click behavior after opening this chronicle, and controlled original-app rendering remain unverified."
+    ]
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "research/evidence/native-guest-event60-expiry-analysis.json": "2dd0e5250f698c904e575a37d13d9beca33ff86de8c6313075c9e20baea0c221",
+    "research/evidence/native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+    "research/evidence/native-sect-history-lifecycle-analysis.json": "6cc68397bb2edf6c3440f2eeefa044a47dc2b19fd3e07cf9ddd1dbb7b48a5895"
+  }
+}

@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:guest-departure
+> python3 scripts/decode_native_guest_departure.py
+
+{"output": "research/evidence/native-guest-departure-analysis.json", "disassembly": "research/evidence/native-guest-departure-disassembly.txt", "event_history_paths": 2, "leavec_relation_helpers": 7, "checked_instruction_words": 42, "checked_call_targets": 11, "checked_branch_targets": 1}

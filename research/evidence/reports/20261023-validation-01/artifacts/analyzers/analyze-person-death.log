@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:person-death
+> python3 scripts/analyze_native_person_death.py
+
+{"output": "research/evidence/native-person-death-analysis.json", "evidence_records": 3, "status": "PASS"}

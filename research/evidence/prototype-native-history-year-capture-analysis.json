@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-12T05:37:58+08:00",
+  "status": "PASS_EVENT74_NATIVE_LOOP_YEAR_ORDER_AND_PROTOTYPE_CAPTURE; OTHER_EVENT_TIMING_AND_RUNTIME_RENDER_UNVERIFIED",
+  "scope": [
+    19,
+    20,
+    74,
+    97,
+    105,
+    106
+  ],
+  "native_basis": {
+    "personal_events_19_20": "person.addhistory reads root.ints['year'] and prefixes the personal records; the personal formatter consumes the stored year.",
+    "sect_events_19_20_74_97_105_106": "The hash-pinned history.re formatter branches read root.ints['year'] at formatting time.",
+    "evidence_files": {
+      "research/evidence/native-history-text-resources-analysis.json": "1405f079f513dcb6a0d06a3beeb78de6abb20f7690fcd8eb38ccd95bb72a81e0",
+      "research/evidence/native-personal-death-history-analysis.json": "af9e5ba00419c65999417351c243acaf5579a8c9ebb28bbfff43f8a830430896",
+      "research/evidence/native-person-history-year-analysis.json": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+      "research/evidence/native-person-death-analysis.json": "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+      "research/evidence/native-exile-outcome-analysis.json": "bda7e3bbff4855bc77aeb6427a1a48191d150121765cfcc44e6aede69adfbe31",
+      "research/evidence/native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+      "research/evidence/native-checkprot-analysis.json": "85d083a08fbd556bc28c29e965350576b652cc43016c139491254aa7cd4f601a"
+    },
+    "event_ids": [
+      19,
+      20,
+      74,
+      97,
+      105,
+      106
+    ],
+    "event74_loop_order": {
+      "mainloop0": [
+        "ctoday",
+        "showlrect0 -> root.redate",
+        "root.addday",
+        "root.dayevent"
+      ],
+      "ctoday_death_paths": [
+        "ccrect0",
+        "ccrect1",
+        "person.addday"
+      ],
+      "formatter_call": "root.addhistorya calls history.re before returning from the event writer path; history.re reads root.ints['year'] for event 74.",
+      "time0_checkprot": "root.addday increments root.ints['time'] before its annual gate and type-0 checkprot; person.addday type-1 checkprot occurs inside ctoday before showlrect0 refreshes the year.",
+      "evidence_scope": "Hash-pinned shipped-build call order; this establishes the root year value is read at the event writer callsite, but does not replace controlled original-app output observation."
+    }
+  },
+  "prototype_projection": {
+    "capture": "Capture the model's current nativeYearCache/root.ints year snapshot when each modeled event record is appended.",
+    "display": "Prefer the captured year over the local season label and expose date.yearSource; old records without a year still use their saved season.",
+    "save_validation": "Optional year fields remain backward compatible; when present, they must be valid signed Int32 values.",
+    "source_files": {
+      "src/game.mjs": "0d3cb90aee8c241b7b5d11a6cc68aa046cfa958a34e9a483d4926704ee9ef6b4",
+      "src/native-history-display.mjs": "55c76d714546e2f74005685d7e9f8d37acabd87f4dd8b534751cde71fa20250b",
+      "src/main.mjs": "c333d85fe0cfb085a6bcecb884f207b389b6c1d2aba47392b40fa47155b6a5f8",
+      "scripts/analyze_native_history_year_capture.py": "39bd88b9396a0f3ca17e1b2303ead974161bef5320babffc9a1d0c8b661aebbd",
+      "package.json": "49a5412a7c4bc5e12e6c1b16dc82e9212110c637007d83b3db1211eb321b75ed",
+      "test/game.test.mjs": "2e54c66b151f0fc2a664ceb8580cc78ae15e30a47ab2bf5fa5f046f7b873ef4c",
+      "test/native-history-display.test.mjs": "71d160e5336c5122ede6eab7c16c834693c45d4a98900053e10989e0a471b5bd"
+    },
+    "event74_order": [
+      "capture current nativeYearCache/root.ints year for ctoday/deadfly writers",
+      "refresh year before increment, mirroring showlrect0 -> root.redate",
+      "increment seasonCount and apply annual waimen update",
+      "sync completed ctoday float ledgers for root.floats readers",
+      "run type-0 checkprot before the explicit unresolved dayevent boundary; do not synthesize an unrecovered dayevent"
+    ]
+  },
+  "verification": {
+    "analyzer": "PASS: required native writer/formatter fields, year reads, prototype capture sites, and display provenance are present.",
+    "focused_cases": [
+      "death-fly events 19/20 retain year 10 while the modeled cache advances to 11",
+      "event 74 and related event 48 retain the same death-time year capture",
+      "event 97 personal and sect records capture the same year",
+      "events 105/106 capture the expulsion-time year",
+      "personal and sect display prefer a captured year over conflicting season labels",
+      "personal event year survives save/reload; the sect chronicle remains session-only",
+      "malformed signed-year values are rejected by save validation",
+      "the native Cpp2IL order and prototype source order both place type-0 checkprot after the time increment and before dayevent",
+      "history.re's event-74 year is read inside root.addhistorya at the event writer callsite"
+    ]
+  },
+  "limitations": [
+    "Static evidence proves the native writer/formatter read locations, not the live root year value at each controlled event.",
+    "Static event-74 call order now pins the modeled per-xun cache value; manual or externally invoked deaths outside the mapped loop are not runtime-observed.",
+    "Native year-cache refresh timing for events 19/20, 97, and 105/106, plus controlled original-app history output, remains unverified.",
+    "Controlled original-app text/layout and save/reload comparison remains unavailable; sect history persistence is still unresolved."
+  ]
+}

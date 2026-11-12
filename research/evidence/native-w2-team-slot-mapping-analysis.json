@@ -1,0 +1,82 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "evidence_inputs": {
+    "cpp2il_version": "2022.1.0-pre-release.21",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "captain_callback_isil_sha256": "e7e57bd90e62438c9fc160479c12a6df463a7edda50b3e82da261b55e0b38043",
+    "deputy_callback_isil_sha256": "c14f8493a573b7cc27b889b17b206294a17dc4002c91bbed7660159570d1631a",
+    "root_setjob_role_paths": "research/evidence/native-work-role-paths.json",
+    "dischoosejob_isil_sha256": "388bc9880e2496bd7ab674a73337d8e6a050913c910f4e94f1726b4939c8c47d",
+    "disjob_isil_sha256": "1a534ac2e8323785994403fc8263c101edff0d4628fe376a1968d7260c6d49fc"
+  },
+  "captain_picker": {
+    "managed_callback": "root.<showworktar>b__0()",
+    "managed_picker": "root.showchoosejob(System.Int32 num, System.Int32 sort = 0)",
+    "role_code_formula": "workType * 10 + rosterSlot",
+    "w2_role_code_formula": "20 + rosterSlot",
+    "destination": "root.setjob decodes 10-99 as work{workType}tar{rosterSlot}boss",
+    "instruction_addresses": [
+      "0x00BEF58C",
+      "0x00BEF594",
+      "0x00BEF5A8"
+    ]
+  },
+  "deputy_picker": {
+    "managed_callback": "root.<shown00p>b__0()",
+    "managed_picker": "root.showchoosejob(System.Int32 num, System.Int32 sort = 0)",
+    "role_code_formula": "workType * 100 + rosterSlot * 10 + deputySlot",
+    "w2_role_code_formula": "200 + rosterSlot * 10 + deputySlot",
+    "destination": "root.setjob decodes 100-999 as work{workType}tar{rosterSlot}p{deputySlot}",
+    "instruction_addresses": [
+      "0x00BF0968",
+      "0x00BF0978",
+      "0x00BF097C",
+      "0x00BF0990"
+    ]
+  },
+  "index_semantics": {
+    "roster_slot": "The decimal target digit selects work2tar{slot}boss/p{deputySlot} role keys.",
+    "exploration_option": "The selected option is stored separately in work2tar{slot}; it is not the role-code target digit.",
+    "deputy_bound": "work2tar{slot}lv controls how many p slots retarspeed visits; departed members leave holes."
+  },
+  "role_change_transaction": {
+    "managed_methods": [
+      "root.dischoosejob(System.Int32 num, System.Int32 p0n)",
+      "root.disjob(System.Int32 num)",
+      "root.setjob(System.Int32 num, System.Int32 p0n)"
+    ],
+    "observed_assignment_order": [
+      "disjob(newRoleCode) clears the mapped occupant's person._job to 0 when the role key resolves to a person",
+      "setjob(previousPerson._job, -1) clears the selected person's prior role key",
+      "person.set_job(newRoleCode) updates the selected person's native role",
+      "setjob(newRoleCode, personId) stores the selected person under the destination role key",
+      "dischoosejob0 refreshes the chooser view"
+    ],
+    "clear_path": [
+      "p0n == -1 skips selected-person mutation",
+      "setjob(newRoleCode, -1) clears the destination role key",
+      "dischoosejob0 refreshes the chooser view"
+    ],
+    "instruction_addresses": {
+      "vacate_destination": "0x00BB62F0",
+      "release_previous_role": "0x00BB6354",
+      "set_selected_person_role": "0x00BB638C",
+      "write_destination_role": "0x00BB639C",
+      "refresh": "0x00BB63A4",
+      "clear_vacated_person_role": "0x00BB67C8"
+    }
+  },
+  "confidence": "derived-static",
+  "limitations": [
+    "The evidence establishes role-code routing and slot/option index separation, not every native picker eligibility rule or its runtime refresh timing.",
+    "The role-change transaction is static control-flow evidence; stale IDs, indirect helper mutations, and runtime visual refresh behavior are not covered.",
+    "Cpp2IL ISIL is hash-pinned static intermediate representation, not original source code."
+  ]
+}

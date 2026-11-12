@@ -1,0 +1,3040 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_HASH_PINNED_NAME_MAPPING",
+  "scope": "Raw-word mapping of equip.get_name/equip.initname reached from createquip. Does not repeat createquip direct RNG-call inventory; does not inspect save files, persistence/JsonUtility, root.cttypes initialization overrides, or execute the app.",
+  "binary": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "identity_check": "PASS"
+  },
+  "inputs": {
+    "sha256": {
+      "research/evidence/native-createquip-indirect-rng-analysis.json": "b41045f438148429c0e8d1022019ad6240103661e8af77b38a8eb3ceb567b515",
+      "research/evidence/native-createquip-cttypes-analysis.json": "f1142ca9b19e3918bb53e5d91cbd92e66c379be7fb520b852ec49668053d2902",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/equip.txt": "10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75",
+      ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530",
+      ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
+      "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      ".research-cache/cpp2il-output/DiffableCs/System/System/Text/RegularExpressions/Regex.cs": "ab9ad335aeeb8fec6c811eded9bcb37f265dc4433a04182bce6395bbf43d6f39",
+      ".research-cache/cpp2il-output/DiffableCs/System/System/Text/RegularExpressions/RegexOptions.cs": "8a8554681b19068bf82f1dc3c1fd24c5e8b806ae6323f9a2308b0abb300659c8",
+      ".research-cache/cpp2il-isil/IsilDump/System/System/Text/RegularExpressions/Regex.txt": "642986539a111f97d3bed222a38b8f6e28d899dc0c38d438114d62b001f16246"
+    }
+  },
+  "tool": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/llvm-objdump",
+    "version": "Apple LLVM version 21.0.0",
+    "evidence_basis": "raw Mach-O arm64 instruction words; Cpp2IL ISIL is corroborating"
+  },
+  "function_ranges": {
+    "equip.get_name": {
+      "start": "0x00B34228",
+      "end_exclusive": "0x00B342D4",
+      "raw_instruction_count": 43,
+      "status": "confirmed"
+    },
+    "equip.initname": {
+      "start": "0x00B34434",
+      "end_exclusive": "0x00B346C8",
+      "raw_instruction_count": 165,
+      "status": "confirmed"
+    }
+  },
+  "raw_instruction_anchors": [
+    {
+      "address": "0x00B34260",
+      "raw_instruction_word": "0x940b30a1",
+      "instruction": "bl\t0xe004e4 <il2cpp+0x32f8e0>",
+      "meaning": "calls String.op_Equality on cached name [equip+0x48] and empty-name singleton"
+    },
+    {
+      "address": "0x00B34264",
+      "raw_instruction_word": "0x35000220",
+      "instruction": "cbnz\tw0, 0xb342a8 <il2cpp+0x636a4>",
+      "meaning": "CBNZ takes initname path when String.op_Equality returns true for cached name == String.Empty"
+    },
+    {
+      "address": "0x00B34268",
+      "raw_instruction_word": "0xf9400280",
+      "instruction": "ldr\tx0, [x20]",
+      "meaning": "comparison-false path reloads [equip+0x48] as return value without initname"
+    },
+    {
+      "address": "0x00B342AC",
+      "raw_instruction_word": "0x94000062",
+      "instruction": "bl\t0xb34434 <il2cpp+0x63830>",
+      "meaning": "BL equip.initname(this)"
+    },
+    {
+      "address": "0x00B342B4",
+      "raw_instruction_word": "0xf9002660",
+      "instruction": "str\tx0, [x19, #0x48]",
+      "meaning": "stores initname return string at equip+0x48"
+    },
+    {
+      "address": "0x00B344FC",
+      "raw_instruction_word": "0x94109418",
+      "instruction": "bl\t0xf5955c <il2cpp+0x488958>",
+      "meaning": "Int32.ToString(equip.level at +0x50)"
+    },
+    {
+      "address": "0x00B3450C",
+      "raw_instruction_word": "0x940b0058",
+      "instruction": "bl\t0xdf466c <il2cpp+0x323a68>",
+      "meaning": "String.Concat(mlevel singleton, level decimal string)"
+    },
+    {
+      "address": "0x00B34534",
+      "raw_instruction_word": "0x94062f52",
+      "instruction": "bl\t0xcc027c <il2cpp+0x1ef678>",
+      "meaning": "resource dictionary lookup for mlevel{level} key"
+    },
+    {
+      "address": "0x00B34550",
+      "raw_instruction_word": "0x94109403",
+      "instruction": "bl\t0xf5955c <il2cpp+0x488958>",
+      "meaning": "Int32.ToString(equip.type at +0x2C)"
+    },
+    {
+      "address": "0x00B34560",
+      "raw_instruction_word": "0x941093ff",
+      "instruction": "bl\t0xf5955c <il2cpp+0x488958>",
+      "meaning": "Int32.ToString(equip.type1 at +0x30)"
+    },
+    {
+      "address": "0x00B34574",
+      "raw_instruction_word": "0x940b3173",
+      "instruction": "bl\t0xe00b40 <il2cpp+0x32ff3c>",
+      "meaning": "String.Concat(equip key prefix, type and type1 decimal strings)"
+    },
+    {
+      "address": "0x00B3458C",
+      "raw_instruction_word": "0x94062f3c",
+      "instruction": "bl\t0xcc027c <il2cpp+0x1ef678>",
+      "meaning": "resource dictionary lookup for equip{type}{type1} key"
+    },
+    {
+      "address": "0x00B3459C",
+      "raw_instruction_word": "0x940b0034",
+      "instruction": "bl\t0xdf466c <il2cpp+0x323a68>",
+      "meaning": "String.Concat(level prefix and resolved subtype prefix)"
+    },
+    {
+      "address": "0x00B34510",
+      "raw_instruction_word": "0xb4000d94",
+      "instruction": "cbz\tx20, 0xb346c0 <il2cpp+0x63abc>",
+      "meaning": "CBZ required first localization table/list object to failure helper"
+    },
+    {
+      "address": "0x00B34578",
+      "raw_instruction_word": "0xb4000a55",
+      "instruction": "cbz\tx21, 0xb346c0 <il2cpp+0x63abc>",
+      "meaning": "CBZ required second localization table/list object to failure helper"
+    },
+    {
+      "address": "0x00B345B0",
+      "raw_instruction_word": "0xb4000880",
+      "instruction": "cbz\tx0, 0xb346c0 <il2cpp+0x63abc>",
+      "meaning": "CBZ required suffix localization table/list object to failure helper"
+    },
+    {
+      "address": "0x00B345D8",
+      "raw_instruction_word": "0x94062f29",
+      "instruction": "bl\t0xcc027c <il2cpp+0x1ef678>",
+      "meaning": "resource dictionary lookup for soulname localization value"
+    },
+    {
+      "address": "0x00B34600",
+      "raw_instruction_word": "0x52800022",
+      "instruction": "mov\tw2, #0x1                ; =1",
+      "meaning": "passes RegexOptions.IgnoreCase (1) as Regex.Split's third managed argument"
+    },
+    {
+      "address": "0x00B34604",
+      "raw_instruction_word": "0xd2800003",
+      "instruction": "mov\tx3, #0x0                ; =0",
+      "meaning": "passes null IL2CPP method metadata for the three-argument Regex.Split overload"
+    },
+    {
+      "address": "0x00B34608",
+      "raw_instruction_word": "0x942562e6",
+      "instruction": "bl\t0x148d1a0 <il2cpp+0x9bc59c>",
+      "meaning": "Regex.Split(soulname string, comma, RegexOptions.IgnoreCase); this overload splits the full input and has no count argument"
+    },
+    {
+      "address": "0x00B3460C",
+      "raw_instruction_word": "0xb40005a0",
+      "instruction": "cbz\tx0, 0xb346c0 <il2cpp+0x63abc>",
+      "meaning": "CBZ to failure helper if split list is null"
+    },
+    {
+      "address": "0x00B34620",
+      "raw_instruction_word": "0x942ec858",
+      "instruction": "bl\t0x16e6780 <il2cpp+0xc15b7c>",
+      "meaning": "UnityEngine.Random.Range(Int32,Int32), first suffix index"
+    },
+    {
+      "address": "0x00B3462C",
+      "raw_instruction_word": "0x540004c2",
+      "instruction": "b.hs\t0xb346c4 <il2cpp+0x63ac0>",
+      "meaning": "B.HS to failure helper if first index >= list length"
+    },
+    {
+      "address": "0x00B34640",
+      "raw_instruction_word": "0x942ec850",
+      "instruction": "bl\t0x16e6780 <il2cpp+0xc15b7c>",
+      "meaning": "UnityEngine.Random.Range(Int32,Int32), second suffix index"
+    },
+    {
+      "address": "0x00B3464C",
+      "raw_instruction_word": "0x540003c2",
+      "instruction": "b.hs\t0xb346c4 <il2cpp+0x63ac0>",
+      "meaning": "B.HS to failure helper if second index >= list length"
+    },
+    {
+      "address": "0x00B34664",
+      "raw_instruction_word": "0x940b0002",
+      "instruction": "bl\t0xdf466c <il2cpp+0x323a68>",
+      "meaning": "String.Concat(first suffix, second suffix)"
+    },
+    {
+      "address": "0x00B3467C",
+      "raw_instruction_word": "0x940b3131",
+      "instruction": "bl\t0xe00b40 <il2cpp+0x32ff3c>",
+      "meaning": "String.Concat(level/type prefix, separator, two suffix characters)"
+    },
+    {
+      "address": "0x00B34688",
+      "raw_instruction_word": "0x540000eb",
+      "instruction": "b.lt\t0xb346a4 <il2cpp+0x63aa0>",
+      "meaning": "B.LT skips soulname-field write for level < 6"
+    },
+    {
+      "address": "0x00B3468C",
+      "raw_instruction_word": "0xf8058e75",
+      "instruction": "str\tx21, [x19, #0x58]!",
+      "meaning": "stores second selected suffix in equip.soulname at +0x58 when level >= 6"
+    },
+    {
+      "address": "0x00B3469C",
+      "raw_instruction_word": "0x97fc8083",
+      "instruction": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>",
+      "meaning": "sets generated name field through native setter/notification helper"
+    },
+    {
+      "address": "0x00B346BC",
+      "raw_instruction_word": "0xd65f03c0",
+      "instruction": "ret",
+      "meaning": "normal initname return"
+    },
+    {
+      "address": "0x00B346C0",
+      "raw_instruction_word": "0x97fc8136",
+      "instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+      "meaning": "failure helper on missing required resource object"
+    },
+    {
+      "address": "0x00B346C4",
+      "raw_instruction_word": "0x97fc8138",
+      "instruction": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>",
+      "meaning": "failure helper after invalid random list index"
+    }
+  ],
+  "get_name": {
+    "branches": [
+      {
+        "condition": "cached name equals the empty-name singleton; String.op_Equality returns true/nonzero",
+        "raw_branch": {
+          "address": "0x00B34264",
+          "raw_instruction_word": "0x35000220",
+          "instruction": "cbnz\tw0, 0xb342a8 <il2cpp+0x636a4>",
+          "meaning": "CBNZ takes initname path when String.op_Equality returns true for cached name == String.Empty"
+        },
+        "call": {
+          "address": "0x00B342AC",
+          "raw_instruction_word": "0x94000062",
+          "api": "equip.initname()"
+        },
+        "write": {
+          "address": "0x00B342B4",
+          "raw_instruction_word": "0xf9002660",
+          "field": "equip._name",
+          "offset": "0x48",
+          "value": "initname return string"
+        },
+        "return": "reload and return [equip+0x48]",
+        "status": "confirmed"
+      },
+      {
+        "condition": "String.op_Equality returns zero for cached-name comparison",
+        "raw_branch": {
+          "address": "0x00B34264",
+          "raw_instruction_word": "0x35000220",
+          "instruction": "cbnz\tw0, 0xb342a8 <il2cpp+0x636a4>",
+          "meaning": "CBNZ takes initname path when String.op_Equality returns true for cached name == String.Empty"
+        },
+        "action": "return cached [equip+0x48]; initname is not called",
+        "initname_random_api_calls": 0,
+        "status": "confirmed"
+      }
+    ],
+    "empty_cache_value": "Unity string.Empty singleton (static object at resolved singleton slot; comparison target loaded from the slot)"
+  },
+  "initname": {
+    "inputs_and_fields": {
+      "this": "equip instance",
+      "level": {
+        "offset": "0x50",
+        "type": "Int32"
+      },
+      "type": {
+        "offset": "0x2C",
+        "type": "Int32"
+      },
+      "type1": {
+        "offset": "0x30",
+        "type": "Int32"
+      },
+      "_name": {
+        "offset": "0x48",
+        "type": "String"
+      },
+      "soulname": {
+        "offset": "0x58",
+        "type": "String; assigned only when level >= 6"
+      }
+    },
+    "output_sequence": [
+      "build localization key 'mlevel' + level.ToString(); resolve to its localized tier value",
+      "build localization key 'equip' + type.ToString() + type1.ToString(); resolve to its localized subtype value",
+      "concatenate localized tier and subtype values",
+      "resolve soulname localization value and split on comma",
+      "select two entries independently by list index",
+      "return localized tier + localized subtype + '·' + selected[0] + selected[1]"
+    ],
+    "formatting": {
+      "numeric_conversion": "System.Int32.ToString() for level, type, and type1",
+      "localization_lookup": "string-key dictionary lookup; runtime lookup behavior beyond raw calls and mapped source key remains unobserved",
+      "final_separator": "·",
+      "suffix_separator": "empty string between selected suffix entries"
+    },
+    "writes": [
+      {
+        "field": "equip._name",
+        "offset": "0x48",
+        "writer": "equip.get_name after initname return",
+        "condition": "cached-name comparison equals String.Empty and branches to initname"
+      },
+      {
+        "field": "equip.soulname",
+        "offset": "0x58",
+        "writer": "second selected suffix",
+        "condition": "equip.level >= 6",
+        "raw_branch": {
+          "address": "0x00B34688",
+          "raw_instruction_word": "0x540000eb",
+          "instruction": "b.lt\t0xb346a4 <il2cpp+0x63aa0>",
+          "meaning": "B.LT skips soulname-field write for level < 6"
+        },
+        "raw_store": {
+          "address": "0x00B3468C",
+          "raw_instruction_word": "0xf8058e75",
+          "instruction": "str\tx21, [x19, #0x58]!",
+          "meaning": "stores second selected suffix in equip.soulname at +0x58 when level >= 6"
+        }
+      }
+    ]
+  },
+  "random_api_accounting": {
+    "overload": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+    "call_sites": [
+      {
+        "address": "0x00B34620",
+        "raw_instruction_word": "0x942ec858",
+        "arguments": {
+          "W0_minInclusive": 0,
+          "W1_maxExclusive": "split-list Count loaded from [list+0x18] immediately before call",
+          "X2_metadata": 0
+        },
+        "branch_after_call": {
+          "address": "0x00B3462C",
+          "raw_instruction_word": "0x540004c2",
+          "condition": "unsigned result >= Count",
+          "target": "0x00B346C4 failure helper"
+        }
+      },
+      {
+        "address": "0x00B34640",
+        "raw_instruction_word": "0x942ec850",
+        "arguments": {
+          "W0_minInclusive": 0,
+          "W1_maxExclusive": "same split-list Count; W1 retained from first count load",
+          "X2_metadata": 0
+        },
+        "condition": "reached only if first result < Count",
+        "branch_after_call": {
+          "address": "0x00B3464C",
+          "raw_instruction_word": "0x540003c2",
+          "condition": "unsigned result >= Count",
+          "target": "0x00B346C4 failure helper"
+        }
+      }
+    ],
+    "paths": [
+      {
+        "direct_random_api_calls": 0,
+        "path": "get_name comparison-false cached-value path",
+        "condition": "String.op_Equality returns zero",
+        "outcome": "cached value returned; no name generation"
+      },
+      {
+        "direct_random_api_calls": 0,
+        "path": "initname early failure before first Range",
+        "condition": "required resource/table/list is null; raw guards 0xB34510, 0xB34578, 0xB345B0, or split result guard 0xB3460C branches to failure helper",
+        "raw_branches": [
+          {
+            "address": "0x00B34510",
+            "raw_instruction_word": "0xb4000d94",
+            "instruction": "cbz\tx20, 0xb346c0 <il2cpp+0x63abc>",
+            "meaning": "CBZ required first localization table/list object to failure helper"
+          },
+          {
+            "address": "0x00B34578",
+            "raw_instruction_word": "0xb4000a55",
+            "instruction": "cbz\tx21, 0xb346c0 <il2cpp+0x63abc>",
+            "meaning": "CBZ required second localization table/list object to failure helper"
+          },
+          {
+            "address": "0x00B345B0",
+            "raw_instruction_word": "0xb4000880",
+            "instruction": "cbz\tx0, 0xb346c0 <il2cpp+0x63abc>",
+            "meaning": "CBZ required suffix localization table/list object to failure helper"
+          },
+          {
+            "address": "0x00B3460C",
+            "raw_instruction_word": "0xb40005a0",
+            "instruction": "cbz\tx0, 0xb346c0 <il2cpp+0x63abc>",
+            "meaning": "CBZ to failure helper if split list is null"
+          }
+        ],
+        "outcome": "failure helper; no generated name confirmed"
+      },
+      {
+        "direct_random_api_calls": 1,
+        "path": "first generated index rejected",
+        "condition": "first Range returns unsigned index >= Count at 0xB3462C",
+        "raw_branch": {
+          "address": "0x00B3462C",
+          "raw_instruction_word": "0x540004c2",
+          "instruction": "b.hs\t0xb346c4 <il2cpp+0x63ac0>",
+          "meaning": "B.HS to failure helper if first index >= list length"
+        },
+        "outcome": "failure helper; second Range and output concatenation are unreachable"
+      },
+      {
+        "direct_random_api_calls": 2,
+        "path": "second index reached",
+        "condition": "first index < Count; second Range is called; if second index < Count output is returned, else failure helper",
+        "outcome": "successful generated name requires both indices < Count"
+      }
+    ],
+    "rng_state_advance": {
+      "status": "unconfirmed",
+      "finding": "Static evidence confirms direct API call sites and their conditional reachability only. It does not prove whether/how many underlying Unity global RNG state transitions each API call performs; API invocation count is not equated with RNG state advance."
+    }
+  },
+  "name_sources_and_reachable_outputs": {
+    "tier_prefix_source": {
+      "localization_key_pattern": "mlevel{level}",
+      "entries_are_localized_values": true,
+      "localized_entries_by_level": [
+        "荒階",
+        "洪階",
+        "宙階",
+        "宇階",
+        "黃階",
+        "玄階",
+        "地階",
+        "天階"
+      ]
+    },
+    "subtype_prefix_source": {
+      "localization_key_pattern": "equip{type}{type1}",
+      "categories": [
+        {
+          "type": 0,
+          "category_name": "髮冠",
+          "subtypes": [
+            {
+              "type1": 0,
+              "name": "冠"
+            },
+            {
+              "type1": 1,
+              "name": "釵"
+            },
+            {
+              "type1": 2,
+              "name": "笄"
+            },
+            {
+              "type1": 3,
+              "name": "簪"
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "category_name": "衣甲",
+          "subtypes": [
+            {
+              "type1": 0,
+              "name": "甲"
+            },
+            {
+              "type1": 1,
+              "name": "裙"
+            },
+            {
+              "type1": 2,
+              "name": "袍"
+            },
+            {
+              "type1": 3,
+              "name": "衣"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "category_name": "鞋履",
+          "subtypes": [
+            {
+              "type1": 0,
+              "name": "靴"
+            },
+            {
+              "type1": 1,
+              "name": "履"
+            },
+            {
+              "type1": 2,
+              "name": "鞋"
+            },
+            {
+              "type1": 3,
+              "name": "屐"
+            }
+          ]
+        },
+        {
+          "type": 3,
+          "category_name": "佩飾",
+          "subtypes": [
+            {
+              "type1": 0,
+              "name": "玉佩"
+            },
+            {
+              "type1": 1,
+              "name": "瓔珞"
+            },
+            {
+              "type1": 2,
+              "name": "戒指"
+            },
+            {
+              "type1": 3,
+              "name": "手環"
+            }
+          ]
+        },
+        {
+          "type": 4,
+          "category_name": "武器",
+          "subtypes": [
+            {
+              "type1": 0,
+              "name": "劍"
+            },
+            {
+              "type1": 1,
+              "name": "刀"
+            },
+            {
+              "type1": 2,
+              "name": "槍"
+            },
+            {
+              "type1": 3,
+              "name": "錘"
+            },
+            {
+              "type1": 4,
+              "name": "絲帶"
+            },
+            {
+              "type1": 5,
+              "name": "拂塵"
+            }
+          ]
+        }
+      ]
+    },
+    "separator": "·",
+    "suffix_source": {
+      "localization_key": "soulname",
+      "split_delimiter": ",",
+      "entries_by_index": [
+        "小",
+        "風",
+        "花",
+        "雪",
+        "月",
+        "雷",
+        "冰",
+        "金",
+        "木",
+        "水",
+        "火",
+        "土",
+        "晶",
+        "靈",
+        "荔",
+        "貝",
+        "祝",
+        "米",
+        "鳳",
+        "凰",
+        "龍",
+        "石",
+        "草",
+        "葉",
+        "野",
+        "司",
+        "蘇",
+        "素",
+        "宿",
+        "舒",
+        "畢",
+        "赤",
+        "橙",
+        "綠",
+        "青",
+        "蘭",
+        "藍",
+        "紫",
+        "白",
+        "黑",
+        "烏",
+        "艾",
+        "巴",
+        "文",
+        "雲",
+        "雨",
+        "霞",
+        "霧",
+        "非",
+        "霏",
+        "零",
+        "凌",
+        "孤",
+        "海",
+        "河",
+        "江",
+        "流",
+        "湖",
+        "墨",
+        "廣",
+        "師",
+        "義",
+        "元",
+        "危",
+        "薇",
+        "迦",
+        "光",
+        "道",
+        "玄",
+        "魚",
+        "城",
+        "羽",
+        "郁",
+        "雅",
+        "古",
+        "言",
+        "清",
+        "卿",
+        "信",
+        "業",
+        "廉",
+        "蓮",
+        "源",
+        "炎",
+        "泉",
+        "小",
+        "霜",
+        "懷",
+        "清",
+        "霽",
+        "塵",
+        "暗",
+        "露"
+      ],
+      "entry_count": 93,
+      "unique_entry_count": 91,
+      "duplicate_index_weights": {
+        "小": 2,
+        "清": 2
+      },
+      "selection_is_with_replacement": true
+    },
+    "reachable_prefixes": [
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "荒階冠",
+        "complete_name_template": "荒階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "荒階釵",
+        "complete_name_template": "荒階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "荒階笄",
+        "complete_name_template": "荒階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "荒階簪",
+        "complete_name_template": "荒階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "荒階甲",
+        "complete_name_template": "荒階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "荒階裙",
+        "complete_name_template": "荒階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "荒階袍",
+        "complete_name_template": "荒階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "荒階衣",
+        "complete_name_template": "荒階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "荒階靴",
+        "complete_name_template": "荒階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "荒階履",
+        "complete_name_template": "荒階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "荒階鞋",
+        "complete_name_template": "荒階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "荒階屐",
+        "complete_name_template": "荒階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "荒階玉佩",
+        "complete_name_template": "荒階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "荒階瓔珞",
+        "complete_name_template": "荒階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "荒階戒指",
+        "complete_name_template": "荒階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "荒階手環",
+        "complete_name_template": "荒階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "荒階劍",
+        "complete_name_template": "荒階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "荒階刀",
+        "complete_name_template": "荒階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "荒階槍",
+        "complete_name_template": "荒階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "荒階錘",
+        "complete_name_template": "荒階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "荒階絲帶",
+        "complete_name_template": "荒階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 0,
+        "level_prefix": "荒階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "荒階拂塵",
+        "complete_name_template": "荒階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "洪階冠",
+        "complete_name_template": "洪階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "洪階釵",
+        "complete_name_template": "洪階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "洪階笄",
+        "complete_name_template": "洪階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "洪階簪",
+        "complete_name_template": "洪階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "洪階甲",
+        "complete_name_template": "洪階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "洪階裙",
+        "complete_name_template": "洪階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "洪階袍",
+        "complete_name_template": "洪階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "洪階衣",
+        "complete_name_template": "洪階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "洪階靴",
+        "complete_name_template": "洪階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "洪階履",
+        "complete_name_template": "洪階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "洪階鞋",
+        "complete_name_template": "洪階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "洪階屐",
+        "complete_name_template": "洪階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "洪階玉佩",
+        "complete_name_template": "洪階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "洪階瓔珞",
+        "complete_name_template": "洪階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "洪階戒指",
+        "complete_name_template": "洪階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "洪階手環",
+        "complete_name_template": "洪階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "洪階劍",
+        "complete_name_template": "洪階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "洪階刀",
+        "complete_name_template": "洪階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "洪階槍",
+        "complete_name_template": "洪階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "洪階錘",
+        "complete_name_template": "洪階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "洪階絲帶",
+        "complete_name_template": "洪階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 1,
+        "level_prefix": "洪階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "洪階拂塵",
+        "complete_name_template": "洪階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "宙階冠",
+        "complete_name_template": "宙階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "宙階釵",
+        "complete_name_template": "宙階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "宙階笄",
+        "complete_name_template": "宙階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "宙階簪",
+        "complete_name_template": "宙階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "宙階甲",
+        "complete_name_template": "宙階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "宙階裙",
+        "complete_name_template": "宙階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "宙階袍",
+        "complete_name_template": "宙階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "宙階衣",
+        "complete_name_template": "宙階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "宙階靴",
+        "complete_name_template": "宙階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "宙階履",
+        "complete_name_template": "宙階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "宙階鞋",
+        "complete_name_template": "宙階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "宙階屐",
+        "complete_name_template": "宙階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "宙階玉佩",
+        "complete_name_template": "宙階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "宙階瓔珞",
+        "complete_name_template": "宙階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "宙階戒指",
+        "complete_name_template": "宙階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "宙階手環",
+        "complete_name_template": "宙階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "宙階劍",
+        "complete_name_template": "宙階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "宙階刀",
+        "complete_name_template": "宙階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "宙階槍",
+        "complete_name_template": "宙階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "宙階錘",
+        "complete_name_template": "宙階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "宙階絲帶",
+        "complete_name_template": "宙階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 2,
+        "level_prefix": "宙階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "宙階拂塵",
+        "complete_name_template": "宙階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "宇階冠",
+        "complete_name_template": "宇階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "宇階釵",
+        "complete_name_template": "宇階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "宇階笄",
+        "complete_name_template": "宇階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "宇階簪",
+        "complete_name_template": "宇階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "宇階甲",
+        "complete_name_template": "宇階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "宇階裙",
+        "complete_name_template": "宇階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "宇階袍",
+        "complete_name_template": "宇階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "宇階衣",
+        "complete_name_template": "宇階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "宇階靴",
+        "complete_name_template": "宇階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "宇階履",
+        "complete_name_template": "宇階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "宇階鞋",
+        "complete_name_template": "宇階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "宇階屐",
+        "complete_name_template": "宇階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "宇階玉佩",
+        "complete_name_template": "宇階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "宇階瓔珞",
+        "complete_name_template": "宇階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "宇階戒指",
+        "complete_name_template": "宇階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "宇階手環",
+        "complete_name_template": "宇階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "宇階劍",
+        "complete_name_template": "宇階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "宇階刀",
+        "complete_name_template": "宇階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "宇階槍",
+        "complete_name_template": "宇階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "宇階錘",
+        "complete_name_template": "宇階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "宇階絲帶",
+        "complete_name_template": "宇階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 3,
+        "level_prefix": "宇階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "宇階拂塵",
+        "complete_name_template": "宇階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "黃階冠",
+        "complete_name_template": "黃階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "黃階釵",
+        "complete_name_template": "黃階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "黃階笄",
+        "complete_name_template": "黃階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "黃階簪",
+        "complete_name_template": "黃階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "黃階甲",
+        "complete_name_template": "黃階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "黃階裙",
+        "complete_name_template": "黃階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "黃階袍",
+        "complete_name_template": "黃階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "黃階衣",
+        "complete_name_template": "黃階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "黃階靴",
+        "complete_name_template": "黃階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "黃階履",
+        "complete_name_template": "黃階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "黃階鞋",
+        "complete_name_template": "黃階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "黃階屐",
+        "complete_name_template": "黃階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "黃階玉佩",
+        "complete_name_template": "黃階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "黃階瓔珞",
+        "complete_name_template": "黃階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "黃階戒指",
+        "complete_name_template": "黃階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "黃階手環",
+        "complete_name_template": "黃階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "黃階劍",
+        "complete_name_template": "黃階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "黃階刀",
+        "complete_name_template": "黃階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "黃階槍",
+        "complete_name_template": "黃階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "黃階錘",
+        "complete_name_template": "黃階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "黃階絲帶",
+        "complete_name_template": "黃階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 4,
+        "level_prefix": "黃階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "黃階拂塵",
+        "complete_name_template": "黃階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "玄階冠",
+        "complete_name_template": "玄階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "玄階釵",
+        "complete_name_template": "玄階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "玄階笄",
+        "complete_name_template": "玄階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "玄階簪",
+        "complete_name_template": "玄階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "玄階甲",
+        "complete_name_template": "玄階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "玄階裙",
+        "complete_name_template": "玄階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "玄階袍",
+        "complete_name_template": "玄階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "玄階衣",
+        "complete_name_template": "玄階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "玄階靴",
+        "complete_name_template": "玄階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "玄階履",
+        "complete_name_template": "玄階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "玄階鞋",
+        "complete_name_template": "玄階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "玄階屐",
+        "complete_name_template": "玄階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "玄階玉佩",
+        "complete_name_template": "玄階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "玄階瓔珞",
+        "complete_name_template": "玄階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "玄階戒指",
+        "complete_name_template": "玄階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "玄階手環",
+        "complete_name_template": "玄階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "玄階劍",
+        "complete_name_template": "玄階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "玄階刀",
+        "complete_name_template": "玄階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "玄階槍",
+        "complete_name_template": "玄階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "玄階錘",
+        "complete_name_template": "玄階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "玄階絲帶",
+        "complete_name_template": "玄階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 5,
+        "level_prefix": "玄階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "玄階拂塵",
+        "complete_name_template": "玄階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "地階冠",
+        "complete_name_template": "地階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "地階釵",
+        "complete_name_template": "地階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "地階笄",
+        "complete_name_template": "地階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "地階簪",
+        "complete_name_template": "地階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "地階甲",
+        "complete_name_template": "地階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "地階裙",
+        "complete_name_template": "地階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "地階袍",
+        "complete_name_template": "地階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "地階衣",
+        "complete_name_template": "地階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "地階靴",
+        "complete_name_template": "地階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "地階履",
+        "complete_name_template": "地階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "地階鞋",
+        "complete_name_template": "地階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "地階屐",
+        "complete_name_template": "地階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "地階玉佩",
+        "complete_name_template": "地階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "地階瓔珞",
+        "complete_name_template": "地階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "地階戒指",
+        "complete_name_template": "地階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "地階手環",
+        "complete_name_template": "地階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "地階劍",
+        "complete_name_template": "地階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "地階刀",
+        "complete_name_template": "地階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "地階槍",
+        "complete_name_template": "地階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "地階錘",
+        "complete_name_template": "地階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "地階絲帶",
+        "complete_name_template": "地階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 6,
+        "level_prefix": "地階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "地階拂塵",
+        "complete_name_template": "地階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 0,
+        "type1": 0,
+        "subtype_prefix": "冠",
+        "prefix": "天階冠",
+        "complete_name_template": "天階冠·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 0,
+        "type1": 1,
+        "subtype_prefix": "釵",
+        "prefix": "天階釵",
+        "complete_name_template": "天階釵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 0,
+        "type1": 2,
+        "subtype_prefix": "笄",
+        "prefix": "天階笄",
+        "complete_name_template": "天階笄·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 0,
+        "type1": 3,
+        "subtype_prefix": "簪",
+        "prefix": "天階簪",
+        "complete_name_template": "天階簪·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 1,
+        "type1": 0,
+        "subtype_prefix": "甲",
+        "prefix": "天階甲",
+        "complete_name_template": "天階甲·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 1,
+        "type1": 1,
+        "subtype_prefix": "裙",
+        "prefix": "天階裙",
+        "complete_name_template": "天階裙·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 1,
+        "type1": 2,
+        "subtype_prefix": "袍",
+        "prefix": "天階袍",
+        "complete_name_template": "天階袍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 1,
+        "type1": 3,
+        "subtype_prefix": "衣",
+        "prefix": "天階衣",
+        "complete_name_template": "天階衣·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 2,
+        "type1": 0,
+        "subtype_prefix": "靴",
+        "prefix": "天階靴",
+        "complete_name_template": "天階靴·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 2,
+        "type1": 1,
+        "subtype_prefix": "履",
+        "prefix": "天階履",
+        "complete_name_template": "天階履·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 2,
+        "type1": 2,
+        "subtype_prefix": "鞋",
+        "prefix": "天階鞋",
+        "complete_name_template": "天階鞋·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 2,
+        "type1": 3,
+        "subtype_prefix": "屐",
+        "prefix": "天階屐",
+        "complete_name_template": "天階屐·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 3,
+        "type1": 0,
+        "subtype_prefix": "玉佩",
+        "prefix": "天階玉佩",
+        "complete_name_template": "天階玉佩·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 3,
+        "type1": 1,
+        "subtype_prefix": "瓔珞",
+        "prefix": "天階瓔珞",
+        "complete_name_template": "天階瓔珞·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 3,
+        "type1": 2,
+        "subtype_prefix": "戒指",
+        "prefix": "天階戒指",
+        "complete_name_template": "天階戒指·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 3,
+        "type1": 3,
+        "subtype_prefix": "手環",
+        "prefix": "天階手環",
+        "complete_name_template": "天階手環·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 0,
+        "subtype_prefix": "劍",
+        "prefix": "天階劍",
+        "complete_name_template": "天階劍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 1,
+        "subtype_prefix": "刀",
+        "prefix": "天階刀",
+        "complete_name_template": "天階刀·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 2,
+        "subtype_prefix": "槍",
+        "prefix": "天階槍",
+        "complete_name_template": "天階槍·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 3,
+        "subtype_prefix": "錘",
+        "prefix": "天階錘",
+        "complete_name_template": "天階錘·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 4,
+        "subtype_prefix": "絲帶",
+        "prefix": "天階絲帶",
+        "complete_name_template": "天階絲帶·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      },
+      {
+        "level": 7,
+        "level_prefix": "天階",
+        "type": 4,
+        "type1": 5,
+        "subtype_prefix": "拂塵",
+        "prefix": "天階拂塵",
+        "complete_name_template": "天階拂塵·{soulname[i]}{soulname[j]}",
+        "suffix_index_pairs": {
+          "i": "0..92",
+          "j": "0..92"
+        }
+      }
+    ],
+    "output_count_by_source_indices": 1522224,
+    "reachable_output_rule": "For each listed prefix, append separator + entries_by_index[i] + entries_by_index[j] for every ordered pair i,j in 0..92; duplicate text entries retain their separate index weight.",
+    "explicit_combination_count": 1522224
+  },
+  "split_api_mapping": {
+    "signature": "Regex.Split(string input, string pattern, RegexOptions options)",
+    "raw_arguments": {
+      "input": "soulname localization value",
+      "pattern": "comma separator string",
+      "options": "RegexOptions.IgnoreCase (1)",
+      "il2cpp_method_info": "null (0); three-argument managed overload"
+    },
+    "semantics": "Splits the full comma-delimited soulname value; this overload has no count parameter. IgnoreCase does not change matching of the comma separator.",
+    "evidence": {
+      "binary_callsite": [
+        "0x00B34600",
+        "0x00B34604",
+        "0x00B34608"
+      ],
+      "cpp2il_call": "Call Regex.Split, X0, X1, X2",
+      "managed_signature": "public static String[] Split(string input, string pattern, RegexOptions options) { }",
+      "same_build_method_entry": "0x0148D1A0",
+      "four_argument_overload_entry": "0x0148D288",
+      "enum_value": "RegexOptions.IgnoreCase = 1"
+    }
+  },
+  "cross_checks": {
+    "cpp2il_isil": "Same-build equip.txt labels get_name/initname and classifies the two call sites as Random.Range; all required addresses/raw words were independently checked against llvm-objdump.",
+    "regex_split_overload": "Same-build Regex.cs, RegexOptions.cs, and Regex.txt map the call target 0x0148D1A0 to Split(input, pattern, options); the separate four-argument timeout overload starts at 0x0148D288. The passed value 1 is IgnoreCase, so the call has no count argument.",
+    "unity_random_overload": "Same-build Random.txt contains the Int32 Range(minInclusive,maxExclusive) overload; static dispatch at 0x16E6780 is cross-identified by the same-build indirect RNG report.",
+    "localized_resource_export": "Pinned resources.assets-40-af.json supplies every emitted mlevel0..7, equip00..45, separator, and 93 comma-delimited soulname index values.",
+    "cttypes_category_domain": "Pinned cttypes report confirms five categories; its subtype integer ranges (0..3 for categories 0..3 and 0..5 for category 4) agree with the 22 equipXY resource keys."
+  },
+  "counts": {
+    "confirmed": 9,
+    "unconfirmed": 2,
+    "confirmed_items": [
+      "UnityFramework identity",
+      "get_name cache branches and field return",
+      "initname two Range call sites and bounds branches",
+      "name key templates and output composition",
+      "22 subtype prefixes and eight tier prefixes",
+      "93 suffix indices / 91 unique values",
+      "conditional soulname write at level >= 6",
+      "same-build overload identity",
+      "name output index-space cardinality"
+    ],
+    "unconfirmed_items": [
+      "underlying Unity RNG state transitions",
+      "runtime exceptions/side effects of opaque failure and resource helper calls"
+    ]
+  },
+  "verification": {
+    "status": "PASS",
+    "raw_anchor_count": 33,
+    "expected_raw_anchor_count": 33,
+    "reachable_prefix_count": 176,
+    "reachable_name_count_by_index_pairs": 1522224,
+    "notes": "All complete output strings are represented exhaustively as 176 concrete prefix rows × every ordered pair of 93 source indices. Duplicate localized text indices remain distinct and retain their selection weights."
+  }
+}

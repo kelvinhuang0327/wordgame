@@ -1,0 +1,248 @@
+{
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "method": {
+    "name": "root.showfightatk",
+    "address": "0xb71f10"
+  },
+  "source_hashes": {
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "root.cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "mydicfloat.txt": "f3a98d77741970620da5bcd547fdafd1a08b1925b5b04494dc9ae9f8203c03cd",
+    "mydicfloat.cs": "1872de23db6eb3ead197d89707a2f72aac918c68fd60bf6c3a2b3d6aeaf89743",
+    "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "native_fields": {
+    "team_current_attack": "person._atk",
+    "team_max_attack": "person.atkmax"
+  },
+  "team_sum_fields": {
+    "current_attack_offset": "0xEC",
+    "maximum_attack_offset": "0x11C"
+  },
+  "attack_ledger": {
+    "owner_field": "root.floats @ +0xC8",
+    "value_type": "mydicfloat.re: Dictionary<String, Double>",
+    "setter": {
+      "method": "mydicfloat.set_Item(string, double)",
+      "address": "0x00B3C234"
+    },
+    "writes": {
+      "atk": {
+        "address": "0x00B722D4",
+        "value_register": "D9",
+        "meaning": "sum of eligible person._atk fields"
+      },
+      "atkmax": {
+        "address": "0x00B722EC",
+        "value_register": "D8",
+        "meaning": "sum of eligible person.atkmax fields"
+      }
+    },
+    "consumer": {
+      "method": "root.ccrect0 @ 0x00BD1224",
+      "reads_key": "atk",
+      "getter_address": "0x00B3C18C",
+      "caller": "0x00BD1534",
+      "evidence": "Hash-pinned ccrect0 body loads the same atk string-literal handle, then calls the hash-pinned mydicfloat.get_Item body before the settlement ratio."
+    },
+    "native_sum_precision": "Each int32 person stat is converted to float64 and accumulated in D9/D8; the dictionary setter stores a double."
+  },
+  "string_handles": {
+    "team_current_attack": {
+      "address": "0x1e68e40",
+      "literal_index": 8566,
+      "literal": "atk",
+      "adrp_pc": "0xb720a0",
+      "add_pc": "0xb720a4",
+      "add_immediate": "0xe40"
+    },
+    "team_max_attack": {
+      "address": "0x1e68e48",
+      "literal_index": 8567,
+      "literal": "atkmax",
+      "adrp_pc": "0xb722b8",
+      "add_pc": "0xb722bc",
+      "add_immediate": "0xe48"
+    },
+    "dangerous_component": {
+      "address": "0x1e70888",
+      "literal_index": 12479,
+      "literal": "text0/ftre0",
+      "adrp_pc": "0xb72568",
+      "add_pc": "0xb7256c",
+      "add_immediate": "0x888"
+    },
+    "ordinary_component": {
+      "address": "0x1e70890",
+      "literal_index": 12480,
+      "literal": "text0/ftre1",
+      "adrp_pc": "0xb7259c",
+      "add_pc": "0xb725a0",
+      "add_immediate": "0x890"
+    },
+    "easy_component": {
+      "address": "0x1e70898",
+      "literal_index": 12481,
+      "literal": "text0/ftre2",
+      "adrp_pc": "0xb7265c",
+      "add_pc": "0xb72660",
+      "add_immediate": "0x898"
+    }
+  },
+  "labels": {
+    "dangerous": {
+      "key": "fighte0",
+      "label": "非常危險",
+      "component": "text0/ftre0"
+    },
+    "ordinary": {
+      "key": "fighte1",
+      "label": "普普通通",
+      "component": "text0/ftre1"
+    },
+    "easy": {
+      "key": "fighte2",
+      "label": "輕鬆獲勝",
+      "component": "text0/ftre2"
+    }
+  },
+  "expected_outcomes": {
+    "dangerous": {
+      "label": "非常危險",
+      "component": "text0/ftre0"
+    },
+    "ordinary": {
+      "label": "普普通通",
+      "component": "text0/ftre1"
+    },
+    "easy": {
+      "label": "輕鬆獲勝",
+      "component": "text0/ftre2"
+    }
+  },
+  "native_constants": {
+    "address_page": "0x1a9a000",
+    "team_danger_multiplier_double": 0.699999988079071,
+    "team_easy_multiplier_double": 0.30000001192092896,
+    "target_multiplier_single": 1.2000000476837158,
+    "target_fraction_single": 0.25,
+    "target_scale_example_attack_100": 30.000001907348633
+  },
+  "thresholds": {
+    "target_scale": 30.000001907348633,
+    "danger_condition": "teamCurrentAttack * float64(0.7f) < float32(float32(int32(fightatk) * 1.2f) * 0.25f)",
+    "easy_condition": "teamCurrentAttack * float64(0.3f) > the_same_float32_target_threshold",
+    "ordinary_condition": "neither strict condition is true",
+    "first_comparison_register": "D8 receives FCVT S8,S1 before the compare",
+    "second_comparison_register": "D8 still contains the promoted target threshold; it is not the earlier atkmax sum",
+    "strictness": {
+      "danger": "strict less-than",
+      "easy": "strict greater-than"
+    }
+  },
+  "flow": {
+    "conditional_branches": {
+      "0xb72564": "0xb725cc",
+      "0xb72608": "0xb7268c"
+    },
+    "game_object_set_active_calls": {
+      "0xb72598": "0x16ecc84",
+      "0xb72624": "0x16ecc84",
+      "0xb72658": "0x16ecc84",
+      "0xb726a4": "0x16ecc84",
+      "0xb726d8": "0x16ecc84",
+      "0xb7270c": "0x16ecc84"
+    },
+    "set_active_values": {
+      "0xb72590": 1,
+      "0xb725c4": 0,
+      "0xb7261c": 0,
+      "0xb72650": 0,
+      "0xb72684": 1,
+      "0xb7269c": 0,
+      "0xb726d0": 1,
+      "0xb72704": 0
+    },
+    "component_visibility_by_outcome": {
+      "dangerous": {
+        "dangerous": true,
+        "ordinary": false,
+        "easy": false
+      },
+      "ordinary": {
+        "dangerous": false,
+        "ordinary": true,
+        "easy": false
+      },
+      "easy": {
+        "dangerous": false,
+        "ordinary": false,
+        "easy": true
+      }
+    },
+    "native_preview_labels": {
+      "dangerous": "fighte0 / text0/ftre0",
+      "ordinary": "fighte1 / text0/ftre1",
+      "easy": "fighte2 / text0/ftre2"
+    },
+    "attack_ledger_handoff_confirmed": true,
+    "full_settlement_recovered": false
+  },
+  "verified_arm64_words": {
+    "0xb720a0": "0xd00097b9",
+    "0xb720a4": "0x91390339",
+    "0xb72280": "0xbd40ef80",
+    "0xb7228c": "0x1e602929",
+    "0xb72290": "0xbd411f80",
+    "0xb7229c": "0x1e602908",
+    "0xb722b8": "0xd00097bb",
+    "0xb722bc": "0x9139237b",
+    "0xb722c0": "0xf9406660",
+    "0xb722c8": "0xf9400321",
+    "0xb722cc": "0x1e604120",
+    "0xb722d4": "0x97ff27d8",
+    "0xb722d8": "0xf9406660",
+    "0xb722e0": "0xf9400361",
+    "0xb722e4": "0x1e604100",
+    "0xb722ec": "0x97ff27d2",
+    "0xb72520": "0xbd402120",
+    "0xb72524": "0x5e21d808",
+    "0xb72538": "0x52933348",
+    "0xb7253c": "0x72a7f328",
+    "0xb72540": "0x1e270101",
+    "0xb72544": "0x1e210901",
+    "0xb72548": "0x1e2a1002",
+    "0xb7254c": "0x1e220821",
+    "0xb72550": "0x1e22c028",
+    "0xb72554": "0x90007948",
+    "0xb72558": "0xfd436901",
+    "0xb7255c": "0x1e610800",
+    "0xb72560": "0x1e682000",
+    "0xb72564": "0x54000345",
+    "0xb72568": "0xd00097e8",
+    "0xb7259c": "0xd00097e8",
+    "0xb725c8": "0x14000043",
+    "0xb725e0": "0x90007948",
+    "0xb725e4": "0xfd436d01",
+    "0xb725e8": "0x1e610809",
+    "0xb725ec": "0xd00097e8",
+    "0xb72604": "0x1e682120",
+    "0xb72608": "0x5400042d",
+    "0xb72628": "0xd00097e8",
+    "0xb7265c": "0xd00097e8",
+    "0xb726a8": "0xd00097e8",
+    "0xb726dc": "0xd00097e8",
+    "0xb7270c": "0x942de95e"
+  },
+  "limitations": [
+    "The team-total handoff from showfightatk to the atk ledger key read by ccrect0 is confirmed. Other settlement branches are covered in native-combat-settlement-analysis.json; exact original runtime interaction and controlled output parity remain unverified.",
+    "The expected-force preview totals include the verified native role/checklive filters but do not prove the battle coroutine's exact fighter collection or any independent party-size cap.",
+    "The formula is statically mapped from build 1.368; controlled original-app input/output comparison remains unavailable."
+  ]
+}

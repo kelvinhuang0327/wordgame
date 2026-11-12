@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_PERSONAL_DEATH_HISTORY_19_20",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "evidence_hashes": {
+    "infohistory_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "resource_json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "death_analysis": "236986b87efedb089f9d301a5507b9f1c4df2dcbaddebef819a5522e776da99d"
+  },
+  "personal_writer_layouts": {
+    "19": {
+      "method": "person.deadfly",
+      "event_id": 19,
+      "personal_history_array_length": 3,
+      "personal_payload": "[year, 19, heirPersonId]",
+      "heir_id_source": "selected first live-eligible apprentice ID retained in W20"
+    },
+    "20": {
+      "method": "person.deadfly",
+      "event_id": 20,
+      "personal_history_array_length": 2,
+      "personal_payload": "[year, 20]",
+      "scope_note": "The sect/root event-20 payload separately includes deceasedPersonId; it is not appended to this person's personal history row."
+    }
+  },
+  "formatter_dispatch": {
+    "19": {
+      "jump_table_entry_va": "0x1a9a3dc",
+      "jump_table_halfword": "0x56b",
+      "branch_target_va": "0xaf2ce0"
+    },
+    "20": {
+      "jump_table_entry_va": "0x1a9a3de",
+      "jump_table_halfword": "0xe64",
+      "branch_target_va": "0xaf50c4"
+    }
+  },
+  "formatter_output_layouts": {
+    "19": {
+      "output_string_array_length": 2,
+      "segments": [
+        "event0 + list[0].ToString() + event1 + ieventt190",
+        "name{list[2]} when input Int32[] length >= 3"
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "literal_index": 9620,
+          "slot_va": "0x1e6af30",
+          "text": "第",
+          "condition": "unconditional branch lookup"
+        },
+        {
+          "key": "event1",
+          "literal_index": 9622,
+          "slot_va": "0x1e6af40",
+          "text": "年 ",
+          "condition": "unconditional branch lookup"
+        },
+        {
+          "key": "ieventt190",
+          "literal_index": 10595,
+          "slot_va": "0x1e6cda8",
+          "text": "儲物袋裡的法寶被傳給了他的首徒",
+          "condition": "unconditional branch lookup"
+        },
+        {
+          "key": "name",
+          "literal_index": 11325,
+          "slot_va": "0x1e6e478",
+          "text": "姓名 ",
+          "condition": "length >= 3"
+        }
+      ]
+    },
+    "20": {
+      "output_string_array_length": 1,
+      "segments": [
+        "event0 + list[0].ToString() + event1 + ieventt200"
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "literal_index": 9620,
+          "slot_va": "0x1e6af30",
+          "text": "第",
+          "condition": "unconditional branch lookup"
+        },
+        {
+          "key": "event1",
+          "literal_index": 9622,
+          "slot_va": "0x1e6af40",
+          "text": "年 ",
+          "condition": "unconditional branch lookup"
+        },
+        {
+          "key": "ieventt200",
+          "literal_index": 10596,
+          "slot_va": "0x1e6cdb0",
+          "text": "由於沒有弟子，儲物袋的法寶被送入宗門公庫",
+          "condition": "unconditional branch lookup"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Original-app runtime output and native line wrapping were not compared.",
+    "The persons_log serialization path is established by the separate native-person-history-year analysis.",
+    "Year cache refresh order at the exact deadfly call site remains unverified."
+  ]
+}

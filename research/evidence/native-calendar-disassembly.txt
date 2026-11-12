@@ -1,0 +1,44 @@
+Native calendar date mapping
+============================
+
+Target
+------
+  /Applications/建立门派.app/Wrapper/ProductName.app
+  bundle com.hydrozoa.bac, version 1.368, build 4, ARM64
+
+The analysis script verifies the shipped UnityFramework and metadata hashes,
+checks the listed raw ARM64 words, resolves ADRP/ADD targets from those bytes,
+and decodes their IL2CPP string-literal usage handles. Cpp2IL's rendered ADRP
+page annotations are not used to resolve globals.
+
+Counter update
+--------------
+  root.addday @ 0x00BD0954 reads root's integer dictionary at field 0xA8, gets
+  key `time`, computes old_value + 1, and writes it back. The one-xun main-loop
+call path is documented in native-time-loop-analysis.json.
+
+Displayed date conversion
+-------------------------
+  root.redate @ 0x00B65F6C reads `time` and derives the display components:
+
+    year       = floor(time / 36) + 1
+    year_rem   = time mod 36
+    month      = floor(year_rem / 3) + 1
+    xun_index  = year_rem mod 3
+
+  Raw ARM64 reciprocal-multiply sequences implement the divisions by 36 and 3.
+  `xun_index` 0, 1, 2 selects date3, date4, date5, localized respectively as
+  上旬, 中旬, 下旬. date0/date1/date2 are 第/年/月. The formatter also writes the
+  derived year into the `year` dictionary key.
+
+Scope and remaining uncertainty
+-------------------------------
+  This verifies 12 numeric months per 36-xun year and three xun per month. The
+  fresh-game path through root.startgame derives time=0. The verified
+  startgame1 and loadgame/preloopgame handlers refresh year through
+  showlrect0 -> redate before mainloop0 processes the first xun. Event 12 then
+  runs before the current loop's redate and addday, so its first fresh-game
+  year is 1; loaded games use floor(loaded_time / 36) + 1. Scene callback
+  selection, the formatter's four-season gameplay grouping, native runtime
+  scheduling and controlled app comparison remain separately unverified.
+Reproduce with: python3 scripts/decode_native_calendar.py

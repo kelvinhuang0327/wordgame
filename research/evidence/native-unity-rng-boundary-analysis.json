@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_RANDOM_METADATA_SURFACE_4_METHODS; PASS_HASH_PINNED_NATIVE_WRAPPER_CACHE_SURFACE_4_METHODS; PASS_HASH_PINNED_NATIVE_BINARY_WRAPPER_SURFACE_4_METHODS; PASS_HASH_PINNED_NATIVE_XORSHIFT128_AND_RANGE_CORE; PASS_HASH_PINNED_OS_ENTROPY_SUCCESS_PATH; PASS_MANAGED_RNG_STATE_SCAN_0_OF_12137_FILES; PASS_HASH_PINNED_ASSEMBLY_CSHARP_RANDOM_CALLS_341_INSTRUCTIONS_33_METHODS; PROCESS_START_RNG_STATE_AND_STREAM_PARITY_UNRESOLVED",
+  "target": {
+    "application": "建立门派",
+    "version": "1.368/4",
+    "unity_version": "2022.3.62f3",
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "metadata_version": 31
+    }
+  },
+  "rea_metadata_observation": {
+    "authority": "shipped-artifact",
+    "metadata_parent_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "type_view_digest": "d4ac99f0d34e9ed5ff7b147f1d531299fd34c35d67b2df1cd471f3ecb24d26ef",
+    "method_view_digest": "4f1e40f0618840fd8c588874a2bc4d2fbad26491beee9437aa765a7d08ee0713",
+    "metadata_summary_evidence_id": "ev_2e4b68126b29cf187804bc128ad19dcc7e5c10c13f891dba02200921a50bb811",
+    "unity_random_type": {
+      "namespace": "UnityEngine",
+      "name": "Random",
+      "type_index": 5576,
+      "method_start": 40670,
+      "method_count": 4
+    },
+    "methods": [
+      {
+        "index": 40670,
+        "name": "Range"
+      },
+      {
+        "index": 40671,
+        "name": "Range"
+      },
+      {
+        "index": 40672,
+        "name": "RandomRangeInt"
+      },
+      {
+        "index": 40673,
+        "name": "get_value"
+      }
+    ],
+    "native_method_address_linkage": {
+      "status": "RESOLVED_FROM_HASH_PINNED_NATIVE_REGISTRATION_STUBS",
+      "partial_evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd",
+      "reason": "The metadata-linkage provider could not resolve chained fixups, but direct ARM64 registration stubs and the internal-call registration helper map the three UnityEngine.Random internal calls to native code addresses."
+    }
+  },
+  "source_hashes": {
+    ".research-cache/cpp2il-output/DiffableCs/UnityEngine.CoreModule/UnityEngine/Random.cs": "c1cb2af3b67089c4cd3c8d07c514a0d6911b93df0ebc665966345bea4867b2e5",
+    ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
+    "src/native-unity-rng.mjs": "2d86b99566b432511a2568d4807d22bb3cc204e9bc1ef4c40b75da8f8f52c497",
+    "test/native-unity-rng.test.mjs": "5844888690292e038312e725be73a609837316ed22b504406646256dd3cd0240"
+  },
+  "managed_source_scans": [
+    {
+      "root": ".research-cache/cpp2il-isil/IsilDump",
+      "included_files": "**/*.txt",
+      "file_count": 6500,
+      "corpus_sha256": "efb834fe861219e3410253ae849ac5b98c241e7fffb912bdd616939f79807bc7",
+      "hash_recipe": "SHA-256 over sorted relative POSIX path + NUL + raw bytes + NUL for each included file",
+      "rng_state_api_pattern": "(?:UnityEngine\\s*\\.\\s*)?Random\\s*(?:\\.|::)\\s*(?:InitState|state|GetState|SetState|get_state|set_state)\\b",
+      "rng_state_api_match_count": 0,
+      "matches": []
+    },
+    {
+      "root": ".research-cache/cpp2il-output/DiffableCs",
+      "included_files": "**/*.cs",
+      "file_count": 5637,
+      "corpus_sha256": "0c0bfba52a4fd08335ddc59b47e9d845ebc24101d1d2959a45395d28d34baa58",
+      "hash_recipe": "SHA-256 over sorted relative POSIX path + NUL + raw bytes + NUL for each included file",
+      "rng_state_api_pattern": "(?:UnityEngine\\s*\\.\\s*)?Random\\s*(?:\\.|::)\\s*(?:InitState|state|GetState|SetState|get_state|set_state)\\b",
+      "rng_state_api_match_count": 0,
+      "matches": []
+    }
+  ],
+  "assembly_csharp_random_callsites": {
+    "authority": "hash-pinned-shipped-assembly-csharp-isil",
+    "directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+    "corpus_file_count": 161,
+    "corpus_identity": "efb834fe861219e3410253ae849ac5b98c241e7fffb912bdd616939f79807bc7",
+    "instruction_semantics": "counts direct ISIL Call instructions naming Random.get_value or Random.Range; not a runtime draw count",
+    "call_instruction_counts": {
+      "get_value": 210,
+      "Range": 131,
+      "RandomRangeInt": 0
+    },
+    "total_call_instructions": 341,
+    "methods_with_calls": 33,
+    "files_with_calls": 6,
+    "hash_pinned_method_inputs": {
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+    },
+    "methods": [
+      {
+        "file": "Assembly-CSharp/dns.txt",
+        "method": "System.Int32[] randomface(System.Int32 type, System.Int32 pid)",
+        "call_instructions": 18,
+        "api_counts": {
+          "Range": 18
+        }
+      },
+      {
+        "file": "Assembly-CSharp/dns.txt",
+        "method": "System.Int32[] randomsoulface(System.Int32 type)",
+        "call_instructions": 6,
+        "api_counts": {
+          "Range": 6
+        }
+      },
+      {
+        "file": "Assembly-CSharp/equip.txt",
+        "method": "System.String initname()",
+        "call_instructions": 2,
+        "api_counts": {
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void fallin(person p0)",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Int32 lvup()",
+        "call_instructions": 3,
+        "api_counts": {
+          "get_value": 2,
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void leaveevent()",
+        "call_instructions": 8,
+        "api_counts": {
+          "get_value": 8
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void leavec(System.Int32 p0n = -1)",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void exile()",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void addday()",
+        "call_instructions": 213,
+        "api_counts": {
+          "get_value": 164,
+          "Range": 49
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void wedding()",
+        "call_instructions": 2,
+        "api_counts": {
+          "get_value": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void dead(System.Int32 num = -1)",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/person.txt",
+        "method": "System.Void reladead(person p9, System.Int32 rela)",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void creatname(person p0, System.Int32 type)",
+        "call_instructions": 2,
+        "api_counts": {
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "person creatperson(System.Int32 type, System.Int32 level)",
+        "call_instructions": 4,
+        "api_counts": {
+          "get_value": 2,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void showcrect00()",
+        "call_instructions": 3,
+        "api_counts": {
+          "get_value": 1,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "equip createquip(System.Int32 lv, System.Int32 maker, System.Int32 type0 = -1)",
+        "call_instructions": 8,
+        "api_counts": {
+          "Range": 7,
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void showchampion1()",
+        "call_instructions": 5,
+        "api_counts": {
+          "get_value": 3,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void exile(System.Int32 num)",
+        "call_instructions": 3,
+        "api_counts": {
+          "get_value": 2,
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Int32 creatbook(System.Int32 p0n)",
+        "call_instructions": 4,
+        "api_counts": {
+          "get_value": 3,
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Int32 creatlegacy(System.Int32 p0n)",
+        "call_instructions": 4,
+        "api_counts": {
+          "get_value": 2,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void usedanlist(System.Int32 p0n, System.Int32 num)",
+        "call_instructions": 1,
+        "api_counts": {
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void startgame2()",
+        "call_instructions": 2,
+        "api_counts": {
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void ccrect0()",
+        "call_instructions": 3,
+        "api_counts": {
+          "Range": 2,
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void addday()",
+        "call_instructions": 3,
+        "api_counts": {
+          "get_value": 2,
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Boolean checkprot(System.Single taratk, System.Int32 type, System.Int32 tar = 0)",
+        "call_instructions": 2,
+        "api_counts": {
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void doevent(System.Int32[] temp)",
+        "call_instructions": 5,
+        "api_counts": {
+          "get_value": 3,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void guestevent(person p0)",
+        "call_instructions": 19,
+        "api_counts": {
+          "get_value": 3,
+          "Range": 16
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Int32[] beanface(System.Int32 type, System.Int32[] face1, System.Int32[] face2)",
+        "call_instructions": 3,
+        "api_counts": {
+          "get_value": 1,
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void leaveevent(System.Int32 type, person p0)",
+        "call_instructions": 8,
+        "api_counts": {
+          "get_value": 3,
+          "Range": 5
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void clearspeed()",
+        "call_instructions": 2,
+        "api_counts": {
+          "Range": 2
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root.txt",
+        "method": "System.Void cwtime(System.Int32 type)",
+        "call_instructions": 1,
+        "api_counts": {
+          "Range": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root_NestedType__getpost_d__408.txt",
+        "method": "System.Boolean MoveNext()",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      },
+      {
+        "file": "Assembly-CSharp/root_NestedType__getpostnowait_d__409.txt",
+        "method": "System.Boolean MoveNext()",
+        "call_instructions": 1,
+        "api_counts": {
+          "get_value": 1
+        }
+      }
+    ],
+    "limitations": [
+      "ISIL call-instruction counts do not determine runtime branch frequency or the number of draws in a playthrough.",
+      "Calls through unresolved native, indirect, reflective, or other-assembly paths are outside this direct-call inventory.",
+      "The callsite inventory does not reveal the native PRNG algorithm, process seed/state, or cross-system stream parity."
+    ]
+  },
+  "native_icall_wrapper_surface": {
+    "source": ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt",
+    "source_sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
+    "wrapper_count": 4,
+    "wrappers": [
+      {
+        "method": "UnityEngine.Random.Range(System.Single, System.Single)",
+        "entry_va": "0x016E6724",
+        "cache_slot": "[X19 + 0x2D8]",
+        "cache_store": "STR X0, [X19 + 0x2D8]",
+        "dispatch": "BR X0",
+        "resolver_call_va": "0xA548C4",
+        "verified_anchors": [
+          "0x016E6724",
+          "BL 0xA548C4",
+          "STR X0, [X19 + 0x2D8]",
+          "BR X0"
+        ],
+        "interpretation": "resolves and caches a native internal-call function pointer, then dispatches indirectly"
+      },
+      {
+        "method": "UnityEngine.Random.Range(System.Int32, System.Int32)",
+        "entry_va": "0x016E6780",
+        "cache_slot": "[X19 + 0x2E0]",
+        "cache_store": "STR X2, [X19 + 0x2E0]",
+        "dispatch": "BR X2",
+        "resolver_call_va": "0xA548C4",
+        "verified_anchors": [
+          "0x016E6780",
+          "BL 0xA548C4",
+          "STR X2, [X19 + 0x2E0]",
+          "BR X2"
+        ],
+        "interpretation": "resolves and caches a native internal-call function pointer, then dispatches indirectly"
+      },
+      {
+        "method": "UnityEngine.Random.RandomRangeInt(System.Int32, System.Int32)",
+        "entry_va": "0x016E67E4",
+        "cache_slot": "[X19 + 0x2E0]",
+        "cache_store": "STR X2, [X19 + 0x2E0]",
+        "dispatch": "BR X2",
+        "resolver_call_va": "0xA548C4",
+        "verified_anchors": [
+          "0x016E67E4",
+          "BL 0xA548C4",
+          "STR X2, [X19 + 0x2E0]",
+          "BR X2"
+        ],
+        "interpretation": "resolves and caches a native internal-call function pointer, then dispatches indirectly"
+      },
+      {
+        "method": "UnityEngine.Random.get_value()",
+        "entry_va": "0x016E6848",
+        "cache_slot": "[X19 + 0x2E8]",
+        "cache_store": "STR X0, [X19 + 0x2E8]",
+        "dispatch": "BR X0",
+        "resolver_call_va": "0xA548C4",
+        "verified_anchors": [
+          "0x016E6848",
+          "BL 0xA548C4",
+          "STR X0, [X19 + 0x2E8]",
+          "BR X0"
+        ],
+        "interpretation": "resolves and caches a native internal-call function pointer, then dispatches indirectly"
+      }
+    ],
+    "conclusion": "All four exposed UnityEngine.Random methods route through the same native resolver; their Cpp2IL wrapper bodies do not expose the PRNG implementation or runtime seed/state."
+  },
+  "native_binary_wrapper_surface": {
+    "authority": "hash-pinned-shipped-UnityFramework-arm64-machine-code",
+    "binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "address_mapping": "REA Mach-O inspection records __TEXT vmaddr=0 and fileoff=0, so VA equals file offset for these code/string reads.",
+    "architecture": "arm64",
+    "wrapper_count": 4,
+    "wrappers": [
+      {
+        "method": "UnityEngine.Random.Range(System.Single, System.Single)",
+        "entry_va": "0x016E6724",
+        "icall_name_va": "0x01C7F0E0",
+        "icall_name": "UnityEngine.Random::Range(System.Single,System.Single)",
+        "resolver_call_va": "0x016E6760",
+        "resolver_target_va": "0x00A548C4",
+        "cache_store_va": "0x016E676C",
+        "cache_store_instruction": "0xF9016E60",
+        "cache_slot": "[X19 + 0x2D8]",
+        "dispatch_va": "0x016E677C",
+        "dispatch_instruction": "0xD61F0000"
+      },
+      {
+        "method": "UnityEngine.Random.Range(System.Int32, System.Int32)",
+        "entry_va": "0x016E6780",
+        "icall_name_va": "0x01C7F117",
+        "icall_name": "UnityEngine.Random::RandomRangeInt(System.Int32,System.Int32)",
+        "resolver_call_va": "0x016E67C0",
+        "resolver_target_va": "0x00A548C4",
+        "cache_store_va": "0x016E67D0",
+        "cache_store_instruction": "0xF9017262",
+        "cache_slot": "[X19 + 0x2E0]",
+        "dispatch_va": "0x016E67E0",
+        "dispatch_instruction": "0xD61F0040"
+      },
+      {
+        "method": "UnityEngine.Random.RandomRangeInt(System.Int32, System.Int32)",
+        "entry_va": "0x016E67E4",
+        "icall_name_va": "0x01C7F117",
+        "icall_name": "UnityEngine.Random::RandomRangeInt(System.Int32,System.Int32)",
+        "resolver_call_va": "0x016E6824",
+        "resolver_target_va": "0x00A548C4",
+        "cache_store_va": "0x016E6834",
+        "cache_store_instruction": "0xF9017262",
+        "cache_slot": "[X19 + 0x2E0]",
+        "dispatch_va": "0x016E6844",
+        "dispatch_instruction": "0xD61F0040"
+      },
+      {
+        "method": "UnityEngine.Random.get_value()",
+        "entry_va": "0x016E6848",
+        "icall_name_va": "0x01C7F155",
+        "icall_name": "UnityEngine.Random::get_value()",
+        "resolver_call_va": "0x016E6874",
+        "resolver_target_va": "0x00A548C4",
+        "cache_store_va": "0x016E6878",
+        "cache_store_instruction": "0xF9017660",
+        "cache_slot": "[X19 + 0x2E8]",
+        "dispatch_va": "0x016E6884",
+        "dispatch_instruction": "0xD61F0000"
+      }
+    ],
+    "conclusion": "All four machine-code wrappers resolve and cache a function pointer through 0xA548C4 before indirect dispatch. Integer Range and RandomRangeInt use the same internal-call name and cache slot. The wrapper code does not reveal the native implementation or PRNG state."
+  },
+  "native_rng_implementation": {
+    "authority": "hash-pinned-shipped-UnityFramework-arm64-machine-code",
+    "binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "native_icall_registration": {
+      "entries": [
+        {
+          "method": "UnityEngine.Random.Range(System.Single, System.Single)",
+          "registration_name_va": "0x01C0A704",
+          "registration_name": "UnityEngine.Random::Range",
+          "native_entry_va": "0x0006A2C0",
+          "registration_helper_va": "0x00247BD0"
+        },
+        {
+          "method": "UnityEngine.Random.RandomRangeInt(System.Int32, System.Int32)",
+          "registration_name_va": "0x01C0A71E",
+          "registration_name": "UnityEngine.Random::RandomRangeInt",
+          "native_entry_va": "0x0006A330",
+          "registration_helper_va": "0x00247BD0"
+        },
+        {
+          "method": "UnityEngine.Random.get_value()",
+          "registration_name_va": "0x01C0A741",
+          "registration_name": "UnityEngine.Random::get_value",
+          "native_entry_va": "0x0006A35C",
+          "registration_helper_va": "0x00247BD0"
+        }
+      ],
+      "shared_add_internal_call_helper_va": "0x00247BD0",
+      "il2cpp_add_internal_call_va": "0x00A52384",
+      "interpretation": "The executable registration stubs pass the exact method name and native implementation address through the shared helper to IL2CPP internal-call registration."
+    },
+    "state": {
+      "shared_getter_va": "0x00017ACEC",
+      "global_pointer_slot_va": "0x0204DB88",
+      "core_state_shape": "four consecutive uint32 state words, updated in place by the verified xorshift128 transition",
+      "initializer_table_va": "0x019859A0",
+      "initializer_table_entry_va": "0x01985B10",
+      "initializer_function_va": "0x0017AE34",
+      "initializer_constructor_va": "0x0017AC24",
+      "initializer_destructor_va": "0x0017ACB0",
+      "initializer_registration_helper_va": "0x002040EC",
+      "constructor_registration_and_dispatch": {
+        "status": "PASS_HASH_PINNED_STATIC_CONSTRUCTOR_REGISTRATION_AND_GUARDED_DISPATCH",
+        "observed": {
+          "registration_helper_va": "0x002040EC",
+          "registration_node_va": "0x01FEC000",
+          "list_head_pointer_va": "0x0204F850",
+          "registration_effect": "Stores constructor at node+0x10, destructor at +0x18, context at +0x08, priority at +0x00 and initialized=false at +0x20, then links the node through +0x28/+0x30. This complete helper body does not call the constructor.",
+          "rng_registration_arguments": {
+            "constructor": "0x0017AC24",
+            "destructor": "0x0017ACB0",
+            "priority": 0,
+            "context": 0
+          },
+          "dispatcher_va": "0x00205718",
+          "dispatcher_effect": "Traverses the same list through node+0x28, then invokes node+0x10 only when non-null and node+0x20 is false, passing node+0x08 in X0; it sets node+0x20=true after the guarded call.",
+          "direct_callers": [
+            {
+              "va": "0x0018B87C",
+              "word": "0x9401E7A7",
+              "kind": "BL"
+            },
+            {
+              "va": "0x00229158",
+              "word": "0x97FF7170",
+              "kind": "BL"
+            }
+          ]
+        },
+        "inferred": "After the RNG node is registered, an execution of the recovered dispatcher can invoke its constructor once while its initialized flag remains false. This is a static pointer/data-flow result, not an observed startup event.",
+        "unresolved": [
+          "The dispatcher invocation time and ordering in a particular original-app process.",
+          "The concrete entropy bytes, first runtime RNG draw, and full cross-system draw ordering."
+        ],
+        "bounded_direct_caller_inventory": {
+          "section": "__TEXT,__text",
+          "start_va": "0x00004000",
+          "end_va_exclusive": "0x00AD0C04",
+          "expected_callers": 2,
+          "produced_callers": 2,
+          "limitations": "Only direct ARM64 B/BL targets in this native __text section are enumerated; indirect and other-section callers are outside this negative-search boundary."
+        },
+        "reused_rea_layout": {
+          "path": "research/evidence/rea-unity-macho.json",
+          "sha256": "8105e07496f2bb63c56d1ed5f6a0cfe5adec63b22f9d50a258b7c6cbc133458f",
+          "evidence_id": "ev_b1783c760bfe29bb057847a766fb43e58161e7158b0e60087c0a63d012396144"
+        },
+        "raw_instruction_evidence": {
+          "registration": [
+            {
+              "va": "0x002040EC",
+              "word": "0xA9010801"
+            },
+            {
+              "va": "0x002040F0",
+              "word": "0xF9000404"
+            },
+            {
+              "va": "0x002040F4",
+              "word": "0xB9000003"
+            },
+            {
+              "va": "0x002040F8",
+              "word": "0x3900801F"
+            },
+            {
+              "va": "0x002040FC",
+              "word": "0xF000F248"
+            },
+            {
+              "va": "0x00204100",
+              "word": "0xF9442909"
+            },
+            {
+              "va": "0x00204104",
+              "word": "0xA902FC09"
+            },
+            {
+              "va": "0x00204108",
+              "word": "0xB4000049"
+            },
+            {
+              "va": "0x0020410C",
+              "word": "0xF9001920"
+            },
+            {
+              "va": "0x00204110",
+              "word": "0xF9042900"
+            },
+            {
+              "va": "0x00204114",
+              "word": "0xD65F03C0"
+            }
+          ],
+          "rng_node_arguments": [
+            {
+              "va": "0x0017AE9C",
+              "word": "0xD000F393"
+            },
+            {
+              "va": "0x0017AEA0",
+              "word": "0x91000273"
+            },
+            {
+              "va": "0x0017AEA4",
+              "word": "0x90000001"
+            },
+            {
+              "va": "0x0017AEA8",
+              "word": "0x91309021"
+            },
+            {
+              "va": "0x0017AEAC",
+              "word": "0x90000002"
+            },
+            {
+              "va": "0x0017AEB0",
+              "word": "0x9132C042"
+            },
+            {
+              "va": "0x0017AEB4",
+              "word": "0xAA1303E0"
+            },
+            {
+              "va": "0x0017AEB8",
+              "word": "0x52800003"
+            },
+            {
+              "va": "0x0017AEBC",
+              "word": "0xD2800004"
+            },
+            {
+              "va": "0x0017AEC0",
+              "word": "0x9402248B"
+            }
+          ],
+          "head_load": [
+            {
+              "va": "0x00205744",
+              "word": "0xD000F248"
+            },
+            {
+              "va": "0x00205748",
+              "word": "0xF9442913"
+            },
+            {
+              "va": "0x0020574C",
+              "word": "0xB4000273"
+            }
+          ],
+          "list_traversal": [
+            {
+              "va": "0x0020576C",
+              "word": "0xF8347913"
+            },
+            {
+              "va": "0x00205770",
+              "word": "0xF9401673"
+            },
+            {
+              "va": "0x00205774",
+              "word": "0xB40000D3"
+            }
+          ],
+          "guarded_dispatch": [
+            {
+              "va": "0x002057D8",
+              "word": "0xF873690A"
+            },
+            {
+              "va": "0x002057DC",
+              "word": "0xF9400949"
+            },
+            {
+              "va": "0x002057E0",
+              "word": "0xB40000C9"
+            },
+            {
+              "va": "0x002057E4",
+              "word": "0x3940814B"
+            },
+            {
+              "va": "0x002057E8",
+              "word": "0x3500008B"
+            },
+            {
+              "va": "0x002057EC",
+              "word": "0xF9400540"
+            },
+            {
+              "va": "0x002057F0",
+              "word": "0xD63F0120"
+            },
+            {
+              "va": "0x002057F4",
+              "word": "0xF94007E8"
+            },
+            {
+              "va": "0x002057F8",
+              "word": "0xF8736909"
+            },
+            {
+              "va": "0x002057FC",
+              "word": "0x39008135"
+            },
+            {
+              "va": "0x00205800",
+              "word": "0x91002273"
+            },
+            {
+              "va": "0x00205804",
+              "word": "0xEB13029F"
+            },
+            {
+              "va": "0x00205808",
+              "word": "0x54FFFE81"
+            }
+          ]
+        }
+      },
+      "bootstrap_template_va": "0x001A44F20",
+      "bootstrap_template_words": [
+        "0x00000000",
+        "0x00000001",
+        "0x6C078966",
+        "0x714ACB3F"
+      ],
+      "initializer_helper_va": "0x0017ACF8",
+      "seed_source": {
+        "status": "PASS_HASH_PINNED_OS_ENTROPY_SUCCESS_PATH",
+        "requested_bytes": 16,
+        "devices": [
+          {
+            "path": "/dev/urandom",
+            "open_flags": 0
+          },
+          {
+            "path": "/dev/random",
+            "open_flags": 4
+          }
+        ],
+        "read_wrapper_va": "0x0197FDFC",
+        "close_wrapper_va": "0x0197F334",
+        "helper_instruction_anchors": [
+          {
+            "va": "0x0021339C",
+            "word": "0xAA0103F3"
+          },
+          {
+            "va": "0x002133A0",
+            "word": "0xAA0003F4"
+          },
+          {
+            "va": "0x002133B4",
+            "word": "0xAA0003F5"
+          },
+          {
+            "va": "0x002133B8",
+            "word": "0x36F800E0"
+          },
+          {
+            "va": "0x002133CC",
+            "word": "0xAA0003F5"
+          },
+          {
+            "va": "0x002133D0",
+            "word": "0x37F801C0"
+          },
+          {
+            "va": "0x002133D4",
+            "word": "0xAA1503E0"
+          },
+          {
+            "va": "0x002133D8",
+            "word": "0xAA1403E1"
+          },
+          {
+            "va": "0x002133DC",
+            "word": "0xAA1303E2"
+          },
+          {
+            "va": "0x002133E4",
+            "word": "0xEB13001F"
+          },
+          {
+            "va": "0x002133E8",
+            "word": "0x1A9F17F3"
+          },
+          {
+            "va": "0x002133EC",
+            "word": "0xAA1503E0"
+          },
+          {
+            "va": "0x002133F4",
+            "word": "0xAA1303E0"
+          },
+          {
+            "va": "0x00213408",
+            "word": "0x52800013"
+          }
+        ],
+        "fallback_device_attempt_condition": "The /dev/random open is attempted only when the /dev/urandom open result is negative.",
+        "read_must_match_requested_length": true,
+        "success_path": "If the registered constructor runs and the read returns exactly 16 bytes, the OS bytes overwrite the bootstrap template and are installed as the four-word state.",
+        "fallback_path": "If neither device can be opened or the exact-length read fails, helper 0x17ACF8 continues through a separate fallback path that is not yet decoded."
+      },
+      "runtime_seed_state": "The entropy source is mapped, but the concrete 128-bit bytes differ per process and were not observed in the running app."
+    },
+    "xorshift128_transition_instruction_evidence": {
+      "float_range": [
+        {
+          "va": "0x0006A2D8",
+          "word": "0xB9400008"
+        },
+        {
+          "va": "0x0006A2DC",
+          "word": "0x4A082D08"
+        },
+        {
+          "va": "0x0006A2E0",
+          "word": "0xFC404000"
+        },
+        {
+          "va": "0x0006A2E4",
+          "word": "0xFD000000"
+        },
+        {
+          "va": "0x0006A2E8",
+          "word": "0xB9400C09"
+        },
+        {
+          "va": "0x0006A2EC",
+          "word": "0x4A482108"
+        },
+        {
+          "va": "0x0006A2F0",
+          "word": "0x4A090108"
+        },
+        {
+          "va": "0x0006A2F4",
+          "word": "0x4A494D08"
+        },
+        {
+          "va": "0x0006A2F8",
+          "word": "0x29012009"
+        }
+      ],
+      "integer_range_forward": [
+        {
+          "va": "0x0007802C",
+          "word": "0xB9400009"
+        },
+        {
+          "va": "0x00078030",
+          "word": "0x4A092D29"
+        },
+        {
+          "va": "0x00078034",
+          "word": "0xFC404000"
+        },
+        {
+          "va": "0x00078038",
+          "word": "0xFD000000"
+        },
+        {
+          "va": "0x0007803C",
+          "word": "0xB9400C0A"
+        },
+        {
+          "va": "0x00078040",
+          "word": "0x4A492129"
+        },
+        {
+          "va": "0x00078044",
+          "word": "0x4A0A0129"
+        },
+        {
+          "va": "0x00078048",
+          "word": "0x4A4A4D29"
+        },
+        {
+          "va": "0x0007804C",
+          "word": "0x2901240A"
+        }
+      ],
+      "integer_range_reverse": [
+        {
+          "va": "0x00078068",
+          "word": "0xB9400009"
+        },
+        {
+          "va": "0x0007806C",
+          "word": "0x4A092D29"
+        },
+        {
+          "va": "0x00078070",
+          "word": "0xFC404000"
+        },
+        {
+          "va": "0x00078074",
+          "word": "0xFD000000"
+        },
+        {
+          "va": "0x00078078",
+          "word": "0xB9400C0A"
+        },
+        {
+          "va": "0x0007807C",
+          "word": "0x4A492129"
+        },
+        {
+          "va": "0x00078080",
+          "word": "0x4A0A0129"
+        },
+        {
+          "va": "0x00078084",
+          "word": "0x4A4A4D29"
+        },
+        {
+          "va": "0x00078088",
+          "word": "0x2901240A"
+        }
+      ],
+      "get_value": [
+        {
+          "va": "0x0006A368",
+          "word": "0xB9400008"
+        },
+        {
+          "va": "0x0006A36C",
+          "word": "0x4A082D08"
+        },
+        {
+          "va": "0x0006A370",
+          "word": "0xFC404000"
+        },
+        {
+          "va": "0x0006A374",
+          "word": "0xFD000000"
+        },
+        {
+          "va": "0x0006A378",
+          "word": "0xB9400C09"
+        },
+        {
+          "va": "0x0006A37C",
+          "word": "0x4A482108"
+        },
+        {
+          "va": "0x0006A380",
+          "word": "0x4A090108"
+        },
+        {
+          "va": "0x0006A384",
+          "word": "0x4A494D08"
+        },
+        {
+          "va": "0x0006A388",
+          "word": "0x29012009"
+        }
+      ]
+    },
+    "value_and_float_range": {
+      "uint32_output_mask": "0x7FFFFF",
+      "float_scale_address_va": "0x01A41310",
+      "float_scale": 1.1920930376163597e-07,
+      "float_scale_word": "0x34000001",
+      "float_scale_exact": "float32(1 / (2^23 - 1))",
+      "get_value_interval": "[0, 1]",
+      "range_formula": "min * r + max * (1 - r), where r is the verified get_value output",
+      "range_draws_per_call": 1
+    },
+    "integer_range": {
+      "helper_va": "0x00078020",
+      "normal_bounds": "For signed min < max, result = min + (next_uint32 % (max - min)); upper bound is exclusive.",
+      "equal_bounds": "Returns min without advancing the state.",
+      "reversed_bounds": "Separate signed-comparison path uses unsigned division over the 32-bit wrapped width and negates the remainder before adding to min.",
+      "modulo_bias": true
+    },
+    "conclusion": "The shipped binary reveals the xorshift128 state transition, all three exposed native RNG operations, and the constructor's OS-entropy success path. Static data flow connects the registered constructor to a guarded callback dispatcher; this does not observe its runtime invocation time. If that constructor runs and reads exactly 16 bytes, those bytes become the state. The per-process bytes and the helper's read-failure fallback remain unresolved."
+  },
+  "prototype_explicit_state_model": {
+    "module": "src/native-unity-rng.mjs",
+    "module_sha256": "2d86b99566b432511a2568d4807d22bb3cc204e9bc1ef4c40b75da8f8f52c497",
+    "focused_test": "test/native-unity-rng.test.mjs",
+    "focused_test_sha256": "5844888690292e038312e725be73a609837316ed22b504406646256dd3cd0240",
+    "integration_status": "The exact RNG core seeds a shared prototype process stream from 16 bytes of host cryptographic entropy and is wired to game RNG defaults and native person-generation defaults. Host entropy follows the recovered native constructor success path as a reconstruction choice; the original dispatcher invocation time, process bytes and complete cross-system call order remain unobserved."
+  },
+  "get_value_wrapper": {
+    "method": "UnityEngine.Random.get_value",
+    "entry_va": "0x016E6848",
+    "resolver_call_va": "0xA548C4",
+    "cached_icall_slot_offset": "0x2E8",
+    "verified_anchors": [
+      "0x016E6848",
+      "BL 0xA548C4",
+      "STR X0, [X19 + 0x2E8]",
+      "CallNoReturn X0"
+    ],
+    "interpretation": "The managed binding caches and indirectly calls a resolved native internal-call pointer; this wrapper body does not expose the RNG algorithm or state initializer."
+  },
+  "conclusion": {
+    "verified": [
+      "The hash-pinned IL2CPP metadata exposes exactly four UnityEngine.Random methods: two Range overloads, RandomRangeInt, and get_value.",
+      "Neither the complete Cpp2IL ISIL .txt corpus (6,500 files) nor the complete DiffableCs .cs corpus (5,637 files) contains a matched Random InitState/state accessor reference.",
+      "The local Random.get_value body is a cached native internal-call binding, not the random-state algorithm.",
+      "A hash-pinned scan of all 161 Assembly-CSharp ISIL files found 341 direct Random.get_value/Range call instructions across 33 methods and 6 files; person.adday has 213 static call instructions and root.guestevent has 19.",
+      "All four UnityEngine.Random wrapper bodies call the same native resolver at 0xA548C4 and cache an indirect function pointer; these wrappers do not disclose the native implementation.",
+      "Direct ARM64 instructions in the hash-pinned UnityFramework confirm the four wrapper call targets, resolved method-name strings, cache stores, and indirect dispatches; integer Range and RandomRangeInt share a resolver name and cache slot.",
+      "Native registration stubs map UnityEngine.Random::Range, RandomRangeInt, and get_value to addresses 0x6A2C0, 0x6A330, and 0x6A35C, and the shared helper forwards these pairs to il2cpp_add_internal_call.",
+      "The native Random cores use the verified four-word xorshift128 transition; get_value returns (new_state_word & 0x7FFFFF) * float32(1/(2^23-1)) in [0,1], float Range uses min*r + max*(1-r), and the normal integer Range path uses unsigned modulo over the exclusive width.",
+      "The RNG constructor is registered in a native callback list. The registration helper does not invoke it; a separate guarded dispatcher can call the stored constructor once while the node's initialized flag is false. Two direct caller instructions are pinned within the native __TEXT,__text boundary."
+    ],
+    "unresolved": [
+      "The recovered constructor dispatcher's invocation time and ordering in a particular original-app process; static callback registration and call paths do not observe startup execution.",
+      "The concrete 128-bit process-start RNG state; the native success path samples it from OS entropy, so the bytes differ by process and were not observed here.",
+      "The helper 0x17ACF8 fallback behavior if the OS entropy path fails to read exactly 16 bytes.",
+      "Cross-system Unity RNG call-order parity and any effect of runtime scheduling."
+    ],
+    "limitations": [
+      "An absent managed InitState/state reference does not exclude engine-side initialization, native-only state changes, reflection, or other runtime mechanisms.",
+      "Static instruction evidence establishes the packaged native algorithms but does not observe the live process state or prove a complete gameplay draw sequence.",
+      "The 16-byte OS-entropy constructor success path is verified as static code; the dispatcher's runtime invocation, the read-failure fallback and concrete runtime bytes remain unobserved."
+    ]
+  }
+}

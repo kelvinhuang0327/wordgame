@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_DIRECT_CALL_INVENTORY_AND_CORRECTED_EVENT_CASES",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Shipped ARM64 instruction bytes plus hash-pinned Cpp2IL ISIL; static only",
+  "method": {
+    "name": "person.itemtohome()",
+    "entry": "0x00B485C4",
+    "verified_side_effect_calls": [
+      {
+        "address": "0xb48780",
+        "target": "0xb342dc",
+        "method": "equip.set_owner"
+      },
+      {
+        "address": "0xb48794",
+        "target": "0xb3f500",
+        "method": "person.addequipeff"
+      },
+      {
+        "address": "0xb4879c",
+        "target": "0xb40b9c",
+        "method": "person.addbookeff"
+      },
+      {
+        "address": "0xb487a4",
+        "target": "0xb3f8a8",
+        "method": "person.addlegacyeff"
+      }
+    ]
+  },
+  "direct_call_inventory": {
+    "status": "complete_within_pinned_cpp2il_isil_files",
+    "call_count": 12,
+    "call_sites": [
+      {
+        "address": "0xb47678",
+        "caller": "System.Void leaveevent()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xb47704",
+        "caller": "System.Void leaveevent()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xb47d60",
+        "caller": "System.Void leaveevent()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xb47e48",
+        "caller": "System.Void leaveevent()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xb48260",
+        "caller": "System.Void leaveevent()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xb83ed4",
+        "caller": "System.Void dischampion()",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd68d8",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd691c",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd709c",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd7580",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd7c10",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      },
+      {
+        "address": "0xbd9974",
+        "caller": "System.Void doevent(System.Int32[] temp)",
+        "target": "0xb485c4"
+      }
+    ],
+    "source_files": [
+      {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+      },
+      {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      }
+    ]
+  },
+  "root_doevent_case_mapping": {
+    "dispatch_instruction_words": {
+      "0xbd65cc": "0x71011d3f",
+      "0xbd65d0": "0x5400248c",
+      "0xbd65d4": "0x7100cd3f",
+      "0xbd65d8": "0x5400382d",
+      "0xbd65dc": "0x7100d13f",
+      "0xbd65e0": "0x5400a5a0",
+      "0xbd65e4": "0x7100d53f",
+      "0xbd65e8": "0x5400d320",
+      "0xbd65ec": "0x71011d3f",
+      "0xbd65f0": "0x540125e1",
+      "0xbd6a60": "0x7101393f",
+      "0xbd6a64": "0x540024ed",
+      "0xbd6a68": "0x71013d3f",
+      "0xbd6a6c": "0x540099e0",
+      "0xbd6f08": "0x7101393f",
+      "0xbd6f0c": "0x5400dd01",
+      "0xbd6cdc": "0x71008d3f",
+      "0xbd6ce0": "0x540038a0",
+      "0xbd6ce4": "0x7100913f",
+      "0xbd6ce8": "0x5400ee21",
+      "0xbd9098": "0x7102953f",
+      "0xbd909c": "0x54003ae0"
+    },
+    "cases": [
+      {
+        "event_id": 35,
+        "entry": "0x00BD73F4",
+        "next_case_entry": "0x00BD7A94",
+        "itemtohome_calls": [
+          12416384
+        ],
+        "dispatch": "CMP W9, 35; B.EQ 0xBD73F4"
+      },
+      {
+        "event_id": 36,
+        "entry": "0x00BD6CEC",
+        "next_case_entry": "0x00BD6F00",
+        "itemtohome_calls": [],
+        "dispatch": "CMP W9, 36; B.NE default; event 36 falls through"
+      },
+      {
+        "event_id": 78,
+        "entry": "0x00BD6F00",
+        "next_case_entry": "0x00BD7DA8",
+        "itemtohome_calls": [
+          12415132
+        ],
+        "dispatch": "CMP W9, 78; B.LE 0xBD6F00; local CMP W9, 78"
+      },
+      {
+        "event_id": 79,
+        "entry": "0x00BD7DA8",
+        "next_case_entry": "0x00BD8384",
+        "itemtohome_calls": [],
+        "dispatch": "CMP W9, 79; B.EQ 0xBD7DA8"
+      },
+      {
+        "event_id": 52,
+        "entry": "0x00BD7A94",
+        "next_case_entry": "0x00BD804C",
+        "itemtohome_calls": [
+          12418064
+        ],
+        "dispatch": "CMP W9, 52; B.EQ 0xBD7A94"
+      },
+      {
+        "event_id": 71,
+        "entry": "0x00BD65F4",
+        "next_case_entry": "0x00BD6CDC",
+        "itemtohome_calls": [
+          12413144,
+          12413212
+        ],
+        "dispatch": "CMP W9, 71; B.NE default; event 71 falls through"
+      },
+      {
+        "event_id": 165,
+        "entry": "0x00BD97F8",
+        "next_case_entry": "0x00BD9CBC",
+        "itemtohome_calls": [
+          12425588
+        ],
+        "dispatch": "CMP W9, 165; B.EQ 0xBD97F8"
+      }
+    ],
+    "other_callers": [
+      {
+        "caller": "System.Void leaveevent()",
+        "count": 5,
+        "call_sites": [
+          "0xb47678",
+          "0xb47704",
+          "0xb47d60",
+          "0xb47e48",
+          "0xb48260"
+        ]
+      },
+      {
+        "caller": "System.Void dischampion()",
+        "count": 1,
+        "call_sites": [
+          "0xb83ed4"
+        ]
+      }
+    ]
+  },
+  "relationship_outcome_rules": {
+    "authority": "Hash-pinned ARM64 and Cpp2IL evidence; static branch effects only",
+    "person_setpartner_field_effect": {
+      "method": "person.setpartner(System.Int32)",
+      "entry": "0x00B4C008",
+      "primary_field": "person.partner (+0xA4)",
+      "stores": [
+        "0x00B4C038 STR W20, [X19 + 0xA4]",
+        "0x00B4C078 STR W20, [X19 + 0xA4]",
+        "0x00B4C0A8 STR W20, [X31 + 0xC]",
+        "0x00B4C0C4 STR W9, [X8 + 0xA4]"
+      ],
+      "does_not_write": "person._partner0 (+0x164)",
+      "root_doevent_direct_callers": [
+        {
+          "address": "0xbd6f80",
+          "event_id": 78,
+          "target": "0xb4c008"
+        },
+        {
+          "address": "0xbd7464",
+          "event_id": 35,
+          "target": "0xb4c008"
+        },
+        {
+          "address": "0xbd83f4",
+          "event_id": 81,
+          "target": "0xb4c008"
+        },
+        {
+          "address": "0xbd8b38",
+          "event_id": 113,
+          "target": "0xb4c008"
+        },
+        {
+          "address": "0xbd9494",
+          "event_id": 145,
+          "target": "0xb4c008"
+        }
+      ]
+    },
+    "person_wedding_call_inventory": {
+      "method": "person.wedding()",
+      "entry": "0x00B4A2B4",
+      "direct_call_count": 6,
+      "calls": [
+        {
+          "address": "0xbd73c8",
+          "event_id": 78,
+          "participant_index": 1,
+          "target": "0xb4a2b4"
+        },
+        {
+          "address": "0xbd785c",
+          "event_id": 35,
+          "participant_index": 1,
+          "target": "0xb4a2b4"
+        },
+        {
+          "address": "0xbd867c",
+          "event_id": 81,
+          "participant_index": 1,
+          "target": "0xb4a2b4"
+        },
+        {
+          "address": "0xbd86c0",
+          "event_id": 81,
+          "participant_index": 2,
+          "target": "0xb4a2b4"
+        },
+        {
+          "address": "0xbd97ac",
+          "event_id": 145,
+          "participant_index": 1,
+          "target": "0xb4a2b4"
+        },
+        {
+          "address": "0xbd97f0",
+          "event_id": 145,
+          "participant_index": 2,
+          "target": "0xb4a2b4"
+        }
+      ],
+      "event_wedding_participant_indexes": {
+        "52": [],
+        "53": [],
+        "35": [
+          1
+        ],
+        "78": [
+          1
+        ],
+        "81": [
+          1,
+          2
+        ],
+        "113": [],
+        "145": [
+          1,
+          2
+        ]
+      }
+    },
+    "events": {
+      "35": {
+        "dispatch_entry": "0x00BD73F4",
+        "known_effects": [
+          "person.setpartner is called with person ID from temp[1] and partner ID from temp[2]; the setter writes reciprocal partner IDs when the second person resolves",
+          "the person resolved from temp[2] is set live=true, guest=false, and leave=false, then receives person.itemtohome",
+          "each participant's current _feel at person offset +0x138 is incremented by 10 and written through person.set_feel",
+          "onevent is cleared for both participants, root.addhistorya receives the original event array, and personal events 35 and 37 are written",
+          "after event-37 personal history, person.wedding is called on the person resolved from temp[1]"
+        ],
+        "execution_order": [
+          "resolve temp[1], setpartner(temp[2])",
+          "resolve temp[2], set live=true, guest=false, leave=false",
+          "resolve temp[2], call person.itemtohome",
+          "add 10 _feel to temp[1], then temp[2]",
+          "clear onevent on temp[1], then temp[2]",
+          "root.addhistorya(original event array)",
+          "write personal event 35 [0,35,temp[2]] to temp[1]",
+          "write personal event 37 [0,37,age(temp[2]),temp[1]] to temp[2]",
+          "call person.wedding() on temp[1]"
+        ],
+        "setpartner_call": "0x00BD7464 -> 0x00B4C008",
+        "source_person_state_calls": {
+          "set_live": "0x00BD74AC -> 0x00B3F0C0",
+          "set_guest": "0x00BD74F4 -> 0x00B402AC",
+          "set_leave": "0x00BD753C -> 0x00B4027C",
+          "itemtohome": "0x00BD7580 -> 0x00B485C4"
+        },
+        "itemtohome_method": "sets each resolved equipped item's owner to the temp[2] person ID without clearing slots, then calls addequipeff, addbookeff, and addlegacyeff",
+        "feel_updates": [
+          {
+            "read_pc": "0x00BD75C0",
+            "add_pc": "0x00BD75C4",
+            "set_feel_call_pc": "0x00BD75CC"
+          },
+          {
+            "read_pc": "0x00BD760C",
+            "add_pc": "0x00BD7610",
+            "set_feel_call_pc": "0x00BD7618"
+          }
+        ],
+        "sect_history_call": "0x00BD76A4 -> root.addhistorya",
+        "sect_history_dispatch": {
+          "table_entry": "0x1a99f86",
+          "halfword": "0x1493",
+          "target": "0xad6f68"
+        },
+        "personal_history_dispatch": {
+          "table_entry": "0x1a9a3fc",
+          "halfword": "0x642",
+          "target": "0xaf303c"
+        },
+        "personal_history_calls": [
+          {
+            "event_id": 35,
+            "call": "0x00BD7738 -> person.addhistory",
+            "dispatch": {
+              "table_entry": "0x1a9a3fc",
+              "halfword": "0x642",
+              "target": "0xaf303c"
+            }
+          },
+          {
+            "event_id": 37,
+            "call": "0x00BD7818 -> person.addhistory",
+            "dispatch": {
+              "table_entry": "0x1a9a400",
+              "halfword": "0x5bb",
+              "target": "0xaf2e20"
+            }
+          }
+        ],
+        "wedding_tail_call": "0x00BD785C -> person.wedding()",
+        "resource_candidate": {
+          "key": "eventt350",
+          "text": "互通心意，結為了道侣，兩人胸中欣悅，突破機率雙雙增加10%",
+          "selection_status": "candidate_only; formatter key selection is not yet pinned"
+        }
+      },
+      "36": {
+        "dispatch_entry": "0x00BD6CEC",
+        "known_effects": [
+          "the person resolved from temp[2] is set live=true through person.set_live",
+          "onevent is cleared for the persons resolved from temp[1] and temp[2] (native byte offset +0x13C)",
+          "root.addhistorya receives the original event array; person.addhistory writes [0,36,temp[2]] to the person resolved from temp[1]",
+          "the person resolved from temp[1] has _feel at offset +0x138 reduced by 5 through person.set_feel",
+          "the branch then calls root.guestevent for a person resolved from temp[2]"
+        ],
+        "execution_order": [
+          "resolve temp[2] and person.set_live(true)",
+          "resolve temp[1] and clear onevent",
+          "resolve temp[2] and clear onevent",
+          "root.addhistorya(original event array)",
+          "resolve temp[1] and person.addhistory([0,36,temp[2]])",
+          "resolve temp[1] and person.set_feel(current feel - 5)",
+          "resolve temp[2] and root.guestevent(temp[2])"
+        ],
+        "live_byte_helper": {
+          "getter": "0x00B3F0B8 -> person +0x60",
+          "setter": "0x00B3F108 -> person +0x60",
+          "dirty_byte": "0x00B3F110 -> person +0x10"
+        },
+        "onevent_clear_write_pcs": [
+          "0x00BD6D90",
+          "0x00BD6DD0"
+        ],
+        "live_set_call": "0x00BD6D50 -> person.set_live(true)",
+        "feel_updates": [
+          {
+            "read_pc": "0x00BD6EB0",
+            "subtract_pc": "0x00BD6EB4",
+            "set_feel_call_pc": "0x00BD6EBC"
+          }
+        ],
+        "sect_history_call": "0x00BD6DDC -> root.addhistorya",
+        "sect_history_dispatch": {
+          "table_entry": "0x1a99f88",
+          "halfword": "0x1a6a",
+          "target": "0xad86c4"
+        },
+        "personal_history_dispatch": {
+          "table_entry": "0x1a9a3fe",
+          "halfword": "0xba8",
+          "target": "0xaf45d4"
+        },
+        "resource_candidate": {
+          "key": "eventt360",
+          "text": "互通心意，意欲結為道侶，卻因掌門的阻止黯然分離，胸中鬱壘，突破機率減少5%",
+          "selection_status": "candidate_only; formatter key selection is not yet pinned"
+        },
+        "temp2_semantics": "temp[2] is the related source-person ID: it is written into the temp[1] person's personal event-36 payload and passed to root.guestevent"
+      },
+      "78": {
+        "dispatch_entry": "0x00BD6F00",
+        "known_effects": [
+          "person.setpartner is called for the person resolved from temp[1] with temp[3] as partner ID; the setter writes the reciprocal ID when that person resolves",
+          "the person resolved from temp[3] is set live=true, guest=false, and leave=false, then receives person.itemtohome",
+          "both resolved participants' current _feel values at offset +0x138 are incremented by 10 through person.set_feel",
+          "onevent is cleared for both participants, root.addhistorya receives the event array, and personal history records 78 and 80 are written"
+        ],
+        "partner_call": "0x00BD6F80 -> 0x00B4C008",
+        "second_person_state_calls": {
+          "set_live": "0x00BD6FC8 -> 0x00B3F0C0",
+          "set_guest": "0x00BD7010 -> 0x00B402AC",
+          "set_leave": "0x00BD7058 -> 0x00B4027C",
+          "itemtohome": "0x00BD709C -> 0x00B485C4"
+        },
+        "feel_updates": [
+          {
+            "read_pc": "0x00BD70DC",
+            "add_pc": "0x00BD70E0",
+            "set_feel_call_pc": "0x00BD70E8"
+          },
+          {
+            "read_pc": "0x00BD7128",
+            "add_pc": "0x00BD712C",
+            "set_feel_call_pc": "0x00BD7134"
+          }
+        ],
+        "sect_history_call": "0x00BD71C0 -> root.addhistorya",
+        "personal_history_calls": [
+          {
+            "event_id": 78,
+            "call": "0x00BD726C -> person.addhistory",
+            "dispatch": {
+              "table_entry": "0x1a9a452",
+              "halfword": "0x0",
+              "target": "0xaf89e4"
+            }
+          },
+          {
+            "event_id": 80,
+            "call": "0x00BD7374 -> person.addhistory",
+            "dispatch": {
+              "table_entry": "0x1a9a456",
+              "halfword": "0xd71",
+              "target": "0xafbfa8"
+            }
+          }
+        ],
+        "sect_history_dispatch": {
+          "table_entry": "0x1a99fdc",
+          "halfword": "0x1036",
+          "target": "0xad5df4"
+        },
+        "resource_candidates": {
+          "prompt": {
+            "key": "eventt781",
+            "text": "日久生情，意欲結為道侶，是否同意？"
+          },
+          "accepted_outcome": {
+            "key": "eventt782",
+            "text": "日久生情，結為了道侶，雙方突破機率增加10%"
+          },
+          "personal_accepted_outcome": {
+            "key": "ieventt782",
+            "text": "日久生情，結為了道侶，突破機率增加10%"
+          },
+          "moved_person_history": {
+            "key": "ieventt801",
+            "text": "結為了道侣，並以客卿身份搬入了"
+          }
+        },
+        "choice_interpretation": "acceptance is inferred from the localized prompt/outcome and the branch's partner, +10 _feel, and intake-related writes"
+      },
+      "79": {
+        "dispatch_entry": "0x00BD7DA8",
+        "known_effects": [
+          "both resolved participants' current _feel values at offset +0x138 are reduced by 5 through person.set_feel",
+          "onevent is cleared for both participants, root.addhistorya receives the event array, and a personal event-79 record is written"
+        ],
+        "feel_updates": [
+          {
+            "read_pc": "0x00BD7E04",
+            "subtract_pc": "0x00BD7E08",
+            "set_feel_call_pc": "0x00BD7E10"
+          },
+          {
+            "read_pc": "0x00BD7E50",
+            "subtract_pc": "0x00BD7E54",
+            "set_feel_call_pc": "0x00BD7E5C"
+          }
+        ],
+        "sect_history_call": "0x00BD7EE8 -> root.addhistorya",
+        "personal_history_call": "0x00BD7F94 -> person.addhistory",
+        "sect_history_dispatch": {
+          "table_entry": "0x1a99fde",
+          "halfword": "0xda1",
+          "target": "0xad53a0"
+        },
+        "personal_history_dispatch": {
+          "table_entry": "0x1a9a454",
+          "halfword": "0x103b",
+          "target": "0xafcad0"
+        },
+        "resource_candidates": {
+          "outcome": {
+            "key": "eventt790",
+            "text": "日久生情，意欲結為道侶，卻為掌門所阻，兩人心中鬱結，突破機率減少5%"
+          },
+          "personal_outcome": {
+            "key": "ieventt790",
+            "text": "日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%"
+          }
+        },
+        "choice_interpretation": "refusal is inferred from the localized outcome and the branch's lack of partner assignment plus -5 _feel writes"
+      }
+    },
+    "helper_instruction_words": {
+      "0xb4c038": "0xb900a674",
+      "0xb4c0c4": "0xb900a509",
+      "0xb40294": "0xb9013801",
+      "0xb40298": "0x52800028",
+      "0xb4029c": "0x39004008",
+      "0xb3f0b8": "0x39418000",
+      "0xb3f108": "0x39018274",
+      "0xb3f10c": "0x52800028",
+      "0xb3f110": "0x39004268"
+    },
+    "outcome_instruction_words": {
+      "0xbd7464": "0x97fdd2e9",
+      "0xbd74ac": "0x97fd9f05",
+      "0xbd74f4": "0x97fda36e",
+      "0xbd753c": "0x97fda350",
+      "0xbd7580": "0x97fdc411",
+      "0xbd75c0": "0xb9413808",
+      "0xbd75c4": "0x11002901",
+      "0xbd75cc": "0x97fda332",
+      "0xbd760c": "0xb9413808",
+      "0xbd7610": "0x11002901",
+      "0xbd7618": "0x97fda31f",
+      "0xbd76a4": "0x97fe6d33",
+      "0xbd7738": "0x97fdb6db",
+      "0xbd7818": "0x97fdb6a3",
+      "0xbd785c": "0x97fdca96",
+      "0xbd6d20": "0xb9402a88",
+      "0xbd6d3c": "0x9403a550",
+      "0xbd6d40": "0xf94003e0",
+      "0xbd6d48": "0x52800021",
+      "0xbd6d50": "0x97fda0dc",
+      "0xbd6d70": "0xb9402688",
+      "0xbd6d84": "0x9403a53e",
+      "0xbd6d88": "0xf94003e8",
+      "0xbd6d90": "0x3904f11f",
+      "0xbd6db0": "0xb9402a88",
+      "0xbd6dc4": "0x9403a52e",
+      "0xbd6dc8": "0xf94003e8",
+      "0xbd6dd0": "0x3904f11f",
+      "0xbd6ddc": "0x97fe6f65",
+      "0xbd6eb0": "0xb9413808",
+      "0xbd6eb4": "0x51001501",
+      "0xbd6ebc": "0x97fda4f6",
+      "0xbd6dfc": "0xb9402688",
+      "0xbd6e14": "0xf94003f5",
+      "0xbd6e24": "0x52800061",
+      "0xbd6e40": "0x52800489",
+      "0xbd6e44": "0xb9002429",
+      "0xbd6e5c": "0xb9402a88",
+      "0xbd6e60": "0xb9002828",
+      "0xbd6e68": "0xaa1503e0",
+      "0xbd6e6c": "0xd2800002",
+      "0xbd6e70": "0x97fdb90d",
+      "0xbd6ef8": "0x97febb0c",
+      "0xbd6f80": "0x97fdd422",
+      "0xbd6fc8": "0x97fda03e",
+      "0xbd7010": "0x97fda4a7",
+      "0xbd7058": "0x97fda489",
+      "0xbd709c": "0x97fdc54a",
+      "0xbd70e8": "0x97fda46b",
+      "0xbd7134": "0x97fda458",
+      "0xbd71c0": "0x97fe6e6c",
+      "0xbd7224": "0x528009c9",
+      "0xbd726c": "0x97fdb80e",
+      "0xbd72f0": "0x52800a08",
+      "0xbd7374": "0x97fdb7cc",
+      "0xbd7e04": "0xb9413808",
+      "0xbd7e08": "0x51001501",
+      "0xbd7e10": "0x97fda121",
+      "0xbd7e50": "0xb9413808",
+      "0xbd7e54": "0x51001501",
+      "0xbd7e5c": "0x97fda10e"
+    },
+    "resource_source_hashes": {
+      "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+      "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "limitations": [
+      "Event 35/36/78/79 dispatch, relationship/feel writes, and formatter jump targets are static only; event trigger selection, UI callback context, and runtime timing remain unresolved.",
+      "eventt350/eventt360 and eventt781/eventt782/eventt790/ieventt790/eventt801 are hash-pinned TextAsset candidates; exact formatter selection and output assembly are not verified for this interaction.",
+      "Events 35 and 78 call person.itemtohome; the detailed gear/effect consequences and any other branch side effects are outside this focused rule map.",
+      "Event 36 is not the two-person refusal path: its mapped branch subtracts 5 _feel once and calls root.guestevent. The separate two-person -5 branch is event 79.",
+      "No local gameplay event trigger or result callback is integrated from this static mapping."
+    ]
+  },
+  "limitations": [
+    "The inventory is complete only within the two hash-pinned Assembly-CSharp ISIL files; it does not exclude indirect, reflective, or omitted binary call paths.",
+    "Event IDs identify root.doevent dispatch cases, not localized narrative labels or all conditional side effects.",
+    "person.leaveevent and root.dischampion trigger conditions and complete gameplay consequences remain unresolved.",
+    "The presence of a direct itemtohome call does not prove the corresponding local prototype path is integrated."
+  ]
+}

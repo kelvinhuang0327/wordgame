@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "scope": "Static trace of the combat-button callback and root.gofight; this does not recover combat resolution.",
+    "button_callback": {
+      "method": "root.<showcrect0>b__106_11",
+      "entry": "0x00BE294C",
+      "sequence": [
+        "root.playsebt",
+        "tail-branch root.gofight"
+      ],
+      "gofight_entry": "0x00B79FE8"
+    },
+    "gofight": {
+      "stored_field": "root.ints at +0xA8",
+      "dns_static_fields": {
+        "fighttime": {
+          "name": "dns.fighttime",
+          "type": "System.Int32",
+          "offset": "0x1E8",
+          "value": 6
+        },
+        "vector_return_storage": {
+          "name": "dns.v2",
+          "type": "UnityEngine.Vector2",
+          "offset": "0x108",
+          "component_offsets": [
+            "0x108",
+            "0x10C"
+          ]
+        }
+      },
+      "dictionary_actions": [
+        "Reads dns.fighttime at static-field offset +0x1E8 (value 6) and writes it to root.ints under fightbar.",
+        "Reads fightbar and computes 1 - dictionary_value / dns.fighttime before passing the scaled first component and zero to dns.cv2."
+      ],
+      "referenced_ui_literals": [
+        "fightbar",
+        "fightbar/Image",
+        "fightbt",
+        "bt0",
+        "bt1",
+        "bt2",
+        "rbt",
+        "lbt"
+      ],
+      "resolved_direct_callees": [
+        "0xa5490c",
+        "0xa54a60",
+        "0xa54b98",
+        "0xb2b388",
+        "0xb2ba28",
+        "0xb3c924",
+        "0xc32504",
+        "0x16e8ae4",
+        "0x16e8b34",
+        "0x16ecc84",
+        "0x16f6d0c",
+        "0x16f6dcc",
+        "0x16f7e98",
+        "0x16f8f94"
+      ],
+      "observed_helper_b2b388": "mydicint.get_Item dictionary lookup wrapper by exact Cpp2IL method address/signature.",
+      "observed_helper_b2ba28": "The direct callee is dns.cv2(System.Single x, System.Single y): it stores both components in dns.v2 at +0x108/+0x10C and returns them as UnityEngine.Vector2; gofight passes that value to RectTransform.set_sizeDelta for fightbar/Image.",
+      "observed_body_boundary": "This body covers the fight button, initial fightbar value and fightbar/Image sizeDelta update; it contains no recovered victory/defeat, damage, death, or reward settlement rule."
+    },
+    "progress_initialization": {
+      "dictionary_key": "fightbar",
+      "value": 6,
+      "fighttime_field_offset": "0x1e8",
+      "fighttime_field_name": "dns.fighttime",
+      "remaining_fraction": "1 - 6 / 6 = 0",
+      "write_call_address": "0x00B7A114",
+      "evidence": "root.gofight loads the integer at singleton +0x1E8, pairs it with the fightbar key, and writes it through mydicint.set_Item; the value and offset are read from the hash-pinned dns extraction."
+    },
+    "progress_normalization": {
+      "expression": "1 - fightbar / fighttime",
+      "fightbar_key": "fightbar",
+      "fighttime_value": 6,
+      "field_offset": "0x1e8",
+      "field_name": "dns.fighttime",
+      "native_time_unit": "unknown",
+      "verified_load_addresses": [
+        "0x00B7A32C",
+        "0x00B7A104"
+      ],
+      "verified_arithmetic_addresses": [
+        "0x00B7A340",
+        "0x00B7A344",
+        "0x00B7A34C"
+      ],
+      "evidence": "Cpp2IL ARM64 instructions and Ghidra pseudocode agree on the fightbar lookup, fighttime divisor, and 1 - value/fighttime calculation; units and later cadence remain unresolved."
+    },
+    "caller_scope": "Ghidra reports one resolved direct caller at 0xBE294C. Its call-relationship coverage explicitly excludes unresolved computed/indirect references, so this is not proof that no other indirect caller exists."
+  },
+  "evidence": {
+    "ghidra_evidence_file": "research/evidence/native-combat-gofight-ghidra-evidence.json",
+    "ghidra_evidence_ids": {
+      "gofight_pseudocode": "ev_814579e00c7d2a7b148642aaa14311e69bfc76e01517116e00c7d24d9dc205b3",
+      "gofight_callees": "ev_18541056cb15a85d003a316c7155fc91913b93783b247a599526d61c3c90c633",
+      "gofight_callers": "ev_ae5d2637d48e697c914c4bc7f865b5c417a2d81cebc1ad0c7b7771453f0dd1f8",
+      "h_damage": "ev_beb7e4bd4a53be2c691d09a6190290959fa9233845499eaa1ffa9c71f642ea71",
+      "h_setdamage": "ev_f2e691f2239159b7a2f8ba3c9719f9aa58488ec0cbb51a1efa6c162188e9cdae"
+    },
+    "cpp2il_sources": {
+      "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "root.cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+      "dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+      "dns.cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+      "mydicint.txt": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+      "recovered-static-game-data.json": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    "decoded_string_usage_handles": {
+      "fightbar": {
+        "address": "0x1e6bdc8",
+        "file_offset": "0x1e6bdc8",
+        "encoded_usage": "0xa0004ecf",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10087,
+        "literal": "fightbar"
+      },
+      "fightbar/Image": {
+        "address": "0x1e6bdd0",
+        "file_offset": "0x1e6bdd0",
+        "encoded_usage": "0xa0004ed1",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10088,
+        "literal": "fightbar/Image"
+      },
+      "fightbt": {
+        "address": "0x1e6bdf0",
+        "file_offset": "0x1e6bdf0",
+        "encoded_usage": "0xa0004ed9",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10092,
+        "literal": "fightbt"
+      },
+      "bt0": {
+        "address": "0x1e69510",
+        "file_offset": "0x1e69510",
+        "encoded_usage": "0xa00044a1",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8784,
+        "literal": "bt0"
+      },
+      "bt1": {
+        "address": "0x1e69520",
+        "file_offset": "0x1e69520",
+        "encoded_usage": "0xa00044a5",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8786,
+        "literal": "bt1"
+      },
+      "bt2": {
+        "address": "0x1e69558",
+        "file_offset": "0x1e69558",
+        "encoded_usage": "0xa00044b3",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8793,
+        "literal": "bt2"
+      },
+      "rbt": {
+        "address": "0x1e6f2c8",
+        "file_offset": "0x1e6f2c8",
+        "encoded_usage": "0xa0005c0f",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 11783,
+        "literal": "rbt"
+      },
+      "lbt": {
+        "address": "0x1e6d9b8",
+        "file_offset": "0x1e6d9b8",
+        "encoded_usage": "0xa00055cb",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10981,
+        "literal": "lbt"
+      }
+    },
+    "instruction_words": {
+      "0xbe295c": "0x97ffe8de",
+      "0xbe296c": "0x17fe5d9f",
+      "0xb7a114": "0x97ff0a04",
+      "0xb7a31c": "0x97fec41b",
+      "0xb7a358": "0x97fec5b4"
+    },
+    "verified_direct_calls": {
+      "0xbe295c": "0xbdccd4",
+      "0xb7a114": "0xb3c924",
+      "0xb7a31c": "0xb2b388",
+      "0xb7a358": "0xb2ba28"
+    },
+    "verified_tail_branches": {
+      "0xbe296c": "0xb79fe8"
+    },
+    "ghidra_analysis_profile_digest": "3fc72c9b4b78498fb992b938f8f3389dc670244a293c1d40abf5e1d10162ed3b"
+  },
+  "limitations": [
+    "Ghidra pseudocode is a decompiler output, not original source code.",
+    "Only resolved direct call relationships are covered; indirect/computed call edges remain unknown.",
+    "No original-app launch, interaction, or runtime comparison was performed.",
+    "Battle outcome, damage, death, reward side effects, and exact party cap remain unresolved.",
+    "The native time unit and subsequent fightbar update cadence are unresolved; the dns.v2 return buffer identity does not establish any combat damage semantics."
+  ]
+}

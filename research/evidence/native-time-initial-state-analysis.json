@@ -1,0 +1,214 @@
+{
+  "status": "DERIVED_ZERO_TIME_AND_FIRST_EVENT_YEAR_FOR_FRESH_AND_LOAD_PATHS; UI_ENTRYPOINT_UNRESOLVED",
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "sources": [
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": "Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "authority": "derived-static-dump"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+      "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+      "authority": "derived-static-dump"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadgame_d__46.txt",
+      "sha256": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292",
+      "authority": "derived-static-dump"
+    }
+  ],
+  "time_key": {
+    "literal": "time",
+    "usage_handle_va": "0x1e70d58",
+    "mydicint_field_offset": "0xA8",
+    "initial_value": 0,
+    "confidence": "derived-for-startgame9-and-newgame-paths-through-startgame",
+    "derivation": [
+      "root.startgame9 calls root.varinit before root.startgame.",
+      "root.startgame also calls root.varinit at 0x00B5700C; root.newgame calls root.startgame, so both candidate new-game routes reach this dictionary reset.",
+      "root.varinit constructs a new mydicint and assigns it to root+0xA8.",
+      "root.startgame9 and root.startgame contain no direct ADRP/ADD reference to the time-key handle.",
+      "mydicint.get_Item returns zero when the backing dictionary does not contain the requested key.",
+      "Therefore, time is zero before the first root.addday call on either candidate route through root.startgame, absent an intervening dynamic key write outside the analyzed path."
+    ],
+    "first_increment": "root.addday reads time, adds one, then writes the result.",
+    "prototype_assumption": 0
+  },
+  "first_processed_event12_year_cache": {
+    "status": "DERIVED_FOR_FRESH_AND_LOAD_INITIALIZATION_PATHS",
+    "fresh_game_time": 0,
+    "fresh_game_native_year_cache": 1,
+    "loaded_game_native_year_cache_formula": "floor(loaded_time / 36) + 1",
+    "refresh_path": {
+      "fresh_game": [
+        "root.disstartgame -> root.startgame1",
+        "root.startgame1 -> root.showlrect",
+        "root.showlrect -> root.showlrect0",
+        "root.showlrect0 -> root.redate writes ints['year']"
+      ],
+      "loaded_game": [
+        "root+<loadgame>d__46.MoveNext -> root.preloopgame",
+        "root.preloopgame -> root.showlrect",
+        "root.showlrect -> root.showlrect0",
+        "root.showlrect0 -> root.redate writes ints['year']"
+      ]
+    },
+    "processed_event_gate": {
+      "set_onloop_false_call_sites": [
+        "0x00B56588",
+        "0x00B59514",
+        "0x00B57018"
+      ],
+      "mainloop0_tests_onloop_before_ctoday": true,
+      "guard_instructions": [
+        "0x00BCD268",
+        "0x00BCD26C",
+        "0x00BCD270"
+      ],
+      "interpretation": "mainloop0 returns while onloop is false; the first processed event follows the startup redate refresh"
+    },
+    "evidence_source": "hash-pinned root.txt and root_NestedType__loadgame_d__46.txt call paths",
+    "ui_entrypoint_selection": "unresolved; this derives behavior once the observed start/load handler paths are entered"
+  },
+  "startup_paths": {
+    "startgame9": {
+      "method": "root.startgame9",
+      "calls_varinit_before_startgame": true,
+      "calls_varinit_inside_startgame": true,
+      "time_key_references_in_path_methods": 0
+    },
+    "newgame": {
+      "method": "root.newgame",
+      "calls_startgame": true,
+      "calls_varinit_directly": false,
+      "startgame_calls_varinit": true,
+      "time_key_references_in_path_methods": 0
+    },
+    "ui_entrypoint_to_startgame9_or_newgame": "unresolved; the scene callback route is not mapped"
+  },
+  "tracked_methods": {
+    "varinit": {
+      "address_range": [
+        "0xb4ee50",
+        "0xb4f708"
+      ],
+      "time_key_direct_references": []
+    },
+    "startgame9": {
+      "address_range": [
+        "0xb594c8",
+        "0xb595b4"
+      ],
+      "time_key_direct_references": []
+    },
+    "startgame": {
+      "address_range": [
+        "0xb566d0",
+        "0xb594c4"
+      ],
+      "time_key_direct_references": []
+    },
+    "newgame": {
+      "address_range": [
+        "0xb5646c",
+        "0xb56648"
+      ],
+      "time_key_direct_references": []
+    }
+  },
+  "raw_time_handle_reference_scan": {
+    "segment": "__TEXT",
+    "algorithm": "Scan shipped ARM64 words for ADRP/ADD pairs resolving exactly to the IL2CPP time string-literal usage handle.",
+    "reference_count": 34,
+    "addresses": [
+      "0xb65fb8",
+      "0xb6601c",
+      "0xbab4b4",
+      "0xbabf64",
+      "0xbb06fc",
+      "0xbb1e04",
+      "0xbc1a0c",
+      "0xbc310c",
+      "0xbd0a04",
+      "0xbd0a70",
+      "0xbdaf08",
+      "0xbdbf54",
+      "0xbdc068",
+      "0xbdc1a8",
+      "0xbdc330",
+      "0xdaca88",
+      "0xedfc88",
+      "0xee1204",
+      "0xee8894",
+      "0x11c8c04",
+      "0x11c9a44",
+      "0x11dc6ac",
+      "0x11dd98c",
+      "0x13cbe74",
+      "0x13cccf4",
+      "0x13d17f8",
+      "0x13d1f80",
+      "0x13d3014",
+      "0x13d3690",
+      "0x140acac",
+      "0x140e034",
+      "0x140f868",
+      "0x1435098",
+      "0x143546c"
+    ],
+    "note": "This is a direct-handle scan; dynamically constructed strings and indirect runtime writes are outside its claim."
+  },
+  "raw_arm64_instruction_words": [
+    {
+      "address": "0xb2b3ec",
+      "word": "0x340001e0"
+    },
+    {
+      "address": "0xb2b428",
+      "word": "0xd2800000"
+    },
+    {
+      "address": "0xb4f508",
+      "word": "0x97ffb676"
+    },
+    {
+      "address": "0xb4f510",
+      "word": "0xf80a8c14"
+    },
+    {
+      "address": "0xb5700c",
+      "word": "0x97ffdf91"
+    },
+    {
+      "address": "0xb59524",
+      "word": "0x97ffd64b"
+    },
+    {
+      "address": "0xb595b0",
+      "word": "0x17fff448"
+    }
+  ],
+  "controlled_runtime_comparison": "NOT_AVAILABLE",
+  "limitations": [
+    "The scene callback selecting root.startgame9 versus root.newgame and automatic load selection remain unmapped; the derived year cache covers the observed startgame1 and preloopgame paths once entered.",
+    "The direct string-handle scan does not exclude dynamically constructed keys or unrelated runtime mutation.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

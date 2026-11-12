@@ -1,0 +1,118 @@
+Lifecycle scripts included in sect-recreation-research@0.1.0:
+  start
+    node scripts/serve_game.mjs
+  test
+    node --test test/*.test.mjs
+available via `npm run-script`:
+  rea
+    ./scripts/rea
+  inspect:app
+    python3 scripts/inspect_app.py
+  inspect:unity
+    .venv/bin/python scripts/inspect_unity_assets.py
+  capture:rea
+    python3 scripts/capture_rea.py
+  check:rea
+    node scripts/check_rea_mcp.mjs
+  analyze:growth
+    sh scripts/analyze_growth.sh
+  analyze:exile-outcome
+    python3 scripts/decode_native_exile_outcome.py
+  analyze:checkprot
+    python3 scripts/decode_native_checkprot.py
+  analyze:person-death
+    python3 scripts/analyze_native_person_death.py
+  analyze:person-book-effects
+    python3 scripts/analyze_native_person_book_effects.py
+  analyze:itemtohome-callers
+    python3 scripts/analyze_native_itemtohome_callers.py
+  analyze:book-writing
+    python3 scripts/analyze_native_book_writing.py
+  analyze:book-generation
+    python3 scripts/analyze_native_book_generation.py
+  analyze:guest-departure
+    python3 scripts/decode_native_guest_departure.py
+  analyze:work-role-paths
+    python3 scripts/decode_native_work_role_paths.py
+  analyze:w2-team-slot-mapping
+    python3 scripts/analyze_native_w2_team_slot_mapping.py
+  analyze:w2-picker-eligibility
+    python3 scripts/analyze_native_w2_picker_eligibility.py
+  analyze:fresh-start-work-defaults
+    python3 scripts/decode_native_fresh_start_work_defaults.py
+  analyze:work-count-controls
+    python3 scripts/decode_native_work_count_controls.py
+  analyze:work-resource-keys
+    python3 scripts/decode_native_work_resource_keys.py
+  export:assets
+    .venv/bin/python scripts/export_app_assets.py
+  analyze:combat-gofight
+    python3 scripts/decode_native_combat_gofight.py
+  analyze:combat-team-panel
+    .venv/bin/python scripts/analyze_native_combat_team_panel_layout.py
+  analyze:combat-team-selection
+    python3 scripts/analyze_native_combat_team_selection.py
+  analyze:combat-team-rows
+    .venv/bin/python -B scripts/analyze_native_combat_team_row_templates.py
+  analyze:combat-preview
+    python3 scripts/decode_native_combat_preview.py
+  analyze:secret-realm-team
+    python3 scripts/analyze_native_secret_realm_team_aggregate.py
+  analyze:work-target-handler
+    python3 scripts/analyze_native_work_target_handler.py
+  analyze:workunlock-consumer
+    python3 scripts/analyze_native_workunlock_consumer.py
+  analyze:work-material-unlock
+    python3 scripts/analyze_native_work_material_unlock.py
+  analyze:work-target-catalogs
+    python3 scripts/analyze_native_work_target_catalogs.py
+  analyze:workunlock-scene-panels
+    ./.venv/bin/python scripts/analyze_native_workunlock_scene_panels.py
+  analyze:work-page-guides
+    python3 scripts/analyze_native_home_page_guides.py
+  analyze:work-page-dynamic-values
+    python3 scripts/analyze_native_home_page_dynamic_values.py
+  analyze:work-speed-generation
+    python3 scripts/analyze_native_work_speed_generation.py
+  analyze:linggen-percent
+    python3 scripts/analyze_native_linggen_percent_initializer.py
+  analyze:person-names
+    python3 scripts/analyze_native_person_name_generation.py
+  analyze:person-appearance
+    python3 scripts/analyze_native_person_appearance.py
+  analyze:person-palette
+    python3 scripts/analyze_native_person_palette.py
+  analyze:person-face-rendering
+    .venv/bin/python scripts/analyze_native_person_face_rendering.py
+  analyze:person-tags
+    python3 scripts/analyze_native_person_tag_generation.py
+  analyze:person-history-year
+    python3 scripts/decode_native_person_history_year.py
+  analyze:native-person-history-formatter
+    python3 scripts/analyze_native_person_history_formatter.py
+  analyze:native-history-token-resolution
+    python3 scripts/analyze_native_history_token_resolution.py
+  analyze:native-history-text
+    python3 scripts/analyze_native_history_token_resolution.py && python3 scripts/analyze_native_history_text_resources.py
+  analyze:native-censor
+    python3 -B scripts/analyze_native_censor.py
+  analyze:person-ccond
+    python3 scripts/analyze_native_person_ccond.py
+  analyze:legacy-creation
+    python3 scripts/analyze_native_legacy_creation.py
+  analyze:legacy-name
+    .venv/bin/python scripts/analyze_native_legacy_name.py
+  analyze:reward-resource-ids
+    python3 scripts/decode_native_reward_resource_ids.py
+  analyze:rare-awakening
+    python3 -B scripts/analyze_native_rare_awakening.py
+  analyze:lifespan-pill
+    python3 scripts/analyze_native_lifespan_pill.py
+  analyze:native-save-format
+    node scripts/analyze_native_save_format.mjs
+  analyze:native-save-directory
+    node scripts/analyze_native_save_directory.mjs
+  analyze:backend-boundaries
+    python3 -B scripts/analyze_native_backend_boundaries.py
+  analyze:fight-roster-population
+    python3 -B scripts/analyze_native_fight_roster_population.py

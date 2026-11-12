@@ -1,0 +1,114 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "evidence_inputs": {
+    "cpp2il_version": "2022.1.0-pre-release.21",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "picker_closure_isil_sha256": "323de99e1a088ed114b6685227aebf7835edecd8c8949599f0e01415260a61fc",
+    "assigned_row_closure_isil_sha256": "c0670498de79721911393e6c04c43c1774fc56cbff162e3da282d3feeb15a378",
+    "person_layout_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "native_work_role_paths": "research/evidence/native-work-role-paths.json",
+    "w2_role_callback_analysis": "research/evidence/native-w2-team-slot-mapping-analysis.json"
+  },
+  "picker": {
+    "managed_method": "root.showchoosejob(System.Int32 num, System.Int32 sort = 0)",
+    "observed_person_field_offset": "0x90",
+    "observed_comparison": "person._job < 1 branches to loop header 0x00BB3C38",
+    "instruction_addresses": [
+      "0x00BB3D64",
+      "0x00BB3D68",
+      "0x00BB3D6C"
+    ],
+    "direct_checklive_calls_to_0xB7A388": 0,
+    "minimum_job_value_for_processing": 1,
+    "direct_filter_status": "PERSON_LOOKUP_MUST_SUCCEED_AND_PERSON_MUST_BE_NON_NULL; nativeJob >= 1 IS THE ONLY DIRECT PERSON-FIELD EXCLUSION IN THE RECOVERED ITERATION",
+    "loop_control_flow": {
+      "loop_header": "0x00BB3C38",
+      "below_threshold_branch": "0x00BB3D6C -> 0x00BB3C38",
+      "post_threshold_person_id_load": "0x00BB3DE4",
+      "post_threshold_collection_call": "0x00BB3DF8 BL 0xCC3B18",
+      "processed_path_returns_to_header": "0x00BB3DFC -> 0x00BB3C38"
+    },
+    "dojob1_branch": {
+      "field": "person.dojob1",
+      "offset": "0x135",
+      "layout_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+      "sites": [
+        {
+          "true_branch": "0x00BB3C58 -> 0x00BB3C84",
+          "false_branch": "0x00BB3C7C -> 0x00BB3C94",
+          "common_continuation": "0x00BB3C98"
+        },
+        {
+          "true_branch": "0x00BB3CD8 -> 0x00BB3D04",
+          "false_branch": "0x00BB3CFC -> 0x00BB3D14",
+          "common_continuation": "0x00BB3D18"
+        },
+        {
+          "true_branch": "0x00BB3D80 -> 0x00BB3DAC",
+          "false_branch": "0x00BB3DA4 -> 0x00BB3DBC",
+          "common_continuation": "0x00BB3DC0"
+        }
+      ],
+      "common_collection_call": "0x00BB3DF8",
+      "interpretation": "All three recovered dojob1 splits rejoin their row-construction paths before the shared collection call; the field selects a row-construction path but is not a candidate exclusion in this loop."
+    },
+    "w2_callers": {
+      "captain": "root.<showworktar>b__0()",
+      "deputy": "root.<shown00p>b__0()",
+      "shared_picker": "root.showchoosejob(System.Int32 num, System.Int32 sort = 0)"
+    },
+    "interpretation": "The shared W2 captain/deputy chooser resolves a person entry, skips null entries, and sends person._job values below 1 directly to the loop header. Values at least 1 enter row construction and the shared collection call. The dojob1 field selects between two row-construction paths that rejoin before collection; it does not add another direct eligibility exclusion. Opaque helper behavior and controlled runtime row visibility remain unverified."
+  },
+  "assigned_role_rows": {
+    "managed_method": "root.show10job(System.Int32 type0)",
+    "checklive_call": "root.checklive at 0x00BB4E44; false branches to 0x00BB5B0C",
+    "role_one_gate": "When type0 >= 2, field +0x90 equal to 1 branches to 0x00BB5B0C.",
+    "age_gate": "person._age at +0x6C is compared with 15; values below 15 branch to 0x00BB5B0C.",
+    "age_field_layout": {
+      "field": "person._age",
+      "offset": "0x6C",
+      "accessors_in_metadata": [
+        "get_age",
+        "set_age"
+      ],
+      "layout_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    "instruction_addresses": [
+      "0x00BB4E44",
+      "0x00BB4E48",
+      "0x00BB4E50",
+      "0x00BB4E54",
+      "0x00BB4E58",
+      "0x00BB4E5C",
+      "0x00BB4E60",
+      "0x00BB4E64",
+      "0x00BB4E68",
+      "0x00BB4E6C"
+    ],
+    "scope": "This is the existing assigned-role row builder, not the showchoosejob candidate picker. Its gates must not be copied into the picker without additional call-path evidence."
+  },
+  "confidence": "derived-static",
+  "limitations": [
+    "The direct person-field filter in the recovered showchoosejob iteration is person._job >= 1 after a successful non-null person lookup; indirect helper behavior and filters outside this iteration remain unresolved.",
+    "showchoosejob has no direct call to root.checklive at 0xB7A388 in its pinned method body; this static result does not exclude indirect helper behavior or establish runtime row visibility.",
+    "The assigned-row +0x6C comparison is confirmed as person._age from the hash-pinned Cpp2IL class layout. This gate is scoped to show10job; it is not evidence of the candidate picker's eligibility rule.",
+    "Cpp2IL ISIL is hash-pinned static intermediate representation, not original source code or a controlled runtime trace.",
+    "Original-app candidate visibility, selection interaction, and refresh timing remain unobserved."
+  ],
+  "prototype_integration": {
+    "paths": [
+      "src/main.mjs productionPage manager picker",
+      "test/ui.test.mjs imported W3 manager picker regression"
+    ],
+    "candidate_rule": "When a native ints map is present, W3-W6 manager dropdowns include active disciples with a safe integer nativeJob >= 1. W5-W6 already used this rule; W3-W4 now use it too. Without a native ints map, the local prototype keeps its existing same-job filter.",
+    "verification": "npm run analyze:w2-picker-eligibility PASS; npm test PASS, 552/552. The imported cross-role candidate appears in both W3 and W5 dropdowns.",
+    "boundary": "Matches the hash-pinned direct showchoosejob person._job >= 1 filter after successful non-null lookup, together with the existing UI active-person filter. Does not establish opaque helper behavior or original-runtime row visibility."
+  }
+}

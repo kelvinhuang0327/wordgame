@@ -1,0 +1,41 @@
+Native person appearance vector — static evidence
+Target: 建立门派 1.368 build 4, ARM64
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Static analysis only; no original-app runtime comparison.
+
+root.creatperson calls dns.randomface at 0x00B55C10 before root.creatname at 0x00B55C40.
+dns.randomface allocates Int32[22], storing pid at index 0 and type at index 1.
+It computes table index type - 3; the seven c_* arrays have two elements for types 3 and 4.
+
+Static tables (array order is type 3, then type 4):
+  c_bodyn @ 0x178: [9, 3]; output index 2
+  c_bhairn @ 0x180: [20, 18]; output index 7
+  c_fhairn @ 0x188: [21, 24]; output index 8
+  c_clothn @ 0x198: [3, 9]; output index 9
+  c_brown @ 0x190: [9, 7]; output index 4
+  c_eyen @ 0x1a0: [20, 12]; output index 5
+  c_moun @ 0x1a8: [20, 14]; output index 6
+
+Ordered fixed-range draws (upper bound exclusive):
+  0xb2bdb0: [63, 110] -> index 12
+  0xb2bdd0: [34, 130] -> index 11 (also zeroes index 10)
+  0xb2bdf0: [20, 160] -> index 18
+  0xb2be10: [20, 120] -> index 17
+  0xb2be30: [0, 360] -> index 16
+  0xb2be50: [20, 160] -> index 21
+  0xb2be70: [20, 120] -> index 20
+  0xb2be90: [0, 360] -> index 19
+  0xb2beb0: [20, 160] -> index 15
+  0xb2bed0: [20, 120] -> index 14
+  0xb2bef0: [0, 360] -> index 13
+
+The valid type-3/type-4 path makes seven table-bounded draws followed by eleven fixed-range draws.
+
+root.creatperson calls generated-tags.Contains(0) at 0x00B5624C; the CBZ at 0x00B56250 skips beauty when tag 0 is absent. When present, it reloads the generated vector, calls root.beauty at 0x00B562A0, and writes the same mutated vector back.
+root.beauty type 4: face-family slot 2=3; eye selectors {1,10,11,12} become 8; mouth selectors 0..1 become 10.
+root.beauty type 3: face-family slot 2=8; eye selectors {1,5,10,12,13} become 2; mouth selectors {0,1,8,9,10,11,12} become 4; brow selectors {2,5,6} become 0.
+The prototype gates this zero-draw postprocess on generated tag 0 in seven creator routes before avatar rendering. The two child routes process the temporary creator face before beanface replaces it; JSON records the callsite inventory without claiming that every route duplicates root.creatperson.
+Prototype helper: src/native-person-appearance.mjs. Inject an integer range source for controlled tests.
+The default local provider uses Math.random and does not claim Unity RNG parity.
+
+Reproduce with: python3 scripts/analyze_native_person_appearance.py

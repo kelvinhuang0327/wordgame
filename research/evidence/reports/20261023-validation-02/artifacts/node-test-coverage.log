@@ -1,0 +1,1712 @@
+TAP version 13
+# Subtest: native speed polling intervals and one-step time control match static evidence
+ok 1 - native speed polling intervals and one-step time control match static evidence
+  ---
+  duration_ms: 8.754625
+  ...
+# Subtest: native static work-rate constants match the dns constructor evidence
+ok 2 - native static work-rate constants match the dns constructor evidence
+  ---
+  duration_ms: 1.419667
+  ...
+# Subtest: native person effect vectors and equipment tail accumulation match the recovered constructor and method
+ok 3 - native person effect vectors and equipment tail accumulation match the recovered constructor and method
+  ---
+  duration_ms: 0.343583
+  ...
+# Subtest: native death rate follows danger/effect/tag/family terms and excludes sect effect for guests
+ok 4 - native death rate follows danger/effect/tag/family terms and excludes sect effect for guests
+  ---
+  duration_ms: 1.448417
+  ...
+# Subtest: native secret-realm exploration efficiency follows _work[2] terms and equipment scaling
+ok 5 - native secret-realm exploration efficiency follows _work[2] terms and equipment scaling
+  ---
+  duration_ms: 0.883208
+  ...
+# Subtest: native personal work efficiencies follow cday effect vectors and confirmed trait bonuses
+ok 6 - native personal work efficiencies follow cday effect vectors and confirmed trait bonuses
+  ---
+  duration_ms: 0.539584
+  ...
+# Subtest: native retarspeed aggregation truncates each resolved rate before adding its delta from 100
+ok 7 - native retarspeed aggregation truncates each resolved rate before adding its delta from 100
+  ---
+  duration_ms: 0.480417
+  ...
+# Subtest: native work team preview follows the base role and target-specific native roster codes
+ok 8 - native work team preview follows the base role and target-specific native roster codes
+  ---
+  duration_ms: 1.439792
+  ...
+# Subtest: native retarspeed uses imported _work values and flashworknum stores the per-slot rate divided by 100
+ok 9 - native retarspeed uses imported _work values and flashworknum stores the per-slot rate divided by 100
+  ---
+  duration_ms: 1.331459
+  ...
+# Subtest: native death gates use the post-breakthrough realm and layer, including special realm eight
+ok 10 - native death gates use the post-breakthrough realm and layer, including special realm eight
+  ---
+  duration_ms: 0.619042
+  ...
+# Subtest: successful breakthrough applies death and tag-12 survival outcomes with an injectable random draw
+ok 11 - successful breakthrough applies death and tag-12 survival outcomes with an injectable random draw
+  ---
+  duration_ms: 6.486625
+  ...
+# Subtest: person.deadfly inherits an explicit matching legacy and writes native events 7, 17
+ok 12 - person.deadfly inherits an explicit matching legacy and writes native events 7, 17
+  ---
+  duration_ms: 3.597291
+  ...
+# Subtest: person.deadfly emits event 18 only after a known roster has no matching empty-legacy apprentice
+ok 13 - person.deadfly emits event 18 only after a known roster has no matching empty-legacy apprentice
+  ---
+  duration_ms: 1.535833
+  ...
+# Subtest: person.deadfly leaves missing legacy inputs unknown and does not invent event 18
+ok 14 - person.deadfly leaves missing legacy inputs unknown and does not invent event 18
+  ---
+  duration_ms: 3.2575
+  ...
+# Subtest: lvup consumes one local risk draw only after a successful breakthrough
+ok 15 - lvup consumes one local risk draw only after a successful breakthrough
+  ---
+  duration_ms: 0.814125
+  ...
+# Subtest: automatic xun breakthrough carries the supplied RNG through death resolution and skips dead-person recovery
+ok 16 - automatic xun breakthrough carries the supplied RNG through death resolution and skips dead-person recovery
+  ---
+  duration_ms: 5.76825
+  ...
+# Subtest: all disciple trait labels and descriptions match the native Traditional Chinese localization
+ok 17 - all disciple trait labels and descriptions match the native Traditional Chinese localization
+  ---
+  duration_ms: 12.618167
+  ...
+# Subtest: native job code families decode to the exact localized title at every range boundary
+ok 18 - native job code families decode to the exact localized title at every range boundary
+  ---
+  duration_ms: 4.990166
+  ...
+# Subtest: native work role keys and retarspeed slot iteration match pinned analysis
+ok 19 - native work role keys and retarspeed slot iteration match pinned analysis
+  ---
+  duration_ms: 0.541916
+  ...
+# Subtest: native W2 picker role codes map to roster slots independently from selected options
+ok 20 - native W2 picker role codes map to roster slots independently from selected options
+  ---
+  duration_ms: 1.2225
+  ...
+# Subtest: native W2 role editor follows dischoosejob clearing, reassignment, and append order
+ok 21 - native W2 role editor follows dischoosejob clearing, reassignment, and append order
+  ---
+  duration_ms: 1.212625
+  ...
+# Subtest: fresh-start work boss defaults match the pinned startgame loop
+ok 22 - fresh-start work boss defaults match the pinned startgame loop
+  ---
+  duration_ms: 0.283709
+  ...
+# Subtest: peak-master appointments use the five verified direct codes and vacate prior roles
+ok 23 - peak-master appointments use the five verified direct codes and vacate prior roles
+  ---
+  duration_ms: 1.944291
+  ...
+# Subtest: imported peak appointments synchronize native base-boss keys and release prior roles
+ok 24 - imported peak appointments synchronize native base-boss keys and release prior roles
+  ---
+  duration_ms: 0.469292
+  ...
+# Subtest: imported target-work managers synchronize role keys and speed ledgers
+ok 25 - imported target-work managers synchronize role keys and speed ledgers
+  ---
+  duration_ms: 0.751708
+  ...
+# Subtest: generic imported work assignment preserves the independent job1 leader mapping
+ok 26 - generic imported work assignment preserves the independent job1 leader mapping
+  ---
+  duration_ms: 0.57625
+  ...
+# Subtest: imported target manager reassignment refreshes every slot after a same-family base boss moves
+ok 27 - imported target manager reassignment refreshes every slot after a same-family base boss moves
+  ---
+  duration_ms: 0.659875
+  ...
+# Subtest: breakthrough rate follows the recovered term flow and excludes conditional bonuses
+ok 28 - breakthrough rate follows the recovered term flow and excludes conditional bonuses
+  ---
+  duration_ms: 0.436125
+  ...
+# Subtest: breakthrough gate uses the native experience threshold and does not block wounded disciples
+ok 29 - breakthrough gate uses the native experience threshold and does not block wounded disciples
+  ---
+  duration_ms: 1.046583
+  ...
+# Subtest: native combat locations, attack values, reward pairs, and cost tables match extracted evidence
+ok 30 - native combat locations, attack values, reward pairs, and cost tables match extracted evidence
+  ---
+  duration_ms: 9.168
+  ...
+# Subtest: guard formation defense capacities and upgrade costs match extracted native tables
+ok 31 - guard formation defense capacities and upgrade costs match extracted native tables
+  ---
+  duration_ms: 0.483458
+  ...
+# Subtest: guard formation upgrades charge native materials and repairs spend one stone per defense point
+ok 32 - guard formation upgrades charge native materials and repairs spend one stone per defense point
+  ---
+  duration_ms: 27.613084
+  ...
+# Subtest: native max-attack formula follows the ARM64 data flow and breakthrough recalculates attack
+ok 33 - native max-attack formula follows the ARM64 data flow and breakthrough recalculates attack
+  ---
+  duration_ms: 4.327916
+  ...
+# Subtest: native xun experience follows cday linggen, trait, partner, effect, and sect terms
+ok 34 - native xun experience follows cday linggen, trait, partner, effect, and sect terms
+  ---
+  duration_ms: 1.032291
+  ...
+# Subtest: native xun experience advances use float32 and saves validate optional cday state
+ok 35 - native xun experience advances use float32 and saves validate optional cday state
+  ---
+  duration_ms: 2.439875
+  ...
+# Subtest: native pill catalog and all eleven crafting recipes match localization and recovered tables
+ok 36 - native pill catalog and all eleven crafting recipes match localization and recovered tables
+  ---
+  duration_ms: 7.850125
+  ...
+# Subtest: native pill crafting is atomic and pill use follows the matching realm
+ok 37 - native pill crafting is atomic and pill use follows the matching realm
+  ---
+  duration_ms: 2.370875
+  ...
+# Subtest: native healing restores current attack with capped bulk pill consumption
+ok 38 - native healing restores current attack with capped bulk pill consumption
+  ---
+  duration_ms: 0.897833
+  ...
+# Subtest: native rare awakenings follow the source gates, choose events 98–100, and refresh known vectors
+ok 39 - native rare awakenings follow the source gates, choose events 98–100, and refresh known vectors
+  ---
+  duration_ms: 2.23975
+  ...
+# Subtest: native rare awakening uses tag-4 rate, strict thresholds, and exact eligibility gates
+ok 40 - native rare awakening uses tag-4 rate, strict thresholds, and exact eligibility gates
+  ---
+  duration_ms: 0.849541
+  ...
+# Subtest: native addday auto-legacy gate preserves draw order and creates known records
+ok 41 - native addday auto-legacy gate preserves draw order and creates known records
+  ---
+  duration_ms: 1.388916
+  ...
+# Subtest: native addday auto-legacy rolls before job and sentinel checks and preserves unknown inputs
+ok 42 - native addday auto-legacy rolls before job and sentinel checks and preserves unknown inputs
+  ---
+  duration_ms: 0.709333
+  ...
+# Subtest: advanceSeason records a native rare awakening for an eligible original-shape person
+ok 43 - advanceSeason records a native rare awakening for an eligible original-shape person
+  ---
+  duration_ms: 2.134792
+  ...
+# Subtest: advanceSeason continues to the native auto-legacy branch after an awakening gate miss
+ok 44 - advanceSeason continues to the native auto-legacy branch after an awakening gate miss
+  ---
+  duration_ms: 1.781791
+  ...
+# Subtest: native marrow washing lowers the linggen grade, removes the final root, and spends one pill
+ok 45 - native marrow washing lowers the linggen grade, removes the final root, and spends one pill
+  ---
+  duration_ms: 3.2105
+  ...
+# Subtest: native marrow washing rebuilds known equipment and legacy effect vectors in usedanlist order
+ok 46 - native marrow washing rebuilds known equipment and legacy effect vectors in usedanlist order
+  ---
+  duration_ms: 1.723708
+  ...
+# Subtest: native marrow washing preserves saved effect vectors when equipment or legacy sources are unknown
+ok 47 - native marrow washing preserves saved effect vectors when equipment or legacy sources are unknown
+  ---
+  duration_ms: 0.869917
+  ...
+# Subtest: native marrow washing refuses single-root and unverified or inconsistent records without spending inventory
+ok 48 - native marrow washing refuses single-root and unverified or inconsistent records without spending inventory
+  ---
+  duration_ms: 0.834209
+  ...
+# Subtest: combat preview sums current and maximum attack for unique living members, including wounded members
+ok 49 - combat preview sums current and maximum attack for unique living members, including wounded members
+  ---
+  duration_ms: 1.835958
+  ...
+# Subtest: combat expected-outcome preview follows the native showfightatk float thresholds
+ok 50 - combat expected-outcome preview follows the native showfightatk float thresholds
+  ---
+  duration_ms: 0.558666
+  ...
+# Subtest: combat eligibility follows the native checklive filters
+ok 51 - combat eligibility follows the native checklive filters
+  ---
+  duration_ms: 0.936292
+  ...
+# Subtest: native autofightteam assigns job -1 to each qualifying candidate
+ok 52 - native autofightteam assigns job -1 to each qualifying candidate
+  ---
+  duration_ms: 1.215792
+  ...
+# Subtest: native manual combat selection persists as job -1 and restores from the roster
+ok 53 - native manual combat selection persists as job -1 and restores from the roster
+  ---
+  duration_ms: 0.90425
+  ...
+# Subtest: native fight roster row healing callback is tied to the person heal method and disables after treatment
+ok 54 - native fight roster row healing callback is tied to the person heal method and disables after treatment
+  ---
+  duration_ms: 0.190334
+  ...
+# Subtest: optional native combat flags accept old saves but reject malformed values
+ok 55 - optional native combat flags accept old saves but reject malformed values
+  ---
+  duration_ms: 1.854375
+  ...
+# Subtest: team healing applies the native individual treatment to every selected member
+ok 56 - team healing applies the native individual treatment to every selected member
+  ---
+  duration_ms: 0.792333
+  ...
+# Subtest: all eight equipment recipes match native cost and unlock tables and charge atomically
+ok 57 - all eight equipment recipes match native cost and unlock tables and charge atomically
+  ---
+  duration_ms: 1.991333
+  ...
+# Subtest: native equipment categories and randomized effect values follow recovered tables
+ok 58 - native equipment categories and randomized effect values follow recovered tables
+  ---
+  duration_ms: 9.158041
+  ...
+# Subtest: native five equipment categories have independent slots, ownership, replacement, and effects
+ok 59 - native five equipment categories have independent slots, ownership, replacement, and effects
+  ---
+  duration_ms: 5.319875
+  ...
+# Subtest: native equipment effect tail scales by the matched active linggen conditions
+ok 60 - native equipment effect tail scales by the matched active linggen conditions
+  ---
+  duration_ms: 4.054417
+  ...
+# Subtest: person.ccond checks native sex, lgs, scalar selectors, and slot-four constraints
+ok 61 - person.ccond checks native sex, lgs, scalar selectors, and slot-four constraints
+  ---
+  duration_ms: 0.611666
+  ...
+# Subtest: native addlegacyeff clears effect2 and applies the c1-weighted legacy tail
+ok 62 - native addlegacyeff clears effect2 and applies the c1-weighted legacy tail
+  ---
+  duration_ms: 2.200459
+  ...
+# Subtest: native addbookeff clears and rebuilds effect0 from known books
+ok 63 - native addbookeff clears and rebuilds effect0 from known books
+  ---
+  duration_ms: 1.290333
+  ...
+# Subtest: native root.creatperson allocates the first free ID starting at dictionary Count
+ok 64 - native root.creatperson allocates the first free ID starting at dictionary Count
+  ---
+  duration_ms: 0.270458
+  ...
+# Subtest: native root.creatlegacy generates known c1, c4, and effect fields in native draw order
+ok 65 - native root.creatlegacy generates known c1, c4, and effect fields in native draw order
+  ---
+  duration_ms: 0.476792
+  ...
+# Subtest: native root.creatlegacy preserves unknown inputs and bounds degenerate zero-base retries
+ok 66 - native root.creatlegacy preserves unknown inputs and bounds degenerate zero-base retries
+  ---
+  duration_ms: 0.3055
+  ...
+# Subtest: native equipment condition generation follows level gates, quality buckets, and wrap rules
+ok 67 - native equipment condition generation follows level gates, quality buckets, and wrap rules
+  ---
+  duration_ms: 0.585958
+  ...
+# Subtest: native person creation generates lgs composition from the selected linggen index
+ok 68 - native person creation generates lgs composition from the selected linggen index
+  ---
+  duration_ms: 0.230959
+  ...
+# Subtest: native person name generation preserves the original pools, selector, and draw order
+ok 69 - native person name generation preserves the original pools, selector, and draw order
+  ---
+  duration_ms: 0.748041
+  ...
+# Subtest: native person appearance reproduces face tables, 22-slot layout, and ordered random draws
+ok 70 - native person appearance reproduces face tables, 22-slot layout, and ordered random draws
+  ---
+  duration_ms: 0.792
+  ...
+# Subtest: native person trait tags use FieldRVA chances, duplicate guards, early stop, and fallback removals
+ok 71 - native person trait tags use FieldRVA chances, duplicate guards, early stop, and fallback removals
+  ---
+  duration_ms: 0.707125
+  ...
+# Subtest: native scalar linggen selection follows weighted cumulative thresholds
+ok 72 - native scalar linggen selection follows weighted cumulative thresholds
+  ---
+  duration_ms: 0.399333
+  ...
+# Subtest: repair costs are tiered native recipes and repair applies native damage flags atomically
+ok 73 - repair costs are tiered native recipes and repair applies native damage flags atomically
+  ---
+  duration_ms: 0.85825
+  ...
+# Subtest: successful breakthrough clears native progress and success-only pill state, then advances the layer
+ok 74 - successful breakthrough clears native progress and success-only pill state, then advances the layer
+  ---
+  duration_ms: 0.306
+  ...
+# Subtest: the top realm keeps its final layer and awards merit instead of indexing past the table
+ok 75 - the top realm keeps its final layer and awards merit instead of indexing past the table
+  ---
+  duration_ms: 0.402625
+  ...
+# Subtest: the final stage of a four-stage realm advances to the next native realm
+ok 76 - the final stage of a four-stage realm advances to the next native realm
+  ---
+  duration_ms: 0.592667
+  ...
+# Subtest: failed breakthrough clears native progress but preserves the pill bonus
+ok 77 - failed breakthrough clears native progress but preserves the pill bonus
+  ---
+  duration_ms: 0.4025
+  ...
+# Subtest: native job title codes appoint work managers, gate output, and change when reassigned
+ok 78 - native job title codes appoint work managers, gate output, and change when reassigned
+  ---
+  duration_ms: 1.3725
+  ...
+# Subtest: cw2speed applies imported w2 float ledgers before later work and defaults missing count to zero
+ok 79 - cw2speed applies imported w2 float ledgers before later work and defaults missing count to zero
+  ---
+  duration_ms: 2.050333
+  ...
+# Subtest: w3/w4 add float32 work products once per xun to known native ledgers
+ok 80 - w3/w4 add float32 work products once per xun to known native ledgers
+  ---
+  duration_ms: 1.771417
+  ...
+# Subtest: w5/w6 settle fixed float ledgers once per xun by native affordable count
+ok 81 - w5/w6 settle fixed float ledgers once per xun by native affordable count
+  ---
+  duration_ms: 1.326667
+  ...
+# Subtest: native work managers are isolated by target and demotion stays in the same target family
+ok 82 - native work managers are isolated by target and demotion stays in the same target family
+  ---
+  duration_ms: 0.677875
+  ...
+# Subtest: same-family work assignments receive distinct native slot codes
+ok 83 - same-family work assignments receive distinct native slot codes
+  ---
+  duration_ms: 0.31725
+  ...
+# Subtest: native member roster appends after holes and retarspeed preview visits only p0 through p(lv-1)
+ok 84 - native member roster appends after holes and retarspeed preview visits only p0 through p(lv-1)
+  ---
+  duration_ms: 3.022458
+  ...
+# Subtest: native member roster capacity rejects new assignments and manager demotion atomically at lv ten
+ok 85 - native member roster capacity rejects new assignments and manager demotion atomically at lv ten
+  ---
+  duration_ms: 0.803792
+  ...
+# Subtest: w3-w6 production counts stay independent from personnel role assignments
+ok 86 - w3-w6 production counts stay independent from personnel role assignments
+  ---
+  duration_ms: 1.704542
+  ...
+# Subtest: imported native w2 count can be edited without changing disciple role assignments
+ok 87 - imported native w2 count can be edited without changing disciple role assignments
+  ---
+  duration_ms: 1.104958
+  ...
+# Subtest: native w2 target-slot expansion charges the exact officecost and caps at nine slots
+ok 88 - native w2 target-slot expansion charges the exact officecost and caps at nine slots
+  ---
+  duration_ms: 0.912667
+  ...
+# Subtest: the shared native target-slot callback expands work categories 2 through 6 independently
+ok 89 - the shared native target-slot callback expands work categories 2 through 6 independently
+  ---
+  duration_ms: 1.688459
+  ...
+# Subtest: w2 localized target option labels match the hash-pinned native resource map
+ok 90 - w2 localized target option labels match the hash-pinned native resource map
+  ---
+  duration_ms: 0.9815
+  ...
+# Subtest: native work target slot selection reads and writes the per-slot saved target value
+ok 91 - native work target slot selection reads and writes the per-slot saved target value
+  ---
+  duration_ms: 1.443917
+  ...
+# Subtest: native work target selectors label W3-W6 options from matching localized catalogs
+ok 92 - native work target selectors label W3-W6 options from matching localized catalogs
+  ---
+  duration_ms: 2.104125
+  ...
+# Subtest: dns.workunlock rows resolve to localized material keys and displayed amounts
+ok 93 - dns.workunlock rows resolve to localized material keys and displayed amounts
+  ---
+  duration_ms: 1.000333
+  ...
+# Subtest: native workunlock building callback charges rock0 and writes row-specific build state
+ok 94 - native workunlock building callback charges rock0 and writes row-specific build state
+  ---
+  duration_ms: 3.047292
+  ...
+# Subtest: native W3/W4 material lock flags and one-unit unlock transactions match pinned code flow
+ok 95 - native W3/W4 material lock flags and one-unit unlock transactions match pinned code flow
+  ---
+  duration_ms: 1.247208
+  ...
+# Subtest: native w2 count-control evidence distinguishes increment, decrement, and the separate b4 callback
+ok 96 - native w2 count-control evidence distinguishes increment, decrement, and the separate b4 callback
+  ---
+  duration_ms: 0.315917
+  ...
+# Subtest: alchemy and forge progress stop without their native workshop heads
+ok 97 - alchemy and forge progress stop without their native workshop heads
+  ---
+  duration_ms: 1.512875
+  ...
+# Subtest: imported W5 cwtime settles the saved slot speed, pill-input ledgers, progress reset, and output
+ok 98 - imported W5 cwtime settles the saved slot speed, pill-input ledgers, progress reset, and output
+  ---
+  duration_ms: 1.079458
+  ...
+# Subtest: imported W6 cwtime records the native p0 maker, gear ID, and event 11 payload
+ok 99 - imported W6 cwtime records the native p0 maker, gear ID, and event 11 payload
+  ---
+  duration_ms: 2.210833
+  ...
+# Subtest: workshop target changes preserve separate unfinished progress
+ok 100 - workshop target changes preserve separate unfinished progress
+  ---
+  duration_ms: 1.6065
+  ...
+# Subtest: native workshop xun input uses dancost/equipcost divided by the selected worktime
+ok 101 - native workshop xun input uses dancost/equipcost divided by the selected worktime
+  ---
+  duration_ms: 0.354708
+  ...
+# Subtest: automatic workshops consume native per-xun inputs and pause or reduce staffing when materials run short
+ok 102 - automatic workshops consume native per-xun inputs and pause or reduce staffing when materials run short
+  ---
+  duration_ms: 0.870875
+  ...
+# Subtest: automatic workshop completion follows the selected pill and equipment target
+ok 103 - automatic workshop completion follows the selected pill and equipment target
+  ---
+  duration_ms: 1.089541
+  ...
+# Subtest: native workshop target realm gates use the sect master and forge head
+ok 104 - native workshop target realm gates use the sect master and forge head
+  ---
+  duration_ms: 1.404333
+  ...
+# Subtest: locked workshop targets pause progress and resume at the native realm threshold
+ok 105 - locked workshop targets pause progress and resume at the native realm threshold
+  ---
+  duration_ms: 0.792416
+  ...
+# Subtest: season assignment produces resources and slowly restores force only below 60 percent
+ok 106 - season assignment produces resources and slowly restores force only below 60 percent
+  ---
+  duration_ms: 0.782791
+  ...
+# Subtest: native date mapping advances three xun per month and 36 xun per year; prototype groups four seasons
+ok 107 - native date mapping advances three xun per month and 36 xun per year; prototype groups four seasons
+  ---
+  duration_ms: 6.950583
+  ...
+# Subtest: native automatic recovery uses one addday pass per xun, its float32 rate, and the age gate
+ok 108 - native automatic recovery uses one addday pass per xun, its float32 rate, and the age gate
+  ---
+  duration_ms: 0.707083
+  ...
+# Subtest: native longevity pill consumes stock, adds 100 years, and records personal and sect event 93
+ok 109 - native longevity pill consumes stock, adds 100 years, and records personal and sect event 93
+  ---
+  duration_ms: 2.335916
+  ...
+# Subtest: v22 saves migrate lifespan stock to native root.drugs index 1
+ok 110 - v22 saves migrate lifespan stock to native root.drugs index 1
+  ---
+  duration_ms: 4.825625
+  ...
+# Subtest: native age advances once every 36 xun ticks and resets its age counter
+ok 111 - native age advances once every 36 xun ticks and resets its age counter
+  ---
+  duration_ms: 8.568417
+  ...
+# Subtest: native season ticks attempt breakthrough at the experience gate and only successful lvup skips age recovery
+ok 112 - native season ticks attempt breakthrough at the experience gate and only successful lvup skips age recovery
+  ---
+  duration_ms: 1.409625
+  ...
+# Subtest: pill, crafting, equipment, technique and legacy actions update linked records
+ok 113 - pill, crafting, equipment, technique and legacy actions update linked records
+  ---
+  duration_ms: 1.754792
+  ...
+# Subtest: native library writer advances one xun at a time and retains each writer progress
+ok 114 - native library writer advances one xun at a time and retains each writer progress
+  ---
+  duration_ms: 3.215834
+  ...
+# Subtest: native library writer selection follows root.checklive and allows work-assigned disciples
+ok 115 - native library writer selection follows root.checklive and allows work-assigned disciples
+  ---
+  duration_ms: 0.777166
+  ...
+# Subtest: native writer selection applies the exact per-level book count limit and retains unknown inputs
+ok 116 - native writer selection applies the exact per-level book count limit and retains unknown inputs
+  ---
+  duration_ms: 12.135125
+  ...
+# Subtest: a known native author gains the next book allowance after a successful realm breakthrough
+ok 117 - a known native author gains the next book allowance after a successful realm breakthrough
+  ---
+  duration_ms: 3.569416
+  ...
+# Subtest: native book completion appends its ID and stops the author only when the updated count reaches the limit
+ok 118 - native book completion appends its ID and stops the author only when the updated count reaches the limit
+  ---
+  duration_ms: 7.737667
+  ...
+# Subtest: native book writer progress survives save reload and expulsion stops dispatch
+ok 119 - native book writer progress survives save reload and expulsion stops dispatch
+  ---
+  duration_ms: 18.479
+  ...
+# Subtest: native library writing completes at 360 xun and leaves incomplete author generation explicitly unknown
+ok 120 - native library writing completes at 360 xun and leaves incomplete author generation explicitly unknown
+  ---
+  duration_ms: 2.29
+  ...
+# Subtest: native event-12 book history is dated before addday crosses the year boundary
+ok 121 - native event-12 book history is dated before addday crosses the year boundary
+  ---
+  duration_ms: 0.712959
+  ...
+# Subtest: native book generation models pinned c1-c3 rules, rerolls zero slots, and marks inferred scale and RNG parity
+ok 122 - native book generation models pinned c1-c3 rules, rerolls zero slots, and marks inferred scale and RNG parity
+  ---
+  duration_ms: 0.545875
+  ...
+# Subtest: completed native book applies its partial condition/effect to known eligible recipients and round-trips
+ok 123 - completed native book applies its partial condition/effect to known eligible recipients and round-trips
+  ---
+  duration_ms: 5.802375
+  ...
+# Subtest: merit upgrade is resource-gated and flows back into the recovered chance term
+ok 124 - merit upgrade is resource-gated and flows back into the recovered chance term
+  ---
+  duration_ms: 0.57025
+  ...
+# Subtest: combat uses current force for estimated outcomes and damages force rather than HP
+ok 125 - combat uses current force for estimated outcomes and damages force rather than HP
+  ---
+  duration_ms: 1.056375
+  ...
+# Subtest: v23 saves migrate misclassified fight reward type 1 into the people balance
+ok 126 - v23 saves migrate misclassified fight reward type 1 into the people balance
+  ---
+  duration_ms: 0.9085
+  ...
+# Subtest: local save round-trip rejects absent, malformed, and unsupported saves
+ok 127 - local save round-trip rejects absent, malformed, and unsupported saves
+  ---
+  duration_ms: 3.063958
+  ...
+# Subtest: legacy v1 saves migrate to exact native tables and the native stage shape
+ok 128 - legacy v1 saves migrate to exact native tables and the native stage shape
+  ---
+  duration_ms: 2.496709
+  ...
+# Subtest: existing v2 saves receive corrected native coefficients without remapping their stages
+ok 129 - existing v2 saves receive corrected native coefficients without remapping their stages
+  ---
+  duration_ms: 1.621875
+  ...
+# Subtest: existing v3 saves migrate the native reward ledger without losing campaign state
+ok 130 - existing v3 saves migrate the native reward ledger without losing campaign state
+  ---
+  duration_ms: 1.168458
+  ...
+# Subtest: v4 save migration preserves the legacy pill count in its new tiered inventory
+ok 131 - v4 save migration preserves the legacy pill count in its new tiered inventory
+  ---
+  duration_ms: 1.775917
+  ...
+# Subtest: v5 save migration rebuilds the native month and xun from elapsed ticks
+ok 132 - v5 save migration rebuilds the native month and xun from elapsed ticks
+  ---
+  duration_ms: 1.220208
+  ...
+# Subtest: v6 save migration upgrades job codes and removes the separate manager index
+ok 133 - v6 save migration upgrades job codes and removes the separate manager index
+  ---
+  duration_ms: 1.106958
+  ...
+# Subtest: v7 save migration seeds the existing workshop progress under its default targets
+ok 134 - v7 save migration seeds the existing workshop progress under its default targets
+  ---
+  duration_ms: 1.161667
+  ...
+# Subtest: v8 save migration preserves selected targets and their separate progress
+ok 135 - v8 save migration preserves selected targets and their separate progress
+  ---
+  duration_ms: 1.389125
+  ...
+# Subtest: v9 save migration adds the native guard formation state without losing progress
+ok 136 - v9 save migration adds the native guard formation state without losing progress
+  ---
+  duration_ms: 1.421792
+  ...
+# Subtest: v10 saves migrate with relationship fields marked unknown instead of guessed
+ok 137 - v10 saves migrate with relationship fields marked unknown instead of guessed
+  ---
+  duration_ms: 1.689167
+  ...
+# Subtest: v11 save migration converts work manager IDs into native person job codes
+ok 138 - v11 save migration converts work manager IDs into native person job codes
+  ---
+  duration_ms: 2.641708
+  ...
+# Subtest: v12 single-equipment saves migrate into the native five-category slots
+ok 139 - v12 single-equipment saves migrate into the native five-category slots
+  ---
+  duration_ms: 2.703125
+  ...
+# Subtest: native person effect vectors keep eleven slots and v13 saves gain the two native tail slots
+ok 140 - native person effect vectors keep eleven slots and v13 saves gain the two native tail slots
+  ---
+  duration_ms: 1.614167
+  ...
+# Subtest: v14 saves expand the native sect effect vector from nine entries to eleven
+ok 141 - v14 saves expand the native sect effect vector from nine entries to eleven
+  ---
+  duration_ms: 2.223
+  ...
+# Subtest: native par0 processing applies reciprocal fallin gates and records a two-way friendship
+ok 142 - native par0 processing applies reciprocal fallin gates and records a two-way friendship
+  ---
+  duration_ms: 0.868042
+  ...
+# Subtest: native fallin preserves the tag-9 one-percent chance and tag-13 friend-count gate
+ok 143 - native fallin preserves the tag-9 one-percent chance and tag-13 friend-count gate
+  ---
+  duration_ms: 0.373833
+  ...
+# Subtest: native fallin rejects same-sex and known shared-ancestor pairs before drawing RNG
+ok 144 - native fallin rejects same-sex and known shared-ancestor pairs before drawing RNG
+  ---
+  duration_ms: 1.25825
+  ...
+# Subtest: native clearfriends removes invalid reciprocal entries but preserves partner0 exceptions
+ok 145 - native clearfriends removes invalid reciprocal entries but preserves partner0 exceptions
+  ---
+  duration_ms: 0.530167
+  ...
+# Subtest: expulsion applies the recovered leave, guest, equipment, and work-state effects
+ok 146 - expulsion applies the recovered leave, guest, equipment, and work-state effects
+  ---
+  duration_ms: 2.519083
+  ...
+# Subtest: expulsion preserves equipped references and effect vectors after leavec0 changes ownership
+ok 147 - expulsion preserves equipped references and effect vectors after leavec0 changes ownership
+  ---
+  duration_ms: 2.02325
+  ...
+# Subtest: native expulsion applies five-point feel changes only to known eligible relation targets
+ok 148 - native expulsion applies five-point feel changes only to known eligible relation targets
+  ---
+  duration_ms: 1.8865
+  ...
+# Subtest: native expulsion uses the master apprentice index for its strict probability boundary
+ok 149 - native expulsion uses the master apprentice index for its strict probability boundary
+  ---
+  duration_ms: 0.665708
+  ...
+# Subtest: native expulsion preserves the zero-denominator master-list edge case
+ok 150 - native expulsion preserves the zero-denominator master-list edge case
+  ---
+  duration_ms: 0.946875
+  ...
+# Subtest: native expulsion leaves the master effect unresolved when the master's list is unknown
+ok 151 - native expulsion leaves the master effect unresolved when the master's list is unknown
+  ---
+  duration_ms: 0.485542
+  ...
+# Subtest: expulsion does not infer relationship penalties from incomplete native relation data
+ok 152 - expulsion does not infer relationship penalties from incomplete native relation data
+  ---
+  duration_ms: 0.216875
+  ...
+# Subtest: expulsion records native event 106 at the exact half boundary before family selection
+ok 153 - expulsion records native event 106 at the exact half boundary before family selection
+  ---
+  duration_ms: 0.431667
+  ...
+# Subtest: event 106 enemy updates respect friend conflicts independently in both directions
+ok 154 - event 106 enemy updates respect friend conflicts independently in both directions
+  ---
+  duration_ms: 0.480791
+  ...
+# Subtest: event 106 adds only the missing side when the known relationship lists are asymmetric
+ok 155 - event 106 adds only the missing side when the known relationship lists are asymmetric
+  ---
+  duration_ms: 0.46625
+  ...
+# Subtest: expulsion selects event 105 below half unless tag 10 routes to event 106
+ok 156 - expulsion selects event 105 below half unless tag 10 routes to event 106
+  ---
+  duration_ms: 0.722917
+  ...
+# Subtest: expulsion models the native family-selection cutoff and truncated float range
+ok 157 - expulsion models the native family-selection cutoff and truncated float range
+  ---
+  duration_ms: 1.367541
+  ...
+# Subtest: expulsion sets fami 7 at the exact 0.2 boundary and appends tag 15
+ok 158 - expulsion sets fami 7 at the exact 0.2 boundary and appends tag 15
+  ---
+  duration_ms: 1.112334
+  ...
+# Subtest: expulsion uses the recovered fami-7 selector and standard guest-event delay
+ok 159 - expulsion uses the recovered fami-7 selector and standard guest-event delay
+  ---
+  duration_ms: 1.958375
+  ...
+# Subtest: departed guests count down event 63 and a successful formation hit reduces defense
+ok 160 - departed guests count down event 63 and a successful formation hit reduces defense
+  ---
+  duration_ms: 2.765083
+  ...
+# Subtest: a breach of the formation captures only friends[0] and records the partner0 departure
+ok 161 - a breach of the formation captures only friends[0] and records the partner0 departure
+  ---
+  duration_ms: 2.254291
+  ...
+# Subtest: type-0 checkprot breach applies raw grass/rock losses with three non-rerolling attempts
+ok 162 - type-0 checkprot breach applies raw grass/rock losses with three non-rerolling attempts
+  ---
+  duration_ms: 1.3825
+  ...
+# Subtest: type-0 checkprot loss preserves unknown snapshots and skips draws outside eligible breaches
+ok 163 - type-0 checkprot loss preserves unknown snapshots and skips draws outside eligible breaches
+  ---
+  duration_ms: 1.792917
+  ...
+# Subtest: root.addday type-0 gate, target switches, fightatk scaling, and protected defense match native evidence
+ok 164 - root.addday type-0 gate, target switches, fightatk scaling, and protected defense match native evidence
+  ---
+  duration_ms: 1.597
+  ...
+# Subtest: type-0 breach writes event 27 and applies the shared patrol injury fraction before saving
+ok 165 - type-0 breach writes event 27 and applies the shared patrol injury fraction before saving
+  ---
+  duration_ms: 1.77325
+  ...
+# Subtest: type-1 checkprot breach injures live native job -1/1 members and records zero-attack deaths
+ok 166 - type-1 checkprot breach injures live native job -1/1 members and records zero-attack deaths
+  ---
+  duration_ms: 2.395416
+  ...
+# Subtest: person.deadfly clears five slots, transfers gear to the first checklive apprentice, and records 19/20
+ok 167 - person.deadfly clears five slots, transfers gear to the first checklive apprentice, and records 19/20
+  ---
+  duration_ms: 4.69525
+  ...
+# Subtest: person.dead mirrors reladead RNG, tag-4 override, layer loss, and event 47–49 history
+ok 168 - person.dead mirrors reladead RNG, tag-4 override, layer loss, and event 47–49 history
+  ---
+  duration_ms: 2.963166
+  ...
+# Subtest: event 64 applies the master event-68 penalty only below the native index probability
+ok 169 - event 64 applies the master event-68 penalty only below the native index probability
+  ---
+  duration_ms: 0.869792
+  ...
+# Subtest: event 64 does not infer event-68 penalties from unknown native relations
+ok 170 - event 64 does not infer event-68 penalties from unknown native relations
+  ---
+  duration_ms: 0.970709
+  ...
+# Subtest: event 63 does not search past a blocked friends[0] candidate
+ok 171 - event 63 does not search past a blocked friends[0] candidate
+  ---
+  duration_ms: 0.897333
+  ...
+# Subtest: secret-realm party gates use an inner captain, target realm, and combined current force
+ok 172 - secret-realm party gates use an inner captain, target realm, and combined current force
+  ---
+  duration_ms: 1.493917
+  ...
+# Subtest: secret-realm teams are stored independently for each target
+ok 173 - secret-realm teams are stored independently for each target
+  ---
+  duration_ms: 1.335166
+  ...
+# Subtest: secret-realm team can bind to an explicit W2 roster slot without conflating duplicate target options
+ok 174 - secret-realm team can bind to an explicit W2 roster slot without conflating duplicate target options
+  ---
+  duration_ms: 3.645584
+  ...
+# Subtest: imported W2 cwtime advances slot-target ledgers independently and syncs reloaded float maps
+ok 175 - imported W2 cwtime advances slot-target ledgers independently and syncs reloaded float maps
+  ---
+  duration_ms: 3.157375
+  ...
+# Subtest: imported W2 cwtime preserves a missing saved speed as zero instead of synthesizing one
+ok 176 - imported W2 cwtime preserves a missing saved speed as zero instead of synthesizing one
+  ---
+  duration_ms: 0.879208
+  ...
+# Subtest: lock tower saves a selection-only roster preview without progress or rewards
+ok 177 - lock tower saves a selection-only roster preview without progress or rewards
+  ---
+  duration_ms: 2.681958
+  ...
+# Subtest: secret-realm role score follows retarspeed base and per-member integer truncation
+ok 178 - secret-realm role score follows retarspeed base and per-member integer truncation
+  ---
+  duration_ms: 0.322125
+  ...
+# Subtest: secret-realm retarspeed uses saved native _work values before converting to cwtime speed
+ok 179 - secret-realm retarspeed uses saved native _work values before converting to cwtime speed
+  ---
+  duration_ms: 0.47525
+  ...
+# Subtest: secret-realm deputy slots retain holes and enforce the native ten-slot limit
+ok 180 - secret-realm deputy slots retain holes and enforce the native ten-slot limit
+  ---
+  duration_ms: 0.41475
+  ...
+# Subtest: secret-realm xun simulation rolls each native reward row independently and labels Unity RNG as estimated
+ok 181 - secret-realm xun simulation rolls each native reward row independently and labels Unity RNG as estimated
+  ---
+  duration_ms: 0.570791
+  ...
+# Subtest: secret-realm completion writes the recovered balance keys in imported native float ledgers
+ok 182 - secret-realm completion writes the recovered balance keys in imported native float ledgers
+  ---
+  duration_ms: 1.612625
+  ...
+# Subtest: secret-realm reward truncation follows native float32 operations at integer boundaries
+ok 183 - secret-realm reward truncation follows native float32 operations at integer boundaries
+  ---
+  duration_ms: 0.957208
+  ...
+# Subtest: secret-realm completion resets excess progress and settles at most once per simulated update
+ok 184 - secret-realm completion resets excess progress and settles at most once per simulated update
+  ---
+  duration_ms: 0.421
+  ...
+# Subtest: v15 saves migrate to the current schema with an empty, valid expedition state
+ok 185 - v15 saves migrate to the current schema with an empty, valid expedition state
+  ---
+  duration_ms: 1.272083
+  ...
+# Subtest: v17 saves migrate to the current schema and seed independent work counts from their prior roster
+ok 186 - v17 saves migrate to the current schema and seed independent work counts from their prior roster
+  ---
+  duration_ms: 1.574208
+  ...
+# Subtest: v18 save migration creates independent work counts and native member roster bounds
+ok 187 - v18 save migration creates independent work counts and native member roster bounds
+  ---
+  duration_ms: 1.282167
+  ...
+# Subtest: v19 saves migrate to the current schema and seed each target lv from the highest retained p slot
+ok 188 - v19 saves migrate to the current schema and seed each target lv from the highest retained p slot
+  ---
+  duration_ms: 1.7175
+  ...
+# Subtest: v21 saves add empty native book-writing state while preserving each disciple and library record
+ok 189 - v21 saves add empty native book-writing state while preserving each disciple and library record
+  ---
+  duration_ms: 1.351083
+  ...
+# Subtest: v20 saves move their legacy exploration team to the currently selected target
+ok 190 - v20 saves move their legacy exploration team to the currently selected target
+  ---
+  duration_ms: 0.863375
+  ...
+# Subtest: v20 saves preserve a selected lock-tower roster as preview-only state
+ok 191 - v20 saves preserve a selected lock-tower roster as preview-only state
+  ---
+  duration_ms: 1.269459
+  ...
+# Subtest: v16 saves migrate duplicate assistant role codes into distinct available slots
+ok 192 - v16 saves migrate duplicate assistant role codes into distinct available slots
+  ---
+  duration_ms: 1.071833
+  ...
+# Subtest: native person.adday creates only the statically mapped event-567 guest path
+ok 193 - native person.adday creates only the statically mapped event-567 guest path
+  ---
+  duration_ms: 2.328917
+  ...
+# Subtest: new adday people refresh the confirmed global native book collection
+ok 194 - new adday people refresh the confirmed global native book collection
+  ---
+  duration_ms: 0.522459
+  ...
+# Subtest: event 567 counts down, resolves creator state, applies feel and writes native histories
+ok 195 - event 567 counts down, resolves creator state, applies feel and writes native histories
+  ---
+  duration_ms: 1.736083
+  ...
+# Subtest: event 567 schedules event 179 only through the recovered guestevent gates
+ok 196 - event 567 schedules event 179 only through the recovered guestevent gates
+  ---
+  duration_ms: 0.406792
+  ...
+# Subtest: root.guestevent applies the verified non-family selector, enemy-list checks, and delay draws
+ok 197 - root.guestevent applies the verified non-family selector, enemy-list checks, and delay draws
+  ---
+  duration_ms: 3.449166
+  ...
+# Subtest: root.guestevent keeps the separate fami-7 thresholds, including event 63
+ok 198 - root.guestevent keeps the separate fami-7 thresholds, including event 63
+  ---
+  duration_ms: 2.698375
+  ...
+# Subtest: unresolved root.guestevent timers count down only on guests and stop at a visible unknown expiry
+ok 199 - unresolved root.guestevent timers count down only on guests and stop at a visible unknown expiry
+  ---
+  duration_ms: 0.8365
+  ...
+# Subtest: event 179 counts down, applies known fallin calls, gifts equipment, and re-enters guestevent at expiry
+ok 200 - event 179 counts down, applies known fallin calls, gifts equipment, and re-enters guestevent at expiry
+  ---
+  duration_ms: 1.935667
+  ...
+# Subtest: event 179 uses one level roll, preserves occupied gear slots, and validates both history templates
+ok 201 - event 179 uses one level roll, preserves occupied gear slots, and validates both history templates
+  ---
+  duration_ms: 2.460208
+  ...
+# Subtest: event 567 applies the native -10 feel branch and distinct 571/572 history IDs
+ok 202 - event 567 applies the native -10 feel branch and distinct 571/572 history IDs
+  ---
+  duration_ms: 3.456459
+  ...
+# Subtest: native workunlock rows 2–6 link to same-index target pages only
+ok 203 - native workunlock rows 2–6 link to same-index target pages only
+  ---
+  duration_ms: 0.373583
+  ...
+# Subtest: renders searchable native dead-person fields from IndexedDB without adding them to the playable roster
+ok 204 - renders searchable native dead-person fields from IndexedDB without adding them to the playable roster
+  ---
+  duration_ms: 9.308167
+  ...
+# Subtest: renders native history payloads as raw numeric arrays and supports numeric search
+ok 205 - renders native history payloads as raw numeric arrays and supports numeric search
+  ---
+  duration_ms: 3.972875
+  ...
+# Subtest: renders the verified sect event-12 segments in the chronicle with local-date provenance
+ok 206 - renders the verified sect event-12 segments in the chronicle with local-date provenance
+  ---
+  duration_ms: 6.046833
+  ...
+# Subtest: native archive browser paginates the original table without copying record data
+ok 207 - native archive browser paginates the original table without copying record data
+  ---
+  duration_ms: 3.458625
+  ...
+# Subtest: native archive searches dead people by name, ID, and mapped native summary fields
+ok 208 - native archive searches dead people by name, ID, and mapped native summary fields
+  ---
+  duration_ms: 2.833959
+  ...
+# Subtest: native history search and selection preserve raw payload order and row position
+ok 209 - native history search and selection preserve raw payload order and row position
+  ---
+  duration_ms: 0.4385
+  ...
+# Subtest: native archive helpers render names and nested values without interpreting unknown history fields
+ok 210 - native archive helpers render names and nested values without interpreting unknown history fields
+  ---
+  duration_ms: 0.642208
+  ...
+# Subtest: native history header follows the recovered person.id/year/event layout and preserves unknown tails
+ok 211 - native history header follows the recovered person.id/year/event layout and preserves unknown tails
+  ---
+  duration_ms: 1.017875
+  ...
+# Subtest: personal formatter key bindings come from branch evidence for death, legacy, and longevity events
+ok 212 - personal formatter key bindings come from branch evidence for death, legacy, and longevity events
+  ---
+  duration_ms: 0.492667
+  ...
+# Subtest: archive details identify native legacy and relationship-history resource keys
+ok 213 - archive details identify native legacy and relationship-history resource keys
+  ---
+  duration_ms: 0.271458
+  ...
+# Subtest: backend boundary evidence maps endpoint names without claiming server behavior
+ok 214 - backend boundary evidence maps endpoint names without claiming server behavior
+  ---
+  duration_ms: 5.085625
+  ...
+# Subtest: request signing and backup behavior are tied to hash-pinned native instruction windows
+ok 215 - request signing and backup behavior are tied to hash-pinned native instruction windows
+  ---
+  duration_ms: 0.613666
+  ...
+# Subtest: prototype source does not embed or call the original backend hosts
+ok 216 - prototype source does not embed or call the original backend hosts
+  ---
+  duration_ms: 181.054667
+  ...
+# Subtest: native book base names preserve root-index order and select only the first positive effect
+ok 217 - native book base names preserve root-index order and select only the first positive effect
+  ---
+  duration_ms: 2.751
+  ...
+# Subtest: native volume numbers follow the resource lookups, with no inserted zero or omitted leading one
+ok 218 - native volume numbers follow the resource lookups, with no inserted zero or omitted leading one
+  ---
+  duration_ms: 1.405458
+  ...
+# Subtest: native book names use the first free full-name volume across the existing library
+ok 219 - native book names use the first free full-name volume across the existing library
+  ---
+  duration_ms: 0.368709
+  ...
+# Subtest: keeps the recovered term inventory and replacement token available for evidence checks
+ok 220 - keeps the recovered term inventory and replacement token available for evidence checks
+  ---
+  duration_ms: 1.633666
+  ...
+# Subtest: matches the native return dataflow by preserving the input despite discarded Replace results
+ok 221 - matches the native return dataflow by preserving the input despite discarded Replace results
+  ---
+  duration_ms: 0.201333
+  ...
+# Subtest: leaves non-string values unchanged for callers with unavailable native text
+ok 222 - leaves non-string values unchanged for callers with unavailable native text
+  ---
+  duration_ms: 0.128166
+  ...
+# Subtest: native combat row templates distinguish the ordinary row and leader-marked row
+ok 223 - native combat row templates distinguish the ordinary row and leader-marked row
+  ---
+  duration_ms: 2.232333
+  ...
+# Subtest: native combat roster is processed in at-most-30-row calls
+ok 224 - native combat roster is processed in at-most-30-row calls
+  ---
+  duration_ms: 1.716875
+  ...
+# Subtest: roster batch evidence does not overstate party cap or later-page behavior
+ok 225 - roster batch evidence does not overstate party cap or later-page behavior
+  ---
+  duration_ms: 0.375792
+  ...
+# Subtest: renders only personal-history phrases bound to confirmed formatter resource keys
+ok 226 - renders only personal-history phrases bound to confirmed formatter resource keys
+  ---
+  duration_ms: 3.199292
+  ...
+# Subtest: keeps unsupported variants and malformed personal-history records unresolved
+ok 227 - keeps unsupported variants and malformed personal-history records unresolved
+  ---
+  duration_ms: 0.411542
+  ...
+# Subtest: assembles the confirmed native event-2 death phrase with captured prototype year provenance
+ok 228 - assembles the confirmed native event-2 death phrase with captured prototype year provenance
+  ---
+  duration_ms: 0.879916
+  ...
+# Subtest: assembles native legacy inheritance and no-heir histories through verified legacy/name tokens
+ok 229 - assembles native legacy inheritance and no-heir histories through verified legacy/name tokens
+  ---
+  duration_ms: 0.820292
+  ...
+# Subtest: assembles the heir-side event-7 legacy transfer with native source-name and legacy tokens
+ok 230 - assembles the heir-side event-7 legacy transfer with native source-name and legacy tokens
+  ---
+  duration_ms: 0.587083
+  ...
+# Subtest: assembles native event-125 relationship, source-name, and tail segments in order
+ok 231 - assembles native event-125 relationship, source-name, and tail segments in order
+  ---
+  duration_ms: 0.233209
+  ...
+# Subtest: uses only native event-125 relation labels and the native empty-name fallback
+ok 232 - uses only native event-125 relation labels and the native empty-name fallback
+  ---
+  duration_ms: 0.928792
+  ...
+# Subtest: assembles native death and departure relationship histories from pinned resource segments
+ok 233 - assembles native death and departure relationship histories from pinned resource segments
+  ---
+  duration_ms: 2.346917
+  ...
+# Subtest: relationship history branches reject unknown relations and malformed source IDs
+ok 234 - relationship history branches reject unknown relations and malformed source IDs
+  ---
+  duration_ms: 0.462708
+  ...
+# Subtest: reconstructs native event-12 segment order and resolves the author star and book title
+ok 235 - reconstructs native event-12 segment order and resolves the author star and book title
+  ---
+  duration_ms: 0.365584
+  ...
+# Subtest: uses native missing-key fallbacks and leaves unavailable year unknown
+ok 236 - uses native missing-key fallbacks and leaves unavailable year unknown
+  ---
+  duration_ms: 0.140291
+  ...
+# Subtest: preserves native censor output for author names and book titles
+ok 237 - preserves native censor output for author names and book titles
+  ---
+  duration_ms: 0.206167
+  ...
+# Subtest: rejects malformed or mismatched sect event-12 records
+ok 238 - rejects malformed or mismatched sect event-12 records
+  ---
+  duration_ms: 0.175458
+  ...
+# Subtest: reconstructs native death-fly sect event 19 segment order and both person names
+ok 239 - reconstructs native death-fly sect event 19 segment order and both person names
+  ---
+  duration_ms: 0.57425
+  ...
+# Subtest: reconstructs sect related-death events 47/48/49 with both people and five native segments
+ok 240 - reconstructs sect related-death events 47/48/49 with both people and five native segments
+  ---
+  duration_ms: 0.585125
+  ...
+# Subtest: rejects malformed sect related-death payloads and keeps missing name tokens empty
+ok 241 - rejects malformed sect related-death payloads and keeps missing name tokens empty
+  ---
+  duration_ms: 0.47675
+  ...
+# Subtest: reconstructs guest incident event 63 with info source token and five native segments
+ok 242 - reconstructs guest incident event 63 with info source token and five native segments
+  ---
+  duration_ms: 0.914708
+  ...
+# Subtest: reconstructs guest capture event 64 with seven segments and a repeated target name
+ok 243 - reconstructs guest capture event 64 with seven segments and a repeated target name
+  ---
+  duration_ms: 0.38275
+  ...
+# Subtest: rejects malformed guest incident payloads and preserves native empty-name fallback
+ok 244 - rejects malformed guest incident payloads and preserves native empty-name fallback
+  ---
+  duration_ms: 0.431875
+  ...
+# Subtest: reconstructs native death-fly sect event 20 and preserves empty native-name fallbacks
+ok 245 - reconstructs native death-fly sect event 20 and preserves empty native-name fallbacks
+  ---
+  duration_ms: 0.249292
+  ...
+# Subtest: rejects death-fly sect event records with mismatched writer payloads
+ok 246 - rejects death-fly sect event records with mismatched writer payloads
+  ---
+  duration_ms: 0.181375
+  ...
+# Subtest: reconstructs native sect event 74 with captured year, decoded role and rich-text color
+ok 247 - reconstructs native sect event 74 with captured year, decoded role and rich-text color
+  ---
+  duration_ms: 0.643417
+  ...
+# Subtest: keeps event-74 vacancy messages unresolved for inconsistent payloads, missing years and unknown jobs
+ok 248 - keeps event-74 vacancy messages unresolved for inconsistent payloads, missing years and unknown jobs
+  ---
+  duration_ms: 0.479541
+  ...
+# Subtest: reconstructs native sect event 93 with captured year, pill user name and localized text
+ok 249 - reconstructs native sect event 93 with captured year, pill user name and localized text
+  ---
+  duration_ms: 0.589
+  ...
+# Subtest: rejects malformed event-93 payloads and leaves unknown name IDs empty
+ok 250 - rejects malformed event-93 payloads and leaves unknown name IDs empty
+  ---
+  duration_ms: 0.275041
+  ...
+# Subtest: reconstructs native sect event 97 with captured year, rescued disciple and localized text
+ok 251 - reconstructs native sect event 97 with captured year, rescued disciple and localized text
+  ---
+  duration_ms: 0.341709
+  ...
+# Subtest: rejects malformed event-97 sect payloads and uses an empty missing-person token
+ok 252 - rejects malformed event-97 sect payloads and uses an empty missing-person token
+  ---
+  duration_ms: 0.47725
+  ...
+# Subtest: reconstructs native sect expulsion events 105/106 with the branch-specific phrase and name
+ok 253 - reconstructs native sect expulsion events 105/106 with the branch-specific phrase and name
+  ---
+  duration_ms: 0.469459
+  ...
+# Subtest: rejects malformed sect expulsion payloads and keeps missing year unresolved
+ok 254 - rejects malformed sect expulsion payloads and keeps missing year unresolved
+  ---
+  duration_ms: 0.193375
+  ...
+# Subtest: native legacy names append active linggen and weapon terms in vector order before the selected suffix
+ok 255 - native legacy names append active linggen and weapon terms in vector order before the selected suffix
+  ---
+  duration_ms: 5.51975
+  ...
+# Subtest: a saved nonempty native name takes precedence over lazy generation
+ok 256 - a saved nonempty native name takes precedence over lazy generation
+  ---
+  duration_ms: 0.367417
+  ...
+# Subtest: missing condition vectors or localized terms remain explicitly unknown
+ok 257 - missing condition vectors or localized terms remain explicitly unknown
+  ---
+  duration_ms: 0.611666
+  ...
+# Subtest: name-generation evidence pins the getter, generator, all 16 terms, and installed target
+ok 258 - name-generation evidence pins the getter, generator, all 16 terms, and installed target
+  ---
+  duration_ms: 0.479833
+  ...
+# Subtest: every native face selector has a source-pinned, full-frame exported PNG
+ok 259 - every native face selector has a source-pinned, full-frame exported PNG
+  ---
+  duration_ms: 1368.663709
+  ...
+# Subtest: adult face layers follow native type selectors and the prefab back-to-front order
+ok 260 - adult face layers follow native type selectors and the prefab back-to-front order
+  ---
+  duration_ms: 5.127625
+  ...
+# Subtest: child faces use the c1/c2 fixed-zero sprite set while retaining native material inputs
+ok 261 - child faces use the c1/c2 fixed-zero sprite set while retaining native material inputs
+  ---
+  duration_ms: 0.9755
+  ...
+# Subtest: adult selector maxima and material groups stay within the native vector mapping
+ok 262 - adult selector maxima and material groups stay within the native vector mapping
+  ---
+  duration_ms: 1.165334
+  ...
+# Subtest: face renderer rejects malformed vectors, impossible selectors, and invalid ages
+ok 263 - face renderer rejects malformed vectors, impossible selectors, and invalid ages
+  ---
+  duration_ms: 1.210875
+  ...
+# Subtest: the playable UI renders recovered sprite layers for supported native appearance vectors
+ok 264 - the playable UI renders recovered sprite layers for supported native appearance vectors
+  ---
+  duration_ms: 5.185583
+  ...
+# Subtest: unsupported or absent native vectors retain the existing static avatar fallback
+ok 265 - unsupported or absent native vectors retain the existing static avatar fallback
+  ---
+  duration_ms: 0.255791
+  ...
+# Subtest: native body and eye selector tuples resolve to their Color32 palette rows
+ok 266 - native body and eye selector tuples resolve to their Color32 palette rows
+  ---
+  duration_ms: 7.770917
+  ...
+# Subtest: native color lookup defaults to palette row zero when a tuple is absent
+ok 267 - native color lookup defaults to palette row zero when a tuple is absent
+  ---
+  duration_ms: 0.26525
+  ...
+# Subtest: native color lookup rejects unsupported tables and malformed selector tuples
+ok 268 - native color lookup rejects unsupported tables and malformed selector tuples
+  ---
+  duration_ms: 0.808834
+  ...
+# Subtest: native color tables cannot be mutated by a caller
+ok 269 - native color tables cannot be mutated by a caller
+  ---
+  duration_ms: 0.177333
+  ...
+# Subtest: decodes the native Base64 DES-CBC UTF-8 payload using the UUID slice as key and IV
+ok 270 - decodes the native Base64 DES-CBC UTF-8 payload using the UUID slice as key and IV
+  ---
+  duration_ms: 5.679958
+  ...
+# Subtest: encodes native DES-CBC payloads to an independent OpenSSL vector
+ok 271 - encodes native DES-CBC payloads to an independent OpenSSL vector
+  ---
+  duration_ms: 0.448625
+  ...
+# Subtest: encodes encrypted native key/value files in key order and decodes the pair
+ok 272 - encodes encrypted native key/value files in key order and decodes the pair
+  ---
+  duration_ms: 1.356375
+  ...
+# Subtest: aligns native key and value envelopes by their shared list index
+ok 273 - aligns native key and value envelopes by their shared list index
+  ---
+  duration_ms: 0.278
+  ...
+# Subtest: rejects malformed native payloads and mismatched key/value arrays
+ok 274 - rejects malformed native payloads and mismatched key/value arrays
+  ---
+  duration_ms: 0.699042
+  ...
+# Subtest: summarizes plaintext record envelopes without returning record values
+ok 275 - summarizes plaintext record envelopes without returning record values
+  ---
+  duration_ms: 1.678
+  ...
+# Subtest: decodes native tables stored as bare comma-separated JSON string records
+ok 276 - decodes native tables stored as bare comma-separated JSON string records
+  ---
+  duration_ms: 0.731833
+  ...
+# Subtest: decodes plaintext envelopes and encrypted maps from a read-only directory snapshot
+ok 277 - decodes plaintext envelopes and encrypted maps from a read-only directory snapshot
+  ---
+  duration_ms: 0.890458
+  ...
+# Subtest: rejects an incomplete encrypted map pair and malformed plaintext table
+ok 278 - rejects an incomplete encrypted map pair and malformed plaintext table
+  ---
+  duration_ms: 0.393083
+  ...
+# Subtest: converts native people, roles, relations, equipment, books, legacies and maps losslessly where mapped
+ok 279 - converts native people, roles, relations, equipment, books, legacies and maps losslessly where mapped
+  ---
+  duration_ms: 15.095291
+  ...
+# Subtest: native save import preserves an already generated legacy _name
+ok 280 - native save import preserves an already generated legacy _name
+  ---
+  duration_ms: 1.262917
+  ...
+# Subtest: native save import marks missing equipped records as unknown per equipment slot
+ok 281 - native save import marks missing equipped records as unknown per equipment slot
+  ---
+  duration_ms: 0.830083
+  ...
+# Subtest: native save import keeps a missing legacy ID unknown instead of treating it as no legacy
+ok 282 - native save import keeps a missing legacy ID unknown instead of treating it as no legacy
+  ---
+  duration_ms: 2.461916
+  ...
+# Subtest: native save import refreshes ordinary-book effects through c1 and the fifth equipped item selector
+ok 283 - native save import refreshes ordinary-book effects through c1 and the fifth equipped item selector
+  ---
+  duration_ms: 3.956709
+  ...
+# Subtest: native save import preserves the saved effect vector when a required fifth-slot book selector is unresolved
+ok 284 - native save import preserves the saved effect vector when a required fifth-slot book selector is unresolved
+  ---
+  duration_ms: 0.900208
+  ...
+# Subtest: native book effects refresh after fifth-slot equipment changes and retain the inferred type1 selector
+ok 285 - native book effects refresh after fifth-slot equipment changes and retain the inferred type1 selector
+  ---
+  duration_ms: 3.140458
+  ...
+# Subtest: native book effects refresh after breakthrough changes the constrained native realm
+ok 286 - native book effects refresh after breakthrough changes the constrained native realm
+  ---
+  duration_ms: 7.061792
+  ...
+# Subtest: native book effects refresh after marrow washing changes the active linggen condition
+ok 287 - native book effects refresh after marrow washing changes the active linggen condition
+  ---
+  duration_ms: 4.651625
+  ...
+# Subtest: native import preserves the saved per-target member lv bound including trailing holes
+ok 288 - native import preserves the saved per-target member lv bound including trailing holes
+  ---
+  duration_ms: 3.22425
+  ...
+# Subtest: native import restores the selected writer and every person progress, then continues to one completed book
+ok 289 - native import restores the selected writer and every person progress, then continues to one completed book
+  ---
+  duration_ms: 15.355917
+  ...
+# Subtest: native import retains paused progress and exposes unresolved author references without retargeting
+ok 290 - native import retains paused progress and exposes unresolved author references without retargeting
+  ---
+  duration_ms: 1.329458
+  ...
+# Subtest: native import mirrors the Int64 writer sentinel, Int32 lookup and zero-on-missing getter
+ok 291 - native import mirrors the Int64 writer sentinel, Int32 lookup and zero-on-missing getter
+  ---
+  duration_ms: 4.378583
+  ...
+# Subtest: native import rejects unsupported progress counters and records missing Int32 defaults
+ok 292 - native import rejects unsupported progress counters and records missing Int32 defaults
+  ---
+  duration_ms: 1.743625
+  ...
+# Subtest: native import retains an existing guest author without running the new-selection gate on it
+ok 293 - native import retains an existing guest author without running the new-selection gate on it
+  ---
+  duration_ms: 0.910042
+  ...
+# Subtest: rejects incomplete native sources instead of silently importing a partial roster
+ok 294 - rejects incomplete native sources instead of silently importing a partial roster
+  ---
+  duration_ms: 0.52725
+  ...
+# Subtest: stores multi-megabyte saves in IndexedDB and reloads them without a localStorage-sized payload
+ok 295 - stores multi-megabyte saves in IndexedDB and reloads them without a localStorage-sized payload
+  ---
+  duration_ms: 1212.994167
+  ...
+# Subtest: scene Button persistent callbacks are decoded without inventing the new-game route
+ok 296 - scene Button persistent callbacks are decoded without inventing the new-game route
+  ---
+  duration_ms: 224.179709
+  ...
+# Subtest: native W2 picker branch remains distinct from assigned-role row gates
+ok 297 - native W2 picker branch remains distinct from assigned-role row gates
+  ---
+  duration_ms: 3.493417
+  ...
+# Subtest: page title and help copy match the hash-pinned native localization binding
+ok 298 - page title and help copy match the hash-pinned native localization binding
+  ---
+  duration_ms: 2.46325
+  ...
+# Subtest: all eight page indexes are unique and all dynamic inserts have mapped values
+ok 299 - all eight page indexes are unique and all dynamic inserts have mapped values
+  ---
+  duration_ms: 0.475166
+  ...
+# Subtest: raw dynamic-help sites resolve through dns static fields to initialized native values
+ok 300 - raw dynamic-help sites resolve through dns static fields to initialized native values
+  ---
+  duration_ms: 0.330917
+  ...
+# Subtest: native page guide switches among source-backed titles and help text without changing game state
+ok 301 - native page guide switches among source-backed titles and help text without changing game state
+  ---
+  duration_ms: 81.37
+  ...
+# Subtest: matches the five native primary tabs and keeps secondary routes reachable
+ok 302 - matches the five native primary tabs and keeps secondary routes reachable
+  ---
+  duration_ms: 2039.704917
+  ...
+# Subtest: imported peak selectors use the native chooser and persist work base-boss assignments
+ok 303 - imported peak selectors use the native chooser and persist work base-boss assignments
+  ---
+  duration_ms: 38.341792
+  ...
+# Subtest: shows an existing ineligible author and preserves its progress when paused
+ok 304 - shows an existing ineligible author and preserves its progress when paused
+  ---
+  duration_ms: 11.584
+  ...
+# Subtest: does not treat a paused selection as person ID zero
+ok 305 - does not treat a paused selection as person ID zero
+  ---
+  duration_ms: 2.570834
+  ...
+# Subtest: shows the latest authored book from the native completion event
+ok 306 - shows the latest authored book from the native completion event
+  ---
+  duration_ms: 16.0405
+  ...
+# Subtest: selecting a disciple refreshes and saves known global native book effects
+ok 307 - selecting a disciple refreshes and saves known global native book effects
+  ---
+  duration_ms: 13.737458
+  ...
+# Subtest: offers marrow washing only with exact linggen data and confirms the native pill action
+ok 308 - offers marrow washing only with exact linggen data and confirms the native pill action
+  ---
+  duration_ms: 15.462583
+  ...
+# Subtest: shows lifespan and confirms use of the native longevity pill
+ok 309 - shows lifespan and confirms use of the native longevity pill
+  ---
+  duration_ms: 15.729708
+  ...
+# Subtest: disciple detail shows confirmed personal history text including event 97
+ok 310 - disciple detail shows confirmed personal history text including event 97
+  ---
+  duration_ms: 5.972708
+  ...
+# Subtest: sect chronicle renders the native tag-12 breakthrough survival event 97
+ok 311 - sect chronicle renders the native tag-12 breakthrough survival event 97
+  ---
+  duration_ms: 4.357875
+  ...
+# Subtest: sect chronicle renders related-death events 47/48/49 with native five-segment order
+ok 312 - sect chronicle renders related-death events 47/48/49 with native five-segment order
+  ---
+  duration_ms: 3.681459
+  ...
+# Subtest: sect chronicle renders guest-departure events 63/64 with five and seven native segments
+ok 313 - sect chronicle renders guest-departure events 63/64 with five and seven native segments
+  ---
+  duration_ms: 3.295708
+  ...
+# Subtest: sect chronicle renders both native expulsion outcomes 105/106 with their names
+ok 314 - sect chronicle renders both native expulsion outcomes 105/106 with their names
+  ---
+  duration_ms: 3.479375
+  ...
+# Subtest: disciple detail renders event 125 using the native relation and person-name tokens
+ok 315 - disciple detail renders event 125 using the native relation and person-name tokens
+  ---
+  duration_ms: 8.6555
+  ...
+# Subtest: disciple detail renders confirmed death and departure relationship-history branches
+ok 316 - disciple detail renders confirmed death and departure relationship-history branches
+  ---
+  duration_ms: 33.324084
+  ...
+# Subtest: disciple detail renders the confirmed native event-2 death history with local-year provenance
+ok 317 - disciple detail renders the confirmed native event-2 death history with local-year provenance
+  ---
+  duration_ms: 13.303584
+  ...
+# Subtest: disciple detail exposes the localized name and help for the positive-event trait
+ok 318 - disciple detail exposes the localized name and help for the positive-event trait
+  ---
+  duration_ms: 16.198667
+  ...
+# Subtest: disciple detail and chronicle render native legacy and death-fly history with resolved names
+ok 319 - disciple detail and chronicle render native legacy and death-fly history with resolved names
+  ---
+  duration_ms: 18.484958
+  ...
+# Subtest: offers the native store prompt when no longevity pill is held
+ok 320 - offers the native store prompt when no longevity pill is held
+  ---
+  duration_ms: 43.79975
+  ...
+# Subtest: shows a partial event-567 guest as a pending native visit
+ok 321 - shows a partial event-567 guest as a pending native visit
+  ---
+  duration_ms: 21.351042
+  ...
+# Subtest: shows the recovered event-179 countdown for a guest matched to its benefactor
+ok 322 - shows the recovered event-179 countdown for a guest matched to its benefactor
+  ---
+  duration_ms: 20.216291
+  ...
+# Subtest: shows a scheduled root.guestevent branch and labels its unresolved expiry
+ok 323 - shows a scheduled root.guestevent branch and labels its unresolved expiry
+  ---
+  duration_ms: 610.986083
+  ...
+# Subtest: keeps a generic guestevent expiry visible after its unresolved timer reaches zero
+ok 324 - keeps a generic guestevent expiry visible after its unresolved timer reaches zero
+  ---
+  duration_ms: 612.196334
+  ...
+# Subtest: announces the free equipment gift when an event-179 guest visit expires
+ok 325 - announces the free equipment gift when an event-179 guest visit expires
+  ---
+  duration_ms: 613.432
+  ...
+# Subtest: shows the recovered death outcome for an expired event-567 guest
+ok 326 - shows the recovered death outcome for an expired event-567 guest
+  ---
+  duration_ms: 24.696417
+  ...
+# Subtest: previews a native save before replacing the browser save and then imports it
+ok 327 - previews a native save before replacing the browser save and then imports it
+  ---
+  duration_ms: 42.908167
+  ...
+# Subtest: adds read-only native archive entry points to the disciple and chronicle pages
+ok 328 - adds read-only native archive entry points to the disciple and chronicle pages
+  ---
+  duration_ms: 41.353667
+  ...
+# Subtest: shows the 16 indexed native grass and rock balances only when a native float ledger exists
+ok 329 - shows the 16 indexed native grass and rock balances only when a native float ledger exists
+  ---
+  duration_ms: 32.0435
+  ...
+# Subtest: exploration page explicitly binds duplicate options to W2 native roles and persists the selected slot
+ok 330 - exploration page explicitly binds duplicate options to W2 native roles and persists the selected slot
+  ---
+  duration_ms: 36.544875
+  ...
+# Subtest: exploration page displays progress from the selected native W2 slot-target ledger
+ok 331 - exploration page displays progress from the selected native W2 slot-target ledger
+  ---
+  duration_ms: 10.126959
+  ...
+1..331
+# tests 331
+# suites 0
+# pass 331
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9855.628916
+# start of coverage report
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                                           | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# scripts/native_save_format.mjs                 |  90.12 |    69.12 |   93.75 | 9-10 14-15 64-65 69-70 77-78 86-87 114-115 140 142 146-147 192-193 203 210-211 226-227
+# src/data.mjs                                   | 100.00 |   100.00 |  100.00 | 
+# src/game.mjs                                   |  96.44 |    86.45 |   96.53 | 299-300 457-462 480-481 485-486 488-489 503-504 513-514 517-518 648-649 711-715 847-848 973-975 983-988 992-1002 1010-1014 1082-1083 1101-1103 1156-1166 1271-1272 1359-1360 1840-1841 1855-1856 1864-1865 1874-1875 1933-1934 1938-1939 1949-1950 1966-1971 1990-1997 1999-2006 2220 2228 2240-2243 2357-2359 2801-2802 2875 3298-3299 3390-3391 3508-3509 3746-3754 3766-3767 3810-3821 4006-4011 4038-4039 4043-4044 4070-4074 4167-4168 4312-4313 4356-4370 4576-4577 4579-4580 4630-4631 4749-4751 4883 4905-4906 5077-5080 5141-5143 5327-5330 5350-5351 5357-5361 5366-5367 5649-5650 5667-5669 5896 5898 6926-6932 7013-7014 7050-7052 7063-7064 7085-7089 7094-7095 7099-7102 7110-7112 7122-7123
+# src/main.mjs                                   |  91.10 |    82.07 |   96.24 | 82-83 101-102 105-106 162-167 258-280 746-747 786-793 899-900 1144-1152 1376-1378 1400-1409 1411-1425 1436-1452 1488 1507-1509 1513-1516 1528 1535-1538 1551-1553 1561-1573 1608-1610 1615-1618 1638-1641 1675-1676 1678 1680 1832-1851
+# src/native-archive-view.mjs                    | 100.00 |    76.27 |  100.00 | 
+# src/native-book-names.mjs                      |  97.83 |    90.91 |  100.00 | 45
+# src/native-censor-terms.mjs                    | 100.00 |   100.00 |  100.00 | 
+# src/native-censor.mjs                          | 100.00 |   100.00 |  100.00 | 
+# src/native-history-display.mjs                 | 100.00 |    94.59 |  100.00 | 
+# src/native-history-resource-candidates.mjs     | 100.00 |   100.00 |  100.00 | 
+# src/native-legacy-name.mjs                     |  93.33 |    87.50 |  100.00 | 44-45 58-59 82-83
+# src/native-person-appearance.mjs               |  96.15 |    88.89 |   66.67 | 42-44
+# src/native-person-face-renderer.mjs            | 100.00 |   100.00 |  100.00 | 
+# src/native-person-names.mjs                    |  91.18 |    90.91 |   66.67 | 11-13
+# src/native-person-palette.mjs                  | 100.00 |   100.00 |  100.00 | 
+# src/native-person-tags.mjs                     | 100.00 |    95.00 |  100.00 | 
+# src/native-roles.mjs                           |  98.74 |    85.53 |   92.86 | 158-159
+# src/native-save-import.mjs                     |  98.27 |    68.04 |   91.53 | 48-49 57-58 118-120 234-235
+# src/native-work-page-guides.mjs                | 100.00 |   100.00 |  100.00 | 
+# test/game.test.mjs                             |  99.96 |    98.89 |   96.63 | 5722-5723 6669
+# test/native-archive-ui.test.mjs                |  99.31 |    83.33 |   92.00 | 71
+# test/native-archive-view.test.mjs              | 100.00 |   100.00 |  100.00 | 
+# test/native-backend-boundaries.test.mjs        | 100.00 |    91.67 |  100.00 | 
+# test/native-book-names.test.mjs                | 100.00 |   100.00 |  100.00 | 
+# test/native-censor.test.mjs                    | 100.00 |   100.00 |  100.00 | 
+# test/native-combat-team-row-templates.test.mjs | 100.00 |   100.00 |  100.00 | 
+# test/native-fight-roster-population.test.mjs   | 100.00 |   100.00 |  100.00 | 
+# test/native-history-display.test.mjs           | 100.00 |   100.00 |  100.00 | 
+# test/native-legacy-name.test.mjs               | 100.00 |   100.00 |  100.00 | 
+# test/native-person-face-assets.test.mjs        | 100.00 |   100.00 |  100.00 | 
+# test/native-person-face-renderer.test.mjs      | 100.00 |   100.00 |  100.00 | 
+# test/native-person-face-ui.test.mjs            |  97.78 |    83.33 |   87.50 | 24
+# test/native-person-palette.test.mjs            | 100.00 |   100.00 |  100.00 | 
+# test/native-save-format.test.mjs               | 100.00 |   100.00 |  100.00 | 
+# test/native-save-import.test.mjs               | 100.00 |    96.15 |   97.92 | 
+# test/native-scene-startup-binding.test.mjs     | 100.00 |   100.00 |  100.00 | 
+# test/native-w2-picker-eligibility.test.mjs     | 100.00 |   100.00 |  100.00 | 
+# test/native-work-page-guides.test.mjs          | 100.00 |   100.00 |  100.00 | 
+# test/ui.test.mjs                               |  99.90 |    91.19 |  100.00 | 74 965
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                                      |  97.97 |    87.48 |   97.07 |
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

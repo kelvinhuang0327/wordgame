@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "PASS_INSTALLED_BUILD_EQUIVALENT_RUNNING_COPY_AND_DEATH_PROMPT_CAPTURE; PROTOTYPE_FLOW_REFINED; PIXEL_DIFF_UNVERIFIED",
+  "checked_at": "2026-10-29T17:52:32+08:00",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "main_executable_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_observation": {
+    "capture_method": "Read-only macOS window capture of the already-running app using screencapture -x -l 1850; no key or button input was sent.",
+    "process": {
+      "pid": 66977,
+      "running_copy": "/private/var/folders/tm/ft7d03r14b35h16hbjkjppbs_jv8xm/X/2CE18E96-4C48-52E4-8C8A-F523D9E2E99C/d/Wrapper/ProductName.app/ProductName",
+      "main_executable_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+      "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "hash_match": "Both files match the corresponding installed bundle files byte-for-byte by SHA-256."
+    },
+    "source_screenshot": {
+      "path": "/private/tmp/wordgame-original-app-1850.png",
+      "width": 2334,
+      "height": 1838,
+      "sha256": "655dd401131fb06ba43752c1d039aa8abec4800a425a4d7101d6ba9622066f1e"
+    },
+    "cropped_dialog": {
+      "path": "research/evidence/native-sect-master-death-prompt-20261029.png",
+      "width": 878,
+      "height": 419,
+      "sha256": "591dee262b880167274bf02bbf8136a4e6d05a2e8b343c8ef1eeae288cef3e22",
+      "bounds_in_source_pixels": {
+        "x": 729,
+        "y": 728,
+        "width": 878,
+        "height": 419
+      }
+    },
+    "window_size_points": {
+      "width": 1121,
+      "height": 873
+    },
+    "visible_prompt_lines": [
+      "是否使用九轉還魂丹復活掌門？選否則",
+      "需在宗門中選擇新的掌門"
+    ],
+    "visible_buttons": [
+      "是",
+      "否"
+    ],
+    "surface": "Centered flat blue-gray dialog over a darkened game scene. The captured dialog has no visible heading or analyst note.",
+    "geometry_estimate": {
+      "window_frame_panel_width_ratio": 0.3916,
+      "window_frame_panel_height_ratio": 0.24,
+      "content_view_panel_height_ratio_estimate": 0.25,
+      "button_width_points_estimate": 100,
+      "button_center_gap_points_estimate": 176,
+      "measurement_note": "Pixel bounds are measured from one 2x screenshot; CSS viewport height excludes the native title bar, so the panel height is approximately one quarter of the content view."
+    },
+    "scope": "One read-only capture of the 九轉還魂丹 prompt in the installed build's hash-identical running copy."
+  },
+  "prototype_comparison": {
+    "files": [
+      "src/main.mjs",
+      "src/styles.css",
+      "test/ui.test.mjs"
+    ],
+    "changes": [
+      "Removed prototype-only title and implementation notes from the visible death prompt and replacement picker.",
+      "Aligned the desktop dialog to the observed 39.1vw width, approximately 25vh content-view height, native prompt scale and 6.8vw button spacing.",
+      "Kept the replacement candidate age gate in code and tests without exposing internal method names to players."
+    ],
+    "visual_comparison": "Text, button labels and approximate desktop geometry are grounded in the captured native state. The prototype was not screenshot-diffed against the capture; exact font rasterization, wrapping at other viewport sizes, button actions and replacement-picker parity remain unverified."
+  },
+  "verification": {
+    "focused_ui_command": "node --test --test-reporter=dot --test-name-pattern='declining the sect-master revival prompt|native special sect-master death|dead sect master follows the native lifespan revival prompt|native sect-master gameover starts the local new-game flow|shows a scheduled root.guestevent branch and labels its unresolved expiry' test/ui.test.mjs",
+    "focused_ui_result": "PASS 5 matched tests; 88 skipped",
+    "complete_ui_suite": {
+      "command": "node --test --test-reporter=dot test/ui.test.mjs",
+      "passed": 93,
+      "failed": 0
+    },
+    "full_suite": {
+      "command": "npm test",
+      "passed": 644,
+      "failed": 0
+    },
+    "analysis_command": "npm run analyze:master-death",
+    "analysis_result": "PASS; pinned 8 inputs, 12 string references and 12 raw ARM64 call targets",
+    "syntax": "node --check src/main.mjs && node --check src/game.mjs && node --check test/ui.test.mjs: PASS",
+    "localhost": "http://localhost:4174/ returned HTTP 200",
+    "timer_routing_fix": "The shared relationship auto-select timer now pauses when job1dead is the active prompt; the regression confirms it no longer invokes the relationship resolver."
+  },
+  "limitations": [
+    "Only the initial 九轉復活 prompt was directly observed; no native buttons were pressed.",
+    "The replacement picker, native candidate order and the result of server-backed resurrection remain unobserved.",
+    "A single capture and proportional measurement do not establish pixel-perfect or full gameplay equivalence."
+  ]
+}

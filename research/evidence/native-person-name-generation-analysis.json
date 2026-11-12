@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "call_order": [
+      {
+        "caller": "root.creatperson",
+        "callee": "dns.randomface",
+        "call_va": "0x00B55C10"
+      },
+      {
+        "caller": "root.creatperson",
+        "callee": "root.creatname",
+        "call_va": "0x00B55C40"
+      }
+    ],
+    "name_generation": {
+      "method": "root.creatname(person p0, Int32 type)",
+      "type_selector": {
+        "comparison": "type == 3",
+        "true_pool": "allnamef",
+        "false_pool": "allnamef1"
+      },
+      "separator": {
+        "name": "split_delimiter",
+        "global_va": "0x1e595f0",
+        "file_offset": "0x1e595f0",
+        "encoded_usage": "0xa00004d1",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 616,
+        "metadata_data_index": 15805,
+        "byte_length": 1,
+        "literal": ",",
+        "reference_instruction_addresses": [
+          "0xb558c4",
+          "0xb558c8"
+        ]
+      },
+      "name_fields": {
+        "namel": {
+          "person_field_offset": "0x18",
+          "source_key": "allnamel"
+        },
+        "namef": {
+          "person_field_offset": "0x20",
+          "source_key": "type == 3 ? allnamef : allnamef1"
+        }
+      },
+      "draws_in_order": [
+        {
+          "method": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+          "site_va": "0x00B55918",
+          "arguments": [
+            0,
+            "allnamel entry count"
+          ],
+          "result": "namel"
+        },
+        {
+          "method": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+          "site_va": "0x00B559E8",
+          "arguments": [
+            0,
+            "selected given-name entry count"
+          ],
+          "result": "namef"
+        }
+      ],
+      "source_tables": {
+        "allnamel": {
+          "entries": 503,
+          "unique_entries": 498,
+          "duplicates_preserved": 5,
+          "value_sha256": "f714831c702d59a14ceb4696939163dcaa9a12ecdace11e3fdabb0bbd4be1079"
+        },
+        "allnamef": {
+          "entries": 569,
+          "unique_entries": 553,
+          "duplicates_preserved": 16,
+          "value_sha256": "dc65a97b7cc08c39e7f413c14cd20d219a634b22843c66d3d3288a883b8f8aa5"
+        },
+        "allnamef1": {
+          "entries": 419,
+          "unique_entries": 417,
+          "duplicates_preserved": 2,
+          "value_sha256": "e61e4730d6236f15f1e89c9a1e9adbfcd5e6a9761d8922e43f6c025b2722b15f"
+        }
+      }
+    },
+    "preceding_face_generation": {
+      "method": "dns.randomface(Int32 type, Int32 pid)",
+      "direct_random_call_site_count": 18,
+      "call_site_semantics": "the companion native-person-face-generation analysis verifies the 18 valid-path draws for types 3 and 4"
+    },
+    "other_direct_creator_random_calls": [
+      {
+        "isil_index": 352,
+        "method": "Random.get_value",
+        "arguments": ""
+      },
+      {
+        "isil_index": 400,
+        "method": "Random.Range",
+        "arguments": "V0, V1"
+      },
+      {
+        "isil_index": 434,
+        "method": "Random.Range",
+        "arguments": "V0, V1"
+      },
+      {
+        "isil_index": 466,
+        "method": "Random.get_value",
+        "arguments": ""
+      }
+    ],
+    "raw_instruction_words": {
+      "0xb55c10": "0x97ff57c7",
+      "0xb55c40": "0x97fffee7",
+      "0xb55900": "0x9424de28",
+      "0xb55918": "0x942e439a",
+      "0xb559d0": "0x9424ddf4",
+      "0xb559e8": "0x942e4366"
+    }
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "dns.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+        "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+      },
+      "person.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+        "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+      },
+      "resources.assets-40-af.json": {
+        "path": "research/private/samples/resources.assets-40-af.json",
+        "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+      }
+    },
+    "decoded_string_literals": {
+      "allnamel": {
+        "name": "allnamel",
+        "global_va": "0x1e68ab0",
+        "file_offset": "0x1e68ab0",
+        "encoded_usage": "0xa0004209",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8452,
+        "metadata_data_index": 276999,
+        "byte_length": 8,
+        "literal": "allnamel",
+        "reference_instruction_addresses": [
+          "0xb558ac",
+          "0xb558b0"
+        ]
+      },
+      "allnamef": {
+        "name": "allnamef",
+        "global_va": "0x1e68aa0",
+        "file_offset": "0x1e68aa0",
+        "encoded_usage": "0xa0004205",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8450,
+        "metadata_data_index": 276982,
+        "byte_length": 8,
+        "literal": "allnamef",
+        "reference_instruction_addresses": [
+          "0xb55968",
+          "0xb5596c"
+        ]
+      },
+      "allnamef1": {
+        "name": "allnamef1",
+        "global_va": "0x1e68aa8",
+        "file_offset": "0x1e68aa8",
+        "encoded_usage": "0xa0004207",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 8451,
+        "metadata_data_index": 276990,
+        "byte_length": 9,
+        "literal": "allnamef1",
+        "reference_instruction_addresses": [
+          "0xb5598c",
+          "0xb55990"
+        ]
+      },
+      "split_delimiter": {
+        "name": "split_delimiter",
+        "global_va": "0x1e595f0",
+        "file_offset": "0x1e595f0",
+        "encoded_usage": "0xa00004d1",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 616,
+        "metadata_data_index": 15805,
+        "byte_length": 1,
+        "literal": ",",
+        "reference_instruction_addresses": [
+          "0xb558c4",
+          "0xb558c8"
+        ]
+      }
+    },
+    "prototype_helper": "src/native-person-names.mjs"
+  },
+  "limitations": [
+    "This report focuses on the name pools and selector; dns.randomface's face tables, 22-slot vector, and valid-path draw count are covered by native-person-face-generation-analysis.json.",
+    "root.creatperson contains additional branch-dependent random calls; Unity's global RNG state/call-order parity is not established.",
+    "The helper reproduces name-pool selection and field assignment when given bounded integer draws, but it is not wired to a native-equivalent recruitment trigger or seeded roster.",
+    "No original-app runtime comparison was performed."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "output": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/recovered-static-game-data.json",
+  "exp_thresholds": [
+    100,
+    218,
+    810,
+    1260,
+    2520,
+    6480,
+    10040,
+    43200,
+    144000,
+    144000
+  ],
+  "initializer_coverage": {
+    "native_runtimehelpers_initializearray_calls": 147,
+    "field_rva_blobs_resolved": 147,
+    "unique_field_rva_blob_hashes": 115,
+    "calls_associated_with_direct_dns_field_stores": 40,
+    "calls_with_unresolved_metadata_handle": 0,
+    "direct_field_stores_verified_against_raw_arm64": 40,
+    "initializer_calls_mapped_to_typed_named_table_slots": 147,
+    "initializer_calls_still_without_typed_table_slot_mapping": 0
+  },
+  "lvup_row_lengths": [
+    10,
+    10,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "tables": {
+    "lvup": {
+      "field_ref_index": 12,
+      "field_token": "0x400037b",
+      "blob_name": "12B4F865D445AEB8D4E724DB42B92F0A1578CF9B3A998A100EADC34D1DF88A5A",
+      "blob_size": 16,
+      "native_array_length": 4,
+      "native_array_length_matches_static_blob": true
+    },
+    "exp": {
+      "field_ref_index": 1,
+      "field_token": "0x4000370",
+      "blob_name": "03ADFA3C2D4D53920FDDBCA0F98BAF9549FC56869A36D142E3E682A76A3500A8",
+      "blob_size": 40,
+      "native_array_length": 10,
+      "native_array_length_matches_static_blob": true
+    },
+    "danger": {
+      "field_ref_index": 126,
+      "field_token": "0x40003ed",
+      "blob_name": "ED48A9F1C1036B0E38091E27A7F1E91977748F3FAD199CB0CD79ACCA144F9582",
+      "blob_size": 40,
+      "native_array_length": 10,
+      "native_array_length_matches_static_blob": true
+    },
+    "lg_atkmax": {
+      "field_ref_index": 120,
+      "field_token": "0x40003e7",
+      "blob_name": "E2F6FA1EAF09B0B3B6C5778BE53DDBA3BA003DB01A7372DCD6AF59FEEFF12EAE",
+      "blob_size": 32,
+      "native_array_length": 8,
+      "native_array_length_matches_static_blob": true
+    },
+    "lg_exp": {
+      "field_ref_index": 96,
+      "field_token": "0x40003cf",
+      "blob_name": "B97B33117EF31FCDF452F1D6356BA5875316968EC2AD88C0DC41C1457A866A1C",
+      "blob_size": 32,
+      "native_array_length": 8,
+      "native_array_length_matches_static_blob": true
+    },
+    "soul": {
+      "field_ref_index": 122,
+      "field_token": "0x40003e9",
+      "blob_name": "E42D32BF8CED8093214A7EDFA365685B98450C34A36806B46BFC0BD546AF591B",
+      "blob_size": 36,
+      "native_array_length": 9,
+      "native_array_length_matches_static_blob": true
+    },
+    "lv_soul": {
+      "field_ref_index": 61,
+      "field_token": "0x40003ac",
+      "blob_name": "6C85D1DBE341E28EBD059F48B5EDAA8C1178C9E69CF702FBBD52A22F5BE45317",
+      "blob_size": 44,
+      "native_array_length": 11,
+      "native_array_length_matches_static_blob": true
+    }
+  },
+  "scalar_fields": {
+    "infopn": 5,
+    "championtime": 360,
+    "parbuff": 5,
+    "fighttime": 6,
+    "lg_work6": 30.0,
+    "writetime": 360,
+    "shopmoney": 1000000000,
+    "danbuff": 5,
+    "equipeffectbasem": 3.0,
+    "bookeffectbasem": 2.0,
+    "effectlength": 11
+  }
+}

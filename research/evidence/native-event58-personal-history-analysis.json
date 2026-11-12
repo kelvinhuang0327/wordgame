@@ -1,0 +1,430 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_EVENT58_PERSONAL_AND_SECT_HISTORY_FORMATTERS",
+  "target": {
+    "application_version": "1.368",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "infohistory_isil_sha256": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "history_isil_sha256": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "resources_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "architecture": "arm64",
+    "runtime_replay_performed": false
+  },
+  "personal_dispatch": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "event_id": 58,
+    "table_va": "0x1a9a3ba",
+    "table_entry_va": "0x1a9a42a",
+    "halfword_offset": "0xdd1",
+    "branch_base": "0xaf1734",
+    "branch_target": "0xaf4e78"
+  },
+  "personal_formatter": {
+    "input_layout": [
+      "year",
+      58,
+      "selectedPersonId",
+      "expiringPersonFamilyCode",
+      "expiringPersonId"
+    ],
+    "payload_layout": [
+      58,
+      "selectedPersonId",
+      "expiringPersonFamilyCode",
+      "expiringPersonId"
+    ],
+    "output_array_length": 5,
+    "ordered_output_segments": [
+      "event0 + year + event1",
+      "name{list[2]} (selected person)",
+      "eventt580 + fami{list[3]} + de",
+      "info{list[4]} (expiring person)",
+      "eventt581 + eventt582"
+    ],
+    "output_index_instruction_pcs": {
+      "date": "0xaf4f3c",
+      "selected_person_name": "0xaf4f7c",
+      "family_relation": "0xaf5078",
+      "expiring_person_info": "0xaf50b8",
+      "unrequited_love_suffix": "0xaf9a24"
+    },
+    "resource_bindings": {
+      "event0": {
+        "encoded": 2684373801,
+        "index": 9620,
+        "text": "event0",
+        "slot_va": "0x1e6af30",
+        "resource_asset_entry_for_literal_key": "第",
+        "role": "localized-text",
+        "call_pc": "0xaf4ed4",
+        "call_target": "0xcc027c"
+      },
+      "event1": {
+        "encoded": 2684373805,
+        "index": 9622,
+        "text": "event1",
+        "slot_va": "0x1e6af40",
+        "resource_asset_entry_for_literal_key": "年 ",
+        "role": "localized-text",
+        "call_pc": "0xaf4f18",
+        "call_target": "0xcc027c"
+      },
+      "name": {
+        "encoded": 2684377211,
+        "index": 11325,
+        "text": "name",
+        "slot_va": "0x1e6e478",
+        "resource_asset_entry_for_literal_key": "姓名 ",
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf4f70",
+        "call_target": "0xdf466c",
+        "rendered_as": "name{selectedPersonId}"
+      },
+      "eventt580": {
+        "encoded": 2684374319,
+        "index": 9879,
+        "text": "eventt580",
+        "slot_va": "0x1e6b748",
+        "resource_asset_entry_for_literal_key": "對",
+        "role": "localized-text",
+        "call_pc": "0xaf4fd4",
+        "call_target": "0xcc027c"
+      },
+      "fami": {
+        "encoded": 2684374701,
+        "index": 10070,
+        "text": "fami",
+        "slot_va": "0x1e6bd40",
+        "resource_asset_entry_for_literal_key": "出身 ",
+        "role": "dynamic-reference-token-prefix",
+        "format_call_pc": "0xaf5014",
+        "format_call_target": "0xdf466c",
+        "lookup_call_pc": "0xaf502c",
+        "lookup_call_target": "0xcc027c",
+        "rendered_as": "fami{expiringPersonFamilyCode}"
+      },
+      "de": {
+        "encoded": 2684373145,
+        "index": 9292,
+        "text": "de",
+        "slot_va": "0x1e6a4f0",
+        "resource_asset_entry_for_literal_key": "的",
+        "role": "localized-text",
+        "call_pc": "0xaf5058",
+        "call_target": "0xcc027c"
+      },
+      "info": {
+        "encoded": 2684375869,
+        "index": 10654,
+        "text": "info",
+        "slot_va": "0x1e6cf80",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf50ac",
+        "call_target": "0xdf466c",
+        "rendered_as": "info{expiringPersonId}"
+      },
+      "eventt581": {
+        "encoded": 2684374321,
+        "index": 9880,
+        "text": "eventt581",
+        "slot_va": "0x1e6b750",
+        "resource_asset_entry_for_literal_key": "一往情深，奈何落花有意流水無情，",
+        "role": "localized-text",
+        "call_pc": "0xaf99dc",
+        "call_target": "0xcc027c"
+      },
+      "eventt582": {
+        "encoded": 2684374323,
+        "index": 9881,
+        "text": "eventt582",
+        "slot_va": "0x1e6b758",
+        "resource_asset_entry_for_literal_key": "黯然神傷，突破率降低5%",
+        "role": "localized-text",
+        "call_pc": "0xaf9a08",
+        "call_target": "0xcc027c"
+      }
+    },
+    "localized_family_values": {
+      "0": "異界",
+      "1": "鄉野農民",
+      "2": "修真世家",
+      "3": "皇室",
+      "4": "妙音門",
+      "5": "萬劍山",
+      "6": "星機閣",
+      "7": "魔域"
+    }
+  },
+  "sect_formatter": {
+    "input_layout": [
+      "year",
+      58,
+      "selectedPersonId",
+      "expiringPersonFamilyCode",
+      "expiringPersonId"
+    ],
+    "payload_layout": [
+      58,
+      "selectedPersonId",
+      "expiringPersonFamilyCode",
+      "expiringPersonId"
+    ],
+    "output_array_length": 7,
+    "ordered_output_segments": [
+      "event0 + year + event1",
+      "name{list[1]} (selected person)",
+      "eventt580 + fami{list[2]} + de",
+      "info{list[3]} (expiring person)",
+      "eventt581",
+      "name{list[1]} (selected person repeated)",
+      "eventt582"
+    ],
+    "output_index_instruction_pcs": {
+      "date": "0xad7370",
+      "selected_person_name": "0xad73b4",
+      "family_relation": "0xad74b0",
+      "expiring_person_info": "0xad74f4",
+      "unrequited_love_prefix": "0xada4d0",
+      "selected_person_name_repeat": "0xada510",
+      "unrequited_love_suffix": "0xada54c"
+    },
+    "output_store_call_pcs": {
+      "date": "0xad7374",
+      "selected_person_name": "0xad73b8",
+      "family_relation": "0xad74b4",
+      "expiring_person_info": "0xad74f8",
+      "unrequited_love_prefix": "0xada4d4",
+      "selected_person_name_repeat": "0xada514",
+      "unrequited_love_suffix": "0xada550"
+    },
+    "continuation_targets": {
+      "family_relation_to_suffix": "0xada490",
+      "suffix_to_return": "0xada76c"
+    },
+    "resource_bindings": {
+      "event0": {
+        "encoded": 2684373801,
+        "index": 9620,
+        "text": "event0",
+        "slot_va": "0x1e6af30",
+        "resource_asset_entry_for_literal_key": "第",
+        "role": "localized-text",
+        "call_pc": "0xad7310",
+        "call_target": "0xcc027c"
+      },
+      "event1": {
+        "encoded": 2684373805,
+        "index": 9622,
+        "text": "event1",
+        "slot_va": "0x1e6af40",
+        "resource_asset_entry_for_literal_key": "年 ",
+        "role": "localized-text",
+        "call_pc": "0xad734c",
+        "call_target": "0xcc027c"
+      },
+      "name": {
+        "encoded": 2684377211,
+        "index": 11325,
+        "text": "name",
+        "slot_va": "0x1e6e478",
+        "resource_asset_entry_for_literal_key": "姓名 ",
+        "role": "dynamic-reference-token-prefix",
+        "first_call_pc": "0xad73a8",
+        "second_call_pc": "0xada504",
+        "call_target": "0xdf466c",
+        "rendered_as": "name{selectedPersonId} in segments 1 and 5"
+      },
+      "eventt580": {
+        "encoded": 2684374319,
+        "index": 9879,
+        "text": "eventt580",
+        "slot_va": "0x1e6b748",
+        "resource_asset_entry_for_literal_key": "對",
+        "role": "localized-text",
+        "call_pc": "0xad740c",
+        "call_target": "0xcc027c"
+      },
+      "fami": {
+        "encoded": 2684374701,
+        "index": 10070,
+        "text": "fami",
+        "slot_va": "0x1e6bd40",
+        "resource_asset_entry_for_literal_key": "出身 ",
+        "role": "dynamic-reference-token-prefix",
+        "format_call_pc": "0xad744c",
+        "format_call_target": "0xdf466c",
+        "rendered_as": "fami{expiringPersonFamilyCode}"
+      },
+      "de": {
+        "encoded": 2684373145,
+        "index": 9292,
+        "text": "de",
+        "slot_va": "0x1e6a4f0",
+        "resource_asset_entry_for_literal_key": "的",
+        "role": "localized-text",
+        "call_pc": "0xad7490",
+        "call_target": "0xcc027c"
+      },
+      "info": {
+        "encoded": 2684375869,
+        "index": 10654,
+        "text": "info",
+        "slot_va": "0x1e6cf80",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xad74e8",
+        "call_target": "0xdf466c",
+        "rendered_as": "info{expiringPersonId}"
+      },
+      "eventt581": {
+        "encoded": 2684374321,
+        "index": 9880,
+        "text": "eventt581",
+        "slot_va": "0x1e6b750",
+        "resource_asset_entry_for_literal_key": "一往情深，奈何落花有意流水無情，",
+        "role": "localized-text",
+        "call_pc": "0xada4c4",
+        "call_target": "0xcc027c"
+      },
+      "eventt582": {
+        "encoded": 2684374323,
+        "index": 9881,
+        "text": "eventt582",
+        "slot_va": "0x1e6b758",
+        "resource_asset_entry_for_literal_key": "黯然神傷，突破率降低5%",
+        "role": "localized-text",
+        "call_pc": "0xada53c",
+        "call_target": "0xcc027c"
+      }
+    },
+    "localized_family_values": {
+      "0": "異界",
+      "1": "鄉野農民",
+      "2": "修真世家",
+      "3": "皇室",
+      "4": "妙音門",
+      "5": "萬劍山",
+      "6": "星機閣",
+      "7": "魔域"
+    }
+  },
+  "sect_dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "event_id": 58,
+    "table_va": "0x1a99f40",
+    "table_entry_va": "0x1a99fb4",
+    "unsigned_halfword_offset": "0x1567",
+    "branch_base": "0xad1d1c",
+    "branch_target": "0xad72b8",
+    "route": "seven-segment formatter; family relation branch continues at suffix segments then shared return",
+    "return_value": "the seven-element String[] allocated by this branch"
+  },
+  "instruction_words": {
+    "array_length_5": {
+      "va": "0xaf4e84",
+      "word": "0x528000a1"
+    },
+    "output_date_index_0": {
+      "va": "0xaf4f3c",
+      "word": "0xd2800001"
+    },
+    "output_selected_person_index_1": {
+      "va": "0xaf4f7c",
+      "word": "0x52800021"
+    },
+    "output_family_relation_index_2": {
+      "va": "0xaf5078",
+      "word": "0x52800041"
+    },
+    "output_expiring_person_index_3": {
+      "va": "0xaf50b8",
+      "word": "0x52800061"
+    },
+    "output_suffix_index_4": {
+      "va": "0xaf9a24",
+      "word": "0x52800081"
+    },
+    "sect_array_length_7": {
+      "va": "0xad72c4",
+      "word": "0x528000e1"
+    },
+    "sect_output_index_date": {
+      "va": "0xad7370",
+      "word": "0xd2800001"
+    },
+    "sect_output_index_selected_person_name": {
+      "va": "0xad73b4",
+      "word": "0x52800021"
+    },
+    "sect_output_index_family_relation": {
+      "va": "0xad74b0",
+      "word": "0x52800041"
+    },
+    "sect_output_index_expiring_person_info": {
+      "va": "0xad74f4",
+      "word": "0x52800061"
+    },
+    "sect_output_index_unrequited_love_prefix": {
+      "va": "0xada4d0",
+      "word": "0x52800081"
+    },
+    "sect_output_index_selected_person_name_repeat": {
+      "va": "0xada510",
+      "word": "0x528000a1"
+    },
+    "sect_output_index_unrequited_love_suffix": {
+      "va": "0xada54c",
+      "word": "0x528000c1"
+    },
+    "sect_output_store_date": {
+      "va": "0xad7374",
+      "word": "0x97f9bc92"
+    },
+    "sect_output_store_selected_person_name": {
+      "va": "0xad73b8",
+      "word": "0x97f9bc81"
+    },
+    "sect_output_store_family_relation": {
+      "va": "0xad74b4",
+      "word": "0x97f9bc42"
+    },
+    "sect_output_store_expiring_person_info": {
+      "va": "0xad74f8",
+      "word": "0x97f9bc31"
+    },
+    "sect_output_store_unrequited_love_prefix": {
+      "va": "0xada4d4",
+      "word": "0x97f9b03a"
+    },
+    "sect_output_store_selected_person_name_repeat": {
+      "va": "0xada514",
+      "word": "0x97f9b02a"
+    },
+    "sect_output_store_unrequited_love_suffix": {
+      "va": "0xada550",
+      "word": "0x97f9b01b"
+    },
+    "sect_branch_family_relation_to_suffix": {
+      "va": "0xad74fc",
+      "word": "0x14000be5"
+    },
+    "sect_branch_suffix_to_return": {
+      "va": "0xada554",
+      "word": "0x14000086"
+    },
+    "sect_return_value": {
+      "va": "0xada76c",
+      "word": "0xaa1403e0"
+    },
+    "sect_return_instruction": {
+      "va": "0xada78c",
+      "word": "0xd65f03c0"
+    }
+  },
+  "limitations": [
+    "Static shipped-artifact analysis; no controlled original-app event-58 history replay or rendered-history comparison was performed.",
+    "The sect formatter's seven ordered String[] slots are instruction-pinned; exact native rendered text, root.ints['year'] refresh timing, and UI layout still need original-app comparison.",
+    "The original UI's handling of the sect-history route and line wrapping remains unobserved."
+  ]
+}

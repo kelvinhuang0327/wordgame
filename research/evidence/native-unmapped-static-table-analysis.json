@@ -1,0 +1,3134 @@
+{
+  "status": "PASS_HASH_PINNED_STATIC_TABLE_VALUE_COVERAGE",
+  "checked_at": "2026-11-01T00:22:28.351Z",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "installed_framework_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "installed_framework_verified": true
+  },
+  "summary": {
+    "unmapped_primitive_tables_in_prototype_data": 1,
+    "exact_values_preserved": 8,
+    "fields_with_resolved_FieldRVA_bytes": 1,
+    "static_consumers_traced_here": 10,
+    "arrays_with_partially_mapped_consumers": 10,
+    "new_direct_consumer_arrays_mapped": 2,
+    "equiptime_static_values_projected_to_native_game_tables": 1,
+    "equiptime_direct_dns_reads_in_assembly_csharp_isil": 0,
+    "equiptime_native_dns_typeinfo_functions_scanned": 409,
+    "equiptime_native_dns_typeinfo_reference_pairs": 1264,
+    "equiptime_direct_native_reads_in_dns_typeinfo_functions": 0,
+    "native_il2cpp_plus_328_load_instructions_scanned": 272,
+    "native_il2cpp_plus_328_unique_functions_mapped": 193,
+    "native_il2cpp_plus_328_exact_virtual_dispatch_patterns": 95,
+    "native_il2cpp_plus_328_functions_mapped_to_managed_isil": 193,
+    "assembly_csharp_plus_328_candidate_functions": 1,
+    "equiptime_numeric_values_match_worktime6": true,
+    "assembly_csharp_isil_files_scanned": 161,
+    "equiptime_named_references_in_full_managed_isil_corpus": 0,
+    "full_managed_isil_files_scanned": 6500,
+    "runtime_behavior_compared_here": 0
+  },
+  "tables": [
+    {
+      "name": "equiptime",
+      "declared_type": "Int32[]",
+      "native_field_offset": "0x328",
+      "field_rva_sha256": "3d8307f1295bba93d41ce0f9b2f02423e5af1a8fdc414d01684d0bb299f4825e",
+      "values": [
+        60,
+        300,
+        1200,
+        2400,
+        4500,
+        9000,
+        18000,
+        36000
+      ],
+      "value_count": 8,
+      "runtime_use": "unresolved",
+      "consumer_scan": "No direct dns.equiptime field load in the 161-file Assembly-CSharp ISIL corpus and no named reference in the hash-pinned 6500-file managed ISIL corpus; reflection or runtime-generated access remains possible",
+      "static_consumer": null
+    }
+  ],
+  "mapped_consumers": [
+    {
+      "name": "eids",
+      "runtime_use": "dns.goldequip writes eids[level] into equip.id while creating a level-indexed gear record; person.lvup passes its loop index",
+      "static_consumer": "dns.goldequip -> equip.id at base myobj field +0x10; exact identity per level index is preserved, full reward/ownership path remains partial",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "etypes",
+      "runtime_use": "dns.goldequip writes etypes[level] into equip.type while creating a level-indexed gear record; person.lvup passes its loop index",
+      "static_consumer": "dns.goldequip -> equip.type at +0x2C; exact type selector per level index is preserved, full reward/ownership path remains partial",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "gongdeeffect",
+      "runtime_use": "root.ctoday rebuilds root.rooteffect[0..10] from root.sf[\"gd\" + index] and dns.gongdeeffect[0..10]; root.showcrect1 index 11 writes sf[\"gd11\"], which is outside that cache loop; root.sale reads gd11 and multiplies it by dns.gongdeeffect[11] = 6; the coefficient array length must exceed 11",
+      "static_consumer": "Hash-pinned root.sale reads the gd11 string key from root.sf (root field +0xB0), then reads dns static_fields +0x350 and element 11. The shared TypeInfo slot is anchored through root.creatbook; localized gd11t says +6% per level.",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "lg_gd",
+      "runtime_use": "root.cgongde adds dns.lg_gd[person._linggen] to root.sf[\"gongde\"] and selected dns.tag_gd deltas before rendering the initial gongde total",
+      "static_consumer": "root.cgongde exact total: root.sf[\"gongde\"] + dns.lg_gd[person._linggen] + selected-trait dns.tag_gd; fresh-start base and leader linggen inputs remain unknown",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "lv_money",
+      "runtime_use": "root.ctoday charges money maintenance for persons with _job < 1 and sets nomoney from affordability; person.addday event 59 also indexes by person._level_l to compute compensation",
+      "static_consumer": "root.ctoday charges float32(dns.lv_money[person._level_l]) when money balance is greater than the fee, otherwise sets nomoney without debit; event 59 truncates float32(Random.Range(0.8f, 1.2f) * float32(truncate(dns.lv_money[person._level_l]) * 100)). Event eligibility and presentation effects remain partial",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "saleg",
+      "runtime_use": "dns.cctor initializes dns.saleg and root.ctor initializes root.nsaleg from the same FieldRVA source; root.buy/root.sale index root.nsaleg by grass index",
+      "static_consumer": "The dns.cctor +0x2c8 RuntimeHelpers.InitializeArray and root.ctor +0x2a8 initialization resolve to the same ARM64 metadata usage slot at 0x1e57128 and use the same FieldRVA blob; root.buy/root.sale read root.nsaleg by grass index.",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "saler",
+      "runtime_use": "dns.cctor initializes dns.saler and root.ctor initializes root.nsaler from the same FieldRVA source; root.buy/root.sale index root.nsaler by rock index",
+      "static_consumer": "The dns.cctor +0x2d0 RuntimeHelpers.InitializeArray and root.ctor +0x2b0 initialization resolve to the same ARM64 metadata usage slot at 0x1e57128 and use the same FieldRVA blob; root.buy/root.sale read root.nsaler by rock index.",
+      "direct_consumer_sites": []
+    },
+    {
+      "name": "shop",
+      "runtime_use": "root.buydrug indexes dns.shop by its parsed category value and branches when the root.fishes selection is greater than or equal to that entry; no negative-value rejection is established by this comparison",
+      "static_consumer": "Hash-pinned root.buydrug loads dns.shop[parsedCategory], compares the root.fishes selection, and branches when selection >= table value; root.showshop0 also reads the vector while building the store view",
+      "direct_consumer_sites": [
+        {
+          "method": "System.Void showshop0(System.Int32 type)",
+          "address": "0x00B62C58",
+          "instruction": "LDR X8, [X8 + 0x2E0]",
+          "raw_instruction_word": "0xf9417108",
+          "static_fields_load": {
+            "address": "0x00b62c54",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00b62b20",
+              "instruction": "ADRP X24, 0x12D8000",
+              "raw_instruction_word": "0x900096d8"
+            },
+            "add": {
+              "address": "0x00b62b24",
+              "instruction": "ADD X24, X24, 0xCB0",
+              "raw_instruction_word": "0x9132c318"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug()",
+          "address": "0x00BDEF5C",
+          "instruction": "LDR X24, [X9 + 0x2E0]",
+          "raw_instruction_word": "0xf9417138",
+          "static_fields_load": {
+            "address": "0x00bdef58",
+            "instruction": "LDR X9, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdef14",
+              "instruction": "ADRP X0, 0x125C000",
+              "raw_instruction_word": "0x900092e0"
+            },
+            "add": {
+              "address": "0x00bdef18",
+              "instruction": "ADD X0, X0, 0xCB0",
+              "raw_instruction_word": "0x9132c000"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__4()",
+          "address": "0x00BF9C54",
+          "instruction": "LDR X8, [X8 + 0x2E0]",
+          "raw_instruction_word": "0xf9417108",
+          "static_fields_load": {
+            "address": "0x00bf9c50",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9bf4",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9bf8",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "shopma",
+      "runtime_use": "root.showshop0 b__0/b__1 display shopma[index] as the per-item grass/rock reward quantity; root.buydrug0 adds shopma[index] to the matching grass{index}/rock{index} mydicfloat ledger key in the corresponding response branch",
+      "static_consumer": "Hash-pinned b__0/b__1 list construction pairs each Int64 shopma[index] with localized g{index}/r{index} item names; buydrug0 forms grass{index}/rock{index} keys, adds each shopma value to the existing float balance, and writes it back. Localization labels the count as 個 and states the purchased materials expire at reincarnation.",
+      "direct_consumer_sites": [
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF2F8",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf2f4",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf2cc",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf2d0",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF360",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf35c",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf2cc",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf2d0",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF43C",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf438",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf410",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf414",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF4A4",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf4a0",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf410",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf414",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__0()",
+          "address": "0x00BF93DC",
+          "instruction": "LDR X9, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417509",
+          "static_fields_load": {
+            "address": "0x00bf93d8",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9330",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9334",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__0()",
+          "address": "0x00BF9500",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bf94fc",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9330",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9334",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__1()",
+          "address": "0x00BF97A4",
+          "instruction": "LDR X9, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417509",
+          "static_fields_load": {
+            "address": "0x00bf97a0",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf96f8",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf96fc",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__1()",
+          "address": "0x00BF98C8",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bf98c4",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf96f8",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf96fc",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tag_gd",
+      "runtime_use": "root.cgongde adds the indexed value when the matching dns.tag_start ID is present in the new person's tags",
+      "static_consumer": "root.cgongde selected-trait term in the displayed gongde formula",
+      "direct_consumer_sites": []
+    }
+  ],
+  "consumer_trace": {
+    "shop": {
+      "native_field_offset": "0x2e0",
+      "values": [
+        3,
+        3,
+        10,
+        10,
+        10
+      ],
+      "category_selection_bounds": [
+        {
+          "category_index": 0,
+          "exclusive_upper_bound": 3,
+          "nonnegative_value_preview": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "category_index": 1,
+          "exclusive_upper_bound": 3,
+          "nonnegative_value_preview": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "category_index": 2,
+          "exclusive_upper_bound": 10,
+          "nonnegative_value_preview": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "category_index": 3,
+          "exclusive_upper_bound": 10,
+          "nonnegative_value_preview": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "category_index": 4,
+          "exclusive_upper_bound": 10,
+          "nonnegative_value_preview": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "direct_consumer_sites": [
+        {
+          "method": "System.Void showshop0(System.Int32 type)",
+          "address": "0x00B62C58",
+          "instruction": "LDR X8, [X8 + 0x2E0]",
+          "raw_instruction_word": "0xf9417108",
+          "static_fields_load": {
+            "address": "0x00b62c54",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00b62b20",
+              "instruction": "ADRP X24, 0x12D8000",
+              "raw_instruction_word": "0x900096d8"
+            },
+            "add": {
+              "address": "0x00b62b24",
+              "instruction": "ADD X24, X24, 0xCB0",
+              "raw_instruction_word": "0x9132c318"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug()",
+          "address": "0x00BDEF5C",
+          "instruction": "LDR X24, [X9 + 0x2E0]",
+          "raw_instruction_word": "0xf9417138",
+          "static_fields_load": {
+            "address": "0x00bdef58",
+            "instruction": "LDR X9, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdef14",
+              "instruction": "ADRP X0, 0x125C000",
+              "raw_instruction_word": "0x900092e0"
+            },
+            "add": {
+              "address": "0x00bdef18",
+              "instruction": "ADD X0, X0, 0xCB0",
+              "raw_instruction_word": "0x9132c000"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__4()",
+          "address": "0x00BF9C54",
+          "instruction": "LDR X8, [X8 + 0x2E0]",
+          "raw_instruction_word": "0xf9417108",
+          "static_fields_load": {
+            "address": "0x00bf9c50",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9bf4",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9bf8",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        }
+      ],
+      "purchase_guard": [
+        {
+          "address": "0x00bdef5c",
+          "instruction": "LDR X24, [X9 + 0x2E0]"
+        },
+        {
+          "address": "0x00bdef84",
+          "instruction": "LDR W8, [X24 + 0x18]"
+        },
+        {
+          "address": "0x00bdef88",
+          "instruction": "CMP W0, W8"
+        },
+        {
+          "address": "0x00bdef90",
+          "instruction": "ADD X8, X24, W0, 0x2, SXTW"
+        },
+        {
+          "address": "0x00bdef94",
+          "instruction": "LDR W8, [X8 + 0x20]"
+        },
+        {
+          "address": "0x00bdef98",
+          "instruction": "CMP W22, W8"
+        },
+        {
+          "address": "0x00bdef9c",
+          "instruction": "B.GE 0xBDEFFC"
+        }
+      ],
+      "lower_bound": "The compared root.fishes selection is rejected at >= dns.shop[parsedCategory]; this branch does not establish rejection of negative values.",
+      "interpretation": "root.showshop0 reads dns.shop while building the store view. root.buydrug indexes dns.shop by its parsed category value and branches away when the root.fishes selection is greater than or equal to that entry; each value is the exclusive upper bound for that category selection."
+    },
+    "shopma": {
+      "native_field_offset": "0x2e8",
+      "values": [
+        10000000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        100,
+        30
+      ],
+      "direct_consumer_sites": [
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF2F8",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf2f4",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf2cc",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf2d0",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF360",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf35c",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf2cc",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf2d0",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF43C",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf438",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf410",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf414",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void buydrug0(System.String text)",
+          "address": "0x00BDF4A4",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bdf4a0",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bdf410",
+              "instruction": "ADRP X26, 0x125B000",
+              "raw_instruction_word": "0xf00092da"
+            },
+            "add": {
+              "address": "0x00bdf414",
+              "instruction": "ADD X26, X26, 0xCB0",
+              "raw_instruction_word": "0x9132c35a"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__0()",
+          "address": "0x00BF93DC",
+          "instruction": "LDR X9, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417509",
+          "static_fields_load": {
+            "address": "0x00bf93d8",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9330",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9334",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__0()",
+          "address": "0x00BF9500",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bf94fc",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf9330",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf9334",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__1()",
+          "address": "0x00BF97A4",
+          "instruction": "LDR X9, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417509",
+          "static_fields_load": {
+            "address": "0x00bf97a0",
+            "instruction": "LDR X8, [X0 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf96f8",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf96fc",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        },
+        {
+          "method": "System.Void <showshop0>b__1()",
+          "address": "0x00BF98C8",
+          "instruction": "LDR X8, [X8 + 0x2E8]",
+          "raw_instruction_word": "0xf9417508",
+          "static_fields_load": {
+            "address": "0x00bf98c4",
+            "instruction": "LDR X8, [X8 + 0xB8]"
+          },
+          "dns_type_info_pair": {
+            "type_info_global": "0x1e3acb0",
+            "adrp": {
+              "address": "0x00bf96f8",
+              "instruction": "ADRP X22, 0x1241000",
+              "raw_instruction_word": "0xb0009216"
+            },
+            "add": {
+              "address": "0x00bf96fc",
+              "instruction": "ADD X22, X22, 0xCB0",
+              "raw_instruction_word": "0x9132c2d6"
+            }
+          }
+        }
+      ],
+      "interpretation": "The root.showshop0 b__0/b__1 callbacks display each shopma[index] beside the localized g{index}/r{index} material name. root.buydrug0 adds the indexed quantity to grass{index}/rock{index} in the native float ledger in its corresponding response branches. The localized shopma0/shopma1 text labels the unit 個 and says the purchased resources expire at reincarnation."
+    },
+    "equiptime": {
+      "native_field_offset": "0x328",
+      "declared_type": "Int32[]",
+      "values": [
+        60,
+        300,
+        1200,
+        2400,
+        4500,
+        9000,
+        18000,
+        36000
+      ],
+      "prototype_data_projection": {
+        "status": "PASS_EXACT_NATIVE_VALUES_PRESERVED_WITH_UNRESOLVED_CONSUMER",
+        "path": "src/data.mjs:NATIVE_GAME_TABLES.equiptime",
+        "values": [
+          60,
+          300,
+          1200,
+          2400,
+          4500,
+          9000,
+          18000,
+          36000
+        ]
+      },
+      "value_identity": {
+        "status": "EXACT_NUMERIC_SEQUENCE_MATCH_SEPARATE_NATIVE_FIELDS",
+        "compared_table": "dns.worktime[6]",
+        "equiptime_values": [
+          60,
+          300,
+          1200,
+          2400,
+          4500,
+          9000,
+          18000,
+          36000
+        ],
+        "worktime_row_values": [
+          60,
+          300,
+          1200,
+          2400,
+          4500,
+          9000,
+          18000,
+          36000
+        ],
+        "equiptime_field": {
+          "declared_type": "Int32[]",
+          "native_field_offset": "0x328",
+          "field_rva_sha256": "3d8307f1295bba93d41ce0f9b2f02423e5af1a8fdc414d01684d0bb299f4825e"
+        },
+        "worktime_field": {
+          "declared_type": "Single[][]",
+          "native_field_offset": "0x2f8",
+          "row_field_rva_sha256": "280125275b2b99624bbad7a77d816e377857a593fff71c39dd766400daf07027"
+        },
+        "interpretation": "The numeric sequences match exactly, but the fields have separate native offsets, types, and FieldRVA blobs. This does not prove an alias, shared consumer, or runtime role for dns.equiptime."
+      },
+      "direct_dns_reads_in_assembly_csharp_isil": 0,
+      "full_managed_isil_name_scan": {
+        "status": "PASS_NO_NAMED_EQUIPTIME_REFERENCES",
+        "files_scanned": 6500,
+        "corpus_sha256": "a0136556ce7cdb3119aaf02d952c25479b6c3fc39711addda90ae1dd60298416",
+        "reference_lines": []
+      },
+      "native_dns_typeinfo_scan": {
+        "report": "research/evidence/native-dns-static-typeinfo-scan.json",
+        "status": "PASS_HASH_PINNED_DNS_STATIC_FIELD_DIRECT_ACCESS_SCAN",
+        "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "lc_function_starts_count": 104382,
+        "dns_typeinfo_reference_pairs": 1264,
+        "functions_referencing_dns_typeinfo": 409,
+        "direct_loads": 0,
+        "observed_offset_accesses": 1,
+        "initializer_store": {
+          "function_start": "0x00b2d4bc",
+          "address": "0x00b31c8c",
+          "section": "il2cpp",
+          "access_kind": "STRX",
+          "field_offset": "0x328",
+          "instruction": "STR X19, [X8 + 0x328]",
+          "base_register_is_stack_pointer": false,
+          "raw_instruction_word": "0xf9019513",
+          "preceding_static_fields_loads": [
+            "0x00b31c54",
+            "0x00b31c88"
+          ],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00b2dcf4",
+            "0x00b2dd54",
+            "0x00b2e300",
+            "0x00b30b98",
+            "0x00b32648"
+          ]
+        },
+        "interpretation": "Across the functions carrying direct dns TypeInfo references, the only +0x328 access is the dns static-constructor initializer store; no direct load of equiptime was found. This is bounded negative evidence, not proof of global non-use."
+      },
+      "native_il2cpp_offset_328_census": {
+        "report": "research/evidence/native-dns-static-typeinfo-scan.json",
+        "section": "__TEXT,il2cpp",
+        "load_instruction_count": 272,
+        "unique_function_count": 193,
+        "exact_virtual_dispatch_pattern_count": 95,
+        "loads_not_matching_exact_virtual_dispatch_pattern": 177,
+        "functions_referencing_dns_typeinfo": [],
+        "functions_mapped_to_managed_isil": 193,
+        "assembly_function_counts": {
+          "Assembly-CSharp": 1,
+          "Mono.Security": 1,
+          "mscorlib": 27,
+          "Newtonsoft.Json": 8,
+          "System": 13,
+          "System.Core": 7,
+          "System.Data": 41,
+          "System.Xml": 82,
+          "System.Xml.Linq": 4,
+          "Unity.Purchasing.Security": 2,
+          "Unity.Purchasing.Stores": 2,
+          "UnityEngine.UI": 4,
+          "UnityEngine.UIElementsModule": 1
+        },
+        "managed_method_map": [
+          {
+            "function_start": "0x00be6d38",
+            "assembly": "Assembly-CSharp",
+            "file": "Assembly-CSharp/resizew.txt",
+            "method": "System.Void SetLayoutHorizontal()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00be6d84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x00db07b0",
+            "assembly": "Mono.Security",
+            "file": "Mono.Security/Mono/Security/X509/PKCS12.txt",
+            "method": "System.Collections.ArrayList get_Keys()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00db085c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x00e1fcd8",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Text/Encoding_NestedType_DefaultDecoder.txt",
+            "method": "System.Object GetRealObject(System.Runtime.Serialization.StreamingContext context)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00e1fcfc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x00e87b14",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Reflection/FieldInfo.txt",
+            "method": "System.Object[] GetPseudoCustomAttributes()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00e87c6c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00e87d60",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Reflection/FieldInfo.txt",
+            "method": "System.Reflection.CustomAttributeData[] GetPseudoCustomAttributesData()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00e87fdc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00e98320",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Reflection/RuntimeMethodInfo.txt",
+            "method": "System.Object Invoke(System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00e98414"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ea06c8",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/IO/MemoryStream.txt",
+            "method": "System.Threading.Tasks.ValueTask WriteAsync(System.ReadOnlyMemory`1<System.Byte> buffer, System.Threading.CancellationToken cancellationToken = null)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ea083c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ea236c",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/IO/StreamReader.txt",
+            "method": "System.Void Init(System.IO.Stream stream, System.Text.Encoding encoding, System.Boolean detectEncodingFromByteOrderMarks, System.Int32 bufferSize, System.Boolean leaveOpen)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ea2400"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ea3450",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/IO/StreamReader.txt",
+            "method": "System.Void DetectEncoding()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ea3570"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x00ea4c38",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/IO/StreamWriter.txt",
+            "method": "System.Void Flush(System.Boolean flushStream, System.Boolean flushEncoder)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ea4cac"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00eb1164",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/IO/BinaryReader.txt",
+            "method": "System.Void .ctor(System.IO.Stream input, System.Text.Encoding encoding, System.Boolean leaveOpen)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00eb1218"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ede28c",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/GregorianCalendar.txt",
+            "method": "System.Int32 GetDayOfMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ede2f4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ede8b0",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/GregorianCalendar.txt",
+            "method": "System.Int32 GetMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ede918"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00edea98",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/GregorianCalendar.txt",
+            "method": "System.Int32 GetYear(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00edeb00"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee1cd0",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/HijriCalendar.txt",
+            "method": "System.Int32 GetDayOfMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee1d38"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee2134",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/HijriCalendar.txt",
+            "method": "System.Int32 GetMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee219c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee2234",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/HijriCalendar.txt",
+            "method": "System.Int32 GetYear(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee229c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee90a4",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/UmAlQuraCalendar.txt",
+            "method": "System.Int32 GetDayOfMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee90a8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee94e4",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/UmAlQuraCalendar.txt",
+            "method": "System.Int32 GetMonth(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee94e8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ee9568",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Globalization/UmAlQuraCalendar.txt",
+            "method": "System.Int32 GetYear(System.DateTime time)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ee956c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f231a8",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/CollectionBase.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f231d4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f265e0",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/SortedList_NestedType_SyncSortedList.txt",
+            "method": "System.Boolean ContainsKey(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2662c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f2e52c",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/Hashtable.txt",
+            "method": "System.UInt32 InitHash(System.Object key, System.Int32 hashsize, out System.UInt32 seed, out System.UInt32 incr)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2e54c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x00f2e594",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/Hashtable.txt",
+            "method": "System.Void Insert(System.Object key, System.Object nvalue, System.Boolean add)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2e664"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f2eca8",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/Hashtable.txt",
+            "method": "System.Boolean ContainsKey(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2ece0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f2f3b0",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/Hashtable.txt",
+            "method": "System.Object get_Item(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2f418"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f2fe2c",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Collections/Hashtable.txt",
+            "method": "System.Void Remove(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f2fe60"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00f7ab9c",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/Type.txt",
+            "method": "System.Boolean get_IsGenericMethodParameter()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00f7abc4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00fa89a4",
+            "assembly": "mscorlib",
+            "file": "mscorlib/System/UnitySerializationHolder.txt",
+            "method": "System.Void GetUnitySerializationInfo(System.Runtime.Serialization.SerializationInfo info, System.RuntimeType type)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00fa8b24"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x00ff9718",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/JsonConvert.txt",
+            "method": "System.Object DeserializeObject(System.String value, System.Type type, Newtonsoft.Json.JsonSerializerSettings settings)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x00ff9824"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01012d1c",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/JsonWriter.txt",
+            "method": "System.Void WriteToken(Newtonsoft.Json.JsonToken token, System.Object value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0101349c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010149c8",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/JsonWriter.txt",
+            "method": "System.Void WriteValue(System.Nullable`1<System.Double> value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01014afc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01015bec",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/JsonWriter.txt",
+            "method": "System.Void WriteValue(Newtonsoft.Json.JsonWriter writer, Newtonsoft.Json.Utilities.PrimitiveTypeCode typeCode, System.Object value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010167b8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01038b50",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/Serialization/DefaultContractResolver.txt",
+            "method": "System.Void GetCallbackMethodsForType(System.Type type, out System.Collections.Generic.List`1<Newtonsoft.Json.Serialization.SerializationCallback> onSerializing, out System.Collections.Generic.List`1<Newtonsoft.Json.Serialization.SerializationCallback> onSerialized, out System.Collections.Generic.List`1<Newtonsoft.Json.Serialization.SerializationCallback> onDeserializing, out System.Collections.Generic.List`1<Newtonsoft.Json.Serialization.SerializationCallback> onDeserialized, out System.Collections.Generic.List`1<Newtonsoft.Json.Serialization.SerializationErrorCallback> onError)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01038e30"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0105bdf8",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/Serialization/JsonSerializerProxy.txt",
+            "method": "System.Void set_CheckAdditionalContent(System.Boolean value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0105be04"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0105fed4",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/Serialization/TraceJsonWriter.txt",
+            "method": "System.Void WriteValue(System.Double value)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0105fef8",
+              "0x0105ff10"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0107b7a0",
+            "assembly": "Newtonsoft.Json",
+            "file": "Newtonsoft.Json/Newtonsoft/Json/Linq/JValue.txt",
+            "method": "System.Void WriteTo(Newtonsoft.Json.JsonWriter writer, Newtonsoft.Json.JsonConverter[] converters)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0107bfb4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010a17cc",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Void ValidateOperator(System.Reflection.MethodInfo method)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010a1814"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010a25f8",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Void ValidateMethodInfo(System.Reflection.MethodInfo method, System.String paramName)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010a2614"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x010ae928",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Void ValidateAccessor(System.Linq.Expressions.Expression instance, System.Reflection.MethodInfo method, System.Reflection.ParameterInfo[] indexes, ref System.Collections.ObjectModel.ReadOnlyCollection`1<System.Linq.Expressions.Expression> arguments, System.String paramName)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010ae9dc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010b1c44",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Linq.Expressions.MemberExpression Property(System.Linq.Expressions.Expression expression, System.Reflection.PropertyInfo property)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010b1e48"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010b203c",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Reflection.ParameterInfo[] ValidateMethodAndGetParameters(System.Linq.Expressions.Expression instance, System.Reflection.MethodInfo method)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010b2088"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x010b2a90",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Linq/Expressions/Expression.txt",
+            "method": "System.Linq.Expressions.MethodCallExpression Call(System.Linq.Expressions.Expression instance, System.Reflection.MethodInfo method, System.Collections.Generic.IEnumerable`1<System.Linq.Expressions.Expression> arguments)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x010b2cc4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01125494",
+            "assembly": "System.Core",
+            "file": "System.Core/System/Dynamic/Utils/TypeUtils.txt",
+            "method": "System.Reflection.MethodInfo GetBooleanOperator(System.Type type, System.String name)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0112563c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0115f7d8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Void ReadXmlSchema(System.Xml.XmlReader reader, System.Boolean denyResolving)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0115fce4",
+              "0x0115fe88"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01165f34",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Void ReadXSDSchema(System.Xml.XmlReader reader, System.Boolean denyResolving)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011661e4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01166320",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Boolean MoveToElement(System.Xml.XmlReader reader, System.Int32 depth)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0116639c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01166840",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Void MoveToElement(System.Xml.XmlReader reader)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0116689c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01166ab4",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Data.XmlReadMode ReadXml(System.Xml.XmlReader reader, System.Boolean denyResolving)",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x011670fc",
+              "0x0116732c",
+              "0x0116738c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01167d88",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Void ReadXmlDiffgram(System.Xml.XmlReader reader)",
+            "native_load_count": 6,
+            "native_load_addresses": [
+              "0x011681cc",
+              "0x01168328",
+              "0x01168484",
+              "0x01168638",
+              "0x01168ebc",
+              "0x01168f38"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01169798",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Data.XmlReadMode ReadXml(System.Xml.XmlReader reader, System.Data.XmlReadMode mode, System.Boolean denyResolving)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01169e60",
+              "0x01169fb4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0116b778",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataSet.txt",
+            "method": "System.Void ReadXmlSerializable(System.Xml.XmlReader reader)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0116b8d4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0117cb6c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTable.txt",
+            "method": "System.Data.XmlReadMode ReadXml(System.Xml.XmlReader reader, System.Data.XmlReadMode mode, System.Boolean denyResolving)",
+            "native_load_count": 5,
+            "native_load_addresses": [
+              "0x0117cd8c",
+              "0x0117d2c0",
+              "0x0117d45c",
+              "0x0117d868",
+              "0x0117d95c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0117dd3c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTable.txt",
+            "method": "System.Void ReadXmlDiffgram(System.Xml.XmlReader reader)",
+            "native_load_count": 4,
+            "native_load_addresses": [
+              "0x0117df54",
+              "0x0117e0ac",
+              "0x0117e1dc",
+              "0x0117e2ec"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0117fdf8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTable.txt",
+            "method": "System.Boolean MoveToElement(System.Xml.XmlReader reader, System.Int32 depth)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0117fe74"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011809a0",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTable.txt",
+            "method": "System.Void System.Xml.Serialization.IXmlSerializable.ReadXml(System.Xml.XmlReader reader)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01180ac0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0118a808",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/ConstraintCollection.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0118aa10",
+              "0x0118ab1c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x0118ed4c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataColumnCollection.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0118ee98",
+              "0x0118f014"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x0119f010",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTableCollection.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0119f238"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0119f89c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTableCollection.txt",
+            "method": "System.Void ReplaceFromInference(System.Collections.Generic.List`1<System.Data.DataTable> tableList)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0119f8bc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x011a0af0",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataView.txt",
+            "method": "System.Void Close()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011a0b08"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011a0b34",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataView.txt",
+            "method": "System.Void UpdateIndex()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011a0b38"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011a1104",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataView.txt",
+            "method": "System.Void Dispose(System.Boolean disposing)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011a1124"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011a2230",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataView.txt",
+            "method": "System.Void SetIndex2(System.String newSort, System.Data.DataViewRowState newRowStates, System.Data.IFilter newRowFilter, System.Boolean fireEvent)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011a22cc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011c9f10",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void LoadDiffGram(System.Data.DataSet ds, System.Xml.XmlReader dataTextReader)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x011c9ff8",
+              "0x011ca080"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011ca0c8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void ProcessDiffs(System.Data.DataSet ds, System.Xml.XmlReader ssync)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011ca168"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011ca480",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void ProcessErrors(System.Data.DataSet ds, System.Xml.XmlReader ssync)",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x011ca514",
+              "0x011ca6bc",
+              "0x011ca7a0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011caba0",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void LoadDiffGram(System.Data.DataTable dt, System.Xml.XmlReader dataTextReader)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x011cace8",
+              "0x011cad74"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cadbc",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void ProcessDiffs(System.Collections.ArrayList tableList, System.Xml.XmlReader ssync)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011cae58"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cb148",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void ProcessErrors(System.Collections.ArrayList dt, System.Xml.XmlReader ssync)",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x011cb1ec",
+              "0x011cb47c",
+              "0x011cb56c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cb600",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Void SkipWhitespaces(System.Xml.XmlReader reader)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011cb61c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cb66c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLDiffLoader.txt",
+            "method": "System.Int32 ReadOldRowData(System.Data.DataSet ds, ref System.Data.DataTable table, ref System.Int32 pos, System.Xml.XmlReader row)",
+            "native_load_count": 8,
+            "native_load_addresses": [
+              "0x011cbe38",
+              "0x011cbefc",
+              "0x011cc094",
+              "0x011cc0b4",
+              "0x011cc138",
+              "0x011cc1e4",
+              "0x011cc3a8",
+              "0x011cc3c0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cc834",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XMLSchema.txt",
+            "method": "System.Void SetProperties(System.Object instance, System.Xml.XmlAttributeCollection attrs)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011ccacc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cd084",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XSDSchema.txt",
+            "method": "System.Void CollectElementsAnnotations(System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011cd0f0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011cdc74",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XSDSchema.txt",
+            "method": "System.Void SetProperties(System.Object instance, System.Xml.XmlAttribute[] attrs)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011cdff8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011ce220",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XSDSchema.txt",
+            "method": "System.Void SetExtProperties(System.Object instance, System.Xml.XmlAttribute[] attrs)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011ce394"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x011ce7e8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XSDSchema.txt",
+            "method": "System.Void SetExtProperties(System.Object instance, System.Xml.XmlAttributeCollection attrs)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011ce944"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x011d0ab4",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XSDSchema.txt",
+            "method": "System.Void LoadSchema(System.Xml.Schema.XmlSchemaSet schemaSet, System.Data.DataSet ds)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011d1788"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x011e0b58",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XmlDataLoader.txt",
+            "method": "System.Void LoadData(System.Xml.XmlReader reader)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011e0eec"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x011e1018",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XmlDataLoader.txt",
+            "method": "System.Void LoadTopMostTable(System.Data.DataTable table)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x011e1714",
+              "0x011e1748"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x011e1cd8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XmlDataLoader.txt",
+            "method": "System.Void LoadTable(System.Data.DataTable table, System.Boolean isNested)",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x011e1f04",
+              "0x011e21fc",
+              "0x011e2234"
+            ],
+            "exact_virtual_dispatch_pattern_count": 3
+          },
+          {
+            "function_start": "0x011e2c94",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/XmlDataLoader.txt",
+            "method": "System.Void LoadColumn(System.Data.DataColumn column, System.Object[] foundColumns)",
+            "native_load_count": 7,
+            "native_load_addresses": [
+              "0x011e2edc",
+              "0x011e3060",
+              "0x011e325c",
+              "0x011e33ac",
+              "0x011e345c",
+              "0x011e360c",
+              "0x011e3644"
+            ],
+            "exact_virtual_dispatch_pattern_count": 7
+          },
+          {
+            "function_start": "0x011faf7c",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/DataTextReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x011faf88"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01219ed8",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/SqlTypes/SqlXml.txt",
+            "method": "System.Void System.Xml.Serialization.IXmlSerializable.WriteXml(System.Xml.XmlWriter writer)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01219fcc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0121cde0",
+            "assembly": "System.Data",
+            "file": "System.Data/System/Data/Common/ObjectStorage.txt",
+            "method": "System.Object ConvertXmlToObject(System.Xml.XmlReader xmlReader, System.Xml.Serialization.XmlRootAttribute xmlAttrib)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0121d154"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01273018",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlSqlBinaryReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01273078"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x012780c0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlSqlBinaryReader.txt",
+            "method": "System.Void ImplReadXmlText()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01278300",
+              "0x01278338"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x01281b68",
+            "assembly": "System.Xml.Linq",
+            "file": "System.Xml.Linq/System/Xml/Linq/XContainer.txt",
+            "method": "System.Void ReadContentFrom(System.Xml.XmlReader r)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01281c04"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x012824c8",
+            "assembly": "System.Xml.Linq",
+            "file": "System.Xml.Linq/System/Xml/Linq/XContainer.txt",
+            "method": "System.Void ReadContentFrom(System.Xml.XmlReader r, System.Xml.Linq.LoadOptions o)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0128256c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01285800",
+            "assembly": "System.Xml.Linq",
+            "file": "System.Xml.Linq/System/Xml/Linq/XElement.txt",
+            "method": "System.Void System.Xml.Serialization.IXmlSerializable.ReadXml(System.Xml.XmlReader reader)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01285888",
+              "0x012858c8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01285a20",
+            "assembly": "System.Xml.Linq",
+            "file": "System.Xml.Linq/System/Xml/Linq/XElement.txt",
+            "method": "System.Void ReadElementFrom(System.Xml.XmlReader r, System.Xml.Linq.LoadOptions o)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01285a60",
+              "0x01285a84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0128efd4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Void FinishReadElementContentAsBinary()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0128f07c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0128f22c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Void Skip()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0128f3f4",
+              "0x0128f420"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01290540",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Void MoveOffEntityReference()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01290584"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01294ee0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Void SetupEncoding(System.Text.Encoding encoding)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0129501c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0129b2b8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Boolean MoveToNextContentNode(System.Boolean moveIfOnContentNode)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0129b338",
+              "0x0129b380"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x0129df54",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReaderImpl.txt",
+            "method": "System.Int32 IncrementalRead()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0129e708"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x012a1284",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/Parser.txt",
+            "method": "System.Xml.Schema.SchemaType Parse(System.Xml.XmlReader reader, System.String targetNamespace)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x012a12b0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x012a12e8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/Parser.txt",
+            "method": "System.Void StartParsing(System.Xml.XmlReader reader, System.String targetNamespace)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x012a1438"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x012a2ce8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/Preprocessor.txt",
+            "method": "System.Boolean Execute(System.Xml.Schema.XmlSchema schema, System.String targetNamespace, System.Boolean loadExternals)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x012a2e0c",
+              "0x012a2e30"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x012a3378",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/Preprocessor.txt",
+            "method": "System.Void LoadExternals(System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x012a3db4",
+              "0x012a3de4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x012bfc28",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/SchemaCollectionPreprocessor.txt",
+            "method": "System.Void LoadExternals(System.Xml.Schema.XmlSchema schema, System.Xml.Schema.XmlSchemaCollection xsc)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x012c0128"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x012cd92c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/SchemaNames.txt",
+            "method": "System.Void CreateTokenToQNameTable()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x012cebe8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x012f2650",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XdrValidator.txt",
+            "method": "System.Void LoadSchemaFromLocation(System.String uri)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x012f28c4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01301430",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Void Add(System.Xml.Schema.XmlSchemaSet schemas)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0130183c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01301e64",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Void CopyFromCompiledSet(System.Xml.Schema.XmlSchemaSet otherSet)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01302080"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01303e58",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Xml.Schema.XmlSchema Add(System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01303f4c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013040c4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Boolean RemoveRecursive(System.Xml.Schema.XmlSchema schemaToRemove)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x013041bc",
+              "0x0130427c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01304d44",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Xml.Schema.XmlSchema Remove(System.Xml.Schema.XmlSchema schema, System.Boolean forceCompile)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01304e58"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01305a00",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Xml.Schema.XmlSchema Reprocess(System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01305ac8",
+              "0x01305e84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013077ec",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Void AddSchemaToSet(System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01307aa8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01308014",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaSet.txt",
+            "method": "System.Boolean IsSchemaLoaded(System.Uri schemaUri, System.String targetNamespace, out System.Xml.Schema.XmlSchema schema)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01308138",
+              "0x013082e0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013100fc",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaValidator.txt",
+            "method": "System.String PrintExpectedElements(System.Collections.ArrayList expected, System.Boolean getParticles)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01310458"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01313810",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaValidator.txt",
+            "method": "System.Void LoadSchema(System.String uri, System.String url)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01313988"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01322a1c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlNumeric2Converter.txt",
+            "method": "System.Single ToSingle(System.Object value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01322c44"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013237d8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlNumeric2Converter.txt",
+            "method": "System.Object ChangeType(System.String value, System.Type destinationType, System.Xml.IXmlNamespaceResolver nsResolver)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013239d4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0133a9e8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XsdBuilder.txt",
+            "method": "System.Void StartChildren()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0133ab40"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01351578",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XsdValidator.txt",
+            "method": "System.Void LoadSchemaFromLocation(System.String uri, System.String url)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013517e0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0135a0d4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/ReadContentAsBinaryHelper.txt",
+            "method": "System.Void Finish()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0135a140"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0135a220",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/ReadContentAsBinaryHelper.txt",
+            "method": "System.Boolean MoveToNextContentNode(System.Boolean moveIfOnContentNode)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0135a2c8",
+              "0x0135a318"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x0135c1c0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlAsyncCheckReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0135c1e0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0135da60",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlAsyncCheckWriter.txt",
+            "method": "System.Void WriteValue(System.String value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0135da84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0135e684",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlAutoDetectWriter.txt",
+            "method": "System.Void WriteValue(System.String value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0135e6bc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013659e4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Void Skip()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01365a68",
+              "0x01365ab0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01365ad4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Boolean SkipSubtree()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01365b3c",
+              "0x01365b84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01365c18",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.String ReadString()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01365cc8",
+              "0x01365de0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01365eb8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Xml.XmlNodeType MoveToContent()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01365f00"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01365f58",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Void ReadStartElement()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01365f8c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01366050",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.String ReadElementString()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x013660d4",
+              "0x0136611c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013662e4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Void ReadEndElement()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01366318"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0136646c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.String ReadInnerXml()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013666c0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0136692c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlReader.txt",
+            "method": "System.Void WriteNode(System.Xml.XmlWriter xtw, System.Boolean defattr)",
+            "native_load_count": 4,
+            "native_load_addresses": [
+              "0x013669b8",
+              "0x013669d8",
+              "0x01366a38",
+              "0x01366d84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0136a39c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlTextReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0136a3a8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01375648",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlValidatingReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01375654"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013764a0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlValidatingReaderImpl.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0137654c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0137689c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlValidatingReaderImpl.txt",
+            "method": "System.Void ResolveEntityInternally()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013768e8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01376a24",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlValidatingReaderImpl.txt",
+            "method": "System.Void MoveOffEntityReference()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01376a68"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0137b264",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlWellFormedWriter_NestedType_AttributeValueCache.txt",
+            "method": "System.Void Replay(System.Xml.XmlWriter writer)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0137b3e0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0137dcb8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlWellFormedWriter.txt",
+            "method": "System.Void WriteValue(System.String value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0137dd10"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0137fc80",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlWriter.txt",
+            "method": "System.Void WriteNode(System.Xml.XmlReader reader, System.Boolean defattr)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01380088"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01381ee0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdCachingReader.txt",
+            "method": "System.Boolean MoveToElement()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01381f14"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01381f3c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdCachingReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01381f84",
+              "0x01382148"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013825d0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdCachingReader.txt",
+            "method": "System.Void Skip()",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x01382600",
+              "0x01382674",
+              "0x013826ac"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x01382914",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdCachingReader.txt",
+            "method": "System.Void SetToReplayMode()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01382928"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013848f8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Boolean Read()",
+            "native_load_count": 4,
+            "native_load_addresses": [
+              "0x01384978",
+              "0x013849ec",
+              "0x01384a44",
+              "0x01384ac8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 3
+          },
+          {
+            "function_start": "0x01384cf0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void ProcessInlineSchema()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01384d0c",
+              "0x01384d70"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x01384de8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void ClearAttributesInfo()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01384e10"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01384ed4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void Skip()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01385020"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013853e0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void GetIsDefault()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x013854c8",
+              "0x01385660"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x01385830",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void GetMemberType()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01385920"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01386398",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void ProcessEndElementEvent()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01386554"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01386c48",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XsdValidatingReader.txt",
+            "method": "System.Void ReadAheadForMemberType()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01386cbc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0138b794",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Void ParseXmlDeclarationValue(System.String strValue, out System.String version, out System.String encoding, out System.String standalone)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0138b868"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0138f2a8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlNode ReadCurrentNode(System.Xml.XmlDocument doc, System.Xml.XmlReader reader)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0138f30c",
+              "0x0138f364"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0138f584",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Void Load(System.Xml.XmlDocument doc, System.Xml.XmlReader reader, System.Boolean preserveWhitespace)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0138f7b4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013909d0",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlNamespaceManager ParsePartialContent(System.Xml.XmlNode parentNode, System.String innerxmltext, System.Xml.XmlNodeType nt)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x01390a94",
+              "0x01390ae4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x013912e8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlElement.txt",
+            "method": "System.Xml.XmlNode CloneNode(System.Boolean deep)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013915d8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01394098",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Void LoadDocSequence(System.Xml.XmlDocument parentDoc)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013940e8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0139411c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlNode LoadNode(System.Boolean skipOverWhitespace)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01394188"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01394a6c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlEntityReference LoadEntityReferenceNode(System.Boolean direct)",
+            "native_load_count": 4,
+            "native_load_addresses": [
+              "0x01394b84",
+              "0x01394be8",
+              "0x01394c4c",
+              "0x01394c94"
+            ],
+            "exact_virtual_dispatch_pattern_count": 4
+          },
+          {
+            "function_start": "0x0139570c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlNode LoadNodeDirect()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013957b4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0139747c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlLoader.txt",
+            "method": "System.Xml.XmlReader CreateInnerXmlReader(System.String xmlFragment, System.Xml.XmlNodeType nt, System.Xml.XmlParserContext context, System.Xml.XmlDocument doc)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01397570"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0139b768",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlNode.txt",
+            "method": "System.Void CopyChildren(System.Xml.XmlDocument doc, System.Xml.XmlNode container, System.Boolean deep)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0139b7a4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0139ba70",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlNode.txt",
+            "method": "System.Object System.ICloneable.Clone()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0139ba74"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013a2124",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XmlNodeReader.txt",
+            "method": "System.String ReadString()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013a2158"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013c5d9c",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XPath/XPathNavigator.txt",
+            "method": "System.String LookupNamespace(System.String prefix)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x013c5e58",
+              "0x013c5eac"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013c5f84",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XPath/XPathNavigator.txt",
+            "method": "System.String LookupPrefix(System.String namespaceURI)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013c60a4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x013c61c8",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XPath/XPathNavigator.txt",
+            "method": "System.Collections.Generic.IDictionary`2<System.String, System.String> GetNamespacesInScope(System.Xml.XmlNamespaceScope scope)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x013c6284",
+              "0x013c6418"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x013c6504",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/XPath/XPathNavigator.txt",
+            "method": "System.Boolean MoveToNamespace(System.String name)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x013c6580"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0142beb4",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaInference.txt",
+            "method": "System.Xml.Schema.XmlSchemaSet InferSchema1(System.Xml.XmlReader instanceDocument, System.Xml.Schema.XmlSchemaSet schemas)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0142bff0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0142cf60",
+            "assembly": "System.Xml",
+            "file": "System.Xml/System/Xml/Schema/XmlSchemaInference.txt",
+            "method": "System.Void InferElement(System.Xml.Schema.XmlSchemaElement xse, System.Boolean bCreatingNewType, System.Xml.Schema.XmlSchema parentSchema)",
+            "native_load_count": 3,
+            "native_load_addresses": [
+              "0x0142d1bc",
+              "0x0142d488",
+              "0x0142deb0"
+            ],
+            "exact_virtual_dispatch_pattern_count": 3
+          },
+          {
+            "function_start": "0x01453228",
+            "assembly": "System",
+            "file": "System/System/Net/Sockets/NetworkStream.txt",
+            "method": "System.Void WriteByte(System.Byte value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01453334"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014aff08",
+            "assembly": "System",
+            "file": "System/System/Security/Cryptography/X509Certificates/X509Certificate2.txt",
+            "method": "System.Boolean Verify()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014aff84"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014b0604",
+            "assembly": "System",
+            "file": "System/System/Security/Cryptography/X509Certificates/X509Certificate2Collection.txt",
+            "method": "System.Security.Cryptography.X509Certificates.X509Certificate2Collection Find(System.Security.Cryptography.X509Certificates.X509FindType findType, System.Object findValue, System.Boolean validOnly)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014b0f24"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014b747c",
+            "assembly": "System",
+            "file": "System/System/Security/Cryptography/X509Certificates/X509ChainElementCollection.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014b7488"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x014b8638",
+            "assembly": "System",
+            "file": "System/System/Security/Cryptography/X509Certificates/X509ChainImplMono.txt",
+            "method": "System.Void Reset()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014b86a4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x014d1afc",
+            "assembly": "System",
+            "file": "System/System/ComponentModel/PropertyDescriptorCollection.txt",
+            "method": "System.Boolean System.Collections.IDictionary.Contains(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014d1b68"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014d1c04",
+            "assembly": "System",
+            "file": "System/System/ComponentModel/PropertyDescriptorCollection.txt",
+            "method": "System.Object System.Collections.IDictionary.get_Item(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014d1c70"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014d2280",
+            "assembly": "System",
+            "file": "System/System/ComponentModel/PropertyDescriptorCollection.txt",
+            "method": "System.Void System.Collections.IDictionary.Remove(System.Object key)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014d22f4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014f98b4",
+            "assembly": "System",
+            "file": "System/System/Collections/Specialized/OrderedDictionary.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014f99c4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x014fb49c",
+            "assembly": "System",
+            "file": "System/System/Collections/Specialized/StringCollection.txt",
+            "method": "System.Void Clear()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x014fb4a8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x01506b64",
+            "assembly": "System",
+            "file": "System/System/Net/CommandStream.txt",
+            "method": "System.Void .ctor(System.Net.Sockets.TcpClient client)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01506bf4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x015089f0",
+            "assembly": "System",
+            "file": "System/System/Net/CommandStream.txt",
+            "method": "System.Void set_Encoding(System.Text.Encoding value)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01508a1c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x0150a050",
+            "assembly": "System",
+            "file": "System/System/Net/FtpControlStream.txt",
+            "method": "System.Net.CommandStream+PipelineInstruction PipelineCallback(System.Net.CommandStream+PipelineEntry entry, System.Net.ResponseDescription response, System.Boolean timeout, ref System.IO.Stream stream)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0150a328"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x015b2048",
+            "assembly": "Unity.Purchasing.Security",
+            "file": "Unity.Purchasing.Security/LipingShare/LCLib/Asn1Processor/Asn1Node.txt",
+            "method": "System.Void Init()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x015b20dc"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x015b3698",
+            "assembly": "Unity.Purchasing.Security",
+            "file": "Unity.Purchasing.Security/LipingShare/LCLib/Asn1Processor/Asn1Node.txt",
+            "method": "System.Void ClearAll()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x015b3778"
+            ],
+            "exact_virtual_dispatch_pattern_count": 1
+          },
+          {
+            "function_start": "0x015d3ac8",
+            "assembly": "Unity.Purchasing.Stores",
+            "file": "Unity.Purchasing.Stores/UnityEngine/Purchasing/AppleStoreImpl.txt",
+            "method": "System.Void Purchase(UnityEngine.Purchasing.ICart cart)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x015d3cd4"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x015e0454",
+            "assembly": "Unity.Purchasing.Stores",
+            "file": "Unity.Purchasing.Stores/UnityEngine/Purchasing/JsonStore.txt",
+            "method": "System.Void Purchase(UnityEngine.Purchasing.ICart cart)",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x015e0648"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x01789fc4",
+            "assembly": "UnityEngine.UI",
+            "file": "UnityEngine.UI/UnityEngine/UI/Graphic.txt",
+            "method": "UnityEngine.Material get_material()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x0178a064"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x0179056c",
+            "assembly": "UnityEngine.UI",
+            "file": "UnityEngine.UI/UnityEngine/UI/Image.txt",
+            "method": "UnityEngine.Material get_material()",
+            "native_load_count": 1,
+            "native_load_addresses": [
+              "0x01790770"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x018fb8ec",
+            "assembly": "UnityEngine.UIElementsModule",
+            "file": "UnityEngine.UIElementsModule/UnityEngine/UIElements/VisualElement.txt",
+            "method": "System.Void SetPanel(UnityEngine.UIElements.BaseVisualElementPanel p)",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x018fbc50",
+              "0x018fbe40"
+            ],
+            "exact_virtual_dispatch_pattern_count": 0
+          },
+          {
+            "function_start": "0x019540f0",
+            "assembly": "UnityEngine.UI",
+            "file": "UnityEngine.UI/UnityEngine/EventSystems/StandaloneInputModule.txt",
+            "method": "System.Boolean ShouldActivateModule()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x0195419c",
+              "0x0195422c"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          },
+          {
+            "function_start": "0x0195575c",
+            "assembly": "UnityEngine.UI",
+            "file": "UnityEngine.UI/UnityEngine/EventSystems/StandaloneInputModule.txt",
+            "method": "UnityEngine.Vector2 GetRawMoveVector()",
+            "native_load_count": 2,
+            "native_load_addresses": [
+              "0x019557a4",
+              "0x019557c8"
+            ],
+            "exact_virtual_dispatch_pattern_count": 2
+          }
+        ],
+        "interpretation": "This census follows every managed +0x328 LDR X to its hash-pinned Cpp2IL ISIL function entry. It identifies one Assembly-CSharp method, resizew.SetLayoutHorizontal, whose exact +0x330 metadata load and BLR sequence is a virtual dispatch. The other same-offset loads are not classified as equiptime field reads by offset alone."
+      },
+      "same_offset_collision": {
+        "file": "resizew.txt",
+        "method": "System.Void SetLayoutHorizontal()",
+        "address": "0x00BE6D84",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "role": "virtual dispatch: X8 is loaded from [X0], the function pointer is loaded from vtable slot +0x328, the signature metadata is loaded from +0x330, and BLR X9 performs the indirect call.",
+        "raw_instruction_word": "0xf9419509"
+      }
+    }
+  },
+  "source_hashes": {
+    "rootIsil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "shopClosure0": "b95926ea6a1229f3c063e8369925dff103fec882b204ae5e43902a1cf289a741",
+    "shopClosure1": "32ca33df9427f45bf629dfbeba31d0000fdac0032365006f071a2f3b747f2d7a",
+    "resizewIsil": "f86f6800a4189cc67b2badf885d72bc8e2fc8563607fed5e9bc8c9cecc8bf71e",
+    "dnsFields": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "isil_assembly_csharp_corpus": "ff4a56cc96f11cd6114b5c179b16ff79fca8ce25cfe507480da6913ae00ce59b",
+    "isil_full_managed_corpus": "a0136556ce7cdb3119aaf02d952c25479b6c3fc39711addda90ae1dd60298416",
+    "appInventory": "05fb3bc782cdff0d1a7ffe4afcb00258c1e5e7fb4fd27292f6fb2d687058da76",
+    "candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "recovered": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+    "nativeDnsStaticFieldScan": "461f4c2e82a7fa85732e37009ec2c718737d855e11dc019362fb8437c8ec4a65",
+    "implementation": "0552457f14faa72a39ea6ed11ba1b80e0ee27b789e53b1c52a73f83a3641ec83"
+  },
+  "source_hash_scope": {
+    "full_managed_isil": {
+      "root": ".research-cache/cpp2il-isil/IsilDump",
+      "included_files": "**/*.txt only",
+      "file_count": 6500,
+      "sha256": "a0136556ce7cdb3119aaf02d952c25479b6c3fc39711addda90ae1dd60298416",
+      "excluded_artifacts": [
+        {
+          "path_pattern": "<pinned-source>/**/__pycache__/**",
+          "recorded_creation_time_local": "2026-10-30 11:29 (Owner-provided)",
+          "included_in_full_managed_isil_hash": false,
+          "reason": "The hash input is limited to .txt files under the Cpp2IL IsilDump root; generated Python bytecode is not source evidence and is outside that file set."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The values are tied to resolved native FieldRVA blobs and the installed 1.368 binary. saleg, saler, and gongdeeffect are covered by the material-market report; peoples and tag_start are covered by separate consumer reports; tag_gd is mapped as the selected-trait term in root.cgongde; lg_gd is an indexed root.startgame/root.cgongde term, but the fresh-start person input and full starting gongde value remain unresolved.",
+    "shop exclusive category-selection bounds are mapped; this branch does not establish negative-value handling, localized category/product names, product prices or complete payment behavior. shopma entry-to-resource reward semantics are mapped, but the external payment product/receipt contract remains outside this static table analysis. equiptime exact values are now preserved as NATIVE_GAME_TABLES.equiptime; the array exactly matches worktime[6], but is a separately declared Int32[] field with a different FieldRVA blob and no verified semantic link. It has no direct dns-field load in the 161-file Assembly-CSharp ISIL corpus, no named reference in the hash-pinned 6,500-file managed ISIL corpus, and no direct load among the 409 UnityFramework functions carrying dns TypeInfo references; that native scan finds only the .cctor initializer store. The sole Assembly-CSharp +0x328 LDR X collision is a virtual-method dispatch in resizew.SetLayoutHorizontal. Cached pointers, computed/register-offset accesses, reflection, runtime-generated access, and code outside the scanned functions or binary remain possible.",
+    "The complete __TEXT,il2cpp +0x328 load census is an offset-based inventory, not proof that the 272 instructions access dns.equiptime. It maps 193 native function entries to the managed ISIL corpus; 95 loads match the exact virtual-dispatch instruction sequence, and the remaining 177 stay semantically unclassified.",
+    "Static consumer traces do not establish controlled original-app runtime or screen parity.",
+    "Unity random behavior, downstream consumers, and controlled original-app input/output parity are outside this static table check."
+  ]
+}

@@ -1,0 +1,1214 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "method_sources": {
+    "ctoday": {
+      "address": "0x00BCD9CC",
+      "source": "research/evidence/native-work-resource-flows-pinned-disassembly.txt"
+    },
+    "cw2speed": {
+      "address": "0x00BD2B30",
+      "source": "research/evidence/native-secret-realm-workflow-disassembly.txt"
+    },
+    "cw3speed": {
+      "address": "0x00BD31D4",
+      "source": "research/evidence/native-work-resource-flows-pinned-disassembly.txt"
+    },
+    "cw4speed": {
+      "address": "0x00BD3554",
+      "source": "research/evidence/native-work-resource-flows-pinned-disassembly.txt"
+    },
+    "cw5speed": {
+      "address": "0x00BD38D4",
+      "source": "research/evidence/native-work-system-ghidra-disassembly.txt"
+    },
+    "cw6speed": {
+      "address": "0x00BD3DFC",
+      "source": "research/evidence/native-work-system-ghidra-disassembly.txt"
+    }
+  },
+  "pinned_work_update_and_cw3_cw4_disassembly": {
+    "source": "research/evidence/native-work-resource-flows-pinned-disassembly.txt",
+    "source_sha256": "64e257b6137ccac96b7d07076344cb9c0b3b58cc4add00b21e7f9d7566e1a1ea",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "address_range": "0x00BD31D4–0x00BD38D3",
+    "xun_update_call_range": "0x00BCDCC0–0x00BCDCDC",
+    "raw_instruction_checks": {
+      "cw3speed": {
+        "w3_adrp": {
+          "va": "0xbd3290",
+          "raw_instruction": "0xd00094f6"
+        },
+        "w3_add": {
+          "va": "0xbd3294",
+          "raw_instruction": "0x912102d6"
+        },
+        "work3_grass_load": {
+          "va": "0xbd32f8",
+          "raw_instruction": "0xbd42ad01"
+        },
+        "grass0speed_adrp": {
+          "va": "0xbd32e4",
+          "raw_instruction": "0xb00094d7"
+        },
+        "grass0speed_add": {
+          "va": "0xbd32e8",
+          "raw_instruction": "0x911482f7"
+        },
+        "grass0speed_ledger_add": {
+          "va": "0xbd3324",
+          "raw_instruction": "0x97fda3c4",
+          "branch_target": "0xb3c234"
+        },
+        "grass0_adrp": {
+          "va": "0xbd3330",
+          "raw_instruction": "0xb00094d5"
+        },
+        "grass0_add": {
+          "va": "0xbd3334",
+          "raw_instruction": "0x911462b5"
+        },
+        "grass0_ledger_add": {
+          "va": "0xbd3360",
+          "raw_instruction": "0x97fda3b5",
+          "branch_target": "0xb3c234"
+        },
+        "cwtime_type_3": {
+          "va": "0xbd3524",
+          "raw_instruction": "0x52800061"
+        },
+        "cwtime_call": {
+          "va": "0xbd3528",
+          "raw_instruction": "0x94001e3c",
+          "branch_target": "0xbdae18"
+        },
+        "w3_global_reference": {
+          "adrp_va": "0xbd3290",
+          "add_va": "0xbd3294",
+          "resolved_global_va": "0x1e71840"
+        },
+        "grass0speed_global_reference": {
+          "adrp_va": "0xbd32e4",
+          "add_va": "0xbd32e8",
+          "resolved_global_va": "0x1e6c520"
+        },
+        "grass0_global_reference": {
+          "adrp_va": "0xbd3330",
+          "add_va": "0xbd3334",
+          "resolved_global_va": "0x1e6c518"
+        }
+      },
+      "cw4speed": {
+        "w4_adrp": {
+          "va": "0xbd3610",
+          "raw_instruction": "0xd00094f6"
+        },
+        "w4_add": {
+          "va": "0xbd3614",
+          "raw_instruction": "0x912122d6"
+        },
+        "work4_rock_load": {
+          "va": "0xbd3678",
+          "raw_instruction": "0xbd42b101"
+        },
+        "rock0speed_adrp": {
+          "va": "0xbd3664",
+          "raw_instruction": "0x900094f7"
+        },
+        "rock0speed_add": {
+          "va": "0xbd3668",
+          "raw_instruction": "0x911842f7"
+        },
+        "rock0speed_ledger_add": {
+          "va": "0xbd36a4",
+          "raw_instruction": "0x97fda2e4",
+          "branch_target": "0xb3c234"
+        },
+        "rock0_adrp": {
+          "va": "0xbd36b0",
+          "raw_instruction": "0x900094f5"
+        },
+        "rock0_add": {
+          "va": "0xbd36b4",
+          "raw_instruction": "0x911822b5"
+        },
+        "rock0_ledger_add": {
+          "va": "0xbd36e0",
+          "raw_instruction": "0x97fda2d5",
+          "branch_target": "0xb3c234"
+        },
+        "cwtime_type_4": {
+          "va": "0xbd38a4",
+          "raw_instruction": "0x52800081"
+        },
+        "cwtime_call": {
+          "va": "0xbd38a8",
+          "raw_instruction": "0x94001d5c",
+          "branch_target": "0xbdae18"
+        },
+        "w4_global_reference": {
+          "adrp_va": "0xbd3610",
+          "add_va": "0xbd3614",
+          "resolved_global_va": "0x1e71848"
+        },
+        "rock0speed_global_reference": {
+          "adrp_va": "0xbd3664",
+          "add_va": "0xbd3668",
+          "resolved_global_va": "0x1e6f610"
+        },
+        "rock0_global_reference": {
+          "adrp_va": "0xbd36b0",
+          "add_va": "0xbd36b4",
+          "resolved_global_va": "0x1e6f608"
+        }
+      }
+    },
+    "limit": "Raw instruction checks pin cw3/cw4 ledger arithmetic and the four cw3–cw6 ctoday calls in this slice; cw2speed and its ctoday dispatch are separately pinned in focused evidence."
+  },
+  "pinned_ctoday_dispatch": {
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "method": "System.Void ctoday()",
+    "ordered_calls": [
+      "cw2speed",
+      "cw3speed",
+      "cw4speed",
+      "cw5speed",
+      "cw6speed"
+    ],
+    "raw_instruction_checks": {
+      "cw2speed_call": {
+        "va": "0xbcdcb8",
+        "raw_instruction": "0x9400139e",
+        "branch_target": "0xbd2b30"
+      },
+      "cw3speed_call": {
+        "va": "0xbcdcc0",
+        "raw_instruction": "0x94001545",
+        "branch_target": "0xbd31d4"
+      },
+      "cw4speed_call": {
+        "va": "0xbcdcc8",
+        "raw_instruction": "0x94001623",
+        "branch_target": "0xbd3554"
+      },
+      "cw5speed_call": {
+        "va": "0xbcdcd0",
+        "raw_instruction": "0x94001701",
+        "branch_target": "0xbd38d4"
+      },
+      "cw6speed_call": {
+        "va": "0xbcdcd8",
+        "raw_instruction": "0x94001849",
+        "branch_target": "0xbd3dfc"
+      }
+    },
+    "limit": "The Cpp2IL root listing and raw binary call targets establish one call to each method in this order per ctoday; runtime elapsed wall-clock cadence is separate and remains unknown."
+  },
+  "pinned_cw2_disassembly": {
+    "source": "research/evidence/native-secret-realm-workflow-disassembly.txt",
+    "source_sha256": "07f63943e2a7d99382cebcc5d5ca5dabb51c899e58e696ee4bc7a6407558b836",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "method_addresses": {
+      "cw2speed": "0x00BD2B30"
+    },
+    "address_range": "0x00BD2C28–0x00BD2FBC",
+    "raw_instruction_checks": {
+      "w2_count_lookup": {
+        "va": "0xbd2c30",
+        "raw_instruction": "0x97fd61d6",
+        "branch_target": "0xb2b388"
+      },
+      "money_minimum_count_check": {
+        "va": "0xbd2c34",
+        "raw_instruction": "0xf100041f"
+      },
+      "money_skip_below_one": {
+        "va": "0xbd2c38",
+        "raw_instruction": "0x5400288b"
+      },
+      "work2_money_load": {
+        "va": "0xbd2c80",
+        "raw_instruction": "0xbd42a501"
+      },
+      "work2_money_multiply": {
+        "va": "0xbd2c84",
+        "raw_instruction": "0x1e200828"
+      },
+      "money_speed_add": {
+        "va": "0xbd2cac",
+        "raw_instruction": "0x97fda562",
+        "branch_target": "0xb3c234"
+      },
+      "money_balance_add": {
+        "va": "0xbd2d3c",
+        "raw_instruction": "0x97fda53e",
+        "branch_target": "0xb3c234"
+      },
+      "people_count_lookup": {
+        "va": "0xbd2f3c",
+        "raw_instruction": "0x97fd6113",
+        "branch_target": "0xb2b388"
+      },
+      "work2_people_load": {
+        "va": "0xbd2f5c",
+        "raw_instruction": "0xbd42a901"
+      },
+      "work2_people_multiply": {
+        "va": "0xbd2f60",
+        "raw_instruction": "0x1e200828"
+      },
+      "people_speed_add": {
+        "va": "0xbd2f88",
+        "raw_instruction": "0x97fda4ab",
+        "branch_target": "0xb3c234"
+      },
+      "people_balance_add": {
+        "va": "0xbd2fbc",
+        "raw_instruction": "0x97fda49e",
+        "branch_target": "0xb3c234"
+      },
+      "cwtime_type_2_call": {
+        "va": "0xbd31a4",
+        "raw_instruction": "0x94001f1d",
+        "branch_target": "0xbdae18"
+      }
+    },
+    "limit": "The native w2 count's money branch skips counts below one; the people branch always updates people/peoplespeed using the recovered work2_people rate. Count-to-person assignment, UI controls, and float-to-visible-inventory fallback behavior remain unresolved."
+  },
+  "pinned_cw5_cw6_ghidra_disassembly": {
+    "source": "research/evidence/native-work-system-ghidra-disassembly.txt",
+    "source_sha256": "de7f47c88756f99d47437ff3099ed327f6eb9f577aa6e004d2c1f3bc1beda441",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "method_addresses": {
+      "cw5speed": "0x00BD38D4",
+      "cw6speed": "0x00BD3DFC"
+    },
+    "limit": "This exact Ghidra slice pins the fixed workshop input affordability, ledger deductions, output credit, and cwtime handoff; visible inventory conversion and controlled runtime parity remain unverified."
+  },
+  "native_update_context": {
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "calls": [
+      {
+        "method": "System.Void mainloop0()",
+        "address": "0x00BCD284",
+        "target": "System.Void ctoday()"
+      },
+      {
+        "method": "System.Void ctoday()",
+        "address": "0x00BCDCB8",
+        "target": "cw2speed"
+      },
+      {
+        "method": "System.Void ctoday()",
+        "address": "0x00BCDCC0",
+        "target": "cw3speed"
+      },
+      {
+        "method": "System.Void ctoday()",
+        "address": "0x00BCDCC8",
+        "target": "cw4speed"
+      },
+      {
+        "method": "System.Void ctoday()",
+        "address": "0x00BCDCD0",
+        "target": "cw5speed"
+      },
+      {
+        "method": "System.Void ctoday()",
+        "address": "0x00BCDCD8",
+        "target": "cw6speed"
+      },
+      {
+        "method": "System.Void mainloop0()",
+        "address": "0x00BCD444",
+        "target": "root.addday"
+      }
+    ],
+    "direct_ctoday_call_sites": [
+      {
+        "method": "System.Void mainloop0()",
+        "address": "0xbcd284"
+      }
+    ],
+    "interpretation": "Each mainloop0 xun step calls ctoday once before addday; ctoday calls cw2speed, cw3speed, cw4speed, cw5speed, and cw6speed once in that order. root.addday increments time by one per call, as separately verified in native-calendar-analysis.json."
+  },
+  "native_indexed_inventory_display": {
+    "display_owner": "root.showlrect0()",
+    "visible_rows_per_group": 8,
+    "ordered_calls": [
+      {
+        "method": "showgrass",
+        "row_index": 0
+      },
+      {
+        "method": "showgrass",
+        "row_index": 1
+      },
+      {
+        "method": "showgrass",
+        "row_index": 2
+      },
+      {
+        "method": "showgrass",
+        "row_index": 3
+      },
+      {
+        "method": "showgrass",
+        "row_index": 4
+      },
+      {
+        "method": "showgrass",
+        "row_index": 5
+      },
+      {
+        "method": "showgrass",
+        "row_index": 6
+      },
+      {
+        "method": "showgrass",
+        "row_index": 7
+      },
+      {
+        "method": "showrock",
+        "row_index": 0
+      },
+      {
+        "method": "showrock",
+        "row_index": 1
+      },
+      {
+        "method": "showrock",
+        "row_index": 2
+      },
+      {
+        "method": "showrock",
+        "row_index": 3
+      },
+      {
+        "method": "showrock",
+        "row_index": 4
+      },
+      {
+        "method": "showrock",
+        "row_index": 5
+      },
+      {
+        "method": "showrock",
+        "row_index": 6
+      },
+      {
+        "method": "showrock",
+        "row_index": 7
+      }
+    ],
+    "value_routes": {
+      "grass": {
+        "display_method": "root.showgrass(i)",
+        "indexed_getter": "root.grassspeeds(i)",
+        "key_family": "grass{index}"
+      },
+      "rock": {
+        "display_method": "root.showrock(i)",
+        "indexed_getter": "root.rockspeeds(i)",
+        "key_family": "rock{index}"
+      }
+    },
+    "missing_key_default": 0,
+    "missing_key_evidence": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicfloat.txt",
+      "sha256": "f3a98d77741970620da5bcd547fdafd1a08b1925b5b04494dc9ae9f8203c03cd",
+      "method": "mydicfloat.get_Item(System.String)",
+      "zero_initialization": "FMOV D0, X31",
+      "not_found_branch": "CBZ W0, 0xB3C21C returns the initialized zero"
+    },
+    "label_index_alignment": {
+      "grass_row_i": "NATIVE_RESOURCE_LABELS[2 + i] via root.rereward's g{i} selector and localized g0-g7 labels",
+      "rock_row_i": "NATIVE_RESOURCE_LABELS[10 + i] via root.rereward's r{i} selector and localized r0-r7 labels",
+      "confidence": "derived from the same 0..7 row index and the independently pinned root.rereward label selector; static display calls do not directly invoke rereward"
+    },
+    "limit": "The static tree establishes the 16 indexed float rows and label index correspondence. New-game defaults, saved balance values, display precision/layout parity, and controlled runtime comparison remain separate.",
+    "value_display": {
+      "native_getter_rules": {
+        "negative": "value < 0",
+        "positive": "value > 0",
+        "zero": "value == 0"
+      },
+      "rendered_indicators": {
+        "negative": "  ▼▼",
+        "positive": "  ▲▲",
+        "zero": ""
+      },
+      "getter_return_routes": {
+        "grass": "root.showgrass(i) forwards root.grassspeeds(i)'s returned string to its row component",
+        "rock": "root.showrock(i) forwards root.rockspeeds(i)'s returned string to its row component"
+      },
+      "pinned_cpp2il_branch_disassembly": {
+        "grassspeeds": [
+          "0x00B66ED8 FCMP D0, 0x0",
+          "0x00B66EDC B.PL 0xB66F00",
+          "0x00B66F38 FCMP D0, 0x0",
+          "0x00B66F3C B.LE 0xB66F60"
+        ],
+        "rockspeeds": [
+          "0x00B67038 FCMP D0, 0x0",
+          "0x00B6703C B.PL 0xB67060",
+          "0x00B67098 FCMP D0, 0x0",
+          "0x00B6709C B.LE 0xB670C0"
+        ]
+      },
+      "raw_instruction_checks": {
+        "grass_negative_compare": {
+          "va": "0xb66ed8",
+          "raw_instruction": "0x1e602008"
+        },
+        "grass_nonnegative_branch": {
+          "va": "0xb66edc",
+          "raw_instruction": "0x54000125"
+        },
+        "grass_zero_compare": {
+          "va": "0xb66f38",
+          "raw_instruction": "0x1e602008"
+        },
+        "grass_nonpositive_branch": {
+          "va": "0xb66f3c",
+          "raw_instruction": "0x5400012d"
+        },
+        "rock_negative_compare": {
+          "va": "0xb67038",
+          "raw_instruction": "0x1e602008"
+        },
+        "rock_nonnegative_branch": {
+          "va": "0xb6703c",
+          "raw_instruction": "0x54000125"
+        },
+        "rock_zero_compare": {
+          "va": "0xb67098",
+          "raw_instruction": "0x1e602008"
+        },
+        "rock_nonpositive_branch": {
+          "va": "0xb6709c",
+          "raw_instruction": "0x5400012d"
+        }
+      },
+      "literal_references": {
+        "grass_negative": {
+          "adrp_va": "0xb66ee0",
+          "add_va": "0xb66ee4",
+          "resolved_global_va": "0x1e585f8"
+        },
+        "grass_positive": {
+          "adrp_va": "0xb66f40",
+          "add_va": "0xb66f44",
+          "resolved_global_va": "0x1e585f0"
+        },
+        "grass_zero": {
+          "adrp_va": "0xb66f60",
+          "add_va": "0xb66f64",
+          "resolved_global_va": "0x1e582b0"
+        },
+        "rock_negative": {
+          "adrp_va": "0xb67040",
+          "add_va": "0xb67044",
+          "resolved_global_va": "0x1e585f8"
+        },
+        "rock_positive": {
+          "adrp_va": "0xb670a0",
+          "add_va": "0xb670a4",
+          "resolved_global_va": "0x1e585f0"
+        },
+        "rock_zero": {
+          "adrp_va": "0xb670c0",
+          "add_va": "0xb670c4",
+          "resolved_global_va": "0x1e582b0"
+        }
+      },
+      "decoded_literals": {
+        "negative": {
+          "global_va": "0x1e585f8",
+          "file_offset": "0x1e585f8",
+          "encoded_usage": "0xa00000d3",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 105,
+          "byte_length": 8,
+          "literal": "  ▼▼"
+        },
+        "positive": {
+          "global_va": "0x1e585f0",
+          "file_offset": "0x1e585f0",
+          "encoded_usage": "0xa00000d1",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 104,
+          "byte_length": 8,
+          "literal": "  ▲▲"
+        },
+        "zero": {
+          "global_va": "0x1e582b0",
+          "file_offset": "0x1e582b0",
+          "encoded_usage": "0xa0000001",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 0,
+          "byte_length": 0,
+          "literal": ""
+        }
+      },
+      "missing_key_result": "mydicfloat.get_Item returns 0 for a missing key; the native zero-value indicator is an empty string",
+      "source": {
+        "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "cpp2il_root_dump_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "limit": "This pins the strings returned and forwarded by the native indexed-row getters. It does not establish whether another screen exposes the underlying numeric balance or prove full original-runtime visual parity."
+    }
+  },
+  "field_layout_evidence": {
+    "source": "research/evidence/native-work-field-layout.txt",
+    "source_sha256": "fcff908c006df0d1db27244d277715e08d26ed26c61597d2cd023d90eb10f695",
+    "tool": "Cpp2IL 2022.1.0-pre-release.21+58fc404ac503f4e512055cafc48c03088fc6e224",
+    "tool_sha256": "6670ddb93f28d4e7f329251d2597d2abbc6ba23e46382f7ca7b5e437ec93606a",
+    "generated_dns_cs_sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "fields": {
+      "work2_money": {
+        "type": "static float",
+        "offset": "0x2A4"
+      },
+      "work2_people": {
+        "type": "static float",
+        "offset": "0x2A8"
+      },
+      "work3_grass": {
+        "type": "static float",
+        "offset": "0x2AC"
+      },
+      "work4_rock": {
+        "type": "static float",
+        "offset": "0x2B0"
+      },
+      "work5_drug": {
+        "type": "static float",
+        "offset": "0x2B4"
+      },
+      "work5_grass": {
+        "type": "static float",
+        "offset": "0x2B8"
+      },
+      "work6_money": {
+        "type": "static float",
+        "offset": "0x2BC"
+      },
+      "work6_rock": {
+        "type": "static float",
+        "offset": "0x2C0"
+      }
+    },
+    "limit": "Freshly generated against the pinned binary and metadata. Cpp2IL ISIL ADRP targets do not match the raw binary at 0x00BD31F8, so this source is used for field layout only; pinned ARM64 disassembly is authoritative for method behavior."
+  },
+  "decoded_string_globals": {
+    "work_count_prefix": {
+      "global_va": "0x1e71818",
+      "file_offset": "0x1e71818",
+      "encoded_usage": "0xa0006563",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12977,
+      "byte_length": 1,
+      "literal": "w"
+    },
+    "waimen": {
+      "global_va": "0x1e71870",
+      "file_offset": "0x1e71870",
+      "encoded_usage": "0xa0006579",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12988,
+      "byte_length": 6,
+      "literal": "waimen"
+    },
+    "work_prefix": {
+      "global_va": "0x1e71980",
+      "file_offset": "0x1e71980",
+      "encoded_usage": "0xa00065bd",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 13022,
+      "byte_length": 4,
+      "literal": "work"
+    },
+    "work_level_suffix": {
+      "global_va": "0x1e6de38",
+      "file_offset": "0x1e6de38",
+      "encoded_usage": "0xa00056eb",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11125,
+      "byte_length": 2,
+      "literal": "lv"
+    },
+    "xianzhiwaimen": {
+      "global_va": "0x1e71cd8",
+      "file_offset": "0x1e71cd8",
+      "encoded_usage": "0xa0006693",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 13129,
+      "byte_length": 13,
+      "literal": "xianzhiwaimen"
+    },
+    "w2": {
+      "global_va": "0x1e71830",
+      "file_offset": "0x1e71830",
+      "encoded_usage": "0xa0006569",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12980,
+      "byte_length": 2,
+      "literal": "w2"
+    },
+    "w3": {
+      "global_va": "0x1e71840",
+      "file_offset": "0x1e71840",
+      "encoded_usage": "0xa000656d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12982,
+      "byte_length": 2,
+      "literal": "w3"
+    },
+    "w4": {
+      "global_va": "0x1e71848",
+      "file_offset": "0x1e71848",
+      "encoded_usage": "0xa000656f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12983,
+      "byte_length": 2,
+      "literal": "w4"
+    },
+    "w5": {
+      "global_va": "0x1e71850",
+      "file_offset": "0x1e71850",
+      "encoded_usage": "0xa0006571",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12984,
+      "byte_length": 2,
+      "literal": "w5"
+    },
+    "w6": {
+      "global_va": "0x1e71860",
+      "file_offset": "0x1e71860",
+      "encoded_usage": "0xa0006575",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12986,
+      "byte_length": 2,
+      "literal": "w6"
+    },
+    "grass_prefix": {
+      "global_va": "0x1e6c510",
+      "file_offset": "0x1e6c510",
+      "encoded_usage": "0xa00050a1",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10320,
+      "byte_length": 5,
+      "literal": "grass"
+    },
+    "grass0": {
+      "global_va": "0x1e6c518",
+      "file_offset": "0x1e6c518",
+      "encoded_usage": "0xa00050a3",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10321,
+      "byte_length": 6,
+      "literal": "grass0"
+    },
+    "grass0speed": {
+      "global_va": "0x1e6c520",
+      "file_offset": "0x1e6c520",
+      "encoded_usage": "0xa00050a5",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10322,
+      "byte_length": 11,
+      "literal": "grass0speed"
+    },
+    "rock_prefix": {
+      "global_va": "0x1e6f600",
+      "file_offset": "0x1e6f600",
+      "encoded_usage": "0xa0005cdd",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11886,
+      "byte_length": 4,
+      "literal": "rock"
+    },
+    "rock0": {
+      "global_va": "0x1e6f608",
+      "file_offset": "0x1e6f608",
+      "encoded_usage": "0xa0005cdf",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11887,
+      "byte_length": 5,
+      "literal": "rock0"
+    },
+    "rock0speed": {
+      "global_va": "0x1e6f610",
+      "file_offset": "0x1e6f610",
+      "encoded_usage": "0xa0005ce1",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11888,
+      "byte_length": 10,
+      "literal": "rock0speed"
+    },
+    "dan0": {
+      "global_va": "0x1e6a360",
+      "file_offset": "0x1e6a360",
+      "encoded_usage": "0xa0004835",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9242,
+      "byte_length": 4,
+      "literal": "dan0"
+    },
+    "money": {
+      "global_va": "0x1e6e320",
+      "file_offset": "0x1e6e320",
+      "encoded_usage": "0xa0005825",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11282,
+      "byte_length": 5,
+      "literal": "money"
+    },
+    "moneyspeed": {
+      "global_va": "0x1e6e328",
+      "file_offset": "0x1e6e328",
+      "encoded_usage": "0xa0005827",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11283,
+      "byte_length": 10,
+      "literal": "moneyspeed"
+    },
+    "people": {
+      "global_va": "0x1e6ef08",
+      "file_offset": "0x1e6ef08",
+      "encoded_usage": "0xa0005b1f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11663,
+      "byte_length": 6,
+      "literal": "people"
+    },
+    "peoplespeed": {
+      "global_va": "0x1e6ef18",
+      "file_offset": "0x1e6ef18",
+      "encoded_usage": "0xa0005b23",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11665,
+      "byte_length": 11,
+      "literal": "peoplespeed"
+    },
+    "work_build_suffix": {
+      "global_va": "0x1e695c8",
+      "file_offset": "0x1e695c8",
+      "encoded_usage": "0xa00044cf",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 8807,
+      "byte_length": 5,
+      "literal": "build"
+    },
+    "work_target_component": {
+      "global_va": "0x1e706c8",
+      "file_offset": "0x1e706c8",
+      "encoded_usage": "0xa000610f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12423,
+      "byte_length": 3,
+      "literal": "tar"
+    },
+    "work_speed_suffix": {
+      "global_va": "0x1e6ffa0",
+      "file_offset": "0x1e6ffa0",
+      "encoded_usage": "0xa0005f45",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12194,
+      "byte_length": 5,
+      "literal": "speed"
+    },
+    "work_time_suffix": {
+      "global_va": "0x1e70d58",
+      "file_offset": "0x1e70d58",
+      "encoded_usage": "0xa00062b3",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12633,
+      "byte_length": 4,
+      "literal": "time"
+    },
+    "alchemy_output_prefix": {
+      "global_va": "0x1e6a358",
+      "file_offset": "0x1e6a358",
+      "encoded_usage": "0xa0004833",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9241,
+      "byte_length": 3,
+      "literal": "dan"
+    }
+  },
+  "cwtime_progress": {
+    "method": "root.cwtime(System.Int32 type)",
+    "entry_address": "0x00BDAE18",
+    "native_work_rate_key_pattern": "work{type}tar{slot}speed",
+    "native_work_progress_key_pattern": "work{type}tar{slot}time{selectedTarget}",
+    "rate_and_progress_map": "root.mydicfloat (the root float/double save map)",
+    "per_xun_rule": "cwtime reads the slot's speed value and adds it to the slot/selected-target time value; it compares accumulated time with worktime[type][selectedTarget].",
+    "completion_rule": "At or above the threshold, cwtime writes 0 to that progress key (no excess carry-over is visible in this branch); type 5 increments dan{selectedTarget} by 1, while type 6 enters the native equipment-creation branch.",
+    "native_worktime_thresholds": {
+      "5": {
+        "values": [
+          3.0,
+          10.0,
+          30.0,
+          60.0,
+          300.0,
+          600.0,
+          900.0,
+          1200.0,
+          2400.0,
+          3600.0,
+          7200.0
+        ],
+        "native_array_length": 11,
+        "field_rva": {
+          "field_ref_index": 68,
+          "field_token": "0x40003b3",
+          "static_blob_field_name": "784E51B725D25D3615D9E3374291C0B7C5EA8747EAD3A1E2B82E4ECA1EEF48E1",
+          "sha256": "784e51b725d25d3615d9e3374291c0b7c5ea8747ead3a1e2b82e4eca1eef48e1"
+        }
+      },
+      "6": {
+        "values": [
+          60.0,
+          300.0,
+          1200.0,
+          2400.0,
+          4500.0,
+          9000.0,
+          18000.0,
+          36000.0
+        ],
+        "native_array_length": 8,
+        "field_rva": {
+          "field_ref_index": 27,
+          "field_token": "0x400038a",
+          "static_blob_field_name": "280125275B2B99624BBAD7A77D816E377857A593FFF71C39DD766400DAF07027",
+          "sha256": "280125275b2b99624bbad7a77d816e377857a593fff71c39dd766400daf07027"
+        }
+      }
+    },
+    "evidence_fragments": {
+      "rate_key_work_prefix": "*(undefined8 *)(lVar10 + 0x20) = _DAT_01e71980;",
+      "rate_key_target_component": "*(undefined8 *)(lVar10 + 0x30) = _DAT_01e706c8;",
+      "rate_key_speed_suffix": "*(undefined8 *)(lVar10 + 0x40) = _DAT_01e6ffa0;",
+      "time_key_time_suffix": "*(undefined8 *)(lVar10 + 0x40) = _DAT_01e70d58;",
+      "time_key_selected_target": "*(undefined8 *)(lVar10 + 0x48) = uVar4;",
+      "progress_increment": "func_0x00b3c234(dVar16 + (double)fVar18,lVar11,uVar4,0);",
+      "threshold_compare": "if (dVar16 < (double)*(float *)(lVar10 + (long)(int)local_88._4_4_ * 4 + 0x20))",
+      "progress_reset": "func_0x00b3c234(0,lVar11,uVar3,0);",
+      "alchemy_output_increment": "func_0x00b3c234(dVar16 + 1.0,lVar10,uVar3,0);"
+    },
+    "sources": {
+      "pseudocode": "research/evidence/native-work-system-ghidra-disassembly.txt",
+      "static_table": "research/evidence/recovered-static-game-data.json"
+    },
+    "scope_limit": "The numeric worktime rows and cwtime key/update shape are recovered. Mapping selectedTarget to visible pill/equipment choices, the code that computes each speed value, exact recipe/output side effects, and controlled original-app parity remain incomplete.",
+    "pseudocode_sha256": "de7f47c88756f99d47437ff3099ed327f6eb9f577aa6e004d2c1f3bc1beda441",
+    "static_table_sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+  },
+  "secret_realm_reward_ledger": {
+    "method": "root.cwtime(System.Int32 type)",
+    "scope": "type == 2 secret-realm completion; one independent pair iteration from dns.work2reward[2][target]",
+    "mapping": {
+      "0": {
+        "ledger_key": "money",
+        "operation": "add truncated reward amount to root.mydicfloat"
+      },
+      "1": {
+        "ledger_key": "people",
+        "operation": "add truncated reward amount to root.mydicfloat"
+      },
+      "2-9": {
+        "ledger_key_pattern": "grass{resourceId - 2}",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "operation": "add truncated reward amount to root.mydicfloat"
+      },
+      "10-17": {
+        "ledger_key_pattern": "rock{resourceId - 10}",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "operation": "add truncated reward amount to root.mydicfloat"
+      },
+      "18+": {
+        "operation": "skipped by the native range branch"
+      }
+    },
+    "work2reward_native_ids_by_target": {
+      "0": [
+        0,
+        2,
+        10
+      ],
+      "1": [
+        0,
+        2,
+        10,
+        3,
+        11
+      ],
+      "2": [
+        0,
+        2,
+        10,
+        3,
+        11,
+        4,
+        12
+      ],
+      "3": [
+        0,
+        3,
+        11,
+        4,
+        12,
+        5,
+        13
+      ],
+      "4": [
+        0,
+        4,
+        12,
+        5,
+        13,
+        6,
+        14
+      ],
+      "5": [
+        0,
+        5,
+        13,
+        6,
+        14,
+        7,
+        15
+      ],
+      "6": [
+        0,
+        6,
+        14,
+        7,
+        15,
+        8,
+        16
+      ],
+      "7": [
+        0,
+        7,
+        15,
+        8,
+        16,
+        9,
+        17
+      ]
+    },
+    "work2reward_unique_resource_ids": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "settlement_arithmetic": "Each pair samples Random.Range(0f, 2f), multiplies by the listed Int32 amount in Single precision, truncates to Int32, skips zero, then adds the integer amount to the Double balance. The local Unity RNG state/call stream is not reproduced.",
+    "pinned_root_isil_source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "pinned_root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "pinned_ghidra_source": "research/evidence/native-work-system-ghidra-disassembly.txt",
+    "pinned_ghidra_sha256": "de7f47c88756f99d47437ff3099ed327f6eb9f577aa6e004d2c1f3bc1beda441",
+    "instruction_anchors": {
+      "0xbdc61c": {
+        "instruction": "LDR W8, [X8 + 0x20]"
+      },
+      "0xbdc620": {
+        "instruction": "CMP W8, 0x1"
+      },
+      "0xbdc624": {
+        "instruction": "B.EQ 0xBDC6C4"
+      },
+      "0xbdc628": {
+        "instruction": "CBNZ W8, 0xBDC6F8"
+      },
+      "0xbdc41c": {
+        "instruction": "SUB W8, W8, 0x2"
+      },
+      "0xbdc700": {
+        "instruction": "B.CS 0xBDC41C"
+      },
+      "0xbdc704": {
+        "instruction": "SUB W8, W8, 0x12"
+      },
+      "0xbdc70c": {
+        "instruction": "B.CC 0xBDC47C"
+      },
+      "0xbdc438": {
+        "instruction": "ADRP X8, 0x1290000"
+      },
+      "0xbdc43c": {
+        "instruction": "ADD X8, X8, 0x510"
+      },
+      "0xbdc72c": {
+        "instruction": "ADD X8, X8, 0x600"
+      },
+      "0xbdc738": {
+        "instruction": "BL 0xDF466C"
+      },
+      "0xbdc460": {
+        "instruction": "BL 0xB3C18C"
+      },
+      "0xbdc478": {
+        "instruction": "BL 0xB3C234"
+      }
+    },
+    "ghidra_fragments": {
+      "work2_path": "else if (local_7c == 2) {",
+      "type_1_people_key": "dVar16 = (double)func_0x00b3c18c(lVar11,_DAT_01e6ef08,0);",
+      "type_0_money_key": "dVar17 = (double)func_0x00b3c18c(*(long *)(param_1 + 200),_DAT_01e6e320,0);",
+      "type_10_to_17_rock_route": "uVar3 = func_0x00df466c(_DAT_01e6f600,uVar3,0);",
+      "type_2_to_9_grass_route": "uVar3 = func_0x00df466c(_DAT_01e6c510,uVar3,0);",
+      "dictionary_balance_write": "func_0x00b3c234(dVar16,lVar11,uVar3,0);"
+    },
+    "resource_key_literals": {
+      "money": {
+        "global_va": "0x1e6e320",
+        "file_offset": "0x1e6e320",
+        "encoded_usage": "0xa0005825",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 11282,
+        "byte_length": 5,
+        "literal": "money"
+      },
+      "people": {
+        "global_va": "0x1e6ef08",
+        "file_offset": "0x1e6ef08",
+        "encoded_usage": "0xa0005b1f",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 11663,
+        "byte_length": 6,
+        "literal": "people"
+      },
+      "grass_prefix": {
+        "global_va": "0x1e6c510",
+        "file_offset": "0x1e6c510",
+        "encoded_usage": "0xa00050a1",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10320,
+        "byte_length": 5,
+        "literal": "grass"
+      },
+      "rock_prefix": {
+        "global_va": "0x1e6f600",
+        "file_offset": "0x1e6f600",
+        "encoded_usage": "0xa0005cdd",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 11886,
+        "byte_length": 4,
+        "literal": "rock"
+      }
+    },
+    "boundary": "This proves root.cwtime(type 2) work2reward writes only. It does not prove fightreward settlement or controlled runtime display behavior."
+  },
+  "observed_flows": [
+    {
+      "method": "cw2speed",
+      "worker_key": "w2",
+      "worker_label": "伏魔峰",
+      "money_field": "dns.work2_money",
+      "money_resource_key": "money",
+      "money_flow_key": "moneyspeed",
+      "people_field": "dns.work2_people",
+      "people_resource_key": "people",
+      "people_flow_key": "peoplespeed",
+      "operation": "once per xun, count w2; when w2 >= 1, adds float32(work2_money × w2) to money and moneyspeed; always adds float32(work2_people × w2) to people and peoplespeed",
+      "native_rate": "work2_money=0.02 and work2_people=0.02; both products are Single precision before Double-ledger addition"
+    },
+    {
+      "method": "cw3speed",
+      "worker_key": "w3",
+      "native_field": "dns.work3_grass",
+      "operation": "adds float32(work3_grass × w3) once per xun update to grass0 and grass0speed resource-ledger keys",
+      "native_rate": "work3_grass=0.02 times w3 once per xun; the product uses float32 arithmetic before adding to the Double ledger."
+    },
+    {
+      "method": "cw4speed",
+      "worker_key": "w4",
+      "native_field": "dns.work4_rock",
+      "operation": "adds float32(work4_rock × w4) once per xun update to rock0 and rock0speed resource-ledger keys",
+      "native_rate": "work4_rock=0.02 times w4 once per xun; the product uses float32 arithmetic before adding to the Double ledger."
+    },
+    {
+      "method": "cw5speed",
+      "worker_key": "w5",
+      "input_field": "dns.work5_grass",
+      "input_resource_key": "grass0",
+      "input_flow_key": "grass0speed",
+      "output_field": "dns.work5_drug",
+      "output_resource_key": "dan0",
+      "operation": "caps affordable slots using grass0 balance, debits grass0 by float32(work5_grass × affordable count), debits grass0speed by float32(work5_grass × configured w5 count), and credits dan0 by float32(work5_drug × affordable count)"
+    },
+    {
+      "method": "cw6speed",
+      "worker_key": "w6",
+      "input_field": "dns.work6_rock",
+      "input_resource_key": "rock0",
+      "input_flow_key": "rock0speed",
+      "output_field": "dns.work6_money",
+      "output_resource_key": "money",
+      "output_flow_key": "moneyspeed",
+      "operation": "caps affordable slots using rock0 balance, debits rock0 by float32(work6_rock × affordable count), debits rock0speed by float32(work6_rock × configured w6 count), and credits money/moneyspeed by float32(work6_money × affordable count)"
+    }
+  ],
+  "localization": {
+    "source": "research/private/samples/resources.assets-40-af.json",
+    "source_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "labels": {
+      "grass": "靈草",
+      "rock": "靈材",
+      "dan0": "還春丹",
+      "money": "靈石",
+      "people": "庇護民眾",
+      "w2": "伏魔峰"
+    },
+    "limit": "The root call path establishes one cw2speed through cw6speed update per mainloop0 xun. Eight indexed grass and rock ledger rows are now statically bound to their display calls; w2–w4 person assignment, new-game defaults, and exact original display precision remain unresolved."
+  },
+  "limitations": [
+    "This decodes exact string literals and verifies the cw2–cw6 update call path; numeric coefficients are separately verified in native-work-global-constants-analysis.json.",
+    "No controlled original-app input/output comparison was available for these flows."
+  ]
+}

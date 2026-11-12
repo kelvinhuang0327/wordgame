@@ -1,0 +1,137 @@
+{
+  "executed": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "component_id": "script:analyze_native_fightbar_layout",
+      "command": ".venv/bin/python scripts/analyze_native_fightbar_layout.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/analyze_native_fightbar_layout.log",
+      "tail": "      \"source_pointer\": {\n        \"file_id\": 1,\n        \"path_id\": 2050\n      }\n    }\n  },\n  \"source_hashes\": {\n    \"globalgamemanagers.assets\": \"9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269\",\n    \"level0\": \"8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed\"\n  }\n}\n"
+    },
+    {
+      "component_id": "script:analyze_native_scene_startup_binding",
+      "command": ".venv/bin/python scripts/analyze_native_scene_startup_binding.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/analyze_native_scene_startup_binding.log",
+      "tail": "      \"utf8\": 0,\n      \"utf16le\": 0\n    },\n    \"newgame\": {\n      \"utf8\": 0,\n      \"utf16le\": 0\n    }\n  },\n  \"button_typetree_error_example\": \"ValueError: Expected to read 308 bytes, but only read 32 bytes\",\n  \"evidence\": \"research/evidence/native-scene-startup-button-event-analysis.json\"\n}\n"
+    },
+    {
+      "component_id": "script:decode_native_exile_family",
+      "command": "python3 scripts/decode_native_exile_family.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_exile_family.log",
+      "tail": "{\"output\": \"research/evidence/native-exile-family-analysis.json\", \"family_threshold\": 0.2, \"family_range\": [4.0, 6.989999771118164], \"fallback_fami\": 7, \"tag_added\": 15, \"instruction_count\": 16}\n"
+    },
+    {
+      "component_id": "script:decode_native_exile_history",
+      "command": "python3 scripts/decode_native_exile_history.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_exile_history.log",
+      "tail": "{\"output\": \"research/evidence/native-exile-history-analysis.json\", \"relation_codes\": 8, \"personal_record\": [\"person.id\", \"root.ints['year']\", 125, \"relation-code\", \"source-person-id\"], \"root_payload\": [125, \"source-person-id\", \"relation-code\", \"related-person-id\"], \"checked_instruction_words\": 37, \"checked_call_targets\": 10}\n"
+    },
+    {
+      "component_id": "script:decode_native_calendar",
+      "command": "python3 scripts/decode_native_calendar.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_calendar.log",
+      "tail": ""
+    },
+    {
+      "component_id": "script:decode_native_retarspeed_literals",
+      "command": "python3 scripts/decode_native_retarspeed_literals.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_retarspeed_literals.log",
+      "tail": "Resolved 11 raw literal references and 4 root.retarspeed key patterns.\nWrote research/evidence/native-work-retarspeed-literals.json\n"
+    },
+    {
+      "component_id": "script:decode_native_retarspeed_xrefs",
+      "command": "python3 scripts/decode_native_retarspeed_xrefs.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_retarspeed_xrefs.log",
+      "tail": "Verified 6 direct root.retarspeed calls; none in 4 covered work-update bodies.\nWrote research/evidence/native-work-retarspeed-callers.json\n"
+    },
+    {
+      "component_id": "script:decode_native_time_initial_state",
+      "command": "python3 scripts/decode_native_time_initial_state.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_time_initial_state.log",
+      "tail": ""
+    },
+    {
+      "component_id": "script:decode_native_time_speed",
+      "command": "python3 scripts/decode_native_time_speed.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/decode_native_time_speed.log",
+      "tail": ""
+    },
+    {
+      "component_id": "script:extract_person_growth_evidence",
+      "command": ".venv/bin/python scripts/extract_person_growth_evidence.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/extract_person_growth_evidence.log",
+      "tail": "      \"instruction_count\": 2487\n    },\n    \"person.getlvupsrate\": {\n      \"signature\": \"System.Void getlvupsrate()\",\n      \"virtual_address\": \"0x00B44CA8\",\n      \"file_offset\": \"0x00B44CA8\",\n      \"instruction_count\": 208\n    }\n  },\n  \"evidence\": \"/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence\"\n}\n"
+    },
+    {
+      "component_id": "script:extract_static_game_data",
+      "command": "python3 scripts/extract_static_game_data.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/extract_static_game_data.log",
+      "tail": "    \"parbuff\": 5,\n    \"fighttime\": 6,\n    \"lg_work6\": 30.0,\n    \"writetime\": 360,\n    \"shopmoney\": 1000000000,\n    \"danbuff\": 5,\n    \"equipeffectbasem\": 3.0,\n    \"bookeffectbasem\": 2.0,\n    \"effectlength\": 11\n  }\n}\n"
+    },
+    {
+      "component_id": "script:scan_work_scalar_writes",
+      "command": "python3 scripts/scan_work_scalar_writes.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/scan_work_scalar_writes.log",
+      "tail": "  \"direct_store_count\": 0,\n  \"fields\": {\n    \"work3_grass\": 0,\n    \"work4_rock\": 0,\n    \"work5_drug\": 0,\n    \"work5_grass\": 0,\n    \"work6_money\": 0,\n    \"work6_rock\": 0\n  },\n  \"evidence\": \"research/evidence/native-work-scalar-write-scan.json\"\n}\n"
+    },
+    {
+      "component_id": "script:verify_native_book_names",
+      "command": "node scripts/verify_native_book_names.mjs",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/direct-scripts/verify_native_book_names.log",
+      "tail": "{\"subject\":\"Recovered book title and first-free volume rules versus installed native books\",\"status\":\"PASS\",\"checked_at\":\"2026-10-23T02:24:32.995Z\",\"source\":\"Read-only loopback native-save import projection; ordered by native book ID\",\"sample_sha256\":\"6304c69dd5e1bb875ec4bdb3fe23c95f4a4c0555d87559ef4702e83b413c2117\",\"book_count\":210,\"base_match_count\":210,\"full_name_match_count\":210,\"distinct_volume_count\":9,\"mismatched_native_ids\":[],\"limitations\":[\"Existing save corroboration, not controlled original-app execution.\",\"The observed save does not establish effect magnitude or Unity RNG parity.\",\"No native save, browser save, or raw title/person record is written by this verifier.\"]}\n"
+    }
+  ]
+}

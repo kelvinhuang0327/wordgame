@@ -1,0 +1,28 @@
+{
+  "validation_id": "native-fight-roster-scroll-browser-20261030",
+  "date": "2026-10-30",
+  "status": "PASS",
+  "target": "Prototype combat roster lazy-load scrolling for rosters larger than 30 people",
+  "environment": {
+    "app_url": "http://localhost:4174/",
+    "browser": "Google Chrome headless via Playwright Core",
+    "viewport_css_px": [1280, 900],
+    "browser_context": "New isolated context seeded with a synthetic local save; the existing browser profile and saved game were not used",
+    "fixture": "createGame save expanded to 61 uniquely identified adult disciples"
+  },
+  "observations": {
+    "initial_visible_rows": 30,
+    "initial_status": "30 / 61",
+    "visible_rows_after_first_bottom_scroll": 60,
+    "status_after_first_bottom_scroll": "60 / 61",
+    "scroll_position_preserved_after_first_rerender": true,
+    "visible_rows_after_second_bottom_scroll": 61,
+    "continuation_hint_hidden_at_full_roster": true,
+    "additional_bottom_scroll_kept_row_count": 61,
+    "page_errors": []
+  },
+  "limitations": [
+    "The browser fixture is synthetic and does not prove the exact population or ordering of a native imported save.",
+    "This verifies the local prototype in Chrome; the original Unity roster scroll and combat animation actor set remain unobserved."
+  ]
+}

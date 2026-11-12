@@ -1,0 +1,617 @@
+{
+  "subject": "Native material market table consumers and local buy/sale transactions",
+  "status": "PASS_HASH_PINNED_MARKET_TABLES_AND_TRANSACTION_FLOW",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "tables": {
+    "saleg": {
+      "native_field_offset": "0x2c8",
+      "field_rva_sha256": "4c9b11b172da79ca3ba2cdbc4e27a577ce3854632a924c90785fb03e9e9f40f9",
+      "values": [
+        4,
+        40,
+        400,
+        4000,
+        40000,
+        400000,
+        4000000,
+        40000000
+      ],
+      "consumer": "dns.saleg and root.nsaleg share one verified FieldRVA initializer source; root.buy/root.sale index root.nsaleg by grass index",
+      "shared_initializer_source": {
+        "status": "PASS_SHARED_FIELD_RVA_INITIALIZER_SOURCE",
+        "source_slot_va": "0x01E57128",
+        "source_slot_raw_qwords": [
+          "0x000000008000005B",
+          "0x000000008000005D",
+          "0x000000008000005F",
+          "0x0000000080000061"
+        ],
+        "dns_cctor": {
+          "initialize_array_calls": [
+            "0x00B30F08"
+          ],
+          "destination_field": "dns.saleg @ +0x2c8"
+        },
+        "root_ctor": {
+          "initialize_array_calls": [
+            "0x00BE1AEC"
+          ],
+          "destination_field": "root.nsaleg @ +0x2a8"
+        },
+        "raw_arm64_words": {
+          "0x00BE1A6C": "0xD00093B6",
+          "0x00BE1A70": "0x9104A2D6",
+          "0x00BE1AE4": "0xF94002C1",
+          "0x00BE1B10": "0xF94002C1",
+          "0x00B30EF8": "0xF0009934",
+          "0x00B30EFC": "0x9104A294",
+          "0x00B30F00": "0xF9400281",
+          "0x00B30F34": "0xF9400281"
+        },
+        "mapping_basis": "The raw ADRP/ADD pairs in dns.cctor and root.ctor resolve to the same source slot; both pass the loaded RuntimeHelpers.InitializeArray FieldRVA handle to the pinned helper call, and both arrays resolve to the same 8-value FieldRVA blob."
+      }
+    },
+    "saler": {
+      "native_field_offset": "0x2d0",
+      "field_rva_sha256": "4c9b11b172da79ca3ba2cdbc4e27a577ce3854632a924c90785fb03e9e9f40f9",
+      "values": [
+        4,
+        40,
+        400,
+        4000,
+        40000,
+        400000,
+        4000000,
+        40000000
+      ],
+      "consumer": "dns.saler and root.nsaler share one verified FieldRVA initializer source; root.buy/root.sale index root.nsaler by rock index",
+      "shared_initializer_source": {
+        "status": "PASS_SHARED_FIELD_RVA_INITIALIZER_SOURCE",
+        "source_slot_va": "0x01E57128",
+        "source_slot_raw_qwords": [
+          "0x000000008000005B",
+          "0x000000008000005D",
+          "0x000000008000005F",
+          "0x0000000080000061"
+        ],
+        "dns_cctor": {
+          "initialize_array_calls": [
+            "0x00B30F08",
+            "0x00B30F3C"
+          ],
+          "destination_field": "dns.saleg @ +0x2c8; dns.saler @ +0x2d0"
+        },
+        "root_ctor": {
+          "initialize_array_calls": [
+            "0x00BE1AEC",
+            "0x00BE1B18"
+          ],
+          "destination_fields": "root.nsaleg @ +0x2a8; root.nsaler @ +0x2b0"
+        },
+        "raw_arm64_words": {
+          "0x00BE1A6C": "0xD00093B6",
+          "0x00BE1A70": "0x9104A2D6",
+          "0x00BE1AE4": "0xF94002C1",
+          "0x00BE1B10": "0xF94002C1",
+          "0x00B30EF8": "0xF0009934",
+          "0x00B30EFC": "0x9104A294",
+          "0x00B30F00": "0xF9400281",
+          "0x00B30F34": "0xF9400281"
+        },
+        "mapping_basis": "The raw ADRP/ADD pairs in dns.cctor and root.ctor resolve to the same source slot; both pass the loaded RuntimeHelpers.InitializeArray FieldRVA handle to the pinned helper call, and both arrays resolve to the same 8-value FieldRVA blob."
+      }
+    },
+    "gongdeeffect": {
+      "native_field_offset": "0x350",
+      "field_rva_sha256": "cabd6f2fc9ca004c0e334dac6e7821c81508ee59be0ef282d3024d76e0391d6d",
+      "value_index_11": 6.0,
+      "localized_description": "每級增加6%素材賣出的價格",
+      "consumer": "root.sale index 11 is mapped to dns.gongdeeffect through the shared IL2CPP type-initialization slot also used by root.creatbook",
+      "owner_identity": {
+        "status": "RESOLVED_SHARED_TYPE_INITIALIZATION_SLOT",
+        "metadata_usage_slot_va": "0x1283CB0",
+        "root_sale_type_slot_addresses": [
+          "0x00BB7978",
+          "0x00BB797C",
+          "0x00BB799C",
+          "0x00BB79A0"
+        ],
+        "root_creatbook_same_type_slot_addresses": [
+          "0x00BB7C68",
+          "0x00BB7C6C"
+        ],
+        "root_creatbook_raw_arm64_words": {
+          "0x00BB7C68": "0xF0009417",
+          "0x00BB7C6C": "0x9132C2F7",
+          "0x00BB7FAC": "0xF94002E8",
+          "0x00BB7FB0": "0xF9405D09",
+          "0x00BB7FD4": "0xBD436929"
+        },
+        "root_creatbook_dns_field_anchor": {
+          "address": "0x00BB7FD4",
+          "instruction": "LDR S9, [X9 + 0x368]",
+          "field_declaration": "dns.bookeffectbasem @ +0x368"
+        },
+        "dns_gongdeeffect_field_declaration": "dns.gongdeeffect @ +0x350",
+        "raw_arm64_words": {
+          "0x00BB7978": "0xF0009400",
+          "0x00BB797C": "0x9132C000",
+          "0x00BB799C": "0xF0009417",
+          "0x00BB79A0": "0x9132C2F7",
+          "0x00BB7A64": "0xF94002E8",
+          "0x00BB7A68": "0xF9405D08",
+          "0x00BB7A6C": "0xF941A908",
+          "0x00BB7A28": "0xF9405A60",
+          "0x00BB7A3C": "0xF9400321",
+          "0x00BB7A44": "0x97FDCE51",
+          "0x00BB7A70": "0xB4000DA8",
+          "0x00BB7A74": "0xB9401909",
+          "0x00BB7A78": "0x71002D3F",
+          "0x00BB7A7C": "0x54000D69",
+          "0x00BB7A80": "0xBD404D00"
+        },
+        "mapping_basis": "root.sale and root.creatbook use the same initialized TypeInfo slot; root.creatbook reads the declared dns.bookeffectbasem field from that type's static_fields, while root.sale reads +0x350 from the same static_fields object."
+      },
+      "array_index_guard": {
+        "length_field_offset": "0x18",
+        "data_start_offset": "0x20",
+        "value_index": 11,
+        "element_offset": "0x4C",
+        "required_length": 12,
+        "control_flow": "CBZ rejects a null array; CMP length, 11 followed by B.LS exits when length <= 11.",
+        "verified_instructions": {
+          "0x00bb7a6c": "LDR X8, [X8 + 0x350]",
+          "0x00bb7a70": "CBZ X8, 0xBB7C24",
+          "0x00bb7a74": "LDR W9, [X8 + 0x18]",
+          "0x00bb7a78": "CMP W9, 0xB",
+          "0x00bb7a7c": "B.LS 0xBB7C28",
+          "0x00bb7a80": "LDR S0, [X8 + 0x4C]"
+        },
+        "raw_arm64_words": {
+          "0x00BB7A64": "0xF94002E8",
+          "0x00BB7A68": "0xF9405D08",
+          "0x00BB7A6C": "0xF941A908",
+          "0x00BB7A70": "0xB4000DA8",
+          "0x00BB7A74": "0xB9401909",
+          "0x00BB7A78": "0x71002D3F",
+          "0x00BB7A7C": "0x54000D69",
+          "0x00BB7A80": "0xBD404D00"
+        }
+      }
+    }
+  },
+  "root_market_contract": {
+    "buy": {
+      "entry": "0x00BB763C",
+      "parameters": {
+        "n1": "0 selects grass0–7; nonzero selects rock0–7",
+        "n2": "material index 0–7",
+        "n3": "requested amount"
+      },
+      "unit_price": "selected root.nsale value multiplied by 10",
+      "insufficient_money": "clamps the requested amount to truncated(money / unit_price); exits if fewer than one can be bought",
+      "writes": "subtracts float32(total unit cost) from money and adds the clamped count to the selected material float key",
+      "verified_instructions": {
+        "0x00bb769c": "LDR X8, [X19 + 0x2B0]",
+        "0x00bb76a8": "LDR X8, [X19 + 0x2A8]",
+        "0x00bb76c0": "LDR W22, [X8 + 0x20]",
+        "0x00bb76ec": "ADD W8, W22, W22, 0x2, LSL",
+        "0x00bb76f0": "UBFM W8, W8, 0x1F, 0x1E",
+        "0x00bb77d0": "UCVTF S0, W20",
+        "0x00bb77d4": "FMUL S0, S9, S0",
+        "0x00bb785c": "UCVTF D1, W20",
+        "0x00bb7860": "FADD D0, D0, D1"
+      }
+    },
+    "sale": {
+      "entry": "0x00BB7918",
+      "parameters": {
+        "n1": "0 selects grass0–7; nonzero selects rock0–7",
+        "n2": "material index 0–7",
+        "n3": "requested amount"
+      },
+      "unit_price": "trunc(float32((100 + float32(6 * sf[gd11])) * base_price / 100))",
+      "sale_bonus_input": {
+        "object": "root.sf",
+        "field_offset": "0xB0",
+        "key": "gd11",
+        "native_string_literal": {
+          "name": "gd11",
+          "reference_instructions": [
+            "0xbb7954",
+            "0xbb7958"
+          ],
+          "storage_address": "0x1e6c260",
+          "encoded_usage": "0xa0004ff5",
+          "literal_index": 10234,
+          "value": "gd11"
+        },
+        "read_call": {
+          "address": "0x00BB7A44",
+          "target": "mydicint.get_Item(System.String)"
+        },
+        "missing_key_behavior": "The hash-pinned mydicint.get_Item returns Int64 zero when the backing dictionary lacks the key.",
+        "lifecycle_gap": "The index-11 showcrect1 upgrade callback is now mapped as a producer of root.sf['gd11']; other possible writers and original-app save/reload parity remain unverified."
+      },
+      "insufficient_stock": "clamps requested amount to truncated(material balance); exits if fewer than one can be sold",
+      "writes": "adds float32(unit price * count) to money and subtracts the count from the selected material float key",
+      "verified_instructions": {
+        "0x00bb7978": "ADRP X0, 0x1283000",
+        "0x00bb797c": "ADD X0, X0, 0xCB0",
+        "0x00bb799c": "ADRP X23, 0x1283000",
+        "0x00bb79a0": "ADD X23, X23, 0xCB0",
+        "0x00bb79dc": "LDR X8, [X19 + 0x2B0]",
+        "0x00bb7a10": "LDR X8, [X19 + 0x2A8]",
+        "0x00bb7a28": "LDR X0, [X19 + 0xB0]",
+        "0x00bb7a38": "LDR W22, [X8 + 0x20]",
+        "0x00bb7a3c": "LDR X1, [X25]",
+        "0x00bb7a44": "BL 0xB2B388",
+        "0x00bb7a64": "LDR X8, [X23]",
+        "0x00bb7a68": "LDR X8, [X8 + 0xB8]",
+        "0x00bb7a6c": "LDR X8, [X8 + 0x350]",
+        "0x00bb7a70": "CBZ X8, 0xBB7C24",
+        "0x00bb7a74": "LDR W9, [X8 + 0x18]",
+        "0x00bb7a78": "CMP W9, 0xB",
+        "0x00bb7a7c": "B.LS 0xBB7C28",
+        "0x00bb7a80": "LDR S0, [X8 + 0x4C]",
+        "0x00bb7a8c": "FMUL S0, S0, S2",
+        "0x00bb7a98": "FADD S0, S0, S2",
+        "0x00bb7a9c": "FMUL S0, S0, S1",
+        "0x00bb7aa0": "FDIV S0, S0, S2",
+        "0x00bb7aa4": "FCVTZS S1, S0",
+        "0x00bb7b54": "FMUL S0, S9, S0",
+        "0x00bb7b5c": "FADD D0, D8, D0",
+        "0x00bb7be8": "FSUB D0, D0, D1"
+      }
+    },
+    "closure_bindings": {
+      "showbuy": {
+        "n1_0": 0,
+        "n1_1": 1
+      },
+      "showsale": {
+        "n1_0": 0,
+        "n1_1": 1
+      }
+    }
+  },
+  "gd11_managed_literal_reference_scan": {
+    "status": "PASS_HASH_PINNED_161_FILE_ASSEMBLY_CSHARP_SCAN",
+    "file_count": 161,
+    "corpus_sha256": "357e52cebc01bbacfecc893f65d38e68b7566a13335f76e10fc11378bff7a589",
+    "reference_count": 8,
+    "references_by_method": [
+      {
+        "method": "root.txt|System.Void showcrect10()",
+        "reference_instructions": [
+          "0xba992c",
+          "0xba9930"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void showcrect10()",
+        "reference_instructions": [
+          "0xbaa7ac",
+          "0xbaa7b0"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void showcrect10()",
+        "reference_instructions": [
+          "0xbaaa88",
+          "0xbaaa8c"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void showsale()",
+        "reference_instructions": [
+          "0xbb68c0",
+          "0xbb68c4"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void showsale()",
+        "reference_instructions": [
+          "0xbb6bf8",
+          "0xbb6bfc"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void showsale()",
+        "reference_instructions": [
+          "0xbb6ee8",
+          "0xbb6eec"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void sale(System.Int32 n1, System.Int32 n2, System.Int32 n3)",
+        "reference_instructions": [
+          "0xbb7954",
+          "0xbb7958"
+        ],
+        "storage_address": "0x1e6c260"
+      },
+      {
+        "method": "root.txt|System.Void sale(System.Int32 n1, System.Int32 n2, System.Int32 n3)",
+        "reference_instructions": [
+          "0xbb7994",
+          "0xbb7998"
+        ],
+        "storage_address": "0x1e6c260"
+      }
+    ],
+    "scope": "Complete direct references to the resolved gd11 IL2CPP string-literal handle in the pinned Assembly-CSharp ISIL corpus. The showcrect1 dynamic gd+n writer is separately followed below; reflection, other dynamic patterns, native-generated writes, remote responses, and serialized data sources remain outside this scan."
+  },
+  "gd11_upgrade_writer": {
+    "status": "PASS_HASH_PINNED_SHOWCRECT1_GD11_UPGRADE_WRITER_PATH",
+    "producer": "root.showcrect1 creates a callback for each dns.gongdeeffect index; callback root+<>c__DisplayClass197_2.<showcrect1>b__16 increments root.sf['gd' + n.ToString()] after the gongde balance check.",
+    "source_index": {
+      "native_array": "dns.gongdeeffect",
+      "native_field_offset": "0x350",
+      "array_length": 12,
+      "index_range": [
+        0,
+        11
+      ],
+      "closure_field": "root+<>c__DisplayClass197_2.n @ +0x10",
+      "construction_and_capture_instructions": {
+        "0x00ba5e7c": "MOVZ W20, 0x0",
+        "0x00ba5ea0": "LDR W9, [X31 + 0x24]",
+        "0x00ba5ea4": "ADD W20, W9, 0x1",
+        "0x00ba5ea8": "STR W20, [X31 + 0x24]",
+        "0x00ba5ec0": "LDR X8, [X8 + 0x350]",
+        "0x00ba5ec8": "LDR W9, [X8 + 0x18]",
+        "0x00ba5ef0": "LDR W9, [X31 + 0x24]",
+        "0x00ba5ef4": "LDR W10, [X8 + 0x18]",
+        "0x00ba5ef8": "CMP W9, W10",
+        "0x00ba5efc": "B.CS 0xBA63E0",
+        "0x00ba5f24": "MOV X22, X0",
+        "0x00ba5f2c": "BL 0xBEDEAC",
+        "0x00ba6370": "LDR W8, [X31 + 0x24]",
+        "0x00ba6374": "STR W8, [X22 + 0x10]"
+      }
+    },
+    "key_construction": {
+      "pattern": "gd{n}",
+      "prefix_literal": {
+        "name": "gd",
+        "reference_instructions": [
+          "0xbedfcc",
+          "0xbedfd0"
+        ],
+        "storage_address": "0x1e6c258",
+        "encoded_usage": "0xa0004ff3",
+        "literal_index": 10233,
+        "value": "gd"
+      },
+      "index_conversion": {
+        "method": "System.Int32.ToString()",
+        "call_sites": [
+          "0x00BEDFE0",
+          "0x00BEE150"
+        ]
+      },
+      "concatenation": {
+        "method": "System.String.Concat(System.String, System.String)",
+        "call_sites": [
+          "0x00BEDFF0",
+          "0x00BEE160"
+        ]
+      }
+    },
+    "resource_gate_and_debit": {
+      "key": {
+        "name": "gongde",
+        "reference_instructions": [
+          "0xbee054",
+          "0xbee058"
+        ],
+        "storage_address": "0x1e6c4c0",
+        "encoded_usage": "0xa000508d",
+        "literal_index": 10310,
+        "value": "gongde"
+      },
+      "dictionary": "root.sf @ +0xB0",
+      "getter": "mydicint.get_Item(System.String)",
+      "cost_method": "dns.gongdecost(System.Int32 lv)",
+      "cost_formula": "For lv >= 0, truncate(float32 repeated multiplication of 1.5, lv+1 times); for lv < 0, return 1.",
+      "cost_call": "0x00BEE030 BL dns.gongdecost",
+      "balance_check_instructions": {
+        "0x00bee064": "BL 0xB2B388",
+        "0x00bee06c": "CMP X0, X21",
+        "0x00bee070": "B.GE 0xBEE0D8"
+      },
+      "debit_writer_instruction": "0x00BEE130 BL mydicint.set_Item; new value is current gongde minus dns.gongdecost(current gd{n} level)",
+      "index_11_initial_level_cost": 1,
+      "verified_cost_instructions": {
+        "0x00b2c370": "TBNZ X0, 0x1F, 0xB2C39C",
+        "0x00b2c374": "ADD W8, W0, 0x1",
+        "0x00b2c378": "CMP W8, 0x1",
+        "0x00b2c380": "CSINC W8, W8, W0, LE",
+        "0x00b2c384": "FMOV S0, 1",
+        "0x00b2c388": "FMOV S1, 1.5",
+        "0x00b2c38c": "FMUL S0, S0, S1",
+        "0x00b2c390": "SUBS W8, W8, 0x1",
+        "0x00b2c394": "B.NE 0xB2C38C",
+        "0x00b2c39c": "FMOV S0, 1",
+        "0x00b2c3a0": "FCVTZS W8, S0"
+      }
+    },
+    "sale_bonus_writer": {
+      "dictionary": "root.sf @ +0xB0",
+      "key_expression": "gd + n.ToString()",
+      "n_for_sale_bonus": 11,
+      "index_11_exists": true,
+      "read": {
+        "0x00bee170": "MOV X1, X21",
+        "0x00bee178": "BL 0xB2B388"
+      },
+      "increment": "ADD X2, X0, 0x1",
+      "write": {
+        "0x00bee184": "MOV X0, X20",
+        "0x00bee188": "MOV X1, X21",
+        "0x00bee190": "BL 0xB3C924"
+      },
+      "resolved_effect_value": 6.0
+    },
+    "limitations": [
+      "Static code proves the index-11 callback can write sf['gd11'] after its balance gate; it does not establish that a particular installed save has completed this upgrade.",
+      "Other dynamic or non-managed writers and original-app save/reload parity remain unexamined."
+    ]
+  },
+  "gongde_facilities": {
+    "status": "PASS_HASH_PINNED_TRADITIONAL_CHINESE_GD0_GD11_FACILITY_LABELS_AND_EFFECTS",
+    "localization_resource_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "effect_array": "dns.gongdeeffect @ +0x350, Single[12]",
+    "shared_upgrade_callback": "root+<>c__DisplayClass197_2.<showcrect1>b__16; dynamically writes sf['gd' + n.ToString()]",
+    "native_callback_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "localized_named_entries": [
+      {
+        "index": 0,
+        "key": "gd0",
+        "name": "靈泉",
+        "description": "每級增加5%宗門全部弟子的修煉效率",
+        "effect_percent_per_level": 5.0
+      },
+      {
+        "index": 2,
+        "key": "gd2",
+        "name": "神獸苑",
+        "description": "每級增加3%宗門全部弟子的武力值",
+        "effect_percent_per_level": 3.0
+      },
+      {
+        "index": 4,
+        "key": "gd4",
+        "name": "靈雨台",
+        "description": "每級增加4%宗門全部弟子的種植效率",
+        "effect_percent_per_level": 4.0
+      },
+      {
+        "index": 5,
+        "key": "gd5",
+        "name": "聚寶盆",
+        "description": "每級增加4%宗門全部弟子的挖礦效率",
+        "effect_percent_per_level": 4.0
+      },
+      {
+        "index": 6,
+        "key": "gd6",
+        "name": "異火窟",
+        "description": "每級增加4%宗門全部弟子的煉丹效率",
+        "effect_percent_per_level": 4.0
+      },
+      {
+        "index": 7,
+        "key": "gd7",
+        "name": "萬物鼎",
+        "description": "每級增加4%宗門全部弟子的煉器效率",
+        "effect_percent_per_level": 4.0
+      },
+      {
+        "index": 8,
+        "key": "gd8",
+        "name": "冥思閣",
+        "description": "每級增加1%宗門全部弟子的突破成功率",
+        "effect_percent_per_level": 1.0
+      },
+      {
+        "index": 9,
+        "key": "gd9",
+        "name": "洗孽池",
+        "description": "每級減少0.25%宗門全部弟子的死亡率",
+        "effect_percent_per_level": -0.25
+      },
+      {
+        "index": 10,
+        "key": "gd10",
+        "name": "地圖室",
+        "description": "每級增加4%宗門全部弟子的探索效率",
+        "effect_percent_per_level": 4.0
+      },
+      {
+        "index": 11,
+        "key": "gd11",
+        "name": "鑒寶堂",
+        "description": "每級增加6%素材賣出的價格",
+        "effect_percent_per_level": 6.0
+      }
+    ],
+    "blank_callback_rows": [
+      {
+        "index": 1,
+        "key": "gd1",
+        "name": "",
+        "description": "",
+        "effect_percent_per_level": 0.0
+      },
+      {
+        "index": 3,
+        "key": "gd3",
+        "name": "",
+        "description": "",
+        "effect_percent_per_level": 0.0
+      }
+    ],
+    "blank_native_indices": [
+      1,
+      3
+    ],
+    "limitations": [
+      "Labels and effect descriptions are localized static assets; the analyzer does not claim live visual layout parity or independently confirm every effect's downstream gameplay consumer."
+    ]
+  },
+  "prototype_scope": {
+    "implemented": "Sixteen rows use recovered localized material names and keys, exact recovered base prices, root.buy's tenfold purchase price, root.sale's root.sf['gd11'] sale-bonus level with verified dns.gongdeeffect[11] = 6, affordability/stock clamps, and synchronized local native float maps when available. The production page exposes all twelve shared callback indices: ten named facilities and the two blank-label, zero-coefficient gd1/gd3 rows. The shared showcrect1 callback debits sf.gongde and increments sf['gd' + index]. Safe Int64 level/balance values are preserved, while the level is converted to Int32 only at the dns.gongdecost call. gd0–gd10 effects enter root.rooteffect on the next processed xun; gd11 independently changes the next market quote.",
+    "native_map_preservation": "The native importer copies every decoded sf entry; the local save stores nativeSaveMaps unchanged and native ZIP export forwards the complete maps object. Focused tests cover all localized facility indices and coefficients, shared callback/debit semantics, Int64-to-Int32 cost conversion, gd11 quote refresh, local-save round-trip, and encrypted native ZIP round-trip.",
+    "not_compared": "Controlled original-app market screen, long-press repeat cadence, and save/reload results after transactions."
+  },
+  "limitations": [
+    "Transaction code is reconstructed from static ARM64 disassembly; controlled live input/output parity has not been observed.",
+    "The sale-price input is root.sf['gd11']; its exact root.sale literal, field offset, dictionary getter, and missing-key result are pinned. The showcrect1 index-11 upgrade callback is now a hash-pinned producer; other possible writers and original-app save/reload parity remain unobserved. The prototype preserves this key across its import/local-save/native-export paths.",
+    "The local fresh-game wallet and inventory are prototype defaults. Imported native float maps are used as the authoritative market balances when present.",
+    "Long-press bulk repeat timing and the exact original rows/layout have not been compared in the running app."
+  ],
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "buy_closures": "3014d6f85db58a305714f4f62c43ca7b9ce57bf92640540d3ce72621eb48e44f",
+    "sale_closures": "aadc78fd79b5d2f51a019e50ce6fe8fa7d383b724648fd15fd92a5f168964be1",
+    "root_fields": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "dns_fields": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "field_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "gongde_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "page_guides": "972047381d983012c3237952f1886d536a5f73027b5c48d98bccc76f4fd6a27b",
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "assembly_csharp_isil": "357e52cebc01bbacfecc893f65d38e68b7566a13335f76e10fc11378bff7a589",
+    "int32_isil": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+    "string_isil": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "mydicint_isil": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+  }
+}

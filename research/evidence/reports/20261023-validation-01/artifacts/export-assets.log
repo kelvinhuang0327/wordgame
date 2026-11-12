@@ -1,0 +1,6 @@
+
+> sect-recreation-research@0.1.0 export:assets
+> .venv/bin/python scripts/export_app_assets.py
+
+{"exported": 28, "missing": []}
+{"face_layers_exported": 257, "face_layers_missing": []}

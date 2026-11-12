@@ -1,0 +1,111 @@
+{
+  "status": "PARTIAL_HASH_PINNED_ADDAY_PARTNER_CHILD_ROUTE",
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "framework_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "cpp2il_person_txt_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_txt_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "history_isil_sha256": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "infohistory_isil_sha256": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "traditional_chinese_resources_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "method": "person.addday()",
+  "route": {
+    "preceding_gate": {
+      "random_value_call": "0x00B13A44",
+      "threshold_float32": 0.00013888889225199819,
+      "threshold_bits": "0x3911A2B4",
+      "strict_predicate": "Random.value < float32(1/7200)",
+      "enemy_list": "person.enemy at +0x150; size > 6 continues to the main gate",
+      "small_enemy_list_route": "when size <= 6, call person.apprenticescount; normalized job parity can divert to 0x00B14C04"
+    },
+    "main_gate": {
+      "entry": "0x00B13A9C",
+      "random_value_call": "0x00B13AA4",
+      "threshold": "1 / (3600 * (person._level_l + 1))",
+      "strict_predicate": "Random.value < threshold; equality skips",
+      "apprentice_count_call": "0x00B13AD8",
+      "cap_table": "root static field +0x278 indexed by person._level_l",
+      "partner_field": "person.partner at +0xA4 must not equal -1",
+      "partner_eligibility": "root.checklive(partner) or partner.ispet",
+      "relationship_gate": "non-pet partner must appear in source friends",
+      "source_child_count": "source.children.Count must be <= 4"
+    },
+    "creator": {
+      "type_roll": {
+        "call": "0x00B15E70",
+        "predicate": "Random.value < 0.5 selects type 4; otherwise type 3"
+      },
+      "level_argument": "max(0, min(source._linggen, partner._linggen) - 1); a pet partner does not lower source._linggen",
+      "root_creatperson_call": "0x00B15F08",
+      "beanface_call": "0x00B15F30",
+      "face_map_write": "child ID is stored as the native face key at 0x00B15F7C",
+      "appearance_draws": "beanface selects parent face slot 3, then draws two hair selectors; pet and inherited-tag branches may add later draws"
+    },
+    "child_initialization": {
+      "constructor_live": "person..ctor stores _live=true at 0x00B4CBD4; this branch does not call set_live(false)",
+      "age": "set_age(0) at 0x00B19FFC",
+      "family": "set_fami(-1) at 0x00B1A008",
+      "level_l": "set_level_l(0) at 0x00B1A018",
+      "level_s": "set_level_s(0) at 0x00B1A028",
+      "attack": "Fresh person..ctor zero-initializes _atk at +0xEC; root.creatperson and this new-child route do not call set_atk before the child success return. The later 0x00B1A340 set_atk(1) targets the source person, not the child.",
+      "master": "setmaster(source.id) at 0x00B1A038",
+      "parents": "father/mother are selected by source sex at 0x00B1A03C-0x00B1A090; setters update reciprocal child lists",
+      "name": "pet-partner route copies the source name; non-pet route uses the higher-level parent, father on a tie",
+      "inherited_tags": "partner tags 22/23 copy to the child; source tags 22/23 each have a separate 0.5 roll that may also write face slot 3"
+    },
+    "prototype_entry": "advanceSeason invokes the partial model after the preceding automatic-recruitment/fallback route when its continuation is reached"
+  },
+  "history_formatters": {
+    "personal_event_87": {
+      "writer_payload": "[year, 87]",
+      "ordered_output": ["event0 + year + event1 + ieventt870"],
+      "resource": {"ieventt870": "在宗門內出生"}
+    },
+    "personal_event_88": {
+      "formatter_entry": "infohistory.re event 88 branch 0x00AFB534",
+      "writer_payload": "[year, 88, partnerPersonId, childPersonId]",
+      "ordered_output": [
+        "event0 + year + event1 + eventt880",
+        "name{list[2]} partnerPersonId",
+        "eventt881",
+        "name{list[3]} childPersonId"
+      ],
+      "resources": {"eventt880": "和", "eventt881": "產下一子，起名為"}
+    },
+    "sect_event_88": {
+      "history_dispatch": {
+        "table_va": "0x01A99FC6",
+        "table_index": "eventId - 67 = 21",
+        "halfword": "0x0E32",
+        "formatter_entry": "0x00ADCCCC"
+      },
+      "writer_payload": "[88, sourcePersonId, partnerPersonId, childPersonId]",
+      "output_array_length": 6,
+      "ordered_output": [
+        "event0 + captured root.ints['year'] + event1",
+        "name{list[1]} sourcePersonId",
+        "eventt880",
+        "name{list[2]} partnerPersonId",
+        "eventt881",
+        "name{list[3]} childPersonId"
+      ],
+      "resource_slots": {
+        "event0": "0x01E6AF30",
+        "event1": "0x01E6AF40",
+        "name": "0x01E6E478",
+        "eventt880": "0x01E6B918",
+        "eventt881": "0x01E6B920"
+      }
+    }
+  },
+  "unknowns": [
+    "The hit path for the preceding 1/7200 gate when its enemy-count/job-parity check does not continue to the main gate",
+    "Remaining root.creatperson fields and Unity global RNG state parity",
+    "Native face-save queue refresh timing and original runtime rendering parity",
+    "Original installed-app gameplay parity across the complete adday state machine"
+  ],
+  "scope": "Hash-pinned static disassembly reconstruction with prototype integration; this is partial behavior coverage, not a claim of complete gameplay equivalence."
+}

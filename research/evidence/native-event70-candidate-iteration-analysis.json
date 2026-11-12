@@ -1,0 +1,197 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT70_PERSONS0_ORDER_SPARSE_REPAIR_AND_DUPLICATE_OVERWRITE",
+  "target": "person.leaveevent event 70 candidate enumeration",
+  "native_collection": {
+    "owner": "dns",
+    "field": "persons0",
+    "type": "Dictionary<Int32, person>",
+    "field_offset": "0x38",
+    "event70_branch_va": "0xB47968",
+    "dictionary_receiver_load_va": "0xB47980",
+    "get_enumerator_call_va": "0xB47998",
+    "get_enumerator_target_va": "0xCC1724",
+    "move_next_call_va": "0xB479E4",
+    "move_next_target_va": "0xCD65B0"
+  },
+  "enumeration": {
+    "entry_fields": [
+      "hashCode",
+      "next",
+      "key",
+      "value"
+    ],
+    "enumerator_fields": [
+      "_dictionary",
+      "_version",
+      "_index",
+      "_current",
+      "_getEnumeratorRetType"
+    ],
+    "initial_index": 0,
+    "scan_order": "backing Entry[] index ascending, bounded by dictionary count",
+    "slot_addressing": "entries_base + index * entry_size",
+    "live_entry_gate": "Entry.hashCode sign bit clear",
+    "removed_or_unused_slot_behavior": "negative hashCode entries are skipped while index advances by one",
+    "key_sorting": false,
+    "runtime_observation": "The pinned shipped ARM64 and same-build Cpp2IL output establish the enumerator algorithm; the active dictionary slot layout is save-state-dependent."
+  },
+  "prototype_contract": {
+    "event70_candidate_source": "caller-supplied persons0 array",
+    "order_used": "provided array order; marked equivalent to native Entry[] slot order for an all-live import whose unique IDs are dense 0..N-1, including repeated rows whose existing Entry value is overwritten in place, followed by unchanged prefix order and sequential append-only IDs",
+    "missing_snapshot": "returns event70-expiry-unresolved without drawing RNG",
+    "proof_guard": "importer collapses repeated live IDs using first slot and last value, records the unique all-live key order only when those keys are 0..N-1, and advanceSeason rechecks that prefix, sequential appended IDs, and exact persons0 eligibility projection",
+    "otherwise": "sparse IDs, any non-live import row, deleted/reused IDs, reordered roster state, or mismatching persons0 projection keep native slot parity unknown"
+  },
+  "conditional_reconstruction": {
+    "save_writer": "root.qsavegame enumerates dns.persons, filters live rows, and inserts the serialized rows into a dictionary; the native Dictionary enumerator walks backing Entry[] indexes ascending",
+    "load_parser": "root.cutperson inserts decoded live rows into livepersonstring in table order; root.loadgame enumerates that dictionary and assigns live people into dns.persons",
+    "duplicate_live_rows": "Dictionary.set_Item passes InsertionBehavior.OverwriteExisting (1) to TryInsert. When an existing key matches, the native branch writes the existing Entry.value and returns through the success path without running the new-entry count update. Duplicate rows therefore retain the first key slot and leave the last row's value, matching the importer's Map.set projection.",
+    "sparse_repair": "For each missing zero-based key i in the loadgame repair loop, root.loadgame calls root.creatperson(type=3, level=1), captures the creator-assigned ID, writes the same person at key i, changes person.id to i, then removes the old generated key. root.creatperson itself finds an unused ID and inserts the generated person into dns.persons. Sparse repair therefore creates/rekeys actual generated people and can consume creator RNG; decoded row order alone cannot reconstruct the resulting roster or persons0 state.",
+    "persons0": "root.ctoday clears dns.persons0, enumerates dns.persons, applies the live-person gate, and inserts each eligible person into persons0 in the same traversal order",
+    "scope": "conditional static inference for an import/rebuild with no intervening dictionary removal or ID reuse; not a reconstruction of arbitrary historical Dictionary slots"
+  },
+  "limitations": [
+    "The dense all-live inference, including repeated rows with overwrite-in-place semantics, does not cover arbitrary in-session Remove/reinsert history. Sparse-ID load repair invokes root.creatperson and rekeys generated people; the resulting person fields, RNG consumption, and Dictionary slot history are not reconstructed from save rows alone.",
+    "Unity global random-stream parity and original-app event-70 replay remain unverified.",
+    "The separate event-70 personal-history year/text path remains partial."
+  ],
+  "instruction_evidence": {
+    "person_leaveevent_instructions": {
+      "0xb47148": "CMP W8, 0x46",
+      "0xb4714c": "B.EQ 0xB47968",
+      "0xb47980": "LDR X0, [X8 + 0x38]",
+      "0xb47998": "BL 0xCC1724",
+      "0xb479e4": "BL 0xCD65B0"
+    },
+    "save_load_order_instructions": {
+      "cutperson_live_rows": {
+        "0xb500a0": "TBZ X9, 0x0, 0xB500C4",
+        "0xb500e4": "BL 0xCC0444"
+      },
+      "qsavegame_person_rows": {
+        "0xb54460": "LDR X8, [X0 + 0xB8]",
+        "0xb54464": "LDR X0, [X8 + 0x30]",
+        "0xb5447c": "BL 0xCC1724",
+        "0xb544b8": "BL 0xCD65B0",
+        "0xb54548": "BL 0xCC0444"
+      },
+      "loadgame_live_rows_and_sparse_repair": {
+        "0xc06ac4": "BL 0xCC1724",
+        "0xc06b00": "BL 0xCD65B0",
+        "0xc06f38": "BL 0xCC0444",
+        "0xc070bc": "BL 0xCC0DE4",
+        "0xc070c8": "MOVZ W1, 0x3",
+        "0xc070cc": "MOVZ W2, 0x1",
+        "0xc070d4": "BL 0xB55A30",
+        "0xc070e0": "LDR W26, [X20 + 0x28]",
+        "0xc07114": "BL 0xCC0444",
+        "0xc07118": "STR W19, [X20 + 0x28]",
+        "0xc07138": "BL 0xCC3B18"
+      },
+      "creatperson_generated_id_insert": {
+        "0xb55bbc": "BL 0xCC0DE4",
+        "0xb55bc4": "ADD W20, W20, 0x1",
+        "0xb55bd8": "STR W20, [X19 + 0x28]",
+        "0xb55c34": "BL 0xCC0444"
+      },
+      "ctoday_persons0_rebuild": {
+        "0xbce718": "BL 0xCC0D74",
+        "0xbce764": "BL 0xCC1724",
+        "0xbce788": "BL 0xCD65B0",
+        "0xbce9cc": "BL 0xCC05A4"
+      }
+    },
+    "dictionary_enumerator_instructions": {
+      "0xcd6758": "MADD X21, X26, X25, X21",
+      "0xcd6770": "LDR W8, [X0]",
+      "0xcd6774": "TBZ X8, 0x1F, 0xCD697C",
+      "0xcd6844": "LDRSW X25, [X0]",
+      "0xcd6868": "ADD W27, W25, 0x1",
+      "0xcd6888": "STR W27, [X0]",
+      "0xcd6910": "ADD W21, W21, 0x1",
+      "0xcd6930": "STR W21, [X0]"
+    },
+    "dictionary_overwrite_instructions": {
+      "set_Item": {
+        "0xcc0560": "MOVZ W3, 0x1",
+        "0xcc0564": "BL 0xCC23F4"
+      },
+      "existing_key_match": {
+        "0xcc2860": "B.EQ 0xCC2EA4",
+        "0xcc2a08": "B.EQ 0xCC2F20",
+        "0xcc2b8c": "B.EQ 0xCC2F80"
+      },
+      "overwrite_policy_and_entry_value_write": {
+        "0xcc2ea4": "LDUR W8, [X29 - 0xAC]",
+        "0xcc2ea8": "CMP W8, 0x2",
+        "0xcc2eac": "B.EQ 0xCC2FFC",
+        "0xcc2eb0": "CMP W8, 0x1",
+        "0xcc2eb4": "B.NE 0xCC3040",
+        "0xcc2f0c": "ADD X1, X8, 0x60",
+        "0xcc2f18": "BL 0xA54934",
+        "0xcc2f1c": "B 0xCC2E68",
+        "0xcc2f20": "LDUR W8, [X29 - 0xAC]",
+        "0xcc2f24": "CMP W8, 0x2",
+        "0xcc2f28": "B.EQ 0xCC2FFC",
+        "0xcc2f2c": "CMP W8, 0x1",
+        "0xcc2f30": "B.NE 0xCC3040",
+        "0xcc2f80": "LDUR W8, [X29 - 0xAC]",
+        "0xcc2f84": "CMP W8, 0x2",
+        "0xcc2f88": "B.EQ 0xCC2FFC",
+        "0xcc2f8c": "CMP W8, 0x1",
+        "0xcc2f90": "B.NE 0xCC3040",
+        "0xcc2fe8": "ADD X1, X8, 0x60",
+        "0xcc2ff4": "BL 0xA54934",
+        "0xcc2ff8": "B 0xCC2E68",
+        "0xcc2e60": "ADD W8, W19, 0x1",
+        "0xcc2e64": "STR W8, [X26]",
+        "0xcc2e68": "MOVZ W0, 0x1"
+      }
+    },
+    "raw_arm64_words": {
+      "0xb47980": "0xf9401d00",
+      "0xb47998": "0x9405e763",
+      "0xb479e4": "0x94063af3",
+      "0xcd650c": "0xb900001f",
+      "0xcd6758": "0x9b195755",
+      "0xcd6770": "0xb9400008",
+      "0xcd6774": "0x36f81048",
+      "0xcd6844": "0xb9800019",
+      "0xcd6868": "0x1100073b",
+      "0xcd6888": "0xb900001b",
+      "0xcd6910": "0x110006b5",
+      "0xcd6930": "0xb9000015",
+      "0xcc0560": "0x52800023",
+      "0xcc0564": "0x940007a4",
+      "0xcc2860": "0x54003220",
+      "0xcc2ea4": "0xb85543a8",
+      "0xcc2ea8": "0x7100091f",
+      "0xcc2eac": "0x54000a80",
+      "0xcc2eb0": "0x7100051f",
+      "0xcc2eb4": "0x54000c61",
+      "0xcc2f0c": "0x91018101",
+      "0xcc2f18": "0x97f64687",
+      "0xcc2f1c": "0x17ffffd3",
+      "0xcc2e60": "0x11000668",
+      "0xcc2e64": "0xb9000348",
+      "0xcc2e68": "0x52800020"
+    },
+    "raw_call_targets": {
+      "0xb47998": "0xcc1724",
+      "0xb479e4": "0xcd65b0",
+      "0xc070d4": "0xb55a30"
+    }
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "loadgame_isil": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292",
+    "qsavegame_isil": "69518f55b129b6042d2bab07b081a598fa8cf533861d69170ac6f9c3ecb85bee",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "dictionary_enumerator_isil": "0e88b69c280e737109877723d950c86c74a7bbdba79bf48b17425218bd6234f2",
+    "dictionary_isil": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+    "dictionary_cs": "e85902dfde5902ad5ad1ddf314d93f3bae3763d0cd326831f800cf7d6384eca7"
+  }
+}

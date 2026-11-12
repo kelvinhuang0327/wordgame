@@ -1,0 +1,998 @@
+{
+  "task_id": "WORDGAME_CREATEQUIP_INDIRECT_RNG_R1",
+  "status": "PASS_STATIC_BOUNDED_ANALYSIS",
+  "scope": "Indirect call paths reached from createquip; does not repeat the eight-call direct inventory or inspect cttypes.",
+  "binary": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "identity_check": "PASS"
+  },
+  "tool": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/llvm-objdump",
+    "version": "Apple LLVM 21.0.0",
+    "evidence_basis": "raw Mach-O arm64 instructions"
+  },
+  "method_ranges_source": "same-build Cpp2IL ISIL used only to identify function boundaries and names; raw words/BL targets verified by llvm-objdump",
+  "functions": {
+    "equip..ctor": {
+      "label": "equip constructor",
+      "start": "0x00B2C898",
+      "end_exclusive": "0x00B2C9B8",
+      "raw_instruction_count": 72,
+      "raw_control_transfer_count": 14,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B2C8F0",
+          "word": "0x97fca007",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B2C8FC",
+          "word": "0x97fca004",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B2C908",
+          "word": "0x97fca001",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B2C914",
+          "word": "0x97fc9ffe",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B2C920",
+          "word": "0x97fc9ffb",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B2C940",
+          "word": "0x97fc9fda",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B2C950",
+          "word": "0x97fc9fd6",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B2C958",
+          "word": "0x97fca08b",
+          "mnemonic": "BL",
+          "target": "0x00A54B84",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b84 <_mono_class_get_checked+0x13a4>"
+        },
+        {
+          "address": "0x00B2C964",
+          "word": "0x9407523c",
+          "mnemonic": "BL",
+          "target": "0x00D01254",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xd01254 <il2cpp+0x230650>"
+        },
+        {
+          "address": "0x00B2C974",
+          "word": "0x97fc9fcd",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B2C97C",
+          "word": "0x97fca082",
+          "mnemonic": "BL",
+          "target": "0x00A54B84",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b84 <_mono_class_get_checked+0x13a4>"
+        },
+        {
+          "address": "0x00B2C988",
+          "word": "0x94075233",
+          "mnemonic": "BL",
+          "target": "0x00D01254",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xd01254 <il2cpp+0x230650>"
+        },
+        {
+          "address": "0x00B2C998",
+          "word": "0x97fc9fc4",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B2C9B4",
+          "word": "0x14001da5",
+          "mnemonic": "B",
+          "target": "0x00B34048",
+          "rng_api_entry": false,
+          "raw_assembly": "b\t0xb34048 <il2cpp+0x63444>"
+        }
+      ],
+      "direct_unity_random_api_calls": 0,
+      "raw_evidence_status": "confirmed"
+    },
+    "myobj..ctor": {
+      "label": "equipment base object constructor",
+      "start": "0x00B34048",
+      "end_exclusive": "0x00B340EC",
+      "raw_instruction_count": 41,
+      "raw_control_transfer_count": 8,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B34080",
+          "word": "0x97fc8223",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B3408C",
+          "word": "0x97fc8220",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B3409C",
+          "word": "0x97fc82ba",
+          "mnemonic": "BL",
+          "target": "0x00A54B84",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b84 <_mono_class_get_checked+0x13a4>"
+        },
+        {
+          "address": "0x00B340A4",
+          "word": "0x97fffed8",
+          "mnemonic": "BL",
+          "target": "0x00B33C04",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xb33c04 <il2cpp+0x63000>"
+        },
+        {
+          "address": "0x00B340B4",
+          "word": "0x97fc81fd",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B340C0",
+          "word": "0x97fc8241",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B340D0",
+          "word": "0x97fc81f6",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B340E8",
+          "word": "0x1411d4bd",
+          "mnemonic": "B",
+          "target": "0x00FA93DC",
+          "rng_api_entry": false,
+          "raw_assembly": "b\t0xfa93dc <il2cpp+0x4d87d8>"
+        }
+      ],
+      "direct_unity_random_api_calls": 0,
+      "raw_evidence_status": "confirmed"
+    },
+    "cond..ctor": {
+      "label": "condition constructor",
+      "start": "0x00B33C04",
+      "end_exclusive": "0x00B33D90",
+      "raw_instruction_count": 99,
+      "raw_control_transfer_count": 21,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B33C38",
+          "word": "0x97fc8335",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B33C44",
+          "word": "0x97fc8332",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B33C50",
+          "word": "0x97fc832f",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B33C5C",
+          "word": "0x97fc832c",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B33C70",
+          "word": "0x97fc8355",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B33CB8",
+          "word": "0x97fc82fc",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B33CC4",
+          "word": "0x97fc8340",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B33CD4",
+          "word": "0x940d4c77",
+          "mnemonic": "BL",
+          "target": "0x00E86EB0",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe86eb0 <il2cpp+0x3b62ac>"
+        },
+        {
+          "address": "0x00B33CE4",
+          "word": "0x97fc82f1",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B33CF0",
+          "word": "0x97fc8335",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B33D00",
+          "word": "0x940d4c6c",
+          "mnemonic": "BL",
+          "target": "0x00E86EB0",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe86eb0 <il2cpp+0x3b62ac>"
+        },
+        {
+          "address": "0x00B33D10",
+          "word": "0x97fc82e6",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B33D1C",
+          "word": "0x97fc832a",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B33D2C",
+          "word": "0x940d4c61",
+          "mnemonic": "BL",
+          "target": "0x00E86EB0",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe86eb0 <il2cpp+0x3b62ac>"
+        },
+        {
+          "address": "0x00B33D3C",
+          "word": "0x97fc82db",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B33D48",
+          "word": "0x97fc831f",
+          "mnemonic": "BL",
+          "target": "0x00A549C4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": "0x00B33D58",
+          "word": "0x940d4c56",
+          "mnemonic": "BL",
+          "target": "0x00E86EB0",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe86eb0 <il2cpp+0x3b62ac>"
+        },
+        {
+          "address": "0x00B33D68",
+          "word": "0x97fc82d0",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B33D84",
+          "word": "0x1411d596",
+          "mnemonic": "B",
+          "target": "0x00FA93DC",
+          "rng_api_entry": false,
+          "raw_assembly": "b\t0xfa93dc <il2cpp+0x4d87d8>"
+        },
+        {
+          "address": "0x00B33D88",
+          "word": "0x97fc8387",
+          "mnemonic": "BL",
+          "target": "0x00A54BA4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>"
+        },
+        {
+          "address": "0x00B33D8C",
+          "word": "0x97fc8383",
+          "mnemonic": "BL",
+          "target": "0x00A54B98",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        }
+      ],
+      "direct_unity_random_api_calls": 0,
+      "raw_evidence_status": "confirmed"
+    },
+    "equip.get_name": {
+      "label": "equipment name getter",
+      "start": "0x00B34228",
+      "end_exclusive": "0x00B342D4",
+      "raw_instruction_count": 43,
+      "raw_control_transfer_count": 5,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B34260",
+          "word": "0x940b30a1",
+          "mnemonic": "BL",
+          "target": "0x00E004E4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe004e4 <il2cpp+0x32f8e0>"
+        },
+        {
+          "address": "0x00B34284",
+          "word": "0x97fc81a2",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B342A0",
+          "word": "0x940b3091",
+          "mnemonic": "BL",
+          "target": "0x00E004E4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe004e4 <il2cpp+0x32f8e0>"
+        },
+        {
+          "address": "0x00B342AC",
+          "word": "0x94000062",
+          "mnemonic": "BL",
+          "target": "0x00B34434",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xb34434 <il2cpp+0x63830>"
+        },
+        {
+          "address": "0x00B342BC",
+          "word": "0x97fc817b",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        }
+      ],
+      "direct_unity_random_api_calls": 0,
+      "raw_evidence_status": "confirmed"
+    },
+    "equip.initname": {
+      "label": "equipment name builder",
+      "start": "0x00B34434",
+      "end_exclusive": "0x00B346C8",
+      "raw_instruction_count": 165,
+      "raw_control_transfer_count": 27,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B34470",
+          "word": "0x97fc8127",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B3447C",
+          "word": "0x97fc8124",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B34488",
+          "word": "0x97fc8121",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B34494",
+          "word": "0x97fc811e",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B344A0",
+          "word": "0x97fc811b",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B344AC",
+          "word": "0x97fc8118",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B344B8",
+          "word": "0x97fc8115",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B344C4",
+          "word": "0x97fc8112",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B344E4",
+          "word": "0x97fc815f",
+          "mnemonic": "BL",
+          "target": "0x00A54A60",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>"
+        },
+        {
+          "address": "0x00B344FC",
+          "word": "0x94109418",
+          "mnemonic": "BL",
+          "target": "0x00F5955C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xf5955c <il2cpp+0x488958>"
+        },
+        {
+          "address": "0x00B3450C",
+          "word": "0x940b0058",
+          "mnemonic": "BL",
+          "target": "0x00DF466C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xdf466c <il2cpp+0x323a68>"
+        },
+        {
+          "address": "0x00B34534",
+          "word": "0x94062f52",
+          "mnemonic": "BL",
+          "target": "0x00CC027C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xcc027c <il2cpp+0x1ef678>"
+        },
+        {
+          "address": "0x00B34550",
+          "word": "0x94109403",
+          "mnemonic": "BL",
+          "target": "0x00F5955C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xf5955c <il2cpp+0x488958>"
+        },
+        {
+          "address": "0x00B34560",
+          "word": "0x941093ff",
+          "mnemonic": "BL",
+          "target": "0x00F5955C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xf5955c <il2cpp+0x488958>"
+        },
+        {
+          "address": "0x00B34574",
+          "word": "0x940b3173",
+          "mnemonic": "BL",
+          "target": "0x00E00B40",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe00b40 <il2cpp+0x32ff3c>"
+        },
+        {
+          "address": "0x00B3458C",
+          "word": "0x94062f3c",
+          "mnemonic": "BL",
+          "target": "0x00CC027C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xcc027c <il2cpp+0x1ef678>"
+        },
+        {
+          "address": "0x00B3459C",
+          "word": "0x940b0034",
+          "mnemonic": "BL",
+          "target": "0x00DF466C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xdf466c <il2cpp+0x323a68>"
+        },
+        {
+          "address": "0x00B345D8",
+          "word": "0x94062f29",
+          "mnemonic": "BL",
+          "target": "0x00CC027C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xcc027c <il2cpp+0x1ef678>"
+        },
+        {
+          "address": "0x00B345F4",
+          "word": "0x97fc811b",
+          "mnemonic": "BL",
+          "target": "0x00A54A60",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>"
+        },
+        {
+          "address": "0x00B34608",
+          "word": "0x942562e6",
+          "mnemonic": "BL",
+          "target": "0x0148D1A0",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0x148d1a0 <il2cpp+0x9bc59c>"
+        },
+        {
+          "address": "0x00B34620",
+          "word": "0x942ec858",
+          "mnemonic": "BL",
+          "target": "0x016E6780",
+          "rng_api_entry": true,
+          "raw_assembly": "bl\t0x16e6780 <il2cpp+0xc15b7c>"
+        },
+        {
+          "address": "0x00B34640",
+          "word": "0x942ec850",
+          "mnemonic": "BL",
+          "target": "0x016E6780",
+          "rng_api_entry": true,
+          "raw_assembly": "bl\t0x16e6780 <il2cpp+0xc15b7c>"
+        },
+        {
+          "address": "0x00B34664",
+          "word": "0x940b0002",
+          "mnemonic": "BL",
+          "target": "0x00DF466C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xdf466c <il2cpp+0x323a68>"
+        },
+        {
+          "address": "0x00B3467C",
+          "word": "0x940b3131",
+          "mnemonic": "BL",
+          "target": "0x00E00B40",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xe00b40 <il2cpp+0x32ff3c>"
+        },
+        {
+          "address": "0x00B3469C",
+          "word": "0x97fc8083",
+          "mnemonic": "BL",
+          "target": "0x00A548A8",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": "0x00B346C0",
+          "word": "0x97fc8136",
+          "mnemonic": "BL",
+          "target": "0x00A54B98",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        },
+        {
+          "address": "0x00B346C4",
+          "word": "0x97fc8138",
+          "mnemonic": "BL",
+          "target": "0x00A54BA4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>"
+        }
+      ],
+      "direct_unity_random_api_calls": 2,
+      "raw_evidence_status": "confirmed"
+    },
+    "root.savenewequip": {
+      "label": "equipment persistence method",
+      "start": "0x00B7765C",
+      "end_exclusive": "0x00B77728",
+      "raw_instruction_count": 51,
+      "raw_control_transfer_count": 7,
+      "raw_control_transfers": [
+        {
+          "address": "0x00B77684",
+          "word": "0x97fb74a2",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B77690",
+          "word": "0x97fb749f",
+          "mnemonic": "BL",
+          "target": "0x00A5490C",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": "0x00B776B4",
+          "word": "0x942f1d73",
+          "mnemonic": "BL",
+          "target": "0x0173EC80",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0x173ec80 <il2cpp+0xc6e07c>"
+        },
+        {
+          "address": "0x00B776C8",
+          "word": "0x97fb74e6",
+          "mnemonic": "BL",
+          "target": "0x00A54A60",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>"
+        },
+        {
+          "address": "0x00B7771C",
+          "word": "0x17fec9fe",
+          "mnemonic": "B",
+          "target": "0x00B29F14",
+          "rng_api_entry": false,
+          "raw_assembly": "b\t0xb29f14 <il2cpp+0x59310>"
+        },
+        {
+          "address": "0x00B77720",
+          "word": "0x97fb751e",
+          "mnemonic": "BL",
+          "target": "0x00A54B98",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        },
+        {
+          "address": "0x00B77724",
+          "word": "0x97fb7520",
+          "mnemonic": "BL",
+          "target": "0x00A54BA4",
+          "rng_api_entry": false,
+          "raw_assembly": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>"
+        }
+      ],
+      "direct_unity_random_api_calls": 0,
+      "raw_evidence_status": "confirmed"
+    }
+  },
+  "createquip_path_entry_edges": [
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B76E0C",
+      "mnemonic": "BL",
+      "word": "0x97fed6a3",
+      "callee": "0x00B2C898",
+      "raw_assembly": "bl\t0xb2c898 <il2cpp+0x5bc94>",
+      "status": "confirmed"
+    },
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B77610",
+      "mnemonic": "BL",
+      "word": "0x97fef306",
+      "callee": "0x00B34228",
+      "raw_assembly": "bl\t0xb34228 <il2cpp+0x63624>",
+      "status": "confirmed"
+    },
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B77618",
+      "mnemonic": "BL",
+      "word": "0x94000011",
+      "callee": "0x00B7765C",
+      "raw_assembly": "bl\t0xb7765c <il2cpp+0xa6a58>",
+      "status": "confirmed"
+    }
+  ],
+  "call_edges": [
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B76E0C",
+      "callee": "equip..ctor",
+      "condition": "reached after equip allocation succeeds; constructor edge is unconditional within that path",
+      "arguments": "X0 = allocated equip instance",
+      "raw_anchor": "0x00B76E0C: BL 0xB2C898 (baseline raw report); callee begins 0xB2C898",
+      "status": "confirmed"
+    },
+    {
+      "caller": "equip..ctor",
+      "callsite": "0x00B2C9B4",
+      "callee": "myobj..ctor",
+      "condition": "unconditional constructor tail call",
+      "arguments": "X0 = same equip instance",
+      "raw_anchor": "0x00B2C9B4: B 0xB34048 (tail branch; counted as a function edge, not a BL)",
+      "status": "confirmed"
+    },
+    {
+      "caller": "myobj..ctor",
+      "callsite": "0x00B340A4",
+      "callee": "cond..ctor",
+      "condition": "unconditional after condition object allocation at 0xB3409C",
+      "arguments": "X0 = allocated cond instance; constructor result attached at myobj + 0x18",
+      "raw_anchor": "0x00B3409C: BL 0xA54B84; 0x00B340A4: BL 0xB33C04",
+      "status": "confirmed"
+    },
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B77610",
+      "callee": "equip.get_name",
+      "condition": "success path reaching finalization",
+      "arguments": "X0 = equip; X1 = null (0); X0 string result retained for next call",
+      "raw_anchor": "0x00B77608..0x00B77610: MOV X0,X19; MOV X1,#0; BL 0xB34228 (baseline raw report)",
+      "status": "confirmed"
+    },
+    {
+      "caller": "equip.get_name",
+      "callsite": "0x00B342AC",
+      "callee": "equip.initname",
+      "condition": "string cache is absent or cache comparison fails (0xB34264 branches to 0xB342A8); cached-equal path returns without initname",
+      "arguments": "X0 = equip instance",
+      "raw_anchor": "0x00B342A8: MOV X0,X19; 0x00B342AC: BL 0xB34434; 0x00B342B4 stores returned string at equip + 0x48",
+      "status": "confirmed"
+    },
+    {
+      "caller": "equip.initname",
+      "callsite": "0x00B34620",
+      "callee": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+      "condition": "initname entered; source list exists; this call precedes first index bounds check at 0xB3462C",
+      "arguments": "W0=minInclusive=0; W1=maxExclusive=source-list length from [X21+0x18]; X2=0 metadata",
+      "raw_anchor": "0x00B34614 LDR W1,[X0+0x18]; 0x00B34618 MOV W0,#0; 0x00B34620 BL 0x016E6780",
+      "status": "confirmed"
+    },
+    {
+      "caller": "equip.initname",
+      "callsite": "0x00B34640",
+      "callee": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+      "condition": "first returned index < source-list length (otherwise 0xB3462C exits); second call precedes its bounds check at 0xB3464C",
+      "arguments": "W0=minInclusive=0; W1=maxExclusive=same source-list length; X2=0 metadata",
+      "raw_anchor": "0x00B34638 MOV W0,#0; W1 retains list length loaded at 0xB34624; 0x00B34640 BL 0x016E6780",
+      "status": "confirmed"
+    },
+    {
+      "caller": "root.createquip",
+      "callsite": "0x00B77618",
+      "callee": "root.savenewequip",
+      "condition": "success path after equip.get_name; one invocation from this callsite",
+      "arguments": "X0 = cached/generated name (used by save path); X1 = equip instance",
+      "raw_anchor": "0x00B77614: MOV X1,X19; 0x00B77618: BL 0xB7765C (baseline raw report)",
+      "status": "confirmed"
+    },
+    {
+      "caller": "root.savenewequip",
+      "callsite": "0x00B776B4",
+      "callee": "0x0173EC80 (Cpp2IL labels this JsonUtility.ToJson)",
+      "condition": "e1 non-null (0xB7769C CBZ skips save body when null)",
+      "arguments": "X0 = equip instance; X1 = 0",
+      "raw_anchor": "0x00B776A8 clears e1 cache flag; 0x00B776AC X0=e1; 0x00B776B0 X1=0; 0x00B776B4 BL 0x173EC80",
+      "status": "confirmed_raw_target_unresolved_semantics"
+    },
+    {
+      "caller": "root.savenewequip",
+      "callsite": "0x00B7771C",
+      "callee": "0x00B29F14 (Cpp2IL does not identify the shared target here)",
+      "condition": "only after singleton, collection, and item-slot checks pass; failure branches to 0xB77720/0xB77724",
+      "arguments": "X0/X1/X2 are set from the list-save path; exact shared helper semantics remain unconfirmed",
+      "raw_anchor": "0x00B77700..0x00B7771C: bounds/null checks and arg setup; 0x00B7771C B 0xB29F14 (tail branch)",
+      "status": "confirmed_raw_edge_unconfirmed_semantics"
+    }
+  ],
+  "rng_accounting": {
+    "api_overloads_checked": [
+      {
+        "entry": "0x016E6724",
+        "signature": "UnityEngine.Random.Range(Single minInclusive, Single maxInclusive)"
+      },
+      {
+        "entry": "0x016E6780",
+        "signature": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)"
+      },
+      {
+        "entry": "0x016E6848",
+        "signature": "UnityEngine.Random.get_value()"
+      }
+    ],
+    "bounded_custom_method_direct_rng_calls": {
+      "count": 2,
+      "status": "confirmed",
+      "meaning": "Two raw API invocations occur in equip.initname on the valid two-index path. This counts Unity Random API calls, not asserted underlying generator state advances.",
+      "by_function": {
+        "equip..ctor": 0,
+        "myobj..ctor": 0,
+        "cond..ctor": 0,
+        "equip.get_name": 0,
+        "equip.initname": 2,
+        "root.savenewequip": 0
+      }
+    },
+    "equip_initname_dynamic_api_invocation_bounds": {
+      "min": 0,
+      "max": 2,
+      "paths": [
+        {
+          "condition": "get_name cache hit",
+          "api_invocations": 0
+        },
+        {
+          "condition": "initname source list absent",
+          "api_invocations": 0
+        },
+        {
+          "condition": "first selected index fails bounds check",
+          "api_invocations": 1,
+          "outcome": "exception path"
+        },
+        {
+          "condition": "first selected index passes bounds check",
+          "api_invocations": 2,
+          "outcome": "second index followed by continuation or exception"
+        }
+      ],
+      "underlying_rng_state_advance": {
+        "min": 0,
+        "max": null,
+        "status": "unresolved",
+        "reason": "Raw callers prove API overload and arguments, not native engine behavior for empty/equal bounds."
+      }
+    },
+    "createquip_direct_draw_formula_from_baseline": "3 + 2*max(row[0],0) + ordinary_condition_branch_indicator",
+    "direct_rng_site_sequence_from_baseline": "1 -> 2 -> (3 -> 4) repeated max(row[0],0) times -> 5 -> zero or one of {6,7,8}.",
+    "direct_rng_dynamic_upper_bound": {
+      "value": null,
+      "status": "unresolved",
+      "reason": "The existing direct analysis expresses the loop using row[0]; its runtime bound is not inferred here, and cttypes is explicitly out of scope."
+    },
+    "indirect_rng_bounds_per_path": {
+      "constructor_path_equip_to_myobj_to_cond": {
+        "confirmed_direct_random_api_calls_in_named_methods": {
+          "min": 0,
+          "max": 0
+        },
+        "transitive_rng_draws": {
+          "min": 0,
+          "max": null,
+          "status": "unresolved"
+        },
+        "reason": "Constructors contain no direct Random API calls. Allocation/runtime helpers and descendants beyond cond..ctor were not proven RNG-free."
+      },
+      "name_path_get_name_to_initname": {
+        "confirmed_indirect_random_api_invocations": {
+          "min": 0,
+          "max": 2
+        },
+        "transitive_rng_draws": {
+          "min": 0,
+          "max": null,
+          "status": "unresolved"
+        },
+        "reason": "initname is entered only on cache miss/comparison failure and contains two confirmed int Range calls. State advances for empty/equal bounds and opaque helper descendants are not exhaustively resolved."
+      },
+      "save_path_savenewequip": {
+        "confirmed_direct_random_api_calls_in_named_methods": {
+          "min": 0,
+          "max": 0
+        },
+        "transitive_rng_draws": {
+          "min": 0,
+          "max": null,
+          "status": "unresolved"
+        },
+        "reason": "The method directly calls a raw target identified as JsonUtility.ToJson only by ISIL and a shared helper at 0xB29F14; neither opaque callee was fully bounded transitively."
+      }
+    },
+    "function_calls_are_rng_draws": "No. BL counts are reported per method separately; only calls to the three Random API entries count as confirmed draws.",
+    "mutually_exclusive_paths": [
+      "equip.get_name returns the cached value on the cached-equal branch; equip.initname runs only after cache miss or inequality.",
+      "savenewequip's 0xB29F14 shared helper call is conditional on singleton/collection/index checks; JSON serialization is gated by non-null e1.",
+      "Condition-quality branches inside createquip remain mutually exclusive as recorded in the baseline direct report; this analysis does not recount them."
+    ]
+  },
+  "unresolved": [
+    {
+      "item": "Transitive behavior behind runtime allocation, generic/shared collection, and JsonUtility helpers",
+      "status": "unconfirmed",
+      "impact": "No finite upper bound can be claimed for total indirect RNG consumption from current bounded evidence."
+    },
+    {
+      "item": "Deep call tree beyond cond..ctor and equip.initname's helper callees",
+      "status": "unconfirmed",
+      "impact": "Only evidence-supported next project method layer was followed; opaque callees remain open."
+    },
+    {
+      "item": "Initial Unity RNG state or whole-game sequence equivalence",
+      "status": "out_of_scope",
+      "impact": "No claim made."
+    }
+  ],
+  "verification": {
+    "raw_function_ranges_disassembled": 6,
+    "raw_call_edge_anchors_checked": 8,
+    "all_three_random_overload_entry_points_checked": true,
+    "result": "PASS",
+    "application_launched": false,
+    "save_read": false,
+    "cttypes_studied": false
+  },
+  "analyzer_sha256": "409b46a2675dacfb2459f349f3da303d3edbbaa0a07111dde6d8c11dd964bc6b"
+}

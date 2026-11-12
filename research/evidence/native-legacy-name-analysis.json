@@ -1,0 +1,109 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "procedure": {
+    "getter": {
+      "name": "legacy.get_name()",
+      "entry": "0x00B346C8",
+      "behavior": "Compares _name with the constructor's empty string, calls initname when empty, stores the result at legacy +0x28, and otherwise returns the cached name."
+    },
+    "generator": {
+      "name": "legacy.initname()",
+      "entry": "0x00B34774",
+      "behavior": "Appends localized lg{index} terms for c1[index] == 2 in index order, then localized equip4{index} terms for c4[index] == 2 in index order, and finally selects legacyname0 when any c4 value is 2 or legacyname otherwise.",
+      "lookup": "Keys are resolved through dns.af (Dictionary<String,String>) with Dictionary.get_Item; missing localized keys are not treated as empty strings.",
+      "limitations": [
+        "No controlled original-runtime output comparison was collected for generated names.",
+        "The prototype ships the Traditional Chinese af terms; alternate-language runtime parity is not modeled."
+      ]
+    }
+  },
+  "localized_terms": {
+    "lg0": "金",
+    "lg1": "水",
+    "lg2": "木",
+    "lg3": "火",
+    "lg4": "土",
+    "lg5": "冰",
+    "lg6": "風",
+    "lg7": "雷",
+    "equip40": "劍",
+    "equip41": "刀",
+    "equip42": "槍",
+    "equip43": "錘",
+    "equip44": "絲帶",
+    "equip45": "拂塵",
+    "legacyname": "神通",
+    "legacyname0": "法"
+  },
+  "examples": {
+    "all_roots_except_water_ice_wind_thunder": {
+      "conditions": {
+        "c1_active": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "c4_active": []
+      },
+      "generated_name": "金木火土神通",
+      "confidence": "derived-from-hash-pinned-method-and-installed-resource"
+    },
+    "water_root_and_dust_whisk": {
+      "conditions": {
+        "c1_active": [
+          1
+        ],
+        "c4_active": [
+          5
+        ]
+      },
+      "generated_name": "水拂塵法",
+      "confidence": "derived-from-hash-pinned-method-and-installed-resource"
+    }
+  },
+  "inputs": {
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "authority": "installed-shipped-artifact"
+    },
+    "resources_assets_af": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets",
+      "text_asset_name": "af",
+      "path_id": 40,
+      "bytes": 60415,
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "legacy_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/legacy.txt",
+      "sha256": "249c0cafa84c837f785fd90f054b38d669bb13da5fba754398dd06482cdb1a40"
+    },
+    "dictionary_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2.txt",
+      "sha256": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+      "method": "Dictionary<TKey,TValue>.get_Item",
+      "entry": "0x00CC027C"
+    },
+    "dns_layout": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    "extracted_af_sample": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "matches_installed_text_asset": true
+    }
+  },
+  "coverage": {
+    "c1_indices": 8,
+    "c4_indices": 6,
+    "required_localized_keys_present": true,
+    "name_is_lazy_and_cached": true,
+    "saved_nonempty_name_precedence": true
+  }
+}

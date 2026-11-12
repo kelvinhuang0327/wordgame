@@ -1,0 +1,23 @@
+Native person random tags — static evidence
+Target: 建立门派 1.368 build 4, ARM64
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+Static analysis only; no original-app runtime comparison.
+
+root..ctor creates two 15-element arrays and calls RuntimeHelpers.InitializeArray.
+  cpr1 probabilities (float32): [0.05000000074505806, 0.05000000074505806, 0.05000000074505806, 0.05000000074505806, 0.0010000000474974513, 0.004999999888241291, 0.004999999888241291, 0.004999999888241291, 0.004999999888241291, 0.05000000074505806, 0.05000000074505806, 0.05000000074505806, 0.0010000000474974513, 0.05000000074505806, 0.05000000074505806]
+  cpr2 tag IDs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 19]
+Their FieldInfo handles resolve through IL2CPP FieldRef/FieldDef/FieldRVA; the 60-byte blobs match their SHA-named metadata fields.
+
+root.creatperson loops from candidate index 0, consumes one Random.value per visited candidate,
+accepts when roll <= cpr1[index], and adds cpr2[index] only when person.tags lacks that ID.
+It stops after an iteration once the tag count exceeds two; valid paths consume 1–15 tag-loop draws.
+The fallback calls resolve to List<T>.Remove: when tag 0 exists, one tag 9 is removed;
+when tag 10 exists, one tag 19 is removed. Missing counterpart tags are not added.
+
+root.creatperson calls dns.randomface and root.creatname before weighted linggen selection.
+The native creator chooses scalar linggen, composes lgs, and then visits the ordered tag table.
+Six prototype creator routes now share this same locally recovered field draw order.
+Unity global RNG state and route-specific draws surrounding the creator call remain unresolved.
+
+Reproduce with: python3 -B scripts/analyze_native_person_tag_generation.py

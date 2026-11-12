@@ -1,0 +1,468 @@
+{
+  "status": "PASS_HASH_PINNED_STARTGAME_GONGDE_CONSUMER_PATHS",
+  "subject": "Native initial-trait selection and root.cgongde display calculation",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "consumers": {
+    "founder_initialization": {
+      "method": "root.startgame()",
+      "semantics": "root.startgame allocates a fresh person, calls person..ctor(), stores and reloads that reference through the X22 collection slot, then assigns linggen=6, age=15, fami=0, level_l=1, level_s=0, and job=1 before the initial-trait selection screen is shown. The constructor-created books List<Int32> begins with Count=0.",
+      "values": {
+        "linggen_id": 6,
+        "age": 15,
+        "fami": 0,
+        "level_l": 1,
+        "level_s": 0,
+        "job": 1
+      },
+      "constructor_defaults": {
+        "analysis": "research/evidence/native-person-constructor-defaults-analysis.json",
+        "analysis_sha256": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4",
+        "fresh_allocation_and_ctor": {
+          "allocation": "BL 0xA54B84",
+          "constructor": "BL 0xB4CA48",
+          "constructor_target": "person..ctor() at 0x00B4CA48"
+        },
+        "exp": {
+          "field": "person._exp",
+          "offset": "0xd4",
+          "value": 0.0,
+          "basis": "fresh IL2CPP allocation plus the hash-pinned constructor report's empty direct-store scans; root.startgame contains no direct +0xd4 store and does not call person.set_exp",
+          "setter_store": "STR S0, [X0 + 0xD4]",
+          "root_startgame_setter_calls": [],
+          "root_startgame_direct_stores": []
+        },
+        "nativeExpSpeed": {
+          "field": "person._expspeed / prototype nativeExpSpeed",
+          "offset": "0x118",
+          "value": 0.0,
+          "basis": "root.startgame constructs the founder through person..ctor; the hash-pinned constructor report finds no direct +0x118 store in person..ctor or root.creatperson",
+          "constructor_analysis": "research/evidence/native-person-constructor-defaults-analysis.json",
+          "constructor_analysis_sha256": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4",
+          "scope": "fresh-person construction only; original loadgame behavior for missing or malformed serialized _expspeed is unverified"
+        },
+        "eventnum": {
+          "field": "person.eventnum / prototype eventNum",
+          "offset": "0x160",
+          "value": -1,
+          "basis": "person..ctor explicitly stores -1 to the packed eventnum/partner0 pair; root.startgame contains no direct +0x160 store",
+          "packed_native_partner0": {
+            "offset": "0x164",
+            "value": -1
+          },
+          "root_startgame_direct_stores": []
+        },
+        "native_book_ids": {
+          "field": "person.books / prototype nativeBookIds",
+          "offset": "0xb8",
+          "element_type": "System.Int32",
+          "initial_ids": [],
+          "initial_count": 0,
+          "constructor_analysis": "research/evidence/native-person-constructor-defaults-analysis.json",
+          "constructor_analysis_sha256": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4",
+          "basis": "root.startgame constructs the founder through person..ctor; the hash-pinned constructor initializes an empty List<Int32> at +0xB8, and its Count getter reads a zero-initialized +0x18 size field",
+          "confidence": "derived-static-path",
+          "limitation": "This establishes the fresh constructor state only; loaded/seeded book lists require their own input evidence, and later gameplay can append book IDs."
+        }
+      },
+      "native_linggen_flags": {
+        "field": "person.lgs / prototype nativeLinggenFlags",
+        "offset": "0x88",
+        "element_type": "System.Boolean",
+        "length": 8,
+        "initial_values": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "constructor_analysis": "research/evidence/native-person-constructor-defaults-analysis.json",
+        "constructor_analysis_sha256": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4",
+        "set_linggen_effect": {
+          "writes": {
+            "linggen": "person._linggen +0x80",
+            "onchange": "person.onchange +0x10"
+          },
+          "does_not_write_lgs": true,
+          "instruction_sites": [
+            "0x00B3F3E4",
+            "0x00B3F3F4",
+            "0x00B3F3FC"
+          ]
+        },
+        "initial_trait_callback_effect": "toggles person.tags through List<Int32>.Contains/Remove or person.addtag; lgs is not modified by the callback path",
+        "basis": "fresh Boolean[8] constructor allocation, root.startgame founder route, and hash-pinned set_linggen and initial-trait callback bodies",
+        "confidence": "derived-static-path",
+        "limitations": [
+          "This establishes the constructor defaults and analyzed new-game path; it is not a controlled original-runtime observation.",
+          "Writes hidden inside unrelated or opaque helper callees are not excluded.",
+          "Unity RNG parity and original-app save comparison remain unverified."
+        ]
+      },
+      "job_role": {
+        "code": 1,
+        "literal_key": "job1",
+        "localized_title": "掌門",
+        "evidence": "research/evidence/native-job-role-analysis.json"
+      },
+      "person_reference_storage": {
+        "returned_pointer": "MOV X25, X0",
+        "collection_slot_write": "STR X25, [X22 + 0x18]!",
+        "slot_reload": "LDR X25, [X22]",
+        "setter_receiver": "MOV X0, X25"
+      },
+      "setter_fields": {
+        "linggen": "person._linggen +0x80",
+        "age": "person._age +0x6C",
+        "fami": "person._fami +0x94",
+        "level_l": "person._level_l +0xD8",
+        "level_s": "person._level_s +0xE8",
+        "job": "person._job +0x90"
+      },
+      "verified_instructions": {
+        "root.startgame": {
+          "0x00B57160": "BL 0xA54B84",
+          "0x00B57164": "MOV X25, X0",
+          "0x00B5716C": "BL 0xB4CA48",
+          "0x00B57170": "MOV X22, X26",
+          "0x00B57174": "STR X25, [X22 + 0x18]!",
+          "0x00B57184": "LDR X25, [X22]",
+          "0x00B571A0": "MOV X0, X25",
+          "0x00B57254": "LDR X0, [X22]",
+          "0x00B57258": "CBZ X0, 0xB58BDC",
+          "0x00B5725C": "MOVZ W1, 0x6",
+          "0x00B57264": "BL 0xB3F3E4",
+          "0x00B57268": "LDR X0, [X22]",
+          "0x00B57270": "MOVZ W1, 0xF",
+          "0x00B57278": "BL 0xB3F384",
+          "0x00B5727C": "LDR X0, [X22]",
+          "0x00B57284": "MOVZ W1, 0x0",
+          "0x00B5728C": "BL 0xB3F424",
+          "0x00B57290": "LDR X0, [X22]",
+          "0x00B57298": "MOVZ W1, 0x1",
+          "0x00B572A0": "BL 0xB40150",
+          "0x00B572A4": "LDR X0, [X22]",
+          "0x00B572AC": "MOVZ W1, 0x0",
+          "0x00B572B4": "BL 0xB40210",
+          "0x00B572B8": "LDR X0, [X22]",
+          "0x00B572C0": "MOVZ W1, 0x1",
+          "0x00B572C8": "BL 0xB3F40C"
+        },
+        "person.set_linggen": {
+          "0x00B3F3E4": "CMP W1, 0x7",
+          "0x00B3F3E8": "MOVZ W8, 0x7",
+          "0x00B3F3EC": "CSEL W8, W1, W8, LT",
+          "0x00B3F3F0": "BIC W8, W8, W8, 0x1F",
+          "0x00B3F3F4": "STR W8, [X0 + 0x80]",
+          "0x00B3F3F8": "MOVZ W8, 0x1",
+          "0x00B3F3FC": "STRB W8, [X0 + 0x10]",
+          "0x00B3F400": "RET"
+        },
+        "person.set_job": {
+          "0x00B3F40C": "STR W1, [X0 + 0x90]"
+        }
+      },
+      "prototype_status": "The native new-game founder receives the verified constructor projection including eight false lgs flags, an empty nativeBookIds list, exp=0.0, nativeExpSpeed=0.0 and eventNum=-1, then linggenId 6 (四靈根), age 15, fami 0, level_l 1, level_s 0, and job code 1 (掌門)."
+    },
+    "tag_start": {
+      "native_field_offset": "0x288",
+      "field_rva_sha256": "153b40acdc66d50cf314ce0d1fde06bde957368344ed7c1bddd6d44208780cab",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19
+      ],
+      "method": "root.startgame()",
+      "semantics": "root.startgame reads the Int32 array, constructs tagbt{ID} object names, and references tag{ID} localized labels for the listed IDs.",
+      "native_string_literals": {
+        "button_prefix": {
+          "name": "tagbt",
+          "reference_instructions": [
+            "0xb58e94",
+            "0xb58e98"
+          ],
+          "storage_address": "0x1e706a0",
+          "encoded_usage": "0xa0006105",
+          "literal_index": 12418,
+          "value": "tagbt"
+        },
+        "label_prefix": {
+          "name": "tag",
+          "reference_instructions": [
+            "0xb5906c",
+            "0xb59070"
+          ],
+          "storage_address": "0x1e70608",
+          "encoded_usage": "0xa00060df",
+          "literal_index": 12399,
+          "value": "tag"
+        }
+      },
+      "localized_labels": {
+        "0": "貌美",
+        "1": "強壯",
+        "2": "聰穎",
+        "3": "手腳麻利",
+        "4": "氣運之子",
+        "5": "身負龍氣",
+        "6": "天生劍骨",
+        "7": "無垢靈體",
+        "8": "伴生異火",
+        "19": "八面玲瓏"
+      },
+      "localized_descriptions": {
+        "0": "容易觸發感情事件",
+        "1": "武力增加10%",
+        "2": "修煉速度增加5%",
+        "3": "種植和挖掘數量增加10%",
+        "4": "容易觸發正面的修煉事件",
+        "5": "渡劫死亡率減少10%",
+        "6": "武力值增加100%",
+        "7": "修煉速度增加100%",
+        "8": "煉丹速度增加100%",
+        "19": "不會和人結仇"
+      },
+      "verified_callback": {
+        "method": "root.<startgame>b__8()",
+        "captured_value": "dns.tag_start[index]",
+        "when_already_selected": "List<Int32>.Remove(n) from person.tags",
+        "when_not_selected": "person.addtag(n), which accesses person.tags at +0xC0",
+        "refresh": "root.showtagrect()",
+        "instruction_anchors": {
+          "0x00BF57CC": "LDR W9, [X19 + 0x10]",
+          "0x00BF57DC": "BL 0xD028EC",
+          "0x00BF57E4": "CBZ W0, 0xBF581C",
+          "0x00BF5814": "BL 0xD04348",
+          "0x00BF5830": "BL 0xB3F434",
+          "0x00BF5848": "BL 0xB5D034"
+        },
+        "person_addtag_instruction_anchors": {
+          "0x00B3F470": "LDR X0, [X19 + 0xC0]",
+          "0x00B3F484": "STR W20, [X31 + 0xC]",
+          "0x00B3F48C": "BL 0xB29F14"
+        },
+        "collection_method_entries": {
+          "List<T>.Contains": "STP X26, X25, [X31 - 0x50]!",
+          "List<T>.Remove": "STP X26, X25, [X31 - 0x50]!"
+        }
+      },
+      "prototype_status": "The prototype exposes all 10 native IDs and localized names/descriptions, toggles the starting leader's tags, and displays each exact tag_gd delta plus the complete native gongde total including the verified founder linggen term. Controlled original UI parity remains unresolved."
+    },
+    "gongde": {
+      "method": "root.cgongde() rendered by root.showtagrect()",
+      "semantics": "root.cgongde returns root.sf['gongde'] + dns.lg_gd[person._linggen] + the sum of dns.tag_gd[i] for each index where dns.tag_start[i] is present in person.tags.",
+      "fresh_start_base": {
+        "field": "root.sf",
+        "field_offset": "0xB0",
+        "key": "gongde",
+        "value": 3,
+        "semantics": "root.startgame writes the value 3 to root.sf['gongde'] before the native trait screen is shown.",
+        "native_string_literal": {
+          "name": "gongde",
+          "reference_instructions": [
+            "0xb57fa8",
+            "0xb57fac"
+          ],
+          "storage_address": "0x1e6c4c0",
+          "encoded_usage": "0xa000508d",
+          "literal_index": 10310,
+          "value": "gongde"
+        },
+        "instruction_anchors": {
+          "0x00B57FA0": "LDR X0, [X19 + 0xB0]",
+          "0x00B57FB4": "MOVZ W2, 0x3",
+          "0x00B57FBC": "BL 0xB3C924"
+        }
+      },
+      "trait_adjustments": [
+        {
+          "index": 0,
+          "trait_id": 0,
+          "gongde_delta": -3
+        },
+        {
+          "index": 1,
+          "trait_id": 1,
+          "gongde_delta": -2
+        },
+        {
+          "index": 2,
+          "trait_id": 2,
+          "gongde_delta": -1
+        },
+        {
+          "index": 3,
+          "trait_id": 3,
+          "gongde_delta": -1
+        },
+        {
+          "index": 4,
+          "trait_id": 4,
+          "gongde_delta": -30
+        },
+        {
+          "index": 5,
+          "trait_id": 5,
+          "gongde_delta": -20
+        },
+        {
+          "index": 6,
+          "trait_id": 6,
+          "gongde_delta": -10
+        },
+        {
+          "index": 7,
+          "trait_id": 7,
+          "gongde_delta": -10
+        },
+        {
+          "index": 8,
+          "trait_id": 8,
+          "gongde_delta": -10
+        },
+        {
+          "index": 9,
+          "trait_id": 19,
+          "gongde_delta": -3
+        }
+      ],
+      "native_string_literals": {
+        "cgongde_base_key": {
+          "name": "gongde",
+          "reference_instructions": [
+            "0xb59954",
+            "0xb59958"
+          ],
+          "storage_address": "0x1e6c4c0",
+          "encoded_usage": "0xa000508d",
+          "literal_index": 10310,
+          "value": "gongde"
+        },
+        "showtagrect_label": {
+          "name": "gongde",
+          "reference_instructions": [
+            "0xb5d0dc",
+            "0xb5d0e0"
+          ],
+          "storage_address": "0x1e6c4c0",
+          "encoded_usage": "0xa000508d",
+          "literal_index": 10310,
+          "value": "gongde"
+        }
+      },
+      "missing_base_key_behavior": {
+        "method": "mydicint.get_Item(System.String)",
+        "semantics": "The accessor checks the backing Dictionary<String, Int64>; when the key is absent, its false branch returns Int64 zero.",
+        "instruction_anchors": {
+          "0x00B2B3D0": "LDR X0, [X20 + 0x10]",
+          "0x00B2B3E8": "BL 0xCC0DE4",
+          "0x00B2B3EC": "CBZ W0, 0xB2B428",
+          "0x00B2B428": "MOVZ X0, 0x0",
+          "0x00B2B43C": "RET"
+        }
+      },
+      "verified_instructions": {
+        "cgongde": {
+          "0x00B59974": "LDR X0, [X19 + 0xB0]",
+          "0x00B59994": "BL 0xB2B388",
+          "0x00B599C4": "LDR X23, [X8 + 0x260]",
+          "0x00B599E8": "LDRSW X8, [X8 + 0x80]",
+          "0x00B59A00": "ADD X8, X23, X8, 0x2, LSL",
+          "0x00B59A04": "LDRSW X8, [X8 + 0x20]",
+          "0x00B59A38": "LDR X9, [X8 + 0x290]",
+          "0x00B59A64": "LDR X9, [X8 + 0x288]",
+          "0x00B59A80": "LDR W25, [X9, X23, LSL #2]",
+          "0x00B59AA0": "LDR X0, [X8 + 0xC0]",
+          "0x00B59AB4": "BL 0xD028EC",
+          "0x00B59A14": "LDRSW X8, [X8, X23, LSL #2]",
+          "0x00B59A18": "ADD X19, X19, X8"
+        },
+        "showtagrect": {
+          "0x00B5D1D4": "BL 0xB59910",
+          "0x00B5D1E4": "BL 0xF5AB70"
+        }
+      },
+      "prototype_status": "Fresh-start root.sf['gongde']=3, founder linggenId 6 and selected trait terms are now combined into the complete static root.cgongde total on the new-game screen. Controlled original UI and save parity remain unresolved."
+    },
+    "lg_gd": {
+      "native_field_offset": "0x260",
+      "field_rva_sha256": "ac68df2d1d25a03541b19b20be334cc0a5cc274ae9ac5b7bc9c1e6a74e6424c5",
+      "values": [
+        -20,
+        -15,
+        -10,
+        -7,
+        -3,
+        -1,
+        0,
+        0
+      ],
+      "method": "root.startgame()",
+      "semantics": "root.startgame indexes dns.lg_gd by person._linggen and branches on its sign; root.cgongde also adds dns.lg_gd[person._linggen] to the displayed gongde value.",
+      "native_string_literal": {
+        "name": "gongde",
+        "reference_instructions": [
+          "0xb5868c",
+          "0xb58690"
+        ],
+        "storage_address": "0x1e6c4c0",
+        "encoded_usage": "0xa000508d",
+        "literal_index": 10310,
+        "value": "gongde"
+      },
+      "prototype_status": "The static adjustment and fresh root.sf['gongde']=3 base are mapped; root.startgame initializes the founder _linggen to 6, so dns.lg_gd[6] contributes 0."
+    }
+  },
+  "verified_instructions": {
+    "0x00B58538": "LDR X8, [X8 + 0x260]",
+    "0x00B58540": "LDRSW X9, [X9 + 0x80]",
+    "0x00B585B0": "LDR W8, [X8 + 0x20]",
+    "0x00B585B4": "TBNZ X8, 0x1F, 0xB585D4",
+    "0x00B58E70": "LDR X8, [X8 + 0x288]",
+    "0x00B58E84": "ADD X0, X8, X25",
+    "0x00B58E8C": "BL 0xF5955C",
+    "0x00B58F34": "LDR X8, [X8 + 0x288]",
+    "0x00B58FB4": "ADD X8, X8, X20, 0x2, LSL",
+    "0x00B58FC0": "BL 0xF5955C"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_trait_callback": "e8991c67d418f8e33768880822e5939a6ff34be47cedaeca132ec85d93b8398f",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "mydicint_isil": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+    "list_isil": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "mydicint_cs": "a4e634940a922d008af6be45808ab5335312e18289358de65d0b63607c6b03b7",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "field_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "job_role_analysis": "08381af8e0edaa96d1d15723378c1c769fe1d51fa23d7b9ca77c10dc8c33f46d",
+    "resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "person_constructor_analysis": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4"
+  },
+  "limitations": [
+    "The hash-pinned static trace does not establish controlled original-app input/output behavior, UI layout parity, or save serialization parity.",
+    "exp=0.0 is inferred from fresh IL2CPP zero-initialization and the absence of a direct startgame write/set_exp call; indirect helper-callee writes are not ruled out.",
+    "nativeExpSpeed=0.0 is sourced from the hash-pinned person constructor zero-init scan; it does not establish loadgame behavior for missing or malformed serialized _expspeed.",
+    "Other gameplay consumers of these tags, initial native linggen flags, and Unity RNG behavior remain unverified."
+  ]
+}

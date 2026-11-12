@@ -1,0 +1,631 @@
+{
+  "status": "PASS_HASH_PINNED_CHAMPIONSHIP_ENTRY_VISIBILITY_INTERACTABILITY_AND_COUNTDOWN",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "source_sha256": {
+    "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "enterchampion_state_machine_isil": "648654cb8d7aff0972498f8fb6dce790abab959aff0c89ac1b0a8b640e934a3e",
+    "selectable_isil": "35a5a8e16ff01fc026acf306b97406d8b81b81a6b9acef8c4def83e12528a796",
+    "equip_class_cpp2il": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+  },
+  "static_field": {
+    "name": "dns.championtime",
+    "declared_type": "Int32",
+    "native_field_offset": "0x1b0",
+    "initialized_value": 360,
+    "startgame_seed": {
+      "method": "root.startgame",
+      "load_instruction": "0x00B570B8",
+      "dictionary_key": "championtime",
+      "set_item_instruction": "0x00B570D0"
+    },
+    "showchampion1_reset": {
+      "method": "root.showchampion1",
+      "field_load_instruction": "0x00B82760",
+      "dictionary_key_literal": "0x00B82750",
+      "set_item_instruction": "0x00B82770",
+      "behavior": "copies dns.championtime into root.ints[\"championtime\"] in the showchampion1 path.",
+      "enterchampion_callsite": {
+        "method": "root.<enterchampion>d__149.MoveNext",
+        "state_field_comparison": "state == 4",
+        "instruction": "0x00BFAC04",
+        "target": "root.showchampion1",
+        "behavior": "the accepted-challenge coroutine reaches state 4 and calls showchampion1, which performs the verified 360 reset."
+      }
+    }
+  },
+  "showcrect00_control": {
+    "method": "root.showcrect00",
+    "scene_object_paths": {
+      "challenge_button": "crect0/content/block1/gamebt",
+      "countdown_text": "crect0/content/block1/gametext"
+    },
+    "dictionary_lookup_instruction": "0x00B6F3D0",
+    "comparison": "championtime <= 1",
+    "branch_instruction": "0x00B6F3D8",
+    "threshold_path": {
+      "target": "0x00B6F558",
+      "button_gameobject_active": true,
+      "countdown_gameobject_active": false,
+      "set_active_instructions": [
+        "0x00B6F590",
+        "0x00B6F5C8"
+      ]
+    },
+    "remaining_path": {
+      "target": "0x00B6F3DC",
+      "button_gameobject_active": false,
+      "countdown_gameobject_active": true,
+      "set_active_instructions": [
+        "0x00B6F410",
+        "0x00B6F448"
+      ],
+      "display_suffix_literal": "s",
+      "text_format": "integer countdown value concatenated with the literal suffix s"
+    },
+    "preceding_gate": {
+      "dictionary_key": "waimen",
+      "comparison": "prior lookup value < 3",
+      "branch_instruction": "0x00B6F3BC",
+      "interpretation": "A prior gate routes to the remaining-time UI before the championtime <= 1 branch is evaluated."
+    },
+    "interactability_controls": {
+      "entry_visible_when": "waimen >= 3 and championtime <= 1",
+      "entry_button_object_path": "crect0/content/block1/gamebt",
+      "freeequipment_counter": {
+        "dictionary_key": "freeequip",
+        "comparison": "freeequip >= 1",
+        "lookup_instruction": "0x00B6F5E4",
+        "comparison_instruction": "0x00B6F5E8",
+        "failure_branch": "0x00B6F5EC -> 0x00B6F654",
+        "recount": {
+          "method": "root.ctoday",
+          "categories": "dns.equips[0] through dns.equips[4]",
+          "predicate": "equip.mar == false",
+          "mar_field_offset": "0x40",
+          "owner_filter": "none in the counter predicate",
+          "after_callbacks": [
+            "root.ccrect0",
+            "root.ccrect1"
+          ],
+          "call_instructions": [
+            "0x00BCDCE8",
+            "0x00BCDCF0"
+          ],
+          "set_item_instruction": "0x00BCFD90"
+        }
+      },
+      "inner_door_capacity": {
+        "dictionary_keys": [
+          "allneimen",
+          "neimen"
+        ],
+        "comparison": "allneimen > neimen",
+        "lookup_instructions": [
+          "0x00B6F608",
+          "0x00B6F628"
+        ],
+        "comparison_instruction": "0x00B6F62C",
+        "failure_branch": "0x00B6F630 -> 0x00B6F654 when allneimen <= neimen"
+      },
+      "result": "Both additional conditions set UnityEngine.UI.Selectable.interactable on the challenge button; failure does not hide the entry or restore countdown text.",
+      "set_interactable_call": "0x00B6F674 -> UnityEngine.UI.Selectable.set_interactable(Boolean)"
+    }
+  },
+  "showchampion_callback_chain": {
+    "scene_entry_callback": {
+      "method": "root.<showcrect0>b__106_4",
+      "method_start": "0x00BE22E0",
+      "showchampion_call_instruction": "0x00BE2300",
+      "effect": "plays the click sound and branches to root.showchampion"
+    },
+    "challenge_dialog_accept_callback": {
+      "method": "root.<showchampion>b__147_3",
+      "method_start": "0x00BE35EC",
+      "effects": [
+        "constructs <enterchampion>d__149",
+        "starts the coroutine with MonoBehaviour.StartCoroutine"
+      ],
+      "countdown_reset_callsite": "root.<enterchampion>d__149.MoveNext state 4 -> root.showchampion1 at 0x00BFAC04"
+    },
+    "challenge_dialog_cancel_callback": {
+      "method": "root.<showchampion>b__147_4",
+      "method_start": "0x00BE3678",
+      "effect": "calls root.cancelchampion"
+    },
+    "reset_relation": "the accepted challenge callback starts enterchampion; its MoveNext state-4 path calls showchampion1, which copies dns.championtime=360 into root.ints[championtime]. Exact wall-clock UI timing and controlled runtime replay are not established."
+  },
+  "ccrect0_secondary_control": {
+    "method": "root.ccrect0",
+    "preceding_gate": {
+      "dictionary_key": "waimen",
+      "comparison": "waimen < 3",
+      "branch_instruction": "0x00BD13CC",
+      "effect": "skips the championtime < 2 floor guard and enters the decrement path"
+    },
+    "dictionary_lookup_instruction": "0x00BD13E0",
+    "comparison": "championtime < 2",
+    "branch_instruction": "0x00BD13E8",
+    "target": "0x00BD1450",
+    "countdown_update": {
+      "call_cadence": "one root.ccrect0 call per root.mainloop0 -> root.ctoday xun update",
+      "decrement": "championtime -= 1",
+      "low_value_behavior": {
+        "when_waimen_at_least_3": "values below 2 are held; after decrement, values <= 0 are set to 1",
+        "when_waimen_below_3": "the < 2 guard is skipped, but after decrement values <= 0 are still set to 1"
+      },
+      "decrement_instruction": "0x00BD140C",
+      "decrement_store_instruction": "0x00BD1418",
+      "post_decrement_comparison": "championtime > 0",
+      "floor_value": 1,
+      "floor_store_instruction": "0x00BD144C"
+    },
+    "branch_effect": "updates the championtime countdown before the remainder of ccrect0"
+  },
+  "championtime_literal_reference_sites": {
+    "startgame": [
+      {
+        "method": "System.Void startgame()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb56bdc",
+          "0xb56be0"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      },
+      {
+        "method": "System.Void startgame()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb570bc",
+          "0xb570c0"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      }
+    ],
+    "showcrect00": [
+      {
+        "method": "System.Void showcrect00()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb6ece0",
+          "0xb6ece4"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      },
+      {
+        "method": "System.Void showcrect00()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb6f3a4",
+          "0xb6f3a8"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      }
+    ],
+    "showchampion1": [
+      {
+        "method": "System.Void showchampion1()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb823b8",
+          "0xb823bc"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      },
+      {
+        "method": "System.Void showchampion1()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xb82750",
+          "0xb82754"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      }
+    ],
+    "ccrect0": [
+      {
+        "method": "System.Void ccrect0()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xbd134c",
+          "0xbd1350"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      },
+      {
+        "method": "System.Void ccrect0()",
+        "name": "championtime",
+        "reference_instructions": [
+          "0xbd13b4",
+          "0xbd13b8"
+        ],
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "literal_index": 8869,
+        "value": "championtime"
+      }
+    ]
+  },
+  "waimen_literal_reference_sites": {
+    "showcrect00": [
+      {
+        "method": "System.Void showcrect00()",
+        "name": "waimen",
+        "reference_instructions": [
+          "0xb6eca4",
+          "0xb6eca8"
+        ],
+        "storage_address": "0x1e71870",
+        "encoded_usage": "0xa0006579",
+        "literal_index": 12988,
+        "value": "waimen"
+      },
+      {
+        "method": "System.Void showcrect00()",
+        "name": "waimen",
+        "reference_instructions": [
+          "0xb6f394",
+          "0xb6f398"
+        ],
+        "storage_address": "0x1e71870",
+        "encoded_usage": "0xa0006579",
+        "literal_index": 12988,
+        "value": "waimen"
+      }
+    ],
+    "ccrect0": [
+      {
+        "method": "System.Void ccrect0()",
+        "name": "waimen",
+        "reference_instructions": [
+          "0xbd1340",
+          "0xbd1344"
+        ],
+        "storage_address": "0x1e71870",
+        "encoded_usage": "0xa0006579",
+        "literal_index": 12988,
+        "value": "waimen"
+      },
+      {
+        "method": "System.Void ccrect0()",
+        "name": "waimen",
+        "reference_instructions": [
+          "0xbd13ac",
+          "0xbd13b0"
+        ],
+        "storage_address": "0x1e71870",
+        "encoded_usage": "0xa0006579",
+        "literal_index": 12988,
+        "value": "waimen"
+      }
+    ]
+  },
+  "championship_entry_literal_reference_sites": {
+    "freeequip": [
+      {
+        "method": "System.Void showcrect00()",
+        "name": "freeequip",
+        "reference_instructions": [
+          "0xb6eba8",
+          "0xb6ebac"
+        ],
+        "storage_address": "0x1e6c160",
+        "encoded_usage": "0xa0004fb5",
+        "literal_index": 10202,
+        "value": "freeequip"
+      },
+      {
+        "method": "System.Void showcrect00()",
+        "name": "freeequip",
+        "reference_instructions": [
+          "0xb6f5d4",
+          "0xb6f5d8"
+        ],
+        "storage_address": "0x1e6c160",
+        "encoded_usage": "0xa0004fb5",
+        "literal_index": 10202,
+        "value": "freeequip"
+      }
+    ],
+    "neimen": [
+      {
+        "method": "System.Void showcrect00()",
+        "name": "neimen",
+        "reference_instructions": [
+          "0xb6ec14",
+          "0xb6ec18"
+        ],
+        "storage_address": "0x1e6e548",
+        "encoded_usage": "0xa00058af",
+        "literal_index": 11351,
+        "value": "neimen"
+      },
+      {
+        "method": "System.Void showcrect00()",
+        "name": "neimen",
+        "reference_instructions": [
+          "0xb6f618",
+          "0xb6f61c"
+        ],
+        "storage_address": "0x1e6e548",
+        "encoded_usage": "0xa00058af",
+        "literal_index": 11351,
+        "value": "neimen"
+      }
+    ],
+    "allneimen": [
+      {
+        "method": "System.Void showcrect00()",
+        "name": "allneimen",
+        "reference_instructions": [
+          "0xb6ecf8",
+          "0xb6ecfc"
+        ],
+        "storage_address": "0x1e68ab8",
+        "encoded_usage": "0xa000420b",
+        "literal_index": 8453,
+        "value": "allneimen"
+      },
+      {
+        "method": "System.Void showcrect00()",
+        "name": "allneimen",
+        "reference_instructions": [
+          "0xb6f5f8",
+          "0xb6f5fc"
+        ],
+        "storage_address": "0x1e68ab8",
+        "encoded_usage": "0xa000420b",
+        "literal_index": 8453,
+        "value": "allneimen"
+      }
+    ]
+  },
+  "freeequip_recount_literal_reference_sites": [
+    {
+      "method": "System.Void ctoday()",
+      "name": "freeequip",
+      "reference_instructions": [
+        "0xbcdb74",
+        "0xbcdb78"
+      ],
+      "storage_address": "0x1e6c160",
+      "encoded_usage": "0xa0004fb5",
+      "literal_index": 10202,
+      "value": "freeequip"
+    },
+    {
+      "method": "System.Void ctoday()",
+      "name": "freeequip",
+      "reference_instructions": [
+        "0xbcfd7c",
+        "0xbcfd80"
+      ],
+      "storage_address": "0x1e6c160",
+      "encoded_usage": "0xa0004fb5",
+      "literal_index": 10202,
+      "value": "freeequip"
+    }
+  ],
+  "countdown_tick_path": {
+    "single_xun_call_chain": [
+      "root.mainloop0",
+      "root.ctoday",
+      "root.ccrect0"
+    ],
+    "mainloop0_to_ctoday_calls": 1,
+    "ctoday_to_ccrect0_calls": 1,
+    "interpretation": "each processed xun update invokes one ccrect0 countdown update"
+  },
+  "instruction_words": [
+    {
+      "address": "0xb6f3b4",
+      "word": "0x97feeff5"
+    },
+    {
+      "address": "0xb6f3b8",
+      "word": "0xf1000c1f"
+    },
+    {
+      "address": "0xb6f3bc",
+      "word": "0x5400010b"
+    },
+    {
+      "address": "0xb6f3d0",
+      "word": "0x97feefee"
+    },
+    {
+      "address": "0xb6f3d4",
+      "word": "0xf100041f"
+    },
+    {
+      "address": "0xb6f3d8",
+      "word": "0x54000c0d"
+    },
+    {
+      "address": "0xb6f410",
+      "word": "0x942df61d"
+    },
+    {
+      "address": "0xb6f448",
+      "word": "0x942df60f"
+    },
+    {
+      "address": "0xb6f590",
+      "word": "0x942df5bd"
+    },
+    {
+      "address": "0xb6f5c8",
+      "word": "0x942df5af"
+    },
+    {
+      "address": "0xb6f5e4",
+      "word": "0x97feef69"
+    },
+    {
+      "address": "0xb6f5e8",
+      "word": "0xf100041f"
+    },
+    {
+      "address": "0xb6f5ec",
+      "word": "0x5400034b"
+    },
+    {
+      "address": "0xb6f608",
+      "word": "0x97feef60"
+    },
+    {
+      "address": "0xb6f628",
+      "word": "0x97feef58"
+    },
+    {
+      "address": "0xb6f62c",
+      "word": "0xeb0002bf"
+    },
+    {
+      "address": "0xb6f630",
+      "word": "0x5400012d"
+    },
+    {
+      "address": "0xb6f64c",
+      "word": "0x52800021"
+    },
+    {
+      "address": "0xb6f66c",
+      "word": "0x52800001"
+    },
+    {
+      "address": "0xb6f674",
+      "word": "0x94372822"
+    },
+    {
+      "address": "0xb82760",
+      "word": "0xb981b122"
+    },
+    {
+      "address": "0xb82770",
+      "word": "0x97fee86d"
+    },
+    {
+      "address": "0xbcdce8",
+      "word": "0x94000d4f"
+    },
+    {
+      "address": "0xbcdcf0",
+      "word": "0x9400116a"
+    },
+    {
+      "address": "0xbcfac8",
+      "word": "0x52800016"
+    },
+    {
+      "address": "0xbcfadc",
+      "word": "0xf100173f"
+    },
+    {
+      "address": "0xbcfae0",
+      "word": "0x540014a0"
+    },
+    {
+      "address": "0xbcfce0",
+      "word": "0x39410108"
+    },
+    {
+      "address": "0xbcfce4",
+      "word": "0x52000108"
+    },
+    {
+      "address": "0xbcfce8",
+      "word": "0xb0802d6"
+    },
+    {
+      "address": "0xbcfd88",
+      "word": "0x93407ec2"
+    },
+    {
+      "address": "0xbcfd90",
+      "word": "0x97fdb2e5"
+    },
+    {
+      "address": "0xbd13c8",
+      "word": "0xf1000c1f"
+    },
+    {
+      "address": "0xbd13cc",
+      "word": "0x5400010b"
+    },
+    {
+      "address": "0xbd13e0",
+      "word": "0x97fd67ea"
+    },
+    {
+      "address": "0xbd13e4",
+      "word": "0xf100081f"
+    },
+    {
+      "address": "0xbd13e8",
+      "word": "0x5400034b"
+    },
+    {
+      "address": "0xbd1400",
+      "word": "0x97fd67e2"
+    },
+    {
+      "address": "0xbd140c",
+      "word": "0xd1000402"
+    },
+    {
+      "address": "0xbd1418",
+      "word": "0x97fdad43"
+    },
+    {
+      "address": "0xbd142c",
+      "word": "0x97fd67d7"
+    },
+    {
+      "address": "0xbd1430",
+      "word": "0xf100001f"
+    },
+    {
+      "address": "0xbd1434",
+      "word": "0x540000ec"
+    },
+    {
+      "address": "0xbd144c",
+      "word": "0x97fdad36"
+    }
+  ],
+  "limitations": [
+    "The countdown decrement is mapped to one call per processed xun; exact original-app phase and displayed suffix semantics have not been compared at runtime.",
+    "The challenge entry, dialog accept/cancel callbacks, and state-4 reset call are hash-pinned. Exact coroutine wall-clock timing, opponent/round generation, accepted-challenge outcome, and controlled runtime replay remain unresolved.",
+    "The static freeequip recount and complete-table local projection are mapped; original-app timing/parity relative to same-xun equipment mutations and save/reload remain unvalidated. Candidate generation parity, match schedule, result, prize transfer timing, and recruitment remain incomplete.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

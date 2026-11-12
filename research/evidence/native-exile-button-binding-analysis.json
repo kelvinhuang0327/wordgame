@@ -1,0 +1,270 @@
+{
+  "evidence_version": 1,
+  "finding": "STATIC_LISTENER_CHAIN_AND_HIDDEN_DETAIL_CONTROL_VERIFIED",
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unity_version": "2022.3.62f3"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+    "globalgamemanagers_assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "showinfo_closure_isil": "c922d9acf6af5efcde8a3715a56bfabb516d1cbf2cda340d5ee21255eb5b89ff",
+    "showask_closure_isil": "97e80d58361473083655be1412b138bc52241e1f68c617e136853ff98b1fdf53",
+    "root_fields": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "traditional_chinese_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "mainloop_coroutine_isil": "bf1a17efb60522b28a3dba104921d8acfc09473641523b04c10bb02188f177e9",
+    "event_system_isil": "5764ee32f3c2c0b7309e6372cdfd40f546a18c9d2d419a926299358d02c3862f",
+    "standalone_input_module_isil": "036d195d202c829896fabeaac0ea4f86176da533e7c438897461c230aaf59cdb"
+  },
+  "scene_button": {
+    "serialized_label": "逐出师门",
+    "traditional_chinese_localized_label": "逐出師門",
+    "label_game_object_path_id": 1211,
+    "label_component_path_id": 5935,
+    "label_component_class": "TextMeshProUGUI",
+    "label_hierarchy_path": "Canvas1/allc/info/rect/content/text0/bt/Text",
+    "button_game_object_path_id": 799,
+    "button_component_path_id": 6857,
+    "button_component_class": "Button",
+    "button_hierarchy_path": "Canvas1/allc/info/rect/content/text0/bt",
+    "serialized_active_self": false,
+    "serialized_persistent_call_count": 0,
+    "interpretation": "The scene button starts inactive and serializes no persistent listener. root.showinfo installs the runtime listener, then calls root.showinfo0; the hash-pinned showinfo0 path finds text0/bt and calls GameObject.SetActive(false) when the path resolves. Thus the normal detail refresh leaves the control hidden in the statically traced flow; live click behavior is not observed.",
+    "component_inventory": [
+      {
+        "game_object_path_id": 799,
+        "component_path_id": 6858,
+        "class": "Image",
+        "serialized_bytes": 136
+      },
+      {
+        "game_object_path_id": 799,
+        "component_path_id": 6857,
+        "class": "Button",
+        "serialized_bytes": 312
+      },
+      {
+        "game_object_path_id": 1211,
+        "component_path_id": 5935,
+        "class": "TextMeshProUGUI",
+        "serialized_bytes": 512
+      }
+    ]
+  },
+  "year_refresh_order": {
+    "status": "DERIVED_STATIC_CODE_AND_UNITY_2022_3_LIFECYCLE",
+    "scene_event_system": {
+      "game_object_path_id": 106,
+      "active_in_scene": true,
+      "components": [
+        {
+          "class": "EventSystem",
+          "namespace": "UnityEngine.EventSystems",
+          "assembly": "UnityEngine.UI",
+          "execution_order": -1000,
+          "enabled": true,
+          "component_path_id": 5356
+        },
+        {
+          "class": "StandaloneInputModule",
+          "namespace": "UnityEngine.EventSystems",
+          "assembly": "UnityEngine.UI",
+          "execution_order": 0,
+          "enabled": true,
+          "component_path_id": 6250
+        }
+      ]
+    },
+    "event_dispatch": {
+      "phase": "EventSystem.Update",
+      "active_module_dispatch_instruction_range": [
+        "0x0194D67C",
+        "0x0194D684"
+      ],
+      "virtual_method_slot": "0x248",
+      "input_module_method": "StandaloneInputModule.Process()",
+      "evidence_files": [
+        ".research-cache/cpp2il-isil/IsilDump/UnityEngine.UI/UnityEngine/EventSystems/EventSystem.txt",
+        ".research-cache/cpp2il-isil/IsilDump/UnityEngine.UI/UnityEngine/EventSystems/StandaloneInputModule.txt"
+      ],
+      "corroborating_source": "https://github.com/Unity-Technologies/uGUI/blob/main/com.unity.ugui/Runtime/UGUI/EventSystem/EventSystem.cs"
+    },
+    "mainloop_coroutine": {
+      "order": [
+        "root.mainloop0()",
+        "yield WaitForSeconds"
+      ],
+      "cache_refresh_chain": "root.mainloop0 -> root.showlrect0 -> root.redate",
+      "evidence_file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__mainloop_d__332.txt"
+    },
+    "derived_same_frame_result": "When the confirmation click is dispatched in EventSystem.Update on a frame where the mainloop coroutine's WaitForSeconds is due, root.exile reads the existing root.ints['year'] cache first; the coroutine resumes after all Update functions and then mainloop0/showlrect0/redate refreshes that cache.",
+    "engine_lifecycle_reference": "https://docs.unity3d.com/2022.3/Documentation/Manual/ExecutionOrder.html",
+    "interpretation_limit": "This is a lifecycle-based derivation from the shipped scene and hash-pinned native code, not a controlled live click; it identifies the pre-refresh cache rule but not a recorded original-app boundary click."
+  },
+  "runtime_listener_binding": {
+    "managed_owner": "root.showinfo(System.Int32 num, System.Int32 type = 0)",
+    "button_transform_find_path": {
+      "name": "text0/bt",
+      "reference_instructions": [
+        "0xb89284",
+        "0xb89288"
+      ],
+      "storage_address": "0x1e70858",
+      "encoded_usage": "0xa0006173",
+      "literal_index": 12473,
+      "value": "text0/bt"
+    },
+    "native_button_lookup_and_add_listener": {
+      "path_lookup_adrp_add": [
+        "0xb89284",
+        "0xb89288"
+      ],
+      "transform_find_call": "0x00B89294",
+      "button_onclick_listener_setup": [
+        "Button.get_onClick",
+        "UnityAction..ctor",
+        "UnityEvent.AddListener"
+      ],
+      "unity_action_constructor_call": "0x00B892F4",
+      "unity_event_add_listener_call": "0x00B89308",
+      "method_info_global_slot": "0x1e56930",
+      "method_info_usage_handle": "0x6000fb01",
+      "metadata_usage_kind": "MethodDef",
+      "metadata_method": {
+        "method_definition_index": 32128,
+        "method_token": "0x6000335",
+        "declaring_type": "<>c__DisplayClass157_0",
+        "method_name": "<showinfo>b__3"
+      },
+      "native_callback_entry": "0xbe9c3c",
+      "raw_arm64_call_targets": {
+        "0xb89294": "0x16f8f94",
+        "0xb892ac": "0xc211a4",
+        "0xb892c4": "0x16ff1b0",
+        "0xb892f4": "0x16ff29c",
+        "0xb89308": "0x16ff37c"
+      }
+    }
+  },
+  "runtime_visibility": {
+    "status": "HIDDEN_AFTER_DETAIL_REFRESH",
+    "button_path": {
+      "name": "text0/bt",
+      "reference_instructions": [
+        "0xb86530",
+        "0xb86534"
+      ],
+      "storage_address": "0x1e70858",
+      "encoded_usage": "0xa0006173",
+      "literal_index": 12473,
+      "value": "text0/bt"
+    },
+    "setter_method": "System.Void showinfo0(System.Int32 type = 0)",
+    "path_lookup_call": "0x00B86544",
+    "set_active_false_argument": "0x00B86558",
+    "set_active_call": "0x00B86560",
+    "listener_add_call_before_detail_refresh": "0x00B89308",
+    "detail_refresh_call": "0x00B8E6A4",
+    "raw_arm64_call_targets": {
+      "0xb86544": "0x16f8f94",
+      "0xb86550": "0x16e8b34",
+      "0xb86560": "0x16ecc84",
+      "0xb8e6a4": "0xb860b8"
+    },
+    "scope": "The false setter follows successful path/component resolution without a gameplay-state predicate; this proves the static refresh result, not a live interaction.",
+    "live_click_observation": "NOT_OBSERVED"
+  },
+  "confirmation_and_dispatch": {
+    "callback": "root+<>c__DisplayClass157_0.<showinfo>b__3()",
+    "localized_confirmation_key": "askexile",
+    "localized_confirmation_text": "確定要將此人逐出師門嗎？",
+    "confirmation_action_method_name": "exile",
+    "confirmation_sendmessage": "root.SendMessage(\"exile\", root.infonum)",
+    "selected_person_id_source": {
+      "field": "root.infonum",
+      "offset": "+0xE4",
+      "callback_instruction": "LDR W8, [X8 + 0xE4]",
+      "showask_yeselm_instruction": "MOV X3, X0"
+    },
+    "showask_call": "0xbe9d64",
+    "raw_arm64_showask_call_target": "0xb92b70",
+    "showask_confirmation_handler": {
+      "managed_callback": "root+<>c__DisplayClass389_0.<showask>b__0()",
+      "native_entry": "0xbf41f8",
+      "dispatch": "Component.SendMessage(receiver, yesfunc, yeselm)",
+      "captured_yesfunc_field": "<>c__DisplayClass389_0.yesfunc at +0x28",
+      "captured_yeselm_field": "<>c__DisplayClass389_0.yeselm at +0x20",
+      "raw_arm64_sendmessage_targets": {
+        "0xbf4258": "0x16e9e68",
+        "0xbf4270": "0x16e9f5c"
+      }
+    },
+    "root_exile_method": {
+      "signature": "root.exile(System.Int32 num)",
+      "native_entry": "0xb857f0"
+    },
+    "literal_evidence": {
+      "button_path": {
+        "name": "text0/bt",
+        "reference_instructions": [
+          "0xb89284",
+          "0xb89288"
+        ],
+        "storage_address": "0x1e70858",
+        "encoded_usage": "0xa0006173",
+        "literal_index": 12473,
+        "value": "text0/bt"
+      },
+      "exile_action": {
+        "name": "exile",
+        "reference_instructions": [
+          "0xbe9c78",
+          "0xbe9c7c"
+        ],
+        "storage_address": "0x1e6b9c8",
+        "encoded_usage": "0xa0004dcf",
+        "literal_index": 9959,
+        "value": "exile"
+      },
+      "confirmation_prompt_key": {
+        "name": "askexile",
+        "reference_instructions": [
+          "0xbe9c84",
+          "0xbe9c88"
+        ],
+        "storage_address": "0x1e68d78",
+        "encoded_usage": "0xa00042bb",
+        "literal_index": 8541,
+        "value": "askexile"
+      },
+      "sendmessage_action_name": {
+        "name": "exile",
+        "reference_instructions": [
+          "0xbe9d3c",
+          "0xbe9d40"
+        ],
+        "storage_address": "0x1e6b9c8",
+        "encoded_usage": "0xa0004dcf",
+        "literal_index": 9959,
+        "value": "exile"
+      }
+    }
+  },
+  "year_capture": {
+    "status": "DERIVED_PRE_REFRESH_CACHE_CAPTURE",
+    "value_source": "The current root.ints['year'] cache at the root.exile call; the UnityEvent confirmation callback runs in EventSystem.Update before the WaitForSeconds coroutine continuation that invokes mainloop0/showlrect0/redate.",
+    "reason": "Shipped EventSystem.Update dispatches its active StandaloneInputModule.Process; the shipped mainloop coroutine calls root.mainloop0 before yielding WaitForSeconds. Unity 2022.3 documents that a WaitForSeconds coroutine resumes after all Update functions for that frame. Therefore, when both phases coincide, the click captures the prior cache before that frame's refresh.",
+    "native_live_boundary_click": "NOT_OBSERVED"
+  },
+  "limitations": [
+    "This verifies the shipped scene and hash-pinned IL2CPP code path statically; a normal detail refresh hides the button after attaching its listener, but no original-app live click or state outside that refresh flow was observed.",
+    "The same-frame order is derived from shipped native code plus Unity 2022.3 lifecycle documentation; no controlled original-app boundary click was captured."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "method": {
+    "name": "equip.createquip(Int32 lv, Int32 maker, Int32 type0 = -1)",
+    "start_va": "0x00B76BF0",
+    "end_va": "0x00B77658",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "confidence": "static behavior derived from Cpp2IL ARM64 disassembly; not an original-app runtime observation"
+  },
+  "condition_array": {
+    "field": "cond.c1",
+    "type": "Int32[8]",
+    "field_offset": "0x18",
+    "constructor": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/cond.txt: .ctor @ 0x00B33C04–0x00B33D8C",
+    "initializer": {
+      "size_bytes": 32,
+      "decoded_values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "field_offset_in_private_implementation_details": "0x208",
+      "association_confidence": "derived from the constructor's eight-element InitializeArray path and the recovered 32-byte static initializer; no runtime observation"
+    }
+  },
+  "generation": {
+    "quality_roll_call_va": "0x00B773B4",
+    "quality_roll": "UnityEngine.Random.value",
+    "forge_level_saved_register": "W20",
+    "special_level_gate": "lv >= 4",
+    "special_conditions": [
+      {
+        "roll_range": "roll < 0.05",
+        "condition_index": 5,
+        "condition_value": 2,
+        "write_va": "0x00B773F0–0x00B77604"
+      },
+      {
+        "roll_range": "0.05 <= roll < 0.10",
+        "condition_index": 6,
+        "condition_value": 2,
+        "write_va": "0x00B77430–0x00B77604"
+      },
+      {
+        "roll_range": "0.10 <= roll < 0.15",
+        "condition_index": 7,
+        "condition_value": 2,
+        "write_va": "0x00B77470–0x00B77604"
+      }
+    ],
+    "ordinary_conditions": {
+      "one": "roll < 0.30; one selected c1 index becomes 2",
+      "two": "0.30 <= roll < 0.50; selected index and next become 2",
+      "three": "0.50 <= roll < 0.60; selected index and next two become 2",
+      "none": "roll >= 0.60; c1 remains at its initialized values",
+      "random_index": {
+        "api": "UnityEngine.Random.Range(Single, Single)",
+        "bounds": [
+          0,
+          4.99
+        ],
+        "call_sites": [
+          "0x00B774AC",
+          "0x00B77504",
+          "0x00B7758C"
+        ],
+        "conversion": "FCVTZS to Int32, truncating toward zero",
+        "wrap_rule": "after index 4, the following index is 0"
+      }
+    },
+    "prototype": {
+      "source": "src/game.mjs: generateNativeEquipmentConditionC1 and craftEquipment",
+      "behavior": "Generates and stores the eight-entry c1 array after the equipment effect draws.",
+      "rng_limitation": "The function accepts an injected RNG for deterministic tests, but JavaScript Math.random does not reproduce Unity's global RNG state or distribution."
+    }
+  },
+  "validation": {
+    "test": "test/game.test.mjs: native equipment condition generation follows level gates, quality buckets, and wrap rules",
+    "covered": [
+      "level-three ordinary path",
+      "level-four special indexes 5, 6, and 7",
+      "ordinary quality boundaries 0.15, 0.30, 0.50, and 0.60",
+      "index-four wrap to zero for two- and three-condition results",
+      "crafted item stores generated c1 values"
+    ]
+  },
+  "remaining_unknowns": [
+    "The scalar-selection and lgs composition helpers are implemented, but the seeded roster lacks verified native scalar linggen IDs and its flags remain unfilled.",
+    "person.cday write sites for effect IDs 9 and 10 are mapped; complete terminal gameplay outcomes remain unresolved.",
+    "Unity RNG sequence parity and controlled original-app crafting comparison remain unavailable."
+  ],
+  "disassembly_excerpt": {
+    "path": "research/evidence/native-equipment-condition-generation-disassembly.txt",
+    "source_root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "source_cond_sha256": "94d58250adf1510dbf28ee381f44bdd6323d6060e6348cba9f8606849fa6e260",
+    "excerpt_sha256": "3d8629bf5efa2432f1ad20be9e787dbd5735315d91fd501fb9abec13bddb64f5"
+  }
+}

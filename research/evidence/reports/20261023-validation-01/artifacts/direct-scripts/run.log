@@ -1,0 +1,27 @@
+RUN .venv/bin/python scripts/analyze_native_fightbar_layout.py
+PASS analyze_native_fightbar_layout
+RUN .venv/bin/python scripts/analyze_native_scene_startup_binding.py
+PASS analyze_native_scene_startup_binding
+RUN python3 scripts/decode_native_exile_family.py
+PASS decode_native_exile_family
+RUN python3 scripts/decode_native_exile_history.py
+PASS decode_native_exile_history
+RUN python3 scripts/decode_native_calendar.py
+PASS decode_native_calendar
+RUN python3 scripts/decode_native_retarspeed_literals.py
+PASS decode_native_retarspeed_literals
+RUN python3 scripts/decode_native_retarspeed_xrefs.py
+PASS decode_native_retarspeed_xrefs
+RUN python3 scripts/decode_native_time_initial_state.py
+PASS decode_native_time_initial_state
+RUN python3 scripts/decode_native_time_speed.py
+PASS decode_native_time_speed
+RUN .venv/bin/python scripts/extract_person_growth_evidence.py
+PASS extract_person_growth_evidence
+RUN python3 scripts/extract_static_game_data.py
+PASS extract_static_game_data
+RUN python3 scripts/scan_work_scalar_writes.py
+PASS scan_work_scalar_writes
+RUN node scripts/verify_native_book_names.mjs
+PASS verify_native_book_names
+{"executed":13,"passed":13,"failed":0}

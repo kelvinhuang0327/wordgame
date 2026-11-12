@@ -1,0 +1,81 @@
+建立門派 1.368 build 4 — 人物法器槽位（精選指令）
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Authority: Cpp2IL-generated ARM64 listing and generated IL2CPP field layout.
+Addresses are target-relative virtual addresses. This is a curated excerpt.
+
+Source listing hashes:
+  person.txt e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+  root.txt   04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+  person.cs  19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7
+  equip.cs   bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530
+
+1. person.setequip(type, id0) writes id0 into equip[type]
+
+Generated field layout:
+  person.equip: Int32[] at +0xC8
+  equip.type: Int32 at +0x2C
+
+0x00B3F4B0 LDR X8, [X0 + 0xC8]
+0x00B3F4C4 LDR W9, [X8 + 0x18]       ; array length
+0x00B3F4C8 CMP W9, W1                ; bounds-check type
+0x00B3F4CC B.LS 0xB3F4FC
+0x00B3F4D0 ADD X8, X8, W1, 0x2, SXTW ; array data + type * 4
+0x00B3F4D4 STR W2, [X8 + 0x20]       ; equip[type] = id0
+
+2. person.addequipeff visits five array indices
+
+0x00B3F5EC MOVZ X22, 0x0             ; slot index = 0
+0x00B3F610 B 0xB3F62C
+0x00B3F620 ADD X22, X22, 0x1         ; next slot
+0x00B3F624 CMP X22, 0x5
+0x00B3F628 B.EQ 0xB3F844             ; stop after indices 0–4
+0x00B3F62C LDR X8, [X19 + 0xC8]      ; person.equip
+0x00B3F634 LDR W9, [X8 + 0x18]       ; array length
+0x00B3F640 ADD X8, X8, X22, 0x2, LSL
+0x00B3F644 LDR W21, [X8 + 0x20]      ; equip[slot]
+0x00B3F648 ADDS W31, W21, 0x1
+0x00B3F64C B.EQ 0xB3F620             ; skip empty id -1
+... 
+0x00B3F6B4 LDRB W8, [X21 + 0x40]    ; equip.mar
+0x00B3F6B8 TBNZ X8, 0x0, 0xB3F620   ; damaged equipment contributes no effects here
+...
+0x00B3F778 LDR X8, [X19 + 0x100]    ; person._effect1
+...
+0x00B3F7A0 LDR V0, [X8, X27, LSL #2]
+0x00B3F7A4 LDR V1, [X10, X27, LSL #2]
+0x00B3F7A8 FMUL S1, S8, S1
+0x00B3F7AC FADD S0, S0, S1
+0x00B3F7B0 STR S0, [X8, X27, LSL #2]
+
+The full factor loop at 0x00B3F6C4–0x00B3F748 counts true person.lgs[i]
+entries in W8 and, among those active flags, counts equipped myobj.cond.c1[i]
+entries equal to 2 in W9. If W9 is nonzero, it uses float32(W9 / W8); if W9
+is zero (including when no linggen flag is active), the initialized factor 1
+is retained. For each index
+from 8 through dns.effectlength - 1, person._effect1[i] is updated with
+float32(person._effect1[i] + float32(myobj.effect[i] * factor)). The native
+array shapes are person.lgs: Boolean[8], myobj.effect: Single[11], and
+cond.c1: Int32[8].
+
+The prototype implements that factor when both native arrays are present.
+Records without native person linggen flags retain the previous unscaled
+estimate and are marked incomplete. Crafted gear now carries the reconstructed
+eight-entry c1 array; its generation thresholds and wrap rules are documented
+in native-equipment-condition-generation-disassembly.txt. Helpers also model root.creatperson's weighted scalar selection and post-selection
+lgs composition. The weights [39,20,20,7,7,3,3,1] are directly linked to
+root.percent through the constructor FieldInfo → FieldRef → FieldDef → FieldRVA
+path, recorded in native-linggen-percent-initializer-analysis.json. Verified scalar
+values for seeded records remain unresolved. Unity RNG parity and
+person.cday writes effect 9 to _lvupdrate and effect 10 to `_work[2]`; the effect-10 multiplier is implemented and native chooser/preview/target-speed reads are mapped, while full exploration progression and rewards remain unresolved.
+
+3. Native five-slot shape corroborated by expulsion cleanup
+
+person.leavec0 reads the same person.equip array at +0xC8 and visits five
+entries at array-data byte offsets +0x20 through +0x30, stepping four bytes.
+Each valid equip receives owner sentinel -2. See
+native-exile-cleanup-disassembly.txt for the exact setter call sites.
+
+Interpretation boundary: indices 0–4 align with the five localized category
+rows equip0–equip4 and the five recovered equipment-generation groups. The
+prototype uses that order as category slots; the original serialized Button
+binding and a controlled runtime equip/unequip comparison remain unverified.

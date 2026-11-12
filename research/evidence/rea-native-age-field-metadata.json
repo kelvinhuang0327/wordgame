@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T21:36:24+08:00",
+  "status": "PASS_REA_METADATA_FIELD_IDENTITY_AND_OWNER",
+  "authority": "shipped-artifact",
+  "confidence": "derived",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "bundle": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "metadata_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_version": 31
+  },
+  "rea": {
+    "operation": "inspect_il2cpp_metadata followed by inspect_analysis_view",
+    "metadata_summary_evidence_id": "ev_2e4b68126b29cf187804bc128ad19dcc7e5c10c13f891dba02200921a50bb811",
+    "retained_metadata_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "person_type_view_evidence_id": "ev_ca19d520789b67bb719854333b357860755b229ff4d9b0c46bf6c70efa94ccbb",
+    "field_view_evidence_id": "ev_8204f5991a470b9a67db87f43ed08b9f7f4b031d40c33080ba12e448ebd3efe6",
+    "person_type": {
+      "name": "person",
+      "namespace": "",
+      "index": 4158
+    },
+    "fields": [
+      {
+        "name": "onchange",
+        "declaring_type": 4158,
+        "metadata_index": 18952
+      },
+      {
+        "name": "_fly",
+        "declaring_type": 4158,
+        "metadata_index": 18965
+      },
+      {
+        "name": "nomoney",
+        "declaring_type": 4158,
+        "metadata_index": 18966
+      },
+      {
+        "name": "_onstar",
+        "declaring_type": 4158,
+        "metadata_index": 18967
+      },
+      {
+        "name": "_age",
+        "declaring_type": 4158,
+        "metadata_index": 18968
+      },
+      {
+        "name": "_agedrug",
+        "declaring_type": 4158,
+        "metadata_index": 18969
+      },
+      {
+        "name": "_agecount",
+        "declaring_type": 4158,
+        "metadata_index": 18970
+      },
+      {
+        "name": "ispet",
+        "declaring_type": 4158,
+        "metadata_index": 18971
+      },
+      {
+        "name": "born",
+        "declaring_type": 4158,
+        "metadata_index": 19004
+      },
+      {
+        "name": "dojob1",
+        "declaring_type": 4158,
+        "metadata_index": 19005
+      },
+      {
+        "name": "_leave",
+        "declaring_type": 4158,
+        "metadata_index": 19006
+      },
+      {
+        "name": "onevent",
+        "declaring_type": 4158,
+        "metadata_index": 19008
+      },
+      {
+        "name": "_guest",
+        "declaring_type": 4158,
+        "metadata_index": 19012
+      },
+      {
+        "name": "_eventtime",
+        "declaring_type": 4158,
+        "metadata_index": 19013
+      },
+      {
+        "name": "eventnum",
+        "declaring_type": 4158,
+        "metadata_index": 19014
+      }
+    ],
+    "coverage": "Two exact-name metadata queries exhausted all 15 selected field rows under declaring type person; metadata proves names/owner only.",
+    "additional_field_view_evidence_id": "ev_99856b8e4ca77cb8370eef129cbac55098ba67699d3f5ebb312b153d837855bd"
+  },
+  "corroboration": {
+    "field_types_and_offsets_source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+    "field_types_and_offsets_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "native_adday_behavior": "research/evidence/native-daily-recovery-disassembly.txt",
+    "native_adday_behavior_scope": "Static ARM64 path shows agecount decremented once per adday; a nonpositive remaining count resets to 36 and increments age.",
+    "field_types_and_offsets_source_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "event_state_behavior": "research/evidence/native-legacy-creation-analysis.json confirms guest event timer/event number scheduling and expiry routes; source file contains exact supported event handler evidence."
+  },
+  "limitations": [
+    "REA metadata proves exact field names and declared owner, not field types or native offsets; those are corroborated by the hash-pinned same-build Cpp2IL field layout.",
+    "Static metadata and disassembly do not provide controlled original-app runtime parity."
+  ]
+}

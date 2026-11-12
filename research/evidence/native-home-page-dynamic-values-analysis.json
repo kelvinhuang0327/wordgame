@@ -1,0 +1,238 @@
+{
+  "status": "PASS_DYNAMIC_HELP_FIELDS_AND_VALUES_RESOLVED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "method": {
+    "name": "root.showcrect1title",
+    "entry": "0xb67dfc",
+    "end_exclusive": "0xb68b48",
+    "isil_body_sha256": "d19dae61eddd48119733914d53ab6efaec9539346ffe631f8e4bdc36466741d5",
+    "unityframework_file_offset": "0xb67dfc",
+    "native_body_byte_length": 3404,
+    "native_body_sha256": "9228a04a0930386817a1359762fb1411db954d27479dd44c68f04e6acbb2cc3b",
+    "raw_disassembler": "xcrun llvm-objdump --arch=arm64",
+    "instruction_window_complete": true,
+    "control_flow_anchors": {
+      "0xb68044": "ldr w8, [x19, #0x1f0]",
+      "0xb68100": "cbz w8, 0xb684a4",
+      "0xb68104": "cmp w8, #0x2",
+      "0xb6827c": "cmp w8, #0x5",
+      "0xb68284": "cmp w8, #0x6"
+    },
+    "page_branch_blocks": {
+      "0": [
+        "0xb684a4",
+        "0xb68764"
+      ],
+      "2": [
+        "0xb6810c",
+        "0xb6827c"
+      ],
+      "5": [
+        "0xb68764",
+        "0xb68958"
+      ],
+      "6": [
+        "0xb6828c",
+        "0xb68440"
+      ]
+    },
+    "static_field_access_anchors": {
+      "0xb67ff4": "adrp x24, 0x1e3a000",
+      "0xb67ff8": "add x24, x24, #0xcb0",
+      "0xb6800c": "ldr x0, [x24]",
+      "0xb68010": "ldr w8, [x0, #0xe0]",
+      "0xb68014": "cbnz w8, 0xb6801c",
+      "0xb68028": "ldr x8, [x24]",
+      "0xb6802c": "ldr x8, [x8, #0xb8]"
+    }
+  },
+  "dynamic_sites": [
+    {
+      "page_index": 0,
+      "fragment_index": 0,
+      "address": "0xb6851c",
+      "offset": 684,
+      "conversion": "single",
+      "candidate_field": "work3_grass",
+      "read_offset": "0x2AC",
+      "raw_mnemonic": "add x0, x8, #0x2ac",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.02,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 0,
+      "fragment_index": 1,
+      "address": "0xb68604",
+      "offset": 688,
+      "conversion": "single",
+      "candidate_field": "work4_rock",
+      "read_offset": "0x2B0",
+      "raw_mnemonic": "add x0, x8, #0x2b0",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.02,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 0,
+      "fragment_index": 2,
+      "address": "0xb686e4",
+      "offset": 672,
+      "conversion": "int32",
+      "candidate_field": "houselvup",
+      "read_offset": "0x2A0",
+      "raw_mnemonic": "add x0, x8, #0x2a0",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf5955c",
+      "candidate_field_type": "int",
+      "candidate_native_value": 30,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 2,
+      "fragment_index": 0,
+      "address": "0xb68184",
+      "offset": 676,
+      "conversion": "single",
+      "candidate_field": "work2_money",
+      "read_offset": "0x2A4",
+      "raw_mnemonic": "add x0, x8, #0x2a4",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.02,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 2,
+      "fragment_index": 1,
+      "address": "0xb681fc",
+      "offset": 680,
+      "conversion": "single",
+      "candidate_field": "work2_people",
+      "read_offset": "0x2A8",
+      "raw_mnemonic": "add x0, x8, #0x2a8",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.02,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 5,
+      "fragment_index": 0,
+      "address": "0xb687dc",
+      "offset": 696,
+      "conversion": "single",
+      "candidate_field": "work5_grass",
+      "read_offset": "0x2B8",
+      "raw_mnemonic": "add x0, x8, #0x2b8",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.04,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 5,
+      "fragment_index": 1,
+      "address": "0xb68898",
+      "offset": 692,
+      "conversion": "single",
+      "candidate_field": "work5_drug",
+      "read_offset": "0x2B4",
+      "raw_mnemonic": "add x0, x8, #0x2b4",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.01,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 6,
+      "fragment_index": 0,
+      "address": "0xb68304",
+      "offset": 704,
+      "conversion": "single",
+      "candidate_field": "work6_rock",
+      "read_offset": "0x2C0",
+      "raw_mnemonic": "add x0, x8, #0x2c0",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.04,
+      "field_match_confidence": "resolved-dns-static-field"
+    },
+    {
+      "page_index": 6,
+      "fragment_index": 1,
+      "address": "0xb683c0",
+      "offset": 700,
+      "conversion": "single",
+      "candidate_field": "work6_money",
+      "read_offset": "0x2BC",
+      "raw_mnemonic": "add x0, x8, #0x2bc",
+      "base_loads": [
+        "ldr x8, [x24]",
+        "ldr x8, [x8, #0xb8]"
+      ],
+      "conversion_call_target": "0xf72624",
+      "candidate_field_type": "float",
+      "candidate_native_value": 0.16,
+      "field_match_confidence": "resolved-dns-static-field"
+    }
+  ],
+  "base_resolution": {
+    "status": "RESOLVED_DNS_STATIC_FIELDS",
+    "native_access_path": "X24 type-info slot -> Il2CppClass -> static_fields at +0xB8 -> field offset -> numeric ToString",
+    "type_info_evidence": "The native method reads the class pointer through X24, checks its +0xE0 initialization state, then reloads the same type-info slot and follows +0xB8 before every dynamic field read.",
+    "candidate_field_offsets": "All nine read offsets match dns.houselvup and dns.work2/work3/work4/work5/work6 declarations and types. The contiguous static field layout also includes dns.normalizedPosition1 at 0x148/0x14C, read through the same +0xB8 static-field block earlier in this method.",
+    "initializer_evidence": "The shipped dns..cctor instruction window initializes houselvup to 30 at 0x2A0 and initializes the adjacent rate fields at 0x2A4–0x2C0. The eight float values are independently recorded in the hash-pinned dns initializer analysis.",
+    "replica_action": "Render all nine verified numeric inserts from the pinned dns static-field values."
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "work_field_layout": "fcff908c006df0d1db27244d277715e08d26ed26c61597d2cd023d90eb10f695",
+    "work_constants_report": "3ccb66d58d7682a1604f9261c98bcbc0d138be7da6647e21175968996dd86b57",
+    "work_count_controls_report": "acf0f9b5d4e2b6af6a5df11ca79a683ae8e4756da4d755bf6c05f83aad9b77cc"
+  },
+  "limitations": [
+    "The native values and field identities are derived from the shipped ARM64 binary and generated dns layout; no controlled original-app runtime capture was available.",
+    "The prototype renders the confirmed numeric values with JavaScript decimal formatting; culture-specific differences in the original Single.ToString output were not runtime-compared."
+  ]
+}

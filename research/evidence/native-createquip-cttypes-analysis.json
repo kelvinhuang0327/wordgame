@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_CTTYPES_INITIALIZER_AND_ACCESS_MAP",
+  "scope": "root.cttypes initialization, category indexing, numeric values, native field reads/writes, and mutability evidence; excludes indirect RNG call graph.",
+  "binary": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "field": {
+    "owner": "root",
+    "name": "cttypes",
+    "declared_type": "Single[]",
+    "native_field_offset": "0x170",
+    "constructor": "root..ctor"
+  },
+  "initialization": {
+    "status": "confirmed",
+    "array_length": 5,
+    "allocation": {
+      "address": "0x00BE157C",
+      "raw_word": "0x528000A1",
+      "llvm": "mov w1, #0x5 ; =5"
+    },
+    "initialize_array_call": {
+      "address": "0x00BE1598",
+      "target": "0x00E86EB0",
+      "raw_word": "0x940A9646",
+      "semantics": "RuntimeHelpers.InitializeArray"
+    },
+    "field_info_source": {
+      "adrp": {
+        "address": "0x00BE1588",
+        "raw_word": "0xD00093A8",
+        "llvm_target": "0x01E57000"
+      },
+      "add": {
+        "address": "0x00BE158C",
+        "raw_word": "0x9102E108",
+        "result_va": "0x01E570B8"
+      },
+      "load": {
+        "address": "0x00BE1590",
+        "raw_word": "0xF9400101",
+        "encoded_usage": "0x8000003f"
+      },
+      "metadata_resolution": {
+        "usage_kind": "FieldInfo",
+        "field_ref_index": 31,
+        "declaring_type": "<PrivateImplementationDetails>",
+        "field_token": "0x400038e",
+        "static_blob_field_name": "2DCDEC8B60BCEB073FD96B61765EE4AFE137D6FA923CEB08CAE6465D8C213423",
+        "length_bytes": 20,
+        "metadata_offset": "0x38f918",
+        "sha256": "2dcdec8b60bceb073fd96b61765ee4afe137d6fa923ceb08cae6465d8c213423",
+        "blob_hex": "295c7f40295c7f40295c7f40295c7f4014aebf40",
+        "field_name_matches_blob_sha256": true
+      },
+      "values_float32": [
+        3.990000009536743,
+        3.990000009536743,
+        3.990000009536743,
+        3.990000009536743,
+        5.989999771118164
+      ]
+    },
+    "store": {
+      "address": "0x00BE159C",
+      "raw_word": "0xF900BA74",
+      "llvm": "str x20, [x19, #0x170]",
+      "target_field_offset": "0x170"
+    },
+    "Cpp2IL_and_raw_mapping": "Cpp2IL maps the store to root+0x170 and InitializeArray; raw ADRP/ADD resolves the FieldInfo slot, which the pinned metadata FieldRef/FieldRVA tables resolve to the SHA-named 20-byte float blob."
+  },
+  "category_index_mapping": {
+    "category_draw": {
+      "address": "0x00B76D0C",
+      "range": [
+        "0.0f",
+        "4.99f"
+      ],
+      "upper_float_bits": "0x409FAE14",
+      "conversion": "FCVTZS, signed truncation toward zero",
+      "raw_target": "0x16E6724",
+      "verification": "UnityFramework BL word decoded directly to 0x016E6724; MOVZ/MOVK raw words at 0x00B76CF8/0x00B76CFC encode 0x409FAE14; FCVTZS at 0x00B76D10 verified against LLVM and raw word.",
+      "category_indices_on_normal_finite_path": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "cttypes_access": {
+      "field_load_address": "0x00B76DB0",
+      "length_load_address": "0x00B76DB8",
+      "unsigned_bounds_check_address": "0x00B76DBC",
+      "element_address": "array + 0x20 + 4*category",
+      "element_load_address": "0x00B76DD0",
+      "range_call_address": "0x00B76DDC",
+      "range_lower_bound": "0.0f",
+      "raw_range_target": "0x16E6724",
+      "conversion_address": "0x00B76DE0"
+    },
+    "confirmed_index_values": [
+      {
+        "index": 0,
+        "value_float32": 3.990000009536743,
+        "subtype_integer_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 1,
+        "value_float32": 3.990000009536743,
+        "subtype_integer_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 2,
+        "value_float32": 3.990000009536743,
+        "subtype_integer_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 3,
+        "value_float32": 3.990000009536743,
+        "subtype_integer_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 4,
+        "value_float32": 5.989999771118164,
+        "subtype_integer_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "interpretation": "The five constructor entries map to category indices 0..4. Float Range results are truncated to Int32; values 3.99 produce subtype integers 0..3 and 5.99 produces 0..5."
+  },
+  "native_field_accesses": {
+    "method_scope": "All methods in the pinned generated root.txt class dump; stack-relative frame accesses excluded.",
+    "expected_count": 2,
+    "confirmed_count": 2,
+    "reads_and_writes": [
+      {
+        "kind": "write",
+        "method": "System.Void .ctor()",
+        "address": "0x00BE159C",
+        "raw_word": "0xF900BA74",
+        "operation": "stores the initialized array reference in root+0x170"
+      },
+      {
+        "kind": "read",
+        "method": "equip createquip(System.Int32 lv, System.Int32 maker, System.Int32 type0 = -1)",
+        "address": "0x00B76DB0",
+        "raw_word": "0xF940BA68",
+        "operation": "loads the array reference; element read follows at 0x00B76DD0"
+      }
+    ],
+    "no_other_root_owner_field_accesses_found": true
+  },
+  "mutability": {
+    "constructor_value_source": "FieldRVA blob initialized in root..ctor; each new root instance receives the same five float32 values.",
+    "native_runtime_writes": "No subsequent root.cttypes field writes were found in the complete pinned root owner dump; createquip only reads it.",
+    "load_time_override": {
+      "status": "unconfirmed",
+      "evidence": "The pinned root.cs declaration is private and shows no SerializeField attribute; scene MonoBehaviour type-tree decoding is unavailable in the pinned scene report.",
+      "inference": "Unity default serialization would not serialize an unannotated private field, but the stripped metadata and unavailable root type tree prevent treating the absence of load-time replacement as proven."
+    },
+    "external_reflection_or_memory_mutation": "outside static native/code evidence"
+  },
+  "counts": {
+    "expected_categories": 5,
+    "confirmed_index_values": 5,
+    "unconfirmed_index_values": 0,
+    "expected_field_accesses": 2,
+    "confirmed_field_accesses": 2,
+    "unconfirmed_field_accesses": 0
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "bytes": 34051040
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "bytes": 6504164
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "bytes": 8022612
+      },
+      "root.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+        "bytes": 84614
+      },
+      "native-scene-startup-binding-analysis.json": {
+        "path": "research/evidence/native-scene-startup-binding-analysis.json",
+        "sha256": "f556502f61d1e2166732bd6a6c659c47fe03c60a742fe296cab0c1c39f10d921",
+        "bytes": 2354
+      }
+    },
+    "cpp2il_instruction_anchors": {
+      "0x00BE1578": "LDR X0, [X27]",
+      "0x00BE157C": "MOVZ W1, 0x5",
+      "0x00BE1580": "BL 0xA549C4",
+      "0x00BE1588": "ADRP X8, 0x1E57000",
+      "0x00BE158C": "ADD X8, X8, 0xB8",
+      "0x00BE1590": "LDR X1, [X8]",
+      "0x00BE1598": "BL 0xE86EB0",
+      "0x00BE159C": "STR X20, [X19 + 0x170]",
+      "0x00B76CF8": "MOVZ W8, 0xAE14",
+      "0x00B76CFC": "MOVK W8, 0x409F0000",
+      "0x00B76D0C": "BL 0x16E6724",
+      "0x00B76D10": "FCVTZS W8, S0",
+      "0x00B76D2C": "CSEL W28, W8, W22, EQ",
+      "0x00B76DB0": "LDR X8, [X19 + 0x170]",
+      "0x00B76DB8": "LDR W9, [X8 + 0x18]",
+      "0x00B76DBC": "CMP W28, W9",
+      "0x00B76DCC": "ADD X8, X8, X20, 0x2, LSL",
+      "0x00B76DD0": "LDR S1, [X8 + 0x20]",
+      "0x00B76DDC": "BL 0x16E6724",
+      "0x00B76DE0": "FCVTZS W8, S0"
+    },
+    "llvm_independent_disassembly": [
+      {
+        "address": "0x00B76CF8",
+        "word": "0x5295C288",
+        "llvm": "mov w8, #0xae14 ; =44564"
+      },
+      {
+        "address": "0x00B76CFC",
+        "word": "0x72A813E8",
+        "llvm": "movk w8, #0x409f, lsl #16"
+      },
+      {
+        "address": "0x00B76D00",
+        "word": "0x1E270101",
+        "llvm": "fmov s1, w8"
+      },
+      {
+        "address": "0x00B76D04",
+        "word": "0x1E2703E0",
+        "llvm": "fmov s0, wzr"
+      },
+      {
+        "address": "0x00B76D08",
+        "word": "0xD2800000",
+        "llvm": "mov x0, #0x0 ; =0"
+      },
+      {
+        "address": "0x00B76D0C",
+        "word": "0x942DBE86",
+        "llvm": "bl 0x16e6724 <il2cpp+0xc15b20>"
+      },
+      {
+        "address": "0x00B76D10",
+        "word": "0x1E380008",
+        "llvm": "fcvtzs w8, s0"
+      },
+      {
+        "address": "0x00B76D14",
+        "word": "0x52AFF009",
+        "llvm": "mov w9, #0x7f800000 ; =2139095040"
+      },
+      {
+        "address": "0x00B76D18",
+        "word": "0x1E270121",
+        "llvm": "fmov s1, w9"
+      },
+      {
+        "address": "0x00B76D1C",
+        "word": "0x1E212000",
+        "llvm": "fcmp s0, s1"
+      },
+      {
+        "address": "0x00B76D20",
+        "word": "0x52B00009",
+        "llvm": "mov w9, #-0x80000000 ; =-2147483648"
+      },
+      {
+        "address": "0x00B76D24",
+        "word": "0x1A880128",
+        "llvm": "csel w8, w9, w8, eq"
+      },
+      {
+        "address": "0x00B76D28",
+        "word": "0x310006DF",
+        "llvm": "cmn w22, #0x1"
+      },
+      {
+        "address": "0x00B76D2C",
+        "word": "0x1A96011C",
+        "llvm": "csel w28, w8, w22, eq"
+      },
+      {
+        "address": "0x00B76DB0",
+        "word": "0xF940BA68",
+        "llvm": "ldr x8, [x19, #0x170]"
+      },
+      {
+        "address": "0x00B76DB4",
+        "word": "0xB40044A8",
+        "llvm": "cbz x8, 0xb77648 <il2cpp+0xa6a44>"
+      },
+      {
+        "address": "0x00B76DB8",
+        "word": "0xB9401909",
+        "llvm": "ldr w9, [x8, #0x18]"
+      },
+      {
+        "address": "0x00B76DBC",
+        "word": "0x6B09039F",
+        "llvm": "cmp w28, w9"
+      },
+      {
+        "address": "0x00B76DC0",
+        "word": "0xF0009639",
+        "llvm": "adrp x25, 0x1e3d000 <_UnityPLCrashReportHostArchitecture+0x4211c>"
+      },
+      {
+        "address": "0x00B76DC4",
+        "word": "0x9104A339",
+        "llvm": "add x25, x25, #0x128"
+      },
+      {
+        "address": "0x00B76DC8",
+        "word": "0x54004422",
+        "llvm": "b.hs 0xb7764c <il2cpp+0xa6a48>"
+      },
+      {
+        "address": "0x00B76DCC",
+        "word": "0x8B140908",
+        "llvm": "add x8, x8, x20, lsl #2"
+      },
+      {
+        "address": "0x00B76DD0",
+        "word": "0xBD402101",
+        "llvm": "ldr s1, [x8, #0x20]"
+      },
+      {
+        "address": "0x00B76DD4",
+        "word": "0x1E2703E0",
+        "llvm": "fmov s0, wzr"
+      },
+      {
+        "address": "0x00B76DD8",
+        "word": "0xD2800000",
+        "llvm": "mov x0, #0x0 ; =0"
+      },
+      {
+        "address": "0x00B76DDC",
+        "word": "0x942DBE52",
+        "llvm": "bl 0x16e6724 <il2cpp+0xc15b20>"
+      },
+      {
+        "address": "0x00B76DE0",
+        "word": "0x1E380008",
+        "llvm": "fcvtzs w8, s0"
+      },
+      {
+        "address": "0x00BE1578",
+        "word": "0xF9400360",
+        "llvm": "ldr x0, [x27]"
+      },
+      {
+        "address": "0x00BE157C",
+        "word": "0x528000A1",
+        "llvm": "mov w1, #0x5 ; =5"
+      },
+      {
+        "address": "0x00BE1580",
+        "word": "0x97F9CD11",
+        "llvm": "bl 0xa549c4 <_mono_class_get_checked+0x11e4>"
+      },
+      {
+        "address": "0x00BE1584",
+        "word": "0xAA0003F4",
+        "llvm": "mov x20, x0"
+      },
+      {
+        "address": "0x00BE1588",
+        "word": "0xD00093A8",
+        "llvm": "adrp x8, 0x1e57000 <_UnityPLCrashReportHostArchitecture+0x5c11c>"
+      },
+      {
+        "address": "0x00BE158C",
+        "word": "0x9102E108",
+        "llvm": "add x8, x8, #0xb8"
+      },
+      {
+        "address": "0x00BE1590",
+        "word": "0xF9400101",
+        "llvm": "ldr x1, [x8]"
+      },
+      {
+        "address": "0x00BE1594",
+        "word": "0xD2800002",
+        "llvm": "mov x2, #0x0 ; =0"
+      },
+      {
+        "address": "0x00BE1598",
+        "word": "0x940A9646",
+        "llvm": "bl 0xe86eb0 <il2cpp+0x3b62ac>"
+      },
+      {
+        "address": "0x00BE159C",
+        "word": "0xF900BA74",
+        "llvm": "str x20, [x19, #0x170]"
+      }
+    ],
+    "raw_instruction_words": {
+      "0x00B76CF8": "0x5295C288",
+      "0x00B76CFC": "0x72A813E8",
+      "0x00B76D00": "0x1E270101",
+      "0x00B76D04": "0x1E2703E0",
+      "0x00B76D08": "0xD2800000",
+      "0x00B76D0C": "0x942DBE86",
+      "0x00B76D10": "0x1E380008",
+      "0x00B76D14": "0x52AFF009",
+      "0x00B76D18": "0x1E270121",
+      "0x00B76D1C": "0x1E212000",
+      "0x00B76D20": "0x52B00009",
+      "0x00B76D24": "0x1A880128",
+      "0x00B76D28": "0x310006DF",
+      "0x00B76D2C": "0x1A96011C",
+      "0x00B76DB0": "0xF940BA68",
+      "0x00B76DB4": "0xB40044A8",
+      "0x00B76DB8": "0xB9401909",
+      "0x00B76DBC": "0x6B09039F",
+      "0x00B76DC0": "0xF0009639",
+      "0x00B76DC4": "0x9104A339",
+      "0x00B76DC8": "0x54004422",
+      "0x00B76DCC": "0x8B140908",
+      "0x00B76DD0": "0xBD402101",
+      "0x00B76DD4": "0x1E2703E0",
+      "0x00B76DD8": "0xD2800000",
+      "0x00B76DDC": "0x942DBE52",
+      "0x00B76DE0": "0x1E380008",
+      "0x00BE1578": "0xF9400360",
+      "0x00BE157C": "0x528000A1",
+      "0x00BE1580": "0x97F9CD11",
+      "0x00BE1584": "0xAA0003F4",
+      "0x00BE1588": "0xD00093A8",
+      "0x00BE158C": "0x9102E108",
+      "0x00BE1590": "0xF9400101",
+      "0x00BE1594": "0xD2800002",
+      "0x00BE1598": "0x940A9646",
+      "0x00BE159C": "0xF900BA74"
+    },
+    "index_to_field_address": "root.cttypes + 0x20 + 4*index"
+  },
+  "limitations": [
+    "Static evidence only; original app was not launched and no user saves were read.",
+    "Unity load-time replacement of cttypes remains unconfirmed because this build’s root MonoBehaviour type tree could not be decoded; runtime values beyond the constructor state are therefore conditional on no such replacement.",
+    "The analysis does not trace indirect RNG calls or their call graph."
+  ]
+}

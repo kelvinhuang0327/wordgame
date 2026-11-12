@@ -1,0 +1,83 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT59_NATIVE_YEAR_CACHE_ORDER",
+  "checked_at": "2026-10-26T04:12:15+00:00",
+  "target": {
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "event59_writer": {
+    "method": "person.addday()",
+    "entry_va": "0x00B0CDA8",
+    "history_write_call_va": "0x00B0F7A0",
+    "history_write_target_va": "0x00B452A4",
+    "personal_input": "[year, 59, actor.fami, actor.id, selectedFriend.id, displayAmount, displayFlag]",
+    "time_of_year_read": "person.addhistory reads root.ints['year'] at the writer call"
+  },
+  "verified_call_order": [
+    {
+      "name": "mainloop0_to_ctoday",
+      "call_site_va": "0xbcd284",
+      "target_va": "0xbcd9cc"
+    },
+    {
+      "name": "mainloop0_to_showlrect0",
+      "call_site_va": "0xbcd28c",
+      "target_va": "0xb64d08"
+    },
+    {
+      "name": "showlrect0_to_redate",
+      "call_site_va": "0xb65404",
+      "target_va": "0xb65f6c"
+    },
+    {
+      "name": "mainloop0_to_root_addday",
+      "call_site_va": "0xbcd444",
+      "target_va": "0xbd0954"
+    },
+    {
+      "name": "mainloop0_to_dayevent",
+      "call_site_va": "0xbcd44c",
+      "target_va": "0xb93298"
+    },
+    {
+      "name": "ctoday_person_addday_live",
+      "call_site_va": "0xbcebd0",
+      "target_va": "0xb0cda8"
+    },
+    {
+      "name": "ctoday_person_addday_other",
+      "call_site_va": "0xbcee24",
+      "target_va": "0xb0cda8"
+    },
+    {
+      "name": "person_addday_event59_to_addhistory",
+      "call_site_va": "0xb0f7a0",
+      "target_va": "0xb452a4"
+    }
+  ],
+  "timing": {
+    "order": [
+      "mainloop0 calls ctoday",
+      "ctoday calls person.addday, including the event-59 writer path",
+      "ctoday returns; mainloop0 calls showlrect0",
+      "showlrect0 calls root.redate and refreshes ints['year']",
+      "mainloop0 later calls root.addday and advances ints['time']"
+    ],
+    "event59_year_source": "The year in the event-59 personal record is the cached root.ints['year'] value left by the preceding redate refresh, before this xun's redate.",
+    "year_boundary_implication": "At time 360 with cached year 10, an event-59 record written during ctoday uses year 10; the later redate refreshes the cache to year 11."
+  },
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "event59_report": "209b2498365a93fb3570b7be1d4adeeda9dd308c77a1760cb6bdab0a799fb364",
+    "year_report": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+    "time_loop_report": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925"
+  },
+  "limitations": [
+    "This proves the year-cache read order and value source, not the event-59 probability or Unity RNG stream/call-order parity.",
+    "The exact display date label is not serialized in person.history; local event-date labels remain separate from the verified native formatter year.",
+    "Controlled original-app event replay and rendered-text comparison remain unrun."
+  ]
+}

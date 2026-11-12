@@ -1,0 +1,13 @@
+
+> sect-recreation-research@0.1.0 analyze:native-person-history-formatter
+> python3 scripts/analyze_native_person_history_formatter.py
+
+PASS: showinfohis passes person.history entries to infohistory.re; list[1] dispatches events 2–142
+PASS: event 2 dispatch, one-element output and four-string death phrase assembly match ARM64 bytes and pinned Cpp2IL
+PASS: candidate branch targets and array-length arguments match ARM64 bytes for events 2, 7, 17, 18, 47, 48, 49, 68, 93, 97, 105, 106 and 125
+PASS: exact event text keys match metadata handles and the pinned TextAsset for events 2, 7, 17, 18, 47, 48, 49, 68, 93, 97, 105, 106 and 125
+PASS: relationship events 47/48/49/68 assemble native relation/name/tail segments with pinned array stores and length gates
+PASS: heir event 7 and deceased events 17/18 assemble native legacy-inheritance segments with verified name/legacy token resolvers
+PASS: event-125 relation/name tokens and three ordered output segments match hash-pinned ARM64 and resolver evidence
+PASS: event 12 native personal formatter resolves event0/event1/w1re and emits the optional book{ID} token
+PASS: showtextwithbt resolves name{ID}, book{ID}, and legacy{ID}; events 7, 17, 18 and 125 ordered segments are recovered; persons_log binding and other event assemblies remain unresolved

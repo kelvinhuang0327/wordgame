@@ -1,0 +1,801 @@
+{
+  "status": "PASS_HASH_PINNED_PERSON_CONSTRUCTOR_DEFAULTS",
+  "target": {
+    "app": "建立门派",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "List`1.txt": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "Object.txt": "25a1a04888d54d3830869f136b50e18e7ddd723b76d60c058f2f87a641001cf0",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  },
+  "person_fields": {
+    "onchange": "0x10",
+    "enemy0": "0x40",
+    "_history": "0x48",
+    "history": "0x50",
+    "type1": "0x58",
+    "par0": "0x5c",
+    "_onstar": "0x6a",
+    "master": "0x98",
+    "father": "0x9c",
+    "mother": "0xa0",
+    "partner": "0xa4",
+    "lgs": "0x88",
+    "_work": "0x120",
+    "_lg_work": "0x128",
+    "_pet": "0xdc",
+    "born": "0x134",
+    "eventnum": "0x160",
+    "_partner0": "0x164",
+    "_writenum": "0xf0",
+    "_exp": "0xd4",
+    "_effect0": "0xf8",
+    "_effect1": "0x100",
+    "_effect2": "0x108",
+    "_lvupsrate": "0x110",
+    "_lvupdrate": "0x114",
+    "_expspeed": "0x118",
+    "lvuptime": "0x168",
+    "books": "0xb8",
+    "flags": "0xe0"
+  },
+  "creator_call": {
+    "method": "root.creatperson(System.Int32 type, System.Int32 level)",
+    "constructor": "person..ctor()",
+    "call_site": "0x00B55B30",
+    "target": "0x00B4CA48",
+    "raw_instruction_word": "0x97ffdbc6"
+  },
+  "explicit_constructor_defaults": {
+    "onchange": {
+      "field_offset": "0x10",
+      "value": true,
+      "instruction_sites": [
+        "0x00B4CB24",
+        "0x00B4CB28"
+      ]
+    },
+    "_legacy": {
+      "field_offset": "0xd0",
+      "value": -1,
+      "instruction_sites": [
+        "0x00B4CB78",
+        "0x00B4CCDC"
+      ]
+    },
+    "_pet": {
+      "field_offset": "0xdc",
+      "value": -1,
+      "instruction_sites": [
+        "0x00B4CB78",
+        "0x00B4CCE0"
+      ]
+    },
+    "born": {
+      "field_offset": "0x134",
+      "value": true,
+      "instruction_sites": [
+        "0x00B4CBD8",
+        "0x00B4CD9C"
+      ]
+    },
+    "_lvupsrate": {
+      "field_offset": "0x110",
+      "value": 100.0,
+      "float32_bits": "0x42c80000",
+      "instruction_sites": [
+        "0x00B4CD5C",
+        "0x00B4CD60"
+      ]
+    },
+    "eventnum_and_partner0": {
+      "field_offset": "0x160",
+      "covered_fields": {
+        "eventnum": "0x160",
+        "_partner0": "0x164"
+      },
+      "value_per_field": {
+        "eventnum": -1,
+        "_partner0": -1
+      },
+      "packed_store_width_bytes": 8,
+      "instruction_sites": [
+        "0x00B4CE0C",
+        "0x00B4CE10"
+      ]
+    },
+    "master_father_mother_partner": {
+      "field_offset": "0x98",
+      "covered_fields": {
+        "master": "0x98",
+        "father": "0x9c",
+        "mother": "0xa0",
+        "partner": "0xa4"
+      },
+      "value_per_field": {
+        "master": -1,
+        "father": -1,
+        "mother": -1,
+        "partner": -1
+      },
+      "packed_store_width_bytes": 16,
+      "instruction_sites": [
+        "0x00B4CC08",
+        "0x00B4CC0C"
+      ]
+    }
+  },
+  "zero_initialized_person_fields": [
+    {
+      "field": "type1",
+      "offset": "0x58",
+      "value": 0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      }
+    },
+    {
+      "field": "_onstar",
+      "offset": "0x6a",
+      "value": false,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      }
+    },
+    {
+      "field": "lvuptime",
+      "offset": "0x168",
+      "value": 0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      }
+    },
+    {
+      "field": "_writenum",
+      "offset": "0xf0",
+      "value": 0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      }
+    },
+    {
+      "field": "_exp",
+      "offset": "0xd4",
+      "value": 0.0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      }
+    },
+    {
+      "field": "_expspeed",
+      "offset": "0x118",
+      "value": 0.0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      },
+      "scope": "fresh-person construction only; does not establish how loadgame handles a missing or malformed serialized _expspeed field"
+    },
+    {
+      "field": "_lvupdrate",
+      "offset": "0x114",
+      "value": 0.0,
+      "basis": "fresh IL2CPP object zero-initialization; no direct field store in person..ctor or root.creatperson",
+      "direct_store_scan": {
+        "constructor": [],
+        "creator": []
+      },
+      "creator_helper_access_scan": {
+        "person..ctor": [],
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      },
+      "creator_helper_cday_calls": {
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      },
+      "later_writer": {
+        "method": "person.cday()",
+        "stores": [
+          {
+            "address": "0xb420b4",
+            "instruction": "STR S0, [X19 + 0x114]"
+          },
+          {
+            "address": "0xb420fc",
+            "instruction": "STR S0, [X19 + 0x114]"
+          },
+          {
+            "address": "0xb42110",
+            "instruction": "STR S0, [X19 + 0x114]"
+          }
+        ],
+        "meaning": "A later mapped cday cache refresh writes the derived death rate; it is not called by the pinned sparse-repair creator methods."
+      },
+      "scope": "fresh root.creatperson(3,1) sparse-repair state before later person.cday refresh"
+    }
+  ],
+  "constructor_initialized_native_partner": {
+    "field": "partner",
+    "offset": "0xA4",
+    "value": -1,
+    "basis": "MOVN X8, 0 sets X8 to all ones; STP X8, X8 at +0x98 writes four covered Int32 relationship fields, including partner at +0xA4",
+    "constructor_direct_stores": [
+      {
+        "address": "0xb4cc0c",
+        "instruction": "STP X8, X8, [X19 + 0x98]"
+      }
+    ],
+    "constructor_store_coverage": {
+      "base_offset": "0x98",
+      "width_bytes": 16,
+      "covered_fields": {
+        "master": "0x98",
+        "father": "0x9c",
+        "mother": "0xa0",
+        "partner": "0xa4"
+      },
+      "register_value": -1,
+      "instruction_sites": [
+        "0x00B4CC08",
+        "0x00B4CC0C"
+      ]
+    },
+    "startgame_direct_stores": [],
+    "startgame_setpartner_calls": [],
+    "startup_instruction_sites": [
+      "0x00B5716C",
+      "0x00B57238"
+    ],
+    "cday_consumer": "person.cday reads person.partner at +0xA4, calls root.checklive(0x00B727B0), and adds 10 percentage points when that referenced person is live",
+    "founder_id_zero_result": "The initial raw partner value -1 does not resolve to founder ID 0; root.checklive(-1) returns false, so the fresh founder receives no living-partner bonus.",
+    "scope": "hash-pinned constructor store and root.startgame direct writes/setpartner calls; writes inside unexpanded helper callees remain outside this scan"
+  },
+  "constructor_relationship_sentinels": {
+    "enemy0": {
+      "offset": "0x40",
+      "value": -1,
+      "basis": "MOVN W27, 0 produces Int32 -1; the following STR writes it to this field",
+      "constructor_direct_stores": [
+        {
+          "address": "0xb4cb7c",
+          "instruction": "STR W27, [X19 + 0x40]"
+        }
+      ],
+      "root_creatperson_direct_stores": [],
+      "instruction_sites": [
+        "0x00B4CB78",
+        "0xb4cb7c"
+      ],
+      "scope": "person..ctor state before later creator/helper mutations"
+    },
+    "par0": {
+      "offset": "0x5c",
+      "value": -1,
+      "basis": "MOVN W27, 0 produces Int32 -1; the following STR writes it to this field",
+      "constructor_direct_stores": [
+        {
+          "address": "0xb4cbd0",
+          "instruction": "STR W27, [X19 + 0x5C]"
+        }
+      ],
+      "root_creatperson_direct_stores": [],
+      "instruction_sites": [
+        "0x00B4CB78",
+        "0xb4cbd0"
+      ],
+      "scope": "person..ctor state before later creator/helper mutations"
+    }
+  },
+  "constructor_collections": [
+    {
+      "field": "_history",
+      "offset": "0x48",
+      "element_type": "System.String",
+      "initial_values": [],
+      "allocation_instruction_sites": [
+        "0x00B4CB80",
+        "0x00B4CB84"
+      ],
+      "list_constructor_instruction_sites": [
+        "0x00B4CB8C",
+        "0x00B4CB90"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CB94",
+        "0x00B4CB98",
+        "0x00B4CB9C",
+        "0x00B4CBA0"
+      ],
+      "basis": "person..ctor allocates a fresh List<String>, invokes the pinned List<T> parameterless constructor, and stores it at +0x48; its initial Count is zero because the constructor installs the empty-items array without writing _size.",
+      "creator_route": {
+        "direct_field_accesses": {
+          "root.creatperson": [],
+          "root.creatname": [],
+          "person.set_linggen": [],
+          "person.addtag": [],
+          "person.addbookeff": [],
+          "person.addabookeff": []
+        },
+        "scope": "root.creatperson and the identified creatname/set_linggen/addtag/addbookeff/addabookeff bodies; later history formatting/cache behavior is outside this constructor projection."
+      },
+      "scope": "constructor state before any later personal-history formatting or event mutation",
+      "confidence": "hash-pinned-derived-static"
+    },
+    {
+      "field": "history",
+      "offset": "0x50",
+      "element_type": "System.Int32[]",
+      "initial_values": [],
+      "allocation_instruction_sites": [
+        "0x00B4CBA4",
+        "0x00B4CBA8"
+      ],
+      "list_constructor_instruction_sites": [
+        "0x00B4CBB8",
+        "0x00B4CBBC"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CBC0",
+        "0x00B4CBC4",
+        "0x00B4CBC8",
+        "0x00B4CBCC"
+      ],
+      "basis": "person..ctor allocates a fresh List<Int32[]>, invokes the pinned List<T> parameterless constructor, and stores it at +0x50; its initial Count is zero because the constructor installs the empty-items array without writing _size.",
+      "creator_route": {
+        "direct_field_accesses": {
+          "root.creatperson": [],
+          "root.creatname": [],
+          "person.set_linggen": [],
+          "person.addtag": [],
+          "person.addbookeff": [],
+          "person.addabookeff": []
+        },
+        "archive_row_projection": "The same-build native save directory analysis observes no history key in 3,486 live-person rows; sparse-repair row candidates omit this runtime field. Personal event payloads are persisted separately in persons_log.sa.",
+        "scope": "root.creatperson and the identified creatname/set_linggen/addtag/addbookeff/addabookeff bodies; later event writers are outside this constructor projection."
+      },
+      "scope": "constructor state immediately after the mapped sparse-load repair creator route",
+      "confidence": "hash-pinned-derived-static"
+    },
+    {
+      "field": "books",
+      "offset": "0xB8",
+      "element_type": "System.Int32",
+      "initial_ids": [],
+      "allocation_instruction_sites": [
+        "0x00B4CC58",
+        "0x00B4CC5C"
+      ],
+      "list_constructor_instruction_sites": [
+        "0x00B4CC64",
+        "0x00B4CC68"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CC6C",
+        "0x00B4CC70",
+        "0x00B4CC74",
+        "0x00B4CC78"
+      ],
+      "list_empty_state": {
+        "count_offset": "0x18",
+        "count_getter": {
+          "0x00D0187C": "LDR W0, [X0 + 0x18]"
+        },
+        "object_constructor_metadata_argument": {
+          "0x00D01268": "MOVZ X1, 0x0"
+        },
+        "parameterless_constructor_no_count_store": [],
+        "empty_items_store": {
+          "0x00D012B4": "STR X1, [X19 + 0x10]!"
+        },
+        "object_constructor": {
+          "0x00FA93DC": "RET"
+        }
+      },
+      "basis": "person..ctor allocates a fresh List<Int32>, runs its parameterless constructor, and stores it at +0xB8; List<T>.get_Count reads +0x18, while the pinned parameterless constructor initializes only the empty items array and has no _size store, so fresh-object zero initialization yields Count=0.",
+      "scope": "constructor state before later book creation or list mutation",
+      "confidence": "derived-static"
+    },
+    {
+      "field": "flags",
+      "offset": "0xE0",
+      "element_type": "System.Int32",
+      "initial_ids": [],
+      "allocation_instruction_sites": [
+        "0x00B4CCE4",
+        "0x00B4CCE8"
+      ],
+      "list_constructor_instruction_sites": [
+        "0x00B4CCF0",
+        "0x00B4CCF4"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CCF8",
+        "0x00B4CCFC",
+        "0x00B4CD00",
+        "0x00B4CD04"
+      ],
+      "list_empty_state": {
+        "count_offset": "0x18",
+        "count_getter": {
+          "0x00D0187C": "LDR W0, [X0 + 0x18]"
+        },
+        "parameterless_constructor_no_count_store": [],
+        "empty_items_store": {
+          "0x00D012B4": "STR X1, [X19 + 0x10]!"
+        }
+      },
+      "basis": "person..ctor allocates a fresh List<Int32>, runs its parameterless constructor, and stores it at +0xE0; the pinned List<T> constructor leaves Count at fresh-object zero and installs the empty-items array.",
+      "creator_route": {
+        "direct_addflag_calls": [],
+        "helper_addflag_calls": {
+          "root.creatname": [],
+          "person.set_linggen": [],
+          "person.addtag": [],
+          "person.addbookeff": [],
+          "person.addabookeff": []
+        },
+        "direct_flags_list_stores": [],
+        "helper_flags_list_stores": {
+          "root.creatname": [],
+          "person.set_linggen": [],
+          "person.addtag": [],
+          "person.addbookeff": [],
+          "person.addabookeff": []
+        },
+        "person_mutator_calls": [
+          {
+            "address": "0x00B55F14",
+            "instruction": "BL 0xB3F3E4",
+            "method": "set_linggen"
+          },
+          {
+            "address": "0x00B56064",
+            "instruction": "BL 0xB3F3E4",
+            "method": "set_linggen"
+          },
+          {
+            "address": "0x00B5618C",
+            "instruction": "BL 0xB3F434",
+            "method": "addtag"
+          },
+          {
+            "address": "0x00B562CC",
+            "instruction": "BL 0xB40B9C",
+            "method": "addbookeff"
+          }
+        ],
+        "known_tag_mutator": {
+          "address": "0x00B5618C",
+          "instruction": "BL 0xB3F434",
+          "field": "tags (+0xC0)"
+        },
+        "scope": "The pinned root.creatperson body and identified creatname/set_linggen/addtag/addbookeff/addabookeff bodies; later gameplay mutations are outside this constructor projection."
+      },
+      "scope": "constructor state after root.creatperson's mapped sparse-load repair path",
+      "confidence": "hash-pinned-derived-static"
+    }
+  ],
+  "constructor_effect_vectors": {
+    "element_type": "System.Single",
+    "length": 11,
+    "constructor_allocations": [
+      {
+        "field": "_effect0",
+        "offset": "0xF8",
+        "initial_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allocation_instruction_sites": [
+          "0x00B4CD08",
+          "0x00B4CD0C",
+          "0x00B4CD10"
+        ],
+        "field_store_instruction_sites": [
+          "0x00B4CD18",
+          "0x00B4CD1C"
+        ]
+      },
+      {
+        "field": "_effect1",
+        "offset": "0x100",
+        "initial_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allocation_instruction_sites": [
+          "0x00B4CD24",
+          "0x00B4CD28",
+          "0x00B4CD2C"
+        ],
+        "field_store_instruction_sites": [
+          "0x00B4CD34",
+          "0x00B4CD38",
+          "0x00B4CD3C"
+        ]
+      },
+      {
+        "field": "_effect2",
+        "offset": "0x108",
+        "initial_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allocation_instruction_sites": [
+          "0x00B4CD40",
+          "0x00B4CD44",
+          "0x00B4CD48"
+        ],
+        "field_store_instruction_sites": [
+          "0x00B4CD50",
+          "0x00B4CD54",
+          "0x00B4CD58"
+        ]
+      }
+    ],
+    "basis": "Each constructor call allocates a new Single[11]; the CLR initializes all new Single elements to 0.0.",
+    "creator_route": {
+      "effect0": {
+        "mutator": "person.addbookeff",
+        "root_creatperson_call": {
+          "address": "0x00B562CC",
+          "instruction": "BL 0xB40B9C"
+        },
+        "projection_gate": "nativeSparseRepairEffect0Known is set only when the fully resolved modeled global-book refresh returns applied."
+      },
+      "effect1_effect2": {
+        "constructor_zero_preserved": true,
+        "field_accesses_in_root_and_scanned_helpers": {
+          "root.creatperson": {
+            "_effect1": [],
+            "_effect2": []
+          },
+          "root.creatname": {
+            "_effect1": [],
+            "_effect2": []
+          },
+          "person.set_linggen": {
+            "_effect1": [],
+            "_effect2": []
+          },
+          "person.addtag": {
+            "_effect1": [],
+            "_effect2": []
+          },
+          "person.addbookeff": {
+            "_effect1": [],
+            "_effect2": []
+          },
+          "person.addabookeff": {
+            "_effect1": [],
+            "_effect2": []
+          }
+        },
+        "basis": "The pinned root.creatperson body and its identified creator/helper methods contain no direct field access to +0x100 or +0x108; addbookeff's effect mutation is isolated to effect0.",
+        "projection_gate": "nativeSparseRepairEffectTailKnown plus valid 11-slot zero vectors; a failed later effect refresh suppresses the projection."
+      },
+      "scope": "The pinned sparse-load repair creator route and scanned direct person-mutator bodies; later unmodeled effect writers remain outside this projection."
+    },
+    "confidence": "hash-pinned-derived-static"
+  },
+  "constructor_arrays": [
+    {
+      "field": "lgs",
+      "offset": "0x88",
+      "element_type": "System.Boolean",
+      "length": 8,
+      "initial_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "allocation_instruction_sites": [
+        "0x00B4CBE4",
+        "0x00B4CBE8",
+        "0x00B4CBEC",
+        "0x00B4CBF0",
+        "0x00B4CBF4"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CBF8",
+        "0x00B4CBFC",
+        "0x00B4CC00",
+        "0x00B4CC04"
+      ],
+      "basis": "person..ctor allocates a fresh Boolean[8]; newly allocated Boolean array elements default to false",
+      "scope": "constructor state before any creator or later gameplay mutation"
+    },
+    {
+      "field": "_work",
+      "offset": "0x120",
+      "element_type": "System.Single",
+      "length": 8,
+      "initial_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type_info_register": "X24",
+      "type_info_instructions": [
+        "0x00B4CA98",
+        "0x00B4CA9C"
+      ],
+      "allocation_instruction_sites": [
+        "0x00B4CD64",
+        "0x00B4CD68",
+        "0x00B4CD6C"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CD70",
+        "0x00B4CD74",
+        "0x00B4CD78",
+        "0x00B4CD7C"
+      ],
+      "basis": "person..ctor loads System.Single[] TypeInfo, allocates length 8, and stores it at the declared _work offset; new array elements default to 0.0",
+      "scope": "constructor state before any creator or later gameplay mutation"
+    },
+    {
+      "field": "_lg_work",
+      "offset": "0x128",
+      "element_type": "System.Int32",
+      "length": 8,
+      "initial_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "type_info_register": "X23",
+      "type_info_instructions": [
+        "0x00B4CA90",
+        "0x00B4CA94"
+      ],
+      "allocation_instruction_sites": [
+        "0x00B4CD80",
+        "0x00B4CD84",
+        "0x00B4CD88"
+      ],
+      "field_store_instruction_sites": [
+        "0x00B4CD8C",
+        "0x00B4CD90",
+        "0x00B4CD94",
+        "0x00B4CD98"
+      ],
+      "basis": "person..ctor loads System.Int32[] TypeInfo, allocates length 8, and stores it at the declared _lg_work offset; new array elements default to 0",
+      "scope": "constructor state before any creator or later gameplay mutation"
+    }
+  ],
+  "prototype_projection": {
+    "fields": {
+      "nativeOnChange": true,
+      "nativeType1": 0,
+      "nativeOnStar": false,
+      "nativeLinggenFlags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "nativeWork": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nativeLinggenWork": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativePersonType": -1,
+      "nativeBorn": true,
+      "nativeLvupsrate": 100.0,
+      "nativeLvupdrate": 0.0,
+      "nativeLvupTime": 0,
+      "nativeBookIds": [],
+      "nativeFlags": [],
+      "masterId": -1,
+      "fatherId": -1,
+      "motherId": -1,
+      "enemy0": -1,
+      "par0": -1,
+      "nativeEnemy0Known": true,
+      "nativePar0Known": true,
+      "nativeMasterKnown": true,
+      "nativeFatherKnown": true,
+      "nativeMotherKnown": true,
+      "partnerId": -1,
+      "nativePartnerKnown": true,
+      "eventNum": -1
+    },
+    "eventnum": "Constructor sentinel is -1; creator paths that schedule guest events overwrite eventNum after applying constructor defaults."
+  },
+  "limitations": [
+    "The zero-initialized fields are derived from fresh IL2CPP instance allocation and the absence of direct stores in the constructor and root.creatperson body; this does not rule out writes inside unexpanded helper callees.",
+    "person.partner is not zero-initialized: a hash-pinned 128-bit STP beginning at +0x98 covers the +0xA4 field and writes -1.",
+    "root.savenewface facekey/facevalue writes, portrait-cache effects, seeded-person fields, Unity RNG state, and controlled original-app output remain outside this analysis.",
+    "The report pins constructor defaults only; it does not establish all final fields after every creator route's downstream helpers.",
+    "The lgs values describe the array immediately after person..ctor allocation; creator-specific or later mutations require separate evidence.",
+    "The constructor initializes _history and history to empty lists. Same-build live-person JSON rows omit history, whose event payloads are persisted separately in persons_log.sa. The candidate may emit _history: [] only for the mapped constructor-empty state; later cache population remains unverified."
+  ]
+}

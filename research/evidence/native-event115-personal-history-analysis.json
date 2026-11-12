@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT115_WRITER_AND_PERSONAL_AND_SECT_FORMATTERS; PARTIAL_PROTOTYPE_INTEGRATION",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "producer": {
+    "method": "person.adday()",
+    "entry_gate": {
+      "random_call": "0x00B1C4B8",
+      "threshold_register": "D10",
+      "threshold": "1/3600",
+      "success_condition": "Random.value < D10, then source.flags contains 1, source.partner != -1, and source.partner != source._pet",
+      "branch_to_event115": "0x00B1C4FC -> 0x00B1E294"
+    },
+    "effect": {
+      "partner_checklive_call": "0x00B1E2F0 -> root.checklive",
+      "checklive_miss_continuation": "0x00B1E2F4 -> 0x00B1E740",
+      "partner_minus_one_continuation": "0x00B1E0F8 -> event113 proposal path; sets source.onevent, queues the pet prompt when the pet key exists, and calls blankfriends without another event113 selector draw",
+      "attack_write": "partner._atk = partner._atk - 100 via person.set_atk; negative result is clamped to 1",
+      "personal_writer_call": "0x00B1E380 -> person.addhistory",
+      "sect_writer_call": "0x00B1E3F0 -> root.addhistorya",
+      "payload": [
+        115,
+        "source._pet",
+        "source.partner"
+      ],
+      "personal_record_owner": "source.partner",
+      "common_early_return": "0x00B1E3F4 -> 0x00B0D37C"
+    }
+  },
+  "personal_formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_entry_va": "0x1a9a49c",
+    "dispatch_halfword": "0x157d",
+    "branch_base_va": "0x00AF89E4",
+    "branch_target_va": "0x00AFDFD8",
+    "input_payload": [
+      "native year",
+      115,
+      "petId",
+      "partnerId"
+    ],
+    "output_array_length": 7,
+    "ordered_output": [
+      "event0 + year + event1",
+      "name{list[2]} (pet)",
+      "eventt1150",
+      "name{list[3]} (partner)",
+      "eventt1151",
+      "name{list[2]} (pet)",
+      "eventt1152"
+    ]
+  },
+  "sect_formatter": {
+    "method": "history.re(System.Int32[] list)",
+    "dispatch_entry_va": "0x1a9a026",
+    "dispatch_halfword": "0x4e3",
+    "branch_base_va": "0x00AD9404",
+    "branch_target_va": "0x00ADA790",
+    "input_payload": [
+      115,
+      "petId",
+      "partnerId"
+    ],
+    "output_array_length": 7,
+    "ordered_output": [
+      "event0 + native year + event1",
+      "name{list[1]} (pet)",
+      "eventt1150",
+      "name{list[2]} (partner)",
+      "eventt1151",
+      "name{list[1]} (pet)",
+      "eventt1152"
+    ]
+  },
+  "localized_resources": {
+    "eventt1150": "似乎對主人的道侶心懷妒忌，",
+    "eventt1151": "因",
+    "eventt1152": "而受了傷",
+    "source": "research/private/samples/resources.assets-40-af.json"
+  },
+  "prototype": {
+    "implemented": [
+      "event-115 success gate after the three known event-113 miss outcomes",
+      "partner live check, attack reduction and clamp, personal and sect history payloads, and common early return",
+      "personal archive adaptation and seven-segment rendering",
+      "sect chronicle seven-segment rendering",
+      "personal and sect event-115 save-shape validation; personal history persists while the recent sect feed clears on save",
+      "event115 partner=-1 reentry applies the event113 prompt, onevent, and blankfriends effects without an extra RNG draw"
+    ],
+    "files": [
+      "src/game.mjs",
+      "src/native-archive-view.mjs",
+      "src/native-history-display.mjs",
+      "src/native-history-resource-candidates.mjs",
+      "src/main.mjs",
+      "test/native-event113-scheduler.test.mjs",
+      "test/native-event113-producer.test.mjs",
+      "test/ui.test.mjs"
+    ]
+  },
+  "verification": {
+    "resource_inventory": "PASS; scripts/analyze_native_history_text_resources.py found the three exact event-115 strings",
+    "javascript_syntax_and_module_imports": "PASS; node --check passed for src/game.mjs, src/main.mjs, and both changed test files",
+    "behavior_tests": "PASS; focused event-115 scheduler and event-112/115 UI tests passed 4/4 (126 unmatched tests skipped). Reload retains the personal event-115 row and clears the transient sect feed. The focused event113 proposal UI and callback114 decline-result test also passed 1/1.",
+    "partner_minus_one_reentry_tests": "PASS; focused event113 producer and scheduler tests passed 22/22; pet-present prompt queue and missing-pet no-prompt paths preserve the four-draw trace and apply onevent/blankfriends effects, and advanceSeason reaches the live event113 prompt queue. Focused event113 UI rendering and callback114 decline-result test passed 1/1."
+  },
+  "limitations": [
+    "The event-118 gate at 0x00B1C500 and dead/ascended checklive continuations at 0x00B1E740 now have scoped models; paths after the mapped event-119 continuation boundary, unobserved adday call ordering, and native Unity RNG state remain unresolved.",
+    "Global Unity RNG state and all earlier person.adday callsite ordering remain unresolved, so annual event probability and cross-system RNG parity are not established.",
+    "Original-app history rendering, line wrapping, and live event-115 occurrence have not been compared."
+  ]
+}

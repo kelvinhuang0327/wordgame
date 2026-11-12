@@ -1,0 +1,90 @@
+{
+  "target": {
+    "app": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "loadgame_isil": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292",
+    "jsonutility_isil": "9be7ab532bef9a5347aa956b329a5155a18e03e117fa0397132db5d65aadab9c",
+    "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "mylist_isil": "498f23f867c0a5cef789826e6291db6932d245483281c3ebea1dbff8518b977b",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "mylist_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5"
+  },
+  "raw_instruction_words": {
+    "0x0173EC80": "0x52800001",
+    "0x0173EC84": "0x14000001",
+    "0x0173ECD0": "0xD00038C0",
+    "0x0173ECD4": "0x910AC000",
+    "0x0173ECD8": "0x97CC570D",
+    "0x0173ECE4": "0xB4000574",
+    "0x0173ED90": "0xD00038C8",
+    "0x0173ED94": "0x910AC108",
+    "0x0173ED98": "0xF9400100",
+    "0x0173EDA8": "0xD65F03C0",
+    "0x00B61D7C": "0x942F73C1",
+    "0x00B61DBC": "0x97FF2056",
+    "0x00C07640": "0x97FD69AD",
+    "0x00B2EA20": "0x97FC9859",
+    "0x00B2EA2C": "0x9409EEFE",
+    "0x00B2EA38": "0xF80A8C13",
+    "0x00DAA66C": "0x97FD5AFA",
+    "0x00DAA674": "0xF8010C15"
+  },
+  "null_serialization": {
+    "method": "UnityEngine.JsonUtility.ToJson(object)",
+    "default_pretty_print": false,
+    "null_branch": "ToJson(object, false) branches to a return that loads the StringLiteral runtime-metadata slot directly.",
+    "runtime_metadata_slot": "0x1e582b0",
+    "encoded_usage_handle": "0xa0000001",
+    "metadata_usage_kind": "StringLiteral",
+    "metadata_literal_index": 0,
+    "literal": "",
+    "literal_utf8_byte_length": 0,
+    "metadata_data_index": 0,
+    "conclusion": "JsonUtility.ToJson(null) returns the empty string on the pinned build."
+  },
+  "queue_path": {
+    "root_loadgame_trygetvalue_bool_tested": false,
+    "call_condition": "dns.root0 is non-null",
+    "calls": {
+      "loadgame_to_savenewface": "0xb61cf4",
+      "savenewface_to_tojson": "0x173ec80",
+      "savenewface_to_list_add": "0xb29f14"
+    },
+    "savenewface_queue_type": "dns.saveface.re is List<String>",
+    "append": "List<String>.Add receives the JsonUtility.ToJson result, including the empty string for a miss.",
+    "native_save_projection": "qsavegame appends the queue to persons_face; the prototype preserves the empty row as a JSON value rather than inventing a face vector."
+  },
+  "sparse_repair_order": {
+    "same_coroutine_instruction_sequence": [
+      "0x00C070D4 BL 0xB55A30",
+      "0x00C07114 BL 0xCC0444",
+      "0x00C0762C BL 0xCC027C",
+      "0x00C07640 BL 0xB61CF4"
+    ],
+    "conclusion": "The root.loadgame coroutine creates and inserts repaired people before its later personsface lookup and savenewface call. A missing target-ID key for a repaired person therefore follows the pinned null-to-empty-string queue path.",
+    "scope": "Pinned same-build instruction order; it does not establish original-app archive acceptance or other runtime writers."
+  },
+  "queue_initialization": {
+    "static_field": "dns.saveface",
+    "static_field_offset": "0xA8",
+    "wrapper_type": "mylist<String>",
+    "initializer": "dns..cctor",
+    "initializer_callsite": "0x00B2EA2C",
+    "initializer_store": "0x00B2EA38",
+    "inner_list_type": "List<String>",
+    "inner_list_field": "mylist<T>.re at managed offset 0x0 (native object displacement +0x10)",
+    "inner_list_constructor_callsite": "0x00DAA66C",
+    "conclusion": "The pinned dns static constructor creates the mylist<String> saveface wrapper and its List<String> re field. This closes the missing static-initialization evidence gap for the pinned build; it does not prove original-app archive acceptance or exclude runtime queue replacement/mutation outside the separately pinned qsavegame append/clear path."
+  },
+  "limitations": [
+    "The static path establishes the returned literal and enqueue call, not whether an original-app save containing an empty persons_face row reloads successfully.",
+    "Malformed but present face vectors take a separate route and remain outside this missing-key fix.",
+    "The pinned static constructor initializes dns.saveface.re; archive acceptance and runtime queue replacement/mutation outside the pinned qsavegame append/clear path were not observed."
+  ]
+}

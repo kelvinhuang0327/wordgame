@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "unity_version": "2022.3.62f3",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_version": 31,
+    "metadata_registration_va": "0x1d57c58"
+  },
+  "source_hashes": {
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "recovered-static-game-data.json": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+    "native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+    "native-person-death-analysis.json": "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+    "native-reward-resource-ids-analysis.json": "6035d5c6cfbede8271e6c0666ccd0a5814bc978c4cc554c8e2e637cb319ac9dd",
+    "native-population-capacity-analysis.json": "1682720183a7e43d4de6d791375507a2205e197bd9e84d558e9f54cc656dde6b",
+    ".research-cache/rea-focus/root-ccrect0.bin": "8c25d0e8bfba407648fb2f41915fd1f782df65b6b2e2d98525f01df164c05a84",
+    ".research-cache/rea-focus/root-ccrect0-rea-snapshot.json": "1446647b2711a1e8fc73eab2bac38fdd6b437e30832050bb79e04b1176d22b59",
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "hash_scope_notes": [
+    "The pinned-source/**/__pycache__ created 2026-10-30 11:29 is recorded as generated cache and excluded from source hashes; this analyzer is run with Python -B so it creates no new bytecode cache."
+  ],
+  "method": {
+    "settlement": "root.ccrect0 @ 0x00BD1224",
+    "rea_cross_check": {
+      "provider": "Ghidra 12.1.4 via REA analyze_function",
+      "evidence_id": "ev_938a056d8a2fd79f5c122e2610553c2844b9c65cecee727dbc2cd03d04b6dfa8",
+      "input": {
+        "format": "headerless raw-binary ARM64 slice extracted from the hash-pinned UnityFramework",
+        "virtual_address_range": {
+          "start": "0xbd1224",
+          "end_exclusive": "0xbd2298"
+        },
+        "unityframework_file_offset": "0xbd1224",
+        "slice_sha256": "8c25d0e8bfba407648fb2f41915fd1f782df65b6b2e2d98525f01df164c05a84",
+        "snapshot_sha256": "1446647b2711a1e8fc73eab2bac38fdd6b437e30832050bb79e04b1176d22b59"
+      },
+      "ghidra_function_body": {
+        "ranges": [
+          {
+            "end": "0xbd21e3",
+            "start": "0xbd1224"
+          }
+        ],
+        "total_bytes": 4032
+      },
+      "corroborated_flow": [
+        "the enumerator loop calls 0x00CD65B0 and continues while its returned low bit is set",
+        "the candidate path calls 0x00B727B0 before checking the native job field at person +0x90",
+        "the accepted -1/1 role path updates attack through 0x00B40234"
+      ],
+      "limitations": [
+        "the Ghidra function body ends at 0x00BD21E3 although the extracted slice ends at 0x00BD2298; the decompiler reaches SoftwareBreakpoint at 0x00BD21E4, so this cross-check is not treated as a complete Ghidra reconstruction of the settlement method",
+        "Ghidra pseudocode and synthetic local names are provider-specific; hash-pinned ARM64 instructions and Cpp2IL ISIL remain the primary evidence for exact control-flow addresses",
+        "this decompilation does not resolve the enumerated collection to a managed source-level type"
+      ]
+    },
+    "caller": "root.ctoday @ 0x00BCDCE8",
+    "timer": {
+      "native_key": "ints[fightbar]",
+      "settles_when_decremented_value_is_zero": true,
+      "initial_value": 6,
+      "time_unit": "one processed mainloop0 step is one xun update",
+      "calls_per_processed_xun": 1,
+      "scheduler_phase": "mainloop0 clears the pending request before one calendar update; exact wait phase remains unresolved",
+      "evidence": [
+        "0x00BD146C CMP X0, 0x1",
+        "0x00BD1494 SUB X2, X0, 0x1",
+        "0x00BD14B8 CBNZ X0, 0xBD1C4C",
+        "0x00BCDCE8 BL 0xBD1224",
+        "0x00BCD284 mainloop0 -> ctoday (native-time-loop-analysis.json)"
+      ]
+    },
+    "outcome": {
+      "enemy_attack_source": "dns.fightatk[targetIndex]",
+      "team_attack_source": "root.floats[atk]",
+      "random_integer_range": {
+        "min_inclusive": 80,
+        "max_exclusive": 120
+      },
+      "sampled_roll": "UnityEngine.Random.value",
+      "comparison_threshold": "float32(float32(rangeInt) / 100f) * float32(float64(float32(float32(enemyAttack) * 0.25f)) / float64(root.floats[atk]))",
+      "comparison_precision": "The target quarter-attack and rangeInt/100 factor are computed in float32; ccrect0 divides the target by the double atk ledger in float64, executes FCVT S0,D0 to round the quotient to float32, then multiplies the two float32 factors.",
+      "quotient_conversion_instruction": {
+        "address": "0x00BD15A4",
+        "word": "0x1E624000",
+        "instruction": "FCVT S0, D0"
+      },
+      "easy_preview_override": "active ftre2 replaces the sampled roll with 1 after the Unity random calls",
+      "unity_rng_parity": "unverified"
+    },
+    "native_save_key_references": {
+      "decoded_from": "UnityFramework StringLiteral usage handles resolved against global-metadata.dat and correlated with the hash-pinned root.ccrect0 ISIL body",
+      "literal_reference_sites": {
+        "job1": [
+          "0xbd12bc",
+          "0xbd1e7c"
+        ],
+        "makeworktime5": [
+          "0xbd12c8",
+          "0xbd1c54"
+        ],
+        "people": [
+          "0xbd12d4",
+          "0xbd1f54"
+        ],
+        "atk": [
+          "0xbd12e0",
+          "0xbd151c"
+        ],
+        "rock": [
+          "0xbd12ec",
+          "0xbd20ec"
+        ],
+        "grass": [
+          "0xbd12f8",
+          "0xbd2110"
+        ],
+        "makeequip": [
+          "0xbd1304",
+          "0xbd1e5c"
+        ],
+        "crect0/content/block2/text0/ftre2": [
+          "0xbd1310",
+          "0xbd156c"
+        ],
+        "dan": [
+          "0xbd131c",
+          "0xbd1d08"
+        ],
+        "fighttar": [
+          "0xbd1328",
+          "0xbd14e8"
+        ],
+        "fightbar": [
+          "0xbd1334",
+          "0xbd1458"
+        ],
+        "waimen": [
+          "0xbd1340",
+          "0xbd13ac"
+        ],
+        "championtime": [
+          "0xbd134c",
+          "0xbd13b4"
+        ],
+        "makedan": [
+          "0xbd1358",
+          "0xbd1ce0"
+        ],
+        "makeworktime6": [
+          "0xbd1364",
+          "0xbd1dd4"
+        ],
+        "money": [
+          "0xbd1fe0"
+        ]
+      },
+      "people_balance_reward": {
+        "resource_id": 1,
+        "native_float_key": "people",
+        "localized_label": "庇護民眾",
+        "key_reference_in_ccrect0": "0x00BD1F54",
+        "id_dispatch": "0x00BD1FC8 loads the stored pair ID; 0x00BD1FCC compares it with 1",
+        "ledger_path": "root.floats at +0xC8; the ID-1 branch reads people and joins the shared add-and-write path",
+        "reward_amounts": "fightreward resource-ID-1 base amounts in fightreward_rows; each pair samples Random.Range(0f, 2f), multiplies, then truncates toward zero",
+        "scope_note": "This is the protected-people balance reward. It does not establish the separate population cap (dns.peoples) or outer-capacity value (root.ints[waimen])."
+      },
+      "population_and_capacity_separation": {
+        "ccrect0_people_key_literal_references": 2,
+        "ccrect0_population_key_literal_references": 0,
+        "ccrect0_outer_capacity_key_literal_references": 2,
+        "population_evidence": "native-population-capacity-analysis.json",
+        "population_formula_status": "PASS_HASH_PINNED_NATIVE_PEOPLES_SIDEBAR_SHOWNUM_AND_INT64_XUN_UPDATE",
+        "population_formula_method": "root.ctoday()",
+        "verified_boundary": "The separate dns.peoples table and root.ctoday ints[peoples] aggregate are independently hash-pinned. The fightreward ID-1 dispatch uses float key 'people'; the complete pinned ccrect0 literal inventory contains no 'peoples' key. Controlled original-app evidence for any indirect/runtime-only interaction remains unavailable."
+      },
+      "outer_capacity": {
+        "native_int_key": "waimen",
+        "root_ints_field_offset": "0xA8",
+        "literal_reference_sites": [
+          "0x00BD1340",
+          "0x00BD13AC"
+        ],
+        "scope_note": "waimen is read from root.ints for the challenge/cooldown branch; it is not the people reward balance."
+      }
+    },
+    "defeat": {
+      "candidate_gate": "root.checklive(person) and native _job in {-1, 1}",
+      "population_scan": {
+        "enumerator_advance": "0x00BD189C BL 0xCD65B0",
+        "enumerator_end_branch": "0x00BD18A0 TBZ X0, 0x0, 0xBD1C38",
+        "checklive": "0x00BD1A18 BL root.checklive @ 0x00B727B0",
+        "role_filter": {
+          "role_minus_one": "0x00BD1A2C B.EQ 0xBD1A38 after ADDS W31, W8, 1",
+          "role_one": "0x00BD1A30 CMP W8, 0x1; 0x00BD1A34 skips to enumerator advance otherwise",
+          "included_native_job_codes": [
+            -1,
+            1
+          ]
+        },
+        "enumerator_back_edges": [
+          {
+            "address": "0x00BD1A1C",
+            "instruction": "TBZ X0, 0x0, 0xBD1894"
+          },
+          {
+            "address": "0x00BD1A34",
+            "instruction": "B.NE 0xBD1894"
+          },
+          {
+            "address": "0x00BD1A68",
+            "instruction": "B.GT 0xBD1894"
+          },
+          {
+            "address": "0x00BD1A9C",
+            "instruction": "CBNZ W8, 0xBD1894"
+          },
+          {
+            "address": "0x00BD1B14",
+            "instruction": "B 0xBD1894"
+          },
+          {
+            "address": "0x00BD1C34",
+            "instruction": "B 0xBD1894"
+          }
+        ],
+        "explicit_count_limit": false,
+        "interpretation": "The hash-pinned defeat scan advances the enumerator until MoveNext returns false and sends each nonterminal path back to the same advance. No 30-person counter exists in this defeat-processing loop; every checklive-eligible native role -1/1 person in its source collection is processed. This does not establish which actors a separate battle-animation coroutine uses or whether that coroutine applies another limit."
+      },
+      "attack_update": "multiply native attack by the remaining fraction and truncate to signed Int32",
+      "signed_attack_update": {
+        "remaining_fraction": "float32(1 - settlement_ratio)",
+        "sequence": [
+          "0x00BD1868 FSUB S8, S0, S9",
+          "0x00BD1A38 LDR S0, [X20 + 0xEC]",
+          "0x00BD1A40 FMUL S0, S8, S0",
+          "0x00BD1A44 FCVTZS W8, S0",
+          "0x00BD1A5C BL person.set_atk",
+          "0x00BD1A60 LDR W8, [X20 + 0xEC]",
+          "0x00BD1A64 CMP W8, 0",
+          "0x00BD1A68 B.GT skip nonpositive handling"
+        ],
+        "field": "person._atk @ +0xEC",
+        "conversion": "FCVTZS signed Int32, round toward zero",
+        "negative_values": "preserved by the write; no clamp-to-zero occurs before the nonpositive branch",
+        "nonpositive_gate": "reload person._atk; values <= 0 enter tag-12 protection or death",
+        "tag12_followup": "write _atk=1 before survivor event 102",
+        "death_followup": "write caller event 2, clear job, then call person.dead(-1)",
+        "person_dead_direct_attack_write": false,
+        "person_dead_scope": "The hash-pinned person.dead body contains no direct store to _atk +0xEC; indirect callee behavior is not globally excluded.",
+        "clamps_negative_to_zero": false,
+        "int32_conversion_edges": "AArch64 FPToFixed used by scalar FCVTZS truncates toward zero, saturates finite overflow to signed Int32 bounds, and maps NaN to 0; FPSR exception flags are not modeled.",
+        "verified_arm64_words": {
+          "0x00BD1A38": "0xbd40ee80",
+          "0x00BD1A3C": "0x5e21d800",
+          "0x00BD1A40": "0x1e200900",
+          "0x00BD1A44": "0x1e380008",
+          "0x00BD1A48": "0x1e270321",
+          "0x00BD1A4C": "0x1e212000",
+          "0x00BD1A50": "0x1a880361",
+          "0x00BD1A54": "0xaa1403e0",
+          "0x00BD1A5C": "0x97fdb9f6",
+          "0x00BD1A60": "0xb940ee88",
+          "0x00BD1A64": "0x7100011f",
+          "0x00BD1A68": "0x54fff16c"
+        }
+      },
+      "tag_12": "restore attack to 1 and write personal history event 102",
+      "other_zero_attack": "clear native job, write event 2 history, and call person.dead(-1)",
+      "death_cleanup": {
+        "entry": "person.dead(-1) after the caller writes event 2 and clears role -1 to 0",
+        "known_input_effects": [
+          "set live false",
+          "return early for guests",
+          "call person.deadfly",
+          "process partner, refriends, master, parents, apprentices, and children"
+        ],
+        "known_empty_apprentice_roster": "person.deadfly clears five equipment slots, returns owned gear to stock, and writes personal/sect event 20 after caller event 2",
+        "full_effects": "the local person.dead helper runs known gear, legacy, job, and relation paths and retains unresolved source data as unknown"
+      }
+    },
+    "victory": {
+      "target_flag": "flags[fighttar{targetIndex}] = true",
+      "reward_draw": "each fightreward pair draws Random.Range(0f, 2f), multiplies the base amount, then truncates",
+      "resource_ids": "0 money; 1 people; 2-9 grass0-grass7; 10-17 rock0-rock7",
+      "success_history_event_1": {
+        "writer_call": "root.ccrect0 0x00BD2178 -> root.addhistorya(int[])",
+        "payload_schema": "[1, targetIndex, resourceId, rolledAmount, ...]",
+        "formatter_dispatch": {
+          "switch_load": "history.re 0x00AD1CF8",
+          "jump_table_entry_va": "0x1a99f42",
+          "table_halfword": "0xd04",
+          "branch_base_va": "0xad1d1c",
+          "branch_target_va": "0xad512c"
+        },
+        "localized_resource_candidates": {
+          "eventt10": "前往",
+          "eventt11": "討伐的隊伍成功了，帶回了"
+        },
+        "native_output_layout": {
+          "base_slots": [
+            "event0",
+            "native year.ToString()",
+            "event1",
+            "eventt10",
+            "name + targetIndex.ToString() resolved through the root string dictionary",
+            "eventt11"
+          ],
+          "reward_pair_loop": [
+            "append resource label from root.re(resourceId)",
+            "append separator 'X'",
+            "append rolledAmount.ToString()",
+            "append suffix ' '",
+            "concatenate and continue with the next resource/amount pair"
+          ],
+          "static_separator_literals": {
+            "resource_amount_separator": {
+              "adrp_instruction": "0xad5340",
+              "add_instruction": "0xad5344",
+              "storage_address": "0x1e67998",
+              "encoded_usage": "0xa0003dc3",
+              "literal_index": 7905,
+              "text": "X"
+            },
+            "reward_pair_suffix": {
+              "adrp_instruction": "0xad5348",
+              "add_instruction": "0xad534c",
+              "storage_address": "0x1e58588",
+              "encoded_usage": "0xa00000b7",
+              "literal_index": 91,
+              "text": " "
+            }
+          },
+          "complete_text_formula": "event0 + native year + event1 + eventt10 + name{targetIndex} + eventt11 + each (resourceLabel + 'X' + rolledAmount + ' ') in payload order"
+        },
+        "formatter_status": "event-1 dispatch, six base slots, reward pair order, and both StringLiteral separator values are verified against the hash-pinned UnityFramework and global-metadata.dat"
+      },
+      "zero_amount_write": {
+        "amount_truncation": "0x00BD1FB0 FCVTZS W8, S0",
+        "amount_pair_store": "0x00BD1FC4 STR W8, [X25, X27, LSL #2]",
+        "resource_id_dispatch": [
+          "0x00BD1FC8 LDR W8, [X25, W26, SXTW]",
+          "0x00BD1FCC CMP W8, 0x1",
+          "0x00BD1FD4 CBNZ W8, 0xBD20B8"
+        ],
+        "float_ledger_update": [
+          "0x00BD2138 BL 0xB3C18C (read current resource value)",
+          "0x00BD2164 BL 0xB3C234 (write updated resource value)"
+        ],
+        "verified_rule": "The truncated reward amount is stored before dispatch, and the dispatch conditions inspect the resource ID. The resource update path adds the amount and writes the float-ledger key without an amount-zero skip; an exact-zero reward therefore materializes an absent key with value 0."
+      },
+      "fightreward_rows": [
+        {
+          "target_index": 0,
+          "pairs": [
+            [
+              0,
+              100
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              100
+            ],
+            [
+              10,
+              100
+            ]
+          ]
+        },
+        {
+          "target_index": 1,
+          "pairs": [
+            [
+              0,
+              500
+            ],
+            [
+              1,
+              30
+            ],
+            [
+              2,
+              400
+            ],
+            [
+              10,
+              400
+            ],
+            [
+              3,
+              30
+            ],
+            [
+              11,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 2,
+          "pairs": [
+            [
+              0,
+              1000
+            ],
+            [
+              1,
+              90
+            ],
+            [
+              2,
+              1000
+            ],
+            [
+              10,
+              1000
+            ],
+            [
+              3,
+              100
+            ],
+            [
+              11,
+              100
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              12,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 3,
+          "pairs": [
+            [
+              0,
+              2500
+            ],
+            [
+              1,
+              200
+            ],
+            [
+              3,
+              350
+            ],
+            [
+              11,
+              350
+            ],
+            [
+              4,
+              100
+            ],
+            [
+              12,
+              100
+            ],
+            [
+              5,
+              30
+            ],
+            [
+              13,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 4,
+          "pairs": [
+            [
+              0,
+              4000
+            ],
+            [
+              1,
+              300
+            ],
+            [
+              4,
+              350
+            ],
+            [
+              12,
+              350
+            ],
+            [
+              5,
+              100
+            ],
+            [
+              13,
+              100
+            ],
+            [
+              6,
+              30
+            ],
+            [
+              14,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 5,
+          "pairs": [
+            [
+              0,
+              16000
+            ],
+            [
+              1,
+              400
+            ],
+            [
+              5,
+              350
+            ],
+            [
+              13,
+              350
+            ],
+            [
+              6,
+              100
+            ],
+            [
+              14,
+              100
+            ],
+            [
+              7,
+              30
+            ],
+            [
+              15,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 6,
+          "pairs": [
+            [
+              0,
+              64000
+            ],
+            [
+              1,
+              500
+            ],
+            [
+              6,
+              350
+            ],
+            [
+              14,
+              350
+            ],
+            [
+              7,
+              100
+            ],
+            [
+              15,
+              100
+            ],
+            [
+              8,
+              30
+            ],
+            [
+              16,
+              30
+            ]
+          ]
+        },
+        {
+          "target_index": 7,
+          "pairs": [
+            [
+              0,
+              300000
+            ],
+            [
+              1,
+              1000
+            ],
+            [
+              7,
+              350
+            ],
+            [
+              15,
+              350
+            ],
+            [
+              8,
+              100
+            ],
+            [
+              16,
+              100
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              17,
+              30
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "prototype_boundary": {
+    "modeled_and_tested": [
+      "saved six-step fightbar lifecycle, progress UI, and pending-fight reload",
+      "static victory/defeat threshold and easy-preview branch",
+      "reward pair sampling and resource ledger projection, including zero-amount key materialization",
+      "victory event-1 target and full rolled reward payload capture, including zero-amount pairs",
+      "role -1/1 defeat scan, tag-12 event-102 survival, and event-2 death path",
+      "person.dead cascade for complete known inputs, including person.deadfly event 20 after combat event 2",
+      "signed combat _atk FCVTZS result, Int32 overflow saturation, and negative-value retention through the nonpositive death path"
+    ],
+    "not_verified": [
+      "Unity RNG state and cross-system call-order parity",
+      "exact phase offset between a queued xun request and its processed mainloop0 update",
+      "native chronicle page layout and whether any indirect/runtime-only interaction exists between fightreward ID 1 and the separately mapped ints[peoples] aggregate",
+      "whether the separate battle-animation coroutine uses this entire defeat-scan population or applies an independent party-size limit; person.dead effects when apprentice, legacy, or relationship inputs are incomplete",
+      "preview refresh timing and imported easy-preview state",
+      "controlled original-app input/output comparison"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-29T13:39:11+08:00",
+  "status": "GLOBAL_AUTOSELECT_TIMER_MAPPED; EVENT34_78_PROMPT_ROUTES_STATICALLY_VERIFIED; RUNTIME_TIMEOUT_UNOBSERVED",
+  "scope": "Reconcile the 11-second visible counter reported on a relationship prompt with the shipped build’s generic auto-select timer and the current prototype behavior.",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_basis": {
+    "auto_select_seconds": 60,
+    "setting": "自動選擇",
+    "localized_help": "彈框選項一分鐘後自動選擇拒絕",
+    "timer_setting_field": "dns.autoselecttime @ +0x170, initialized to 60",
+    "mode_map": "root.sf @ +0xB0; mode 0 counts down and invokes the supplied no callback at expiry; mode 1 invokes that callback immediately",
+    "named_prompt_helper": "root.showaskwhitname calls root.autoselect and starts the returned coroutine (root.txt call at 0x00BD63D8; coroutine entry 0x00BDCBEC)",
+    "source_evidence": [
+      {
+        "path": "research/evidence/native-autoselect-analysis.json",
+        "sha256": "bc9760964aac796dfdb31eb0de249991ae6d1ace0d2bf2553bffd339d381c34f"
+      },
+      {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      }
+    ],
+    "relationship_prompt_routes": {
+      "report": "research/evidence/native-relationship-autoselect-routes-analysis.json",
+      "report_sha256": "82342ef0635ee1fa0d9ecb316fc519b80e52e80b8ccc655b1c8c8e93693c2c5b",
+      "event34_callbacks": {
+        "yes": 35,
+        "no": 36
+      },
+      "event78_callbacks": {
+        "yes": 78,
+        "no": 79
+      },
+      "shared_prompt_helper": "root.showaskwhitname at 0x00B93D4C",
+      "autoselect_helper": "root.autoselect via root.showaskwhitname at 0x00BD63D8",
+      "basis": "Hash-pinned root.dayevent control-flow reachability and raw ARM64 call/ID instruction words."
+    }
+  },
+  "observation_reconciliation": {
+    "reported_display": "(11s) beside 否 on the relationship prompt",
+    "interpretation": "This is an observed remaining-counter value, not evidence that the configured timeout lasts 11 seconds. It is consistent with the native 60-second setting after some elapsed time.",
+    "source": {
+      "path": "research/evidence/reports/20261023-relationship-event-78-79-analysis.md",
+      "sha256": "78cb1f5ebafff2757151d3ebef7207cc6efa8d9d2a9e00c4ca735406ddb2ccc9"
+    },
+    "runtime_timer_progression_observed": false,
+    "native_timeout_callback_observed": false
+  },
+  "prototype": {
+    "countdown_seconds": 60,
+    "mode_behavior": "The current UI reads the native auto-select mode; countdown mode shows a per-second counter and declines at zero, immediate mode schedules the decline callback immediately. The hash-pinned event34 (callbacks 35/36) and event78 (callbacks 78/79) branches both reach root.showaskwhitname, which calls root.autoselect.",
+    "source_files": [
+      {
+        "path": "src/data.mjs",
+        "sha256": "114314e59e654b352d2c8d7e94026ad0e72759e98ca3ef4e296eae90394279ae"
+      },
+      {
+        "path": "src/main.mjs",
+        "sha256": "32561696ae563cd03844b04ab962eebbda1903cae57da86b227c1dbed98612f5"
+      }
+    ],
+    "matches_global_static_rule": true
+  },
+  "unresolved": [
+    "No controlled native run observed the countdown progression or timeout callback for event 34 or event 78.",
+    "Timer behavior across app suspension, scene changes, save/reload, and Unity time-scale changes remains unobserved.",
+    "The original report maps event 78 acceptance/refusal through localized text and state changes; that mapping remains an inference."
+  ],
+  "related_evidence": [
+    {
+      "path": "research/evidence/native-partner-history-analysis.json",
+      "sha256": "ff2242d72f934ad24fbcb52152f567576eb2339c869024854e71b8abf7ac7f6d"
+    },
+    {
+      "path": "research/evidence/native-autoselect-analysis.json",
+      "sha256": "bc9760964aac796dfdb31eb0de249991ae6d1ace0d2bf2553bffd339d381c34f"
+    },
+    {
+      "path": "research/evidence/native-relationship-autoselect-routes-analysis.json",
+      "sha256": "82342ef0635ee1fa0d9ecb316fc519b80e52e80b8ccc655b1c8c8e93693c2c5b"
+    }
+  ]
+}

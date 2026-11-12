@@ -1,0 +1,327 @@
+{
+  "subject": "Native dns.soul and dns.lv_soul progression in person.addday",
+  "status": "PASS_HASH_PINNED_STATIC_RECOVERY_AND_CONSUMER",
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "person_addday_equipment_soul_progression": {
+    "method": "person.addday()",
+    "slot_index": 4,
+    "slot_description": "fifth equipment slot",
+    "native_gate": "non-guest person; equip[4] exists; equipment.level >= 6; equipment.soulb == false",
+    "per_call_update": "equipment.soul += dns.lv_soul[person._level_l]",
+    "completion_gate": "updated equipment.soul >= dns.soul[equipment.level]",
+    "completion_write": "equipment.soulb = true",
+    "tables": {
+      "soul": {
+        "offset": "0x250",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120000,
+          36000,
+          36000
+        ],
+        "consumer_role": "threshold indexed by equipped item level",
+        "initializer_calls": {
+          "initialize_array": "0x00B30CC0",
+          "static_store": "0x00B30CCC"
+        }
+      },
+      "lv_soul": {
+        "offset": "0x258",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "consumer_role": "per-addday gain indexed by person._level_l",
+        "initializer_calls": {
+          "initialize_array": "0x00B30CF4",
+          "static_store": "0x00B30D00"
+        }
+      }
+    },
+    "equipment_fields": {
+      "level": "0x50",
+      "soul": "0x54",
+      "soulb": "0x29"
+    },
+    "person_fields": {
+      "equip": "0xC8",
+      "_level_l": "0xD8",
+      "_guest": "0x158"
+    },
+    "verified_instructions": {
+      "0x00b0d3a8": "LDRB W8, [X19 + 0x158]",
+      "0x00b0d3ac": "TBNZ X8, 0x0, 0xB0D75C",
+      "0x00b0d3b0": "LDR X8, [X19 + 0xC8]",
+      "0x00b0d3bc": "CMP W9, 0x4",
+      "0x00b0d3c4": "LDR W8, [X8 + 0x30]",
+      "0x00b0d3cc": "B.EQ 0xB0D75C",
+      "0x00b0d4a8": "LDR W8, [X21 + 0x50]",
+      "0x00b0d4ac": "CMP W8, 0x6",
+      "0x00b0d4b4": "LDRB W8, [X21 + 0x29]",
+      "0x00b0d4b8": "TBNZ X8, 0x0, 0xB0D75C",
+      "0x00b0d4c4": "LDR W22, [X21 + 0x54]",
+      "0x00b0d4e0": "LDR X9, [X8 + 0x258]",
+      "0x00b0d4e8": "LDRSW X10, [X19 + 0xD8]",
+      "0x00b0d4f8": "ADD X9, X9, X10, 0x2, LSL",
+      "0x00b0d4fc": "LDR W9, [X9 + 0x20]",
+      "0x00b0d500": "ADD W9, W9, W22",
+      "0x00b0d504": "STR W9, [X21 + 0x54]",
+      "0x00b0d508": "LDR X8, [X8 + 0x250]",
+      "0x00b0d510": "LDRSW X10, [X21 + 0x50]",
+      "0x00b0d520": "ADD X8, X8, X10, 0x2, LSL",
+      "0x00b0d524": "LDR W8, [X8 + 0x20]",
+      "0x00b0d528": "CMP W9, W8",
+      "0x00b0d52c": "B.LT 0xB0D75C",
+      "0x00b0d530": "MOVZ W8, 0x1",
+      "0x00b0d534": "STRB W8, [X21 + 0x29]",
+      "0x00b0d53c": "BL 0x16E6848",
+      "0x00b0d540": "FMOV S1, 0.5",
+      "0x00b0d544": "FCMP S0, S1",
+      "0x00b0d548": "MOVZ W8, 0x3",
+      "0x00b0d54c": "MOVZ W9, 0x4",
+      "0x00b0d550": "CSEL W22, W9, W8, GT",
+      "0x00b0d5fc": "FMOV S8, 3",
+      "0x00b0d624": "LDR S0, [X8 + 0x20]",
+      "0x00b0d628": "FMUL S0, S0, S8",
+      "0x00b0d62c": "STR S0, [X8 + 0x20]",
+      "0x00b0d648": "LDRSW X9, [X8 + 0x380]",
+      "0x00b0d678": "BL 0xB7765C",
+      "0x00b0d680": "STRB W8, [X21 + 0x28]",
+      "0x00b0d684": "MOV X0, X19",
+      "0x00b0d68c": "BL 0xB3F500",
+      "0x00b0d6ac": "BL 0xB9ACE0",
+      "0x00b0d6d8": "MOVZ W9, 0x21",
+      "0x00b0d6dc": "STR W9, [X1 + 0x24]",
+      "0x00b0d6e8": "LDR W8, [X21 + 0x10]",
+      "0x00b0d6ec": "STR W8, [X1 + 0x28]",
+      "0x00b0d6f8": "BL 0xB452A4",
+      "0x00b0d724": "MOVZ W9, 0x21",
+      "0x00b0d728": "STR W9, [X1 + 0x20]",
+      "0x00b0d734": "LDUR W9, [X19 + 0x28]",
+      "0x00b0d738": "STR W9, [X1 + 0x24]",
+      "0x00b0d744": "LDR W8, [X21 + 0x10]",
+      "0x00b0d748": "STR W8, [X1 + 0x28]",
+      "0x00b0d758": "BL 0xB72B70"
+    },
+    "completion_branch": {
+      "selector": {
+        "random_method": "UnityEngine.Random.get_value()",
+        "comparison": "Random.value > 0.5 selects code 4; otherwise code 3",
+        "instructions": [
+          "0x00B0D53C",
+          "0x00B0D540",
+          "0x00B0D544",
+          "0x00B0D548",
+          "0x00B0D54C",
+          "0x00B0D550"
+        ]
+      },
+      "equipment_effects": {
+        "vector_field_offset": "0x20",
+        "vector_length_field": "dns.effectlength at 0x380",
+        "per_value_multiplier": 3.0,
+        "instructions": [
+          "0x00B0D5FC",
+          "0x00B0D624",
+          "0x00B0D628",
+          "0x00B0D62C",
+          "0x00B0D648"
+        ]
+      },
+      "history": {
+        "event_id": 33,
+        "personal_input_payload": [
+          0,
+          33,
+          "equipment.id"
+        ],
+        "sect_payload": [
+          33,
+          "person.id",
+          "equipment.id"
+        ],
+        "instructions": [
+          "0x00B0D6D8",
+          "0x00B0D6DC",
+          "0x00B0D6E8",
+          "0x00B0D6EC",
+          "0x00B0D6F8",
+          "0x00B0D724",
+          "0x00B0D728",
+          "0x00B0D734",
+          "0x00B0D738",
+          "0x00B0D744",
+          "0x00B0D748",
+          "0x00B0D758"
+        ]
+      },
+      "soul_face": {
+        "method": "dns.randomsoulface(type)",
+        "face_selector_values": [
+          3,
+          4
+        ],
+        "result_vector": "Int32[22]",
+        "draw_count": 6,
+        "equipment_id_index": 0,
+        "equipment_id_source": "equip.id at +0x10",
+        "runtime_face_dictionary": "dns.equipsface[equip.type][equip.id] via Dictionary.set_Item",
+        "save_method": "root.savenewequipface(face, type)",
+        "save_collection": "dns.saveequipsface[equip.type]",
+        "queue_category_source": "equip.type at +0x2C",
+        "instructions": [
+          "0x00B0D56C",
+          "0x00B0D580",
+          "0x00B0D584",
+          "0x00B0D5D0",
+          "0x00B0D5E4",
+          "0x00B0D5F0"
+        ],
+        "analysis": "research/evidence/native-equipment-soul-face-analysis.json"
+      },
+      "savenewequip": {
+        "method": "root.savenewequip(equip)",
+        "order": [
+          "set equip.onchange=false",
+          "serialize equip with JsonUtility.ToJson",
+          "select dns.saveequipsface[equip.type]",
+          "append the serialized string to the selected List<String>"
+        ],
+        "queue_field_offset": "dns.saveequipsface at 0xA0",
+        "equipment_fields": {
+          "onchange": "0x28",
+          "type": "0x2C"
+        },
+        "person_addday_caller_order": [
+          "call root.savenewequip at 0x00B0D678",
+          "restore equip.onchange=true at 0x00B0D680",
+          "refresh effects through person.addequipeff at 0x00B0D68C"
+        ],
+        "instructions": [
+          "0x00B776A8",
+          "0x00B776B4",
+          "0x00B776DC",
+          "0x00B7771C",
+          "0x00B0D678",
+          "0x00B0D680",
+          "0x00B0D68C"
+        ],
+        "analysis": "research/evidence/native-equipment-soul-face-analysis.json",
+        "prototype_scope": "Serialized category queue append is modeled; subsequent queue transport/flush and server-side persistence are not established."
+      },
+      "equipment_panel_refresh": {
+        "method": "root.flashequipbt(type, num)",
+        "arguments": {
+          "type": 4,
+          "num": "equipment.id at +0x10"
+        },
+        "call_order": "Called after savenewequip, onchange restoration, and person.addequipeff.",
+        "instructions": [
+          "0x00B0D6A0",
+          "0x00B0D6A4",
+          "0x00B0D6AC"
+        ],
+        "prototype_scope": "The disciple detail re-renders the fifth-slot gear's soul progress and the awakened x3 effect state; original Unity child-control updates, portrait rendering, and animation are not established."
+      },
+      "unresolved_helper_bodies": [
+        "0x00B9ACE0"
+      ]
+    }
+  },
+  "prototype": {
+    "consumer_annotation": "Both static tables are now identified in NATIVE_STATIC_FIELD_CANDIDATES.",
+    "runtime_behavior": "PARTIALLY_MODELED; advanceSeason adds the verified fifth-slot soul gain and threshold, six-draw 22-slot randomsoulface payload, native-ID keyed category face map, JSON-string save queue indexed by equip.type, 3x complete equipment-effect vector update, condition-gated effect refresh, and event-33 personal/sect history payloads. UI exposes soul progress and modeled awakenings.",
+    "unmodeled_completion_behavior": [
+      "The generated face vector and its runtime/save collections are modeled, but its final mapping into the original equipment portrait renderer remains unresolved.",
+      "person.addequipeff at 0x00B3F500 is modeled with its recovered per-item person.ccond gate, c1 scaling, and effect-tail rebuild; records without full nativeConditions retain an explicitly incomplete estimate. The savenewequip JSON-string append to the category queue is modeled; queue transport/flush and server-side persistence are unknown. person.addday calls flashequipbt with category 4 and the native equipment ID after refreshing effects; the prototype re-renders the fifth-slot soul state, while exact Unity child controls, portrait mapping, and animation remain unresolved.",
+      "UnityEngine.Random is injected from the prototype RNG; Unity's original shared random stream was not replayed."
+    ]
+  },
+  "sources": [
+    {
+      "path": "research/evidence/native-person-ccond-analysis.json",
+      "sha256": "fa2398098fc32482709fe630fc056046a5b1d1edfae3567870c417f559378b12"
+    },
+    {
+      "path": "research/evidence/native-equipment-soul-face-analysis.json",
+      "sha256": "6613d2a032a77bc7a9e3ccfa6eb9a3d07292d022fa49e5aa35a5582953fb6879"
+    },
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+      "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt",
+      "sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+      "sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+    },
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    {
+      "path": "research/evidence/native-static-data-candidates.json",
+      "sha256": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6"
+    },
+    {
+      "path": "src/data.mjs",
+      "sha256": "d03302a9549a1b03c0eb6058378fd07ed8a8c9b74878524a67ba4e945b871618"
+    },
+    {
+      "path": "src/game.mjs",
+      "sha256": "9fb57a876d2d10757fdd3143036c526e424613d665b2798c18cebaa91ec43ef3"
+    },
+    {
+      "path": "src/main.mjs",
+      "sha256": "ed8599c16772a32655c94a312a3eead2c193c7031231abd2d759106be7a6229c"
+    }
+  ],
+  "known_limits": [
+    "The downstream portrait presentation/equipment lookup, save-queue transport/flush, and exact flashequipbt child-control and animation behavior remain unresolved.",
+    "No controlled original-app runtime comparison was performed."
+  ]
+}

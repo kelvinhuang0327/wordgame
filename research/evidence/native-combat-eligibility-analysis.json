@@ -1,0 +1,84 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_version": "2022.3.62f3",
+    "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "analysis_method": {
+    "source": [
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "research/evidence/il2cpp-game-types.json"
+    ],
+    "basis": "Cpp2IL ARM64 disassembly/ISIL, person property accessors, and IL2CPP person field declaration",
+    "source_sha256": {
+      "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      "il2cpp-game-types.json": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
+      "native-combat-eligibility-disassembly.txt": "dbbb5a3871a700b87bead3ded5a9d899ab982a9797361b879b55d869377d6ebb"
+    },
+    "native_runtime_comparison": false,
+    "decompiler_provider": "UNAVAILABLE; Ghidra decompiler, Hopper, IDA, and Kuna were not configured"
+  },
+  "methods": {
+    "root.checklive": {
+      "address": "0x00B727B0",
+      "confirmed_behavior": "Rejects the -1 special-person sentinel, missing person IDs, pets, non-live persons, persons marked leave, persons with onevent set, and guests. If person.fly is true, calls person.set_live(false) before checking live status; the prototype mirrors this mutation when evaluating combat eligibility.",
+      "field_offsets": {
+        "person.fly": "0x68",
+        "person.ispet": "0x78 (matched to the IL2CPP field declaration by native instance layout)",
+        "person._live": "0x60",
+        "person.leave": "0x136",
+        "person._guest": "0x158",
+        "person.onevent": "0x13C"
+      },
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    },
+    "person.get_live": {
+      "address": "0x00B3F0B8",
+      "confirmed_behavior": "Returns the live flag at person offset 0x60.",
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    },
+    "person.set_live": {
+      "address": "0x00B3F0C0",
+      "confirmed_behavior": "Stores the supplied live flag at person offset 0x60 and sets the dirty flag.",
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    },
+    "person.get_leave": {
+      "address": "0x00B40274",
+      "confirmed_behavior": "Returns the leave flag at person offset 0x136.",
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    },
+    "person.get_guest": {
+      "address": "0x00B402A4",
+      "confirmed_behavior": "Returns the guest flag at person offset 0x158.",
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    },
+    "root.autofightteam": {
+      "address": "0x00B7E330",
+      "confirmed_behavior": "Runs checklive for candidates, skips positive native job assignments, then selects persons aged at least 15 with current attack at least 5 and strictly greater than 70% of maximum attack. The qualifying branch calls person.set_job(-1).",
+      "thresholds": {
+        "age_min_inclusive": 15,
+        "current_attack_min_inclusive": 5,
+        "current_attack_ratio_min_exclusive": 0.7
+      },
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    }
+  },
+  "prototype_mapping": {
+    "team_eligibility": "isFightTeamEligible mirrors the recovered live and job filters used by combat totals and permits the localized sect-leader exception. The ordinary native team-page row is separately modeled by isNativeFightTeamSelectable: age >= 15 and native job 0/-1; manual row actions persist job -1 and deselection clears to 0. If fly is true, the live check sets alive=false. The -1 special-person ID is excluded.",
+    "auto_team_thresholds": "The native auto-team path skips positive native _job values, then applies age >= 15, current attack >= 5, and current attack strictly greater than 70% of maximum attack.",
+    "auto_team_job_write": "Each qualifying root.autofightteam candidate calls person.set_job(-1). The pinned root.rejob map identifies -1 as 除魔隊隊員; the prototype writes local job='guard' and nativeJob=-1, persists the change, and keeps those members combat eligible.",
+    "job_mapping": "Native roles 0 (unassigned), 1 (sect master), and -1 (exorcism-team member) are mapped. Positive native assignments are skipped by automatic selection. Manual lineups retain the sect-leader exception from localized help.",
+    "persistence": "isPet, leave, and onevent are optional validated flags; existing saves may omit them and the prototype treats them as false. The confirmed regular-row selection path writes native job -1; loading and reopening the combat route rebuilds the selected list from those members.",
+    "flight_state_persistence": "A live ascended disciple is changed to alive=false when combat eligibility is checked; startup auto-selection, the combat route, and the auto-team action persist this transition. The DOM test verifies the reload-and-combat-route path."
+  },
+  "limitations": [
+    "The native auto-team numeric job write is modeled. Persistence and precise behavior of previously selected underage/ineligible entries remain unresolved.",
+    "The native battle outcome, damage, death, protected-population reward, and party-size limit remain unresolved.",
+    "No controlled original-app run was available to validate these static observations at runtime.",
+    "Localized help permits the sect leader, but its special selection route is not linked to the regular 0/-1 row callback; the UI leaves role-1 selection unresolved."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T12:16:01+08:00",
+  "status": "PASS_NATIVE_UI_DESKTOP_COLUMN_SHARES_MATCH; RESPONSIVE_LAYOUT_NO_HORIZONTAL_OVERFLOW; PAGE_PARITY_UNVERIFIED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368 build 4",
+    "screenshot": "research/evidence/original-app-window-20261028.png",
+    "screenshot_sha256": "9246e6c317fb136a3e4750b690af4baa9d2f55ce07d101e3a828309534d59fe1",
+    "pixel_dimensions": [
+      2216,
+      1640
+    ],
+    "method": "Estimated the native status/main/event column shares from the visible vertical dividers in the captured app window; normalized to the app content bounds, excluding window chrome.",
+    "estimated_column_share_percent": {
+      "status_sidebar": 22.3,
+      "main_content": 53.7,
+      "event_sidebar": 24.0
+    }
+  },
+  "prototype": {
+    "url": "http://localhost:4174/",
+    "http_status": 200,
+    "capture": "research/evidence/prototype-native-layout-20261028.png",
+    "capture_sha256": "b82c073f626d08aeb5fe99a458e3125ad63740e2283afa2b4c7651c9d5872917",
+    "viewport_css_pixels": [
+      1856,
+      1373
+    ],
+    "device_scale_factor": 1,
+    "browser": "Google Chrome 156.0.8078.74",
+    "automation": "playwright-core 1.58.2",
+    "state": "Fresh local game in an isolated headless browser context; sect name 復刻基準; no original-app data imported.",
+    "dom_column_pixels": {
+      "status_sidebar": 417.59375,
+      "main_content": 990.96875,
+      "event_sidebar": 445.4375
+    },
+    "measured_column_share_percent": {
+      "status_sidebar": 22.5,
+      "main_content": 53.5,
+      "event_sidebar": 24.0
+    }
+  },
+  "change": {
+    "source": "src/styles.css",
+    "source_sha256": "b3ab15a06eefc57f3bbc7843a18cd8b5af26b9de28d7ea5f785ddc7e8adbd6f0",
+    "before_css": "min(24vw, 360px) / min(26vw, 390px)",
+    "after_css": "min(22.5vw, 430px) / min(24vw, 460px)",
+    "before_dom_pixels_at_1856px": {
+      "status_sidebar": 360,
+      "main_content": 1104,
+      "event_sidebar": 390
+    },
+    "before_share_percent_approx": {
+      "status_sidebar": 19.4,
+      "main_content": 59.5,
+      "event_sidebar": 21.0
+    },
+    "after_share_percent": {
+      "status_sidebar": 22.5,
+      "main_content": 53.5,
+      "event_sidebar": 24.0
+    }
+  },
+  "verification": {
+    "ui_tests": "PASS 75/75 (node --test test/ui.test.mjs)",
+    "responsive_viewports_css_pixels": [
+      1856,
+      1440,
+      1120,
+      900,
+      850,
+      390
+    ],
+    "horizontal_overflow": "none at all six widths",
+    "layout_modes": "Three columns above 850px; single content column at 850px and below."
+  },
+  "limitations": [
+    "This comparison checks only the global desktop column proportions. The original screenshot shows a loaded game with a modal; the prototype capture shows a fresh local game on the action page.",
+    "Individual native page layout, control states, text wrapping, assets, and click-by-click behavior were not compared by this capture.",
+    "The original proportions are visual estimates from a saved screenshot, not a live DOM measurement."
+  ]
+}

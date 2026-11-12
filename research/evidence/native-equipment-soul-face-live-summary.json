@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T08:04:18.606Z",
+  "status": "PASS_LIVE_LOCAL_NATIVE_EQUIPMENT_FACE_SUMMARY",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368"
+  },
+  "observation": {
+    "method": "Read-only GET from the restarted local replica server.",
+    "endpoint": "http://localhost:4174/api/native-save/summary",
+    "http_status": 200,
+    "save_available": true
+  },
+  "aggregate_counts": {
+    "nativeEquipmentFaceTablesAvailable": 1,
+    "nativeEquipmentFacesAvailable": 5802,
+    "nativeEquipmentFacesImported": 227,
+    "nativeEquipmentFaceDuplicateRowsCollapsed": 5575,
+    "nativeEquipmentFaceConflictIdsSkipped": 0,
+    "nativeEquipmentFaceOrphanRowsSkipped": 0,
+    "nativeEquipmentFaceInvalidRowsSkipped": 0
+  },
+  "limits": [
+    "This verifies the current local save through the summary route, not the browser import-confirm action.",
+    "Original-app portrait pixel parity, remote queue delivery, and Unity RNG parity remain unverified."
+  ],
+  "privacy": "Only aggregate import counts are retained; no save identifiers, person records, equipment IDs, or face-vector values are emitted."
+}

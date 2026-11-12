@@ -1,0 +1,98 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "sources": [
+    {
+      "path": "research/evidence/native-work-system-ghidra-disassembly.txt",
+      "sha256": "de7f47c88756f99d47437ff3099ed327f6eb9f577aa6e004d2c1f3bc1beda441",
+      "scope": "root.cwtime branch at 0x00BDAE18, including completion, creator, panel refresh, and history payload writes"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "scope": "same-build Cpp2IL ISIL for root.cwtime and root.createquip"
+    },
+    {
+      "path": "research/evidence/native-work-role-paths.json",
+      "sha256": "8033ce94900a2ce5e7ee90e736ca40b4a2c2bc52921ab19cdd5eada0a28af391",
+      "scope": "hash-pinned work roster member-key pattern work{type}tar{slot}p{member}"
+    },
+    {
+      "path": "research/evidence/native-equipment-condition-generation-analysis.json",
+      "scope": "createquip condition-array and Unity quality-roll behavior"
+    },
+    {
+      "path": "research/evidence/equipment-generation-analysis.json",
+      "scope": "createquip category, effect-table, and generated effect-value behavior"
+    }
+  ],
+  "cwtime_forge_completion": {
+    "method": "root.cwtime(System.Int32 type)",
+    "entry_address": "0x00BDAE18",
+    "work_type": 6,
+    "completion_callsite": "0x00BDC900",
+    "selected_target_becomes_forge_level": true,
+    "maker_lookup": {
+      "key_pattern": "work6tar{slot}p0",
+      "meaning": "first member ID in the completed native target roster slot",
+      "missing_dictionary_key_value": 0,
+      "evidence": "root.cwtime builds the constant first-member lookup; native-work-role-paths.json confirms p{member} roster keys and native-time-initial-state-analysis.json confirms missing mydicint keys return zero"
+    },
+    "creator_call": {
+      "method": "root.createquip(System.Int32 lv, System.Int32 maker, System.Int32 type0 = -1)",
+      "address": "0x00B76BF0",
+      "arguments": [
+        "selected target / forge level",
+        "work6tar{slot}p0",
+        -1
+      ],
+      "type0_minus_one": "selects a random equipment category",
+      "native_record_id": "starts at forgeLevel × 10000 and increments until the selected category dictionary has a free ID",
+      "persistent_creator_call": "root.savenewequip is called at the end of root.createquip."
+    },
+    "post_creation": {
+      "ui_refresh": {
+        "method": "root.flashequipbt",
+        "callsite": "0x00BDC918",
+        "arguments": [
+          "created gear type",
+          "created gear level"
+        ]
+      },
+      "history_event": {
+        "event_id": 11,
+        "callsite": "root.cwtime event-11 payload block at 0x00BDC91C–0x00BDC978",
+        "payload": [
+          11,
+          "target roster slot index",
+          "created gear type",
+          "created gear level"
+        ],
+        "payload_length": 4
+      }
+    }
+  },
+  "prototype_coverage": {
+    "implemented": [
+      "Imported W6 completion passes the saved p0 maker ID (or the native missing-key default zero) into equipment creation.",
+      "Newly created gear preserves its maker and native category-scoped ID while retaining a separate local UI ID.",
+      "The recovered creator side effect writes the exact four-integer event-11 payload and the local gear list refreshes the equipment panel."
+    ],
+    "estimated": [
+      "UnityEngine.Random state and exact sampling distribution.",
+      "Generated subtype/display-name parity and complete native-app UI/runtime timing parity."
+    ],
+    "fresh_game_scope": "Fresh-game W6 production still uses the explicitly labeled prototype flow; this evidence-derived branch applies to imported native saves."
+  },
+  "confidence": "Derived from same-build hash-pinned ARM64/Ghidra and Cpp2IL ISIL evidence, corroborated by the separate native work-role and equipment-generation analyses.",
+  "remaining_unknowns": [
+    "Unity RNG sequence parity for category, subtype, effects, and condition rolls.",
+    "Exact generated display-name source/template and controlled original-app crafting comparison.",
+    "Original wall-clock callback cadence and full visible inventory conversion."
+  ]
+}

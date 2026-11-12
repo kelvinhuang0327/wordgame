@@ -1,0 +1,360 @@
+{
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "person_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "person_layout": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    "localization": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    }
+  },
+  "eligibility": {
+    "ctoday_person_addday_call_count": 2,
+    "guest_callsite": "0x00BCEBD0",
+    "non_guest_callsite": "0x00BCEE24",
+    "excludes_pets": "root.ctoday checks ispet at +0x78 before either addday call",
+    "non_guest_path": "root.ctoday routes guest records through 0x00BCEBD0 and non-guests through 0x00BCEE24 after root-side fly/live/leave checks",
+    "guest_path": "person.addday routes guest records through the event-time branch at +0x158, before the age-gated non-guest event logic",
+    "person_addday_age_minimum": 15,
+    "person_addday_skips_onevent": true,
+    "person_addday_skips_leave": true,
+    "guest_awakening_path": "guest branch returns before the rare awakening gate",
+    "field_offsets": {
+      "age": "0x6C",
+      "pet": "0x78",
+      "fly": "0x68",
+      "linggen": "0x80",
+      "tags": "0xC0",
+      "leave": "0x136",
+      "onevent": "0x13C",
+      "guest": "0x158"
+    }
+  },
+  "procedure": {
+    "name": "person.addday()",
+    "entry": "0x00B0CDA8",
+    "gate_order": [
+      "Random.value is drawn after the age/onevent/leave checks",
+      "tag 4 selects 1/3600; otherwise 1/36000",
+      "the strict rare gate is checked before _linggen == 7",
+      "if tag 7 is absent, a strict Random.value < 0.4 selects event 99",
+      "otherwise, if tag 8 is absent, a second strict Random.value < 0.4 selects event 100",
+      "all remaining mixed-root outcomes select event 98"
+    ],
+    "constants": {
+      "tag4_rate": {
+        "address": "0x01A9A520",
+        "value": 0.0002777777777777778,
+        "raw_hex": "dfbc9a785634323f"
+      },
+      "base_rate": {
+        "address": "0x01A9A530",
+        "value": 2.777777777777778e-05,
+        "raw_hex": "322e915a8a20fd3e"
+      },
+      "outcome_rate": {
+        "address": "0x01A4EC20",
+        "value": 0.4,
+        "raw_hex": "9a9999999999d93f"
+      }
+    },
+    "tag4_effect_assessment": {
+      "trait_id": 4,
+      "name": "氣運之子",
+      "description": "容易觸發正面的修煉事件",
+      "rare_awakening_gate_multiplier": 10,
+      "outcomes": [
+        98,
+        99,
+        100
+      ],
+      "assessment": "inference_from_localized_help_and_hash_pinned_native_branch",
+      "interpretation": "The localized help says tag 4 makes positive cultivation events easier to trigger. In person.addday, tag 4 selects a 1/3600 gate instead of 1/36000 for events 98–100, whose localized outcomes improve the mixed-root character. This is consistent with the help text; it does not prove these are the only positive cultivation events affected by tag 4 or its exclusive purpose."
+    },
+    "event_outputs": {
+      "98": {
+        "linggen_id": 0,
+        "linggen_flags_range": "Random.Range(5.0f, 7.99f), truncate to 5..7",
+        "added_tag": null,
+        "refresh_order": [
+          "book",
+          "equipment",
+          "legacy"
+        ]
+      },
+      "99": {
+        "linggen_id": 3,
+        "linggen_flags_range": "Random.Range(0.0f, 4.99f), truncate to 0..4",
+        "added_tag": 7,
+        "refresh_order": [
+          "book",
+          "equipment",
+          "legacy"
+        ]
+      },
+      "100": {
+        "linggen_id": 3,
+        "linggen_flags_range": "Random.Range(0.0f, 4.99f), truncate to 0..4",
+        "added_tag": 8,
+        "refresh_order": [
+          "book",
+          "equipment",
+          "legacy"
+        ]
+      }
+    },
+    "history_writes": {
+      "personal_method": "person.addhistory(System.Int32[]), call target 0xB452A4",
+      "sect_method": "root.addhistorya(System.Int32[]), call target 0xB72B70",
+      "sect_payload": "[event ID, person.id]",
+      "personal_year_header": "root.ints['year'] is the shared person.addhistory header input; event-time refresh ordering remains unverified"
+    },
+    "anchors": {
+      "age_gate": {
+        "address": "0x00B0DB34",
+        "instruction": "CMP W8, 0xF"
+      },
+      "onevent_gate": {
+        "address": "0x00B0DB40",
+        "instruction": "TBNZ X8, 0x0, 0xB0D37C"
+      },
+      "leave_gate": {
+        "address": "0x00B0DB48",
+        "instruction": "TBNZ X8, 0x0, 0xB0D37C"
+      },
+      "guest_path_selector": {
+        "address": "0x00B0D910",
+        "instruction": "B.NE 0xB0DB30"
+      },
+      "tag4_contains": {
+        "address": "0x00B0DEA8",
+        "instruction": "BL 0xD028EC"
+      },
+      "rare_roll": {
+        "address": "0x00B0DEB4",
+        "instruction": "BL 0x16E6848"
+      },
+      "tag4_rate_select": {
+        "address": "0x00B0DEC8",
+        "instruction": "FCSEL D1, D10, D9, NE"
+      },
+      "strict_rare_gate": {
+        "address": "0x00B0DED0",
+        "instruction": "B.LE 0xB0E170"
+      },
+      "mixed_root_gate": {
+        "address": "0x00B0DED8",
+        "instruction": "CMP W8, 0x7"
+      },
+      "tag7_contains": {
+        "address": "0x00B0DEF8",
+        "instruction": "BL 0xD028EC"
+      },
+      "event99_strict_04": {
+        "address": "0x00B0DF18",
+        "instruction": "B.PL 0xB0E2C4"
+      },
+      "event99_set_linggen": {
+        "address": "0x00B0DF28",
+        "instruction": "BL 0xB3F3E4"
+      },
+      "event99_range_upper_499_low": {
+        "address": "0x00B0DF94",
+        "instruction": "MOVZ W8, 0xAE14"
+      },
+      "event99_range_upper_499_high": {
+        "address": "0x00B0DF98",
+        "instruction": "MOVK W8, 0x409F0000"
+      },
+      "event99_root_range": {
+        "address": "0x00B0DFA8",
+        "instruction": "BL 0x16E6724"
+      },
+      "event99_add_tag7_value": {
+        "address": "0x00B0DFE8",
+        "instruction": "MOVZ W1, 0x7"
+      },
+      "event99_add_tag7": {
+        "address": "0x00B0DFF0",
+        "instruction": "BL 0xB3F434"
+      },
+      "event99_id": {
+        "address": "0x00B0E01C",
+        "instruction": "MOVZ W8, 0x63"
+      },
+      "event99_person_history": {
+        "address": "0x00B0E02C",
+        "instruction": "BL 0xB452A4"
+      },
+      "event99_sect_person_id": {
+        "address": "0x00B0E078",
+        "instruction": "LDUR W8, [X19 + 0x28]"
+      },
+      "event99_sect_history": {
+        "address": "0x00B0E08C",
+        "instruction": "BL 0xB72B70"
+      },
+      "event99_refresh_book": {
+        "address": "0x00B0E098",
+        "instruction": "BL 0xB40B9C"
+      },
+      "event99_refresh_equipment": {
+        "address": "0x00B0E0A4",
+        "instruction": "BL 0xB3F500"
+      },
+      "event99_refresh_legacy": {
+        "address": "0x00B0E0B0",
+        "instruction": "BL 0xB3F8A8"
+      },
+      "tag8_contains": {
+        "address": "0x00B0E2DC",
+        "instruction": "BL 0xD028EC"
+      },
+      "event100_strict_04": {
+        "address": "0x00B0E2FC",
+        "instruction": "B.PL 0xB0E5F8"
+      },
+      "event100_set_linggen": {
+        "address": "0x00B0E30C",
+        "instruction": "BL 0xB3F3E4"
+      },
+      "event100_range_upper_499_low": {
+        "address": "0x00B0E378",
+        "instruction": "MOVZ W8, 0xAE14"
+      },
+      "event100_range_upper_499_high": {
+        "address": "0x00B0E37C",
+        "instruction": "MOVK W8, 0x409F0000"
+      },
+      "event100_root_range": {
+        "address": "0x00B0E38C",
+        "instruction": "BL 0x16E6724"
+      },
+      "event100_add_tag8_value": {
+        "address": "0x00B0E3CC",
+        "instruction": "MOVZ W1, 0x8"
+      },
+      "event100_add_tag8": {
+        "address": "0x00B0E3D4",
+        "instruction": "BL 0xB3F434"
+      },
+      "event100_id": {
+        "address": "0x00B0E400",
+        "instruction": "MOVZ W8, 0x64"
+      },
+      "event100_person_history": {
+        "address": "0x00B0E410",
+        "instruction": "BL 0xB452A4"
+      },
+      "event100_sect_person_id": {
+        "address": "0x00B0E45C",
+        "instruction": "LDUR W8, [X19 + 0x28]"
+      },
+      "event100_sect_history": {
+        "address": "0x00B0E470",
+        "instruction": "BL 0xB72B70"
+      },
+      "event100_refresh_book": {
+        "address": "0x00B0E47C",
+        "instruction": "BL 0xB40B9C"
+      },
+      "event100_refresh_equipment": {
+        "address": "0x00B0E488",
+        "instruction": "BL 0xB3F500"
+      },
+      "event100_refresh_legacy": {
+        "address": "0x00B0E494",
+        "instruction": "BL 0xB3F8A8"
+      },
+      "event98_set_linggen": {
+        "address": "0x00B0E604",
+        "instruction": "BL 0xB3F3E4"
+      },
+      "event98_range_upper_799_low": {
+        "address": "0x00B0E670",
+        "instruction": "MOVZ W8, 0xAE14"
+      },
+      "event98_range_upper_799_high": {
+        "address": "0x00B0E674",
+        "instruction": "MOVK W8, 0x40FF0000"
+      },
+      "event98_range_lower_5": {
+        "address": "0x00B0E67C",
+        "instruction": "FMOV S0, 5"
+      },
+      "event98_root_range": {
+        "address": "0x00B0E684",
+        "instruction": "BL 0x16E6724"
+      },
+      "event98_id": {
+        "address": "0x00B0E6E8",
+        "instruction": "MOVZ W8, 0x62"
+      },
+      "event98_person_history": {
+        "address": "0x00B0E6F8",
+        "instruction": "BL 0xB452A4"
+      },
+      "event98_sect_person_id": {
+        "address": "0x00B0E744",
+        "instruction": "LDUR W8, [X19 + 0x28]"
+      },
+      "event98_sect_history": {
+        "address": "0x00B0E758",
+        "instruction": "BL 0xB72B70"
+      },
+      "event98_refresh_book": {
+        "address": "0x00B0E764",
+        "instruction": "BL 0xB40B9C"
+      },
+      "event98_refresh_equipment": {
+        "address": "0x00B0E770",
+        "instruction": "BL 0xB3F500"
+      },
+      "event98_refresh_legacy": {
+        "address": "0x00B0E77C",
+        "instruction": "BL 0xB3F8A8"
+      }
+    }
+  },
+  "trait_localization": {
+    "tag4": "氣運之子",
+    "tag4c": "容易觸發正面的修煉事件"
+  },
+  "event_localization": {
+    "eventt980": "偶入秘境，在生死關頭覺醒了上古血脈，由雜靈根變為變異天靈根",
+    "eventt990": "偶入秘境，在生死關頭覺醒了上古血脈，由雜靈根成為單靈根，並獲得了無垢靈體",
+    "eventt1000": "偶入秘境，在生死關頭覺醒了上古血脈，由雜靈根成了為單靈根，並馴服了秘境異火",
+    "tag4": "氣運之子",
+    "tag4c": "容易觸發正面的修煉事件"
+  },
+  "prototype_status": {
+    "status": "IMPLEMENTED_WITH_EXPLICIT_NATIVE_INPUT_GATES",
+    "details": [
+      "The prototype applies events 98–100 inside the per-person xun loop for records with a known linggen ID, tags, age, and lifecycle flags.",
+      "Known root vectors rebuild in native usedanlist order; unknown book, gear, or legacy inputs retain their saved vectors.",
+      "Personal and sect history records are saved with events 98–100."
+    ],
+    "unity_rng_parity": false,
+    "remaining_unknowns": [
+      "The global Unity RNG seed/state and full call-order parity are not reproduced.",
+      "The adjacent rare auto-legacy creation path and all upstream event-path conditions are not fully integrated.",
+      "Controlled original-app input/output behavior has not been observed."
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+
+> sect-recreation-research@0.1.0 capture:rea
+> python3 scripts/capture_rea.py
+
+{"file": "research/evidence/rea-artifact.json", "bytes": 75124, "keys": ["evidence_id", "subject", "provider", "analysis_profile", "predicate_type", "operation", "parameters", "raw_result", "normalized_result", "confidence", "authority", "environment"]}
+{"file": "research/evidence/rea-main-macho.json", "bytes": 14747, "keys": ["evidence_id", "subject", "provider", "analysis_profile", "predicate_type", "operation", "parameters", "raw_result", "normalized_result", "confidence", "authority", "environment"]}
+{"file": "research/evidence/rea-unity-macho.json", "bytes": 408728, "keys": ["evidence_id", "subject", "provider", "analysis_profile", "predicate_type", "operation", "parameters", "raw_result", "normalized_result", "confidence", "authority", "environment"]}

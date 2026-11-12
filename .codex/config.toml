@@ -1,0 +1,7 @@
+[mcp_servers.rea]
+command = "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/rea"
+args = ["--mcp"]
+cwd = "/Users/kelvin/VibeCoding-WorkSpace/wordgame"
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+

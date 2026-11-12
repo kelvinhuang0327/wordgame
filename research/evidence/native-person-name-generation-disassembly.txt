@@ -1,0 +1,31 @@
+Native person name generation — static evidence
+Target: 建立门派 1.368 build 4, ARM64
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Static analysis only; no original-app runtime comparison.
+
+Call order:
+  root.creatperson @ 0x00B55A30 calls dns.randomface @ 0x00B2BB2C at 0x00B55C10,
+  then root.creatname @ 0x00B557DC at 0x00B55C40.
+
+root.creatname:
+  - reads the `allnamel` comma-separated list and selects one entry with
+    Random.Range(0, entryCount), storing it in person.namel at +0x18;
+  - if type == 3, reads `allnamef`; otherwise it reads `allnamef1`;
+  - selects one given-name entry with a second Random.Range(0, entryCount),
+    storing it in person.namef at +0x20.
+  - the split delimiter resolves from the raw ARM64 IL2CPP string-literal
+    handle to a comma.
+
+Traditional Chinese source-list sizes:
+  allnamel: 503 entries
+  allnamef: 569 entries
+  allnamef1: 419 entries
+  Duplicate values are preserved because they contribute to native index weight.
+
+The corresponding prototype helper is src/native-person-names.mjs. The helper
+accepts an injected bounded-int range provider; its default Math.random source
+does not claim Unity global RNG parity. dns.randomface's face vector and its 18
+valid-path draws are separately modeled; other root.creatperson RNG draws and
+the global Unity random state remain unresolved.
+
+Reproduce with: python3 scripts/analyze_native_person_name_generation.py

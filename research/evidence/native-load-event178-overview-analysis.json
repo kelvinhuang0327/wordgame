@@ -1,0 +1,89 @@
+{
+  "analysis": "Native load event 178 and overview article region",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "level0_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+    "level0_sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+  },
+  "history_event": {
+    "id": 178,
+    "loadgame_call_va": "0x00C07D1C",
+    "queue": "root.historylist1",
+    "native_text": "第{year}年 宗門繼續開始了運轉",
+    "resource_key": "eventt1780",
+    "resource_value": "宗門繼續開始了運轉",
+    "resource_path": "research/private/samples/resources.assets-40-af.json",
+    "resource_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "scene_region": {
+    "hierarchy": "Canvas[639]/root[996]/rrect[1627]/content[43]",
+    "rect_transforms": {
+      "root": 4634,
+      "rrect": 5259,
+      "content": 3691
+    },
+    "rrect_anchors_min": [1, 0],
+    "rrect_anchors_max": [1, 1],
+    "rrect_pivot": [1, 0],
+    "rrect_anchored_position": [0, 187.9],
+    "rrect_size_delta": [300, -187.9],
+    "rrect_serialized_active": false,
+    "derived_region": "rightmost 300 logical units; bottom offset 187.9 units",
+    "loadscreen_activation": {
+      "coroutine_entry_va": "0x00C0B968",
+      "state_1_sets_rrect_active_va": "0x00C0BA98",
+      "state_1_sets_rrect1_active_va": "0x00C0BAD8",
+      "order": "loadgame queues event 178 after preloopgame starts loadscreen; next loadscreen MoveNext activates rrect and rrect1"
+    },
+    "showhistory_consumer": {
+      "coroutine": "root_NestedType__showhistory_d__121",
+      "reads_historylist1_va": "0x00C0CBC8",
+      "sets_parent_to_rrect_content_va": "0x00C0CC08"
+    }
+  },
+  "prototype_mapping": {
+    "on_startup_or_manual_reload_with_saved_game": "replace transient sect feed with session-only event 178 using loaded game.year",
+    "on_successful_native_save_import": "replace transient sect feed with session-only event 178 using imported game.year",
+    "renderer": "nativeOverviewSectHistoryDisplay -> nativeOverviewSectHistoryEntries -> eventSidebar",
+    "persistence": "createGamePersistenceSnapshot clears nativeHistoryEvents"
+  },
+  "runtime_observation": {
+    "authority": "read-only capture of the running original app",
+    "capture_path": "research/private/runtime/native-live-window-20261105.png",
+    "capture_sha256": "ccf9e6798af5942b1b83ebc879b4412bbc779728e7715c615668fac653623d78",
+    "pid": 94179,
+    "window_id": 2165,
+    "observed": "The original overview right column is a populated, scrollable sect-article feed; the leader line shows age/max and a two-decimal breakthrough rate.",
+    "save_state_note": "The live capture and localhost imported save are from different times; no same-state pixel comparison is claimed."
+  },
+  "unknowns": [
+    "Original runtime frame and retention duration for event 178; it is not visible in the later live capture",
+    "Original rendered scale, line wrapping, and pixel parity"
+  ],
+  "sources": [
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadgame_d__46.txt",
+      "sha256": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadsceen_d__326.txt",
+      "sha256": "0db9d56ae0e21d8d80c7496eea2694592711974bcdc61f2a4790fdcebdc0b1e8"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__showhistory_d__121.txt",
+      "sha256": "d58de0275df6b80661d2aaa03fa4cfc982be5bf3f6afa3f0d1b8e3dc76b1cf68"
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    {
+      "path": "research/private/runtime/native-live-window-20261105.png",
+      "sha256": "ccf9e6798af5942b1b83ebc879b4412bbc779728e7715c615668fac653623d78"
+    }
+  ]
+}

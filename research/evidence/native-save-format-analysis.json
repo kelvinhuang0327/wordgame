@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "sources": [
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+      "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadgame_d__46.txt",
+      "sha256": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+      "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+    }
+  ],
+  "confirmed_format": {
+    "root_uuid_field": {
+      "name": "_uuid",
+      "offset": "0x88",
+      "source": "root.cs"
+    },
+    "cipher": "DES-CBC with PKCS7 padding; the same eight ASCII bytes are assigned as key and IV.",
+    "key_derivation": "ASCII(root._uuid.Substring(2, 8))",
+    "encoding": "UTF-8 JSON plaintext, emitted as Base64 ciphertext.",
+    "dictionary_envelope": {
+      "key_field": "re",
+      "value_field": "re",
+      "shape": "{\"re\":[...]}"
+    },
+    "key_value_alignment": "The native mydic*.setre methods pair key and value arrays by list index and require equal lengths.",
+    "observed_encrypted_map_pairs": [
+      "flags",
+      "floats0",
+      "floats",
+      "helps",
+      "ints",
+      "sf"
+    ],
+    "observed_plaintext_layouts": [
+      "JsonUtility {re:[...]} envelope",
+      "raw JSON array",
+      "bare comma-separated JSON array contents with a trailing comma",
+      "JSON-string-wrapped record objects"
+    ]
+  },
+  "prototype_implementation": {
+    "module": "scripts/native_save_format.mjs",
+    "reader": "decryptNativeSavePayload, decodeNativeSaveMapPair, decodeNativeSaveTable, and decodeNativeSaveDirectory",
+    "runtime": "Node built-in OpenSSL 3DES with K1=K2=K3, which is equivalent to the native single-DES transform and works when DES-CBC is disabled.",
+    "privacy": "Parsed values stay in memory; the directory analyzer emits only filenames, record counts, field names, primitive types, and aggregate array-shape counts. It does not print or persist native UUIDs or save values.",
+    "writer": "encryptNativeSavePayload and encodeNativeSaveMapPair generate native-format DES-CBC/PKCS7 Base64 payloads and aligned {re:[...]} key/value envelopes in memory; values follow key-map order. These helpers do not write files.",
+    "writer_validation": {
+      "status": "PASS_FOCUSED",
+      "tests": "Independent OpenSSL DES-CBC vector, key/value map encode/decode round-trip, mismatched-key rejection, and invalid-value rejection.",
+      "runtime_boundary": "No installed-app directory write-back or original-app reload was attempted."
+    },
+    "table_writer": "encodeNativeSaveTable preserves the decoded outer format (re-envelope, JSON array, bare JSON sequence, or single JSON value) and per-record JSON-string versus JSON-value representation.",
+    "directory_writer": "encodeNativeSaveDirectory reconstructs recognized plaintext table files and all six encrypted map key/value pairs in memory; it does not write files.",
+    "directory_writer_validation": {
+      "status": "PASS_READ_ONLY_NATIVE_SAVE_DIRECTORY_AND_IN_MEMORY_ROUNDTRIP",
+      "installed_snapshot": "18 plaintext tables and six encrypted maps decoded, rebuilt as 30 files in memory, and decoded again with zero table/map mismatches.",
+      "focused_tests": "PASS 31/31 codec and archive-projection tests",
+      "filesystem_writeback": false,
+      "original_app_reload_acceptance": "UNVERIFIED",
+      "full_suite": "PASS 577/577"
+    },
+    "native_zip_export": {
+      "module": "scripts/native_save_export.mjs",
+      "endpoint": "POST /api/native-save/export in scripts/serve_game.mjs",
+      "output": "A local-origin ZIP with root-level reconstructed .sa table files and encrypted map key/value files; the endpoint uses the current installed app UUID and validates names against the installed source snapshot.",
+      "status": "IMPLEMENTED_AND_FOCUSED_TESTED; ORIGINAL_APP_ACCEPTANCE_UNVERIFIED",
+      "current_evidence": "research/evidence/native-save-zip-export-analysis.json"
+    }
+  },
+  "installed_save_probe": {
+    "date": "2026-10-22",
+    "result": "PASS",
+    "details": "Read-only validation decoded all six encrypted key/value pairs and all 18 plaintext tables from the installed app Documents directory, including the trailing-comma record streams. The app UUID and save values were not emitted or written to the workspace.",
+    "scope_limit": "The read-only parser decodes all installed tables and maps. The importer converts all unique native equipment IDs using the root.loadgame category-dictionary overwrite order, maps supported live records and selected state into the playable save, and retains all 18 plaintext tables in a separate IndexedDB archive. A local read-only browser now exposes dead-person and native-history records; their gameplay semantics and original-app parity remain open.",
+    "decoded_plaintext_tables": 18,
+    "decoded_encrypted_maps": 6,
+    "analyzer": "scripts/analyze_native_save_directory.mjs",
+    "replay_command": "NATIVE_SAVE_DIRECTORY=/path/to/Documents NATIVE_SAVE_PREFERENCES=/path/to/com.hydrozoa.bac.plist npm run analyze:native-save-directory",
+    "import_analysis": "research/evidence/native-save-import-analysis.json"
+  },
+  "limitations": [
+    "The in-memory payload writer is tested against an independent OpenSSL vector, but full native directory write-back, original-app acceptance, and cross-device UUID handling remain unverified.",
+    "Dead-person and history records are available in the read-only archive browser but are not yet mapped into interactive gameplay or semantically interpreted.",
+    "Some resource, visual, and progression fields are only partially projected; controlled original-app input/output equivalence remains unknown.",
+    "In-memory directory serialization and structural/value round-trip do not establish byte-identical output or original-app acceptance.",
+    "The separate native .sa ZIP export is implemented at POST /api/native-save/export and includes reconstructed plaintext tables plus encrypted maps using the current local app UUID. Current focused tests and source hashes are recorded in native-save-zip-export-analysis.json; original-app load/restart acceptance and cross-device UUID restore remain unverified."
+  ]
+}

@@ -1,0 +1,166 @@
+Native personal-history formatter call path
+=============================================
+
+Target
+------
+  /Applications/建立门派.app, version 1.368, build 4, ARM64
+  UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+  global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+
+Formatter path
+--------------
+  root.show10history / root.showinfohis
+    -> root.addinfohistory(Int32[] list, Int32 type)
+    -> infohistory.re(Int32[]) at 0xaf06cc
+    -> root.gethistoty1(String[], type=1)
+
+In the showinfohis path, person.history is declared as List<Int32[]> at field
+offset +0x50. The method retrieves a list element and passes that Int32[] to
+root.addinfohistory before infohistory.re formats it. person.addhistory adds
+that same year-prefixed payload to person.history, then serializes an
+ID-prefixed copy through dns.saveinfolog; root.qsavegame writes the collection
+as persons_log.sa. Removing person.id from a saved row recovers the formatter
+input shape, so the serialization binding is statically confirmed.
+
+The formatter reads the array element at data offset +0x24 (list[1]). Its first
+dispatch table is at 0x1a9a3ba and covers event IDs 2–77; the second
+table is at 0x1a9a452 and covers 78–142. The verified candidate branches
+include 2, 7, 17, 18, 47, 48, 49, 68, 93, 97, 105, 106, 125 and 139. Raw instruction words at the
+array read, both range checks and both direct calls are verified against the
+target UnityFramework hash.
+
+The hash-pinned person.addhistory analysis confirms that root.ints["year"] is
+written to caller-payload element 0. That payload is passed with person.history
+as the receiver, matching this formatter's element-1 event dispatch. The method
+also builds a separate [person.id, year, event-code, tail...] array, passes it
+through helper 0xA54A68 and JsonUtility.ToJson, then appends the JSON string to
+dns.saveinfolog.re. root.qsavegame strips the list envelope and writes the
+comma-separated records to persons_log.sa.
+
+Selected candidate event branches
+---------------------------------
+  event 7: entry 0xacc -> 0xaf4264; source-array pointer slot 0x1e34250; length 4 at 0xaf4274 -> 0xa549c4
+  event 47: entry 0x138a -> 0xaf655c; source-array pointer slot 0x1e34250; length 3 at 0xaf656c -> 0xa549c4, length 5 at 0xaf657c -> 0xa549c4
+  event 48: entry 0x18fb -> 0xaf7b20; source-array pointer slot 0x1e34250; length 3 at 0xaf7b30 -> 0xa549c4, length 5 at 0xaf7b40 -> 0xa549c4
+  event 49: entry 0x36d -> 0xaf24e8; source-array pointer slot 0x1e34250; length 3 at 0xaf24f8 -> 0xa549c4, length 5 at 0xaf2508 -> 0xa549c4
+  event 68: entry 0x147e -> 0xaf692c; source-array pointer slot 0x1e34250; length 3 at 0xaf693c -> 0xa549c4, length 5 at 0xaf694c -> 0xa549c4
+  event 93: entry 0x134d -> 0xafd718; source-array pointer slot 0x1e34250; length 1 at 0xafd728 -> 0xa549c4
+  event 97: entry 0xd31 -> 0xafbea8; source-array pointer slot 0x1e34250; length 1 at 0xafbeb8 -> 0xa549c4
+  event 105: entry 0x1c4a -> 0xaffb0c; source-array pointer slot 0x1e34250; length 1 at 0xaffb1c -> 0xa549c4
+  event 106: entry 0xbca -> 0xafb90c; source-array pointer slot 0x1e34250; length 1 at 0xafb91c -> 0xa549c4
+  event 125: entry 0x1499 -> 0xafdc48; source-array pointer slot 0x1e34250; length 3 at 0xafdc58 -> 0xa549c4, length 5 at 0xafdc68 -> 0xa549c4
+  event 2: entry 0x0 -> 0xaf1734; source-array pointer slot not used; branch allocates the one-element output directly; length 1 at 0xaf1744 -> 0xa549c4
+  event 102: entry 0xf8d -> 0xafc818; source-array pointer slot not used; branch allocates the one-element output directly; length 1 at 0xafc828 -> 0xa549c4
+
+Verified personal sect-master handover event 139
+------------------------------------------------
+  dispatch entry 0x1a9a4cc (0x1e84) -> 0xb003f4
+  writer input before year mutation: [0, 139]; person.addhistory writes root.ints['year'] to payload[0]
+  return: String[1] = event0 + Int32.ToString(list[0]) + event1 + eventt1390
+  resource text: event0=第, event1=年 , eventt1390=成為新的掌門
+
+The 0xA549C4 thunk branches to 0xA87D4C. In that helper, the second argument
+drives element_size * length, the 0x20-byte Il2CppArray allocation header, and
+the returned array's +0x18 length field. Thus these integers are array lengths,
+not eventt-key indexes.
+
+Verified personal-formatter resource keys
+-----------------------------------------
+  event 2: eventt20 (event-2 formatter branch; key is read for the sole output segment)
+  event 102: event0 (unconditional lookup in the event-102 formatter branch), event1 (unconditional lookup in the event-102 formatter branch), ieventt1020 (unconditional lookup in the event-102 formatter branch)
+  event 47: eventt470 (unconditional relation-prefix lookup in event-47 branch), eventt471 (lookup reached when input Int32[] length is at least 3), eventt472 (lookup reached when input Int32[] length is at least 3)
+  event 48: eventt470 (unconditional relation-prefix lookup in event-48 branch), eventt471 (lookup reached when input Int32[] length is at least 3), eventt480 (lookup reached when input Int32[] length is at least 3)
+  event 49: eventt470 (unconditional relation-prefix lookup in event-49 branch), eventt471 (lookup reached when input Int32[] length is at least 3), eventt490 (lookup reached when input Int32[] length is at least 3)
+  event 68: eventt680 (unconditional relation-prefix lookup in event-68 branch), eventt681 (lookup reached when input Int32[] length is at least 3)
+  event 93: eventt930 (unconditional in event-93 branch)
+  event 97: eventt970 (unconditional in event-97 branch)
+  event 105: eventt1050 (unconditional in event-105 branch)
+  event 106: eventt1060 (unconditional in event-106 branch)
+  event 125: eventt1250 (unconditional prefix lookup in event-125 branch), eventt1251 (lookup is reached when input Int32[] length is at least 4)
+  event 139: event0 (read unconditionally by the event-139 branch), event1 (read unconditionally by the event-139 branch), eventt1390 (read unconditionally by the event-139 branch)
+  event 7: event0 (read unconditionally by the native event branch), event1 (read unconditionally by the native event branch), ieventt70 (read unconditionally by the native event branch), ieventt71 (read unconditionally by the native event branch)
+  event 17: event0 (read unconditionally by the native event branch), event1 (read unconditionally by the native event branch), eventt170 (read unconditionally by the native event branch), eventt171 (read unconditionally by the native event branch)
+  event 18: event0 (read unconditionally by the native event branch), event1 (read unconditionally by the native event branch), ieventt180 (read unconditionally by the native event branch), ieventt181 (read unconditionally by the native event branch)
+
+The keys above are read from branch-specific global StringLiteral handles,
+decoded through the hash-pinned IL2CPP metadata, and found in the pinned
+resources.assets TextAsset. In event 125, eventt1251 is retrieved only when
+the input Int32[] has length at least 4; eventt1250 is retrieved earlier.
+Event 97 unconditionally retrieves eventt970, whose pinned TextAsset phrase is
+"渡劫失敗，險些身死，幸好提前做足了準備，重傷保命". This proves that the
+selected-person formatter can render the phrase. The persons_log serialization
+link is confirmed; other event assemblies remain unresolved.
+
+Relationship event segments
+----------------------------
+  events 47/48/49/68 use a three-element String[] when the input payload has
+  at least four fields: (1) event0 + year + event1 + eventt47x/eventt68x +
+  relation{code}, (2) name{source-person-id}, and (3) event-specific tail.
+  Events 47/48/49 append eventt471 to eventt472/eventt480/eventt490; event 68
+  emits eventt681. The relation and name tokens use independently verified
+  shared StringLiteral handles and root.showtextwithbt resolvers. For 47/48/49,
+  person.reladead writes event ID, relation code and deceased source ID into
+  the personal payload; event 68's payload shape is independently pinned by
+  the guest-departure analysis. Native year-cache values and visual wrapping
+  remain unobserved.
+
+Event 125 segment assembly
+--------------------------
+  input: [root.ints['year'], 125, relation-code, source-person-id]
+  first output: event0 + year + event1 + eventt1250 + relation{code}
+  second output: name{source-person-id}
+  third output: eventt1251
+  relation labels: -1=心愛之人, 0=師尊, 1=父親, 2=母親, 3=道侶, 4=弟子, 5=子嗣
+  The name token and eventt1251 are emitted when input Int32[] Length >= 4.
+  The five-piece first segment uses System.String.Concat(String[]) at 0xE00EB4.
+  gethistoty1 forwards the three-element array in order to showtextwithbt;
+  the name token is resolved using the independently pinned native name table.
+  The native root.ints['year'] refresh value/timing at expulsion remains unknown.
+
+Native legacy-inheritance personal-history events 7, 17 and 18
+--------------------------------------------------------------
+  event 7 input: [root.ints['year'], 7, sourcePersonId, legacyId]
+  event 7 ordered outputs: event0 + year + event1 + ieventt70; name{sourcePersonId};
+    ieventt71; legacy{legacyId}
+  event 17 input: [root.ints['year'], 17, heirPersonId, legacyId]
+  event 17 ordered outputs: event0 + year + event1 + eventt170; legacy{ID};
+    eventt171; name{heirPersonId}
+  event 18 input: [root.ints['year'], 18, legacyId]
+  event 18 ordered outputs: event0 + year + event1 + ieventt180;
+    legacy{ID}; ieventt181
+  All three branches allocate the native String[] size and store each component at
+  its verified index. The legacy marker resolves through the native legacy
+  table and legacy.get_name(); an absent ID follows the native pblank0 fallback
+  to 不詳. Event 17's heir name uses the separately pinned name{ID} resolver.
+  Event 7 is the inherited heir's record; its event code, source-person ID,
+  legacy ID and person.addhistory call are tied to the hash-pinned person.deadfly
+  writer. The prototype year is captured from the local calendar; native year-cache
+  refresh timing and exact prefab rendering remain unknown.
+
+Native death event 2 assembly
+-----------------------------
+  input: [root.ints['year'], 2]
+  output array: one element, event0 + list[0].ToString() + event1 + eventt20
+  fixed event text: '在和魔修的戰鬥中受傷過重，不幸隕落'
+  the prototype displays its captured calendar year and labels that date as
+  local provenance; the native root.ints['year'] cache value remains unknown.
+
+Native combat tag-12 survival personal event 102
+-------------------------------------------------
+  root.ccrect0 supplies [0, 102] to person.addhistory; person.addhistory
+  prefixes root.ints['year'], producing [year, 102] for infohistory.re.
+  dispatch target: 0xafc818
+  output array: one segment assembled as event0 + Int32.ToString(list[0]) + event1 + ieventt1020
+  localized text: '在剿除魔修時險些被魔修殺死，幸好早做準備，重傷逃出'
+  the local prototype captures its calendar year; exact native cache timing
+  and controlled original-app display remain unverified.
+
+Native book-writing event 12
+----------------------------
+  dispatch entry 0x1a9a3ce -> 0xaf4b98
+  first segment: event0 + list[0].ToString() + event1 + w1re
+  localized values: '第', '年 ', '撰寫了'
+  optional second segment for Length >= 3: "book" + list[2].ToString(), resolved downstream by root.showtextwithbt (see native-history-token-resolution-analysis.json)
+  source wording: "第{year}年 撰寫了"; the root.ints["year"] refresh point is still unknown.
+
+Reproduce with: npm run analyze:native-person-history-formatter

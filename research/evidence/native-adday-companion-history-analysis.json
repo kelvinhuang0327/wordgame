@@ -1,0 +1,741 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_ADDAY_PERSONAL_HISTORY_EVENTS_103_104_107_108_109",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "events": {
+    "103": {
+      "event_id": 103,
+      "dispatch_table_entry_va": "0x1a9a484",
+      "dispatch_halfword": "0x9f4",
+      "formatter_target_va": "0xafb1b4",
+      "output_array_length": 7,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafb220"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafb28c"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xafb304"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xafb354"
+        }
+      ],
+      "ordered_output_store_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_index": 9620,
+          "resolved_literal": "event0",
+          "lookup_call_site_va": "0xafb210",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_index": 9622,
+          "resolved_literal": "event1",
+          "lookup_call_site_va": "0xafb254",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_index": 11325,
+          "resolved_literal": "name",
+          "lookup_call_site_va": "0xafb2ac",
+          "lookup_helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt1030",
+          "global_string_literal_slot_va": "0x1e6afc8",
+          "string_literal_index": 9639,
+          "resolved_literal": "eventt1030",
+          "lookup_call_site_va": "0xafb2e4",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "長期冷落道侶"
+        },
+        {
+          "key": "，",
+          "global_string_literal_slot_va": "0x1e73350",
+          "string_literal_index": 13848,
+          "resolved_literal": "，",
+          "lookup_call_site_va": null,
+          "lookup_helper_target_va": null
+        },
+        {
+          "key": "eventt1031",
+          "global_string_literal_slot_va": "0x1e6afd0",
+          "string_literal_index": 9640,
+          "resolved_literal": "eventt1031",
+          "lookup_call_site_va": "0xafb3a4",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "提出了解除道侶契約。"
+        }
+      ],
+      "writer": {
+        "input_int_array_length": 4,
+        "event_code": 103,
+        "event_code_store_va": "0xb1ead8",
+        "personal_history_writes": [
+          {
+            "recipient": "partnerPerson",
+            "person_addhistory_call_va": "0xb1eb08"
+          },
+          {
+            "recipient": "sourcePerson",
+            "person_addhistory_call_va": "0xb1ebcc"
+          }
+        ],
+        "shared_history_append": {
+          "input_int_array_length": 3,
+          "event_code": 103,
+          "input_tail": [
+            "sourcePersonId",
+            "partnerPersonId"
+          ],
+          "receiver_register": "X21",
+          "append_call_va": "0xb1eb78",
+          "append_target_va": "0xb72b70"
+        },
+        "input_tail": [
+          "sourcePersonId",
+          "partnerPersonId"
+        ],
+        "source_id_store_va": "0xb1eae8"
+      },
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt1030",
+        "name{list[3]}",
+        "，",
+        "name{list[3]} when list.Count > 3",
+        "eventt1031 when list.Count > 3"
+      ]
+    },
+    "104": {
+      "event_id": 104,
+      "dispatch_table_entry_va": "0x1a9a486",
+      "dispatch_halfword": "0x1c8a",
+      "formatter_target_va": "0xaffc0c",
+      "output_array_length": 9,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xaffc78"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xaffce4"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xaffd5c"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xaffdac"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xaffe1c"
+        }
+      ],
+      "ordered_output_store_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_index": 9620,
+          "resolved_literal": "event0",
+          "lookup_call_site_va": "0xaffc68",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_index": 9622,
+          "resolved_literal": "event1",
+          "lookup_call_site_va": "0xaffcac",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_index": 11325,
+          "resolved_literal": "name",
+          "lookup_call_site_va": "0xaffd04",
+          "lookup_helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt1030",
+          "global_string_literal_slot_va": "0x1e6afc8",
+          "string_literal_index": 9639,
+          "resolved_literal": "eventt1030",
+          "lookup_call_site_va": "0xaffd3c",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "長期冷落道侶"
+        },
+        {
+          "key": "，",
+          "global_string_literal_slot_va": "0x1e73350",
+          "string_literal_index": 13848,
+          "resolved_literal": "，",
+          "lookup_call_site_va": null,
+          "lookup_helper_target_va": null
+        },
+        {
+          "key": "eventt1031",
+          "global_string_literal_slot_va": "0x1e6afd0",
+          "string_literal_index": 9640,
+          "resolved_literal": "eventt1031",
+          "lookup_call_site_va": "0xaffdfc",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "提出了解除道侶契約。"
+        },
+        {
+          "key": "eventt1040",
+          "global_string_literal_slot_va": "0x1e6afd8",
+          "string_literal_index": 9641,
+          "resolved_literal": "eventt1040",
+          "lookup_call_site_va": "0xaffe6c",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "心中隱隱後悔"
+        }
+      ],
+      "writer": {
+        "input_int_array_length": 4,
+        "event_code": 104,
+        "event_code_store_va": "0xb1bed8",
+        "personal_history_writes": [
+          {
+            "recipient": "partnerPerson",
+            "person_addhistory_call_va": "0xb1bf08"
+          },
+          {
+            "recipient": "sourcePerson",
+            "person_addhistory_call_va": "0xb1bfcc"
+          }
+        ],
+        "shared_history_append": {
+          "input_int_array_length": 3,
+          "event_code": 104,
+          "input_tail": [
+            "sourcePersonId",
+            "partnerPersonId"
+          ],
+          "receiver_register": "X21",
+          "append_call_va": "0xb1bf78",
+          "append_target_va": "0xb72b70"
+        },
+        "input_tail": [
+          "sourcePersonId",
+          "partnerPersonId"
+        ],
+        "source_id_store_va": "0xb1bee8"
+      },
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt1030",
+        "name{list[3]}",
+        "，",
+        "name{list[3]} when list.Count > 3",
+        "eventt1031 when list.Count > 3",
+        "name{list[2]} when list.Count > 2",
+        "eventt1040 when list.Count > 2"
+      ]
+    },
+    "107": {
+      "event_id": 107,
+      "dispatch_table_entry_va": "0x1a9a48c",
+      "dispatch_halfword": "0xdf8",
+      "formatter_target_va": "0xafc1c4",
+      "output_array_length": 1,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafc230"
+        }
+      ],
+      "ordered_output_store_indexes": [
+        0
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_index": 9620,
+          "resolved_literal": "event0",
+          "lookup_call_site_va": "0xafc220",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_index": 9622,
+          "resolved_literal": "event1",
+          "lookup_call_site_va": "0xafc264",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "eventt1070",
+          "global_string_literal_slot_va": "0x1e6aff0",
+          "string_literal_index": 9644,
+          "resolved_literal": "eventt1070",
+          "lookup_call_site_va": "0xafc290",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "在遊歷時得到了一枚訊息不明的蛋"
+        }
+      ],
+      "writer": {
+        "input_int_array_length": 2,
+        "event_code": 107,
+        "event_code_store_va": "0xb1de1c",
+        "personal_history_writes": [
+          {
+            "recipient": "sourcePerson",
+            "person_addhistory_call_va": "0xb1de2c"
+          }
+        ],
+        "input_tail": []
+      },
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1 + eventt1070"
+      ]
+    },
+    "108": {
+      "event_id": 108,
+      "dispatch_table_entry_va": "0x1a9a48e",
+      "dispatch_halfword": "0x13cd",
+      "formatter_target_va": "0xafd918",
+      "output_array_length": 5,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafd984"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafd9f0"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafda68"
+        }
+      ],
+      "ordered_output_store_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_index": 9620,
+          "resolved_literal": "event0",
+          "lookup_call_site_va": "0xafd974",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_index": 9622,
+          "resolved_literal": "event1",
+          "lookup_call_site_va": "0xafd9b8",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_index": 11325,
+          "resolved_literal": "name",
+          "lookup_call_site_va": "0xafda10",
+          "lookup_helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt1080",
+          "global_string_literal_slot_va": "0x1e6aff8",
+          "string_literal_index": 9645,
+          "resolved_literal": "eventt1080",
+          "lookup_call_site_va": "0xafda48",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "儲物袋裡的蛋竟然孵化出了一隻幼龍。它對"
+        },
+        {
+          "key": "eventt1081",
+          "global_string_literal_slot_va": "0x1e6b000",
+          "string_literal_index": 9646,
+          "resolved_literal": "eventt1081",
+          "lookup_call_site_va": "0xafdab8",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "頗為依戀，主動簽訂了主僕契約"
+        }
+      ],
+      "writer": {
+        "input_int_array_length": 3,
+        "event_code": 108,
+        "event_code_store_va": "0xb1d03c",
+        "personal_history_writes": [
+          {
+            "recipient": "sourcePerson",
+            "person_addhistory_call_va": "0xb1d05c"
+          }
+        ],
+        "input_tail": [
+          "sourcePersonId"
+        ],
+        "source_id_store_va": "0xb1d04c"
+      },
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt1080",
+        "name{list[2]}",
+        "eventt1081"
+      ]
+    },
+    "109": {
+      "event_id": 109,
+      "dispatch_table_entry_va": "0x1a9a490",
+      "dispatch_halfword": "0xe38",
+      "formatter_target_va": "0xafc2c4",
+      "output_array_length": 5,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafc330"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafc39c"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafc414"
+        }
+      ],
+      "ordered_output_store_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_index": 9620,
+          "resolved_literal": "event0",
+          "lookup_call_site_va": "0xafc320",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_index": 9622,
+          "resolved_literal": "event1",
+          "lookup_call_site_va": "0xafc364",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_index": 11325,
+          "resolved_literal": "name",
+          "lookup_call_site_va": "0xafc3bc",
+          "lookup_helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt1090",
+          "global_string_literal_slot_va": "0x1e6b008",
+          "string_literal_index": 9647,
+          "resolved_literal": "eventt1090",
+          "lookup_call_site_va": "0xafc3f4",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "儲物袋裡的蛋竟然孵化出了一隻雛鳳。它對"
+        },
+        {
+          "key": "eventt1081",
+          "global_string_literal_slot_va": "0x1e6b000",
+          "string_literal_index": 9646,
+          "resolved_literal": "eventt1081",
+          "lookup_call_site_va": "0xafc464",
+          "lookup_helper_target_va": "0xcc027c",
+          "localized_text": "頗為依戀，主動簽訂了主僕契約"
+        }
+      ],
+      "writer": {
+        "input_int_array_length": 3,
+        "event_code": 109,
+        "event_code_store_va": "0xb1d194",
+        "personal_history_writes": [
+          {
+            "recipient": "sourcePerson",
+            "person_addhistory_call_va": "0xb1d1b4"
+          }
+        ],
+        "input_tail": [
+          "sourcePersonId"
+        ],
+        "source_id_store_va": "0xb1d1a4"
+      },
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt1090",
+        "name{list[2]}",
+        "eventt1081"
+      ]
+    }
+  },
+  "partner_field_gates": {
+    "event142_source_partner_minus_one_gate": {
+      "address_va": "0xb1ef28",
+      "field": "person.partner",
+      "field_offset": "0xA4",
+      "prototype_field": "partnerId",
+      "arm64_instruction_word": "0xb940a668"
+    },
+    "event142_old_partner_lookup": {
+      "address_va": "0xb1ef68",
+      "field": "person.partner",
+      "field_offset": "0xA4",
+      "prototype_field": "partnerId",
+      "arm64_instruction_word": "0xb940a668"
+    },
+    "event142_friend_unpartnered_gate": {
+      "address_va": "0xb1f180",
+      "field": "person.partner",
+      "field_offset": "0xA4",
+      "prototype_field": "partnerId",
+      "arm64_instruction_word": "0xb940a688"
+    },
+    "event145_candidate_unpartnered_gate": {
+      "address_va": "0xb2157c",
+      "field": "person.partner",
+      "field_offset": "0xA4",
+      "prototype_field": "partnerId",
+      "arm64_instruction_word": "0xb940a508"
+    }
+  },
+  "partner_field_scope": "Hash-pinned person.adday event142/145 source, old-partner, friend, and candidate eligibility reads use person.partner (+0xA4), projected as partnerId; _partner0 (+0x164) is a separate field.",
+  "writer_scope": "Events 103/104 write personal histories to the partner (X20) then source (X19); each stores event/source/partner after its year slot. Their shared-history append also stores event/source/partner. Events 107/108/109 write only to the source person in the confirmed routed branches. These are static target observations, not runtime screenshots or proof of every route.",
+  "limitations": [
+    "Native UI line wrapping and a controlled original-app screenshot comparison remain unverified.",
+    "The separate root.addhistorya/main history consumer is not projected by the personal persons_log adapter."
+  ],
+  "source_sha256": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "raw_arm64_instruction_words": {
+    "0xb1ef28": "0xb940a668",
+    "0xb1ef68": "0xb940a668",
+    "0xb1f180": "0xb940a688",
+    "0xb2157c": "0xb940a508",
+    "0xafb278": "0xd2800001",
+    "0xafb27c": "0x97f92cd0",
+    "0xafb2b8": "0x52800021",
+    "0xafb2bc": "0x97f92cc0",
+    "0xafb2f0": "0x52800041",
+    "0xafb2f4": "0x97f92cb2",
+    "0xafb328": "0x52800061",
+    "0xafb32c": "0x97f92ca4",
+    "0xafb340": "0x52800081",
+    "0xafb344": "0x97f92c9e",
+    "0xafb378": "0x528000a1",
+    "0xafb37c": "0x97f92c90",
+    "0xafb3b0": "0x528000c1",
+    "0xafb3b4": "0x97f92c82",
+    "0xafb1f4": "0xf0009b68",
+    "0xafb1f8": "0x913cc108",
+    "0xafb1fc": "0xf9400101",
+    "0xafb210": "0x9407141b",
+    "0xafb240": "0xf0009b68",
+    "0xafb244": "0x913d0108",
+    "0xafb248": "0xf9400101",
+    "0xafb254": "0x9407140a",
+    "0xafb29c": "0xf0009b95",
+    "0xafb2a0": "0x9111e2b5",
+    "0xafb2a4": "0xf94002a0",
+    "0xafb2ac": "0x940be4f0",
+    "0xafb2d0": "0xf0009b68",
+    "0xafb2d4": "0x913f2108",
+    "0xafb2d8": "0xf9400101",
+    "0xafb2e4": "0x940713e6",
+    "0xafb330": "0x90009bc8",
+    "0xafb334": "0x910d4108",
+    "0xafb338": "0xf9400102",
+    "0xafb390": "0xf0009b68",
+    "0xafb394": "0x913f4108",
+    "0xafb398": "0xf9400101",
+    "0xafb3a4": "0x940713b6",
+    "0xaffcd0": "0xd2800001",
+    "0xaffcd4": "0x97f91a3a",
+    "0xaffd10": "0x52800021",
+    "0xaffd14": "0x97f91a2a",
+    "0xaffd48": "0x52800041",
+    "0xaffd4c": "0x97f91a1c",
+    "0xaffd80": "0x52800061",
+    "0xaffd84": "0x97f91a0e",
+    "0xaffd98": "0x52800081",
+    "0xaffd9c": "0x97f91a08",
+    "0xaffdd0": "0x528000a1",
+    "0xaffdd4": "0x97f919fa",
+    "0xaffe08": "0x528000c1",
+    "0xaffe0c": "0x97f919ec",
+    "0xaffe40": "0x528000e1",
+    "0xaffe44": "0x97f919de",
+    "0xaffe78": "0x52800101",
+    "0xaffe7c": "0x97f919d0",
+    "0xaffc4c": "0xf0009b48",
+    "0xaffc50": "0x913cc108",
+    "0xaffc54": "0xf9400101",
+    "0xaffc68": "0x94070185",
+    "0xaffc98": "0xf0009b48",
+    "0xaffc9c": "0x913d0108",
+    "0xaffca0": "0xf9400101",
+    "0xaffcac": "0x94070174",
+    "0xaffcf4": "0xf0009b75",
+    "0xaffcf8": "0x9111e2b5",
+    "0xaffcfc": "0xf94002a0",
+    "0xaffd04": "0x940bd25a",
+    "0xaffd28": "0xf0009b48",
+    "0xaffd2c": "0x913f2108",
+    "0xaffd30": "0xf9400101",
+    "0xaffd3c": "0x94070150",
+    "0xaffd88": "0x90009ba8",
+    "0xaffd8c": "0x910d4108",
+    "0xaffd90": "0xf9400102",
+    "0xaffde8": "0xf0009b48",
+    "0xaffdec": "0x913f4108",
+    "0xaffdf0": "0xf9400101",
+    "0xaffdfc": "0x94070120",
+    "0xaffe58": "0xf0009b48",
+    "0xaffe5c": "0x913f6108",
+    "0xaffe60": "0xf9400101",
+    "0xaffe6c": "0x94070104",
+    "0xafc2b8": "0xd2800001",
+    "0xafc2bc": "0x97f928c0",
+    "0xafc204": "0xd0009b68",
+    "0xafc208": "0x913cc108",
+    "0xafc20c": "0xf9400101",
+    "0xafc220": "0x94071017",
+    "0xafc250": "0xd0009b68",
+    "0xafc254": "0x913d0108",
+    "0xafc258": "0xf9400101",
+    "0xafc264": "0x94071006",
+    "0xafc27c": "0xd0009b68",
+    "0xafc280": "0x913fc108",
+    "0xafc284": "0xf9400101",
+    "0xafc290": "0x94070ffb",
+    "0xafd9dc": "0xd2800001",
+    "0xafd9e0": "0x97f922f7",
+    "0xafda1c": "0x52800021",
+    "0xafda20": "0x97f922e7",
+    "0xafda54": "0x52800041",
+    "0xafda58": "0x97f922d9",
+    "0xafda8c": "0x52800061",
+    "0xafda90": "0x97f922cb",
+    "0xafdac4": "0x52800081",
+    "0xafdac8": "0x97f922bd",
+    "0xafd958": "0xb0009b68",
+    "0xafd95c": "0x913cc108",
+    "0xafd960": "0xf9400101",
+    "0xafd974": "0x94070a42",
+    "0xafd9a4": "0xb0009b68",
+    "0xafd9a8": "0x913d0108",
+    "0xafd9ac": "0xf9400101",
+    "0xafd9b8": "0x94070a31",
+    "0xafda00": "0xb0009b95",
+    "0xafda04": "0x9111e2b5",
+    "0xafda08": "0xf94002a0",
+    "0xafda10": "0x940bdb17",
+    "0xafda34": "0xb0009b68",
+    "0xafda38": "0x913fe108",
+    "0xafda3c": "0xf9400101",
+    "0xafda48": "0x94070a0d",
+    "0xafdaa4": "0xd0009b68",
+    "0xafdaa8": "0x91000108",
+    "0xafdaac": "0xf9400101",
+    "0xafdab8": "0x940709f1",
+    "0xafc3c8": "0x52800021",
+    "0xafc3cc": "0x97f9287c",
+    "0xafc400": "0x52800041",
+    "0xafc404": "0x97f9286e",
+    "0xafc438": "0x52800061",
+    "0xafc43c": "0x97f92860",
+    "0xafc470": "0x52800081",
+    "0xafc474": "0x97f92852",
+    "0xafc304": "0xd0009b68",
+    "0xafc308": "0x913cc108",
+    "0xafc30c": "0xf9400101",
+    "0xafc320": "0x94070fd7",
+    "0xafc350": "0xd0009b68",
+    "0xafc354": "0x913d0108",
+    "0xafc358": "0xf9400101",
+    "0xafc364": "0x94070fc6",
+    "0xafc3ac": "0xd0009b95",
+    "0xafc3b0": "0x9111e2b5",
+    "0xafc3b4": "0xf94002a0",
+    "0xafc3bc": "0x940be0ac",
+    "0xafc3e0": "0xf0009b68",
+    "0xafc3e4": "0x91002108",
+    "0xafc3e8": "0xf9400101",
+    "0xafc3f4": "0x94070fa2",
+    "0xafc450": "0xf0009b68",
+    "0xafc454": "0x91000108",
+    "0xafc458": "0xf9400101",
+    "0xafc464": "0x94070f86"
+  }
+}

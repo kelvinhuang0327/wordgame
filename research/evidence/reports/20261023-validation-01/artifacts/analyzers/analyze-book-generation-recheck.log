@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:book-generation
+> python3 scripts/analyze_native_book_generation.py
+
+Verified native book shape, conditions, effect table, literal-backed titles and volume rules; wrote research/evidence/native-book-generation-analysis.json

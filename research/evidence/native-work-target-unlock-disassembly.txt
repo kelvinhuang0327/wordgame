@@ -1,0 +1,27 @@
+root.worklock(System.Int32 num, System.Int32 tar) @ 0x00BAF4EC
+Source: .research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt
+
+Relevant ARM64 lines (verbatim):
+	0x00BAF89C LDR X9, [X20]
+	0x00BAF8A0 LDR X9, [X9 + 0xB8]
+	0x00BAF8A4 LDR X9, [X9 + 0x300]
+	0x00BAF8A8 CBZ X9, 0xBAF928
+	0x00BAF8AC LDRSW X10, [X31 + 0xC]
+	0x00BAF8B0 LDR W11, [X9 + 0x18]
+	0x00BAF8B4 CMP W10, W11
+	0x00BAF8B8 B.CS 0xBAF924
+	0x00BAF8BC ADD X9, X9, X10, 0x3, LSL
+	0x00BAF8C0 LDR X9, [X9 + 0x20]
+	0x00BAF8C4 CBZ X9, 0xBAF928
+	0x00BAF8C8 LDRSW X10, [X31 + 0x4]
+	0x00BAF8CC LDR W11, [X9 + 0x18]
+	0x00BAF8D0 CMP W10, W11
+	0x00BAF8D4 B.CS 0xBAF924
+	0x00BAF8D8 LDR W8, [X8 + 0xD8]
+	0x00BAF8DC ADD X9, X9, X10, 0x2, LSL
+	0x00BAF8E0 LDR W9, [X9 + 0x20]
+	0x00BAF8E4 CMP W8, W9
+	0x00BAF8E8 B.GE 0xBAF810
+	0x00BAF8EC MOVZ W0, 0x2
+
+Interpretation: the method loads the selected row from dns.worklock at object offset 0x300, indexes the target, reads person._level_l at offset 0xD8, and compares the realm index with the table threshold. The localized role-to-prototype-controller mapping remains an assumption.

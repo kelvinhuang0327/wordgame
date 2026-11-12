@@ -1,0 +1,32 @@
+{
+  "status": "SCENE_BINDING_UNRESOLVED",
+  "scene": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+  "game_objects": 1744,
+  "mono_behaviours": 2251,
+  "buttons": 403,
+  "root_components": [
+    {
+      "mono_behaviour_path_id": 7029,
+      "game_object_path_id": 996,
+      "game_object_name": "root",
+      "script_path_id": 273,
+      "script": {
+        "class": "root",
+        "namespace": "",
+        "assembly": "Assembly-CSharp"
+      }
+    }
+  ],
+  "callback_name_scan": {
+    "startgame9": {
+      "utf8": 0,
+      "utf16le": 0
+    },
+    "newgame": {
+      "utf8": 0,
+      "utf16le": 0
+    }
+  },
+  "button_typetree_error_example": "ValueError: Expected to read 308 bytes, but only read 32 bytes",
+  "evidence": "research/evidence/native-scene-startup-button-event-analysis.json"
+}

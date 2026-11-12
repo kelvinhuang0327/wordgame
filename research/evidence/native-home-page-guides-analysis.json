@@ -1,0 +1,396 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_TEXT_BINDING",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "method": {
+    "name": "root.showcrect1title",
+    "entry": "0x00B67DFC",
+    "body_end": "0x00B68B48",
+    "instruction_source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "body_sha256": "d19dae61eddd48119733914d53ab6efaec9539346ffe631f8e4bdc36466741d5",
+    "active_page_index_field_offset": "0x1F0",
+    "title_component_path": "title/titlebt/Text",
+    "title_lookup": "localized key w + Int32.ToString(active page index)",
+    "help_lookup": "indices 0/2/5/6 use ordered literal fragments; indices 1/3/4/7 use helpw + page index",
+    "instruction_anchors": [
+      "0x00B68044 LDR W8, [X19 + 0x1F0]",
+      "0x00B680F8 CMP W8, 0x4",
+      "0x00B68104 CMP W8, 0x2",
+      "0x00B6827C CMP W8, 0x5",
+      "0x00B68284 CMP W8, 0x6",
+      "0x00B68990 CMP W21, 0x7",
+      "0x00B684DC ADRP X8, 0x1304000",
+      "0x00B685C4 ADRP X8, 0x1304000",
+      "0x00B686A4 ADRP X8, 0x1304000",
+      "0x00B6871C ADRP X8, 0x1304000",
+      "0x00B68144 ADRP X8, 0x1304000",
+      "0x00B681BC ADRP X8, 0x1304000",
+      "0x00B68234 ADRP X8, 0x1304000",
+      "0x00B6879C ADRP X8, 0x1304000",
+      "0x00B68858 ADRP X8, 0x1304000",
+      "0x00B68914 ADRP X8, 0x1304000",
+      "0x00B682C4 ADRP X8, 0x1304000",
+      "0x00B68380 ADRP X8, 0x1304000",
+      "0x00B683F8 ADRP X8, 0x1304000"
+    ]
+  },
+  "pages": {
+    "0": {
+      "index": 0,
+      "title_key": "w0",
+      "title": "主峰",
+      "help_fragments": [
+        {
+          "key": "helpw00",
+          "text": "每個分配去採藥的外門弟子每旬可獲得",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw01",
+          "text": "。\n每個分配去挖礦的外門弟子每旬可獲得",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw02",
+          "text": "。\n每升級一級屋舍，外門弟子上限、採藥人上限、掘礦人上限增加",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw03",
+          "text": "。\n+-按鈕可以長按來快速配置人員。\n護山大陣可以防禦隨機襲來的魔修，太過薄弱的護山大陣會讓魔修突破進來直接攻擊宗門的討伐隊，引起不必要的傷亡。\n撰寫功法需要消耗10年，撰寫完成的功法將會給與宗門內所有符合條件的弟子加成。中途更換撰寫工法的人選，之前的撰寫人的進度依然會保留。",
+          "lookup": "static StringLiteral key in selected page branch"
+        }
+      ],
+      "dynamic_value_insertions": 3
+    },
+    "1": {
+      "index": 1,
+      "title_key": "w1",
+      "title": "百寶閣",
+      "help_fragments": [
+        {
+          "key": "helpw1",
+          "text": "在百寶閣可以進行靈草靈材和靈石的交換。\n買賣按鈕可以長按來快速大量買進賣出。",
+          "lookup": "helpw + page index"
+        }
+      ],
+      "dynamic_value_insertions": 0
+    },
+    "2": {
+      "index": 2,
+      "title_key": "w2",
+      "title": "伏魔峰",
+      "help_fragments": [
+        {
+          "key": "helpw20",
+          "text": "伏魔峰是派遣弟子下山降妖除魔和探索秘境的設施。\n歸屬於伏魔閣的外門弟子將接受各地的請求來清繳魔修，每名外門弟子每旬能為宗門帶來",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw21",
+          "text": "靈石和",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw22",
+          "text": "宗門庇護人數。\n+-按鈕可以長按來快速配置人員。\n組建秘境探索隊伍可派遣內門弟子探索秘境，為宗門帶回資源。\n只有在隊長存在的情況下，探索才會進行，不然就會停滯。\n隊伍總武力值包括隊長的武力值和副手們的武力值，總武力值小於秘境要求的最低武力值時，探索將會停滯。\n探索效率包括峰主的效率加成，隊長的效率加成和副手們的效率加成，效率越高，探索完一個秘境帶回資源的速度越快。\n探索完一個秘境前就更換隊伍的探索目標的話，之前秘境的探索進度也會保留，請隨意的進行目標的切換。",
+          "lookup": "static StringLiteral key in selected page branch"
+        }
+      ],
+      "dynamic_value_insertions": 2
+    },
+    "3": {
+      "index": 3,
+      "title_key": "w3",
+      "title": "神藥峰",
+      "help_fragments": [
+        {
+          "key": "helpw3",
+          "text": "神藥峰是種植靈草的地方。\n開闢藥田將能夠讓內門弟子種植等級更高的靈草。藥田種植的靈草將會每旬增加到宗門倉庫。\n只有藥田總管存在的情況下，種植才會進行，不然就會停滯。\n種植效率包括峰主的效率加成，總管的效率加成和副手們的效率加成，種植效率越高，每旬收穫的靈草數量越多。",
+          "lookup": "helpw + page index"
+        }
+      ],
+      "dynamic_value_insertions": 0
+    },
+    "4": {
+      "index": 4,
+      "title_key": "w4",
+      "title": "靈礦峰",
+      "help_fragments": [
+        {
+          "key": "helpw4",
+          "text": "靈礦峰是挖掘靈材的地方。\n開闢礦道將能夠讓內門弟子挖掘等級更高的靈材。在礦道內挖掘的靈材將會每旬增加到宗門倉庫。\n只有礦道總管存在的情況下，挖掘才會進行，不然就會停滯。\n挖掘效率包括峰主的效率加成，總管的效率加成和副手們的效率加成，挖掘效率越高，每旬收穫的靈材數量越多。",
+          "lookup": "helpw + page index"
+        }
+      ],
+      "dynamic_value_insertions": 0
+    },
+    "5": {
+      "index": 5,
+      "title_key": "w5",
+      "title": "丹鼎峰",
+      "help_fragments": [
+        {
+          "key": "helpw50",
+          "text": "丹鼎峰是門內煉丹的地方。\n歸屬於丹鼎峰的外門弟子每旬將消耗",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw51",
+          "text": "為宗門生產",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw52",
+          "text": "\n+-按鈕可以長按來快速配置人員。\n開設丹閣將能夠讓內門弟子煉製等級更高的丹藥。\n煉製丹藥時，每旬會扣除固定的素材，素材不足的情況下，煉製將會停滯。\n只有丹閣閣主存在的情況下，煉製才會進行，不然就會停滯。\n煉製效率包括峰主的效率加成，樓主的效率加成和副手們的效率加成，煉製效率越高，煉成丹藥的速度越快，相對每一枚丹藥消耗的靈草越少。\n切換煉丹目標，之前未完成的丹藥進度也會保留，請自由的進行切換。",
+          "lookup": "static StringLiteral key in selected page branch"
+        }
+      ],
+      "dynamic_value_insertions": 2
+    },
+    "6": {
+      "index": 6,
+      "title_key": "w6",
+      "title": "百器峰",
+      "help_fragments": [
+        {
+          "key": "helpw60",
+          "text": "百器峰是門內煉器的地方。\n歸屬於百器峰的外門弟子每旬將消耗",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw61",
+          "text": "生產低端的法寶換取",
+          "lookup": "static StringLiteral key in selected page branch"
+        },
+        {
+          "key": "helpw62",
+          "text": "靈石\n+-按鈕可以長按來快速配置人員。\n開設器閣將能夠讓內門弟子煉製等級更高，可用於內門弟子裝備的法寶。器閣煉製的法寶將直接歸於宗門倉庫。\n可以對煉製的法寶等級進行設定，但最終出爐的法寶種類是隨機的。\n煉製法寶時，每旬會扣除固定的素材，素材不足的情況下，煉製將會停滯。\n只有器閣閣主存在的情況下，煉製才會進行，不然就會停滯。\n煉製效率包括峰主的效率加成，閣主的效率加成和副手們的效率加成，煉製效率越高，煉成法寶的速度越快，相對每一閣法寶消耗的靈材越少。\n切換煉器目標，之前未完成的法寶進度也會保留，請自由的進行切換。",
+          "lookup": "static StringLiteral key in selected page branch"
+        }
+      ],
+      "dynamic_value_insertions": 2
+    },
+    "7": {
+      "index": 7,
+      "title_key": "w7",
+      "title": "功德台",
+      "help_fragments": [
+        {
+          "key": "helpw7",
+          "text": "在功德台可以選擇進入新的輪迴。進入新的輪迴時，天道將根據宗門當前庇護民眾的數量結算增加的功德點數，用以帶到下一個輪迴中去。\n在功德台可以消耗持有的功德點數升級各種設施來對整個宗門進行加成。\n在功德台升級的設施等級在新的輪迴也會保留。",
+          "lookup": "helpw + page index"
+        }
+      ],
+      "dynamic_value_insertions": 0
+    }
+  },
+  "literal_evidence": {
+    "w": {
+      "global_slot_va": "0x1e71818",
+      "encoded_usage": "0xa0006563",
+      "literal_index": 12977,
+      "literal": "w",
+      "utf8_byte_length": 1,
+      "metadata_data_index": 330996,
+      "instruction_addresses": [
+        "0xb68074",
+        "0xb68078"
+      ]
+    },
+    "title/titlebt/Text": {
+      "global_slot_va": "0x1e70de0",
+      "encoded_usage": "0xa00062d5",
+      "literal_index": 12650,
+      "literal": "title/titlebt/Text",
+      "utf8_byte_length": 18,
+      "metadata_data_index": 326150,
+      "instruction_addresses": [
+        "0xb68020",
+        "0xb68024"
+      ]
+    },
+    "helpw": {
+      "global_slot_va": "0x1e6c860",
+      "encoded_usage": "0xa0005175",
+      "literal_index": 10426,
+      "literal": "helpw",
+      "utf8_byte_length": 5,
+      "metadata_data_index": 298794,
+      "instruction_addresses": [
+        "0xb6846c",
+        "0xb68470"
+      ]
+    },
+    "helpw00": {
+      "global_slot_va": "0x1e6c868",
+      "encoded_usage": "0xa0005177",
+      "literal_index": 10427,
+      "literal": "helpw00",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298799,
+      "instruction_addresses": [
+        "0xb684dc",
+        "0xb684e0"
+      ]
+    },
+    "helpw01": {
+      "global_slot_va": "0x1e6c870",
+      "encoded_usage": "0xa0005179",
+      "literal_index": 10428,
+      "literal": "helpw01",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298806,
+      "instruction_addresses": [
+        "0xb685c4",
+        "0xb685c8"
+      ]
+    },
+    "helpw02": {
+      "global_slot_va": "0x1e6c878",
+      "encoded_usage": "0xa000517b",
+      "literal_index": 10429,
+      "literal": "helpw02",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298813,
+      "instruction_addresses": [
+        "0xb686a4",
+        "0xb686a8"
+      ]
+    },
+    "helpw03": {
+      "global_slot_va": "0x1e6c880",
+      "encoded_usage": "0xa000517d",
+      "literal_index": 10430,
+      "literal": "helpw03",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298820,
+      "instruction_addresses": [
+        "0xb6871c",
+        "0xb68720"
+      ]
+    },
+    "helpw20": {
+      "global_slot_va": "0x1e6c888",
+      "encoded_usage": "0xa000517f",
+      "literal_index": 10431,
+      "literal": "helpw20",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298827,
+      "instruction_addresses": [
+        "0xb68144",
+        "0xb68148"
+      ]
+    },
+    "helpw21": {
+      "global_slot_va": "0x1e6c890",
+      "encoded_usage": "0xa0005181",
+      "literal_index": 10432,
+      "literal": "helpw21",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298834,
+      "instruction_addresses": [
+        "0xb681bc",
+        "0xb681c0"
+      ]
+    },
+    "helpw22": {
+      "global_slot_va": "0x1e6c898",
+      "encoded_usage": "0xa0005183",
+      "literal_index": 10433,
+      "literal": "helpw22",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298841,
+      "instruction_addresses": [
+        "0xb68234",
+        "0xb68238"
+      ]
+    },
+    "helpw50": {
+      "global_slot_va": "0x1e6c8a0",
+      "encoded_usage": "0xa0005185",
+      "literal_index": 10434,
+      "literal": "helpw50",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298848,
+      "instruction_addresses": [
+        "0xb6879c",
+        "0xb687a0"
+      ]
+    },
+    "helpw51": {
+      "global_slot_va": "0x1e6c8a8",
+      "encoded_usage": "0xa0005187",
+      "literal_index": 10435,
+      "literal": "helpw51",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298855,
+      "instruction_addresses": [
+        "0xb68858",
+        "0xb6885c"
+      ]
+    },
+    "helpw52": {
+      "global_slot_va": "0x1e6c8b0",
+      "encoded_usage": "0xa0005189",
+      "literal_index": 10436,
+      "literal": "helpw52",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298862,
+      "instruction_addresses": [
+        "0xb68914",
+        "0xb68918"
+      ]
+    },
+    "helpw60": {
+      "global_slot_va": "0x1e6c8b8",
+      "encoded_usage": "0xa000518b",
+      "literal_index": 10437,
+      "literal": "helpw60",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298869,
+      "instruction_addresses": [
+        "0xb682c4",
+        "0xb682c8"
+      ]
+    },
+    "helpw61": {
+      "global_slot_va": "0x1e6c8c0",
+      "encoded_usage": "0xa000518d",
+      "literal_index": 10438,
+      "literal": "helpw61",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298876,
+      "instruction_addresses": [
+        "0xb68380",
+        "0xb68384"
+      ]
+    },
+    "helpw62": {
+      "global_slot_va": "0x1e6c8c8",
+      "encoded_usage": "0xa000518f",
+      "literal_index": 10439,
+      "literal": "helpw62",
+      "utf8_byte_length": 7,
+      "metadata_data_index": 298883,
+      "instruction_addresses": [
+        "0xb683f8",
+        "0xb683fc"
+      ]
+    }
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "limitations": [
+    "The title and help resource keys are bound to root.showcrect1title and the shipped Traditional Chinese localization, but this is static analysis rather than a controlled original-app interaction capture.",
+    "The method's dynamic numeric insertions are not all mapped to native runtime values; the prototype marks those positions instead of guessing.",
+    "This page-index title mapping does not by itself prove physical workunlock row names or downstream unlock effects."
+  ]
+}

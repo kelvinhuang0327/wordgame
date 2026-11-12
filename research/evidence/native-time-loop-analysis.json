@@ -1,0 +1,321 @@
+{
+  "status": "PASS_STATIC_SPEED_KEY_DEFAULT_AND_INTERVALS; RUNTIME_PHASE_UNVERIFIED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "sources": [
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": "Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "authority": "shipped-artifact"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "authority": "derived-static-evidence"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__mainloop_d__332.txt",
+      "sha256": "bf1a17efb60522b28a3dba104921d8acfc09473641523b04c10bb02188f177e9",
+      "authority": "derived-static-evidence"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass288_1.txt",
+      "sha256": "f140a662bad7cbd8f4d669ed2c427dc7da84453c407f8cac301c90b4858e2d49",
+      "authority": "derived-static-evidence"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+      "authority": "shipped-data-extraction"
+    },
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+      "authority": "shipped-data-extraction"
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "authority": "shipped-data-extraction"
+    },
+    {
+      "path": "research/evidence/native-time-initial-state-analysis.json",
+      "sha256": "98bafc2f61896136c2830763c76a9b86885025e8124480019935f4e6db00b21c",
+      "authority": "hash-pinned-startup-path-analysis"
+    }
+  ],
+  "native_speed_options": [
+    {
+      "index": 0,
+      "key": "speed0",
+      "label": "快",
+      "wait_seconds": 0.5
+    },
+    {
+      "index": 1,
+      "key": "speed1",
+      "label": "普通",
+      "wait_seconds": 1.0
+    },
+    {
+      "index": 2,
+      "key": "speed2",
+      "label": "慢",
+      "wait_seconds": 2.0
+    },
+    {
+      "index": 3,
+      "key": "speed3",
+      "label": "很慢",
+      "wait_seconds": 4.0
+    }
+  ],
+  "native_selection": {
+    "dictionary_key": "gamespeed",
+    "global_va": "0x1e6c240",
+    "fresh_game_default_index": 1,
+    "fresh_game_default_label": "普通",
+    "fresh_game_default_wait_seconds": 1.0,
+    "initialization": {
+      "method": "root.startgame",
+      "method_va": "0x00B566D0",
+      "value": 1,
+      "set_item_va": "0x00B5800C",
+      "instruction_addresses": [
+        "0x00B57FF8",
+        "0x00B57FFC",
+        "0x00B58000",
+        "0x00B58004",
+        "0x00B5800C"
+      ]
+    },
+    "selection_callback": {
+      "method": "<showcrect4>b__21",
+      "method_va": "0x00BF3C2C",
+      "reads_clicked_index_at_offset": "0x10",
+      "set_item_va": "0x00BF3C90",
+      "native_map_field": "root.sf",
+      "native_map_field_type": "mydicint",
+      "native_map_field_offset": "0xB0",
+      "native_map_load_instruction": "0x00BF3C74",
+      "instruction_addresses": [
+        "0x00BF3C7C",
+        "0x00BF3C80",
+        "0x00BF3C84",
+        "0x00BF3C88",
+        "0x00BF3C90"
+      ]
+    },
+    "mainloop_consumer": {
+      "method": "<mainloop>d__332.MoveNext",
+      "method_va": "0x00C0BC58",
+      "reads_gamespeed_then_indexes_dns_waittime": true,
+      "waittime_native_field_offset": "0x1d0",
+      "instruction_addresses": [
+        "0x00C0BD00",
+        "0x00C0BD04",
+        "0x00C0BD08",
+        "0x00C0BD0C",
+        "0x00C0BD10",
+        "0x00C0BD1C",
+        "0x00C0BD30",
+        "0x00C0BD34"
+      ]
+    },
+    "page0_distinction": {
+      "global_va": "0x1e6edd8",
+      "literal": "page0",
+      "meaning": "separate page selection key; preloopgame0 sets this to zero",
+      "not_the_speed_key": true
+    }
+  },
+  "mainloop": {
+    "tick_is_single_step": true,
+    "clears_pending_flag_before_calendar_update": true,
+    "cycle_order": [
+      "check_flag_and_run_mainloop0",
+      "read gamespeed",
+      "index dns.waittime",
+      "yield WaitForSeconds",
+      "repeat"
+    ],
+    "input_callback_toggles_pending_flag": true,
+    "interpretation": "The UI queues one xun update by toggling onloop. At the next main-loop check, one update runs and clears the flag; repeated calendar advancement requires another user toggle.",
+    "mainloop0_body_order": {
+      "call_order": [
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD284",
+          "calls": "System.Void ctoday()"
+        },
+        {
+          "method": "System.Void ctoday()",
+          "call_address": "0x00BCDCF0",
+          "calls": "System.Void ccrect1()"
+        },
+        {
+          "method": "System.Void ccrect1()",
+          "call_address": "0x00BD25D4",
+          "calls": "person.addhistory(event 12)"
+        },
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD28C",
+          "calls": "System.Void showlrect0()"
+        },
+        {
+          "method": "System.Void showlrect0()",
+          "call_address": "0x00B65404",
+          "calls": "root.redate"
+        },
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD444",
+          "calls": "root.addday"
+        },
+        {
+          "method": "System.Void mainloop0()",
+          "call_address": "0x00BCD44C",
+          "calls": "root.dayevent"
+        }
+      ],
+      "redate_direct_call_sites": [
+        {
+          "method": "System.Void showlrect0()",
+          "address": "0xb65404"
+        }
+      ],
+      "interpretation": "The ccrect1 event-12 history call occurs before mainloop0 refreshes root.ints['year'] through showlrect0 -> redate, and before root.addday advances time. The event therefore reads the year value left by the preceding refresh. Hash-pinned startup analysis derives the first fresh-game cache as 1 and the loaded-game cache as floor(time / 36) + 1; runtime scheduling remains unverified.",
+      "first_processed_event12_year_cache": {
+        "fresh_game_value": 1,
+        "loaded_game_formula": "floor(loaded_time / 36) + 1",
+        "evidence": "research/evidence/native-time-initial-state-analysis.json"
+      }
+    },
+    "unresolved": [
+      "The exact phase offset between a user toggle and the next periodic check",
+      "Controlled original-app input/output comparison"
+    ]
+  },
+  "string_usage_references": [
+    {
+      "name": "startgame_gamespeed",
+      "global_va": "0x1e6c240",
+      "literal": "gamespeed",
+      "metadata_string_literal_index": 10230,
+      "reference_instruction_addresses": [
+        "0xb57ff8",
+        "0xb57ffc"
+      ]
+    },
+    {
+      "name": "mainloop_gamespeed",
+      "global_va": "0x1e6c240",
+      "literal": "gamespeed",
+      "metadata_string_literal_index": 10230,
+      "reference_instruction_addresses": [
+        "0xc0bd08",
+        "0xc0bd0c"
+      ]
+    },
+    {
+      "name": "speed_button_gamespeed",
+      "global_va": "0x1e6c240",
+      "literal": "gamespeed",
+      "metadata_string_literal_index": 10230,
+      "reference_instruction_addresses": [
+        "0xbf3c7c",
+        "0xbf3c80"
+      ]
+    },
+    {
+      "name": "preloop_page0",
+      "global_va": "0x1e6edd8",
+      "literal": "page0",
+      "metadata_string_literal_index": 11625,
+      "reference_instruction_addresses": [
+        "0xbccaf4",
+        "0xbccaf8"
+      ]
+    }
+  ],
+  "raw_arm64_instruction_words": [
+    {
+      "address": "0xb58000",
+      "word": "0xf9400101"
+    },
+    {
+      "address": "0xb58004",
+      "word": "0x52800022"
+    },
+    {
+      "address": "0xb5800c",
+      "word": "0x97ff9246"
+    },
+    {
+      "address": "0xc0bd10",
+      "word": "0xf9400121"
+    },
+    {
+      "address": "0xc0bd18",
+      "word": "0xd2800002"
+    },
+    {
+      "address": "0xc0bd1c",
+      "word": "0x97fc7d9b"
+    },
+    {
+      "address": "0xbf3c84",
+      "word": "0xb9801262"
+    },
+    {
+      "address": "0xbf3c88",
+      "word": "0xf9400101"
+    },
+    {
+      "address": "0xbf3c8c",
+      "word": "0xd2800003"
+    },
+    {
+      "address": "0xbf3c74",
+      "word": "0xf9405900"
+    },
+    {
+      "address": "0xbf3c90",
+      "word": "0x97fd2325"
+    },
+    {
+      "address": "0xbccb00",
+      "word": "0xd2800002"
+    },
+    {
+      "address": "0xbccb08",
+      "word": "0x97fdbf87"
+    }
+  ],
+  "decoder": {
+    "method": "Verify source hashes, raw ARM64 words and branch targets; resolve IL2CPP string handles from global-metadata.dat; cross-check localized labels and the recovered dns.waittime table."
+  },
+  "prototype": {
+    "game_speed_index_field": "gameSpeedIndex",
+    "default_index": 1,
+    "default_index_status": "verified_from_root.startgame_initialization",
+    "behavior": "The UI toggles a pending one-xun request. The prototype starts a one-shot browser timeout using the selected native interval, advances once, and clears the request. This approximates the original loop's polling phase; a new speed applies to the next request.",
+    "save_version": 23
+  },
+  "limitations": [
+    "The implementation models Unity's polling delay with browser timers; real scheduling jitter, background-tab throttling, and the original initial phase are not runtime-verified.",
+    "The first event-12 year cache is derived for the verified startgame1 and preloopgame startup handlers; exact scene entry selection and controlled runtime output are unverified.",
+    "Other game systems invoked by mainloop0 still contain estimated or unresolved formulas and side effects.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

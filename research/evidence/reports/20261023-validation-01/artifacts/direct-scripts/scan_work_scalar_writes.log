@@ -1,0 +1,13 @@
+{
+  "method_count": 1251,
+  "direct_store_count": 0,
+  "fields": {
+    "work3_grass": 0,
+    "work4_rock": 0,
+    "work5_drug": 0,
+    "work5_grass": 0,
+    "work6_money": 0,
+    "work6_rock": 0
+  },
+  "evidence": "research/evidence/native-work-scalar-write-scan.json"
+}

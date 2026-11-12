@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "config_path": "/Users/kelvin/.codex/config.toml",
+  "backup_path": "/Users/kelvin/.codex/config.toml.backup-rea-20261019T113113",
+  "unrelated_settings_preserved": true,
+  "cli_normalization_repaired": "Restored the pre-existing empty node_repl.args omitted by codex mcp add.",
+  "before_sha256": "a1c8768fb9632dda0f2760b4bdbd1ae29423632439e9c1e2832e83fb9316d005",
+  "after_sha256": "3398f52781e65eba8318794b8657dc0c08dfb7bb283a6cf4928a72d2edc2379b",
+  "registration": {
+    "name": "rea",
+    "enabled": true,
+    "disabled_reason": null,
+    "transport": {
+      "type": "stdio",
+      "command": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/rea",
+      "args": [
+        "--mcp"
+      ],
+      "env": null,
+      "env_vars": [],
+      "cwd": null
+    },
+    "enabled_tools": null,
+    "disabled_tools": null,
+    "startup_timeout_sec": null,
+    "tool_timeout_sec": null
+  },
+  "active_chat_connection": "Requires client reconnect; current chat tool catalog predates registration."
+}

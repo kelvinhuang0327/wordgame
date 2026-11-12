@@ -1,0 +1,178 @@
+{
+  "status": "PASS_HASH_PINNED_CWAIMEN_WAIMENMAX_WRITER_AND_CTODAY_CALL_ORDER",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "method_evidence": [
+    {
+      "method": "root.cwaimen()",
+      "entry": "0xbd45a8",
+      "end_exclusive": "0xbd4c18",
+      "slice_bytes": 1648,
+      "slice_sha256": "344b84318d0c0df036bcd9d1c8133032b1984b0924ffffadc5f8a990bc0aadc1",
+      "rea_evidence_id": "ev_b43c3d2ac2c3f58eafffb3dc71be564094bbebbe977da72b02ee210281c8c63e",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "rea_body": {
+        "available": true,
+        "contains_entry": true,
+        "non_contiguous": false,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "end": "0xbd4c17",
+            "start": "0xbd45a8"
+          }
+        ],
+        "span_bytes": 1648,
+        "total_bytes": 1648
+      },
+      "formula_pseudocode_excerpt": "lVar5 * iVar2 + lVar4 * iVar1 * 2 + lVar6 * iVar3 +\n                          lVar7 * *(int *)(*(long *)(_DAT_01e3acb0 + 0xb8) + 0x2a0) + 10,0);\n          lVar5 = *(long *)(param_1 + 0xb8);\n          lVar9 = fu",
+      "literal_inputs": {
+        "work0lv": {
+          "key_reference_site": "0xbd46ac",
+          "get_item_site": "0xbd46c8",
+          "key": "work0lv"
+        },
+        "work2lv": {
+          "key_reference_site": "0xbd46ec",
+          "get_item_site": "0xbd4708",
+          "key": "work2lv"
+        },
+        "work5lv": {
+          "key_reference_site": "0xbd4718",
+          "get_item_site": "0xbd4734",
+          "key": "work5lv"
+        },
+        "work6lv": {
+          "key_reference_site": "0xbd4744",
+          "get_item_site": "0xbd4768",
+          "key": "work6lv"
+        }
+      },
+      "output": {
+        "key": "waimenmax",
+        "key_reference_site": "0xbd474c",
+        "setter_site": "0xbd479c",
+        "setter_target": "0xb3c924"
+      },
+      "houselvup_factor_load_sites": [
+        "0xbd46f8",
+        "0xbd4728",
+        "0xbd475c",
+        "0xbd4774"
+      ],
+      "houselvup_value": 30,
+      "arithmetic_instructions": {
+        "0xbd477c": {
+          "isil": "MUL X9, X21, X28",
+          "raw_word": "0x9b1c7ea9"
+        },
+        "0xbd4780": {
+          "isil": "MUL X10, X22, X27",
+          "raw_word": "0x9b1b7eca"
+        },
+        "0xbd4784": {
+          "isil": "ADD X9, X10, X9, 0x1, LSL",
+          "raw_word": "0x8b090549"
+        },
+        "0xbd4788": {
+          "isil": "MADD X9, X23, X25, X9",
+          "raw_word": "0x9b1926e9"
+        },
+        "0xbd478c": {
+          "isil": "MADD X8, X0, X8, X9",
+          "raw_word": "0x9b082408"
+        },
+        "0xbd4790": {
+          "isil": "ADD X2, X8, 0xA",
+          "raw_word": "0x91002902"
+        }
+      },
+      "stored_cap_formula": "10 + 2*work0lv*30 + work2lv*30 + work5lv*30 + work6lv*30",
+      "help_text_formula": "10 + work0lv*30 + work2lv*30 + work5lv*30 + work6lv*30",
+      "observed_discrepancy": "The original tooltip lists the work0lv term once; cwaimen's integer-map calculation doubles that term."
+    },
+    {
+      "method": "root.ctoday()",
+      "entry": "0xbcd9cc",
+      "end_exclusive": "0xbd0954",
+      "slice_bytes": 12168,
+      "slice_sha256": "b009e4fe9f7e825a306772a757add8788008e9664504ee45db160d30f32bd8b7",
+      "rea_evidence_id": "ev_f6939aa88744a943a35f40a344aa223d24498450b6c35eb81eae6292f0ffb776",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "rea_body": {
+        "available": true,
+        "contains_entry": true,
+        "non_contiguous": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "end": "0xbce563",
+            "start": "0xbcd9cc"
+          },
+          {
+            "end": "0xbcfd2f",
+            "start": "0xbce6f8"
+          },
+          {
+            "end": "0xbd03fb",
+            "start": "0xbcfd74"
+          },
+          {
+            "end": "0xbd04c7",
+            "start": "0xbd0420"
+          },
+          {
+            "end": "0xbd086f",
+            "start": "0xbd084c"
+          },
+          {
+            "end": "0xbd0893",
+            "start": "0xbd0890"
+          }
+        ],
+        "span_bytes": 11976,
+        "total_bytes": 10536
+      },
+      "cfg_block_count": 533,
+      "callsites": {
+        "cwaimen": {
+          "site": "0xbcdce0",
+          "target": "0xbd45a8",
+          "cfg_block": "0xbcdc6c"
+        },
+        "adday_first": {
+          "site": "0xbcebd0",
+          "target": "0xb0cda8",
+          "cfg_block": "0xbcebbc"
+        },
+        "adday_second": {
+          "site": "0xbcee24",
+          "target": "0xb0cda8",
+          "cfg_block": "0xbcee1c"
+        }
+      },
+      "cwaimen_dominates_adday": {
+        "adday_first": true,
+        "adday_second": true
+      }
+    }
+  ],
+  "limitations": [
+    "This is static shipped-binary and CFG evidence; it does not observe an original-app click replay.",
+    "REA/Ghidra recovered a non-contiguous 10,536-byte ctoday body from the 12,168-byte Cpp2IL method span; CFG dominance applies to that recovered body, while the full-span call opcodes are separately hash-pinned.",
+    "The prototype stores a JavaScript Number only when the exact native Int64 result is safe to represent; otherwise it preserves the imported cap and reports unknown."
+  ]
+}

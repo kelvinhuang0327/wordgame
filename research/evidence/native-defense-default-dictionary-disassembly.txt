@@ -1,0 +1,50 @@
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b2b388: d10103ff     	sub	sp, sp, #0x40
+  b2b38c: a90157f6     	stp	x22, x21, [sp, #0x10]
+  b2b390: a9024ff4     	stp	x20, x19, [sp, #0x20]
+  b2b394: a9037bfd     	stp	x29, x30, [sp, #0x30]
+  b2b398: 9100c3fd     	add	x29, sp, #0x30
+  b2b39c: aa0103f3     	mov	x19, x1
+  b2b3a0: aa0003f4     	mov	x20, x0
+  b2b3a4: 9000a8b5     	adrp	x21, 0x203f000 <_write+0x203f000>
+  b2b3a8: 396caaa8     	ldrb	w8, [x21, #0xb2a]
+  b2b3ac: 37000128     	tbnz	w8, #0x0, 0xb2b3d0 <il2cpp+0x5a7cc>
+  b2b3b0: b00098a0     	adrp	x0, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  b2b3b4: 91022000     	add	x0, x0, #0x88
+  b2b3b8: 97fca555     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  b2b3bc: b00098a0     	adrp	x0, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  b2b3c0: 91026000     	add	x0, x0, #0x98
+  b2b3c4: 97fca552     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  b2b3c8: 52800028     	mov	w8, #0x1                ; =1
+  b2b3cc: 392caaa8     	strb	w8, [x21, #0xb2a]
+  b2b3d0: f9400a80     	ldr	x0, [x20, #0x10]
+  b2b3d4: b4000360     	cbz	x0, 0xb2b440 <il2cpp+0x5a83c>
+  b2b3d8: b00098a8     	adrp	x8, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  b2b3dc: 91022108     	add	x8, x8, #0x88
+  b2b3e0: f9400102     	ldr	x2, [x8]
+  b2b3e4: aa1303e1     	mov	x1, x19
+  b2b3e8: 9406567f     	bl	0xcc0de4 <il2cpp+0x1f01e0>
+  b2b3ec: 340001e0     	cbz	w0, 0xb2b428 <il2cpp+0x5a824>
+  b2b3f0: f9400a80     	ldr	x0, [x20, #0x10]
+  b2b3f4: b4000260     	cbz	x0, 0xb2b440 <il2cpp+0x5a83c>
+  b2b3f8: b00098a8     	adrp	x8, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  b2b3fc: 91026108     	add	x8, x8, #0x98
+  b2b400: f9400103     	ldr	x3, [x8]
+  b2b404: 910023e2     	add	x2, sp, #0x8
+  b2b408: aa1303e1     	mov	x1, x19
+  b2b40c: 9406539c     	bl	0xcc027c <il2cpp+0x1ef678>
+  b2b410: f94007e0     	ldr	x0, [sp, #0x8]
+  b2b414: a9437bfd     	ldp	x29, x30, [sp, #0x30]
+  b2b418: a9424ff4     	ldp	x20, x19, [sp, #0x20]
+  b2b41c: a94157f6     	ldp	x22, x21, [sp, #0x10]
+  b2b420: 910103ff     	add	sp, sp, #0x40
+  b2b424: d65f03c0     	ret
+  b2b428: d2800000     	mov	x0, #0x0                ; =0
+  b2b42c: a9437bfd     	ldp	x29, x30, [sp, #0x30]
+  b2b430: a9424ff4     	ldp	x20, x19, [sp, #0x20]
+  b2b434: a94157f6     	ldp	x22, x21, [sp, #0x10]

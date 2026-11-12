@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "root_constructor_arrays": {
+      "cpr1": {
+        "field_offset": "0x138",
+        "array_length": 15,
+        "metadata_handle_va": "0x1e571c0",
+        "initialize_call_va": "0xbe1538",
+        "static_store_va": "0xbe153c",
+        "values": [
+          0.05000000074505806,
+          0.05000000074505806,
+          0.05000000074505806,
+          0.05000000074505806,
+          0.0010000000474974513,
+          0.004999999888241291,
+          0.004999999888241291,
+          0.004999999888241291,
+          0.004999999888241291,
+          0.05000000074505806,
+          0.05000000074505806,
+          0.05000000074505806,
+          0.0010000000474974513,
+          0.05000000074505806,
+          0.05000000074505806
+        ],
+        "field_info_and_rva": {
+          "encoded_usage": "0x80000081",
+          "usage_kind": "FieldInfo",
+          "field_ref_index": 64,
+          "declaring_type": "<PrivateImplementationDetails>",
+          "local_field_index": 64,
+          "global_field_index": 19638,
+          "field_token": "0x40003af",
+          "static_blob_field_name": "74C2A736D5F792A61A1B1E5700D2C15EDB5AF2F607CD2DCA6E2706441933371F",
+          "value_type": "__StaticArrayInitTypeSize=60",
+          "metadata_offset": "0x38fe68",
+          "length_bytes": 60,
+          "sha256": "74c2a736d5f792a61a1b1e5700d2c15edb5af2f607cd2dca6e2706441933371f",
+          "field_name_matches_blob_sha256": true
+        },
+        "raw_instruction_words": {
+          "allocation": "0x97f9cd27",
+          "initialize": "0x940a965e",
+          "store": "0xf9009e74"
+        }
+      },
+      "cpr2": {
+        "field_offset": "0x140",
+        "array_length": 15,
+        "metadata_handle_va": "0x1e57108",
+        "initialize_call_va": "0xbe1564",
+        "static_store_va": "0xbe1568",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          19
+        ],
+        "field_info_and_rva": {
+          "encoded_usage": "0x80000053",
+          "usage_kind": "FieldInfo",
+          "field_ref_index": 41,
+          "declaring_type": "<PrivateImplementationDetails>",
+          "local_field_index": 41,
+          "global_field_index": 19615,
+          "field_token": "0x4000398",
+          "static_blob_field_name": "44DE7414C6272618BD53CCD38330DCC2B53E487BE58B38D2966D3B0EBA496EA8",
+          "value_type": "__StaticArrayInitTypeSize=60",
+          "metadata_offset": "0x38faa0",
+          "length_bytes": 60,
+          "sha256": "44de7414c6272618bd53ccd38330dcc2b53e487be58b38d2966d3b0eba496ea8",
+          "field_name_matches_blob_sha256": true
+        },
+        "raw_instruction_words": {
+          "allocation": "0x97f9cd1c",
+          "initialize": "0x940a9653",
+          "store": "0xf900a274"
+        }
+      }
+    },
+    "candidate_order": [
+      {
+        "index": 0,
+        "tag_id": 0,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 1,
+        "tag_id": 1,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 2,
+        "tag_id": 2,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 3,
+        "tag_id": 3,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 4,
+        "tag_id": 4,
+        "chance_float32": 0.0010000000474974513
+      },
+      {
+        "index": 5,
+        "tag_id": 5,
+        "chance_float32": 0.004999999888241291
+      },
+      {
+        "index": 6,
+        "tag_id": 6,
+        "chance_float32": 0.004999999888241291
+      },
+      {
+        "index": 7,
+        "tag_id": 7,
+        "chance_float32": 0.004999999888241291
+      },
+      {
+        "index": 8,
+        "tag_id": 8,
+        "chance_float32": 0.004999999888241291
+      },
+      {
+        "index": 9,
+        "tag_id": 9,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 10,
+        "tag_id": 10,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 11,
+        "tag_id": 11,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 12,
+        "tag_id": 12,
+        "chance_float32": 0.0010000000474974513
+      },
+      {
+        "index": 13,
+        "tag_id": 13,
+        "chance_float32": 0.05000000074505806
+      },
+      {
+        "index": 14,
+        "tag_id": 19,
+        "chance_float32": 0.05000000074505806
+      }
+    ],
+    "draw_semantics": {
+      "method": "UnityEngine.Random.value",
+      "comparison": "accept candidate when randomValue <= cpr1[index]",
+      "duplicate_guard": "person.tags.Contains(candidateTag) skips person.addtag",
+      "stop_condition": "after each candidate, break when person.tags.Count > 2",
+      "draw_count_range": [
+        1,
+        15
+      ]
+    },
+    "fallbacks": [
+      {
+        "condition": "person.tags contains 0",
+        "operation": "List<Int32>.Remove",
+        "tag_id": 9,
+        "effect": "remove the first matching tag 9 when present",
+        "random_draws": 0
+      },
+      {
+        "condition": "person.tags contains 10",
+        "operation": "List<Int32>.Remove",
+        "tag_id": 19,
+        "effect": "remove the first matching tag 19 when present",
+        "random_draws": 0
+      }
+    ],
+    "fallback_method_resolution": {
+      "0xD04348": "System.Collections.Generic.List<T>.Remove(T item)",
+      "0xD03668": "System.Collections.Generic.List<T>.IndexOf(T item)",
+      "0xD04938": "System.Collections.Generic.List<T>.RemoveAt(System.Int32 index)"
+    },
+    "creator_direct_random_call_sites": [
+      "0xb55f1c",
+      "0xb55ffc",
+      "0xb5608c",
+      "0xb56114"
+    ],
+    "other_creator_random_calls_excluding_tag_loop": [
+      {
+        "isil_index": 352,
+        "method": "Random.get_value",
+        "arguments": ""
+      },
+      {
+        "isil_index": 400,
+        "method": "Random.Range",
+        "arguments": "V0, V1"
+      },
+      {
+        "isil_index": 434,
+        "method": "Random.Range",
+        "arguments": "V0, V1"
+      }
+    ],
+    "native_creator_call_order": [
+      {
+        "address": "0xb55c10",
+        "operation": "dns.randomface before root.creatname"
+      },
+      {
+        "address": "0xb55c40",
+        "operation": "root.creatname before weighted linggen"
+      },
+      {
+        "address": "0xb55f1c",
+        "operation": "weighted scalar linggen selection"
+      },
+      {
+        "address": "0xb55ffc",
+        "operation": "conditional special lgs composition"
+      },
+      {
+        "address": "0xb5608c",
+        "operation": "conditional ordinary lgs composition"
+      },
+      {
+        "address": "0xb56114",
+        "operation": "ordered random-tag loop after lgs composition"
+      }
+    ],
+    "prototype_creator_profile": {
+      "helper": "generateNativePersonCreatorProfile",
+      "field_order": [
+        "linggenId",
+        "nativeLinggenFlags",
+        "tags"
+      ],
+      "routes": [
+        "createNativeAddayGuest",
+        "createNativeEvent71Child",
+        "createNativeChampionshipCandidate",
+        "createNativeAutoRecruitment",
+        "createNativeAddayFallbackGuest",
+        "createNativeEvent81GeneratedGuest"
+      ],
+      "unity_global_rng_state_and_precreator_draws": "unresolved"
+    }
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "person.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+      },
+      "root.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+      },
+      "person.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+        "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+      },
+      "List`1.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/List`1.txt",
+        "sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+      },
+      "game.mjs": {
+        "path": "src/game.mjs",
+        "sha256": "6424787d08f38c4075269f63d2c923d2094bd6f08ffb6e692ae828041222f0db"
+      }
+    },
+    "prototype_helper": "src/native-person-tags.mjs"
+  },
+  "limitations": [
+    "The tag selector and within-root.creatperson field order are pinned; secondary creator fields and branch-specific nested helper effects remain partial.",
+    "This source check covers the shared creator-profile field order in six prototype routes, but not the branch-specific RNG calls before or after root.creatperson.",
+    "Unity global RNG algorithm/state and initial seeded-person tag data are not reproduced; no original-app runtime comparison was performed."
+  ]
+}

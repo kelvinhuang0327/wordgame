@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT70_PERSONAL_HISTORY_WRITER_AND_FORMATTER",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4"
+  },
+  "writer": {
+    "method": "person.leaveevent event-70 success branch",
+    "call_va": "0x00B47DC4",
+    "payload_before_person_addhistory": [
+      0,
+      70,
+      "candidateId",
+      "sourceId"
+    ],
+    "stored_payload": [
+      "root.ints['year']",
+      70,
+      "candidateId",
+      "sourceId"
+    ],
+    "history_row_shape": [
+      "historyPersonId",
+      "nativeYear",
+      70,
+      "candidateId",
+      "sourceId"
+    ],
+    "year_capture": "person.addhistory overwrites list[0] with root.ints['year'] before appending the same array to person.history",
+    "history_owner": "sourceId"
+  },
+  "dispatch": {
+    "event_id": 70,
+    "table_index": 68,
+    "entry_va": "0x1a9a442",
+    "entry_halfword": "0x1757",
+    "branch_target_va": "0xaf7490"
+  },
+  "formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "branch_va": "0x00AF7490",
+    "string_array_length": 5,
+    "ordered_output_segments": [
+      "event0 + list[0].ToString() + event1",
+      "name{list[2]}",
+      "eventt700",
+      "name{list[3]}",
+      "eventt701"
+    ],
+    "name_token_flow": "list[2] and list[3] are converted to strings, prefixed with the StringLiteral key 'name', and resolved through the native history-text lookup",
+    "optional_tail_gate": "list.Length > 2 emits output slots 3 and 4; the verified event-70 writer supplies four integers",
+    "resource_bindings": {
+      "event0": {
+        "slot_va": "0x1e6af30",
+        "handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "literal": "event0"
+      },
+      "event1": {
+        "slot_va": "0x1e6af40",
+        "handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "literal": "event1"
+      },
+      "name": {
+        "slot_va": "0x1e6e478",
+        "handle": "0xa000587b",
+        "metadata_string_literal_index": 11325,
+        "literal": "name"
+      },
+      "eventt700": {
+        "slot_va": "0x1e6b808",
+        "handle": "0xa0004d5f",
+        "metadata_string_literal_index": 9903,
+        "literal": "eventt700"
+      },
+      "eventt701": {
+        "slot_va": "0x1e6b810",
+        "handle": "0xa0004d61",
+        "metadata_string_literal_index": 9904,
+        "literal": "eventt701"
+      }
+    },
+    "localized_text": {
+      "event0": "event0",
+      "event1": "event1",
+      "eventt700": "eventt700",
+      "eventt701": "eventt701"
+    }
+  },
+  "raw_arm64_instruction_words": {
+    "0xaf7490": "0xb00099e8",
+    "0xaf74fc": "0x91008260",
+    "0xaf7504": "0x94118816",
+    "0xaf7544": "0x940c257f",
+    "0xaf7558": "0x97f93c19",
+    "0xaf7568": "0x9100a260",
+    "0xaf7588": "0x940bf439",
+    "0xaf7598": "0x97f93c09",
+    "0xaf75d0": "0x97f93bfb",
+    "0xaf75e0": "0x9100b260",
+    "0xaf75f8": "0x940bf41d",
+    "0xaf7608": "0x97f93bed",
+    "0xaf761c": "0x90009ba8",
+    "0xaf7630": "0x94072313",
+    "0xaf7640": "0x97f93bdf"
+  },
+  "verified_call_targets": {
+    "0xaf7504": "0xf5955c",
+    "0xaf7530": "0xcc027c",
+    "0xaf7544": "0xe00b40",
+    "0xaf7558": "0x9465bc",
+    "0xaf7570": "0xf5955c",
+    "0xaf7588": "0xdf466c",
+    "0xaf75c0": "0xcc027c",
+    "0xaf75d0": "0x9465bc",
+    "0xaf75e8": "0xf5955c",
+    "0xaf75f8": "0xdf466c",
+    "0xaf7608": "0x9465bc",
+    "0xaf7630": "0xcc027c",
+    "0xaf7640": "0x9465bc"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160",
+    "research/evidence/native-event69-leave-history-analysis.json": "b17ca0ea17b6aec6ab42d1d9826291d19005329a877f47d794dede64b84e4f3c",
+    "research/evidence/native-event70-history-analysis.json": "c43ffcc54da205775eae9fa750deb80533f58b317de5a39b28ddeeb9c693d2e5",
+    "src/native-history-resource-candidates.mjs": "7373d972d37dd984710fc7b04c37bfad2f4471eafdc9e8428402f3a854368671"
+  },
+  "limitations": [
+    "The formatter is pinned statically; no controlled original-app event-70 replay or visual comparison was performed.",
+    "The sect-history formatter separately reads the current global year; this report covers the personal-history payload, which captures the event year in person.addhistory.",
+    "Event-70 candidate dictionary slot parity and Unity global RNG parity remain unresolved."
+  ]
+}

@@ -1,0 +1,109 @@
+Native cultivation experience rate and per-xun accumulation
+==========================================================
+
+Provenance
+----------
+Target: /Applications/建立门派.app, bundle id com.hydrozoa.bac, version 1.368 build 4
+Binary: Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework
+Binary SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Code source: cached Cpp2IL ARM64 ISIL dump, checked against the mapped method addresses and recovered FieldRVA data.
+This is static disassembly evidence. No controlled original-app input/output comparison was available.
+
+Rate table
+----------
+`dns.lg_exp` is an `Int32[8]` at DNS field offset `0x230`, initialized by the native static constructor.
+Its FieldRVA values are `[180, 150, 130, 100, 90, 80, 70, 60]`; the recovered table blob is recorded in
+`recovered-static-game-data.json` under `static_arrays.lg_exp`.
+
+`person.cday()` starts at `0x00B41070`. It writes the per-xun experience rate to `_expspeed` at field
+offset `0x118`. It indexes `dns.lg_exp` with `_linggen` at `0x80`, reads the first slot from each of the
+three effect vectors at `0xF8`, `0x100`, and `0x108`, and includes the following direct percentage points:
+
+* Base: 100.
+* Native tag 2: +5; tag 7: +100; tag 16: +100; tag 22: +50; tag 23: +50.
+* Person ID field `0x40`: +20 when the ID is not the constructor sentinel `-1`.
+* A living partner: +10.
+* `root.rooteffect[0]` when the person is not a guest.
+
+The method divides `dns.lg_exp[linggenId]` by 100 as float32, adds the percentage points and three effect
+values (plus the non-guest root effect) as float32, multiplies those values, then divides by 100 as float32.
+Native tag 15 then doubles `_expspeed` with a float32 addition. The no-money gate may halve it after that.
+`person.addday()` adds the resulting `_expspeed` to `_exp` with an ARM64 single-precision addition before
+checking the breakthrough threshold.
+
+Relevant instruction anchors
+----------------------------
+`person.cday`, native `fly` gate and realm cutoff:
+  0x00B410DC LDRB W8, [X19 + 0x68]    ; person.fly
+  0x00B410E4 LDR W8, [X19 + 0xD8]     ; person._level_l / realm
+  0x00B410E8 CMP W8, 0x8
+  0x00B410EC B.GE 0xB41A54           ; skip this rate update at realm >= 8 unless flying
+
+Direct trait and identity terms:
+  0x00B41104..0x00B411B8             ; tag membership tests for 2, 7, 16, 22, 23
+  0x00B411C0 LDR W8, [X19 + 0x40]    ; person ID
+  0x00B411C4 ADDS W31, W8, 0x1
+  0x00B411C8 MOVZ W8, 0x14            ; +20 when ID is not -1
+  0x00B411CC CSEL W27, W31, W8, EQ
+  0x00B411D0 LDR W8, [X19 + 0xA4]    ; partner ID
+  0x00B4124C LDR W1, [X19 + 0xA4]
+  0x00B41254 BL 0xB727B0              ; root.checklive(partner ID)
+
+Table, effect-vector and non-guest root-effect arithmetic:
+  0x00B41284 LDR X8, [X11 + 0x230]   ; dns.lg_exp
+  0x00B4128C LDRSW X9, [X19 + 0x80]  ; person._linggen
+  0x00B412E4..0x00B4133C             ; float32 table/effect/trait accumulation
+  0x00B41328 LDR S5, [X11 + 0x20]    ; root effect slot 0 on non-guest path
+  0x00B41410 STR S0, [X19 + 0x118]   ; person._expspeed
+
+The conditional no-money penalty is also visible in `person.cday`: when the byte at `0x69` equals 1 and
+`_job` at `0x90` is nonpositive, the method halves `_expspeed` at `0x00B41A74` and stores it at
+`0x00B41A80`. The load at `0x00B41440` is `person.nomoney`: the Cpp2IL declaration places this boolean at
+offset `0x69`, and IL2CPP metadata records field token `0x400010f`.
+
+Job sign and no-money state
+--------------------------
+`person.set_job(int value)` is a direct store at `0x00B3F40C`:
+  0x00B3F40C STR W1, [X0 + 0x90]       ; stores the supplied integer in person._job
+  0x00B3F414 STRB W8, [X0 + 0x10]      ; marks the person dirty
+
+`root.ctoday()` tests `_job` before its resource check:
+  0x00BCEC7C LDR W8, [X21 + 0x90]      ; person._job
+  0x00BCEC80 CMP W8, 0x1
+  0x00BCEC84 B.LT 0xBCECA4             ; nonpositive jobs enter the cultivation-payment path
+  0x00BCEC88 STRB W31, [X21 + 0x69]    ; positive jobs clear person.nomoney
+  0x00BCEC8C B 0xBCEDDC
+  0x00BCED40 FCMP D8, D0               ; compare money with the current threshold
+  0x00BCED44 B.LE 0xBCEDD8
+  0x00BCED48 STRB W31, [X21 + 0x69]    ; enough money clears person.nomoney
+  0x00BCEDAC FSUB D0, D8, D0
+  0x00BCEDD0 BL 0xB3C234                ; store reduced money
+  0x00BCEDD8 STRB W25, [X21 + 0x69]    ; insufficient money sets person.nomoney
+  0x00BCEDDC BL 0xB41070                ; person.cday
+
+The prototype therefore uses a derived, sign-only role mapping if a saved native profile lacks
+`nativeJob`: its `cultivate` state selects `_job <= 0`, and its current work assignments select `_job > 0`.
+It never converts a prototype role string to a native integer ID. This is a model mapping inferred from
+the prototype's assignment semantics; exact native IDs for those work categories remain unknown. The
+original `root.ctoday` balance threshold and `nomoney` transitions have not been fully reconstructed.
+
+The independent tag-15 multiplier is visible at `0x00B4141C..0x00B4143C`: `cday` checks tag 15, then
+loads `_expspeed`, doubles it with `FADD`, and stores it before evaluating `nomoney` and `_job`.
+
+`person.addday`, experience addition before the native breakthrough check:
+  0x00B0D75C LDR S0, [X19 + 0xD4]    ; person._exp
+  0x00B0D760 LDR S1, [X19 + 0x118]   ; person._expspeed
+  0x00B0D764 FADD S0, S0, S1
+  0x00B0D770 BL 0xB40138              ; person.set_exp
+  0x00B0D800..0x00B0D818             ; canlvup then lvup
+
+Prototype mapping and limits
+----------------------------
+The prototype applies this rate and float32 accumulation when a saved person has `linggenId` and three
+effect vectors. It stores `nativeExpSpeed` so the native realm-eight cutoff preserves the last rate, and
+uses the native `fly` flag to bypass that cutoff. It applies tag 15's multiplier and the `nomoney` gate;
+when the integer job is absent it derives only the gate sign from the prototype's assigned/unassigned
+role state. Records missing native rate inputs retain the prior estimated gain. The original starting
+roster still lacks numeric linggen IDs and full native effect vectors; `nomoney` transitions, exact native
+job-number mapping, the exact Unity random stream, and controlled original-app runtime behavior remain
+unverified.

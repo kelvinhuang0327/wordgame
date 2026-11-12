@@ -1,0 +1,175 @@
+Native person constructor defaults — hash-pinned disassembly excerpt
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+person.txt SHA-256: e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+root.txt SHA-256: 04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+
+person..ctor():
+  0x00b4ca90  ADRP X23, 0x12E6000
+  0x00b4ca94  ADD X23, X23, 0xB18
+  0x00b4ca98  ADRP X24, 0x12E8000
+  0x00b4ca9c  ADD X24, X24, 0x1C0
+  0x00b4cbe4  ADRP X8, 0x12E7000
+  0x00b4cbe8  ADD X8, X8, 0xD58
+  0x00b4cbec  LDR X0, [X8]
+  0x00b4cbf0  MOVZ W1, 0x8
+  0x00b4cbf4  BL 0xA549C4
+  0x00b4cbf8  MOV X1, X0
+  0x00b4cbfc  MOV X0, X19
+  0x00b4cc00  STR X1, [X0 + 0x88]!
+  0x00b4cc04  BL 0xA548A8
+  0x00b4cb80  LDR X0, [X25]
+  0x00b4cb84  BL 0xA54B84
+  0x00b4cb8c  LDR X1, [X28]
+  0x00b4cb90  BL 0xD01254
+  0x00b4cb94  MOV X0, X19
+  0x00b4cb98  STR X20, [X0 + 0x48]!
+  0x00b4cb9c  MOV X1, X20
+  0x00b4cba0  BL 0xA548A8
+  0x00b4cba4  LDR X0, [X23]
+  0x00b4cba8  BL 0xA54B84
+  0x00b4cbb8  LDR X1, [X8]
+  0x00b4cbbc  BL 0xD01254
+  0x00b4cbc0  MOV X0, X19
+  0x00b4cbc4  STR X20, [X0 + 0x50]!
+  0x00b4cbc8  MOV X1, X20
+  0x00b4cbcc  BL 0xA548A8
+  0x00b4cd64  LDR X0, [X24]
+  0x00b4cd68  MOVZ W1, 0x8
+  0x00b4cd6c  BL 0xA549C4
+  0x00b4cd70  MOV X1, X0
+  0x00b4cd74  STR X0, [X19 + 0x120]
+  0x00b4cd78  ADD X0, X19, 0x120
+  0x00b4cd7c  BL 0xA548A8
+  0x00b4cd80  LDR X0, [X23]
+  0x00b4cd84  MOVZ W1, 0x8
+  0x00b4cd88  BL 0xA549C4
+  0x00b4cd8c  MOV X1, X0
+  0x00b4cd90  STR X0, [X19 + 0x128]
+  0x00b4cd94  ADD X0, X19, 0x128
+  0x00b4cd98  BL 0xA548A8
+  0x00b4cc58  LDR X0, [X22]
+  0x00b4cc5c  BL 0xA54B84
+  0x00b4cc60  MOV X20, X0
+  0x00b4cc64  LDR X1, [X21]
+  0x00b4cc68  BL 0xD01254
+  0x00b4cc6c  MOV X0, X19
+  0x00b4cc70  STR X20, [X0 + 0xB8]!
+  0x00b4cc74  MOV X1, X20
+  0x00b4cc78  BL 0xA548A8
+  0x00b4cce4  LDR X0, [X22]
+  0x00b4cce8  BL 0xA54B84
+  0x00b4ccec  MOV X20, X0
+  0x00b4ccf0  LDR X1, [X21]
+  0x00b4ccf4  BL 0xD01254
+  0x00b4ccf8  MOV X0, X19
+  0x00b4ccfc  STR X20, [X0 + 0xE0]!
+  0x00b4cd00  MOV X1, X20
+  0x00b4cd04  BL 0xA548A8
+  0x00b4cd08  LDR X0, [X24]
+  0x00b4cd0c  MOVZ W1, 0xB
+  0x00b4cd10  BL 0xA549C4
+  0x00b4cd18  MOV X0, X19
+  0x00b4cd1c  STR X1, [X0 + 0xF8]!
+  0x00b4cd24  LDR X0, [X24]
+  0x00b4cd28  MOVZ W1, 0xB
+  0x00b4cd2c  BL 0xA549C4
+  0x00b4cd34  STR X0, [X19 + 0x100]
+  0x00b4cd38  ADD X0, X19, 0x100
+  0x00b4cd3c  BL 0xA548A8
+  0x00b4cd40  LDR X0, [X24]
+  0x00b4cd44  MOVZ W1, 0xB
+  0x00b4cd48  BL 0xA549C4
+  0x00b4cd50  STR X0, [X19 + 0x108]
+  0x00b4cd54  ADD X0, X19, 0x108
+  0x00b4cd58  BL 0xA548A8
+  0x00b4cb78  MOVN W27, 0x0
+  0x00b4cb7c  STR W27, [X19 + 0x40]
+  0x00b4cbd0  STR W27, [X19 + 0x5C]
+  0x00b4cc08  MOVN X8, 0x0
+  0x00b4cc0c  STP X8, X8, [X19 + 0x98]
+  0x00b4cd5c  MOVZ W8, 0x42C80000
+  0x00b4cd60  STR W8, [X19 + 0x110]
+  0x00b4cb24  MOVZ W8, 0x1
+  0x00b4cb28  STRB W8, [X19 + 0x10]
+  0x00b4cb78  MOVN W27, 0x0
+  0x00b4ccdc  STR W27, [X19 + 0xD0]
+  0x00b4cce0  STR W27, [X19 + 0xDC]
+  0x00b4cbd8  MOVZ W25, 0x1
+  0x00b4cd9c  STRB W25, [X19 + 0x134]
+  0x00b4ce0c  MOVI V0.2D, 0xFFFFFFFFFFFFFFFF
+  0x00b4ce10  STR D0, [X19 + 0x160]
+
+List<Int32> parameterless constructor and Count getter:
+  0x00d01268  MOVZ X1, 0x0
+  0x00d0126c  BL 0xFA93DC
+  0x00d012b4  STR X1, [X19 + 0x10]!
+  0x00d012c4  B 0xA548A8
+  0x00d0187c  LDR W0, [X0 + 0x18]
+
+person.flags (+0xE0) constructor list and creator mutation scan:
+  0x00b4cce4  LDR X0, [X22]
+  0x00b4cce8  BL 0xA54B84
+  0x00b4ccec  MOV X20, X0
+  0x00b4ccf0  LDR X1, [X21]
+  0x00b4ccf4  BL 0xD01254
+  0x00b4ccf8  MOV X0, X19
+  0x00b4ccfc  STR X20, [X0 + 0xE0]!
+  0x00b4cd00  MOV X1, X20
+  0x00b4cd04  BL 0xA548A8
+
+person._history/history constructor lists and creator access scan:
+  0x00b4cb80  LDR X0, [X25]
+  0x00b4cb84  BL 0xA54B84
+  0x00b4cb8c  LDR X1, [X28]
+  0x00b4cb90  BL 0xD01254
+  0x00b4cb94  MOV X0, X19
+  0x00b4cb98  STR X20, [X0 + 0x48]!
+  0x00b4cb9c  MOV X1, X20
+  0x00b4cba0  BL 0xA548A8
+  0x00b4cba4  LDR X0, [X23]
+  0x00b4cba8  BL 0xA54B84
+  0x00b4cbb8  LDR X1, [X8]
+  0x00b4cbbc  BL 0xD01254
+  0x00b4cbc0  MOV X0, X19
+  0x00b4cbc4  STR X20, [X0 + 0x50]!
+  0x00b4cbc8  MOV X1, X20
+  0x00b4cbcc  BL 0xA548A8
+  identified creator/helper field accesses: {'root.creatperson': [], 'root.creatname': [], 'person.set_linggen': [], 'person.addtag': [], 'person.addbookeff': [], 'person.addabookeff': []}
+
+person._effect0/_effect1/_effect2 constructor arrays:
+  0x00b4cd08  LDR X0, [X24]
+  0x00b4cd0c  MOVZ W1, 0xB
+  0x00b4cd10  BL 0xA549C4
+  0x00b4cd18  MOV X0, X19
+  0x00b4cd1c  STR X1, [X0 + 0xF8]!
+  0x00b4cd24  LDR X0, [X24]
+  0x00b4cd28  MOVZ W1, 0xB
+  0x00b4cd2c  BL 0xA549C4
+  0x00b4cd34  STR X0, [X19 + 0x100]
+  0x00b4cd38  ADD X0, X19, 0x100
+  0x00b4cd3c  BL 0xA548A8
+  0x00b4cd40  LDR X0, [X24]
+  0x00b4cd44  MOVZ W1, 0xB
+  0x00b4cd48  BL 0xA549C4
+  0x00b4cd50  STR X0, [X19 + 0x108]
+  0x00b4cd54  ADD X0, X19, 0x108
+  0x00b4cd58  BL 0xA548A8
+  effect1/effect2 direct creator/helper field accesses: {'root.creatperson': {'_effect1': [], '_effect2': []}, 'root.creatname': {'_effect1': [], '_effect2': []}, 'person.set_linggen': {'_effect1': [], '_effect2': []}, 'person.addtag': {'_effect1': [], '_effect2': []}, 'person.addbookeff': {'_effect1': [], '_effect2': []}, 'person.addabookeff': {'_effect1': [], '_effect2': []}}
+  direct root.creatperson addflag calls: []
+  direct creator/helper flags-list stores: {'root.creatperson': [], 'root.creatname': [], 'person.set_linggen': [], 'person.addtag': [], 'person.addbookeff': [], 'person.addabookeff': []}
+  root.creatperson addtag call (targets tags +0xC0): BL 0xB3F434
+
+root.creatperson():
+  0x00b55b30  BL 0xB4CA48
+
+Zero-init scan:
+  person.lgs (+0x88) is allocated as Boolean[8]; each fresh array element defaults to false.
+  person._work (+0x120) is allocated as Single[8]; each fresh array element defaults to 0.0.
+  person._lg_work (+0x128) is allocated as Int32[8]; each fresh array element defaults to 0.
+  person._lvupsrate (+0x110) is explicitly initialized from float32 0x42C80000 (100.0) at 0x00B4CD5C-0x00B4CD60.
+  person._exp (+0xD4) has no direct store in person..ctor() or root.creatperson();
+  person._expspeed (+0x118) has no direct store in person..ctor() or root.creatperson();
+  person._lvupdrate (+0x114) remains zero in the pinned sparse-repair creator/helper methods; person.cday writes the later cache at 0x00B420B4.
+  MOVN X8, 0 at +0x00B4CC08 and STP X8, X8 at +0x00B4CC0C write -1 to master (+0x98), father (+0x9C), mother (+0xA0), and partner (+0xA4).
+  root.startgame has no direct partner store or setpartner call in the pinned method body; the fresh founder's mapped partner value is -1, so checklive(-1) adds no living-partner bonus.
+  this does not exclude indirect writes inside helper callees.

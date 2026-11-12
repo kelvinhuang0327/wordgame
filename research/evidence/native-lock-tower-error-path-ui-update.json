@@ -1,0 +1,56 @@
+{
+  "analysis_id": "native-lock-tower-error-path-ui-update",
+  "date": "2026-10-28",
+  "question": "What can the local Lock Tower disclosure state about the category-2 option-8 worklock path without claiming unobserved gameplay?",
+  "static_evidence": {
+    "source": "research/evidence/native-work-target-handler-analysis.json",
+    "verification_status": "PASS",
+    "verified_call_sites": 31,
+    "raw_arm64_targets_verified": true,
+    "worklock_bounds_error_helper_verified": true,
+    "key_finding": "When the conditional category-2 target-label path reads selected option value 8 through worklock[2], the eight-entry row bound path reaches the shared helper chain that supplies System.IndexOutOfRangeException as the exception type.",
+    "boundaries": [
+      "This does not prove whether the exception is caught, logged, or shown to the player.",
+      "It does not establish Lock Tower eligibility, combat, progress, or rewards."
+    ]
+  },
+  "prototype_change": {
+    "file": "src/main.mjs",
+    "surface": "Lock Tower preview and ordinary secret-realm disclosure",
+    "change": "Replace the generic out-of-bounds description with the verified shared System.IndexOutOfRangeException helper path, explicitly qualifying it on the saved category-2 option and target-label route; preserve the unknown player-visible handling and preview-only gameplay state."
+  },
+  "regression": {
+    "file": "test/ui.test.mjs",
+    "route_test": "matches the six prototype primary tabs and keeps secondary routes reachable",
+    "assertion": "The rendered exploration route contains the exception-helper description and continues to state that native tower eligibility and settlement are unresolved."
+  },
+  "verification": [
+    {
+      "command": "npm run analyze:work-target-handler",
+      "result": "PASS; 31 call sites and raw ARM64 targets checked; bounds helper and exception type verified."
+    },
+    {
+      "command": "node --test --test-name-pattern='matches the six prototype primary tabs' test/ui.test.mjs",
+      "result": "PASS; 1 matching route test."
+    },
+    {
+      "command": "node --test --test-reporter=dot test/ui.test.mjs",
+      "result": "PASS; all UI tests completed with exit code 0.",
+      "test_count": 76
+    }
+  ],
+  "runtime_comparison": {
+    "status": "NOT_RUN",
+    "reason": "The installed original is an iOS wrapper, not a launchable macOS app: ProductName.app/Info.plist reports DTPlatformName=iphoneos and MinimumOSVersion=18.0; macOS launch returns kLSExecutableIncorrectFormat, and simctl is unavailable in this host environment."
+  },
+  "confidence": "STATIC_PATH_VERIFIED_UI_DISCLOSURE_UPDATED_RUNTIME_HANDLING_UNKNOWN",
+  "limitations": [
+    "No gameplay mechanics are added for Lock Tower.",
+    "No controlled original-app exception propagation or visual comparison was possible in this host environment."
+  ],
+  "source_hashes": {
+    "src/main.mjs": "9c56fa70a73b22c07fcdc060fecf2fc2831695f961081ac41221b7e85a3ffed1",
+    "test/ui.test.mjs": "b7a6350e16163504e4a837dca18682ee602b5f3204966c901a073c818da2ae19",
+    "research/evidence/native-work-target-handler-analysis.json": "8ae996f78be10c4d7830c816d0ed4d540e8b56d022e57a075cd9a3749af0662f"
+  }
+}

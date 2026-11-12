@@ -1,0 +1,2297 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_version": "2022.3.62f3",
+    "level0_sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+    "unitypy_version": "1.25.0"
+  },
+  "hierarchy": {
+    "content_game_object_path_id": 1521,
+    "path": [
+      "Canvas",
+      "root",
+      "crect1",
+      "rect",
+      "content"
+    ],
+    "block_game_object_path_ids": {
+      "0": 1180,
+      "1": 1458,
+      "2": 98,
+      "3": 405,
+      "4": 754,
+      "5": 830,
+      "6": 816,
+      "7": 1620
+    }
+  },
+  "serialized_panel_content": {
+    "0": {
+      "game_object_path_id": 1180,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block0/c0/text0",
+          "component_path_id": 6068,
+          "component_sha256": "bc9ba72ec384e92da428585c58d0d459232a490ef1e8005924250136202d740a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "采药人"
+        },
+        {
+          "game_object_path": "block0/c0/text1",
+          "component_path_id": 5515,
+          "component_sha256": "0a27fa505230f369b6b05c2d6b5649f1bf41fafe424056f714bddd2cd1cd9359",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "掘矿人"
+        },
+        {
+          "game_object_path": "block0/c0/text2",
+          "component_path_id": 6028,
+          "component_sha256": "b3d60dca02888afee78cc820974d8a086295a4ec6a024418a4db7c2bf0b22182",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍        lv99"
+        },
+        {
+          "game_object_path": "block0/c0/text2/lvupbt/Text",
+          "component_path_id": 5995,
+          "component_sha256": "b21aa0af4b6c9cb36ce5f4b817818111bdbda7da67022ddd0397c48f5f5d364c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block0/c0/text3",
+          "component_path_id": 5725,
+          "component_sha256": "3050757ab57f12c6873fcad727bf91420c4e120d77104ec42d1ed0df250bc0b9",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "护山大阵 lv16"
+        },
+        {
+          "game_object_path": "block0/c0/text3/lvupbt/Text",
+          "component_path_id": 5827,
+          "component_sha256": "3a9a280cf708bbb1cfeb040e744816ed8bae984e082aa20e17d30a433e7e0a9f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block0/c0/text3/bt/Text",
+          "component_path_id": 6122,
+          "component_sha256": "e25f94fcc3db66a7f64cbd43a0aaa0463d54fcc13157801906e4b5de7f07e8d8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "修复"
+        },
+        {
+          "game_object_path": "block0/c0/text3/text0",
+          "component_path_id": 5974,
+          "component_sha256": "63f3c4ac0a47a93cabc0657baf7585ba035613b1099b81afc9cd518bb54fb1b0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "防御 7000000/7000000"
+        },
+        {
+          "game_object_path": "block0/c0/bt1/Text",
+          "component_path_id": 5884,
+          "component_sha256": "e28eba001ccba75284e7da01af5cd8d1388aa9d72db177200ef24477a2d3b38f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "藏书阁阁主"
+        },
+        {
+          "game_object_path": "block0/c0/bt1/namebt/Text",
+          "component_path_id": 5894,
+          "component_sha256": "ac9befb4ccc0fbf668dd27019871ffd02de70723ae4dd73d572d09708468b8b1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block0/bt/Text",
+          "component_path_id": 6059,
+          "component_sha256": "85f8945b10d251c0e53f19f1f9849db9e44a8c007fa161b728f38bdae6d98c38",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block0/c0/text0",
+          "component_path_id": 6068,
+          "component_sha256": "bc9ba72ec384e92da428585c58d0d459232a490ef1e8005924250136202d740a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "采药人"
+        },
+        {
+          "game_object_path": "block0/c0/text1",
+          "component_path_id": 5515,
+          "component_sha256": "0a27fa505230f369b6b05c2d6b5649f1bf41fafe424056f714bddd2cd1cd9359",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "掘矿人"
+        },
+        {
+          "game_object_path": "block0/c0/text2",
+          "component_path_id": 6028,
+          "component_sha256": "b3d60dca02888afee78cc820974d8a086295a4ec6a024418a4db7c2bf0b22182",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍        lv99"
+        },
+        {
+          "game_object_path": "block0/c0/text2/lvupbt/Text",
+          "component_path_id": 5995,
+          "component_sha256": "b21aa0af4b6c9cb36ce5f4b817818111bdbda7da67022ddd0397c48f5f5d364c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block0/c0/text3",
+          "component_path_id": 5725,
+          "component_sha256": "3050757ab57f12c6873fcad727bf91420c4e120d77104ec42d1ed0df250bc0b9",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "护山大阵 lv16"
+        },
+        {
+          "game_object_path": "block0/c0/text3/lvupbt/Text",
+          "component_path_id": 5827,
+          "component_sha256": "3a9a280cf708bbb1cfeb040e744816ed8bae984e082aa20e17d30a433e7e0a9f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block0/c0/text3/bt/Text",
+          "component_path_id": 6122,
+          "component_sha256": "e25f94fcc3db66a7f64cbd43a0aaa0463d54fcc13157801906e4b5de7f07e8d8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "修复"
+        },
+        {
+          "game_object_path": "block0/c0/text3/text0",
+          "component_path_id": 5974,
+          "component_sha256": "63f3c4ac0a47a93cabc0657baf7585ba035613b1099b81afc9cd518bb54fb1b0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "防御 7000000/7000000"
+        },
+        {
+          "game_object_path": "block0/c0/bt1/Text",
+          "component_path_id": 5884,
+          "component_sha256": "e28eba001ccba75284e7da01af5cd8d1388aa9d72db177200ef24477a2d3b38f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "藏书阁阁主"
+        },
+        {
+          "game_object_path": "block0/c0/bt1/namebt/Text",
+          "component_path_id": 5894,
+          "component_sha256": "ac9befb4ccc0fbf668dd27019871ffd02de70723ae4dd73d572d09708468b8b1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        }
+      ]
+    },
+    "1": {
+      "game_object_path_id": 1458,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block1/c0/bts/buybt/Text",
+          "component_path_id": 5573,
+          "component_sha256": "2f7507e0682f87e774586b063f7e53eb7848d28f1b88f8069277965a7465fb13",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "买入"
+        },
+        {
+          "game_object_path": "block1/c0/bts/salebt/Text",
+          "component_path_id": 5411,
+          "component_sha256": "5b0f8d3182ff217d5546cdf9b68b39e8d67eabb94b54b0421f5d31246452dfbd",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "卖出"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g0/Text",
+          "component_path_id": 6100,
+          "component_sha256": "821aa5499d7a27deb8acf8d86cc3c41fc1990ba41e229f99b2d2ceb7ceaa7a7c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g0/bt1000000/Text",
+          "component_path_id": 5615,
+          "component_sha256": "c81255f14fbf48f9d087d50d7c580ee755a192d78930e6bdc8c9a5b051fe69ad",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "+100万"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g1/Text",
+          "component_path_id": 5769,
+          "component_sha256": "c772dae88be40152c04018373dccb19072ea8847115ab1e8de4cd27feca09382",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g2/Text",
+          "component_path_id": 5861,
+          "component_sha256": "c57da590f52ef080f567909465d300fdfc7501e5d30425b0507a14bd0f26a3c3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g3/Text",
+          "component_path_id": 5876,
+          "component_sha256": "f4490f2c768d2290feb38f7312cc412d7563ae5c690208ea8f636a3d8d9cffe4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g4/Text",
+          "component_path_id": 6037,
+          "component_sha256": "fa8766abe1844baa6900e57383d49525d6c2ccd4917f0ff7793bb31229893809",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g5/Text",
+          "component_path_id": 6077,
+          "component_sha256": "4b7d1685342b4cbe127308e30b283502cb37a3e1dc2d8eb307f7f9faa70e00b3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g6/Text",
+          "component_path_id": 5499,
+          "component_sha256": "f4abe7ee24e3966aa0fd97b6c370d0f9c8e8027b5667e423af28052db9ffdcee",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g7/Text",
+          "component_path_id": 5625,
+          "component_sha256": "c12375d2f3df193f5ecb9a02930f90d1f9ddbe692c726bf8e23cb3446940e2c5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r0/Text",
+          "component_path_id": 5772,
+          "component_sha256": "e23500f51d42f38736dc5cfddb159821ab029348a088df0d6a4c1aaa5ce86ce3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r1/Text",
+          "component_path_id": 5773,
+          "component_sha256": "b50716a9e6f5a30df46681e5b7fa9b71d403afab571b819d83bb6cf45079c883",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r2/Text",
+          "component_path_id": 5969,
+          "component_sha256": "165657d020ed2d749bca9d9f748dfb5e47a376fa8f3c28f3ee19183a09fffcc8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r3/Text",
+          "component_path_id": 5633,
+          "component_sha256": "dc63c1872b9f60756624a83cf382a1a89ea3a7e4a648779b258e20bace9e07b5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r4/Text",
+          "component_path_id": 5872,
+          "component_sha256": "3fd6acf08fe8e81fd8e037fe76a696a71f38fb1c10b13eacf122160647987d88",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r5/Text",
+          "component_path_id": 5717,
+          "component_sha256": "bfe645797d476b16ab1d495ac8fdcb31a1699e9743ce19b1ef62a53382eb8a5c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r6/Text",
+          "component_path_id": 6102,
+          "component_sha256": "bd27fa858692f1a40d507ec9b39b02503d853fee94d585e354975717c07a463c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r7/Text",
+          "component_path_id": 5726,
+          "component_sha256": "d246c58cc3dd7aa450513359554aa74329e13507e88220bc8ad3e46c089f53e5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block1/bt/Text",
+          "component_path_id": 5758,
+          "component_sha256": "4609cb5ba827209ab6386914dcf84d0aead84ef063a66f98ebf03761f8b906e3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block1/c0/bts/buybt/Text",
+          "component_path_id": 5573,
+          "component_sha256": "2f7507e0682f87e774586b063f7e53eb7848d28f1b88f8069277965a7465fb13",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "买入"
+        },
+        {
+          "game_object_path": "block1/c0/bts/salebt/Text",
+          "component_path_id": 5411,
+          "component_sha256": "5b0f8d3182ff217d5546cdf9b68b39e8d67eabb94b54b0421f5d31246452dfbd",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "卖出"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g0/Text",
+          "component_path_id": 6100,
+          "component_sha256": "821aa5499d7a27deb8acf8d86cc3c41fc1990ba41e229f99b2d2ceb7ceaa7a7c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g0/bt1000000/Text",
+          "component_path_id": 5615,
+          "component_sha256": "c81255f14fbf48f9d087d50d7c580ee755a192d78930e6bdc8c9a5b051fe69ad",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "+100万"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g1/Text",
+          "component_path_id": 5769,
+          "component_sha256": "c772dae88be40152c04018373dccb19072ea8847115ab1e8de4cd27feca09382",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g2/Text",
+          "component_path_id": 5861,
+          "component_sha256": "c57da590f52ef080f567909465d300fdfc7501e5d30425b0507a14bd0f26a3c3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g3/Text",
+          "component_path_id": 5876,
+          "component_sha256": "f4490f2c768d2290feb38f7312cc412d7563ae5c690208ea8f636a3d8d9cffe4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g4/Text",
+          "component_path_id": 6037,
+          "component_sha256": "fa8766abe1844baa6900e57383d49525d6c2ccd4917f0ff7793bb31229893809",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g5/Text",
+          "component_path_id": 6077,
+          "component_sha256": "4b7d1685342b4cbe127308e30b283502cb37a3e1dc2d8eb307f7f9faa70e00b3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g6/Text",
+          "component_path_id": 5499,
+          "component_sha256": "f4abe7ee24e3966aa0fd97b6c370d0f9c8e8027b5667e423af28052db9ffdcee",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/g7/Text",
+          "component_path_id": 5625,
+          "component_sha256": "c12375d2f3df193f5ecb9a02930f90d1f9ddbe692c726bf8e23cb3446940e2c5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r0/Text",
+          "component_path_id": 5772,
+          "component_sha256": "e23500f51d42f38736dc5cfddb159821ab029348a088df0d6a4c1aaa5ce86ce3",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r1/Text",
+          "component_path_id": 5773,
+          "component_sha256": "b50716a9e6f5a30df46681e5b7fa9b71d403afab571b819d83bb6cf45079c883",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r2/Text",
+          "component_path_id": 5969,
+          "component_sha256": "165657d020ed2d749bca9d9f748dfb5e47a376fa8f3c28f3ee19183a09fffcc8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r3/Text",
+          "component_path_id": 5633,
+          "component_sha256": "dc63c1872b9f60756624a83cf382a1a89ea3a7e4a648779b258e20bace9e07b5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r4/Text",
+          "component_path_id": 5872,
+          "component_sha256": "3fd6acf08fe8e81fd8e037fe76a696a71f38fb1c10b13eacf122160647987d88",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r5/Text",
+          "component_path_id": 5717,
+          "component_sha256": "bfe645797d476b16ab1d495ac8fdcb31a1699e9743ce19b1ef62a53382eb8a5c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r6/Text",
+          "component_path_id": 6102,
+          "component_sha256": "bd27fa858692f1a40d507ec9b39b02503d853fee94d585e354975717c07a463c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        },
+        {
+          "game_object_path": "block1/c0/b1/r7/Text",
+          "component_path_id": 5726,
+          "component_sha256": "d246c58cc3dd7aa450513359554aa74329e13507e88220bc8ad3e46c089f53e5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶药材 每个400000000灵石"
+        }
+      ]
+    },
+    "2": {
+      "game_object_path_id": 98,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block2/c0/b0/bt1/Text",
+          "component_path_id": 5982,
+          "component_sha256": "1d6cee151d786c6dd3c82e8c42b344e24519be8547d433ea2733ea93e8bd3316",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block2/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5591,
+          "component_sha256": "3fe81ba4d426f80cac10f857fe7140718a264038816d6bfdff1e301cc67be42f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text0",
+          "component_path_id": 5737,
+          "component_sha256": "3ceec30e64e6a62ac7a4f610515f627b7c73a73c9d1ceabd43a03da578acce4e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text2",
+          "component_path_id": 5466,
+          "component_sha256": "a5d702162b2b5034815ebd0e755bbc80ea34d092194c563f2ee577c574edad0d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 5657,
+          "component_sha256": "e47c18376e49bdc04477fe502d4d5f11bda59a78057966b68e5cd0354d846c5e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费28333748550749208灵石升级"
+        },
+        {
+          "game_object_path": "block2/c0/p0/bt1/Text",
+          "component_path_id": 5659,
+          "component_sha256": "6ceceb1f0b9b305e4a6ce2e13180f6635559648cd6e91f91e87ac4d843deefc1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block2/c0/p0/bt1/namebt/Text",
+          "component_path_id": 6058,
+          "component_sha256": "55e2f67ee96690477f6b47ab350752e0e627be263f990aa93ad6b29c17134e03",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/p0/text1",
+          "component_path_id": 6054,
+          "component_sha256": "8fcb69c0c50e64f383cdb80e4d90994e97be62b61d1714980b4e804916071f6d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block2/c0/p0/tarname",
+          "component_path_id": 5924,
+          "component_sha256": "86fd3e8cda0501ae2131098e8bc2f081b99b60d870bfcc54a9b86c3256c11d9f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p0/bt/Text",
+          "component_path_id": 5920,
+          "component_sha256": "607466c450ff5e1a567d991ce4f7bdbcc754f86d51b8589f60c7fe8ba7b810e0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5677,
+          "component_sha256": "6130030007b56da6b87e970dcb07c785e8ba726bebec6a89c4793330418a815c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p1/bt/Text",
+          "component_path_id": 5383,
+          "component_sha256": "7d10c93c12ea8f0e9a577adf2b2f3b780e9c1a0890e74e451a7ee9a7cbb4d64d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 6133,
+          "component_sha256": "3413d1dcca66e75d1ab46432409406ec1cb0ec7d10d563cd01d1f0abcd0d17a1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p2/bt/Text",
+          "component_path_id": 5767,
+          "component_sha256": "2ac4ff8ba5ac4a19350aaf364d43dea7a62ed085ddb6ff514899ab8b67f0638a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5768,
+          "component_sha256": "77828da6abea7523024e319b57ed57a09af48035dccebfc52997ab2fceb24b2c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p3/bt/Text",
+          "component_path_id": 5372,
+          "component_sha256": "f7f010b95105c02b2ee503bfc12269de750a107754f7894a2d028a67c16eb4e2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5581,
+          "component_sha256": "42f1bd3b826a400abc7752a1b9860ae82f34b6b5f5b82dd1234a083f9b2b89c0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p4/bt/Text",
+          "component_path_id": 5388,
+          "component_sha256": "0aae9ad1354272a1a3753e8db7e49550243b25d4208c0f61dce141cf8cf15c89",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5437,
+          "component_sha256": "947228c870091b68ad9c371418bcd2e0461f87b90c8739c1efd06c6afb07e69b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/b1/bt0/Text",
+          "component_path_id": 5609,
+          "component_sha256": "4162220c60ae1f3e051f4ca5802cc75f342c6eeb7ccbc47ed34abec4cb16cc0a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block2/bt/Text",
+          "component_path_id": 5993,
+          "component_sha256": "bfe025a1ecf0927c978b7c4658d2f89db228b7122ba45432ab074c92cf1b43be",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block2/c0/b0/bt1/Text",
+          "component_path_id": 5982,
+          "component_sha256": "1d6cee151d786c6dd3c82e8c42b344e24519be8547d433ea2733ea93e8bd3316",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block2/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5591,
+          "component_sha256": "3fe81ba4d426f80cac10f857fe7140718a264038816d6bfdff1e301cc67be42f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text0",
+          "component_path_id": 5737,
+          "component_sha256": "3ceec30e64e6a62ac7a4f610515f627b7c73a73c9d1ceabd43a03da578acce4e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text2",
+          "component_path_id": 5466,
+          "component_sha256": "a5d702162b2b5034815ebd0e755bbc80ea34d092194c563f2ee577c574edad0d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block2/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 5657,
+          "component_sha256": "e47c18376e49bdc04477fe502d4d5f11bda59a78057966b68e5cd0354d846c5e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费28333748550749208灵石升级"
+        },
+        {
+          "game_object_path": "block2/c0/p0/bt1/Text",
+          "component_path_id": 5659,
+          "component_sha256": "6ceceb1f0b9b305e4a6ce2e13180f6635559648cd6e91f91e87ac4d843deefc1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block2/c0/p0/bt1/namebt/Text",
+          "component_path_id": 6058,
+          "component_sha256": "55e2f67ee96690477f6b47ab350752e0e627be263f990aa93ad6b29c17134e03",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/p0/text1",
+          "component_path_id": 6054,
+          "component_sha256": "8fcb69c0c50e64f383cdb80e4d90994e97be62b61d1714980b4e804916071f6d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block2/c0/p0/tarname",
+          "component_path_id": 5924,
+          "component_sha256": "86fd3e8cda0501ae2131098e8bc2f081b99b60d870bfcc54a9b86c3256c11d9f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p0/bt/Text",
+          "component_path_id": 5920,
+          "component_sha256": "607466c450ff5e1a567d991ce4f7bdbcc754f86d51b8589f60c7fe8ba7b810e0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5677,
+          "component_sha256": "6130030007b56da6b87e970dcb07c785e8ba726bebec6a89c4793330418a815c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p1/bt/Text",
+          "component_path_id": 5383,
+          "component_sha256": "7d10c93c12ea8f0e9a577adf2b2f3b780e9c1a0890e74e451a7ee9a7cbb4d64d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 6133,
+          "component_sha256": "3413d1dcca66e75d1ab46432409406ec1cb0ec7d10d563cd01d1f0abcd0d17a1",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p2/bt/Text",
+          "component_path_id": 5767,
+          "component_sha256": "2ac4ff8ba5ac4a19350aaf364d43dea7a62ed085ddb6ff514899ab8b67f0638a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5768,
+          "component_sha256": "77828da6abea7523024e319b57ed57a09af48035dccebfc52997ab2fceb24b2c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p3/bt/Text",
+          "component_path_id": 5372,
+          "component_sha256": "f7f010b95105c02b2ee503bfc12269de750a107754f7894a2d028a67c16eb4e2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5581,
+          "component_sha256": "42f1bd3b826a400abc7752a1b9860ae82f34b6b5f5b82dd1234a083f9b2b89c0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p4/bt/Text",
+          "component_path_id": 5388,
+          "component_sha256": "0aae9ad1354272a1a3753e8db7e49550243b25d4208c0f61dce141cf8cf15c89",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block2/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5437,
+          "component_sha256": "947228c870091b68ad9c371418bcd2e0461f87b90c8739c1efd06c6afb07e69b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block2/c0/b1/bt0/Text",
+          "component_path_id": 5609,
+          "component_sha256": "4162220c60ae1f3e051f4ca5802cc75f342c6eeb7ccbc47ed34abec4cb16cc0a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ]
+    },
+    "3": {
+      "game_object_path_id": 405,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block3/c0/b0/bt1/Text",
+          "component_path_id": 5419,
+          "component_sha256": "909705cfffb16e48704214287ae6ec89a7e6361d0758e1816ddb3423e665830e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block3/c0/b0/bt1/namebt/Text",
+          "component_path_id": 6030,
+          "component_sha256": "2beaf78310a06ad9d519cbb0bcaae54547288672574abe7c39c91a5135b9ee84",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/p0/bt1/Text",
+          "component_path_id": 5655,
+          "component_sha256": "32a99325559f2f3ee1e654e83438b79a48b599bc0d3a3fbee682a15473df49a6",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block3/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5975,
+          "component_sha256": "d9f7cedf2f7a05ff7591b6d26e5ee7ca0461953710fb5b393fecb4680fb07f75",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/p0/text1",
+          "component_path_id": 5747,
+          "component_sha256": "85ca7b28305f66838280dc1598d6beee678962e4ad2a58dd3ec70329a6d1800c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block3/c0/p0/tarname",
+          "component_path_id": 5510,
+          "component_sha256": "1f4576b4809e42ce33dc4d1375fa184d147036518b1b849ad002af239ed1f68c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block3/c0/p0/tarname/bt1/Text",
+          "component_path_id": 5947,
+          "component_sha256": "e29929a5b75ef14cd2c383c2796a42986d2e04c7789b644e3faf6afc1ad653f8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "解锁"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p0/bt/Text",
+          "component_path_id": 5812,
+          "component_sha256": "0b002834930d8b14bcffd2f67d792c23f16c09f47e667b3d924a4037af695416",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5386,
+          "component_sha256": "f53acf15735f64960c98ad56ab2e7bacc6aceb23f951b3992697ac44f7c8572f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p1/bt/Text",
+          "component_path_id": 5970,
+          "component_sha256": "cd2ae557f27b266457211425b7ec51229e5f15249a044ce11170af6e92394121",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5791,
+          "component_sha256": "bbe9b7562c96082631532e296f1830ed256df71993dd7bc21db9c3f6016fdf73",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p2/bt/Text",
+          "component_path_id": 5707,
+          "component_sha256": "dc823eef4d8dd66a0ba7236dea71110e0f23907537efac1a8a49d0b36a750134",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5663,
+          "component_sha256": "c1277f620cb559d132b3dbacb71bea55eb709ae3694faa90621d82b774802b5f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p3/bt/Text",
+          "component_path_id": 5927,
+          "component_sha256": "2af179c83e01cdd4980fdd95224dd4e41bb3d26938a7a4070f3a27c85b3e4f4b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5899,
+          "component_sha256": "8d7aa3b6a603d801c7f6b4d8da661eac802784e14c4dc49df97a6db994022108",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p4/bt/Text",
+          "component_path_id": 5760,
+          "component_sha256": "5fae36668ce2375437299eb5d68b9aa8a7cbf501b27f2174044b1b963b747d62",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5916,
+          "component_sha256": "8145080c5d3c30a1f202f3d8fd778266057abbcaafbf1c6bb843e52dce8a747c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/b1/bt0/Text",
+          "component_path_id": 5911,
+          "component_sha256": "79fecf3c9ff795cea38c6bd06e2dd293190e11d04c3b7af82da8f1df77b70953",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block3/bt/Text",
+          "component_path_id": 6081,
+          "component_sha256": "27392a05a228c1282c37142207ef4ea77cb88d39fb797ea6db0b0efc86eaac18",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block3/c0/b0/bt1/Text",
+          "component_path_id": 5419,
+          "component_sha256": "909705cfffb16e48704214287ae6ec89a7e6361d0758e1816ddb3423e665830e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block3/c0/b0/bt1/namebt/Text",
+          "component_path_id": 6030,
+          "component_sha256": "2beaf78310a06ad9d519cbb0bcaae54547288672574abe7c39c91a5135b9ee84",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/p0/bt1/Text",
+          "component_path_id": 5655,
+          "component_sha256": "32a99325559f2f3ee1e654e83438b79a48b599bc0d3a3fbee682a15473df49a6",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block3/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5975,
+          "component_sha256": "d9f7cedf2f7a05ff7591b6d26e5ee7ca0461953710fb5b393fecb4680fb07f75",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/p0/text1",
+          "component_path_id": 5747,
+          "component_sha256": "85ca7b28305f66838280dc1598d6beee678962e4ad2a58dd3ec70329a6d1800c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block3/c0/p0/tarname",
+          "component_path_id": 5510,
+          "component_sha256": "1f4576b4809e42ce33dc4d1375fa184d147036518b1b849ad002af239ed1f68c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block3/c0/p0/tarname/bt1/Text",
+          "component_path_id": 5947,
+          "component_sha256": "e29929a5b75ef14cd2c383c2796a42986d2e04c7789b644e3faf6afc1ad653f8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "解锁"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p0/bt/Text",
+          "component_path_id": 5812,
+          "component_sha256": "0b002834930d8b14bcffd2f67d792c23f16c09f47e667b3d924a4037af695416",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5386,
+          "component_sha256": "f53acf15735f64960c98ad56ab2e7bacc6aceb23f951b3992697ac44f7c8572f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p1/bt/Text",
+          "component_path_id": 5970,
+          "component_sha256": "cd2ae557f27b266457211425b7ec51229e5f15249a044ce11170af6e92394121",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5791,
+          "component_sha256": "bbe9b7562c96082631532e296f1830ed256df71993dd7bc21db9c3f6016fdf73",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p2/bt/Text",
+          "component_path_id": 5707,
+          "component_sha256": "dc823eef4d8dd66a0ba7236dea71110e0f23907537efac1a8a49d0b36a750134",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5663,
+          "component_sha256": "c1277f620cb559d132b3dbacb71bea55eb709ae3694faa90621d82b774802b5f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p3/bt/Text",
+          "component_path_id": 5927,
+          "component_sha256": "2af179c83e01cdd4980fdd95224dd4e41bb3d26938a7a4070f3a27c85b3e4f4b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5899,
+          "component_sha256": "8d7aa3b6a603d801c7f6b4d8da661eac802784e14c4dc49df97a6db994022108",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p4/bt/Text",
+          "component_path_id": 5760,
+          "component_sha256": "5fae36668ce2375437299eb5d68b9aa8a7cbf501b27f2174044b1b963b747d62",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block3/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5916,
+          "component_sha256": "8145080c5d3c30a1f202f3d8fd778266057abbcaafbf1c6bb843e52dce8a747c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block3/c0/b1/bt0/Text",
+          "component_path_id": 5911,
+          "component_sha256": "79fecf3c9ff795cea38c6bd06e2dd293190e11d04c3b7af82da8f1df77b70953",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ]
+    },
+    "4": {
+      "game_object_path_id": 754,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block4/c0/b0/bt1/Text",
+          "component_path_id": 6045,
+          "component_sha256": "7411925d7dc000d605c31700d3edff4637e6182b312c745ed069dc514fdb2a89",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block4/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5599,
+          "component_sha256": "0a6bc1cced2e032c40028cd18ae26c9f0bd060d417c9d59a239c8463e3390c86",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/p0/bt1/Text",
+          "component_path_id": 5433,
+          "component_sha256": "26a9f129594408c044ed968280c031e617b10d7e8df44f4c8755438d16f35e0c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block4/c0/p0/bt1/namebt/Text",
+          "component_path_id": 6082,
+          "component_sha256": "5a2c93c95a8bdb41124f35c8835ffa991b6526991304489312c83e41639bde70",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/p0/text1",
+          "component_path_id": 5526,
+          "component_sha256": "21cb3b678f5326e9f5a5acd7bb89c6b7bd9b899b27a5280f79300e83ab035488",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block4/c0/p0/tarname",
+          "component_path_id": 6108,
+          "component_sha256": "adcd155a8e7bd80dac8509ed08cbca849c2aa1b56a3cf5a106290aa44e1926aa",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block4/c0/p0/tarname/bt1/Text",
+          "component_path_id": 5566,
+          "component_sha256": "2c6948dc18adffa64f574bb3f23a79cf832d18aadf134ba86855e2fd80731e21",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "解锁"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p0/bt/Text",
+          "component_path_id": 5704,
+          "component_sha256": "b37058ffafb91262e4eca951120fe04600c881679317ffd2383ff2457fee7adc",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 6060,
+          "component_sha256": "e02047d39eb206094dfc02ea142122269f863dc202ce17b12923bcc314ad2803",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p1/bt/Text",
+          "component_path_id": 5858,
+          "component_sha256": "d5873b4efdf913796cc558fe9aefcaafd2fe0b78e7894a946e6560992c51ee41",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 6040,
+          "component_sha256": "a73791206d33e8199124555604ee68b7e963243d050f3c32ded79f7028c605c4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p2/bt/Text",
+          "component_path_id": 6001,
+          "component_sha256": "83cb655b13b65c51c4b17243c0e33dd88e96c06f9e1c8508f4f3854f9ac3abab",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5627,
+          "component_sha256": "e59d540e2a60be280fa3bae66b613b79411f6f9c6f1220e61522536c10e11534",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p3/bt/Text",
+          "component_path_id": 5696,
+          "component_sha256": "edc8412e13169c3c1979fa8d85fc5431742c65b177681cc771a9dc30c3d73b3a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5530,
+          "component_sha256": "5dc755cfc7deeaab0b2f8cded0746fd9d32d377a70478d47a9ea477528fdff21",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p4/bt/Text",
+          "component_path_id": 5971,
+          "component_sha256": "cc8fd5d4ce09aed78a7f531790db6a60cd3499bf08480adde7877d3ce2313346",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5921,
+          "component_sha256": "c1ca479bba951b5c44aecead6483532319da22818a00f5b11f06b032a3f13741",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/b1/bt0/Text",
+          "component_path_id": 5918,
+          "component_sha256": "fd8ee6cd52532fbd178a32dce37b1df2a3d4238de9b21a9288a8266f1d8ebb3e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block4/bt/Text",
+          "component_path_id": 5432,
+          "component_sha256": "973b3f08a24ef6a4d25a68300c3ff756366bc9af0e5dcf36c7b3957ef913f69e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block4/c0/b0/bt1/Text",
+          "component_path_id": 6045,
+          "component_sha256": "7411925d7dc000d605c31700d3edff4637e6182b312c745ed069dc514fdb2a89",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block4/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5599,
+          "component_sha256": "0a6bc1cced2e032c40028cd18ae26c9f0bd060d417c9d59a239c8463e3390c86",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/p0/bt1/Text",
+          "component_path_id": 5433,
+          "component_sha256": "26a9f129594408c044ed968280c031e617b10d7e8df44f4c8755438d16f35e0c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block4/c0/p0/bt1/namebt/Text",
+          "component_path_id": 6082,
+          "component_sha256": "5a2c93c95a8bdb41124f35c8835ffa991b6526991304489312c83e41639bde70",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/p0/text1",
+          "component_path_id": 5526,
+          "component_sha256": "21cb3b678f5326e9f5a5acd7bb89c6b7bd9b899b27a5280f79300e83ab035488",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block4/c0/p0/tarname",
+          "component_path_id": 6108,
+          "component_sha256": "adcd155a8e7bd80dac8509ed08cbca849c2aa1b56a3cf5a106290aa44e1926aa",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block4/c0/p0/tarname/bt1/Text",
+          "component_path_id": 5566,
+          "component_sha256": "2c6948dc18adffa64f574bb3f23a79cf832d18aadf134ba86855e2fd80731e21",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "解锁"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p0/bt/Text",
+          "component_path_id": 5704,
+          "component_sha256": "b37058ffafb91262e4eca951120fe04600c881679317ffd2383ff2457fee7adc",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 6060,
+          "component_sha256": "e02047d39eb206094dfc02ea142122269f863dc202ce17b12923bcc314ad2803",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p1/bt/Text",
+          "component_path_id": 5858,
+          "component_sha256": "d5873b4efdf913796cc558fe9aefcaafd2fe0b78e7894a946e6560992c51ee41",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 6040,
+          "component_sha256": "a73791206d33e8199124555604ee68b7e963243d050f3c32ded79f7028c605c4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p2/bt/Text",
+          "component_path_id": 6001,
+          "component_sha256": "83cb655b13b65c51c4b17243c0e33dd88e96c06f9e1c8508f4f3854f9ac3abab",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5627,
+          "component_sha256": "e59d540e2a60be280fa3bae66b613b79411f6f9c6f1220e61522536c10e11534",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p3/bt/Text",
+          "component_path_id": 5696,
+          "component_sha256": "edc8412e13169c3c1979fa8d85fc5431742c65b177681cc771a9dc30c3d73b3a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5530,
+          "component_sha256": "5dc755cfc7deeaab0b2f8cded0746fd9d32d377a70478d47a9ea477528fdff21",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p4/bt/Text",
+          "component_path_id": 5971,
+          "component_sha256": "cc8fd5d4ce09aed78a7f531790db6a60cd3499bf08480adde7877d3ce2313346",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block4/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5921,
+          "component_sha256": "c1ca479bba951b5c44aecead6483532319da22818a00f5b11f06b032a3f13741",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block4/c0/b1/bt0/Text",
+          "component_path_id": 5918,
+          "component_sha256": "fd8ee6cd52532fbd178a32dce37b1df2a3d4238de9b21a9288a8266f1d8ebb3e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ]
+    },
+    "5": {
+      "game_object_path_id": 830,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block5/c0/b0/bt1/Text",
+          "component_path_id": 5465,
+          "component_sha256": "69d27fcc026abe807af7031f793c01e1d873a9d16687608f7ba0daecbe1d83d4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block5/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5685,
+          "component_sha256": "63f1f10868907991792eb4cb45ceda38c2e855fe2e044bb4f7d395af66453d7f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text0",
+          "component_path_id": 5504,
+          "component_sha256": "aeb960d7478fa989eac48e16bca99d10e53fa2a3c189f01b88e0fde6213b6db2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text2",
+          "component_path_id": 5774,
+          "component_sha256": "d4ce2da10d62516424ef458be7cb3c0643bdb032c0dcc8e3d7cfbc7e7d5cf3e6",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 5748,
+          "component_sha256": "475ae5c3b22c26de96f37dd785e69f3bfcbf8231a2746f666e45cc80756ddc64",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block5/c0/p0/bt1/Text",
+          "component_path_id": 5395,
+          "component_sha256": "01d2605cc58fb7599479f31859e2f9d927257bf0fbf938c909e1db79e9d5f5ec",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block5/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5978,
+          "component_sha256": "75eadffc08e32dbfdfbc2ce7c9e5d940bdbd6410c10fbd44ea789d11fa7887d5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text2_0",
+          "component_path_id": 5930,
+          "component_sha256": "722acb1200397bc49b4a5a971b31dc5ff5cc8ae67d5b1380a34aca2eeca8e8bf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗： 荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text2",
+          "component_path_id": 5814,
+          "component_sha256": "54baa01550938a33659becc89bfa1e52040f29fbaf7319ffcbb6522a0b3d4bfa",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text3",
+          "component_path_id": 5463,
+          "component_sha256": "6c0f8e4ab94513b51328bfe0b6630fdba4afa91785174aa10a0e5977649c7f1b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗：155456旬"
+        },
+        {
+          "game_object_path": "block5/c0/p0/text1",
+          "component_path_id": 5594,
+          "component_sha256": "4a23e8cb0bb0f1587637d2e654ce730e8a264e0464018f36eb9cc75ab2ab80f9",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block5/c0/p0/tarname",
+          "component_path_id": 5589,
+          "component_sha256": "1b54ed9c67b7e86f2a5be7c6f171985138b6bbf8ec34b9669446baa282126782",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p0/bt/Text",
+          "component_path_id": 5713,
+          "component_sha256": "d866396929449f65ea7acef4d402d59f9b2fd4c7d83129ca6c52ba9f8209129e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5441,
+          "component_sha256": "cf3a9be393f72e9580afb3f501750309809c4ee8a92700019f5cb29fd47c7bdb",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p1/bt/Text",
+          "component_path_id": 5635,
+          "component_sha256": "69c05e8ff5138614c7a34eaef9ce55db50363760e7e74ba2a2af0dfbe72634b0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5829,
+          "component_sha256": "b9f6388ab3f641fea818247d912b06be523f01eb10e8209931b68250d70d1a5f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p2/bt/Text",
+          "component_path_id": 5481,
+          "component_sha256": "789395afba31ce1593ee6f0d00c07670f36895fdbfa92e8a59041b04a8a107e8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5464,
+          "component_sha256": "b8cfc1c7bce2c842a0a107ae8a0ea78efac96d1e002572440edc05dad430c14d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p3/bt/Text",
+          "component_path_id": 5843,
+          "component_sha256": "0b81341a776899d6d9e4428b95ae93169a2b0ba1080dedc75db452529e4dc2a8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5922,
+          "component_sha256": "40a34c74e919d424a6598d3209c1a794d7e16629c8febece69619d81d325a9b8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p4/bt/Text",
+          "component_path_id": 5688,
+          "component_sha256": "807f5edfd3ef0278cb6a3bdc592086315efd5654970db3218451cde5b6cd821d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5919,
+          "component_sha256": "161157c5e85af1e8db5ce478c8068c9f1eee07ae080de01216c7dcbb7978a826",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/b1/bt0/Text",
+          "component_path_id": 5868,
+          "component_sha256": "ee8e6a920e109c3db3a7d27a7b2b31e5f311396ec5b6f1228f886411e9ac7960",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block5/bt/Text",
+          "component_path_id": 5810,
+          "component_sha256": "439da07cfcef16d450a4e79df6652dfba72f626c85b0bddea33876205c43b0f7",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block5/c0/b0/bt1/Text",
+          "component_path_id": 5465,
+          "component_sha256": "69d27fcc026abe807af7031f793c01e1d873a9d16687608f7ba0daecbe1d83d4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block5/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5685,
+          "component_sha256": "63f1f10868907991792eb4cb45ceda38c2e855fe2e044bb4f7d395af66453d7f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text0",
+          "component_path_id": 5504,
+          "component_sha256": "aeb960d7478fa989eac48e16bca99d10e53fa2a3c189f01b88e0fde6213b6db2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text2",
+          "component_path_id": 5774,
+          "component_sha256": "d4ce2da10d62516424ef458be7cb3c0643bdb032c0dcc8e3d7cfbc7e7d5cf3e6",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block5/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 5748,
+          "component_sha256": "475ae5c3b22c26de96f37dd785e69f3bfcbf8231a2746f666e45cc80756ddc64",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block5/c0/p0/bt1/Text",
+          "component_path_id": 5395,
+          "component_sha256": "01d2605cc58fb7599479f31859e2f9d927257bf0fbf938c909e1db79e9d5f5ec",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block5/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5978,
+          "component_sha256": "75eadffc08e32dbfdfbc2ce7c9e5d940bdbd6410c10fbd44ea789d11fa7887d5",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text2_0",
+          "component_path_id": 5930,
+          "component_sha256": "722acb1200397bc49b4a5a971b31dc5ff5cc8ae67d5b1380a34aca2eeca8e8bf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗： 荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text2",
+          "component_path_id": 5814,
+          "component_sha256": "54baa01550938a33659becc89bfa1e52040f29fbaf7319ffcbb6522a0b3d4bfa",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block5/c0/p0/Image/text3",
+          "component_path_id": 5463,
+          "component_sha256": "6c0f8e4ab94513b51328bfe0b6630fdba4afa91785174aa10a0e5977649c7f1b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗：155456旬"
+        },
+        {
+          "game_object_path": "block5/c0/p0/text1",
+          "component_path_id": 5594,
+          "component_sha256": "4a23e8cb0bb0f1587637d2e654ce730e8a264e0464018f36eb9cc75ab2ab80f9",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block5/c0/p0/tarname",
+          "component_path_id": 5589,
+          "component_sha256": "1b54ed9c67b7e86f2a5be7c6f171985138b6bbf8ec34b9669446baa282126782",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p0/bt/Text",
+          "component_path_id": 5713,
+          "component_sha256": "d866396929449f65ea7acef4d402d59f9b2fd4c7d83129ca6c52ba9f8209129e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5441,
+          "component_sha256": "cf3a9be393f72e9580afb3f501750309809c4ee8a92700019f5cb29fd47c7bdb",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p1/bt/Text",
+          "component_path_id": 5635,
+          "component_sha256": "69c05e8ff5138614c7a34eaef9ce55db50363760e7e74ba2a2af0dfbe72634b0",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5829,
+          "component_sha256": "b9f6388ab3f641fea818247d912b06be523f01eb10e8209931b68250d70d1a5f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p2/bt/Text",
+          "component_path_id": 5481,
+          "component_sha256": "789395afba31ce1593ee6f0d00c07670f36895fdbfa92e8a59041b04a8a107e8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5464,
+          "component_sha256": "b8cfc1c7bce2c842a0a107ae8a0ea78efac96d1e002572440edc05dad430c14d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p3/bt/Text",
+          "component_path_id": 5843,
+          "component_sha256": "0b81341a776899d6d9e4428b95ae93169a2b0ba1080dedc75db452529e4dc2a8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 5922,
+          "component_sha256": "40a34c74e919d424a6598d3209c1a794d7e16629c8febece69619d81d325a9b8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p4/bt/Text",
+          "component_path_id": 5688,
+          "component_sha256": "807f5edfd3ef0278cb6a3bdc592086315efd5654970db3218451cde5b6cd821d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block5/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5919,
+          "component_sha256": "161157c5e85af1e8db5ce478c8068c9f1eee07ae080de01216c7dcbb7978a826",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block5/c0/b1/bt0/Text",
+          "component_path_id": 5868,
+          "component_sha256": "ee8e6a920e109c3db3a7d27a7b2b31e5f311396ec5b6f1228f886411e9ac7960",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ]
+    },
+    "6": {
+      "game_object_path_id": 816,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block6/c0/b0/bt1/Text",
+          "component_path_id": 5915,
+          "component_sha256": "d350a8a6439cadda461cadb8bc74f377294ffc83a57d3986d5cbb3f415cd4e98",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block6/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5479,
+          "component_sha256": "aeaf69123fc419a1e9abfeffe4b05c27ade7ad27d2facb8d7ec9d7d338665015",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text0",
+          "component_path_id": 5478,
+          "component_sha256": "0e77d57747c32de4b2e3338233542a43fd326a6c040a7ba7fd4a0087970cd728",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text2",
+          "component_path_id": 6075,
+          "component_sha256": "f937bcf45c72484771b66a8d819297f7a8f5003b6f38f53c4a7362abf1604924",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 6098,
+          "component_sha256": "951158587eccc8fdc9f14d914279e40c1c3692ebbe6134424c273ed40376cc7c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block6/c0/p0/bt1/Text",
+          "component_path_id": 5674,
+          "component_sha256": "760c130cd6a99ee0ec354cfc6c9f352d943c7a5b66a27cbc8151ec38dcb75e70",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block6/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5931,
+          "component_sha256": "cc13f1e5cd7329c067631e725b2c56083afc25fd35df9185f68ea8a64cd3d6de",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text2_0",
+          "component_path_id": 5660,
+          "component_sha256": "8a30e1c86d650a6a5044612a12438211aea8e5a041e7886d56b8269fb6f90e81",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗： 荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text2",
+          "component_path_id": 6027,
+          "component_sha256": "3cf7f31ed378ff29ec95a285dc1eefbf00945bf663d8ea6b7f93fbee55809abe",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text3",
+          "component_path_id": 5731,
+          "component_sha256": "a8be9bb7fe75b0abf1ced153d93d25ba71771cdeba83eb1b55cdb437fe38bdcc",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "消耗时间： 155456旬"
+        },
+        {
+          "game_object_path": "block6/c0/p0/text1",
+          "component_path_id": 5583,
+          "component_sha256": "f165ff787d9493f85703c00c3d19520e6c2b0d799bed778c48a8db4d0d641d79",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block6/c0/p0/tarname",
+          "component_path_id": 5964,
+          "component_sha256": "8f558ddd613cc16c2cd92c857eeb24f7c2a8a9d1c4585f810cae96680bf5dd4a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block6/c0/p0/tarname/text0",
+          "component_path_id": 5549,
+          "component_sha256": "bb3da1a91f7099a643d2710e312e336bfe5eba27a7a74e5d53e743aa09bf2674",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "最低武力值1555555"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p0/bt/Text",
+          "component_path_id": 6128,
+          "component_sha256": "c5083df5a3761278ce02bf16253e68d3e6454f11901bc9a044d9b9aacb6abce8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5489,
+          "component_sha256": "089972ce6b7dde5f4ceb4d2d41269760da7c61ea5fb024e3160adeaa35a06b28",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p1/bt/Text",
+          "component_path_id": 5789,
+          "component_sha256": "08012a87a6af8e2129c4879fb3c8b28d0abfec226bd7fac763666f23403766d4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5561,
+          "component_sha256": "5c0da23a71af578ea5ba111b7c2d3b4c2a8c02983ed0112dffbf87f3e6ab95bf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p2/bt/Text",
+          "component_path_id": 5536,
+          "component_sha256": "190f64e9d0e383d78a782e7bdd9099b4c31e80f3fd19750ee5b71851f92b7733",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5910,
+          "component_sha256": "062d9bc09953b4b6250154891e29a234b9ea0316d4f49c4c7c02719cbdce710d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p3/bt/Text",
+          "component_path_id": 5750,
+          "component_sha256": "83fccc697da4371a40ba687620dada527cd1f9434b56a3cb9c1308905c727f5e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 6095,
+          "component_sha256": "75609abcb3e2a2809d40235586d06704d8d82ca5b4aa757cc7306974548ce46f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p4/bt/Text",
+          "component_path_id": 5943,
+          "component_sha256": "a3513502330fb36d00c17e9c763b201af25d53921e6da9138c28b77b5e6be55c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5457,
+          "component_sha256": "af3f220da986a9b9057f3657efd5b191048bee0e87f3d1973759d99060be234f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/b1/bt0/Text",
+          "component_path_id": 5482,
+          "component_sha256": "fee3d3bc6a76f12ea217fd86383127b866501d16323eb77dc5492a2245f32173",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block6/bt/Text",
+          "component_path_id": 5851,
+          "component_sha256": "803fa294c166effeeb8d28862ece78e4f383b3d14a6dbbe68ebea9460666c353",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block6/c0/b0/bt1/Text",
+          "component_path_id": 5915,
+          "component_sha256": "d350a8a6439cadda461cadb8bc74f377294ffc83a57d3986d5cbb3f415cd4e98",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "堂主"
+        },
+        {
+          "game_object_path": "block6/c0/b0/bt1/namebt/Text",
+          "component_path_id": 5479,
+          "component_sha256": "aeaf69123fc419a1e9abfeffe4b05c27ade7ad27d2facb8d7ec9d7d338665015",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text0",
+          "component_path_id": 5478,
+          "component_sha256": "0e77d57747c32de4b2e3338233542a43fd326a6c040a7ba7fd4a0087970cd728",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "外门弟子"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text2",
+          "component_path_id": 6075,
+          "component_sha256": "f937bcf45c72484771b66a8d819297f7a8f5003b6f38f53c4a7362abf1604924",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "屋舍 lv99"
+        },
+        {
+          "game_object_path": "block6/c0/b0/text2/lvupbt/Text",
+          "component_path_id": 6098,
+          "component_sha256": "951158587eccc8fdc9f14d914279e40c1c3692ebbe6134424c273ed40376cc7c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block6/c0/p0/bt1/Text",
+          "component_path_id": 5674,
+          "component_sha256": "760c130cd6a99ee0ec354cfc6c9f352d943c7a5b66a27cbc8151ec38dcb75e70",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "囚牛队领队"
+        },
+        {
+          "game_object_path": "block6/c0/p0/bt1/namebt/Text",
+          "component_path_id": 5931,
+          "component_sha256": "cc13f1e5cd7329c067631e725b2c56083afc25fd35df9185f68ea8a64cd3d6de",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text2_0",
+          "component_path_id": 5660,
+          "component_sha256": "8a30e1c86d650a6a5044612a12438211aea8e5a041e7886d56b8269fb6f90e81",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "每旬消耗： 荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text2",
+          "component_path_id": 6027,
+          "component_sha256": "3cf7f31ed378ff29ec95a285dc1eefbf00945bf663d8ea6b7f93fbee55809abe",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "荒阶灵草10.1111 荒阶灵草0.1111 荒阶灵草 0.0111 荒阶灵草 0.0111"
+        },
+        {
+          "game_object_path": "block6/c0/p0/Image/text3",
+          "component_path_id": 5731,
+          "component_sha256": "a8be9bb7fe75b0abf1ced153d93d25ba71771cdeba83eb1b55cdb437fe38bdcc",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "消耗时间： 155456旬"
+        },
+        {
+          "game_object_path": "block6/c0/p0/text1",
+          "component_path_id": 5583,
+          "component_sha256": "f165ff787d9493f85703c00c3d19520e6c2b0d799bed778c48a8db4d0d641d79",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "武力值 1000000 攻略速度 1000,51%"
+        },
+        {
+          "game_object_path": "block6/c0/p0/tarname",
+          "component_path_id": 5964,
+          "component_sha256": "8f558ddd613cc16c2cd92c857eeb24f7c2a8a9d1c4585f810cae96680bf5dd4a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "白兔秘境"
+        },
+        {
+          "game_object_path": "block6/c0/p0/tarname/text0",
+          "component_path_id": 5549,
+          "component_sha256": "bb3da1a91f7099a643d2710e312e336bfe5eba27a7a74e5d53e743aa09bf2674",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "最低武力值1555555"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p0/bt/Text",
+          "component_path_id": 6128,
+          "component_sha256": "c5083df5a3761278ce02bf16253e68d3e6454f11901bc9a044d9b9aacb6abce8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p0/bt/namebt/Text",
+          "component_path_id": 5489,
+          "component_sha256": "089972ce6b7dde5f4ceb4d2d41269760da7c61ea5fb024e3160adeaa35a06b28",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p1/bt/Text",
+          "component_path_id": 5789,
+          "component_sha256": "08012a87a6af8e2129c4879fb3c8b28d0abfec226bd7fac763666f23403766d4",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p1/bt/namebt/Text",
+          "component_path_id": 5561,
+          "component_sha256": "5c0da23a71af578ea5ba111b7c2d3b4c2a8c02983ed0112dffbf87f3e6ab95bf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p2/bt/Text",
+          "component_path_id": 5536,
+          "component_sha256": "190f64e9d0e383d78a782e7bdd9099b4c31e80f3fd19750ee5b71851f92b7733",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p2/bt/namebt/Text",
+          "component_path_id": 5910,
+          "component_sha256": "062d9bc09953b4b6250154891e29a234b9ea0316d4f49c4c7c02719cbdce710d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p3/bt/Text",
+          "component_path_id": 5750,
+          "component_sha256": "83fccc697da4371a40ba687620dada527cd1f9434b56a3cb9c1308905c727f5e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p3/bt/namebt/Text",
+          "component_path_id": 6095,
+          "component_sha256": "75609abcb3e2a2809d40235586d06704d8d82ca5b4aa757cc7306974548ce46f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p4/bt/Text",
+          "component_path_id": 5943,
+          "component_sha256": "a3513502330fb36d00c17e9c763b201af25d53921e6da9138c28b77b5e6be55c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "副手"
+        },
+        {
+          "game_object_path": "block6/c0/n00/p4/bt/namebt/Text",
+          "component_path_id": 5457,
+          "component_sha256": "af3f220da986a9b9057f3657efd5b191048bee0e87f3d1973759d99060be234f",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "西门狗蛋"
+        },
+        {
+          "game_object_path": "block6/c0/b1/bt0/Text",
+          "component_path_id": 5482,
+          "component_sha256": "fee3d3bc6a76f12ea217fd86383127b866501d16323eb77dc5492a2245f32173",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费400灵石组建秘境探索队伍"
+        }
+      ]
+    },
+    "7": {
+      "game_object_path_id": 1620,
+      "texts_beneath_c0": [
+        {
+          "game_object_path": "block7/c0/p99/lvupbt/Text",
+          "component_path_id": 5735,
+          "component_sha256": "d50a2cab304e2799603d65a998c89cacd1bfff8ee8f9f7183faa146ba9e599f8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "进入新的轮回，得到5555555功德"
+        },
+        {
+          "game_object_path": "block7/c0/p0/text3",
+          "component_path_id": 5647,
+          "component_sha256": "4ff85dcfcf03082b3cf63798d55cc3fc894742bbd83398aa26095a060a1e7607",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "灵泉 lv99 每级增加5%宗门全部弟子的修炼效率"
+        },
+        {
+          "game_object_path": "block7/c0/p0/lvupbt/Text",
+          "component_path_id": 5988,
+          "component_sha256": "14f4b5ad3476acacf7c32ac41b59c3128fbcfa926646b387890998da6cda3429",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p2/text3",
+          "component_path_id": 5630,
+          "component_sha256": "fc4880d7e865f323c62f0e6402dfedd894de90c8818a84a8df388d6534e4fc39",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "神兽苑 lv99 每级增加3%宗门全部弟子的武力值"
+        },
+        {
+          "game_object_path": "block7/c0/p2/lvupbt/Text",
+          "component_path_id": 6114,
+          "component_sha256": "1315da9553f9458fbc3febccdae16843c5e7497db55fb8543a8cc1fdbff8e305",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p8/text3",
+          "component_path_id": 5679,
+          "component_sha256": "f23301643e94a0bf2f4170324b4d5330dd0cfbc0bfc29a29f3be84767b480a9d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "冥思阁 lv99 每级增加1%宗门全部弟子的突破成功率"
+        },
+        {
+          "game_object_path": "block7/c0/p8/lvupbt/Text",
+          "component_path_id": 6025,
+          "component_sha256": "31d7f82db52cb7ac808c52fd1eed742d6db6ab5d04689f2ab1f11e7041073986",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p9/text3",
+          "component_path_id": 5370,
+          "component_sha256": "3d44ee190c4bd93b5e3acdd1d25475e547cf9d0935fb243e3596adec1da645b2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "洗孽池 lv99 每级减少0.1%宗门全部弟子的渡劫死亡率"
+        },
+        {
+          "game_object_path": "block7/c0/p9/lvupbt/Text",
+          "component_path_id": 5658,
+          "component_sha256": "46119d6eede343f3c3a0b3f5859b6f0c98d21c6e69306aab8e4f303d48cfe043",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p11/text3",
+          "component_path_id": 5623,
+          "component_sha256": "f0f0a53517e8ffba596140d0ec8f879d54106cadcc58018ad3fe1996e914cebf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "鉴宝堂 lv99 每级增加6%素材卖出的价格"
+        },
+        {
+          "game_object_path": "block7/c0/p11/lvupbt/Text",
+          "component_path_id": 5578,
+          "component_sha256": "343d804a61a6a8874fa4d49ce49a51b0881c55082f0926b956ae25b2326e98fb",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p10/text3",
+          "component_path_id": 5424,
+          "component_sha256": "499bdcd67cd73781bfd363e24603c8bb592211d4872e9adb02d15ee3f0b5328c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "地图室 lv99 每级增加4%宗门全部弟子的探索效率"
+        },
+        {
+          "game_object_path": "block7/c0/p10/lvupbt/Text",
+          "component_path_id": 5977,
+          "component_sha256": "27224c6f76e773350c02499754b296e7201c72e22c000ab86785211ab2a79a9a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p4/text3",
+          "component_path_id": 5486,
+          "component_sha256": "9378324556fed6089c200bc85a8412bf86a2f0e344210fceebdda6645508af4d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花肥坑 lv99 每级增加4%宗门全部弟子的种植效率"
+        },
+        {
+          "game_object_path": "block7/c0/p4/lvupbt/Text",
+          "component_path_id": 5697,
+          "component_sha256": "2809892d8b403b55bcb1838e2349c3aeabd86197d2eae2bf11580c5faecd3d4a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p5/text3",
+          "component_path_id": 5560,
+          "component_sha256": "f4c9c5dfc636b50f60a0ec47c21082ec5b3c83a4fe0d5e6e287ef2ad00f4f429",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "聚宝盆 lv99 每级增加4%宗门全部弟子的挖矿效率"
+        },
+        {
+          "game_object_path": "block7/c0/p5/lvupbt/Text",
+          "component_path_id": 5775,
+          "component_sha256": "439ebbbaa917c5e8fdc3e29034fb970de0007196d210187bb10c89372287bbe2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p6/text3",
+          "component_path_id": 5426,
+          "component_sha256": "4ae907838d3d4b9643856a2ea3008d0fac81a5ebde2a84b6d0ce53764785288b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "异火窟 lv99 每级增加4%宗门全部弟子的炼丹效率"
+        },
+        {
+          "game_object_path": "block7/c0/p6/lvupbt/Text",
+          "component_path_id": 5552,
+          "component_sha256": "bc379d111355369a90230d52437493a564e1d8d267efc097bde9bbae2a40ea2d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p7/text3",
+          "component_path_id": 5509,
+          "component_sha256": "0120cdbe31be44f270e81c31f037f04052d45c2ed29bf8316b9e596bc173165e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "万神鼎 lv99 每级增加4%宗门全部弟子的炼器效率"
+        },
+        {
+          "game_object_path": "block7/c0/p7/lvupbt/Text",
+          "component_path_id": 5428,
+          "component_sha256": "77b85fc96bffab9b6183c6b1bbd2b217d273ef98a7029a2668c8a3faa0a62636",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        }
+      ],
+      "all_serialized_texts": [
+        {
+          "game_object_path": "block7/bt/Text",
+          "component_path_id": 5520,
+          "component_sha256": "865146232001cfa433cc5e2b7b909b8660ceed0d866d1b2bb047f1d1cc51a633",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000荒阶灵材修葺"
+        },
+        {
+          "game_object_path": "block7/c0/p99/lvupbt/Text",
+          "component_path_id": 5735,
+          "component_sha256": "d50a2cab304e2799603d65a998c89cacd1bfff8ee8f9f7183faa146ba9e599f8",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "进入新的轮回，得到5555555功德"
+        },
+        {
+          "game_object_path": "block7/c0/p0/text3",
+          "component_path_id": 5647,
+          "component_sha256": "4ff85dcfcf03082b3cf63798d55cc3fc894742bbd83398aa26095a060a1e7607",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "灵泉 lv99 每级增加5%宗门全部弟子的修炼效率"
+        },
+        {
+          "game_object_path": "block7/c0/p0/lvupbt/Text",
+          "component_path_id": 5988,
+          "component_sha256": "14f4b5ad3476acacf7c32ac41b59c3128fbcfa926646b387890998da6cda3429",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p2/text3",
+          "component_path_id": 5630,
+          "component_sha256": "fc4880d7e865f323c62f0e6402dfedd894de90c8818a84a8df388d6534e4fc39",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "神兽苑 lv99 每级增加3%宗门全部弟子的武力值"
+        },
+        {
+          "game_object_path": "block7/c0/p2/lvupbt/Text",
+          "component_path_id": 6114,
+          "component_sha256": "1315da9553f9458fbc3febccdae16843c5e7497db55fb8543a8cc1fdbff8e305",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p8/text3",
+          "component_path_id": 5679,
+          "component_sha256": "f23301643e94a0bf2f4170324b4d5330dd0cfbc0bfc29a29f3be84767b480a9d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "冥思阁 lv99 每级增加1%宗门全部弟子的突破成功率"
+        },
+        {
+          "game_object_path": "block7/c0/p8/lvupbt/Text",
+          "component_path_id": 6025,
+          "component_sha256": "31d7f82db52cb7ac808c52fd1eed742d6db6ab5d04689f2ab1f11e7041073986",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p9/text3",
+          "component_path_id": 5370,
+          "component_sha256": "3d44ee190c4bd93b5e3acdd1d25475e547cf9d0935fb243e3596adec1da645b2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "洗孽池 lv99 每级减少0.1%宗门全部弟子的渡劫死亡率"
+        },
+        {
+          "game_object_path": "block7/c0/p9/lvupbt/Text",
+          "component_path_id": 5658,
+          "component_sha256": "46119d6eede343f3c3a0b3f5859b6f0c98d21c6e69306aab8e4f303d48cfe043",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p11/text3",
+          "component_path_id": 5623,
+          "component_sha256": "f0f0a53517e8ffba596140d0ec8f879d54106cadcc58018ad3fe1996e914cebf",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "鉴宝堂 lv99 每级增加6%素材卖出的价格"
+        },
+        {
+          "game_object_path": "block7/c0/p11/lvupbt/Text",
+          "component_path_id": 5578,
+          "component_sha256": "343d804a61a6a8874fa4d49ce49a51b0881c55082f0926b956ae25b2326e98fb",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p10/text3",
+          "component_path_id": 5424,
+          "component_sha256": "499bdcd67cd73781bfd363e24603c8bb592211d4872e9adb02d15ee3f0b5328c",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "地图室 lv99 每级增加4%宗门全部弟子的探索效率"
+        },
+        {
+          "game_object_path": "block7/c0/p10/lvupbt/Text",
+          "component_path_id": 5977,
+          "component_sha256": "27224c6f76e773350c02499754b296e7201c72e22c000ab86785211ab2a79a9a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p4/text3",
+          "component_path_id": 5486,
+          "component_sha256": "9378324556fed6089c200bc85a8412bf86a2f0e344210fceebdda6645508af4d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花肥坑 lv99 每级增加4%宗门全部弟子的种植效率"
+        },
+        {
+          "game_object_path": "block7/c0/p4/lvupbt/Text",
+          "component_path_id": 5697,
+          "component_sha256": "2809892d8b403b55bcb1838e2349c3aeabd86197d2eae2bf11580c5faecd3d4a",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p5/text3",
+          "component_path_id": 5560,
+          "component_sha256": "f4c9c5dfc636b50f60a0ec47c21082ec5b3c83a4fe0d5e6e287ef2ad00f4f429",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "聚宝盆 lv99 每级增加4%宗门全部弟子的挖矿效率"
+        },
+        {
+          "game_object_path": "block7/c0/p5/lvupbt/Text",
+          "component_path_id": 5775,
+          "component_sha256": "439ebbbaa917c5e8fdc3e29034fb970de0007196d210187bb10c89372287bbe2",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p6/text3",
+          "component_path_id": 5426,
+          "component_sha256": "4ae907838d3d4b9643856a2ea3008d0fac81a5ebde2a84b6d0ce53764785288b",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "异火窟 lv99 每级增加4%宗门全部弟子的炼丹效率"
+        },
+        {
+          "game_object_path": "block7/c0/p6/lvupbt/Text",
+          "component_path_id": 5552,
+          "component_sha256": "bc379d111355369a90230d52437493a564e1d8d267efc097bde9bbae2a40ea2d",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        },
+        {
+          "game_object_path": "block7/c0/p7/text3",
+          "component_path_id": 5509,
+          "component_sha256": "0120cdbe31be44f270e81c31f037f04052d45c2ed29bf8316b9e596bc173165e",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "万神鼎 lv99 每级增加4%宗门全部弟子的炼器效率"
+        },
+        {
+          "game_object_path": "block7/c0/p7/lvupbt/Text",
+          "component_path_id": 5428,
+          "component_sha256": "77b85fc96bffab9b6183c6b1bbd2b217d273ef98a7029a2668c8a3faa0a62636",
+          "script": "TMPro.TextMeshProUGUI",
+          "serialized_text": "花费10000000000灵石升级"
+        }
+      ]
+    }
+  },
+  "derived_page_content": {
+    "block0": "Contains serialized labels for medicine and mining workers, housing, mountain defense, and a library manager; this supports a sect management/home page interpretation.",
+    "block1": "Contains g0–g7 and r0–r7 resource cards with buybt/salebt controls; this supports a resource trading page interpretation.",
+    "block7": "Contains ten named facility upgrades with sect-wide effect descriptions; this supports a sect-wide benefit facilities page interpretation."
+  },
+  "limitations": [
+    "These are serialized TextMeshPro defaults from level0, not a controlled runtime capture; numeric values such as lv99 and huge costs are clearly sample state and may be overwritten by code.",
+    "The panel contents narrow the function of blocks 0, 1, and 7, but do not expose an exact physical facility title for the corresponding dns.workunlock row.",
+    "The exact same-index row-to-W2–W6 link for blocks 2–6 is established independently by the hash-pinned click callback, not inferred from their serialized sample text."
+  ]
+}

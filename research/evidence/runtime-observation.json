@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-19",
+  "timezone": "Asia/Taipei",
+  "target": "/Applications/建立门派.app",
+  "identity": {
+    "display_name": "建立门派",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "launch": {
+    "status": "PASS",
+    "method": "open -a /Applications/建立门派.app",
+    "wrapper_note": "macOS launched the iOS compatibility wrapper at a temporary path; selecting by bundle ID was ambiguous because duplicate applications share the identifier."
+  },
+  "window_observation": {
+    "status": "PASS_SCREENSHOT_ONLY",
+    "method": "Codex computer-use screenshots of the launched compatibility app; the 2026-10-22 capture used the system window screenshot path after REA native UI capture timed out.",
+    "window_title": "建立门派",
+    "native_ui_accessibility_tree": "UNAVAILABLE",
+    "screenshots": [
+      {
+        "path": "research/private/runtime/home.png",
+        "sha256": "4aeda8a05d5376d2c0af8e68cad7232679798391acd1fe02f902de92392b3e3f",
+        "observed_at": "2026-10-19T12:56:58+08:00",
+        "description": "Native action screen with five original top tabs, left resource/status column, central disciple and breakthrough panel, right event log, and a relationship event dialog."
+      },
+      {
+        "path": "research/private/runtime/incident-modal.png",
+        "sha256": "fc768101ad624b9e744c751846b1666ed38df05155f2e9404e334d590040d1df",
+        "observed_at": "2026-10-19T12:58:30+08:00",
+        "description": "Same native action screen with a later relationship event dialog; screenshot confirms the in-memory game date had advanced further."
+      },
+      {
+        "path": "research/private/runtime/native-action-main-2026-10-22.png",
+        "sha256": "550746464639b398c038f468f435a7a16262ee81fb94dad14fdec869396d0878",
+        "observed_at": "2026-10-22",
+        "description": "Read-only screenshot of the original action screen after reopening the installed app. Five primary tabs and the three-column status/action/event layout are visible; no in-game control was clicked."
+      }
+    ],
+    "observed_layout": {
+      "left_status_and_resources": true,
+      "top_tabs": [
+        "行動",
+        "設施",
+        "門徒",
+        "道具",
+        "設置"
+      ],
+      "central_action_and_disciple_panel": true,
+      "right_event_log": true,
+      "modal_dialog_visible": true
+    }
+  },
+  "interaction_incident": {
+    "status": "PROCESS_TERMINATED_AFTER_READ_ONLY_OBSERVATION_AND_SAVE_RESTORATION",
+    "description": "The earlier 2026-10-19 accidental time-control click and subsequent process stop remain recorded in the prior incident. On 2026-10-22 the original app was reopened on its existing save for a screenshot only; no in-game controls were clicked. The app autosaved while open, so the process was terminated and the changed save files were restored from their matching backups.",
+    "persistence_check": "The app Documents directory was located at the recorded container path. All 30 available .sa main files match their corresponding _backup.sa files, and all 30 backup files match their corresponding _backup1.sa files; no mismatches remain. This verifies restored on-disk save files, not gameplay equivalence or save/reload semantics.",
+    "app_bundle_modified": false,
+    "current_observation": {
+      "date": "2026-10-22",
+      "pid": 18499,
+      "window_id": 677,
+      "in_game_controls_clicked": false,
+      "changed_main_save_files_restored": 17,
+      "verified_save_sets": 30,
+      "process_status": "TERMINATED",
+      "preference_metadata": "The app preference modification time changed during launch and was not restored."
+    }
+  },
+  "process": {
+    "current_status": "TERMINATED",
+    "frida_attach": {
+      "status": "DENIED",
+      "reason": "REA reports that the current user account cannot access the target process."
+    },
+    "last_observed_pid": 18499
+  },
+  "gameplay_validation": "PARTIAL_SCREENSHOT_ONLY; no controlled input/output comparison was completed.",
+  "network_validation": "NOT RUN",
+  "prototype_browser_validation_after_layout_change": {
+    "status": "PASS_LAYOUT_AND_OVERFLOW_CHECK",
+    "method": "Codex computer-use browser evaluation at a fixed 1051x820 viewport",
+    "url": "http://127.0.0.1:4173/",
+    "stylesheet": "/src/styles.css?v=20261022-native-layout",
+    "grid_columns_css_px": [
+      241.719,
+      544.531,
+      262.75
+    ],
+    "horizontal_overflow": false,
+    "notes": "The three-column proportions track the original screenshot at the same nominal viewport; this is a layout check, not pixel-level parity."
+  },
+  "native_save_format_probe": {
+    "date": "2026-10-22",
+    "status": "PASS_READ_ONLY_FORMAT_DECODE",
+    "method": "Hash-pinned Cpp2IL/IL2CPP source analysis plus in-memory decode using the app UUID already stored in the local preference file.",
+    "confirmed": "The root._uuid value at field offset 0x88 supplies an ASCII eight-byte substring [2,10] used as both DES key and IV. The native save/load paths encode UTF-8 JSON through DES-CBC/PKCS7 and Base64. mydic key/value envelopes use a re array.",
+    "installed_save_check": "All six encrypted map pairs (flags, floats0, floats, helps, ints, sf) decoded and parsed successfully; live person and equipment JSON envelopes also parsed.",
+    "privacy_and_side_effects": "The UUID and save values were not emitted or written to the workspace. No native save file was modified during this probe.",
+    "prototype_status": "Reader and tests exist, but native save import is not connected to gameplay."
+  }
+}

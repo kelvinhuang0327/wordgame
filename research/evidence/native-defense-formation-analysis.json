@@ -1,0 +1,734 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64"
+  },
+  "binary": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_tables": {
+    "protcost": {
+      "declared_type": "Int32[][]",
+      "source": "research/evidence/recovered-static-game-data.json",
+      "source_sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+      "rows": [
+        [
+          10,
+          100
+        ],
+        [
+          10,
+          1000
+        ],
+        [
+          11,
+          100
+        ],
+        [
+          11,
+          1000
+        ],
+        [
+          12,
+          100
+        ],
+        [
+          12,
+          1000
+        ],
+        [
+          13,
+          100
+        ],
+        [
+          13,
+          1000
+        ],
+        [
+          14,
+          100
+        ],
+        [
+          14,
+          1000
+        ],
+        [
+          15,
+          100
+        ],
+        [
+          15,
+          1000
+        ],
+        [
+          16,
+          50
+        ],
+        [
+          16,
+          500
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          17,
+          200
+        ]
+      ]
+    },
+    "protdef": {
+      "declared_type": "Int32[]",
+      "source": "research/evidence/native-static-data-candidates.json",
+      "source_sha256": "d64a2dbfa19a21a35f411b301a6420400c69f6c62c2966b33b6a53fd69119748",
+      "native_field_offset": "0x1c0",
+      "initialize_array_call_va": "0xb2fdcc",
+      "native_field_store_va": "0xb2fdd8",
+      "native_field_store_raw_instruction": "0xf900e113",
+      "field_rva_sha256": "cd298521080d3703a1a7e5cb9ecf5cc70ea51f6245ab867a079f70acd9103be8",
+      "values": [
+        0,
+        10,
+        30,
+        80,
+        200,
+        800,
+        2000,
+        4000,
+        10000,
+        25000,
+        70000,
+        150000,
+        400000,
+        500000,
+        1200000,
+        2500000,
+        7000000
+      ]
+    }
+  },
+  "native_methods": [
+    {
+      "managed_name": "<showcrect1>b__6",
+      "native_va_range": [
+        "0x00BEC730",
+        "0x00BEC90C"
+      ],
+      "raw_disassembly": "research/evidence/native-defense-repair-disassembly.txt",
+      "raw_disassembly_sha256": "8fc70c879bd64733d0b75eb4d35ad6ba3f21cd63a7762c62ad14c4c38b1926d9",
+      "observed_behavior": [
+        "Reads current level and defense and indexes protdef for the current capacity.",
+        "Computes missing defense and clamps repair to the integer-converted available money balance.",
+        "Adds the repaired amount to defense, subtracts the same amount from money, and refreshes the defense display."
+      ]
+    },
+    {
+      "managed_name": "<showcrect1>b__9",
+      "native_va_range": [
+        "0x00BECB80",
+        "0x00BED158"
+      ],
+      "raw_disassembly": "research/evidence/native-defense-upgrade-disassembly.txt",
+      "raw_disassembly_sha256": "c8508c64da2db6202ef2c2426acf97e40d5ed40227725c2b14590c116080d581",
+      "observed_behavior": [
+        "Reads the current level and corresponding protcost resource/amount pair.",
+        "Checks and consumes the required balance before incrementing the level.",
+        "Refreshes the defense display; this code path does not refill current defense."
+      ]
+    },
+    {
+      "managed_name": "mydicint.get_Item",
+      "native_va": "0x00B2B388",
+      "raw_disassembly": "research/evidence/native-defense-default-dictionary-disassembly.txt",
+      "raw_disassembly_sha256": "43ff095f3b8951b16deb2009c222c80388752944efb36de1873d787618f8d6d2",
+      "observed_behavior": "Returns the stored integer when the key exists and integer zero when the dictionary lookup misses; this supplies the default level/defense value."
+    }
+  ],
+  "localization": {
+    "source": "research/private/samples/resources.assets-40-af.json",
+    "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "helpdef": "修復護山大陣的防禦需要靈石，每消耗1枚靈石恢復護山大陣1點防禦",
+    "work0t3": "護山大陣 lv",
+    "money": "靈石"
+  },
+  "prototype": {
+    "implemented": [
+      "17 native defense capacities and 16 native upgrade cost pairs",
+      "Atomic resource-gated upgrades without free refill",
+      "Repairs at one stone per defense point, capped by missing defense and integer available stones",
+      "Production-page controls for capacity, costs, missing resources, and repairs",
+      "Save version 11 validation and migrations from versions 1 through 10, with legacy relationship fields marked unknown",
+      "Conditional native par0 friendship processing when both people have explicit relationship fields and sex codes 3 or 4",
+      "Observed fallin sex, shared-ancestor, friend-count/tag13, and tag9 probability gates; known friends render in disciple details",
+      "clearNativeFriends helper mirrors observed cleanup filters and the partner0 != -1 exception",
+      "root.guestevent schedules event 63 for fami 7 when the injected local RNG sample is below 0.1, then draws the native integer delay range [360, 7200).",
+      "A guest event timer advances for departed people and dispatches event 63 when it expires.",
+      "The event-63 handler clears known friends, checks only friends[0], applies the recovered trait/live/job/realm gates, and models protected or capture outcomes.",
+      "The capture outcome stores partner0, marks the selected person not live and departed, releases equipment ownership, clears active role state, and records a root history entry.",
+      "The disciple detail panel displays an active event-63 countdown.",
+      "root.checkprot uses the proven root.ints[\"def\"] guard-defense key; protected hits subtract truncated damage and a breach clears the defense value to zero.",
+      "Event 63/64 target-person and root histories with explicitly unknown native time",
+      "Known event-64 leavec(-1) relationship order, eligibility gates, event-68 feel/history effects, and duplicate suppression",
+      "root.addday runs type-0 checkprot only when incremented native time is divisible by 36, then applies the strict float32 1/3600 gate.",
+      "Fresh root.flags fighttar keys are false by default; eight prototype target switches select dns.fightatk rows and scale attack by 0.25.",
+      "Type-0 breach event 27, known raw native float losses, and shared eligible patrol injury fraction are integrated with explicit unknown-state preservation.",
+      "Selected grass0–grass7 and rock0–rock7 losses synchronize to nativeItems IDs 2–9 and 10–17; IDs 2 and 10 also mirror to the aggregate herbs and ore balances."
+    ],
+    "files": [
+      "src/data.mjs",
+      "src/game.mjs",
+      "src/main.mjs",
+      "test/game.test.mjs",
+      "test/ui.test.mjs",
+      "scripts/decode_native_guest_departure.py",
+      "research/evidence/native-guest-departure-analysis.json",
+      "research/evidence/native-guest-departure-disassembly.txt",
+      "scripts/decode_native_checkprot.py",
+      "research/evidence/native-checkprot-analysis.json",
+      "research/evidence/native-defense-incident-callpaths.txt"
+    ]
+  },
+  "verification": {
+    "command": "npm test",
+    "status": "PASS",
+    "passed": 132,
+    "failed": 0,
+    "coverage": [
+      "native capacities and costs match extracted evidence",
+      "insufficient upgrade resources do not partially consume balances",
+      "upgrade preserves current defense",
+      "fractional repair funds truncate to integer, repairs cap at missing defense, and stones are deducted equally",
+      "v9 saves migrate with campaign state preserved",
+      "DOM test clicks upgrade and repair controls and checks rendered state",
+      "v10 save migration initializes relationship data as unknown and preserves campaign progress",
+      "ordinary par0 processing applies the reciprocal fallin rules when native relationship fields are explicit",
+      "fallin blocks same-sex and known shared-ancestor pairs, preserves the tag9 1% and tag13 friend-count gates",
+      "clearfriends helper removes invalid reciprocal entries and retains partner0 exception records",
+      "DOM detail displays names in known native friend lists",
+      "expulsion consumes the fami-7 event-63 schedule gate and exclusive delay range in native call order",
+      "departed guests decrement eventtime and dispatch once when it falls below one",
+      "event 63 selects friends[0] only after clearfriends and applies the observed tag/job/realm/live gates",
+      "protected outcomes reduce modeled guard defense and record event 63; breach outcomes set live=false, leave=true, partner0=source and record event 64",
+      "optional event timer fields validate in saves and countdown state renders in the disciple detail panel",
+      "hash-pinned root.checkprot key resolution through IL2CPP metadata and shared guard display/repair consumers; breach writes defense to zero",
+      "Events 63 and 64 append both target-person and root history records, preserving the unknown native time explicitly.",
+      "Event 64 runs known leavec(-1) relation effects in native order, applies event 68 feel/history effects once per deduplicated person, and tests the strict master-probability boundary.",
+      "Full current suite passes 132 tests: 130 game-state and 2 DOM integration; event-64 regressions cover breach reset, histories, relation deduplication, master probability, and unknown-data refusal.",
+      "root.addday type-0 scheduling at 36-xun year boundaries, strict 1/3600 gate, fighttar target selection, fightatk × 0.25 scale, and event-27 known-snapshot loss behavior"
+    ],
+    "incremental_check": {
+      "command": "node --test --test-name-pattern='type-0 checkprot losses synchronize all recovered' test/game.test.mjs",
+      "result": "PASS: 1 matching test, 0 failures; 327 nonmatching tests skipped.",
+      "scope": "All 16 grass/rock float keys map to resource IDs 2–17, update the saved float map and visible nativeItems inventory, and preserve the herbs/ore aliases only for IDs 2 and 10."
+    }
+  },
+  "limitations": [
+    "Native resource labels for IDs 0–17 are recovered through root.rereward and src/data.mjs; the original defense-screen label rendering and line wrapping remain unverified.",
+    "The original application was not launched for controlled interactive input/output parity during this analysis.",
+    "This subsystem evidence does not establish complete gameplay equivalence.",
+    "The exile Button-to-root.exile static listener chain is verified in research/evidence/native-exile-button-binding-analysis.json; live click instrumentation and same-frame event ordering remain unverified.",
+    "root.checkprot reads root.ints[\"def\"], the same native key consumed by the guard-formation display, refresh, and repair paths; an over-threshold hit clears this defense value to zero before the remaining breach effects.",
+    "Event 64 patrol injury and secondary resource fallout remain unresolved; event 63/64 histories and known-record event-64 leavec(-1) event-68 effects are modeled, while relationships absent from incomplete local data, personal-history time/UI, and Unity RNG/tick parity remain open.",
+    "The prototype advances eventtime once per simulated xun because that is its current person.addday cadence; native runtime timing alignment has not been checked against the original application.",
+    "Unity global random-stream parity and repeatable original-app input/output behavior are not verified.",
+    "The other eight direct person.addday creator paths now have hash-pinned ISIL contexts and matching raw ARM64 branch words for selected gates and setters, but their full triggers/outcomes remain unresolved; the 0x00B20144 guest path is not integrated, and full root.creatperson fields, Unity RNG, and later event-567 resolution remain open."
+  ],
+  "incident_check": {
+    "status": "PARTIALLY_INTEGRATED_EVENT63_AND_ANNUAL_TYPE0_CHECKPROT",
+    "evidence": "research/evidence/native-defense-incident-callpaths.txt",
+    "observed_callers": [
+      {
+        "method": "root.addday",
+        "callsite": "0x00BD1004",
+        "arguments": "Calls root.checkprot with type=0 and the selected index; the scalar is 0.25 times a float read from the selected row in a root-referenced table."
+      },
+      {
+        "method": "person.addday",
+        "callsite": "0x00B106C0",
+        "arguments": "Calls root.checkprot with type=1 and target=0; the scalar is current attack (_atk) multiplied by UnityEngine.Random.Range(1, 3), which yields 1 or 2."
+      }
+    ],
+    "callee_observation": "root.checkprot calls UnityEngine.Random.Range(80, 120), divides the result (80 through 119) by 100, scales the incoming scalar, and compares it with root.ints[\"def\"]. It returns true when scaled attack is less than or equal to defense; on this branch it truncates the scaled attack and subtracts it from defense. On the over-threshold branch it writes zero to defense, then applies type-specific fallout. The type-0 caller root.addday increments time and enters its incident path only at multiples of 36; it then requires Random.value < float32(0x3991A2B4), builds candidates from enabled root.flags[\"fighttar\" + index] values below dns.fightatk.Length, selects an index with Random.Range(0, count - 0.01), and passes fightatk[index] * 0.25f to checkprot. Fresh root.varinit creates an empty mydicbool flags map and missing keys read false. Type-0 event 27 resource loss and shared roster injury transitions are modeled for known native float snapshots. The raw grass0-7/rock0-7 keys are not mapped to aggregate prototype inventory, and native saved-time import and Unity RNG parity remain unresolved.",
+    "type1_partner_retrieval": {
+      "trigger_gates": [
+        "person.addday calls person.clearfriends() before inspecting the collection at person offset +0x140.",
+        "The collection at +0x140 maps to person.friends. person.addday requires count >= 1 and selects index 0 after clearfriends has pruned invalid entries; see clearfriends_filter for observed checks.",
+        "The source person tags collection at +0xC0 must not contain trait 13; the shipped Traditional Chinese localization maps tag13 to 多情 and tag13c to 可能在私人生活上略為肆意. If present, the branch is skipped.",
+        "root.checklive(candidateId) succeeds and the candidate person exists.",
+        "The candidate native job value is not 1.",
+        "The source person's level_l is greater than or equal to the candidate's level_l.",
+        "The source current attack is multiplied by UnityEngine.Random.Range(1, 3), which yields 1 or 2, before root.checkprot(type=1, target=0).",
+        "root.guestevent assigns eventnum 63 when called for a person with fami == 7 and UnityEngine.Random.value < 0.1; it first sets eventtime from Random.Range(360, 7200). This is conditional on entering root.guestevent and is not the full incident probability.",
+        "One upstream route is root.exile(int num): after marking a person as guest and calling person.exile(), it uses UnityEngine.Random.value >= 0.2 to set fami = 7 and add tag 15, then calls root.guestevent. Conditional on reaching this family-selection block, the fami-7 gate is nominally 80%; multiplied by the 0.1 event-63 gate this gives a nominal 0.08 threshold product under independent uniform draws, not the whole-game event rate."
+      ],
+      "protected_outcome": "root.checkprot returns true when the randomized scaled attack is within current defense, writes back the reduced defense, and constructs event type 28. The caller records event type 63; eventt630/eventt631/eventt632 describe the demons demanding the disciple as partner, being stopped by the formation, and withdrawing.",
+      "breach_outcome": [
+        "Constructs event type 64 (0x40); eventt640/eventt641 describe the formation failing, patrol members being injured, and the disciple being carried away.",
+        "On the candidate, calls person.set_live(false), person.set_leave(true), and person.set_partner0(source person ID). These setters write fields +0x60, +0x136, and +0x164.",
+        "Then calls person.leavec(-1); this branch records capture/departure rather than calling person.dead."
+      ],
+      "prototype_status": "PARTIALLY_MODELED: event-63 scheduling/countdown, friends[0] selection and recovered gates, guard-defense mapping, protected-hit reduction, breach reset, event-63/64 target/root histories, and event-64 known-record leavec(-1) event-68 relation effects with duplicate suppression are integrated. Type-1 patrol injury/resource fallout, incomplete relationship records, personal-history time, and Unity RNG/tick parity remain unresolved.",
+      "trigger_evidence": {
+        "person_addday_disassembly": "0x00B10588-0x00B106C4",
+        "candidate_list": "person+0x140, count at list+0x18, index 0 retrieved at 0x00B105D0-0x00B105F0",
+        "trait_gate": "person.tags at +0xC0, Contains(13) at 0x00B105A8-0x00B105CC; true skips to 0x00B13344",
+        "friends_field_cross_reference": "person.friends metadata plus accesses in setfriends, defriends, blankfriends, and clearfriends; setenemy separately operates on +0x150.",
+        "localization": {
+          "tag13": "多情",
+          "tag13c": "可能在私人生活上略為肆意"
+        },
+        "par0_relationship_evidence": "Separate person.addday social path: see relationship_generation.par0_pair_creation_and_processing and research/evidence/native-social-pair-disassembly.txt.",
+        "root_guestevent_schedule": "root.guestevent 0x00B85B28-0x00B85BB8; fami +0x94 == 7; Random.value < binary64 0.1 at 0x001A3C9C8; eventtime via Random.Range(360,7200); eventnum 63 stored at +0x160.",
+        "person_addday_event_countdown": "person.addday 0x00B0D908-0x00B0D96C checks _guest +0x158, decrements eventtime +0x15C, then dispatches eventnum 63 at index 29 through the halfword table at 0x001A9A570; raw entry 0x0C83 resolves from 0x00B0D37C to 0x00B10588.",
+        "root_guestevent_raw_disassembly": {
+          "file": "research/evidence/native-defense-guest-event-disassembly.txt",
+          "sha256": "b70d6efa979f320fcba0f4394d2bda3635dd716253bc272fcf64bf6b110dcb2e",
+          "ranges": [
+            "0x00B85B28-0x00B85BCC",
+            "0x00B0D908-0x00B0D974",
+            "0x00B10588-0x00B106D0"
+          ]
+        },
+        "root_exile_upstream": "root.exile 0x00B857F0; sets guest=true and calls person.exile(), then at 0x00B85A80-0x00B85AF4 compares Random.value with binary64 0.2, sets fami 4..6 or fami=7 plus tag 15, and calls root.guestevent at 0x00B85AFC.",
+        "root_exile_ui_action": {
+          "evidence_file": "research/evidence/native-exile-action-analysis.json",
+          "serialized_scene": "level0 contains TMP label 逐出師門 on GameObject path_id 1211; its parent GameObject path_id 799 (bt) has UnityEngine.UI.Button component path_id 6857.",
+          "traditional_chinese_confirmation": "resources.assets TextAsset af path_id 40: askexile = 確定要將此人逐出師門嗎？",
+          "binding_limit": "The shipped level0 scene has no serialized persistent Button callback, but hash-pinned root.showinfo code installs the runtime listener; see research/evidence/native-exile-button-binding-analysis.json. Live click instrumentation and EventSystem order relative to Update remain unverified."
+        }
+      },
+      "clearfriends_filter": {
+        "native_behavior": [
+          "Walks the person+0x140 friends list and removes entries through person.defriends.",
+          "A candidate whose partner0 at +0x164 is not -1 bypasses the remaining removal checks.",
+          "Otherwise removes a candidate that is not live, is the source person, or has the same sex as the source.",
+          "Also removes a candidate whose ID equals the source father at +0x9C or mother at +0xA0.",
+          "When source enemy0 at +0x40 is not -1, removes candidates with fami == 7 (fami is +0x94).",
+          "Removes a candidate whose ID is present in the source children collection at +0xA8."
+        ],
+        "confirmed_helpers": {
+          "get_sex": "0x00B3EF28",
+          "defriends": "0x00B4056C",
+          "get_fami": "0x00B3F41C",
+          "set_fami": "0x00B3F424",
+          "setfather": "0x00B4C22C (stores father ID at +0x9C)",
+          "setmother": "0x00B487CC (stores mother ID at +0xA0)"
+        },
+        "field_mapping_evidence": {
+          "enemy0": "The IL2CPP person field order maps enemy0 to +0x40; clearfriends tests this source field at 0x00B46D18.",
+          "father": "setfather stores at +0x9C; clearfriends compares against source +0x9C at 0x00B46D40.",
+          "mother": "setmother stores at +0xA0; clearfriends compares against source +0xA0 at 0x00B46D34.",
+          "fami": "get_fami/set_fami directly access +0x94; clearfriends compares candidate +0x94 with 7 at 0x00B46D24.",
+          "children": "setfather/setmother update the collection at +0xA8 with the person's ID; clearfriends checks membership at 0x00B46D4C-0x00B46D70."
+        },
+        "confirmed_clearfriends_va_range": "0x00B46B6C-0x00B46D9C",
+        "unresolved_field_semantics": []
+      },
+      "scheduling": {
+        "method": "root.guestevent(person p0)",
+        "conditional_gate": "p0.fami == 7 && UnityEngine.Random.value < 0.1",
+        "threshold": 0.1,
+        "threshold_encoding": {
+          "address": "0x001A3C9C8",
+          "bytes_little_endian": "9a9999999999b93f",
+          "format": "IEEE-754 binary64",
+          "value": 0.1
+        },
+        "scheduled_eventnum": 63,
+        "eventtime_random_range_arguments": [
+          360,
+          7200
+        ],
+        "timer": "person.addday decrements eventtime by one per pass when _guest is true; when it falls below 1, eventnum 63 dispatches to 0x00B10588.",
+        "scope_limit": "The 0.1 gate is conditional on root.guestevent being called for a fami-7 person. One upstream route is root.exile: conditional on reaching its family-selection block, Random.value >= 0.2 sets fami 7 and adds tag 15, giving a nominal 0.08 threshold product under independent uniform-draw assumptions. The call frequency of root.exile, other upstream paths, and the effective full incident probability remain unknown.",
+        "root_exile_upstream_path": {
+          "method": "root.exile(System.Int32 num)",
+          "address": "0x00B857F0",
+          "precondition_on_path": "Person lookup succeeds and earlier root.exile branches reach family selection; exact invocation frequency is unknown.",
+          "decision": "UnityEngine.Random.value < 0.2 selects Random.Range(4.0f, 6.99f), truncates to int, and sets fami 4..6. Otherwise it sets fami = 7, then calls person.addtag(15). Both branches call root.guestevent(person).",
+          "fami7_gate": "UnityEngine.Random.value >= binary64 0.2 at 0x001A45B70",
+          "threshold_encoding": {
+            "address": "0x001A45B70",
+            "bytes_little_endian": "9a9999999999c93f",
+            "format": "IEEE-754 binary64",
+            "value": 0.2
+          },
+          "random_range_float_args": [
+            4.0,
+            6.99
+          ],
+          "upper_argument_float32": 6.989999771118164,
+          "nominal_combined_threshold_product": 0.08,
+          "assumptions": "Derived product assumes independent uniform Unity random draws and is conditional on reaching root.exile family selection; it is not the overall rate."
+        }
+      },
+      "prototype_implementation": {
+        "scheduler": "expelDisciple models root.guestevent only after the fami-7 family branch; gate is local RNG < 0.1 and eventTime is drawn from integer [360,7200).",
+        "countdown": "advanceSeason decrements eventTime for guest records, including leave=true records, and dispatches event 63 once at expiry.",
+        "gates": "clearNativeFriends runs first; only friends[0] is checked; tag 13 skips the event; target must resolve live, have nativeJob != 1, and have realm/layer no higher than the source.",
+        "protected": "Uses local RNG for attack multiplier 1..2 and defense scale 80..119%; if scaled attack is within root.ints[\"def\"], truncates the absorbed amount and records event 63.",
+        "breach": "Clears guardFormation.defense to zero on breach, then marks the selected target not live and departed, sets partner0 to the source, clears equipment and active role state, and records event 64.",
+        "save_and_ui": "eventTime/eventNum are optional validated save fields; active event 63 countdown is shown in the disciple detail panel.",
+        "estimates": "The local RNG is injected and not Unity-global parity; patrol injury, resource loss, and other breach fallout are intentionally not guessed."
+      }
+    },
+    "unresolved": [
+      "Mapping raw grass0-7/rock0-7 float keys to visible aggregate inventory.",
+      "Original native-time import, Unity global random-stream parity, and controlled original-app runtime comparison.",
+      "Type-1 patrol injury and secondary resource effects after root.checkprot.",
+      "Personal-history timestamp/UI rendering and exact native timer-to-xun alignment."
+    ],
+    "evidence_sha256": "597ccf6c7177efe0aa804df48f495d1eebae341c26acb8f2ff6bd58036b5f203",
+    "relationship_generation": {
+      "method": "person.fallin(person p0)",
+      "native_va_range": "0x00B45134-0x00B452A4",
+      "confirmed_rules": [
+        "Rejects a null candidate and a same-sex pair.",
+        "Calls root.checkrela(sourceId, candidateId, type=0) and rejects the pair when it returns true.",
+        "Calls root.checkrela(sourceId, candidateId, type=0) and rejects the pair when it returns true; for type 0 this means the IDs match or their root.getpe ancestor lists share a non-sentinel (-1) value.",
+        "Uses the source tags: tag 9 (貌寢) selects a 0.01 threshold; without tag 9 the threshold is 0.1.",
+        "Reads UnityEngine.Random.value and calls source.setfriends(candidateId) only when the value is below the selected threshold."
+      ],
+      "evidence": {
+        "sex_and_relation_gate": "0x00B4518C-0x00B451E8",
+        "friends_count_and_tag13_gate": "0x00B451EC-0x00B45228",
+        "tag9_probability_select_and_add": "0x00B45228-0x00B45284",
+        "root_checkrela": "0x00B72904",
+        "setfriends": "0x00B402EC",
+        "root_checkrela_type0": "0x00B72904-0x00B72B6C; for type=0, compares root.getpe lists and rejects a common non-sentinel (-1) ID.",
+        "root_getpe": "0x00BD9E54-0x00BDA254; includes father/mother IDs and recursively appended ancestor lists."
+      },
+      "observed_person_addday_callers": [
+        "0x00B0F184",
+        "0x00B0F194",
+        "0x00B13F8C",
+        "0x00B13F9C"
+      ],
+      "caller_pair_selection_and_event_entry": "PARTIALLY_RESOLVED: person.addday creates a low-probability guest after an age-18 gate; new-person type1 values 6-8 assign par0=creator.id and add flag 30. The 0x00B0F184/0x00B0F194 pair resolves a live par0 and invokes fallin in both directions. The 0x00B13F8C/0x00B13F9C pair is a separate event-179 equipment gift to a live par0 after the direct flag, RNG, and freeequip gates; root.freeequip's five-category scan and source-owner/recipient-condition filters are mapped, while person.ccond c0–c4 comparator semantics are now mapped and modeled by the local tri-state helper; the product-level label for item +0x30 remains inferred. Within-category enumeration order and predecessor/refriends behavior remain incomplete.",
+      "prototype_status": "PARTIALLY_MODELED: once per prototype xun, the ordinary reciprocal par0/fallin path runs only when both records are explicitly marked as having known relationship data and sexCode 3 or 4. It stores friends/refriends, renders known friends, and mirrors the observed sex, shared-ancestor, friend-count/tag13, and tag9 probability gates. clearNativeFriends mirrors the observed pruning rules and partner0 exception, but its native call gate is not wired into routine xun processing. New-guest generation and the separate event-179 gift/capture paths are not implemented; default and migrated records are marked unknown rather than assigning inferred sex or ancestry.",
+      "root_checkrela_type0": "Rejects identical IDs and any shared non-sentinel (-1) value in root.getpe lists. The type>=1 master/partner shortcuts are bypassed by fallin(type=0).",
+      "par0_pair_creation_and_processing": {
+        "method": "person.addday()",
+        "target_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "new_guest_creation": {
+          "age_gate": "person.age >= 18; person.age is +0x6C.",
+          "spawn_probability": {
+            "comparison": "UnityEngine.Random.value < float32(0x3649539C)",
+            "threshold": 3.000000106112566e-06
+          },
+          "creatperson": {
+            "method": "root.creatperson(type, level)",
+            "selected_type": [
+              3,
+              4
+            ],
+            "selection": "UnityEngine.Random.value < 0.5 selects type 4; otherwise type 3.",
+            "level": 0,
+            "result_initialization": {
+              "guest": true,
+              "fami": 17,
+              "type1": "(int) UnityEngine.Random.Range(0.0f, 8.99f)",
+              "leave": true,
+              "level_l": 0,
+              "level_s": 0
+            }
+          },
+          "par0_assignment": {
+            "branch": "All valid type1 outputs 0-8 converge on the common path after the payload guards; newPerson.par0 = creator.id.",
+            "effect": "newPerson.par0 = creator.id",
+            "field_offsets": {
+              "id": "0x28",
+              "type1": "0x58",
+              "par0": "0x5C",
+              "age": "0x6C"
+            },
+            "evidence_range": "0x00B200D4-0x00B2024C and 0x00B2119C-0x00B211FC"
+          },
+          "delayed_guest_marker": {
+            "branch": "The common path for type1 outputs 0-8 after the payload guards.",
+            "effects": [
+              "person.addflag(30)",
+              "person.eventtime = UnityEngine.Random.Range(360, 3600) (integer upper bound exclusive)",
+              "person.age = 2 + floor(eventtime / 3600), which is 2 for this eventtime range",
+              "person.eventnum = 567 (0x237)"
+            ],
+            "evidence_range": "0x00B21200-0x00B21274"
+          },
+          "type1_dispatch": {
+            "draw": "(int) UnityEngine.Random.Range(0.0f, 8.99f), values 0 through 8",
+            "payload_slot_1_by_type1": {
+              "0-2": 4,
+              "3-5": 5,
+              "6": 6,
+              "7": 7,
+              "8": 8
+            },
+            "convergence": "All valid values join at 0x00B211C8 after the observed payload guards, then call root.savenewface with the same Int32[] at 0x00B211F4."
+          }
+        },
+        "par0_pair_processing": {
+          "gate": "root.checklive(current.par0) must succeed.",
+          "lookup": "Resolve the person map entry by current.par0; missing entries skip the pair.",
+          "calls": [
+            {
+              "address": "0x00B0F184",
+              "direction": "candidate.fallin(current)"
+            },
+            {
+              "address": "0x00B0F194",
+              "direction": "current.fallin(candidate)"
+            }
+          ],
+          "evidence_range": "0x00B0F120-0x00B0F194"
+        },
+        "second_caller_pair": {
+          "calls": [
+            "0x00B13F8C",
+            "0x00B13F9C"
+          ],
+          "direct_gates": [
+            "current.flags contains 30",
+            "root.checklive(current.par0) succeeds",
+            "UnityEngine.Random.value < float32(0x3991A2B4) = 0.00027777778450399637 (approximately 1/3600)",
+            "root.freeequip(current.id, current.par0) returns an equip"
+          ],
+          "predecessor_control_flow": {
+            "tag_checks": "Current tags 4, 12, and 13 are checked before the gift branch.",
+            "live_partner_diversion": "When current has none of those tags, a live partner with neither tag 4 nor 12, job != 1, and level_l <= current.level_l branches to 0x00B216C0.",
+            "appearance_gate": "At 0x00B13DF4, tag 0 chooses denominator 720 instead of 3600; tag 9 multiplies it by 10. If Random.value is below the reciprocal and current.age >= 15, control diverts to 0x00B14AF4; otherwise it continues to the flag/par0 gift checks.",
+            "new_guest_age": "The type1 6-8 path sets age=2 through person.set_age; same/later addday iteration timing is unknown."
+          },
+          "effects": [
+            "equip.set_owner(current.par0)",
+            "resolve current.par0 and call fallin in both directions"
+          ],
+          "event_record": {
+            "event_type": 179,
+            "fields": [
+              "current.id",
+              "current.par0",
+              "equip.type",
+              "equip.id"
+            ],
+            "recorded_in": [
+              "root.addhistorya",
+              "par0 person.addhistory",
+              "current person.addhistory"
+            ],
+            "traditional_chinese_localization": {
+              "key": "eventt1790",
+              "text": "贈送了恩人"
+            }
+          },
+          "status": "PARTIALLY_RESOLVED: direct gates, owner transfer, reciprocal fallin calls, event-179 gift histories, and root.freeequip's five-category owner/recipient-condition candidate filters are mapped; person.ccond c0–c4 comparator semantics are mapped; the product-level label for item +0x30 remains inferred. Within-category enumeration order and full predecessor/refriends behavior remain unresolved.",
+          "equipment_selection": {
+            "method": "root.freeequip(p0n,p1n)",
+            "address_range": "0x00B76640-0x00B76BEC",
+            "parameters": {
+              "p0n": "equipment source/required current owner ID",
+              "p1n": "recipient person ID"
+            },
+            "candidate_filter": [
+              "Resolves source and recipient person IDs before scanning.",
+              "Scans five equipment categories, indices 0 through 4, in category order.",
+              "Candidate equip._owner at +0x38 must equal p0n.",
+              "Candidate equip.mar at +0x40 must be false.",
+              "Candidate key must differ from source person.equip[category] at +0xC8.",
+              "Recipient person.ccond(candidate myobj.cond at +0x18) must pass."
+            ],
+            "result": "Returns the first candidate encountered that passes all filters, or null.",
+            "unresolved": [
+              "Within-category collection enumeration order when multiple candidates match.",
+              "The product-level name and persisted source for the item scalar read from equip +0x30 remain inferred; controlled original-app confirmation is unavailable."
+            ]
+          }
+        },
+        "evidence_files": {
+          "callpath_note": {
+            "path": "research/evidence/native-defense-incident-callpaths.txt",
+            "sha256": "7aa60106f7184169b7b7e3da6949365868fc15e0d1387dd2365171d14f21f6e7"
+          },
+          "assembly_excerpt": {
+            "path": "research/evidence/native-social-pair-disassembly.txt",
+            "sha256": "0161a5516a8cd0abefd11edc3c2c3204e4ec25f2c02dab9292c3237c851d17cc"
+          },
+          "gift_callpath_disassembly": {
+            "path": "research/evidence/native-social-gift-disassembly.txt",
+            "sha256": "8d6680be12131230eba6db97e329a3a29b9b7b8cd2b1e8fa477c043c0a5a1452"
+          },
+          "field_layout": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+          "method_isil": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+          "freeequip_selection_analysis": {
+            "path": "research/evidence/native-freeequip-selection-analysis.txt",
+            "sha256": "8dec74706d4ac4f4fa56ae5efcf0d366c190ebc2bff32d77713ae4a162187bfd"
+          }
+        },
+        "unresolved": [
+          "The full meaning and user-visible outcomes of the generated guest type1 branches.",
+          "Whether the newly created person is processed later in the same daily iteration or a subsequent one.",
+          "The within-category enumeration order for multiple root.freeequip matches, the product-level name/source for equip +0x30, and the 0x00B216C0 live-partner diversion.",
+          "The full meaning and scheduling role of eventnum=567 and the refriends branch at 0x00B14AF4.",
+          "The Unity runtime RNG sequence and refriends maintenance."
+        ],
+        "prototype_processing": {
+          "function": "processNativePar0RelationshipsForDisciple(game, discipleId, rng)",
+          "integration": "advanceSeason invokes the ordinary pair processor for each living record; the processor returns without effects unless the source and par0 person both have nativeRelationshipsKnown=true and sexCode 3 or 4.",
+          "state": "friends, refriends, enemies, fatherId, motherId, childrenIds, enemy0, fami, partner0, par0",
+          "ui": "disciple detail renders names from a known friends list.",
+          "migration": "Save v10 and earlier normalize the new relation state to unknown, preserving the prior save and campaign data.",
+          "tests": [
+            "native par0 processing applies reciprocal fallin gates and records a two-way friendship",
+            "native fallin preserves the tag-9 one-percent chance and tag-13 friend-count gate",
+            "native fallin rejects same-sex and known shared-ancestor pairs before drawing RNG",
+            "native clearfriends removes invalid reciprocal entries but preserves partner0 exceptions",
+            "v10 saves migrate with relationship fields marked unknown instead of guessed"
+          ]
+        }
+      }
+    },
+    "key_analysis_file": "research/evidence/native-checkprot-analysis.json",
+    "prototype_status": "PARTIALLY_MODELED: event-63 scheduling/countdown and known capture outcomes plus root.addday annual type-0 scheduling, strict 1/3600 gate, fighttar candidate selection, fightatk scaling, protected defense reduction, breach reset, event 27, exact grass/rock float-key to resource-ID loss projection and shared patrol injury transition are integrated. Original native-time import, Unity RNG parity, incomplete relationship data and personal-history time remain unresolved.",
+    "root_addday_type0_schedule": {
+      "method": "root.addday()",
+      "method_va": "0x00BD0954",
+      "counter": {
+        "key": "time",
+        "increment": "time = time + 1 before the schedule check",
+        "literal": {
+          "storage_address": "0x1e70d58",
+          "encoded_usage": "0xa00062b3",
+          "usage_kind": "StringLiteral",
+          "literal_index": 12633,
+          "literal_length_bytes": 4,
+          "value": "time"
+        },
+        "instruction_addresses": [
+          "0x00BD0A84",
+          "0x00BD0A8C",
+          "0x00BD0A98"
+        ]
+      },
+      "annual_gate": {
+        "formula": "incremented time == floor(incremented time / 36) * 36",
+        "equivalent": "incremented time % 36 == 0",
+        "xuns_per_year": 36,
+        "instruction_addresses": [
+          "0x00BD0AC8",
+          "0x00BD0AD8",
+          "0x00BD0AE0",
+          "0x00BD0AE4",
+          "0x00BD0AE8",
+          "0x00BD0AEC",
+          "0x00BD0AF0"
+        ],
+        "branch_target_when_not_scheduled": "0xbd0bc8",
+        "branch_condition": "B.NE"
+      },
+      "random_gate": {
+        "source": "UnityEngine.Random.value",
+        "threshold_float32_bits": "0x3991a2b4",
+        "threshold_float32": 0.00027777778450399637,
+        "condition": "sample < threshold",
+        "skip_target_when_sample_is_greater_or_equal": "0xbd1008",
+        "instruction_addresses": [
+          "0x00BD0BCC",
+          "0x00BD0BD0",
+          "0x00BD0BD4",
+          "0x00BD0BDC",
+          "0x00BD0BE0"
+        ]
+      },
+      "target_flags": {
+        "dictionary": "root.flags",
+        "root_field_offset": "0xC0",
+        "dictionary_type": "mydicbool",
+        "fresh_initialization": "root.varinit calls mydicbool..ctor and stores it at root+0xC0; the constructor creates an empty backing dictionary",
+        "missing_key_value": false,
+        "key_prefix": "fighttar",
+        "literal": {
+          "storage_address": "0x1e6be38",
+          "encoded_usage": "0xa0004eeb",
+          "usage_kind": "StringLiteral",
+          "literal_index": 10101,
+          "literal_length_bytes": 8,
+          "value": "fighttar"
+        },
+        "lookup_call_site": "0x00BD0C94",
+        "miss_default_evidence": [
+          "mydicbool.get_Item 0x00B3B960 branches to 0x00B3B9A0",
+          "0x00B3B9A0 returns false"
+        ]
+      },
+      "target_selection": {
+        "array": "dns.fightatk",
+        "static_field_offset": "0x1E0",
+        "candidate_rule": "Collect indices whose root.flags['fighttar' + index] is true, for indices below fightatk.Length; skip when the list is empty.",
+        "selection": "truncate(UnityEngine.Random.Range(0f, candidateCount - 0.01f))",
+        "instruction_addresses": [
+          "0x00BD0C58",
+          "0x00BD0C64",
+          "0x00BD0C94",
+          "0x00BD0D2C",
+          "0x00BD0D34",
+          "0x00BD0D54",
+          "0x00BD0D58"
+        ],
+        "empty_list_branch_target": "0xbd1008"
+      },
+      "checkprot_call": {
+        "incoming_attack": "dns.fightatk[selectedIndex] * 0.25f",
+        "type_argument": 0,
+        "target_argument": "selectedIndex",
+        "instruction_addresses": [
+          "0x00BD0FD0",
+          "0x00BD0FD8",
+          "0x00BD0FE8",
+          "0x00BD0FF0",
+          "0x00BD0FF4",
+          "0x00BD0FFC",
+          "0x00BD1000",
+          "0x00BD1004"
+        ]
+      },
+      "prototype_mapping": "advanceNativeType0CheckprotEvent is called after the prototype increments its xun counter. It skips RNG draws unless the current counter is a multiple of 36, then mirrors the strict float32 1/3600 gate, enabled-target scan/selection, fightatk scaling and type-0 checkprot call.",
+      "limitations": [
+        "The prototype has not imported the original app's native time value from native saves.",
+        "Unity's global random stream and the original app's visual-to-fighttar toggle interaction have not been compared in a controlled runtime session."
+      ]
+    },
+    "local_tests": {
+      "command": "npm test",
+      "passed": 132,
+      "failed": 0,
+      "result": "132/132 pass: 130 game-state tests and 2 DOM integration tests. Coverage includes the 36-xun annual root.addday gate before RNG, strict 1/3600 gate, fighttar target selection and attack scaling, protected/breach defense behavior, known-snapshot type-0 loss and event ordering, plus event-63 scheduling and capture prefixes."
+    }
+  },
+  "root_exile_ui_action": {
+    "status": "PARTIALLY_MODELED_STATIC_ACTION_AND_EVENT63_FOLLOWUP",
+    "evidence_file": "research/evidence/native-exile-action-analysis.json",
+    "native_handler": "root.exile(System.Int32 num), 0x00B857F0-0x00B85B20",
+    "confirmed_state_prefix": [
+      "person.set_guest(true) at 0x00B85918",
+      "person.set_leave(true) at 0x00B85928",
+      "person.exile() at 0x00B85934; that method first calls person.leavec0() at 0x00B49ACC"
+    ],
+    "unresolved": [
+      "EventSystem ordering of the statically verified Button callback relative to Update/mainloop0 and the expulsion-time year refresh; no live original-app click was instrumented.",
+      "Complete person.exile relationship-list/cache cleanup and the remaining event-106 enemy lookup effect.",
+      "Event-64 injury/resource fallout and effects for relationships absent from incomplete local records.",
+      "Unity RNG parity, native timer-to-xun cadence, personal-history time/UI, and controlled original-app comparison."
+    ],
+    "prototype_status": "The prototype provides a confirmation control, applies recovered leave/guest/equipment/job and known relation effects, records events 105/106 and event-63/64 personal/root histories, models event-64 known-record event-68 relationship effects with deduplication, models the family branch and conditional event-63 schedule, advances the guest timer after departure, and applies the recovered event-63/64 outcome branches.",
+    "disassembly_file": {
+      "path": "research/evidence/native-exile-action-disassembly.txt",
+      "sha256": "22f9d7127a9a786ba6c98ca45fe9e6ff7ba53e1b503a4e0508023bf92fde546d"
+    },
+    "button_binding_evidence": "research/evidence/native-exile-button-binding-analysis.json"
+  }
+}

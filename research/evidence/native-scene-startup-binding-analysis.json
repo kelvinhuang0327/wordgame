@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-22",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "unity_version": "2022.3.62f3"
+  },
+  "source_files": [
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+      "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+      "bytes": 1292904
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+      "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "bytes": 313312
+    }
+  ],
+  "scene_inventory": {
+    "game_object_count": 1744,
+    "mono_behaviour_count": 2251,
+    "button_component_count": 403,
+    "root_components": [
+      {
+        "mono_behaviour_path_id": 7029,
+        "game_object_path_id": 996,
+        "game_object_name": "root",
+        "script_path_id": 273,
+        "script": {
+          "class": "root",
+          "namespace": "",
+          "assembly": "Assembly-CSharp"
+        }
+      }
+    ],
+    "button_typetree_error_example": "ValueError: Expected to read 308 bytes, but only read 32 bytes",
+    "callback_name_scan": {
+      "scope": "raw serialized MonoBehaviour payloads in level0",
+      "encoding_checks": [
+        "UTF-8",
+        "UTF-16LE"
+      ],
+      "results": {
+        "startgame9": {
+          "utf8": 0,
+          "utf16le": 0
+        },
+        "newgame": {
+          "utf8": 0,
+          "utf16le": 0
+        }
+      }
+    }
+  },
+  "managed_listing": {
+    "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "declared_void_method_counts": {
+      "startgame9": 1,
+      "newgame": 1
+    }
+  },
+  "finding": "SCENE_BINDING_UNRESOLVED",
+  "limitations": [
+    "No clear-text startgame9 or newgame name was found in the scanned level0 MonoBehaviour payloads; this does not prove the scene has no callback.",
+    "UnityPy could not decode a Button MonoBehaviour type tree, so its persistent UnityEvent call list was not observed.",
+    "Runtime-added listeners, indirect delegates, other scenes, and other serialized assets are outside this audit.",
+    "The root.newgame versus root.startgame9 entry route remains unverified; do not use this negative string scan to select a route."
+  ]
+}

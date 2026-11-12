@@ -1,0 +1,1512 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "localization_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "analysis": {
+    "scope": "Hash-pinned static display and click-callback value-flow for dns.workunlock in root.showcrect1, plus the mainloop-driven root.showcrect10 purchase-button affordability updater; includes material-key construction, debit, native save-map writes, screen refresh calls, and exact-slice UI setup analysis. Complete downstream gameplay effects and controlled native runtime parity are not established.",
+    "consumer": {
+      "method": "root.showcrect1()",
+      "entry": "0x00BA3944",
+      "dns_singleton_field_offset": "0xB8",
+      "workunlock_field_offset": "0x378",
+      "field_resolution": "Cpp2IL dns declaration names Int32[][] workunlock at offset 0x378; ARM64 method instructions load the same offset through the root dns reference."
+    },
+    "row_flow": {
+      "outer_rows": 8,
+      "loop": "The method initializes a row index to 0, stores the index at UI object offset +0x10, increments it, and loops while it is below 8.",
+      "row_values": "For each row, the method bounds-checks the row and its element index, loads two adjacent Int32 values, branches on whether the first is <= 7, constructs a gN key on that branch, and subtracts 8 before constructing an rN key for values above 7. It converts the adjacent second Int32 to text in the same UI-row path.",
+      "static_pairs": [
+        [
+          8,
+          100
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          100
+        ]
+      ],
+      "resource_prefixes": {
+        "r": {
+          "global_slot_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "literal_index": 11774,
+          "literal": "r",
+          "utf8_byte_length": 1,
+          "metadata_data_index": 314931,
+          "instructions": [
+            "0xba4240",
+            "0xba4244"
+          ]
+        },
+        "g": {
+          "global_slot_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "literal_index": 10212,
+          "literal": "g",
+          "utf8_byte_length": 1,
+          "metadata_data_index": 296634,
+          "instructions": [
+            "0xba4250",
+            "0xba4254"
+          ]
+        }
+      },
+      "displayed_material_requirements": [
+        {
+          "row_index": 0,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 100,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 1,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 2,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 3,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 4,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 5,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 6,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 1000,
+          "amount_is_converted_to_text": true
+        },
+        {
+          "row_index": 7,
+          "encoded_resource_code": 8,
+          "resource_prefix": "r",
+          "resource_index": 0,
+          "localization_key": "r0",
+          "localized_name": "青玉",
+          "displayed_amount": 100,
+          "amount_is_converted_to_text": true
+        }
+      ],
+      "displayed_amount_flow": {
+        "pair_value_storage": "stack + 0x2C",
+        "conversion_call": "0x00BA44B0 -> 0x00F5955C",
+        "meaning": "The second Int32 is converted to text for UI construction; this does not prove a transaction debit."
+      },
+      "built_state_presentation": {
+        "boolean_lookup": "The code concatenates verified StringLiterals work + row index + build, then reads mydicbool.get_Item using that exact work{row}build key.",
+        "true_state": "The row's c0 child is activated and its bt child is deactivated.",
+        "false_state": "The row's c0 child is deactivated and its bt child is activated.",
+        "child_names": "verified: c0 and bt",
+        "row_object_path": "rect/content/block{row}; the row text is found at /bt/Text",
+        "row_action_path": "rect/content/block{row}/bt; the matching row-index purchase callback is bound on this object",
+        "already_built_visibility": "verified: work{row}build=true hides bt and shows c0",
+        "purchase_button_interactable_setup": "The bt Selectable is set false at 0x00BA4814 before its callback is attached; root.mainloop0 later calls the hash-pinned root.showcrect10 updater for the same row action.",
+        "purchase_button_eligibility": "After the mainloop update, built rows are skipped and an unbuilt row is interactable only when every native workunlock resource-pair balance is at least its required amount. All eight shipped rows have one rock0 pair.",
+        "string_literals": {
+          "row_path_prefix": {
+            "global_slot_va": "0x1e6f340",
+            "encoded_usage": "0xa0005c2d",
+            "literal_index": 11798,
+            "literal": "rect/content/block",
+            "utf8_byte_length": 18,
+            "metadata_data_index": 315075,
+            "instructions": [
+              "0xba45bc",
+              "0xba45c0"
+            ]
+          },
+          "row_text_suffix": {
+            "global_slot_va": "0x1e59c98",
+            "encoded_usage": "0xa000067b",
+            "literal_index": 829,
+            "literal": "/bt/Text",
+            "utf8_byte_length": 8,
+            "metadata_data_index": 22596,
+            "instructions": [
+              "0xba45c8",
+              "0xba45cc"
+            ]
+          },
+          "build_key_prefix": {
+            "global_slot_va": "0x1e71980",
+            "encoded_usage": "0xa00065bd",
+            "literal_index": 13022,
+            "literal": "work",
+            "utf8_byte_length": 4,
+            "metadata_data_index": 331346,
+            "instructions": [
+              "0xba46a0",
+              "0xba46a4"
+            ]
+          },
+          "build_key_suffix": {
+            "global_slot_va": "0x1e695c8",
+            "encoded_usage": "0xa00044cf",
+            "literal_index": 8807,
+            "literal": "build",
+            "utf8_byte_length": 5,
+            "metadata_data_index": 280949,
+            "instructions": [
+              "0xba46ac",
+              "0xba46b0"
+            ]
+          },
+          "built_indicator_child": {
+            "global_slot_va": "0x1e69670",
+            "encoded_usage": "0xa00044f9",
+            "literal_index": 8828,
+            "literal": "c0",
+            "utf8_byte_length": 2,
+            "metadata_data_index": 281110,
+            "instructions": [
+              "0xba46e4",
+              "0xba46e8"
+            ]
+          },
+          "row_action_child": {
+            "global_slot_va": "0x1e694f0",
+            "encoded_usage": "0xa0004499",
+            "literal_index": 8780,
+            "literal": "bt",
+            "utf8_byte_length": 2,
+            "metadata_data_index": 280715,
+            "instructions": [
+              "0xba471c",
+              "0xba4720"
+            ]
+          },
+          "callback_binding_child": {
+            "global_slot_va": "0x1e694f0",
+            "encoded_usage": "0xa0004499",
+            "literal_index": 8780,
+            "literal": "bt",
+            "utf8_byte_length": 2,
+            "metadata_data_index": 280715,
+            "instructions": [
+              "0xba47c8",
+              "0xba47cc"
+            ]
+          }
+        }
+      }
+    },
+    "purchase_callback": {
+      "method": "root+<>c__DisplayClass197_1.<showcrect1>b__15()",
+      "entry": "0x00BED3F4",
+      "captured_row_index_field_offset": "0x10",
+      "material_key_flow": "For each pair in dns.workunlock[row], codes 0–7 become grassN; codes above 7 subtract 8 and become rockN. The shipped code 8 therefore charges the internal root.floats key rock0.",
+      "resource_debit": "root.floats[materialKey] = root.floats[materialKey] - amount",
+      "native_save_map_fields": {
+        "ints": "0xA8",
+        "flags": "0xC0",
+        "floats": "0xC8"
+      },
+      "writes": "Set flags.work{row}build=true and ints.work{row}lv=1. For row indices 2–6 only, also set ints.work{row}1lv=1 and ints.work{row}tar0boss=-1.",
+      "refresh": "Call root.showhouselv(row); for rows 2–6, read ints.work{row}1lv, subtract 1, and call root.showworktar(row, result).",
+      "target_page_linkage": {
+        "status": "direct-index-link-proven-for-rows-2-through-6",
+        "basis": "The click callback writes work{row}1lv=1 and work{row}tar0boss=-1, then forwards the unchanged row index to root.showworktar for rows 2–6.",
+        "mapped_rows": [
+          {
+            "row_index": 2,
+            "native_work_type": 2,
+            "native_target_page": "work2"
+          },
+          {
+            "row_index": 3,
+            "native_work_type": 3,
+            "native_target_page": "work3"
+          },
+          {
+            "row_index": 4,
+            "native_work_type": 4,
+            "native_target_page": "work4"
+          },
+          {
+            "row_index": 5,
+            "native_work_type": 5,
+            "native_target_page": "work5"
+          },
+          {
+            "row_index": 6,
+            "native_work_type": 6,
+            "native_target_page": "work6"
+          }
+        ],
+        "unmapped_rows": [
+          0,
+          1,
+          7
+        ],
+        "physical_facility_names": "not recovered"
+      },
+      "string_literals": {
+        "rock": {
+          "global_slot_va": "0x1e6f600",
+          "encoded_usage": "0xa0005cdd",
+          "literal_index": 11886,
+          "literal": "rock",
+          "utf8_byte_length": 4,
+          "metadata_data_index": 316214,
+          "instructions": [
+            "0xbed580",
+            "0xbed584"
+          ]
+        },
+        "grass": {
+          "global_slot_va": "0x1e6c510",
+          "encoded_usage": "0xa00050a1",
+          "literal_index": 10320,
+          "literal": "grass",
+          "utf8_byte_length": 5,
+          "metadata_data_index": 297902,
+          "instructions": [
+            "0xbed588",
+            "0xbed58c"
+          ]
+        },
+        "work": {
+          "global_slot_va": "0x1e71980",
+          "encoded_usage": "0xa00065bd",
+          "literal_index": 13022,
+          "literal": "work",
+          "utf8_byte_length": 4,
+          "metadata_data_index": 331346,
+          "instructions": [
+            "0xbed590",
+            "0xbed594"
+          ]
+        },
+        "build": {
+          "global_slot_va": "0x1e695c8",
+          "encoded_usage": "0xa00044cf",
+          "literal_index": 8807,
+          "literal": "build",
+          "utf8_byte_length": 5,
+          "metadata_data_index": 280949,
+          "instructions": [
+            "0xbed598",
+            "0xbed59c"
+          ]
+        },
+        "lv": {
+          "global_slot_va": "0x1e6de38",
+          "encoded_usage": "0xa00056eb",
+          "literal_index": 11125,
+          "literal": "lv",
+          "utf8_byte_length": 2,
+          "metadata_data_index": 307973,
+          "instructions": [
+            "0xbed778",
+            "0xbed77c"
+          ]
+        },
+        "1lv": {
+          "global_slot_va": "0x1e5a470",
+          "encoded_usage": "0xa0000871",
+          "literal_index": 1080,
+          "literal": "1lv",
+          "utf8_byte_length": 3,
+          "metadata_data_index": 26434,
+          "instructions": [
+            "0xbed7e0",
+            "0xbed7e4"
+          ]
+        },
+        "tar0boss": {
+          "global_slot_va": "0x1e706d0",
+          "encoded_usage": "0xa0006111",
+          "literal_index": 12424,
+          "literal": "tar0boss",
+          "utf8_byte_length": 8,
+          "metadata_data_index": 323664,
+          "instructions": [
+            "0xbed834",
+            "0xbed838"
+          ]
+        }
+      },
+      "direct_call_targets": {
+        "float_get_item": "0x00B3C18C",
+        "float_set_item": "0x00B3C234",
+        "bool_set_item": "0x00B3B9C0",
+        "int_set_item": "0x00B3C924",
+        "showhouselv": "0x00BA24A8",
+        "int_get_item": "0x00B2B388",
+        "showworktar": "0x00BAD054"
+      },
+      "rows": [
+        {
+          "row_index": 0,
+          "charged_internal_key": "rock0",
+          "debit": 100,
+          "build_flag_write": {
+            "key": "work0build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work0lv",
+              "value": 1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv"
+          ],
+          "native_target_page": null
+        },
+        {
+          "row_index": 1,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work1build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work1lv",
+              "value": 1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv"
+          ],
+          "native_target_page": null
+        },
+        {
+          "row_index": 2,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work2build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work2lv",
+              "value": 1
+            },
+            {
+              "key": "work21lv",
+              "value": 1
+            },
+            {
+              "key": "work2tar0boss",
+              "value": -1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv",
+            "root.showworktar"
+          ],
+          "native_target_page": "work2"
+        },
+        {
+          "row_index": 3,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work3build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work3lv",
+              "value": 1
+            },
+            {
+              "key": "work31lv",
+              "value": 1
+            },
+            {
+              "key": "work3tar0boss",
+              "value": -1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv",
+            "root.showworktar"
+          ],
+          "native_target_page": "work3"
+        },
+        {
+          "row_index": 4,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work4build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work4lv",
+              "value": 1
+            },
+            {
+              "key": "work41lv",
+              "value": 1
+            },
+            {
+              "key": "work4tar0boss",
+              "value": -1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv",
+            "root.showworktar"
+          ],
+          "native_target_page": "work4"
+        },
+        {
+          "row_index": 5,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work5build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work5lv",
+              "value": 1
+            },
+            {
+              "key": "work51lv",
+              "value": 1
+            },
+            {
+              "key": "work5tar0boss",
+              "value": -1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv",
+            "root.showworktar"
+          ],
+          "native_target_page": "work5"
+        },
+        {
+          "row_index": 6,
+          "charged_internal_key": "rock0",
+          "debit": 1000,
+          "build_flag_write": {
+            "key": "work6build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work6lv",
+              "value": 1
+            },
+            {
+              "key": "work61lv",
+              "value": 1
+            },
+            {
+              "key": "work6tar0boss",
+              "value": -1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv",
+            "root.showworktar"
+          ],
+          "native_target_page": "work6"
+        },
+        {
+          "row_index": 7,
+          "charged_internal_key": "rock0",
+          "debit": 100,
+          "build_flag_write": {
+            "key": "work7build",
+            "value": true
+          },
+          "integer_writes": [
+            {
+              "key": "work7lv",
+              "value": 1
+            }
+          ],
+          "refresh_calls": [
+            "root.showhouselv"
+          ],
+          "native_target_page": null
+        }
+      ],
+      "eligibility": "The click callback itself performs balance minus amount and writes the result without an observed balance comparison. Separately, root.mainloop0 calls root.showcrect10, which gates the same row bt by built state and all resource-pair balances; for all shipped rows, the UI requires rock0 >= cost. Directly invoking the callback can still bypass that UI gate."
+    },
+    "ui_setup_evidence": {
+      "method": "root.showcrect1()",
+      "entry": "0x00BA3944",
+      "provider": "Ghidra",
+      "ghidra_evidence_id": "ev_2325fa99ff64e17889db49f8cf65510ee8e0eed1203289ce5c7c30493e0c055f",
+      "ghidra_evidence_sha256": "437087841f77ef0c7c1fb68f3c6458ebef75ed435d8ca7b37177a09c2de1525d",
+      "function_slice_sha256": "3812451113c67e042045906ee940607808328f9346d34298ae25ad8e92716af3",
+      "function_body_bytes": 10912,
+      "resolved_float_getter_count": 1,
+      "resolved_float_getter_global": "0x1e6ef08",
+      "resolved_float_getter_key": "people",
+      "display_conversion": "people / 5000, then integer formatting",
+      "purchase_button_mapping": "row-indexed rect/content/block{row}/bt; the exact bt child receives the matching row callback",
+      "interactable_setup": "The row action Selectable is set non-interactable at 0x00BA4814 before callback binding. root.mainloop0 calls root.showcrect10, which later updates the same row bt interactability from its native resource-pair balance checks.",
+      "interpretation": "The Boolean key is directly decoded as work{row}build. True activates c0 and hides bt; false hides c0 and activates bt. The matching row callback is attached to bt, whose Selectable is initialized non-interactable. The mainloop updater then enables an unbuilt row only after all of that row's resource pairs pass the native balance comparison."
+    },
+    "native_action_interactability_update": {
+      "method": "root.showcrect10()",
+      "entry": "0xba9834",
+      "function_body_bytes": 6596,
+      "function_slice_sha256": "f51fafb861af3e0ba9e2601521ca0da5539e24483fe331bf8dad29e57030a767",
+      "called_from_mainloop": {
+        "method": "root.mainloop0()",
+        "call_site": "0x00BCD2D0",
+        "target": "0xba9834"
+      },
+      "row_state_key": "Reads work{row}build; built rows skip the purchase-action update.",
+      "resource_gate": "For each dns.workunlock[row] pair, codes 0–7 build grassN and codes above 7 subtract 8 and build rockN. The float balance is compared with the required integer amount converted to double. B.PL advances to the next pair when balance is at least the amount; the final Selectable value is true only when every pair passed.",
+      "shipped_rows": "Each shipped row contains one pair [8, amount], so the row bt is enabled when rock0 >= amount and disabled when rock0 < amount.",
+      "same_action_path": "Transform.Find(crect1/rect/content), then block{row}/bt; this resolves to the same row action child whose matching callback is attached by root.showcrect1.",
+      "selectable_setter": "0x00BA9D00 calls Selectable.set_interactable with the all-pairs-passed Boolean.",
+      "balance_branch": {
+        "instruction": "0x00BA9C80",
+        "target": "0xba9b6c",
+        "condition": "PL",
+        "meaning": "continue the resource-pair loop when the balance is at least the required amount"
+      },
+      "string_literals": {
+        "row_container_path": {
+          "global_slot_va": "0x1e6a058",
+          "encoded_usage": "0xa0004773",
+          "literal_index": 9145,
+          "literal": "crect1/rect/content",
+          "utf8_byte_length": 19,
+          "metadata_data_index": 285690,
+          "instructions": [
+            "0xba9a94",
+            "0xba9a98"
+          ]
+        },
+        "work_key_prefix": {
+          "global_slot_va": "0x1e71980",
+          "encoded_usage": "0xa00065bd",
+          "literal_index": 13022,
+          "literal": "work",
+          "utf8_byte_length": 4,
+          "metadata_data_index": 331346,
+          "instructions": [
+            "0xba9a9c",
+            "0xba9aa0"
+          ]
+        },
+        "build_key_suffix": {
+          "global_slot_va": "0x1e695c8",
+          "encoded_usage": "0xa00044cf",
+          "literal_index": 8807,
+          "literal": "build",
+          "utf8_byte_length": 5,
+          "metadata_data_index": 280949,
+          "instructions": [
+            "0xba9aa4",
+            "0xba9aa8"
+          ]
+        },
+        "row_action_prefix": {
+          "global_slot_va": "0x1e690d0",
+          "encoded_usage": "0xa0004391",
+          "literal_index": 8648,
+          "literal": "block",
+          "utf8_byte_length": 5,
+          "metadata_data_index": 279113,
+          "instructions": [
+            "0xba9c94",
+            "0xba9c98"
+          ]
+        },
+        "row_action_suffix": {
+          "global_slot_va": "0x1e59c90",
+          "encoded_usage": "0xa0000679",
+          "literal_index": 828,
+          "literal": "/bt",
+          "utf8_byte_length": 3,
+          "metadata_data_index": 22593,
+          "instructions": [
+            "0xba9ca0",
+            "0xba9ca4"
+          ]
+        }
+      },
+      "raw_instruction_words": {
+        "0xba9a94": "0xb0009608",
+        "0xba9a98": "0x91016108",
+        "0xba9ab4": "0x942d3d38",
+        "0xba9ad4": "0xf9400340",
+        "0xba9ad8": "0xf94002c2",
+        "0xba9ae0": "0x94095c18",
+        "0xba9b88": "0xf941bd08",
+        "0xba9c00": "0xb877d928",
+        "0xba9c14": "0xb876d938",
+        "0xba9c18": "0x71001d1f",
+        "0xba9c1c": "0x5400014d",
+        "0xba9c20": "0x51002108",
+        "0xba9c28": "0xf9406675",
+        "0xba9c78": "0x1e620301",
+        "0xba9c7c": "0x1e612000",
+        "0xba9c80": "0x54fff765",
+        "0xba9c94": "0x90009608",
+        "0xba9c98": "0x91034108",
+        "0xba9ca0": "0x90009588",
+        "0xba9ca4": "0x91324108",
+        "0xba9cb0": "0x94095ba4",
+        "0xba9cc4": "0x942d3cb4",
+        "0xba9ce8": "0x94022207",
+        "0xba9cf4": "0x6b1c02ff",
+        "0xba9cf8": "0x1a9fb7e1",
+        "0xba9d00": "0x94363e7f",
+        "0xbcd2d0": "0x97ff7159"
+      }
+    },
+    "interpretation": "All eight dns.workunlock rows are displayed as a localized material and amount, and the matching row-index click callback debits the same code-decoded root float key and sets work{row}build plus work-level integers. For rows 2–6, the unchanged row index is also passed to root.showworktar after initializing that same work type's target-roster state; rows 0, 1 and 7 do not take this refresh branch. All shipped rows use r0 (localized 青玉), internally charged as rock0, for 100 or 1000. The UI setup disables bt before binding, then root.mainloop0 calls root.showcrect10 to enable only unbuilt rows whose balance covers every resource pair. The callback itself still writes in-memory native maps without an affordability check; disk-save timing, physical facility names and downstream production effects remain unverified."
+  },
+  "evidence": {
+    "source_hashes": {
+      "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "workunlock_click_isil": "b33dad105eb0d994bc38176865ebec4b2cebe35d4518b7e1364b4799924b71f1",
+      "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+      "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+      "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+      "localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "static_table": "research/evidence/recovered-static-game-data.json",
+    "table_field_offset": "0x378",
+    "table_values": [
+      [
+        8,
+        100
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        1000
+      ],
+      [
+        8,
+        100
+      ]
+    ],
+    "displayed_material_requirements": [
+      {
+        "row_index": 0,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 100,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 1,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 2,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 3,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 4,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 5,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 6,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 1000,
+        "amount_is_converted_to_text": true
+      },
+      {
+        "row_index": 7,
+        "encoded_resource_code": 8,
+        "resource_prefix": "r",
+        "resource_index": 0,
+        "localization_key": "r0",
+        "localized_name": "青玉",
+        "displayed_amount": 100,
+        "amount_is_converted_to_text": true
+      }
+    ],
+    "workunlock_click_rows": [
+      {
+        "row_index": 0,
+        "charged_internal_key": "rock0",
+        "debit": 100,
+        "build_flag_write": {
+          "key": "work0build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work0lv",
+            "value": 1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv"
+        ],
+        "native_target_page": null
+      },
+      {
+        "row_index": 1,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work1build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work1lv",
+            "value": 1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv"
+        ],
+        "native_target_page": null
+      },
+      {
+        "row_index": 2,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work2build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work2lv",
+            "value": 1
+          },
+          {
+            "key": "work21lv",
+            "value": 1
+          },
+          {
+            "key": "work2tar0boss",
+            "value": -1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv",
+          "root.showworktar"
+        ],
+        "native_target_page": "work2"
+      },
+      {
+        "row_index": 3,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work3build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work3lv",
+            "value": 1
+          },
+          {
+            "key": "work31lv",
+            "value": 1
+          },
+          {
+            "key": "work3tar0boss",
+            "value": -1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv",
+          "root.showworktar"
+        ],
+        "native_target_page": "work3"
+      },
+      {
+        "row_index": 4,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work4build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work4lv",
+            "value": 1
+          },
+          {
+            "key": "work41lv",
+            "value": 1
+          },
+          {
+            "key": "work4tar0boss",
+            "value": -1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv",
+          "root.showworktar"
+        ],
+        "native_target_page": "work4"
+      },
+      {
+        "row_index": 5,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work5build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work5lv",
+            "value": 1
+          },
+          {
+            "key": "work51lv",
+            "value": 1
+          },
+          {
+            "key": "work5tar0boss",
+            "value": -1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv",
+          "root.showworktar"
+        ],
+        "native_target_page": "work5"
+      },
+      {
+        "row_index": 6,
+        "charged_internal_key": "rock0",
+        "debit": 1000,
+        "build_flag_write": {
+          "key": "work6build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work6lv",
+            "value": 1
+          },
+          {
+            "key": "work61lv",
+            "value": 1
+          },
+          {
+            "key": "work6tar0boss",
+            "value": -1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv",
+          "root.showworktar"
+        ],
+        "native_target_page": "work6"
+      },
+      {
+        "row_index": 7,
+        "charged_internal_key": "rock0",
+        "debit": 100,
+        "build_flag_write": {
+          "key": "work7build",
+          "value": true
+        },
+        "integer_writes": [
+          {
+            "key": "work7lv",
+            "value": 1
+          }
+        ],
+        "refresh_calls": [
+          "root.showhouselv"
+        ],
+        "native_target_page": null
+      }
+    ],
+    "localized_r0": "青玉",
+    "resource_prefix_usage_literals": {
+      "r": {
+        "global_slot_va": "0x1e6f280",
+        "encoded_usage": "0xa0005bfd",
+        "literal_index": 11774,
+        "literal": "r",
+        "utf8_byte_length": 1,
+        "metadata_data_index": 314931,
+        "instructions": [
+          "0xba4240",
+          "0xba4244"
+        ]
+      },
+      "g": {
+        "global_slot_va": "0x1e6c1b0",
+        "encoded_usage": "0xa0004fc9",
+        "literal_index": 10212,
+        "literal": "g",
+        "utf8_byte_length": 1,
+        "metadata_data_index": 296634,
+        "instructions": [
+          "0xba4250",
+          "0xba4254"
+        ]
+      }
+    },
+    "click_prefix_usage_literals": {
+      "rock": {
+        "global_slot_va": "0x1e6f600",
+        "encoded_usage": "0xa0005cdd",
+        "literal_index": 11886,
+        "literal": "rock",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 316214,
+        "instructions": [
+          "0xbed580",
+          "0xbed584"
+        ]
+      },
+      "grass": {
+        "global_slot_va": "0x1e6c510",
+        "encoded_usage": "0xa00050a1",
+        "literal_index": 10320,
+        "literal": "grass",
+        "utf8_byte_length": 5,
+        "metadata_data_index": 297902,
+        "instructions": [
+          "0xbed588",
+          "0xbed58c"
+        ]
+      },
+      "work": {
+        "global_slot_va": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "literal": "work",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 331346,
+        "instructions": [
+          "0xbed590",
+          "0xbed594"
+        ]
+      },
+      "build": {
+        "global_slot_va": "0x1e695c8",
+        "encoded_usage": "0xa00044cf",
+        "literal_index": 8807,
+        "literal": "build",
+        "utf8_byte_length": 5,
+        "metadata_data_index": 280949,
+        "instructions": [
+          "0xbed598",
+          "0xbed59c"
+        ]
+      },
+      "lv": {
+        "global_slot_va": "0x1e6de38",
+        "encoded_usage": "0xa00056eb",
+        "literal_index": 11125,
+        "literal": "lv",
+        "utf8_byte_length": 2,
+        "metadata_data_index": 307973,
+        "instructions": [
+          "0xbed778",
+          "0xbed77c"
+        ]
+      },
+      "1lv": {
+        "global_slot_va": "0x1e5a470",
+        "encoded_usage": "0xa0000871",
+        "literal_index": 1080,
+        "literal": "1lv",
+        "utf8_byte_length": 3,
+        "metadata_data_index": 26434,
+        "instructions": [
+          "0xbed7e0",
+          "0xbed7e4"
+        ]
+      },
+      "tar0boss": {
+        "global_slot_va": "0x1e706d0",
+        "encoded_usage": "0xa0006111",
+        "literal_index": 12424,
+        "literal": "tar0boss",
+        "utf8_byte_length": 8,
+        "metadata_data_index": 323664,
+        "instructions": [
+          "0xbed834",
+          "0xbed838"
+        ]
+      }
+    },
+    "showcrect1_row_state_literals": {
+      "row_path_prefix": {
+        "global_slot_va": "0x1e6f340",
+        "encoded_usage": "0xa0005c2d",
+        "literal_index": 11798,
+        "literal": "rect/content/block",
+        "utf8_byte_length": 18,
+        "metadata_data_index": 315075,
+        "instructions": [
+          "0xba45bc",
+          "0xba45c0"
+        ]
+      },
+      "row_text_suffix": {
+        "global_slot_va": "0x1e59c98",
+        "encoded_usage": "0xa000067b",
+        "literal_index": 829,
+        "literal": "/bt/Text",
+        "utf8_byte_length": 8,
+        "metadata_data_index": 22596,
+        "instructions": [
+          "0xba45c8",
+          "0xba45cc"
+        ]
+      },
+      "build_key_prefix": {
+        "global_slot_va": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "literal": "work",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 331346,
+        "instructions": [
+          "0xba46a0",
+          "0xba46a4"
+        ]
+      },
+      "build_key_suffix": {
+        "global_slot_va": "0x1e695c8",
+        "encoded_usage": "0xa00044cf",
+        "literal_index": 8807,
+        "literal": "build",
+        "utf8_byte_length": 5,
+        "metadata_data_index": 280949,
+        "instructions": [
+          "0xba46ac",
+          "0xba46b0"
+        ]
+      },
+      "built_indicator_child": {
+        "global_slot_va": "0x1e69670",
+        "encoded_usage": "0xa00044f9",
+        "literal_index": 8828,
+        "literal": "c0",
+        "utf8_byte_length": 2,
+        "metadata_data_index": 281110,
+        "instructions": [
+          "0xba46e4",
+          "0xba46e8"
+        ]
+      },
+      "row_action_child": {
+        "global_slot_va": "0x1e694f0",
+        "encoded_usage": "0xa0004499",
+        "literal_index": 8780,
+        "literal": "bt",
+        "utf8_byte_length": 2,
+        "metadata_data_index": 280715,
+        "instructions": [
+          "0xba471c",
+          "0xba4720"
+        ]
+      },
+      "callback_binding_child": {
+        "global_slot_va": "0x1e694f0",
+        "encoded_usage": "0xa0004499",
+        "literal_index": 8780,
+        "literal": "bt",
+        "utf8_byte_length": 2,
+        "metadata_data_index": 280715,
+        "instructions": [
+          "0xba47c8",
+          "0xba47cc"
+        ]
+      }
+    },
+    "showcrect10_interactability_literals": {
+      "row_container_path": {
+        "global_slot_va": "0x1e6a058",
+        "encoded_usage": "0xa0004773",
+        "literal_index": 9145,
+        "literal": "crect1/rect/content",
+        "utf8_byte_length": 19,
+        "metadata_data_index": 285690,
+        "instructions": [
+          "0xba9a94",
+          "0xba9a98"
+        ]
+      },
+      "work_key_prefix": {
+        "global_slot_va": "0x1e71980",
+        "encoded_usage": "0xa00065bd",
+        "literal_index": 13022,
+        "literal": "work",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 331346,
+        "instructions": [
+          "0xba9a9c",
+          "0xba9aa0"
+        ]
+      },
+      "build_key_suffix": {
+        "global_slot_va": "0x1e695c8",
+        "encoded_usage": "0xa00044cf",
+        "literal_index": 8807,
+        "literal": "build",
+        "utf8_byte_length": 5,
+        "metadata_data_index": 280949,
+        "instructions": [
+          "0xba9aa4",
+          "0xba9aa8"
+        ]
+      },
+      "row_action_prefix": {
+        "global_slot_va": "0x1e690d0",
+        "encoded_usage": "0xa0004391",
+        "literal_index": 8648,
+        "literal": "block",
+        "utf8_byte_length": 5,
+        "metadata_data_index": 279113,
+        "instructions": [
+          "0xba9c94",
+          "0xba9c98"
+        ]
+      },
+      "row_action_suffix": {
+        "global_slot_va": "0x1e59c90",
+        "encoded_usage": "0xa0000679",
+        "literal_index": 828,
+        "literal": "/bt",
+        "utf8_byte_length": 3,
+        "metadata_data_index": 22593,
+        "instructions": [
+          "0xba9ca0",
+          "0xba9ca4"
+        ]
+      }
+    },
+    "ghidra_ui_setup": {
+      "method": "root.showcrect1()",
+      "entry": "0x00BA3944",
+      "provider": "Ghidra",
+      "ghidra_evidence_id": "ev_2325fa99ff64e17889db49f8cf65510ee8e0eed1203289ce5c7c30493e0c055f",
+      "ghidra_evidence_sha256": "437087841f77ef0c7c1fb68f3c6458ebef75ed435d8ca7b37177a09c2de1525d",
+      "function_slice_sha256": "3812451113c67e042045906ee940607808328f9346d34298ae25ad8e92716af3",
+      "function_body_bytes": 10912,
+      "resolved_float_getter_count": 1,
+      "resolved_float_getter_global": "0x1e6ef08",
+      "resolved_float_getter_key": "people",
+      "display_conversion": "people / 5000, then integer formatting",
+      "purchase_button_mapping": "row-indexed rect/content/block{row}/bt; the exact bt child receives the matching row callback",
+      "interactable_setup": "The row action Selectable is set non-interactable at 0x00BA4814 before callback binding. root.mainloop0 calls root.showcrect10, which later updates the same row bt interactability from its native resource-pair balance checks.",
+      "interpretation": "The Boolean key is directly decoded as work{row}build. True activates c0 and hides bt; false hides c0 and activates bt. The matching row callback is attached to bt, whose Selectable is initialized non-interactable. The mainloop updater then enables an unbuilt row only after all of that row's resource pairs pass the native balance comparison."
+    },
+    "showcrect10_slice_sha256": "f51fafb861af3e0ba9e2601521ca0da5539e24483fe331bf8dad29e57030a767",
+    "showcrect10_raw_instruction_words": {
+      "0xba9a94": "0xb0009608",
+      "0xba9a98": "0x91016108",
+      "0xba9ab4": "0x942d3d38",
+      "0xba9ad4": "0xf9400340",
+      "0xba9ad8": "0xf94002c2",
+      "0xba9ae0": "0x94095c18",
+      "0xba9b88": "0xf941bd08",
+      "0xba9c00": "0xb877d928",
+      "0xba9c14": "0xb876d938",
+      "0xba9c18": "0x71001d1f",
+      "0xba9c1c": "0x5400014d",
+      "0xba9c20": "0x51002108",
+      "0xba9c28": "0xf9406675",
+      "0xba9c78": "0x1e620301",
+      "0xba9c7c": "0x1e612000",
+      "0xba9c80": "0x54fff765",
+      "0xba9c94": "0x90009608",
+      "0xba9c98": "0x91034108",
+      "0xba9ca0": "0x90009588",
+      "0xba9ca4": "0x91324108",
+      "0xba9cb0": "0x94095ba4",
+      "0xba9cc4": "0x942d3cb4",
+      "0xba9ce8": "0x94022207",
+      "0xba9cf4": "0x6b1c02ff",
+      "0xba9cf8": "0x1a9fb7e1",
+      "0xba9d00": "0x94363e7f",
+      "0xbcd2d0": "0x97ff7159"
+    },
+    "raw_instruction_words": {
+      "0xba4350": "0xb875d928",
+      "0xba4354": "0xb90033e8",
+      "0xba4364": "0xb875d929",
+      "0xba4368": "0xb9002fe9",
+      "0xba436c": "0x71001d1f",
+      "0xba4370": "0x540003ad",
+      "0xba4374": "0x51002108",
+      "0xba43d4": "0x940ed462",
+      "0xba43dc": "0xf9400360",
+      "0xba43e0": "0x1400001a",
+      "0xba443c": "0x940ed448",
+      "0xba4444": "0xf9400280",
+      "0xba444c": "0x94094088",
+      "0xba44a8": "0x9100b3e0",
+      "0xba44b0": "0x940ed42b"
+    },
+    "built_state_raw_instruction_words": {
+      "0xba46a0": "0xb0009668",
+      "0xba46a4": "0x91260108",
+      "0xba46a8": "0xf9400100",
+      "0xba46ac": "0xb0009628",
+      "0xba46b0": "0x91172108",
+      "0xba46b4": "0xf9400102",
+      "0xba46bc": "0x94097121",
+      "0xba46d0": "0x97fe5c8b",
+      "0xba46dc": "0x34000368",
+      "0xba46e4": "0xb0009628",
+      "0xba46e8": "0x9119c108",
+      "0xba4710": "0x942d215d",
+      "0xba471c": "0xb0009628",
+      "0xba4720": "0x9113c108",
+      "0xba4740": "0x52800001",
+      "0xba474c": "0xb0009628",
+      "0xba4750": "0x9119c108",
+      "0xba4778": "0x942d2143",
+      "0xba4784": "0xb0009628",
+      "0xba4788": "0x9113c108",
+      "0xba47b0": "0x942d2135",
+      "0xba47c8": "0xb0009628",
+      "0xba47cc": "0x9113c108",
+      "0xba47d8": "0x942d51ef",
+      "0xba47fc": "0x94023742",
+      "0xba4814": "0x943653ba",
+      "0xba4870": "0x942d6ac3"
+    },
+    "click_raw_instruction_words": {
+      "0xbed5c4": "0xf941bd08",
+      "0xbed5cc": "0xb8810269",
+      "0xbed63c": "0xb874d928",
+      "0xbed650": "0xb879d936",
+      "0xbed654": "0x71001d1f",
+      "0xbed658": "0x540001cd",
+      "0xbed65c": "0x51002108",
+      "0xbed6d4": "0x97fd3aae",
+      "0xbed6d8": "0x1e6202c1",
+      "0xbed6dc": "0x1e613800",
+      "0xbed6ec": "0x97fd3ad2",
+      "0xbed74c": "0x97fd389d",
+      "0xbed7a0": "0x97fd3c61",
+      "0xbed7a8": "0x7100091f",
+      "0xbed7ac": "0x5400116b",
+      "0xbed7b0": "0x7100191f",
+      "0xbed7b4": "0x54003188",
+      "0xbed808": "0x97fd3c47",
+      "0xbed85c": "0x97fd3c32",
+      "0xbed878": "0x97fed30c",
+      "0xbed8c4": "0x97fcf6b1",
+      "0xbed8c8": "0x51000402",
+      "0xbed8d8": "0x97fefddf"
+    },
+    "instruction_addresses": [
+      "0x00BA3BB4",
+      "0x00BA4314",
+      "0x00BA4318",
+      "0x00BA431C",
+      "0x00BA4324",
+      "0x00BA4350",
+      "0x00BA4364",
+      "0x00BA436C",
+      "0x00BA4370",
+      "0x00BA4374",
+      "0x00BA4240",
+      "0x00BA4244",
+      "0x00BA4250",
+      "0x00BA4254",
+      "0x00BA43D4",
+      "0x00BA43DC",
+      "0x00BA443C",
+      "0x00BA4444",
+      "0x00BA444C",
+      "0x00BA44A8",
+      "0x00BA44B0",
+      "0x00BA4268",
+      "0x00BA4828",
+      "0x00BA482C",
+      "0x00BA4874",
+      "0x00BA4878",
+      "0x00BA4880",
+      "0x00BA4884"
+    ],
+    "click_instruction_addresses": [
+      "0xbed5c4",
+      "0xbed5cc",
+      "0xbed63c",
+      "0xbed650",
+      "0xbed654",
+      "0xbed658",
+      "0xbed65c",
+      "0xbed6d4",
+      "0xbed6d8",
+      "0xbed6dc",
+      "0xbed6ec",
+      "0xbed74c",
+      "0xbed7a0",
+      "0xbed7a8",
+      "0xbed7ac",
+      "0xbed7b0",
+      "0xbed7b4",
+      "0xbed808",
+      "0xbed85c",
+      "0xbed878",
+      "0xbed8c4",
+      "0xbed8c8",
+      "0xbed8d8"
+    ]
+  },
+  "limitations": [
+    "The hash-pinned static updater resolves final button eligibility and affordability, but no controlled original-app interaction trace verifies the observed native runtime state transition or click result in a live session.",
+    "Rows 2–6 are linked by same-index state writes and root.showworktar refreshes to native W2–W6 target pages. Their physical facility names remain unresolved; rows 0, 1 and 7 have no recovered target-page linkage or displayed names.",
+    "The callback writes native root maps in memory; this analysis does not establish disk persistence timing or every post-unlock production effect.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

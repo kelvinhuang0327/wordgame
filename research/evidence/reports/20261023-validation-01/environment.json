@@ -1,0 +1,45 @@
+{
+  "source_root": "/Users/kelvin/VibeCoding-WorkSpace/wordgame",
+  "harness_root": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence",
+  "report_root": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/reports/20261023-validation-01",
+  "safety_boundary": "Read-only static analysis and local prototype tests; browser uses a temporary isolated context and synthetic save only.",
+  "GIT_AVAILABLE": false,
+  "NETWORK_AVAILABLE": "network capability enabled; no external service calls required for this validation.",
+  "BROWSER_AVAILABLE": true,
+  "capabilities": {
+    "SHELL_EXECUTION": true,
+    "FILE_READ": true,
+    "FILE_WRITE": true,
+    "DIRECTORY_ENUMERATION": true,
+    "SEARCH": true,
+    "PROCESS_EXECUTION": true,
+    "NETWORK": true,
+    "LOCAL_RUNTIME": true,
+    "BROWSER_E2E": true
+  },
+  "source_file_count": 390,
+  "source_baseline_digest": "7b9f1b429157e115345c109ba08c730718c59519eb03d95d81cca78867f5ebab",
+  "source_exclusions": [
+    "node_modules",
+    ".venv",
+    ".research-cache",
+    ".git",
+    "__pycache__",
+    "coverage",
+    "dist",
+    "build",
+    "research/evidence",
+    "research/private",
+    "*.pyc"
+  ],
+  "source_categories": {
+    "product_modules": 18,
+    "tests": 15,
+    "scripts": 61
+  },
+  "preliminary_test_before_report_matrix": "npm test: 300 pass, 0 fail, 0 skipped. Validation-run matrix is now generated and the suite will be rerun as a tracked command.",
+  "source_baseline_digest_initial_capture": "ba0608bc79bb0add5bd00ab567703bfaca766cdb17a25f293704366e0c1ef846",
+  "source_final_digest": "ddab4c9857082d883fba8ac09dce53c14d357641496cc8762d30547092fc245c",
+  "source_digest_algorithm": "SHA-256 of sorted UTF-8 lines: relative_path NUL byte_size NUL file_sha256 LF",
+  "source_file_count_final": 390
+}

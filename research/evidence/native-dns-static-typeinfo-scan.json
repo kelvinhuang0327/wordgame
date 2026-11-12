@@ -1,0 +1,4410 @@
+{
+  "status": "PASS_HASH_PINNED_DNS_STATIC_FIELD_DIRECT_ACCESS_SCAN",
+  "checked_at": "2026-10-30T07:06:16.988478+00:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "method": {
+    "scope": "All ARM64 instruction sections in the shipped UnityFramework Mach-O (__TEXT,__text; __TEXT,il2cpp; __TEXT,__stubs; __TEXT,__objc_stubs).",
+    "typeinfo_reference": "ADRP page 0x1e3a000 plus same-register ADD #0xcb0, resolving the dns TypeInfo global 0x1e3acb0.",
+    "function_boundaries": "Mach-O LC_FUNCTION_STARTS ULEB128 table; its complete bytes are hash-pinned and the known root.showshop0 function start matches LLDB's unnamed symbol address.",
+    "field_access": "Direct unsigned-immediate LDR/STR X/W operands at dns field offsets +0x328 and +0xbc, grouped by the containing LC_FUNCTION_STARTS function. Stack-base X31 operands are kept separate.",
+    "static_fields_anchor": "A direct candidate is tied to Il2CppClass.static_fields by a preceding LDR X at +0xb8 into the same base register; up to 32 instructions are reported.",
+    "same_offset_census": "Separately enumerate every LDR X [base + 0x328] in __TEXT,il2cpp, regardless of dns TypeInfo references; only the exact adjacent +0x330 metadata-load plus BLR/BR pattern is classified as a virtual-dispatch candidate."
+  },
+  "coverage": {
+    "executable_text_sections": [
+      {
+        "segment": "__TEXT",
+        "section": "__text",
+        "virtual_address": "0x00004000",
+        "size_bytes": 11324420,
+        "instruction_count": 2831105,
+        "flags": "0x80000400",
+        "dns_typeinfo_reference_pairs": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "il2cpp",
+        "virtual_address": "0x00ad0c04",
+        "size_bytes": 15386916,
+        "instruction_count": 3846729,
+        "flags": "0x80000400",
+        "dns_typeinfo_reference_pairs": 1264
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__stubs",
+        "virtual_address": "0x0197d528",
+        "size_bytes": 12348,
+        "instruction_count": 3087,
+        "flags": "0x80000408",
+        "dns_typeinfo_reference_pairs": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__objc_stubs",
+        "virtual_address": "0x01980580",
+        "size_bytes": 21536,
+        "instruction_count": 5384,
+        "flags": "0x80000400",
+        "dns_typeinfo_reference_pairs": 0
+      }
+    ],
+    "lc_function_starts_count": 104382,
+    "lc_function_starts_sha256": "69a79cf0da9f4b1d3b0514908542936e1d05d957dee22b515a41a6363f647494",
+    "dns_typeinfo_global_va": "0x01e3acb0",
+    "dns_typeinfo_adrp_add_pairs": 1264,
+    "functions_referencing_dns_typeinfo": 409,
+    "raw_memory_ops_by_candidate_offset": {
+      "0xbc": {
+        "LDRW": 131,
+        "STRW": 81
+      },
+      "0x328": {
+        "LDRW": 51,
+        "LDRX": 368,
+        "STRW": 21,
+        "STRX": 30
+      }
+    },
+    "il2cpp_equiptime_offset_328_load_count": 272,
+    "il2cpp_equiptime_offset_328_function_count": 193,
+    "il2cpp_offset_328_loads_in_dns_typeinfo_functions": 0,
+    "il2cpp_exact_virtual_dispatch_pattern_count": 95
+  },
+  "il2cpp_offset_328_load_census": {
+    "segment": "__TEXT",
+    "section": "il2cpp",
+    "field_like_offset": "0x328",
+    "load_instruction_count": 272,
+    "unique_function_count": 193,
+    "functions_referencing_dns_typeinfo": [],
+    "exact_virtual_dispatch_pattern_count": 95,
+    "loads_not_matching_exact_virtual_dispatch_pattern": 177,
+    "function_starts": [
+      "0x00be6d38",
+      "0x00db07b0",
+      "0x00e1fcd8",
+      "0x00e87b14",
+      "0x00e87d60",
+      "0x00e98320",
+      "0x00ea06c8",
+      "0x00ea236c",
+      "0x00ea3450",
+      "0x00ea4c38",
+      "0x00eb1164",
+      "0x00ede28c",
+      "0x00ede8b0",
+      "0x00edea98",
+      "0x00ee1cd0",
+      "0x00ee2134",
+      "0x00ee2234",
+      "0x00ee90a4",
+      "0x00ee94e4",
+      "0x00ee9568",
+      "0x00f231a8",
+      "0x00f265e0",
+      "0x00f2e52c",
+      "0x00f2e594",
+      "0x00f2eca8",
+      "0x00f2f3b0",
+      "0x00f2fe2c",
+      "0x00f7ab9c",
+      "0x00fa89a4",
+      "0x00ff9718",
+      "0x01012d1c",
+      "0x010149c8",
+      "0x01015bec",
+      "0x01038b50",
+      "0x0105bdf8",
+      "0x0105fed4",
+      "0x0107b7a0",
+      "0x010a17cc",
+      "0x010a25f8",
+      "0x010ae928",
+      "0x010b1c44",
+      "0x010b203c",
+      "0x010b2a90",
+      "0x01125494",
+      "0x0115f7d8",
+      "0x01165f34",
+      "0x01166320",
+      "0x01166840",
+      "0x01166ab4",
+      "0x01167d88",
+      "0x01169798",
+      "0x0116b778",
+      "0x0117cb6c",
+      "0x0117dd3c",
+      "0x0117fdf8",
+      "0x011809a0",
+      "0x0118a808",
+      "0x0118ed4c",
+      "0x0119f010",
+      "0x0119f89c",
+      "0x011a0af0",
+      "0x011a0b34",
+      "0x011a1104",
+      "0x011a2230",
+      "0x011c9f10",
+      "0x011ca0c8",
+      "0x011ca480",
+      "0x011caba0",
+      "0x011cadbc",
+      "0x011cb148",
+      "0x011cb600",
+      "0x011cb66c",
+      "0x011cc834",
+      "0x011cd084",
+      "0x011cdc74",
+      "0x011ce220",
+      "0x011ce7e8",
+      "0x011d0ab4",
+      "0x011e0b58",
+      "0x011e1018",
+      "0x011e1cd8",
+      "0x011e2c94",
+      "0x011faf7c",
+      "0x01219ed8",
+      "0x0121cde0",
+      "0x01273018",
+      "0x012780c0",
+      "0x01281b68",
+      "0x012824c8",
+      "0x01285800",
+      "0x01285a20",
+      "0x0128efd4",
+      "0x0128f22c",
+      "0x01290540",
+      "0x01294ee0",
+      "0x0129b2b8",
+      "0x0129df54",
+      "0x012a1284",
+      "0x012a12e8",
+      "0x012a2ce8",
+      "0x012a3378",
+      "0x012bfc28",
+      "0x012cd92c",
+      "0x012f2650",
+      "0x01301430",
+      "0x01301e64",
+      "0x01303e58",
+      "0x013040c4",
+      "0x01304d44",
+      "0x01305a00",
+      "0x013077ec",
+      "0x01308014",
+      "0x013100fc",
+      "0x01313810",
+      "0x01322a1c",
+      "0x013237d8",
+      "0x0133a9e8",
+      "0x01351578",
+      "0x0135a0d4",
+      "0x0135a220",
+      "0x0135c1c0",
+      "0x0135da60",
+      "0x0135e684",
+      "0x013659e4",
+      "0x01365ad4",
+      "0x01365c18",
+      "0x01365eb8",
+      "0x01365f58",
+      "0x01366050",
+      "0x013662e4",
+      "0x0136646c",
+      "0x0136692c",
+      "0x0136a39c",
+      "0x01375648",
+      "0x013764a0",
+      "0x0137689c",
+      "0x01376a24",
+      "0x0137b264",
+      "0x0137dcb8",
+      "0x0137fc80",
+      "0x01381ee0",
+      "0x01381f3c",
+      "0x013825d0",
+      "0x01382914",
+      "0x013848f8",
+      "0x01384cf0",
+      "0x01384de8",
+      "0x01384ed4",
+      "0x013853e0",
+      "0x01385830",
+      "0x01386398",
+      "0x01386c48",
+      "0x0138b794",
+      "0x0138f2a8",
+      "0x0138f584",
+      "0x013909d0",
+      "0x013912e8",
+      "0x01394098",
+      "0x0139411c",
+      "0x01394a6c",
+      "0x0139570c",
+      "0x0139747c",
+      "0x0139b768",
+      "0x0139ba70",
+      "0x013a2124",
+      "0x013c5d9c",
+      "0x013c5f84",
+      "0x013c61c8",
+      "0x013c6504",
+      "0x0142beb4",
+      "0x0142cf60",
+      "0x01453228",
+      "0x014aff08",
+      "0x014b0604",
+      "0x014b747c",
+      "0x014b8638",
+      "0x014d1afc",
+      "0x014d1c04",
+      "0x014d2280",
+      "0x014f98b4",
+      "0x014fb49c",
+      "0x01506b64",
+      "0x015089f0",
+      "0x0150a050",
+      "0x015b2048",
+      "0x015b3698",
+      "0x015d3ac8",
+      "0x015e0454",
+      "0x01789fc4",
+      "0x0179056c",
+      "0x018fb8ec",
+      "0x019540f0",
+      "0x0195575c"
+    ],
+    "loads": [
+      {
+        "address": "0x00be6d84",
+        "function_start": "0x00be6d38",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x00be6d88",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x00be6d8c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x00db085c",
+        "function_start": "0x00db07b0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x00db0860",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x00db0864",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x00e1fcfc",
+        "function_start": "0x00e1fcd8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x00e1fd00",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x00e1fd04",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x00e87c6c",
+        "function_start": "0x00e87b14",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00e87fdc",
+        "function_start": "0x00e87d60",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00e98414",
+        "function_start": "0x00e98320",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ea083c",
+        "function_start": "0x00ea06c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ea2400",
+        "function_start": "0x00ea236c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ea3570",
+        "function_start": "0x00ea3450",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x00ea3574",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x00ea3578",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x00ea4cac",
+        "function_start": "0x00ea4c38",
+        "instruction": "LDR X10, [X9 + 0x328]",
+        "base_register": "X9",
+        "destination_register": "X10",
+        "raw_instruction_word": "0xf941952a",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00eb1218",
+        "function_start": "0x00eb1164",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ede2f4",
+        "function_start": "0x00ede28c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ede918",
+        "function_start": "0x00ede8b0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00edeb00",
+        "function_start": "0x00edea98",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee1d38",
+        "function_start": "0x00ee1cd0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee219c",
+        "function_start": "0x00ee2134",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee229c",
+        "function_start": "0x00ee2234",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee90a8",
+        "function_start": "0x00ee90a4",
+        "instruction": "LDR X4, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X4",
+        "raw_instruction_word": "0xf9419504",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee94e8",
+        "function_start": "0x00ee94e4",
+        "instruction": "LDR X4, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X4",
+        "raw_instruction_word": "0xf9419504",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ee956c",
+        "function_start": "0x00ee9568",
+        "instruction": "LDR X4, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X4",
+        "raw_instruction_word": "0xf9419504",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f231d4",
+        "function_start": "0x00f231a8",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f2662c",
+        "function_start": "0x00f265e0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f2e54c",
+        "function_start": "0x00f2e52c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x00f2e550",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x00f2e554",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x00f2e664",
+        "function_start": "0x00f2e594",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f2ece0",
+        "function_start": "0x00f2eca8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f2f418",
+        "function_start": "0x00f2f3b0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f2fe60",
+        "function_start": "0x00f2fe2c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00f7abc4",
+        "function_start": "0x00f7ab9c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00fa8b24",
+        "function_start": "0x00fa89a4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x00ff9824",
+        "function_start": "0x00ff9718",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0101349c",
+        "function_start": "0x01012d1c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01014afc",
+        "function_start": "0x010149c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010167b8",
+        "function_start": "0x01015bec",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01038e30",
+        "function_start": "0x01038b50",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0105be04",
+        "function_start": "0x0105bdf8",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0105be08",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x0105be0c",
+          "kind": "BR",
+          "target_register": "X3",
+          "raw_instruction_word": "0xd61f0060"
+        }
+      },
+      {
+        "address": "0x0105fef8",
+        "function_start": "0x0105fed4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0105fefc",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0105ff00",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0105ff10",
+        "function_start": "0x0105fed4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0107bfb4",
+        "function_start": "0x0107b7a0",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010a1814",
+        "function_start": "0x010a17cc",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010a2614",
+        "function_start": "0x010a25f8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x010a2618",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x010a261c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x010ae9dc",
+        "function_start": "0x010ae928",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010b1e48",
+        "function_start": "0x010b1c44",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010b2088",
+        "function_start": "0x010b203c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x010b2cc4",
+        "function_start": "0x010b2a90",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0112563c",
+        "function_start": "0x01125494",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0115fce4",
+        "function_start": "0x0115f7d8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0115fe88",
+        "function_start": "0x0115f7d8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011661e4",
+        "function_start": "0x01165f34",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0116639c",
+        "function_start": "0x01166320",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0116689c",
+        "function_start": "0x01166840",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011670fc",
+        "function_start": "0x01166ab4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0116732c",
+        "function_start": "0x01166ab4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0116738c",
+        "function_start": "0x01166ab4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011681cc",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01168328",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01168484",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01168638",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01168ebc",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01168f38",
+        "function_start": "0x01167d88",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01169e60",
+        "function_start": "0x01169798",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01169fb4",
+        "function_start": "0x01169798",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0116b8d4",
+        "function_start": "0x0116b778",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117cd8c",
+        "function_start": "0x0117cb6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117d2c0",
+        "function_start": "0x0117cb6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117d45c",
+        "function_start": "0x0117cb6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117d868",
+        "function_start": "0x0117cb6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117d95c",
+        "function_start": "0x0117cb6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117df54",
+        "function_start": "0x0117dd3c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117e0ac",
+        "function_start": "0x0117dd3c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117e1dc",
+        "function_start": "0x0117dd3c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117e2ec",
+        "function_start": "0x0117dd3c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0117fe74",
+        "function_start": "0x0117fdf8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01180ac0",
+        "function_start": "0x011809a0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0118aa10",
+        "function_start": "0x0118a808",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0118aa14",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0118aa18",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0118ab1c",
+        "function_start": "0x0118a808",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0118ab20",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0118ab24",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0118ee98",
+        "function_start": "0x0118ed4c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0118ee9c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0118eea0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0118f014",
+        "function_start": "0x0118ed4c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0118f018",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0118f01c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0119f238",
+        "function_start": "0x0119f010",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0119f23c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0119f240",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0119f8bc",
+        "function_start": "0x0119f89c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0119f8c0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0119f8c4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011a0b08",
+        "function_start": "0x011a0af0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011a0b38",
+        "function_start": "0x011a0b34",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011a1124",
+        "function_start": "0x011a1104",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011a22cc",
+        "function_start": "0x011a2230",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011c9ff8",
+        "function_start": "0x011c9f10",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ca080",
+        "function_start": "0x011c9f10",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ca168",
+        "function_start": "0x011ca0c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ca514",
+        "function_start": "0x011ca480",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ca6bc",
+        "function_start": "0x011ca480",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ca7a0",
+        "function_start": "0x011ca480",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cace8",
+        "function_start": "0x011caba0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cad74",
+        "function_start": "0x011caba0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cae58",
+        "function_start": "0x011cadbc",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cb1ec",
+        "function_start": "0x011cb148",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cb47c",
+        "function_start": "0x011cb148",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cb56c",
+        "function_start": "0x011cb148",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cb61c",
+        "function_start": "0x011cb600",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cbe38",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cbefc",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc094",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc0b4",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc138",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc1e4",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc3a8",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cc3c0",
+        "function_start": "0x011cb66c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ccacc",
+        "function_start": "0x011cc834",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cd0f0",
+        "function_start": "0x011cd084",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011cdff8",
+        "function_start": "0x011cdc74",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011ce394",
+        "function_start": "0x011ce220",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011ce398",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x011ce39c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011ce944",
+        "function_start": "0x011ce7e8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011ce948",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x011ce94c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011d1788",
+        "function_start": "0x011d0ab4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x011e0eec",
+        "function_start": "0x011e0b58",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e0ef0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e0ef4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e1714",
+        "function_start": "0x011e1018",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e1718",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e171c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e1748",
+        "function_start": "0x011e1018",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e174c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e1750",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e1f04",
+        "function_start": "0x011e1cd8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e1f08",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e1f0c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e21fc",
+        "function_start": "0x011e1cd8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e2200",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e2204",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e2234",
+        "function_start": "0x011e1cd8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e2238",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e223c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e2edc",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e2ee0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e2ee4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e3060",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e3064",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e3068",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e325c",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e3260",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e3264",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e33ac",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e33b0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e33b4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e345c",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e3460",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e3464",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e360c",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e3610",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e3614",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011e3644",
+        "function_start": "0x011e2c94",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011e3648",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011e364c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x011faf88",
+        "function_start": "0x011faf7c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x011faf8c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x011faf90",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x01219fcc",
+        "function_start": "0x01219ed8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0121d154",
+        "function_start": "0x0121cde0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01273078",
+        "function_start": "0x01273018",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0127307c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01273080",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01278300",
+        "function_start": "0x012780c0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01278304",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01278308",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01278338",
+        "function_start": "0x012780c0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0127833c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01278340",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01281c04",
+        "function_start": "0x01281b68",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0128256c",
+        "function_start": "0x012824c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01285888",
+        "function_start": "0x01285800",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x012858c8",
+        "function_start": "0x01285800",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01285a60",
+        "function_start": "0x01285a20",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01285a84",
+        "function_start": "0x01285a20",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0128f07c",
+        "function_start": "0x0128efd4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0128f3f4",
+        "function_start": "0x0128f22c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0128f3f8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0128f3fc",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0128f420",
+        "function_start": "0x0128f22c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01290584",
+        "function_start": "0x01290540",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01290588",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0129058c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0129501c",
+        "function_start": "0x01294ee0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0129b338",
+        "function_start": "0x0129b2b8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0129b33c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0129b340",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0129b380",
+        "function_start": "0x0129b2b8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0129b384",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0129b388",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0129e708",
+        "function_start": "0x0129df54",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0129e70c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0129e710",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x012a12b0",
+        "function_start": "0x012a1284",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x012a1438",
+        "function_start": "0x012a12e8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x012a2e0c",
+        "function_start": "0x012a2ce8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x012a2e10",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x012a2e14",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x012a2e30",
+        "function_start": "0x012a2ce8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x012a2e34",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x012a2e38",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x012a3db4",
+        "function_start": "0x012a3378",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x012a3de4",
+        "function_start": "0x012a3378",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x012a3de8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x012a3dec",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x012c0128",
+        "function_start": "0x012bfc28",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x012c012c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x012c0130",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x012cebe8",
+        "function_start": "0x012cd92c",
+        "instruction": "LDR X20, [X19 + 0x328]",
+        "base_register": "X19",
+        "destination_register": "X20",
+        "raw_instruction_word": "0xf9419674",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x012f28c4",
+        "function_start": "0x012f2650",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x012f28c8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x012f28cc",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0130183c",
+        "function_start": "0x01301430",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01302080",
+        "function_start": "0x01301e64",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01303f4c",
+        "function_start": "0x01303e58",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013041bc",
+        "function_start": "0x013040c4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0130427c",
+        "function_start": "0x013040c4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01304e58",
+        "function_start": "0x01304d44",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01305ac8",
+        "function_start": "0x01305a00",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01305e84",
+        "function_start": "0x01305a00",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01307aa8",
+        "function_start": "0x013077ec",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01308138",
+        "function_start": "0x01308014",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013082e0",
+        "function_start": "0x01308014",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01310458",
+        "function_start": "0x013100fc",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01313988",
+        "function_start": "0x01313810",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0131398c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01313990",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01322c44",
+        "function_start": "0x01322a1c",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013239d4",
+        "function_start": "0x013237d8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0133ab40",
+        "function_start": "0x0133a9e8",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013517e0",
+        "function_start": "0x01351578",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013517e4",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013517e8",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0135a140",
+        "function_start": "0x0135a0d4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0135a144",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0135a148",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0135a2c8",
+        "function_start": "0x0135a220",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0135a2cc",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0135a2d0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0135a318",
+        "function_start": "0x0135a220",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0135a31c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0135a320",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0135c1e0",
+        "function_start": "0x0135c1c0",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0135da84",
+        "function_start": "0x0135da60",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0135e6bc",
+        "function_start": "0x0135e684",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365a68",
+        "function_start": "0x013659e4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365ab0",
+        "function_start": "0x013659e4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365b3c",
+        "function_start": "0x01365ad4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365b84",
+        "function_start": "0x01365ad4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365cc8",
+        "function_start": "0x01365c18",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365de0",
+        "function_start": "0x01365c18",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365f00",
+        "function_start": "0x01365eb8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01365f8c",
+        "function_start": "0x01365f58",
+        "instruction": "LDR X2, [X9 + 0x328]",
+        "base_register": "X9",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419522",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013660d4",
+        "function_start": "0x01366050",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0136611c",
+        "function_start": "0x01366050",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01366318",
+        "function_start": "0x013662e4",
+        "instruction": "LDR X2, [X9 + 0x328]",
+        "base_register": "X9",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419522",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013666c0",
+        "function_start": "0x0136646c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013669b8",
+        "function_start": "0x0136692c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013669d8",
+        "function_start": "0x0136692c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01366a38",
+        "function_start": "0x0136692c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01366d84",
+        "function_start": "0x0136692c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0136a3a8",
+        "function_start": "0x0136a39c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0136a3ac",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0136a3b0",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x01375654",
+        "function_start": "0x01375648",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01375658",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0137565c",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x0137654c",
+        "function_start": "0x013764a0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01376550",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01376554",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013768e8",
+        "function_start": "0x0137689c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013768ec",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013768f0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01376a68",
+        "function_start": "0x01376a24",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01376a6c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01376a70",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0137b3e0",
+        "function_start": "0x0137b264",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0137dd10",
+        "function_start": "0x0137dcb8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01380088",
+        "function_start": "0x0137fc80",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01381f14",
+        "function_start": "0x01381ee0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01381f18",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01381f1c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01381f84",
+        "function_start": "0x01381f3c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01381f88",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01381f8c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01382148",
+        "function_start": "0x01381f3c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01382600",
+        "function_start": "0x013825d0",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01382674",
+        "function_start": "0x013825d0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01382678",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0138267c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013826ac",
+        "function_start": "0x013825d0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013826b0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013826b4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01382928",
+        "function_start": "0x01382914",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0138292c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01382930",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x01384978",
+        "function_start": "0x013848f8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0138497c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384980",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013849ec",
+        "function_start": "0x013848f8",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01384a44",
+        "function_start": "0x013848f8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01384a48",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384a4c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01384ac8",
+        "function_start": "0x013848f8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01384acc",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384ad0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01384d0c",
+        "function_start": "0x01384cf0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01384d10",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384d14",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01384d70",
+        "function_start": "0x01384cf0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01384d74",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384d78",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01384e10",
+        "function_start": "0x01384de8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01384e14",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01384e18",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01385020",
+        "function_start": "0x01384ed4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013854c8",
+        "function_start": "0x013853e0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013854cc",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013854d0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01385660",
+        "function_start": "0x013853e0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01385664",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01385668",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01385920",
+        "function_start": "0x01385830",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01385924",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01385928",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01386554",
+        "function_start": "0x01386398",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01386558",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0138655c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01386cbc",
+        "function_start": "0x01386c48",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01386cc0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01386cc4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0138b868",
+        "function_start": "0x0138b794",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0138f30c",
+        "function_start": "0x0138f2a8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0138f364",
+        "function_start": "0x0138f2a8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0138f7b4",
+        "function_start": "0x0138f584",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0138f7b8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0138f7bc",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01390a94",
+        "function_start": "0x013909d0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01390a98",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01390a9c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01390ae4",
+        "function_start": "0x013909d0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01390ae8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01390aec",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013915d8",
+        "function_start": "0x013912e8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013940e8",
+        "function_start": "0x01394098",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013940ec",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013940f0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01394188",
+        "function_start": "0x0139411c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01394b84",
+        "function_start": "0x01394a6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01394b88",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01394b8c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01394be8",
+        "function_start": "0x01394a6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01394bec",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01394bf0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01394c4c",
+        "function_start": "0x01394a6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01394c50",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01394c54",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01394c94",
+        "function_start": "0x01394a6c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01394c98",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01394c9c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013957b4",
+        "function_start": "0x0139570c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01397570",
+        "function_start": "0x0139747c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0139b7a4",
+        "function_start": "0x0139b768",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0139ba74",
+        "function_start": "0x0139ba70",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013a2158",
+        "function_start": "0x013a2124",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013c5e58",
+        "function_start": "0x013c5d9c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013c5eac",
+        "function_start": "0x013c5d9c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013c5eb0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013c5eb4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013c60a4",
+        "function_start": "0x013c5f84",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013c6284",
+        "function_start": "0x013c61c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x013c6288",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x013c628c",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x013c6418",
+        "function_start": "0x013c61c8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x013c6580",
+        "function_start": "0x013c6504",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0142bff0",
+        "function_start": "0x0142beb4",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0142bff4",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0142bff8",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0142d1bc",
+        "function_start": "0x0142cf60",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0142d1c0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0142d1c4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0142d488",
+        "function_start": "0x0142cf60",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0142d48c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0142d490",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0142deb0",
+        "function_start": "0x0142cf60",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0142deb4",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0142deb8",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01453334",
+        "function_start": "0x01453228",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014aff84",
+        "function_start": "0x014aff08",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014b0f24",
+        "function_start": "0x014b0604",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014b7488",
+        "function_start": "0x014b747c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x014b748c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x014b7490",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x014b86a4",
+        "function_start": "0x014b8638",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x014b86a8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x014b86ac",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x014d1b68",
+        "function_start": "0x014d1afc",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014d1c70",
+        "function_start": "0x014d1c04",
+        "instruction": "LDR X3, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X3",
+        "raw_instruction_word": "0xf9419503",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014d22f4",
+        "function_start": "0x014d2280",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014f99c4",
+        "function_start": "0x014f98b4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x014fb4a8",
+        "function_start": "0x014fb49c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x014fb4ac",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x014fb4b0",
+          "kind": "BR",
+          "target_register": "X2",
+          "raw_instruction_word": "0xd61f0040"
+        }
+      },
+      {
+        "address": "0x01506bf4",
+        "function_start": "0x01506b64",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01506bf8",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01506bfc",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x01508a1c",
+        "function_start": "0x015089f0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01508a20",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x01508a24",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0150a328",
+        "function_start": "0x0150a050",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x0150a32c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x0150a330",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x015b20dc",
+        "function_start": "0x015b2048",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x015b20e0",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x015b20e4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x015b3778",
+        "function_start": "0x015b3698",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x015b377c",
+          "instruction": "LDR X1, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419901"
+        },
+        "indirect_branch": {
+          "address": "0x015b3780",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x015d3cd4",
+        "function_start": "0x015d3ac8",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x015e0648",
+        "function_start": "0x015e0454",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0178a064",
+        "function_start": "0x01789fc4",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x01790770",
+        "function_start": "0x0179056c",
+        "instruction": "LDR X2, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X2",
+        "raw_instruction_word": "0xf9419502",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x018fbc50",
+        "function_start": "0x018fb8ec",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x018fbe40",
+        "function_start": "0x018fb8ec",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": false,
+        "metadata_load": null,
+        "indirect_branch": null
+      },
+      {
+        "address": "0x0195419c",
+        "function_start": "0x019540f0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x019541a0",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x019541a4",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x0195422c",
+        "function_start": "0x019540f0",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x01954230",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x01954234",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x019557a4",
+        "function_start": "0x0195575c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x019557a8",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x019557ac",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      },
+      {
+        "address": "0x019557c8",
+        "function_start": "0x0195575c",
+        "instruction": "LDR X9, [X8 + 0x328]",
+        "base_register": "X8",
+        "destination_register": "X9",
+        "raw_instruction_word": "0xf9419509",
+        "exact_virtual_dispatch_pattern": true,
+        "metadata_load": {
+          "address": "0x019557cc",
+          "instruction": "LDR X2, [X8 + 0x330]",
+          "raw_instruction_word": "0xf9419902"
+        },
+        "indirect_branch": {
+          "address": "0x019557d0",
+          "kind": "BLR",
+          "target_register": "X9",
+          "raw_instruction_word": "0xd63f0120"
+        }
+      }
+    ],
+    "interpretation": "This is a same-offset instruction census, not a field-identity census. The exact adjacent LDR [same base + 0x330] plus BLR/BR through the +0x328-loaded register identifies a virtual-dispatch pattern; other loads remain semantically unresolved."
+  },
+  "calibration": {
+    "known_dns_shop_consumer": {
+      "function_start": "0x00b628b0",
+      "typeinfo_pair_adrp": "0x00b62b20",
+      "typeinfo_pair_add": "0x00b62b24",
+      "static_fields_load": "0x00b62c54",
+      "field_read": "0x00b62c58",
+      "field_offset": "0x2e0",
+      "raw_load_word": "0xf9417108"
+    },
+    "same_offset_non_dns_vtable_collision": {
+      "function_start": "0x00be6d38",
+      "field_like_load": "0x00be6d84",
+      "instruction": "LDR X9, [X8 + 0x328]",
+      "raw_load_word": "0xf9419509",
+      "interpretation": "The function is outside the dns-TypeInfo reference set; the adjacent +0x330 metadata load and following BLR X9 make this a vtable call, not dns.equiptime."
+    }
+  },
+  "dns_candidate_field_accesses": [
+    {
+      "function_start": "0x00b2d4bc",
+      "address": "0x00b2ea7c",
+      "section": "il2cpp",
+      "access_kind": "STRW",
+      "field_offset": "0xbc",
+      "instruction": "STR W9, [X8 + 0xbc]",
+      "base_register_is_stack_pointer": false,
+      "raw_instruction_word": "0xb900bd09",
+      "preceding_static_fields_loads": [
+        "0x00b2ea70"
+      ],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00b2dcf4",
+        "0x00b2dd54",
+        "0x00b2e300",
+        "0x00b30b98",
+        "0x00b32648"
+      ]
+    },
+    {
+      "function_start": "0x00b2d4bc",
+      "address": "0x00b31c8c",
+      "section": "il2cpp",
+      "access_kind": "STRX",
+      "field_offset": "0x328",
+      "instruction": "STR X19, [X8 + 0x328]",
+      "base_register_is_stack_pointer": false,
+      "raw_instruction_word": "0xf9019513",
+      "preceding_static_fields_loads": [
+        "0x00b31c54",
+        "0x00b31c88"
+      ],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00b2dcf4",
+        "0x00b2dd54",
+        "0x00b2e300",
+        "0x00b30b98",
+        "0x00b32648"
+      ]
+    },
+    {
+      "function_start": "0x00bcd9cc",
+      "address": "0x00bcdc90",
+      "section": "il2cpp",
+      "access_kind": "STRW",
+      "field_offset": "0xbc",
+      "instruction": "STR W31, [SP + 0xbc]",
+      "base_register_is_stack_pointer": true,
+      "raw_instruction_word": "0xb900bfff",
+      "preceding_static_fields_loads": [],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00bcdc58",
+        "0x00bcdc6c"
+      ]
+    },
+    {
+      "function_start": "0x00bcd9cc",
+      "address": "0x00bceecc",
+      "section": "il2cpp",
+      "access_kind": "STRW",
+      "field_offset": "0xbc",
+      "instruction": "STR W31, [SP + 0xbc]",
+      "base_register_is_stack_pointer": true,
+      "raw_instruction_word": "0xb900bfff",
+      "preceding_static_fields_loads": [],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00bcdc58",
+        "0x00bcdc6c"
+      ]
+    },
+    {
+      "function_start": "0x00bcd9cc",
+      "address": "0x00bceee4",
+      "section": "il2cpp",
+      "access_kind": "STRW",
+      "field_offset": "0xbc",
+      "instruction": "STR W9, [SP + 0xbc]",
+      "base_register_is_stack_pointer": true,
+      "raw_instruction_word": "0xb900bfe9",
+      "preceding_static_fields_loads": [],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00bcdc58",
+        "0x00bcdc6c"
+      ]
+    },
+    {
+      "function_start": "0x00bcd9cc",
+      "address": "0x00bcef54",
+      "section": "il2cpp",
+      "access_kind": "LDRW",
+      "field_offset": "0xbc",
+      "instruction": "LDR W9, [SP + 0xbc]",
+      "base_register_is_stack_pointer": true,
+      "raw_instruction_word": "0xb940bfe9",
+      "preceding_static_fields_loads": [],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00bcdc58",
+        "0x00bcdc6c"
+      ]
+    },
+    {
+      "function_start": "0x00bcd9cc",
+      "address": "0x00bcf768",
+      "section": "il2cpp",
+      "access_kind": "LDRW",
+      "field_offset": "0xbc",
+      "instruction": "LDR W9, [SP + 0xbc]",
+      "base_register_is_stack_pointer": true,
+      "raw_instruction_word": "0xb940bfe9",
+      "preceding_static_fields_loads": [],
+      "dns_typeinfo_pair_addresses_in_function": [
+        "0x00bcdc58",
+        "0x00bcdc6c"
+      ]
+    }
+  ],
+  "conclusion": {
+    "equiptime": {
+      "field_offset": "0x328",
+      "observed_dns_typeinfo_function_accesses": 1,
+      "direct_loads": 0,
+      "initializer_store": {
+        "function_start": "0x00b2d4bc",
+        "address": "0x00b31c8c",
+        "section": "il2cpp",
+        "access_kind": "STRX",
+        "field_offset": "0x328",
+        "instruction": "STR X19, [X8 + 0x328]",
+        "base_register_is_stack_pointer": false,
+        "raw_instruction_word": "0xf9019513",
+        "preceding_static_fields_loads": [
+          "0x00b31c54",
+          "0x00b31c88"
+        ],
+        "dns_typeinfo_pair_addresses_in_function": [
+          "0x00b2dcf4",
+          "0x00b2dd54",
+          "0x00b2e300",
+          "0x00b30b98",
+          "0x00b32648"
+        ]
+      },
+      "result": "No direct LDR X read of dns.equiptime was found in a function that references dns TypeInfo; the sole +0x328 operand in that set is the known .cctor initializer STR."
+    },
+    "infopn": {
+      "field_offset": "0xbc",
+      "observed_dns_typeinfo_function_accesses": 6,
+      "non_stack_direct_loads": 0,
+      "initializer_store": {
+        "function_start": "0x00b2d4bc",
+        "address": "0x00b2ea7c",
+        "section": "il2cpp",
+        "access_kind": "STRW",
+        "field_offset": "0xbc",
+        "instruction": "STR W9, [X8 + 0xbc]",
+        "base_register_is_stack_pointer": false,
+        "raw_instruction_word": "0xb900bd09",
+        "preceding_static_fields_loads": [
+          "0x00b2ea70"
+        ],
+        "dns_typeinfo_pair_addresses_in_function": [
+          "0x00b2dcf4",
+          "0x00b2dd54",
+          "0x00b2e300",
+          "0x00b30b98",
+          "0x00b32648"
+        ]
+      },
+      "stack_base_matches": [
+        {
+          "function_start": "0x00bcd9cc",
+          "address": "0x00bcdc90",
+          "section": "il2cpp",
+          "access_kind": "STRW",
+          "field_offset": "0xbc",
+          "instruction": "STR W31, [SP + 0xbc]",
+          "base_register_is_stack_pointer": true,
+          "raw_instruction_word": "0xb900bfff",
+          "preceding_static_fields_loads": [],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00bcdc58",
+            "0x00bcdc6c"
+          ]
+        },
+        {
+          "function_start": "0x00bcd9cc",
+          "address": "0x00bceecc",
+          "section": "il2cpp",
+          "access_kind": "STRW",
+          "field_offset": "0xbc",
+          "instruction": "STR W31, [SP + 0xbc]",
+          "base_register_is_stack_pointer": true,
+          "raw_instruction_word": "0xb900bfff",
+          "preceding_static_fields_loads": [],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00bcdc58",
+            "0x00bcdc6c"
+          ]
+        },
+        {
+          "function_start": "0x00bcd9cc",
+          "address": "0x00bceee4",
+          "section": "il2cpp",
+          "access_kind": "STRW",
+          "field_offset": "0xbc",
+          "instruction": "STR W9, [SP + 0xbc]",
+          "base_register_is_stack_pointer": true,
+          "raw_instruction_word": "0xb900bfe9",
+          "preceding_static_fields_loads": [],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00bcdc58",
+            "0x00bcdc6c"
+          ]
+        },
+        {
+          "function_start": "0x00bcd9cc",
+          "address": "0x00bcef54",
+          "section": "il2cpp",
+          "access_kind": "LDRW",
+          "field_offset": "0xbc",
+          "instruction": "LDR W9, [SP + 0xbc]",
+          "base_register_is_stack_pointer": true,
+          "raw_instruction_word": "0xb940bfe9",
+          "preceding_static_fields_loads": [],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00bcdc58",
+            "0x00bcdc6c"
+          ]
+        },
+        {
+          "function_start": "0x00bcd9cc",
+          "address": "0x00bcf768",
+          "section": "il2cpp",
+          "access_kind": "LDRW",
+          "field_offset": "0xbc",
+          "instruction": "LDR W9, [SP + 0xbc]",
+          "base_register_is_stack_pointer": true,
+          "raw_instruction_word": "0xb940bfe9",
+          "preceding_static_fields_loads": [],
+          "dns_typeinfo_pair_addresses_in_function": [
+            "0x00bcdc58",
+            "0x00bcdc6c"
+          ]
+        }
+      ],
+      "result": "No direct non-stack LDR W read of dns.infopn was found in a function that references dns TypeInfo; other +0xbc operands in that set are stack-relative ctoday locals."
+    }
+  },
+  "limitations": [
+    "This scan covers direct ARM64 unsigned-immediate LDR/STR accesses in the installed UnityFramework executable sections and functions that contain a verified dns TypeInfo reference.",
+    "The separate __TEXT,il2cpp +0x328 census is instruction-offset evidence only; loads that do not match the exact virtual-dispatch pattern are not proven dns.equiptime reads or other specific field accesses.",
+    "Computed or aliased field addresses, register-offset memory operands, reflection, runtime-generated access, and code in other images or assemblies are not excluded.",
+    "The scan does not prove either field is globally unused; no prototype behavior is inferred from the unresolved consumers."
+  ]
+}

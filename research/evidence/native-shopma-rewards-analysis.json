@@ -1,0 +1,209 @@
+{
+  "status": "PASS_HASH_PINNED_SHOPMA_REWARD_DISPLAY_AND_LEDGER_FLOW",
+  "date": "2026-10-26",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "architecture": "ARM64"
+  },
+  "source_sha256": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "shop_closure_isil": "b95926ea6a1229f3c063e8369925dff103fec882b204ae5e43902a1cf289a741",
+    "shopma_field_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "traditional_chinese_resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "field": {
+    "key": "shopma",
+    "type": "Int64[]",
+    "native_field_offset": "0x2E8",
+    "values": [
+      10000000,
+      1000,
+      1000,
+      1000,
+      1000,
+      500,
+      100,
+      30
+    ]
+  },
+  "reward_bundles": [
+    {
+      "group": "grass",
+      "name_key_prefix": "g",
+      "ledger_key_prefix": "grass",
+      "items": [
+        {
+          "index": 0,
+          "name": "月下草",
+          "ledger_key": "grass0",
+          "quantity": 10000000
+        },
+        {
+          "index": 1,
+          "name": "赤紅靈果",
+          "ledger_key": "grass1",
+          "quantity": 1000
+        },
+        {
+          "index": 2,
+          "name": "凝露花",
+          "ledger_key": "grass2",
+          "quantity": 1000
+        },
+        {
+          "index": 3,
+          "name": "混元根",
+          "ledger_key": "grass3",
+          "quantity": 1000
+        },
+        {
+          "index": 4,
+          "name": "無根玄葉",
+          "ledger_key": "grass4",
+          "quantity": 1000
+        },
+        {
+          "index": 5,
+          "name": "狐哭竹",
+          "ledger_key": "grass5",
+          "quantity": 500
+        },
+        {
+          "index": 6,
+          "name": "煙雲錦芝",
+          "ledger_key": "grass6",
+          "quantity": 100
+        },
+        {
+          "index": 7,
+          "name": "七寶靈枝",
+          "ledger_key": "grass7",
+          "quantity": 30
+        }
+      ]
+    },
+    {
+      "group": "rock",
+      "name_key_prefix": "r",
+      "ledger_key_prefix": "rock",
+      "items": [
+        {
+          "index": 0,
+          "name": "青玉",
+          "ledger_key": "rock0",
+          "quantity": 10000000
+        },
+        {
+          "index": 1,
+          "name": "銅晶",
+          "ledger_key": "rock1",
+          "quantity": 1000
+        },
+        {
+          "index": 2,
+          "name": "玄鐵",
+          "ledger_key": "rock2",
+          "quantity": 1000
+        },
+        {
+          "index": 3,
+          "name": "黑金",
+          "ledger_key": "rock3",
+          "quantity": 1000
+        },
+        {
+          "index": 4,
+          "name": "曜紅金木",
+          "ledger_key": "rock4",
+          "quantity": 1000
+        },
+        {
+          "index": 5,
+          "name": "凝靈軟石",
+          "ledger_key": "rock5",
+          "quantity": 500
+        },
+        {
+          "index": 6,
+          "name": "亂紋蒼玉",
+          "ledger_key": "rock6",
+          "quantity": 100
+        },
+        {
+          "index": 7,
+          "name": "九棱玄晶",
+          "ledger_key": "rock7",
+          "quantity": 30
+        }
+      ]
+    }
+  ],
+  "display_contract": {
+    "methods": [
+      "System.Void <showshop0>b__0()",
+      "System.Void <showshop0>b__1()"
+    ],
+    "unit_resource": "個",
+    "heading_resource": "包括",
+    "expiry_note_resource": "購買的物資僅能在這個輪回內使用，沒用完就進入下個輪回的話這些物資不會保留",
+    "raw_arm64_instruction_words": {
+      "0x00bf93dc": "0xf9417509",
+      "0x00bf9518": "0x8b090d08",
+      "0x00bf951c": "0x91008100",
+      "0x00bf97a4": "0xf9417509",
+      "0x00bf98e0": "0x8b090d08",
+      "0x00bf98e4": "0x91008100",
+      "0x00bdf2f8": "0xf9417508",
+      "0x00bdf378": "0x8b090d08",
+      "0x00bdf37c": "0xfd401100",
+      "0x00bdf380": "0x5e61d800",
+      "0x00bdf384": "0x1e602900",
+      "0x00bdf394": "0x97fd73a8",
+      "0x00bdf418": "0x9000949b",
+      "0x00bdf4bc": "0x8b090d08",
+      "0x00bdf4c0": "0xfd401100",
+      "0x00bdf4c4": "0x5e61d800",
+      "0x00bdf4c8": "0x1e602900",
+      "0x00bdf4d8": "0x97fd7357"
+    },
+    "description": "showshop0 b__0/b__1 render each indexed shopma amount with the corresponding localized gN/rN material name."
+  },
+  "credit_contract": {
+    "method": "root.buydrug0(System.String text)",
+    "grass_key_prefix": "grass",
+    "rock_key_prefix": "rock",
+    "operation": "loads the current mydicfloat balance, adds shopma[index], and writes the result back to the same resource ledger key",
+    "key_template": "{grass|rock}{index}",
+    "raw_arm64_instruction_words": {
+      "0x00bf93dc": "0xf9417509",
+      "0x00bf9518": "0x8b090d08",
+      "0x00bf951c": "0x91008100",
+      "0x00bf97a4": "0xf9417509",
+      "0x00bf98e0": "0x8b090d08",
+      "0x00bf98e4": "0x91008100",
+      "0x00bdf2f8": "0xf9417508",
+      "0x00bdf378": "0x8b090d08",
+      "0x00bdf37c": "0xfd401100",
+      "0x00bdf380": "0x5e61d800",
+      "0x00bdf384": "0x1e602900",
+      "0x00bdf394": "0x97fd73a8",
+      "0x00bdf418": "0x9000949b",
+      "0x00bdf4bc": "0x8b090d08",
+      "0x00bdf4c0": "0xfd401100",
+      "0x00bdf4c4": "0x5e61d800",
+      "0x00bdf4c8": "0x1e602900",
+      "0x00bdf4d8": "0x97fd7357"
+    }
+  },
+  "prototype_boundary": {
+    "implemented": "The local market page displays the exact grass/rock reward quantities, localized names, unit and reincarnation-expiry note.",
+    "not_implemented": "The native external payment product, receipt validation and remote success/failure protocol are not emulated; the local page does not grant these items."
+  },
+  "limitations": [
+    "Static ARM64 and Cpp2IL evidence establishes the reward-vector display and corresponding float-ledger addition, but not the external payment provider's product price, receipt validation or rejection behavior.",
+    "No controlled original-app purchase or transaction was performed."
+  ]
+}

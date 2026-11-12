@@ -1,0 +1,16 @@
+
+> sect-recreation-research@0.1.0 analyze:native-history-text
+> python3 scripts/analyze_native_history_token_resolution.py && python3 scripts/analyze_native_history_text_resources.py
+
+PASS: hash-pinned root.gethistoty1 forwards the original String[] to root.showtextwithbt without reordering
+PASS: hash-pinned root.showtextwithbt resolves info/name/book/legacy tokens and native missing-ID fallbacks
+PASS: REA Ghidra slice covers 7,216 bytes; report research/evidence/native-history-token-resolution-analysis.json
+PASS: 35 event-text resource candidates across 18 known event IDs; history.re direct suffix selection remains unverified
+PASS: native event 12 sect formatter binds localized text and constructs name{ID}/book{ID} tokens; root.showtextwithbt display lookups are hash-pinned separately
+PASS: primary history.re events 47/48/49 map related-death payloads to five ordered sect-history segments, StringLiteral handles, and localized resources
+PASS: primary history.re events 63/64 map guest-departure payloads to five/seven ordered segments, info/name tokens, StringLiteral handles, and localized resources
+PASS: history.re events 19/20 bind eventt190/eventt200 and reconstruct person.deadfly heir/no-heir segment arrays
+PASS: secondary history.re table maps event 74 to root.rejob role title, colorred/eventt740/color, and the verified death-cleanup payload
+PASS: secondary history.re table maps event 93 to the lifespan-pill writer payload, name{ID}, and eventt930 in native output order
+PASS: secondary history.re table maps event 97 to the tag-12 survival payload, name{ID}, and eventt970 in native output order
+PASS: secondary history.re table maps events 105/106 to the exile writer payloads, name{ID}, and eventt1050/eventt1060 in native output order

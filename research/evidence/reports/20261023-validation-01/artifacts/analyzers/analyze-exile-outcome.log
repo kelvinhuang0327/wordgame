@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:exile-outcome
+> python3 scripts/decode_native_exile_outcome.py
+
+{"output": "research/evidence/native-exile-outcome-analysis.json", "threshold": 0.5, "event_ids": [105, 106], "checked_instruction_words": 23, "checked_call_targets": 7, "event_106_enemy_key": "job1", "event_106_enemy_role": "掌門"}

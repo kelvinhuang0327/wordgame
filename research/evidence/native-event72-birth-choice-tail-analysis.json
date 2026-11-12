@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT72_SOURCE_BRANCH_AND_SHARED_CHILD_GUEST_TAIL",
+  "target": {
+    "application": "/Applications/建立門派.app",
+    "version": "1.368",
+    "build": "4"
+  },
+  "callback_input": {
+    "event_id": 72,
+    "roles": [
+      "sourceId",
+      "childId"
+    ],
+    "source_initial_onevent": "event71 expiry sets source.onevent=true and child.onevent=true"
+  },
+  "source_outcome": {
+    "gate": "Random.value < 0.2 enters guest path; >= 0.2 enters departure path",
+    "guest_path_order": [
+      "clear source.onevent",
+      "source.live=true",
+      "source.fami=7",
+      "source.guest=true",
+      "source.addtag(15)",
+      "root.guestevent(source)",
+      "root.addhistorya(event72 row)"
+    ],
+    "departure_path_order": [
+      "source.live=false",
+      "source.leave=true",
+      "source.onevent is not written by this path or its live/leave setters",
+      "root.addhistorya(event72 row)"
+    ]
+  },
+  "shared_child_tail": {
+    "child_id_source": "temp[2] at root.doevent + 0xBD8864",
+    "ordered_effects": [
+      "clear child.onevent",
+      "child.live=true",
+      "child.fami=7",
+      "child.guest=true",
+      "child.addtag(15)",
+      "root.guestevent(child)",
+      "root.addhistorya(event72 row)"
+    ],
+    "history_calls_per_completed_callback": 2,
+    "history_call_order": [
+      "after source outcome",
+      "after shared child guest transition"
+    ],
+    "random_order": "source guestevent draws occur only on the <0.2 path; child guestevent draws occur on both paths after the source history call"
+  },
+  "call_targets": {
+    "0xbd7a74": "0xb85b28",
+    "0xbd7a80": "0xb72b70",
+    "0xbd871c": "0xb3f0c0",
+    "0xbd8764": "0xb4027c",
+    "0xbd8770": "0xb72b70",
+    "0xbd88cc": "0xb3f0c0",
+    "0xbd8914": "0xb3f424",
+    "0xbd895c": "0xb402ac",
+    "0xbd89a4": "0xb3f434",
+    "0xbd89e0": "0xb85b28",
+    "0xbd89ec": "0xb72b70"
+  },
+  "raw_arm64_words": {
+    "0xbd78c8": "0x54007005",
+    "0xbd7918": "0x3904f11f",
+    "0xbd7a74": "0x97feb82d",
+    "0xbd7a80": "0x97fe6c3c",
+    "0xbd871c": "0x97fd9a69",
+    "0xbd8764": "0x97fd9ec6",
+    "0xbd8770": "0x97fe6900",
+    "0xbd8864": "0xb9402a88",
+    "0xbd8884": "0x3904f11f",
+    "0xbd88cc": "0x97fd99fd",
+    "0xbd8914": "0x97fd9ac4",
+    "0xbd895c": "0x97fd9e54",
+    "0xbd89a4": "0x97fd9aa4",
+    "0xbd89e0": "0x97feb452",
+    "0xbd89ec": "0x97fe6861"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160"
+  },
+  "limitations": [
+    "The callback and setter control flow is statically pinned; a controlled original-app callback replay was not performed.",
+    "root.guestevent event selection and Unity global RNG-state parity remain governed by separate evidence and are not runtime-verified here.",
+    "Any unrelated event-queue work outside the event-72 callback branch is outside this report scope."
+  ]
+}

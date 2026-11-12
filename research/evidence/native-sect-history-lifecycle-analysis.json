@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "status": "PASS_ROOT_SECT_HISTORY_FIELD_ACCESS_INVENTORY; PASS_SECT_RELATION_YEAR_SOURCE_AND_DERIVED_SESSION_HISTORY; PASS_PERSON_HISTORY_SAVE_PATH",
+  "target": {
+    "application": "建立门派",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "sect_history": {
+    "writer": "root.addhistorya(System.Int32[] list)",
+    "ui_list_fields": {
+      "historylist0": "private List<GameObject> historylist0; //Field offset: 0x178",
+      "historylist1": "private List<GameObject> historylist1; //Field offset: 0x180",
+      "hislist": "public List<Int32[]> hislist; //Field offset: 0x190"
+    },
+    "formatter_calls": [
+      "history.re(list)",
+      "root.gethistoty1(...)"
+    ],
+    "qsavegame_direct_reads_of_ui_lists": {
+      "178": [],
+      "180": [],
+      "190": []
+    },
+    "qsavegame_file_write_call_count": 15,
+    "root_instance_field_access_inventory": {
+      "scope": "All methods in the hash-pinned root ISIL dump, limited to direct X19-based accesses at the three declared field offsets.",
+      "fields": {
+        "historylist0": {
+          "offset": "0x178",
+          "accesses": [
+            {
+              "method": "System.Void varinit()",
+              "operation": "LDR",
+              "instruction": "0x00B4EF84 LDR X21, [X19 + 0x178]"
+            },
+            {
+              "method": "System.Void addhistorya(System.Int32[] list)",
+              "operation": "LDR",
+              "instruction": "0x00B73CC4 LDR X0, [X19 + 0x178]"
+            },
+            {
+              "method": "System.Void .ctor()",
+              "operation": "STR",
+              "instruction": "0x00BE15C0 STR X20, [X19 + 0x178]"
+            }
+          ]
+        },
+        "historylist1": {
+          "offset": "0x180",
+          "accesses": [
+            {
+              "method": "System.Void varinit()",
+              "operation": "LDR",
+              "instruction": "0x00B4EFE0 LDR X21, [X19 + 0x180]"
+            },
+            {
+              "method": "System.Void addhistorya(System.Int32[] list)",
+              "operation": "LDR",
+              "instruction": "0x00B73CD0 LDR X0, [X19 + 0x180]"
+            },
+            {
+              "method": "System.Void .ctor()",
+              "operation": "STR",
+              "instruction": "0x00BE15E4 STR X20, [X19 + 0x180]"
+            }
+          ]
+        },
+        "hislist": {
+          "offset": "0x190",
+          "accesses": [
+            {
+              "method": "System.Void sethisbts(UnityEngine.Transform t1, System.Collections.Generic.List`1<System.Int32[]> dd)",
+              "operation": "STR",
+              "instruction": "0x00B77A30 STR X21, [X19 + 0x190]"
+            },
+            {
+              "method": "System.Void show10history(System.Int32 type0)",
+              "operation": "LDR",
+              "instruction": "0x00B77B70 LDR X8, [X19 + 0x190]"
+            },
+            {
+              "method": "System.Void show10history(System.Int32 type0)",
+              "operation": "LDR",
+              "instruction": "0x00B77C00 LDR X0, [X19 + 0x190]"
+            },
+            {
+              "method": "System.Void show10history(System.Int32 type0)",
+              "operation": "LDR",
+              "instruction": "0x00B77C48 LDR X0, [X19 + 0x190]"
+            },
+            {
+              "method": "System.Void show10history(System.Int32 type0)",
+              "operation": "LDR",
+              "instruction": "0x00B77C64 LDR X0, [X19 + 0x190]"
+            },
+            {
+              "method": "System.Void .ctor()",
+              "operation": "STR",
+              "instruction": "0x00BE164C STR X20, [X19 + 0x190]"
+            }
+          ]
+        }
+      }
+    },
+    "conclusion": "Across the full hash-pinned root ISIL dump, the three history-list fields are directly accessed only by root.varinit/.ctor, root.addhistorya, root.sethisbts, and root.show10history. qsavegame contains no direct root-instance access to them, despite 15 file-write calls. This strengthens the inference that sect UI history is session-scoped, but does not exclude cross-type helpers, reflection, alternate stores, or reconstruction paths.",
+    "confidence": "inferred",
+    "related_death_event_year": {
+      "writer": "person.reladead -> root.addhistorya(System.Int32[])",
+      "formatter_call": "root.addhistorya synchronously calls history.re(list)",
+      "formatter_year_source": "root.ints['year'].ToString() at history.re call time",
+      "events_47_48_49_first_segments": {
+        "47": "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+        "48": "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+        "49": "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}"
+      },
+      "prototype_projection": "Capture the same current root year at the death-relationship event and use it for both personal and sect display records.",
+      "runtime_boundary": "The code path and field read are static-confirmed; controlled original-app event output remains unobserved."
+    }
+  },
+  "personal_history": {
+    "browser_path": "root.show10history -> root.addinfohistory -> root.gethistoty1",
+    "list_field": "root.hislist : List<Int32[]> at +0x190",
+    "save_binding": "person.addhistory -> dns.saveinfolog -> root.qsavegame -> persons_log.sa",
+    "status": "confirmed by hash-pinned shipped ARM64, metadata and parser evidence"
+  },
+  "prototype_projection": {
+    "sect_event_records": "Keep game.nativeHistoryEvents in memory during a session; newly written saves and exports contain an empty array. This matches the static session-scope inference; controlled original-app save/reload parity remains unverified. Legacy prototype saves with prior event arrays remain readable until rewritten.",
+    "sect_related_death_year": "Events 47/48/49 capture root.ints['year'] at event time, matching the synchronous history.re formatter read.",
+    "person_event_records": "Keep person.nativeHistoryEvents in save snapshots.",
+    "status": "source-backed approximation pending controlled original-app reload comparison"
+  },
+  "limitations": [
+    "No controlled original-app save/reload trace inspected the sect-history UI.",
+    "The full root ISIL inventory covers direct X19-based accesses in root methods; cross-type helpers, reflection, alternate stores, coroutine paths, or UI reconstruction remain possible.",
+    "The person.addhistory to persons_log.sa destination is confirmed; semantic mapping of every archived row and complete localized rendering remain partial.",
+    "Related-death event-year projection has no controlled original-app output comparison; the qsavegame check excludes direct reads only and does not prove all possible sect-history persistence paths."
+  ],
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "native_person_history_year_analysis": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+    "native_history_text_resources_analysis": "6dd51bf60ed962e5afd02ae3df7ea4929615f674e3f0c57a654f031f5ec0e9b6"
+  }
+}

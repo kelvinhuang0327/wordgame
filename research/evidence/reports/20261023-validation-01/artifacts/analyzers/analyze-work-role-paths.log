@@ -1,0 +1,6 @@
+
+> sect-recreation-research@0.1.0 analyze:work-role-paths
+> python3 scripts/decode_native_work_role_paths.py
+
+wrote research/evidence/native-work-role-paths.json
+Verified hash-pinned root.setjob role codes, the root.retarspeed lv-bounded loop, and covered append/hole lifecycle paths.

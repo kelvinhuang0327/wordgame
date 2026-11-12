@@ -1,0 +1,84 @@
+{
+  "status": "PASS_HASH_PINNED_FRESH_FOUNDER_PERSONAL_WORK_RATES",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "evidence_inputs": [
+    {
+      "path": "research/evidence/native-person-effect-vectors-analysis.json",
+      "sha256": "dd7c10bc48c683e6954790ad539a38f0d82b2c27f3f001ce9effb0a9f1ee5417"
+    },
+    {
+      "path": "research/evidence/native-person-constructor-defaults-analysis.json",
+      "sha256": "c506bb32bd30bf83831d846f7bee8a4fd5f9639e237d068d3930a7a2997dfda4"
+    },
+    {
+      "path": "research/evidence/native-startgame-static-consumers-analysis.json",
+      "sha256": "73bc2cba0848205244ad36c8196681e66bad8f47d9eee12c22efeeef0a6c8560"
+    }
+  ],
+  "projection_source": {
+    "path": "src/game.mjs",
+    "sha256": "3a76f98967daf5e0311d55589e17ab1ecea89822b7ef430a702539c46fdde9a4"
+  },
+  "basis": {
+    "authority": "Cpp2IL ARM64 static instruction and field-layout analysis, joined to root.startgame founder path",
+    "constructor_effect_vectors": "Three new Single[11] arrays; their zero contents follow managed-array zero initialization semantics.",
+    "root_effect_vector": "New root Single[11] array; zero contents are statically derived from managed-array initialization semantics.",
+    "runtime_observation": false
+  },
+  "clean_fresh_founder": {
+    "selected_initial_traits": [
+      8,
+      4,
+      19
+    ],
+    "effect_vectors": "three 11-element zero arrays",
+    "root_effect": "11-element zero array",
+    "root_effect_known": true,
+    "equipment_and_legacy": "none in the clean fresh-start prototype state",
+    "exploration_work_type_2_percent": 100,
+    "exploration_estimated": false,
+    "personal_work_rates": [
+      {
+        "work_type": 3,
+        "formula": "float32(100 + effect0[4] + effect1[4] + effect2[4] + (guest ? 0 : rootEffect[4]) + (tag3 ? 10 : 0))",
+        "fresh_founder_rate_percent": 100,
+        "selected_trait_bonus": 0,
+        "estimated": false
+      },
+      {
+        "work_type": 4,
+        "formula": "float32(100 + effect0[5] + effect1[5] + effect2[5] + (guest ? 0 : rootEffect[5]) + (tag3 ? 10 : 0))",
+        "fresh_founder_rate_percent": 100,
+        "selected_trait_bonus": 0,
+        "estimated": false
+      },
+      {
+        "work_type": 5,
+        "formula": "float32(100 + effect0[6] + effect1[6] + effect2[6] + (guest ? 0 : rootEffect[6]) + (tag8 ? 100 : 0))",
+        "fresh_founder_rate_percent": 200,
+        "selected_trait_bonus": 100,
+        "estimated": false
+      },
+      {
+        "work_type": 6,
+        "formula": "float32(100 + effect0[7] + effect1[7] + effect2[7] + (guest ? 0 : rootEffect[7]))",
+        "fresh_founder_rate_percent": 100,
+        "selected_trait_bonus": 0,
+        "estimated": false
+      }
+    ]
+  },
+  "scope_limits": [
+    "Applies only to a clean root.startgame founder before later gameplay, equipment, legacy, or root-effect changes.",
+    "Does not establish original-app runtime output or Unity UI pixel parity.",
+    "Does not resolve secret-realm team aggregation, settlement cadence, or rewards.",
+    "Seeded prototype disciples and imported persons with incomplete effect inputs remain estimated."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_EVENT54_PERSONAL_HISTORY_FORMATTER",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "infohistory_isil_sha256": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "resources_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "runtime_replay_performed": false
+  },
+  "dispatch": {
+    "event_id": 54,
+    "table_va": "0x1a9a3ba",
+    "table_entry_va": "0x1a9a422",
+    "halfword_offset": "0xc4a",
+    "branch_base": "0xaf1734",
+    "branch_target": "0xaf485c"
+  },
+  "formatter": {
+    "input_layout": [
+      "year",
+      54,
+      "guestFamilyCode",
+      "guestPersonId"
+    ],
+    "intermediate_array_length": 6,
+    "output_array_length": 3,
+    "intermediate_segments": [
+      "event0",
+      "year",
+      "event1",
+      "eventt540",
+      "fami{list[2]} (localized family name)",
+      "de"
+    ],
+    "ordered_output_segments": [
+      "event0 + year + event1 + eventt540 + fami{list[2]} + de",
+      "info{list[3]} (created guest person)",
+      "eventt541"
+    ],
+    "payload_layout": [
+      54,
+      "guestFamilyCode",
+      "guestPersonId"
+    ],
+    "resource_bindings": {
+      "event0": {
+        "encoded": 2684373801,
+        "index": 9620,
+        "text": "event0",
+        "slot_va": "0x1e6af30",
+        "resource_asset_entry_for_literal_key": "第",
+        "role": "localized-text",
+        "call_pc": "0xaf48e4",
+        "call_target": "0xcc027c"
+      },
+      "event1": {
+        "encoded": 2684373805,
+        "index": 9622,
+        "text": "event1",
+        "slot_va": "0x1e6af40",
+        "resource_asset_entry_for_literal_key": "年 ",
+        "role": "localized-text",
+        "call_pc": "0xaf4944",
+        "call_target": "0xcc027c"
+      },
+      "eventt540": {
+        "encoded": 2684374279,
+        "index": 9859,
+        "text": "eventt540",
+        "slot_va": "0x1e6b6a8",
+        "resource_asset_entry_for_literal_key": "在搶奪秘境機緣時和",
+        "role": "localized-text",
+        "call_pc": "0xaf497c",
+        "call_target": "0xcc027c"
+      },
+      "fami": {
+        "encoded": 2684374701,
+        "index": 10070,
+        "text": "fami",
+        "slot_va": "0x1e6bd40",
+        "resource_asset_entry_for_literal_key": "出身 ",
+        "role": "dynamic-reference-token-prefix",
+        "format_call_pc": "0xaf49c8",
+        "format_call_target": "0xdf466c",
+        "lookup_call_pc": "0xaf49e0",
+        "lookup_call_target": "0xcc027c",
+        "rendered_as": "fami{list[2]}"
+      },
+      "de": {
+        "encoded": 2684373145,
+        "index": 9292,
+        "text": "de",
+        "slot_va": "0x1e6a4f0",
+        "resource_asset_entry_for_literal_key": "的",
+        "role": "localized-text",
+        "call_pc": "0xaf4a18",
+        "call_target": "0xcc027c"
+      },
+      "info": {
+        "encoded": 2684375869,
+        "index": 10654,
+        "text": "info",
+        "slot_va": "0x1e6cf80",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf4a78",
+        "call_target": "0xdf466c",
+        "rendered_as": "info{list[3]}"
+      },
+      "eventt541": {
+        "encoded": 2684374281,
+        "index": 9860,
+        "text": "eventt541",
+        "slot_va": "0x1e6b6b0",
+        "resource_asset_entry_for_literal_key": "發生衝突，兩人結下了仇怨",
+        "role": "localized-text",
+        "call_pc": "0xaf9338",
+        "call_target": "0xcc027c"
+      }
+    },
+    "localized_family_values": {
+      "4": "妙音門",
+      "5": "萬劍山",
+      "6": "星機閣"
+    },
+    "instruction_word_pins": {
+      "outer_array_length_3": {
+        "va": "0xaf4868",
+        "word": "0x52800061"
+      },
+      "inner_array_length_6": {
+        "va": "0xaf4894",
+        "word": "0x528000c1"
+      },
+      "inner_index_0": {
+        "va": "0xaf48f4",
+        "word": "0xd2800001"
+      },
+      "inner_index_1": {
+        "va": "0xaf4918",
+        "word": "0x52800021"
+      },
+      "inner_index_2": {
+        "va": "0xaf4950",
+        "word": "0x52800041"
+      },
+      "inner_index_3": {
+        "va": "0xaf4988",
+        "word": "0x52800061"
+      },
+      "inner_index_4": {
+        "va": "0xaf49ec",
+        "word": "0x52800081"
+      },
+      "inner_index_5": {
+        "va": "0xaf4a24",
+        "word": "0x528000a1"
+      },
+      "joined_text_outer_index_0": {
+        "va": "0xaf4a44",
+        "word": "0xd2800001"
+      },
+      "info_token_outer_index_1": {
+        "va": "0xaf4a84",
+        "word": "0x52800021"
+      },
+      "suffix_outer_index_2": {
+        "va": "0xaf9344",
+        "word": "0x52800041"
+      }
+    }
+  },
+  "method": "ARM64 Mach-O dispatch and literal-slot decoding, cross-checked with hash-pinned Cpp2IL ISIL and localized resource extraction."
+}

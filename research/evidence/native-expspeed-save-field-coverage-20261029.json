@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "PASS_READ_ONLY_EXPSPEED_FIELD_COVERAGE",
+  "checked_at": "2026-10-29T08:27:00+08:00",
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source": {
+    "table": "livepersons_n_value",
+    "records": 2741,
+    "table_sha256": "adc0efea9bfb21bf35b997dc8b743cb05ba8f91f618a314adc033cd3d669e045",
+    "table_sha256_stable_during_read": true,
+    "all_sa_files_read": 90
+  },
+  "field": "_expspeed",
+  "aggregate": {
+    "present": 2741,
+    "missing": 0,
+    "numeric": 2741,
+    "finite": 2741,
+    "malformed": 0,
+    "nonfinite": 0
+  },
+  "method": {
+    "command": "read-only aggregate inspection via scripts/native_save_format.mjs decodeNativeSaveDirectory",
+    "writes_to_installed_save": false,
+    "uuid_or_person_values_emitted": false
+  },
+  "limitations": [
+    "This is one changing installed-save snapshot and does not establish how the original loader handles omitted or malformed _expspeed.",
+    "Field type and finite-value counts do not establish gameplay or save/reload equivalence."
+  ]
+}

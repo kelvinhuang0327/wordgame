@@ -1,0 +1,32 @@
+{
+  "source_root": "/Users/kelvin/VibeCoding-WorkSpace/wordgame",
+  "source_file_count": 458,
+  "source_baseline_digest": "07e65deb27482a69a71c4a27f2fc6e88345bc06125ea65cdc0faa34a655f1759",
+  "manifest": "source-manifest.sha256",
+  "excluded_roots": [
+    "node_modules/",
+    ".venv/",
+    ".research-cache/",
+    ".git/",
+    "research/evidence/",
+    "**/__pycache__/",
+    "*.pyc",
+    "*.pyo",
+    ".DS_Store"
+  ],
+  "extensions": {
+    ".css": 1,
+    ".html": 1,
+    ".json": 4,
+    ".lock": 1,
+    ".md": 2,
+    ".mjs": 44,
+    ".png": 335,
+    ".py": 63,
+    ".sh": 2,
+    ".svg": 1,
+    ".toml": 1,
+    ".txt": 1,
+    "[no extension]": 2
+  }
+}

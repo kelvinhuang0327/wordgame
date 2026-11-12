@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_RELATIONSHIP_PERSONAL_HISTORY_EVENT78_TRIGGER_SHARED_FAMILY7_EFFECTS_AND_EVENT80_HISTORY",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicstring.txt": "d684875b887ede57e4337da890ab48d4c1f6a8e1e54f3f8c291d3926abb2eb6a",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "events": {
+    "35": {
+      "event_id": 35,
+      "dispatch_table_entry_va": "0x1a9a3fc",
+      "dispatch_table_base_va": "0xaf1734",
+      "dispatch_table_kind": "primary-relative-table",
+      "dispatch_halfword": "0x642",
+      "branch_target_va": "0xaf303c",
+      "array_allocations": [
+        {
+          "length": 3,
+          "length_instruction_va": "0xaf3048",
+          "allocation_call_va": "0xaf304c"
+        },
+        {
+          "length": 6,
+          "length_instruction_va": "0xaf3058",
+          "allocation_call_va": "0xaf305c"
+        }
+      ],
+      "resource_and_token_sites": [
+        {
+          "key": "event0",
+          "text": "第",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "metadata_string_literal_index": 9620,
+          "key_load_instruction_va": "0xaf3094",
+          "helper_call_site_va": "0xaf30a8",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "event1",
+          "text": "年 ",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "metadata_string_literal_index": 9622,
+          "key_load_instruction_va": "0xaf30fc",
+          "helper_call_site_va": "0xaf3108",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "eventt340",
+          "text": "在遊歷時和",
+          "global_string_literal_slot_va": "0x1e6b5a8",
+          "metadata_string_literal_index": 9827,
+          "key_load_instruction_va": "0xaf3134",
+          "helper_call_site_va": "0xaf3140",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "fami",
+          "text": "出身 ",
+          "global_string_literal_slot_va": "0x1e6bd40",
+          "metadata_string_literal_index": 10070,
+          "key_load_instruction_va": "0xaf31bc",
+          "helper_call_site_va": "0xaf31c4",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "de",
+          "text": "的",
+          "global_string_literal_slot_va": "0x1e6a4f0",
+          "metadata_string_literal_index": 9292,
+          "key_load_instruction_va": "0xaf3208",
+          "helper_call_site_va": "0xaf3214",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "ieventt350",
+          "text": "互通心意，結為了道侶，胸中欣悅，突破機率增加10%",
+          "global_string_literal_slot_va": "0x1e6cdb8",
+          "metadata_string_literal_index": 10597,
+          "key_load_instruction_va": "0xaf32a0",
+          "helper_call_site_va": "0xaf32ac",
+          "helper_target_va": "0xcc027c"
+        }
+      ],
+      "complete_output_order_known": true,
+      "input_shape": [
+        "root.ints['year']",
+        35,
+        "partner person ID"
+      ],
+      "intermediate_array": {
+        "length": 6,
+        "ordered_components": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "eventt340",
+          "root.helps.re['fami' + person[list[2]].fami.ToString()]",
+          "de"
+        ],
+        "composition_call_va": "0xaf3230",
+        "composition_target_va": "0xe00eb4",
+        "family_lookup": {
+          "partner_person_id_read_va": "0xaf3174",
+          "person_fami_field_offset": "0x94",
+          "person_fami_to_string_va": "0xaf31ac",
+          "fami_marker_key_va": "0xaf31bc",
+          "dynamic_key_concat_va": "0xaf31c4",
+          "dynamic_key_concat_target_va": "0xdf466c",
+          "dictionary_lookup_va": "0xaf31dc",
+          "dictionary_lookup_target_va": "0xcc027c",
+          "validated_family_resource_keys": [
+            "fami0",
+            "fami1",
+            "fami2",
+            "fami3",
+            "fami4",
+            "fami5",
+            "fami6",
+            "fami7",
+            "fami10",
+            "fami12",
+            "fami16",
+            "fami17"
+          ]
+        }
+      },
+      "returned_array": {
+        "length": 3,
+        "ordered_components": [
+          "String.Concat(intermediate_array[0..5])",
+          "name + list[2].ToString()",
+          "ieventt350"
+        ],
+        "renderer": "root.gethistoty1 forwards String[] order; name{ID} resolves through the native person table"
+      },
+      "assembly_sites": {
+        "returned_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xaf3240",
+            "store_call_va": "0xaf3244"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xaf3280",
+            "store_call_va": "0xaf3284"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xaf32b8",
+            "store_call_va": "0xaf32bc"
+          }
+        ],
+        "payload_reads": [
+          {
+            "index": 0,
+            "instruction_va": "0xaf30c8",
+            "role": "stored event year"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xaf3174",
+            "role": "partner person ID for fami lookup"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xaf3254",
+            "role": "partner person ID for name token"
+          }
+        ]
+      },
+      "basis": "hash-pinned ARM64 dispatch, dynamic fami field-to-key conversion and dictionary lookup, localized family resource keys, String.Concat(String[]) call, output stores, and writer payload"
+    },
+    "37": {
+      "event_id": 37,
+      "dispatch_table_entry_va": "0x1a9a400",
+      "dispatch_table_base_va": "0xaf1734",
+      "dispatch_table_kind": "primary-relative-table",
+      "dispatch_halfword": "0x5bb",
+      "branch_target_va": "0xaf2e20",
+      "array_allocations": [
+        {
+          "length": 3,
+          "length_instruction_va": "0xaf2e2c",
+          "allocation_call_va": "0xaf2e30"
+        },
+        {
+          "length": 5,
+          "length_instruction_va": "0xaf2e3c",
+          "allocation_call_va": "0xaf2e40"
+        }
+      ],
+      "resource_and_token_sites": [
+        {
+          "key": "event0",
+          "text": "第",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "metadata_string_literal_index": 9620,
+          "key_load_instruction_va": "0xaf2e78",
+          "helper_call_site_va": "0xaf2e8c",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "event1",
+          "text": "年 ",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "metadata_string_literal_index": 9622,
+          "key_load_instruction_va": "0xaf2ee0",
+          "helper_call_site_va": "0xaf2eec",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "ieventt370",
+          "text": "歲時在遊歷中結識了",
+          "global_string_literal_slot_va": "0x1e6cdc0",
+          "metadata_string_literal_index": 10598,
+          "key_load_instruction_va": "0xaf2f40",
+          "helper_call_site_va": "0xaf2f4c",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "name",
+          "text": "姓名 ",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "metadata_string_literal_index": 11325,
+          "key_load_instruction_va": "0xaf2fa4",
+          "helper_call_site_va": "0xaf2fac",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "ieventt371",
+          "text": "，與之互生情愫，結為了道侶，並以客卿身份搬入了",
+          "global_string_literal_slot_va": "0x1e6cdc8",
+          "metadata_string_literal_index": 10599,
+          "key_load_instruction_va": "0xaf2fd8",
+          "helper_call_site_va": "0xaf2fe4",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "homename",
+          "text": null,
+          "global_string_literal_slot_va": "0x1e6c9b8",
+          "metadata_string_literal_index": 10469,
+          "key_load_instruction_va": "0xaf300c",
+          "helper_call_site_va": "0xaf3014",
+          "helper_target_va": "0xb3cf6c"
+        }
+      ],
+      "complete_output_order_known": true,
+      "input_shape": [
+        "root.ints['year']",
+        37,
+        "person age",
+        "partner person ID"
+      ],
+      "intermediate_array": {
+        "length": 5,
+        "ordered_components": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "list[2].ToString()",
+          "ieventt370"
+        ],
+        "composition_call_va": "0xaf2f68",
+        "composition_target_va": "0xe00eb4"
+      },
+      "returned_array": {
+        "length": 3,
+        "ordered_components": [
+          "String.Concat(intermediate_array[0..4])",
+          "name + list[3].ToString()",
+          "ieventt371 + root.help['homename']"
+        ],
+        "renderer": "root.gethistoty1 forwards String[] order; name{ID} resolves through the native person table"
+      },
+      "assembly_sites": {
+        "intermediate_string_array_concat": {
+          "call_site_va": "0xaf2f68",
+          "target_va": "0xe00eb4"
+        },
+        "returned_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xaf2f78",
+            "store_call_va": "0xaf2f7c"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xaf2fb8",
+            "store_call_va": "0xaf2fbc"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xaf3030",
+            "store_call_va": "0xaf3034"
+          }
+        ],
+        "payload_reads": [
+          {
+            "index": 0,
+            "instruction_va": "0xaf2eac",
+            "role": "stored event year"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xaf2f0c",
+            "role": "person age at the event"
+          },
+          {
+            "index": 3,
+            "instruction_va": "0xaf2f8c",
+            "role": "partner person ID"
+          }
+        ]
+      },
+      "basis": "hash-pinned ARM64 dispatch and branch instructions, metadata StringLiteral handles, resource TextAsset, person.addhistory and root.doevent writes"
+    },
+    "78": {
+      "event_id": 78,
+      "dispatch_table_entry_va": "0x1a9a452",
+      "dispatch_table_base_va": "0xaf89e4",
+      "dispatch_table_kind": "secondary-relative-table",
+      "dispatch_halfword": "0x0",
+      "branch_target_va": "0xaf89e4",
+      "array_allocations": [
+        {
+          "length": 3,
+          "length_instruction_va": "0xaf89f0",
+          "allocation_call_va": "0xaf89f4"
+        },
+        {
+          "length": 6,
+          "length_instruction_va": "0xaf8a1c",
+          "allocation_call_va": "0xaf8a20"
+        }
+      ],
+      "resource_and_token_sites": [
+        {
+          "key": "event0",
+          "text": "第",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "metadata_string_literal_index": 9620,
+          "key_load_instruction_va": "0xaf8a58",
+          "helper_call_site_va": "0xaf8a6c",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "event1",
+          "text": "年 ",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "metadata_string_literal_index": 9622,
+          "key_load_instruction_va": "0xaf8ac0",
+          "helper_call_site_va": "0xaf8acc",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "eventt780",
+          "text": "和",
+          "global_string_literal_slot_va": "0x1e6b878",
+          "metadata_string_literal_index": 9917,
+          "key_load_instruction_va": "0xaf8af8",
+          "helper_call_site_va": "0xaf8b04",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "fami",
+          "text": "出身 ",
+          "global_string_literal_slot_va": "0x1e6bd40",
+          "metadata_string_literal_index": 10070,
+          "key_load_instruction_va": "0xaf8b48",
+          "helper_call_site_va": "0xaf8b50",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "de",
+          "text": "的",
+          "global_string_literal_slot_va": "0x1e6a4f0",
+          "metadata_string_literal_index": 9292,
+          "key_load_instruction_va": "0xaf8b94",
+          "helper_call_site_va": "0xaf8ba0",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "name",
+          "text": "姓名 ",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "metadata_string_literal_index": 11325,
+          "key_load_instruction_va": "0xaf8bf8",
+          "helper_call_site_va": "0xaf8c00",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "ieventt782",
+          "text": "日久生情，結為了道侶，突破機率增加10%",
+          "global_string_literal_slot_va": "0x1e6ce08",
+          "metadata_string_literal_index": 10607,
+          "key_load_instruction_va": "0xb00ed8",
+          "helper_call_site_va": "0xb00eec",
+          "helper_target_va": "0xcc027c"
+        }
+      ],
+      "complete_output_order_known": true,
+      "input_shape": [
+        "root.ints['year']",
+        78,
+        "partner fami code",
+        "partner person ID"
+      ],
+      "intermediate_array": {
+        "length": 6,
+        "ordered_components": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "eventt780",
+          "root.helps.re['fami' + list[2].ToString()]",
+          "de"
+        ],
+        "composition_call_va": "0xaf8bbc",
+        "composition_target_va": "0xe00eb4",
+        "family_code_input_index": 2,
+        "family_lookup_call_va": "0xaf8b68",
+        "family_key_prefix": "fami"
+      },
+      "returned_array": {
+        "length": 3,
+        "ordered_components": [
+          "String.Concat(intermediate_array[0..5])",
+          "name + list[3].ToString()",
+          "ieventt782"
+        ],
+        "renderer": "root.gethistoty1 forwards String[] order; name{ID} resolves through the native person table"
+      },
+      "assembly_sites": {
+        "returned_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xaf8bcc",
+            "store_call_va": "0xaf8bd0"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xaf8c0c",
+            "store_call_va": "0xaf8c10"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xb00ef8",
+            "store_call_va": "0xb00efc"
+          }
+        ],
+        "payload_reads": [
+          {
+            "index": 0,
+            "instruction_va": "0xaf8a8c",
+            "role": "stored event year"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xaf8a0c",
+            "role": "partner fami code"
+          },
+          {
+            "index": 3,
+            "instruction_va": "0xaf8be0",
+            "role": "partner person ID"
+          }
+        ]
+      },
+      "basis": "hash-pinned ARM64 dispatch, resource StringLiteral handles, family/name payload reads, dynamic key/token construction, String.Concat(String[]), suffix lookup, and three output stores"
+    },
+    "79": {
+      "event_id": 79,
+      "dispatch_table_entry_va": "0x1a9a454",
+      "dispatch_table_base_va": "0xaf89e4",
+      "dispatch_table_kind": "secondary-relative-table",
+      "dispatch_halfword": "0x103b",
+      "branch_target_va": "0xafcad0",
+      "array_allocations": [
+        {
+          "length": 3,
+          "length_instruction_va": "0xafcadc",
+          "allocation_call_va": "0xafcae0"
+        },
+        {
+          "length": 6,
+          "length_instruction_va": "0xafcb08",
+          "allocation_call_va": "0xafcb0c"
+        }
+      ],
+      "resource_and_token_sites": [
+        {
+          "key": "event0",
+          "text": "第",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "metadata_string_literal_index": 9620,
+          "key_load_instruction_va": "0xafcb44",
+          "helper_call_site_va": "0xafcb58",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "event1",
+          "text": "年 ",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "metadata_string_literal_index": 9622,
+          "key_load_instruction_va": "0xafcbac",
+          "helper_call_site_va": "0xafcbb8",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "eventt780",
+          "text": "和",
+          "global_string_literal_slot_va": "0x1e6b878",
+          "metadata_string_literal_index": 9917,
+          "key_load_instruction_va": "0xafcbe4",
+          "helper_call_site_va": "0xafcbf0",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "fami",
+          "text": "出身 ",
+          "global_string_literal_slot_va": "0x1e6bd40",
+          "metadata_string_literal_index": 10070,
+          "key_load_instruction_va": "0xafcc34",
+          "helper_call_site_va": "0xafcc3c",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "de",
+          "text": "的",
+          "global_string_literal_slot_va": "0x1e6a4f0",
+          "metadata_string_literal_index": 9292,
+          "key_load_instruction_va": "0xafcc80",
+          "helper_call_site_va": "0xafcc8c",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "name",
+          "text": "姓名 ",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "metadata_string_literal_index": 11325,
+          "key_load_instruction_va": "0xafcce4",
+          "helper_call_site_va": "0xafccec",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "ieventt790",
+          "text": "日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%",
+          "global_string_literal_slot_va": "0x1e6ce10",
+          "metadata_string_literal_index": 10608,
+          "key_load_instruction_va": "0xb01058",
+          "helper_call_site_va": "0xb0106c",
+          "helper_target_va": "0xcc027c"
+        }
+      ],
+      "complete_output_order_known": true,
+      "input_shape": [
+        "root.ints['year']",
+        79,
+        "partner fami code",
+        "partner person ID"
+      ],
+      "intermediate_array": {
+        "length": 6,
+        "ordered_components": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "eventt780",
+          "root.helps.re['fami' + list[2].ToString()]",
+          "de"
+        ],
+        "composition_call_va": "0xafcca8",
+        "composition_target_va": "0xe00eb4",
+        "family_code_input_index": 2,
+        "family_lookup_call_va": "0xafcc54",
+        "family_key_prefix": "fami"
+      },
+      "returned_array": {
+        "length": 3,
+        "ordered_components": [
+          "String.Concat(intermediate_array[0..5])",
+          "name + list[3].ToString()",
+          "ieventt790"
+        ],
+        "renderer": "root.gethistoty1 forwards String[] order; name{ID} resolves through the native person table"
+      },
+      "assembly_sites": {
+        "returned_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xafccb8",
+            "store_call_va": "0xafccbc"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xafccf8",
+            "store_call_va": "0xafccfc"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xb01078",
+            "store_call_va": "0xb0107c"
+          }
+        ],
+        "payload_reads": [
+          {
+            "index": 0,
+            "instruction_va": "0xafcb78",
+            "role": "stored event year"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xafcaf8",
+            "role": "partner fami code"
+          },
+          {
+            "index": 3,
+            "instruction_va": "0xafcccc",
+            "role": "partner person ID"
+          }
+        ]
+      },
+      "basis": "hash-pinned ARM64 dispatch, resource StringLiteral handles, family/name payload reads, dynamic key/token construction, String.Concat(String[]), suffix lookup, and three output stores"
+    },
+    "80": {
+      "event_id": 80,
+      "dispatch_table_entry_va": "0x1a9a456",
+      "dispatch_table_base_va": "0xaf89e4",
+      "dispatch_table_kind": "secondary-relative-table",
+      "dispatch_halfword": "0xd71",
+      "branch_target_va": "0xafbfa8",
+      "array_allocations": [
+        {
+          "length": 3,
+          "length_instruction_va": "0xafbfb4",
+          "allocation_call_va": "0xafbfb8"
+        },
+        {
+          "length": 5,
+          "length_instruction_va": "0xafbfc4",
+          "allocation_call_va": "0xafbfc8"
+        }
+      ],
+      "resource_and_token_sites": [
+        {
+          "key": "event0",
+          "text": "第",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "metadata_string_literal_index": 9620,
+          "key_load_instruction_va": "0xafc000",
+          "helper_call_site_va": "0xafc014",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "event1",
+          "text": "年 ",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "metadata_string_literal_index": 9622,
+          "key_load_instruction_va": "0xafc068",
+          "helper_call_site_va": "0xafc074",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "ieventt800",
+          "text": "歲與",
+          "global_string_literal_slot_va": "0x1e6ce18",
+          "metadata_string_literal_index": 10609,
+          "key_load_instruction_va": "0xafc0c8",
+          "helper_call_site_va": "0xafc0d4",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "name",
+          "text": "姓名 ",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "metadata_string_literal_index": 11325,
+          "key_load_instruction_va": "0xafc12c",
+          "helper_call_site_va": "0xafc134",
+          "helper_target_va": "0xdf466c"
+        },
+        {
+          "key": "ieventt801",
+          "text": "結為了道侣，並以客卿身份搬入了",
+          "global_string_literal_slot_va": "0x1e6ce20",
+          "metadata_string_literal_index": 10610,
+          "key_load_instruction_va": "0xafc160",
+          "helper_call_site_va": "0xafc16c",
+          "helper_target_va": "0xcc027c"
+        },
+        {
+          "key": "homename",
+          "text": null,
+          "global_string_literal_slot_va": "0x1e6c9b8",
+          "metadata_string_literal_index": 10469,
+          "key_load_instruction_va": "0xafc194",
+          "helper_call_site_va": "0xafc19c",
+          "helper_target_va": "0xb3cf6c"
+        }
+      ],
+      "complete_output_order_known": true,
+      "input_shape": [
+        "root.ints['year']",
+        80,
+        "recipient person age",
+        "partner person ID"
+      ],
+      "writer_evidence": {
+        "dispatch_case": 78,
+        "method": "root.doevent(System.Int32[] temp)",
+        "case_entry_va": "0x00BD6F00",
+        "payload_array_length": 4,
+        "recipient_person_id_input": "temp[3] (resolved before allocation; object retained in X21)",
+        "payload_before_person_addhistory": [
+          "year-prefixed by person.addhistory",
+          80,
+          "recipient person age",
+          "temp[1] partner person ID"
+        ],
+        "payload_field_stores": [
+          {
+            "payload_index": 1,
+            "value": 80,
+            "instruction_va": "0x00BD72F4"
+          },
+          {
+            "payload_index": 2,
+            "value": "recipient person field +0x6C",
+            "instruction_va": "0x00BD7344"
+          },
+          {
+            "payload_index": 3,
+            "value": "temp[1]",
+            "instruction_va": "0x00BD7360"
+          }
+        ],
+        "person_addhistory_call_va": "0x00BD7374",
+        "person_addhistory_target_va": "0x00B452A4",
+        "basis": "hash-pinned root.doevent Cpp2IL listing and ARM64 words; person.addhistory year-prefix behavior is pinned by native-person-history-year-analysis.json"
+      },
+      "intermediate_array": {
+        "length": 5,
+        "ordered_components": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "list[2].ToString()",
+          "ieventt800"
+        ],
+        "composition_call_va": "0xafc0f0",
+        "composition_target_va": "0xe00eb4"
+      },
+      "returned_array": {
+        "length": 3,
+        "ordered_components": [
+          "String.Concat(intermediate_array[0..4])",
+          "name + list[3].ToString()",
+          "ieventt801 + root.helps.re['homename']"
+        ],
+        "renderer": "root.gethistoty1 forwards String[] order; name{ID} resolves through the native person table"
+      },
+      "assembly_sites": {
+        "intermediate_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xafc024",
+            "store_call_va": "0xafc028"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xafc048",
+            "store_call_va": "0xafc04c"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xafc080",
+            "store_call_va": "0xafc084"
+          },
+          {
+            "index": 3,
+            "index_instruction_va": "0xafc0a8",
+            "store_call_va": "0xafc0ac"
+          },
+          {
+            "index": 4,
+            "index_instruction_va": "0xafc0e0",
+            "store_call_va": "0xafc0e4"
+          }
+        ],
+        "returned_array_stores": [
+          {
+            "index": 0,
+            "index_instruction_va": "0xafc100",
+            "store_call_va": "0xafc104"
+          },
+          {
+            "index": 1,
+            "index_instruction_va": "0xafc140",
+            "store_call_va": "0xafc144"
+          },
+          {
+            "index": 2,
+            "index_instruction_va": "0xafc1b8",
+            "store_call_va": "0xafc1bc"
+          }
+        ],
+        "payload_reads": [
+          {
+            "index": 0,
+            "instruction_va": "0xafc034",
+            "role": "stored event year"
+          },
+          {
+            "index": 2,
+            "instruction_va": "0xafc094",
+            "role": "person age at the event"
+          },
+          {
+            "index": 3,
+            "instruction_va": "0xafc114",
+            "role": "partner person ID"
+          }
+        ],
+        "name_token_concat_call_va": "0xafc134",
+        "sect_name_lookup": {
+          "call_site_va": "0xafc19c",
+          "call_target_va": "0xb3cf6c",
+          "method": "mydicstring.get_Item(System.String)",
+          "receiver_field": "root.helps (root instance field +0xB8)",
+          "key": "homename"
+        },
+        "sect_name_concat_call_va": "0xafc1ac"
+      },
+      "basis": "hash-pinned secondary dispatch entry, ARM64 array stores and helper targets, StringLiteral handles, resource TextAsset, event-78 root.doevent writer, and person.addhistory year mutation"
+    }
+  },
+  "event78_trigger": {
+    "entry_va": "0x00B18404",
+    "partner_projection": {
+      "native_primary_field": "person.partner",
+      "native_primary_offset": "0xA4",
+      "prototype_field": "partnerId",
+      "unpartnered_sentinel": -1,
+      "separate_native_field": "person._partner0",
+      "separate_native_offset": "0x164",
+      "separate_prototype_field": "partner0",
+      "partner0_is_an_event78_eligibility_gate": false,
+      "field_layout_source_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    "first_gate": {
+      "person_partner_offset": "0xA4",
+      "random_threshold": {
+        "adrp_instruction_va": "0xb0dddc",
+        "load_instruction_va": "0xb0dde0",
+        "resolved_page_va": "0x1a9a000",
+        "constant_va": "0x1a9a520",
+        "raw_bytes": "dfbc9a785634323f",
+        "float64": 0.0002777777777777778
+      },
+      "comparison": "Random.value < 1/3600 enters the neighboring tag-7 side scan; equality or greater skips it.",
+      "side_scan": "When source.friends is nonempty and enemy0 == -1, branch 0x00B18440 enters the ordered scan at 0x00B18A30. The first family-7 friend branches at 0x00B18AB8 into the same event-122/123 effects at 0x00B18C34; no match resumes the ordinary event-78 gate at 0x00B18444."
+    },
+    "family_7_neighbor_effects": {
+      "shared_entry_va": "0x00B18C34",
+      "family_match_branch_va": "0x00B18AB8",
+      "random_value_call_va": "0x00B18C38",
+      "threshold_float32_bits": "0x3F666666",
+      "threshold_float32": 0.8999999761581421,
+      "branch_va": "0x00B18C50",
+      "below_threshold": {
+        "event_id": 122,
+        "feel_delta": -5,
+        "personal_history_call_va": "0x00B18CDC",
+        "sect_history_call_va": "0x00B18D6C",
+        "return_va": "0x00B18D70",
+        "return_target_va": "0x00B0D37C"
+      },
+      "at_or_above_threshold": {
+        "event_id": 123,
+        "feel_delta": 30,
+        "personal_history_call_va": "0x00B18E78",
+        "sect_history_call_va": "0x00B18F08",
+        "defriends_call_va": "0x00B18F30",
+        "return_va": "0x00B18F34",
+        "return_target_va": "0x00B0D37C"
+      },
+      "source_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "proposal_gate": {
+      "tag_field_offset": "0xC0",
+      "tag_13_threshold": {
+        "adrp_instruction_va": "0xb138c4",
+        "load_instruction_va": "0xb138c8",
+        "resolved_page_va": "0x1a3c000",
+        "constant_va": "0x1a3c9c8",
+        "raw_bytes": "9a9999999999b93f",
+        "float64": 0.1
+      },
+      "otherwise_threshold": {
+        "adrp_instruction_va": "0xb0dddc",
+        "load_instruction_va": "0xb0dde0",
+        "resolved_page_va": "0x1a9a000",
+        "constant_va": "0x1a9a520",
+        "raw_bytes": "dfbc9a785634323f",
+        "float64": 0.0002777777777777778
+      },
+      "comparison": "Random.value < (tag13 ? 0.1 : 1/3600); the event roll occurs before the tag-14, friends-count, and level checks.",
+      "other_source_requirements": [
+        "partner == -1",
+        "no tag 14",
+        "friends.Count >= 1",
+        "_level_l >= 2"
+      ]
+    },
+    "candidate_scan": {
+      "order": "source.friends order",
+      "partner_field_offset": "0xA4",
+      "separate_partner0_is_not_the_candidate_gate": true,
+      "requires_source_refriends_contains_candidate_id": true,
+      "candidate_requirements": [
+        "candidate exists",
+        "partner == -1",
+        "age >= 15",
+        "no tag 14",
+        "fami != 7"
+      ],
+      "direct_master_pair": "If source.master == candidate.id or candidate.master == source.id, require a further Random.value < float32(0.9); otherwise the candidate passes this relationship gate without another random draw."
+    },
+    "event_write": {
+      "family_code": "candidate.guest ? -1 : candidate.fami",
+      "sets_onevent_offsets": [
+        "candidate +0x13C",
+        "source +0x13C"
+      ],
+      "event_queue_call_va": "0x00B21698",
+      "payload_correspondence": [
+        78,
+        "source.id",
+        "familyCode",
+        "candidate.id"
+      ]
+    },
+    "person_adday_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "raw_instruction_words": {
+      "0xb18404": "0xB940A668",
+      "0xb18420": "0x54000125",
+      "0xb18440": "0x54002F80",
+      "0xb18ab0": "0xB9409508",
+      "0xb18ab4": "0x71001D1F",
+      "0xb18ab8": "0x54000BE0",
+      "0xb18c34": "0xD2800000",
+      "0xb18c38": "0x942F3704",
+      "0xb18c40": "0x528CCCC9",
+      "0xb18c44": "0x72A7ECC9",
+      "0xb18c4c": "0x1E212000",
+      "0xb18c50": "0x54000D05",
+      "0xb18c54": "0x51001501",
+      "0xb18c60": "0x94009D8D",
+      "0xb18cdc": "0x9400B172",
+      "0xb18d6c": "0x94016781",
+      "0xb18d70": "0x17FFD183",
+      "0xb18df0": "0x11007901",
+      "0xb18dfc": "0x94009D26",
+      "0xb18e78": "0x9400B10B",
+      "0xb18f08": "0x9401671A",
+      "0xb18f30": "0x94009D8F",
+      "0xb18f34": "0x17FFD112",
+      "0xb18478": "0x1E602020",
+      "0xb1847c": "0x5400028D",
+      "0xb184a8": "0x37000120",
+      "0xb184c8": "0x5400624A",
+      "0xb19178": "0x9407A5DD",
+      "0xb1928c": "0xB940A6A8",
+      "0xb19298": "0xB9406EA8",
+      "0xb192c0": "0xB94096A8",
+      "0xb192f4": "0xB9409A68",
+      "0xb1933c": "0xB9409908",
+      "0xb19354": "0x528CCCC8",
+      "0xb19358": "0x72A7ECC8",
+      "0xb19364": "0x54040EE5",
+      "0xb215dc": "0x3904F109",
+      "0xb215e0": "0x3904F269"
+    }
+  },
+  "limitations": [
+    "This static report proves events 35/37/78/79/80 output segment order, event 80's event-78 accepted-path writer payload, and the person.adday event-78 trigger/candidate gates; it does not establish exact on-screen line wrapping or persons_log/person.history binding.",
+    "The event-78 family-7 neighbor scan now maps to the shared event-122/123 feel, history, defriends, and early-return code block. Exact global Unity Random state, original countdown/timeout choice, and controlled original-app output parity remain unresolved."
+  ]
+}

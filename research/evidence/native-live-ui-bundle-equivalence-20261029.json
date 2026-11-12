@@ -1,0 +1,60 @@
+{
+  "status": "PASS_IDENTICAL_NESTED_APP_BUNDLE_47_FILES; PASS_READ_ONLY_SAME_BUILD_UI_OBSERVATION; PARTIAL_SCREEN_COVERAGE",
+  "checked_at": "2026-10-29T16:32:14+08:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "installed_inner_app": "/Applications/建立门派.app/Wrapper/ProductName.app"
+  },
+  "observed_process": {
+    "pid": 66977,
+    "executable": "/var/folders/tm/ft7d03r14b35h16hbjkjppbs_jv8xm/X/2CE18E96-4C48-52E4-8C8A-F523D9E2E99C/d/Wrapper/ProductName.app/ProductName",
+    "window_title": "建立门派",
+    "method": "cua_repl native-app screenshot and accessibility snapshot"
+  },
+  "bundle_equivalence": {
+    "observed_inner_app": "/var/folders/tm/ft7d03r14b35h16hbjkjppbs_jv8xm/X/2CE18E96-4C48-52E4-8C8A-F523D9E2E99C/d/Wrapper/ProductName.app",
+    "identical": true,
+    "file_count": 47,
+    "total_bytes": 97637697,
+    "manifest_sha256": "7a33d2d97ef4f518a28b43da41c4197a27e72fc0fdeab49956d471e94e76e856",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "verification": "SHA-256 manifest over sorted relative paths, sizes and file hashes matched; recursive diff reported no differences."
+  },
+  "rea_binding": {
+    "active_target": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "direct_observation_result": "Rejected because the running process executable ProductName differs from the active UnityFramework target. No retry was made.",
+    "interpretation": "The CUA-observed process is a copy of the same complete inner app bundle; this establishes same-build UI evidence, but not an observation bound to the installed process path."
+  },
+  "observed_state": {
+    "scope": "One existing high-progress game state; no controls were pressed.",
+    "scene": "Three-column game shell with left sect status/resources, center action and combat-party controls, and right sect event feed.",
+    "visible_controls": [
+      "編隊",
+      "自動編隊",
+      "治療全隊",
+      "出發"
+    ],
+    "selected_target": "真魔之城",
+    "forecast": "普普通通",
+    "modal": "Two disciples propose becoming partners; Yes and No controls were visible, with a remaining countdown of 10 seconds.",
+    "year_shown_in_event_feed": 9713,
+    "screenshot_dimensions": [
+      2240,
+      1744
+    ]
+  },
+  "prototype_alignment": {
+    "desktop_column_ratios": "Existing CSS specifies approximately 22.5% / 53.5% / 24%, matching the captured three-column composition.",
+    "relationship_modal_width": "Existing CSS specifies 39.1vw, matching the captured centered modal proportions.",
+    "conclusion": "This observation confirms one same-build composition and one pending relationship prompt. It did not reveal a supported UI discrepancy to change."
+  },
+  "limitations": [
+    "The screenshot was viewed in the CUA result and was not persisted as a workspace PNG.",
+    "Unity canvas text was visually readable; macOS accessibility exposed only the native window chrome.",
+    "The displayed 10-second value is a remaining-time sample, not the configured initial countdown.",
+    "The application may continue its own countdown while open; no UI action was issued.",
+    "No battle result, scene transition, save/reload, or callback outcome was observed."
+  ]
+}

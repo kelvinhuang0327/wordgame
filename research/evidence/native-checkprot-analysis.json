@@ -1,0 +1,821 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned UnityFramework ARM64 instructions and IL2CPP v31 metadata/type inventory, plus Cpp2IL root/person/dns field listings",
+  "native_key": {
+    "method": "root.checkprot(System.Single taratk, System.Int32 type, System.Int32 tar)",
+    "root_ints_field": "root.ints at +0xA8",
+    "literal": {
+      "storage_address": "0x1e6a560",
+      "encoded_usage": "0xa00048b5",
+      "usage_kind": "StringLiteral",
+      "literal_index": 9306,
+      "literal_length_bytes": 3,
+      "value": "def"
+    },
+    "shared_consumers": {
+      "root.showcrect1": {
+        "storage_address": "0x1e6a560",
+        "encoded_usage": "0xa00048b5",
+        "usage_kind": "StringLiteral",
+        "literal_index": 9306,
+        "literal_length_bytes": 3,
+        "value": "def"
+      },
+      "root.flashdef": {
+        "storage_address": "0x1e6a560",
+        "encoded_usage": "0xa00048b5",
+        "usage_kind": "StringLiteral",
+        "literal_index": 9306,
+        "literal_length_bytes": 3,
+        "value": "def"
+      },
+      "root.showcrect10": {
+        "storage_address": "0x1e6a560",
+        "encoded_usage": "0xa00048b5",
+        "usage_kind": "StringLiteral",
+        "literal_index": 9306,
+        "literal_length_bytes": 3,
+        "value": "def"
+      },
+      "root.repairprot_callback": {
+        "storage_address": "0x1e6a560",
+        "encoded_usage": "0xa00048b5",
+        "usage_kind": "StringLiteral",
+        "literal_index": 9306,
+        "literal_length_bytes": 3,
+        "value": "def"
+      }
+    },
+    "interpretation": "The check, formation display, display refresh, and repair callback all use the same root.ints[\"def\"] entry. Repair measures missing defense as native capacity minus this value, tying the key to the guard-formation defense pool."
+  },
+  "checkprot_behavior": {
+    "random_scale": "Unity integer Random.Range(80, 120) / 100f, multiplied by the incoming scalar",
+    "protected": "When scaled attack <= root.ints[\"def\"], truncate the scaled attack toward zero and subtract it from the stored defense.",
+    "breach": "When scaled attack > root.ints[\"def\"], read the current defense, write zero to root.ints[\"def\"], then continue into additional breach effects.",
+    "breach_reset_raw_sites": [
+      "0x00BD4F50",
+      "0x00BD4F54",
+      "0x00BD4F58",
+      "0x00BD4F5C"
+    ]
+  },
+  "type1_breach_injuries": {
+    "entry": "After common defense reset, checkprot branches by type. type=1 enters the roster injury path; type=0 takes a separate resource-loss path.",
+    "scale_key": {
+      "field": "root.floats at +0xC8",
+      "storage_address": "0x1e68e40",
+      "encoded_usage": "0xa00042ed",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8566,
+      "literal_length_bytes": 3,
+      "value": "atk"
+    },
+    "formula": "scaledAttack = incomingAttack * Random.Range(80,120) / 100f; excess = scaledAttack - currentDefense; damageFraction = min(1, excess / root.floats[\"atk\"]); remainingFraction = 1 - damageFraction; injuredPerson._atk = truncate(injuredPerson._atk * remainingFraction).",
+    "candidate_collection": {
+      "usage_global": "0x1e3acb0",
+      "encoded_usage": "0x20008b6d",
+      "usage_kind": "TypeInfo",
+      "metadata_usage_index": 17846,
+      "type_pointer": "0x1ea3bc8",
+      "il2cpp_type": 18,
+      "class_metadata_index": 4126,
+      "class_name": "dns",
+      "address_expression": {
+        "adrp_instruction": "0x00BD4FA0",
+        "add_instruction": "0x00BD4FA4",
+        "resolved_raw_global": "0x1e3acb0",
+        "note": "Use the raw ARM64 ADRP+ADD calculation; the ISIL textual ADRP operand at this site is normalized to a different address."
+      },
+      "static_field_offset": "0x30",
+      "field": "dns.persons",
+      "field_type": "Dictionary<Int32, person>",
+      "enumerated_generic_arguments": [
+        "System.Int32",
+        "person"
+      ],
+      "method_refs": {
+        "0x1e3fa30": {
+          "usage_global": "0x1e3fa30",
+          "encoded_usage": "0xc00057ed",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 11254,
+          "method_definition_index": 10101,
+          "method_token": "0x6002776",
+          "declaring_type": "System.Collections.Generic.Dictionary`2",
+          "method_name": "GetEnumerator",
+          "generic_class_inst_index": 448,
+          "generic_method_inst_index": -1
+        },
+        "0x1e414d8": {
+          "usage_global": "0x1e414d8",
+          "encoded_usage": "0xc0005e97",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 12107,
+          "method_definition_index": 10131,
+          "method_token": "0x6002794",
+          "declaring_type": "Enumerator",
+          "method_name": "MoveNext",
+          "generic_class_inst_index": 448,
+          "generic_method_inst_index": -1
+        },
+        "0x1e414e0": {
+          "usage_global": "0x1e414e0",
+          "encoded_usage": "0xc0005e99",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 12108,
+          "method_definition_index": 10132,
+          "method_token": "0x6002795",
+          "declaring_type": "Enumerator",
+          "method_name": "get_Current",
+          "generic_class_inst_index": 448,
+          "generic_method_inst_index": -1
+        },
+        "0x1e41fa8": {
+          "usage_global": "0x1e41fa8",
+          "encoded_usage": "0xc0006147",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 12451,
+          "method_definition_index": 10216,
+          "method_token": "0x60027e9",
+          "declaring_type": "System.Collections.Generic.KeyValuePair`2",
+          "method_name": "get_Key",
+          "generic_class_inst_index": 448,
+          "generic_method_inst_index": -1
+        },
+        "0x1e41fb0": {
+          "usage_global": "0x1e41fb0",
+          "encoded_usage": "0xc0006149",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 12452,
+          "method_definition_index": 10217,
+          "method_token": "0x60027ea",
+          "declaring_type": "System.Collections.Generic.KeyValuePair`2",
+          "method_name": "get_Value",
+          "generic_class_inst_index": 448,
+          "generic_method_inst_index": -1
+        }
+      },
+      "confidence": "directly resolved from the raw TypeInfo metadata handle, v31 type pointer table, Cpp2IL field layout, and IL2CPP MethodSpec entries",
+      "source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs"
+    },
+    "recipient_path": "The type-1 branch enumerates dns.persons as Dictionary<int, person>. Its three _memcpy calls materialize the enumerator Current KeyValuePair, then its Value (person) and Key (person ID); the key is passed to root.checklive. No dojob1/tag/flag membership filter is present in this path. Injury applies to each checklive-eligible value whose _job is -1 or 1.",
+    "roster_data_flow": {
+      "collection": "dns.persons: Dictionary<System.Int32, person>, static field +0x30",
+      "enumerator": {
+        "call_site": "0x00BD5490",
+        "method_spec_index": 11254,
+        "meaning": "GetEnumerator"
+      },
+      "iteration": {
+        "loop_head": "0x00BD54DC",
+        "call_site": "0x00BD54E4",
+        "method_spec_index": 12107,
+        "meaning": "MoveNext"
+      },
+      "current_pair": {
+        "accessor_call_site": "0x00BD5550",
+        "method_spec_index": 12108,
+        "memcpy_return_site": "0x00BD5560",
+        "value": "KeyValuePair<System.Int32, person>"
+      },
+      "person_value": {
+        "accessor_call_site": "0x00BD55D0",
+        "method_spec_index": 12452,
+        "memcpy_return_site": "0x00BD55E0",
+        "value": "person"
+      },
+      "person_id_key": {
+        "accessor_call_site": "0x00BD5648",
+        "method_spec_index": 12451,
+        "memcpy_return_site": "0x00BD5658",
+        "checklive_call_site": "0x00BD5660",
+        "value": "System.Int32 dictionary key"
+      },
+      "injury_gate": {
+        "method": "person._job",
+        "field_offset": "0x90",
+        "accepted_values": [
+          -1,
+          1
+        ]
+      },
+      "attack_field": {
+        "method": "person._atk",
+        "field_offset": "0xEC"
+      },
+      "evidence": "Hash-pinned Cpp2IL MethodSpecs and raw ARM64 call sites, corroborated by research/evidence/native-checkprot-ghidra-slice-evidence.json; static evidence, not original-app runtime observation."
+    },
+    "recipient_eligibility": {
+      "method": "root.checklive(System.Int32 p0n)",
+      "address": "0x00B727B0",
+      "call_site": "0x00BD5660",
+      "behavior": "Rejects the -1 sentinel, missing person IDs, pets, non-live persons, persons marked leave, persons with onevent set, and guests. If person.fly is true, calls person.set_live(false) before evaluating the remaining checks.",
+      "field_offsets": {
+        "person.fly": "0x68",
+        "person.ispet": "0x78",
+        "person._live": "0x60",
+        "person._leave": "0x136",
+        "person.onevent": "0x13C",
+        "person._guest": "0x158"
+      },
+      "prototype_mapping": "nativeCheckLive and isFightTeamEligible mirror the onevent exclusion; onevent defaults false and remains optional when loading older saves.",
+      "evidence_file": "research/evidence/native-combat-eligibility-analysis.json"
+    },
+    "zero_attack": "When the updated attack reaches zero, the method writes zero, sets live=false, builds root/person history records with event ID 2, and calls person.dead(-1).",
+    "attack_scale_state": {
+      "field": "root.floats['atk']",
+      "missing_key": "mydicfloat.get_Item returns 0 when the backing dictionary exists but lacks the key",
+      "null_snapshot": "prototype preserves this as unknown; it never treats an unimported dictionary as empty"
+    },
+    "prototype_status": "The exact dns.persons key/value recipient path, checklive gates, and _job {-1, 1} gate are mirrored. When a nativeFloats snapshot is available, injury and zero-attack event-2 history are applied; a missing atk key uses the native zero default. When the snapshot is absent, injury remains explicitly unknown and no guessed mutation is applied. Other person.dead(-1) side effects remain partial.",
+    "disassembly_file": "research/evidence/native-checkprot-type1-disassembly.txt"
+  },
+  "root_addday_type0_schedule": {
+    "method": "root.addday()",
+    "method_va": "0x00BD0954",
+    "counter": {
+      "key": "time",
+      "increment": "time = time + 1 before the schedule check",
+      "literal": {
+        "storage_address": "0x1e70d58",
+        "encoded_usage": "0xa00062b3",
+        "usage_kind": "StringLiteral",
+        "literal_index": 12633,
+        "literal_length_bytes": 4,
+        "value": "time"
+      },
+      "instruction_addresses": [
+        "0x00BD0A84",
+        "0x00BD0A8C",
+        "0x00BD0A98"
+      ]
+    },
+    "annual_gate": {
+      "formula": "incremented time == floor(incremented time / 36) * 36",
+      "equivalent": "incremented time % 36 == 0",
+      "xuns_per_year": 36,
+      "instruction_addresses": [
+        "0x00BD0AC8",
+        "0x00BD0AD8",
+        "0x00BD0AE0",
+        "0x00BD0AE4",
+        "0x00BD0AE8",
+        "0x00BD0AEC",
+        "0x00BD0AF0"
+      ],
+      "branch_target_when_not_scheduled": "0xbd0bc8",
+      "branch_condition": "B.NE"
+    },
+    "random_gate": {
+      "source": "UnityEngine.Random.value",
+      "threshold_float32_bits": "0x3991a2b4",
+      "threshold_float32": 0.00027777778450399637,
+      "condition": "sample < threshold",
+      "skip_target_when_sample_is_greater_or_equal": "0xbd1008",
+      "instruction_addresses": [
+        "0x00BD0BCC",
+        "0x00BD0BD0",
+        "0x00BD0BD4",
+        "0x00BD0BDC",
+        "0x00BD0BE0"
+      ]
+    },
+    "target_flags": {
+      "dictionary": "root.flags",
+      "root_field_offset": "0xC0",
+      "dictionary_type": "mydicbool",
+      "fresh_initialization": "root.varinit calls mydicbool..ctor and stores it at root+0xC0; the constructor creates an empty backing dictionary",
+      "missing_key_value": false,
+      "key_prefix": "fighttar",
+      "literal": {
+        "storage_address": "0x1e6be38",
+        "encoded_usage": "0xa0004eeb",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10101,
+        "literal_length_bytes": 8,
+        "value": "fighttar"
+      },
+      "lookup_call_site": "0x00BD0C94",
+      "miss_default_evidence": [
+        "mydicbool.get_Item 0x00B3B960 branches to 0x00B3B9A0",
+        "0x00B3B9A0 returns false"
+      ]
+    },
+    "target_selection": {
+      "array": "dns.fightatk",
+      "static_field_offset": "0x1E0",
+      "candidate_rule": "Collect indices whose root.flags['fighttar' + index] is true, for indices below fightatk.Length; skip when the list is empty.",
+      "selection": "truncate(UnityEngine.Random.Range(0f, candidateCount - 0.01f))",
+      "instruction_addresses": [
+        "0x00BD0C58",
+        "0x00BD0C64",
+        "0x00BD0C94",
+        "0x00BD0D2C",
+        "0x00BD0D34",
+        "0x00BD0D54",
+        "0x00BD0D58"
+      ],
+      "empty_list_branch_target": "0xbd1008"
+    },
+    "checkprot_call": {
+      "incoming_attack": "dns.fightatk[selectedIndex] * 0.25f",
+      "type_argument": 0,
+      "target_argument": "selectedIndex",
+      "instruction_addresses": [
+        "0x00BD0FD0",
+        "0x00BD0FD8",
+        "0x00BD0FE8",
+        "0x00BD0FF0",
+        "0x00BD0FF4",
+        "0x00BD0FFC",
+        "0x00BD1000",
+        "0x00BD1004"
+      ]
+    },
+    "prototype_mapping": "advanceNativeType0CheckprotEvent is called after the prototype increments its xun counter. It skips RNG draws unless the current counter is a multiple of 36, then mirrors the strict float32 1/3600 gate, enabled-target scan/selection, fightatk scaling and type-0 checkprot call.",
+    "limitations": [
+      "The prototype has not imported the original app's native time value from native saves.",
+      "Unity's global random stream and the original app's visual-to-fighttar toggle interaction have not been compared in a controlled runtime session."
+    ]
+  },
+  "type0_resource_losses": {
+    "resource_keys": {
+      "grass": {
+        "pattern": "grass{0..7}",
+        "prefix_literal": {
+          "storage_address": "0x1e6c510",
+          "encoded_usage": "0xa00050a1",
+          "usage_kind": "StringLiteral",
+          "literal_index": 10320,
+          "literal_length_bytes": 5,
+          "value": "grass"
+        },
+        "suffixes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "history_ids": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "rock": {
+        "pattern": "rock{0..7}",
+        "prefix_literal": {
+          "storage_address": "0x1e6f600",
+          "encoded_usage": "0xa0005cdd",
+          "usage_kind": "StringLiteral",
+          "literal_index": 11886,
+          "literal_length_bytes": 4,
+          "value": "rock"
+        },
+        "suffixes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "history_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "positive_filter": "Only root.floats entries with value > 0 are added to the candidate list.",
+    "attempts": "When the positive-resource candidate list is non-empty, make three random candidate-index attempts; an ID already selected during this checkprot call consumes the attempt without rerolling.",
+    "random_index": "UnityEngine.Random.Range(0f, candidateCount - 0.01f), truncated to an integer candidate index.",
+    "atk_resource_loss": "root.floats['atk'] is also reduced by max(1, truncate(currentAtk * damageFraction)).",
+    "amount_formula": "For each unique selected resource key, loss = max(1, truncate(currentValue * damageFraction)); the key is updated to currentValue - loss.",
+    "shared_fraction": "damageFraction = min(1, (scaledAttack - currentDefense) / root.floats['atk'])",
+    "prototype_status": "advanceNativeType0CheckprotEvent mirrors the verified root.addday 36-xun schedule, strict float32 1/3600 gate, fighttar candidate filter, float selection and fightatk × 0.25 caller scale. applyNativeType0CheckprotBreachLoss updates root.floats['atk'] and selected positive grass0–7/rock0–7 keys when the snapshot is known, and mirrors grassN to native item ID 2+N and rockN to ID 10+N in the prototype inventory. Native save import fills item IDs 1–17 from verified reward-ledger keys; an absent people float keeps the integer-backed protectedPeople fallback without fabricating item ID 1. Unity RNG parity remains open.",
+    "disassembly_file": "research/evidence/native-checkprot-type0-disassembly.txt"
+  },
+  "prototype_update": {
+    "modeled": "guardFormation.defense is now the exact state corresponding to native root.ints[\"def\"]. Protected hits subtract the truncated scaled attack; breaches clear defense to zero before capture fallout. The type-0 caller is scheduled only at the 36-xun year boundary, then applies the strict 1/3600 gate and fighttar/fightatk selection. Breach fallout updates raw native float keys and the mapped prototype item inventory when the snapshot is known.",
+    "unresolved": [
+      "Exact person.dead(-1) side effects beyond the mirrored live=false, attack zero, and event-2 histories; exact native history timestamps and surrounding runtime ordering also remain unverified.",
+      "Original-app visible inventory rendering for grass0–7/rock0–7, native time import, UnityEngine.Random global-state parity, and controlled original-app runtime comparison remain unverified.",
+      "UnityEngine.Random global-state parity and original-app runtime comparison."
+    ]
+  },
+  "instruction_words": {
+    "0xbd0a70": "0x90009515",
+    "0xbd0a74": "0x913562b5",
+    "0xbd0a84": "0x97fd6a41",
+    "0xbd0a8c": "0x91000402",
+    "0xbd0a98": "0x97fdafa3",
+    "0xbd0ac8": "0xd291c728",
+    "0xbd0acc": "0xf2a71c68",
+    "0xbd0ad0": "0xf2dc71c8",
+    "0xbd0ad4": "0xf2e1c708",
+    "0xbd0ad8": "0x9b487c08",
+    "0xbd0adc": "0xd37ffd09",
+    "0xbd0ae0": "0xb480528",
+    "0xbd0ae4": "0xb080d08",
+    "0xbd0ae8": "0x531e7508",
+    "0xbd0aec": "0xeb28c29f",
+    "0xbd0af0": "0x540006c1",
+    "0xbd0bcc": "0x942c571f",
+    "0xbd0bd0": "0x52945688",
+    "0xbd0bd4": "0x72a73228",
+    "0xbd0bdc": "0x1e212000",
+    "0xbd0be0": "0x54002145",
+    "0xbd0c14": "0xf00094d7",
+    "0xbd0c18": "0x9138e2f7",
+    "0xbd0c64": "0xf9406275",
+    "0xbd0c94": "0x97fdab1a",
+    "0xbd0d28": "0xb4001c34",
+    "0xbd0d2c": "0xb9401a88",
+    "0xbd0d30": "0x7100011f",
+    "0xbd0d34": "0x540016ad",
+    "0xbd0d3c": "0x529ae148",
+    "0xbd0d40": "0x72b78468",
+    "0xbd0d44": "0x1e270101",
+    "0xbd0d48": "0x1e212801",
+    "0xbd0d54": "0x942c5674",
+    "0xbd0d58": "0x1e380008",
+    "0xbd0fd0": "0xf940f108",
+    "0xbd0fd8": "0xb9401909",
+    "0xbd0fe8": "0xbd402100",
+    "0xbd0ff0": "0x1e2a1001",
+    "0xbd0ff4": "0x1e210800",
+    "0xbd0ffc": "0x52800001",
+    "0xbd1000": "0xaa1403e2",
+    "0xbd1004": "0x94000f3d",
+    "0xb4f590": "0x97ffb274",
+    "0xb4f598": "0xf80c0c14",
+    "0xb3b960": "0x34000200",
+    "0xb3b9a0": "0x52800008",
+    "0xbd4e18": "0xd00094a0",
+    "0xbd4e1c": "0x91158000",
+    "0xb106b4": "0x52800021",
+    "0xb106b8": "0x52800002",
+    "0xb106c0": "0x9403118e",
+    "0xbd4e8c": "0x97fd593f",
+    "0xbd4e98": "0x1e2a2120",
+    "0xbd4e9c": "0x540004ac",
+    "0xbd4eb8": "0x1e380128",
+    "0xbd4ee0": "0x97fd9e91",
+    "0xbd4f40": "0x97fd5912",
+    "0xbd4f54": "0xd2800002",
+    "0xbd4f58": "0xd2800003",
+    "0xbd4f5c": "0x97fd9e72",
+    "0xbd4f6c": "0x1e203928",
+    "0xbd4f70": "0x900094a8",
+    "0xbd4f74": "0x91390108",
+    "0xbd4f80": "0x97fd9c83",
+    "0xbd4f88": "0x1e601820",
+    "0xbd4f98": "0x1e20cc2b",
+    "0xbd4f9c": "0x34000154",
+    "0xbd4fa0": "0xd0009334",
+    "0xbd4fa4": "0x9132c294",
+    "0xbd4fa8": "0xf9400280",
+    "0xbd4fac": "0xb940e008",
+    "0xbd4fb4": "0xf9405c08",
+    "0xbd4fb8": "0xf9401900",
+    "0xbd4fbc": "0xb5002620",
+    "0xbd5154": "0xf00094b7",
+    "0xbd5158": "0x911442f7",
+    "0xbd5170": "0xd00094d9",
+    "0xbd5174": "0x91180339",
+    "0xbd5078": "0x1e780008",
+    "0xbd5080": "0x1a9fc508",
+    "0xbd51c4": "0x1e602008",
+    "0xbd51c8": "0x5400012d",
+    "0xbd5188": "0x71001d1f",
+    "0xbd51d4": "0x11000908",
+    "0xbd5230": "0x11002908",
+    "0xbd5270": "0x52800079",
+    "0xbd5328": "0x942c44ff",
+    "0xbd5364": "0x9404b562",
+    "0xbd5368": "0x3707fd20",
+    "0xbd529c": "0x1e6c0800",
+    "0xbd52a0": "0x9e780008",
+    "0xbd52b8": "0x7100051f",
+    "0xbd52bc": "0x1a9fc509",
+    "0xbd52e4": "0x1e613800",
+    "0xbd53c0": "0x7100251f",
+    "0xbd53c4": "0x540000ed",
+    "0xbd53c8": "0x9404b159",
+    "0xbd53e0": "0x9404b153",
+    "0xbd53ec": "0xf00094b6",
+    "0xbd53f0": "0x911442d6",
+    "0xbd5480": "0xd0009348",
+    "0xbd5484": "0x9128c108",
+    "0xbd5490": "0x9403b0a5",
+    "0xbd54b0": "0x90009377",
+    "0xbd54b4": "0x911362f7",
+    "0xbd54bc": "0x90009378",
+    "0xbd54c0": "0x91138318",
+    "0xbd54c8": "0x9000937a",
+    "0xbd54cc": "0x913ec35a",
+    "0xbd54d0": "0x9000937b",
+    "0xbd54d4": "0x913ea37b",
+    "0xbd54e4": "0x94040433",
+    "0xb728a4": "0x97ff3207",
+    "0xb728bc": "0x3944da68",
+    "0xb728c0": "0x370000c8",
+    "0xb728c4": "0x3944f268",
+    "0xb728c8": "0x37000088",
+    "0xb728cc": "0x39456268",
+    "0xb728d0": "0x7100051f",
+    "0xb728d4": "0x540000c1",
+    "0xbd5660": "0x97fe7454",
+    "0xbd5670": "0x3100051f",
+    "0xbd5678": "0x7100051f",
+    "0xbd5688": "0x1e200900",
+    "0xbd568c": "0x1e380008",
+    "0xbd56a4": "0x97fdaae4",
+    "0xbd56c0": "0x97fdaadd",
+    "0xbd56d8": "0x97fda67a",
+    "0xbd5700": "0x52800048",
+    "0xbd5798": "0x97fe74f6",
+    "0xbd57d4": "0x97fdbeb4",
+    "0xbd57e4": "0x97fdbf28",
+    "0xbec80c": "0xd00093f5",
+    "0xbec810": "0x911582b5"
+  },
+  "call_targets": {
+    "root.checkprot_get_item": "0xb2b388",
+    "root.checkprot_protected_set_item": "0xb3c924",
+    "root.checkprot_breach_get_item": "0xb2b388",
+    "root.checkprot_breach_set_item": "0xb3c924",
+    "root.checkprot_get_atk_scale": "0xb3c18c",
+    "root.addday_type0_checkprot": "0xbd4cf8",
+    "person.addday_type1_checkprot": "0xbd4cf8",
+    "root.checkprot_type0_get_atk_resource": "0xb3c18c",
+    "root.checkprot_type0_record_atk_loss": "0xb29f14",
+    "root.checkprot_type0_set_atk_resource": "0xb3c234",
+    "root.checkprot_type0_get_resource": "0xb3c18c",
+    "root.checkprot_type0_set_resource": "0xb3c234",
+    "root.checkprot_type0_random_resource_index": "0x16e6724",
+    "root.checkprot_type0_candidate_get_item": "0xd0192c",
+    "root.checkprot_type0_event_list_contains": "0xd028ec",
+    "root.checkprot_type0_record_resource_loss": "0xb29f14",
+    "root.checkprot_type0_record_resource_id": "0xb29f14",
+    "root.checkprot_type0_get_selected_resource": "0xb3c18c",
+    "root.checkprot_type1_get_enumerator": "0xcc1724",
+    "root.checkprot_type1_move_next": "0xcd65b0",
+    "root.checkprot_type1_get_current": "0xa54930",
+    "root.checkprot_type1_copy_current_pair": "0x197f928",
+    "root.checkprot_type1_get_value": "0xa54930",
+    "root.checkprot_type1_copy_person_value": "0x197f928",
+    "root.checkprot_type1_get_key": "0xa54930",
+    "root.checkprot_type1_copy_person_key": "0x197f928",
+    "root.checkprot_type1_checklive": "0xb727b0",
+    "root.checkprot_type1_set_atk": "0xb40234",
+    "root.checkprot_type1_zero_atk": "0xb40234",
+    "root.checkprot_type1_set_live": "0xb3f0c0",
+    "root.checkprot_type1_root_history": "0xb72b70",
+    "root.checkprot_type1_person_history": "0xb452a4",
+    "root.checkprot_type1_dead": "0xb45484",
+    "root.checkprot_type1_copy_death_history_payload": "0x197f928"
+  },
+  "type1_buffer_copies": {
+    "stub_address": "0x197f928",
+    "resolved_symbol": "_memcpy",
+    "resolution": "Mach-O __stubs section, LC_DYSYMTAB indirect-symbol table, and LC_SYMTAB string table",
+    "calls": {
+      "root.checkprot_type1_copy_current_pair": "0xbd5560",
+      "root.checkprot_type1_copy_person_value": "0xbd55e0",
+      "root.checkprot_type1_copy_person_key": "0xbd5658",
+      "root.checkprot_type1_copy_death_history_payload": "0xbd5778"
+    },
+    "return_value_copy_sites": [
+      {
+        "accessor": "Dictionary.Enumerator.get_Current",
+        "site": "0xbd5560",
+        "materialized": "KeyValuePair<System.Int32, person>"
+      },
+      {
+        "accessor": "KeyValuePair.get_Value",
+        "site": "0xbd55e0",
+        "materialized": "person"
+      },
+      {
+        "accessor": "KeyValuePair.get_Key",
+        "site": "0xbd5658",
+        "materialized": "System.Int32 dictionary key"
+      }
+    ],
+    "interpretation": "The three stack copies are IL2CPP by-value generic accessor return materialization. The final copied dictionary key is passed to root.checklive; the copies are not membership filters."
+  },
+  "type1_atk_scale_literal": {
+    "storage_address": "0x1e68e40",
+    "encoded_usage": "0xa00042ed",
+    "usage_kind": "StringLiteral",
+    "literal_index": 8566,
+    "literal_length_bytes": 3,
+    "value": "atk"
+  },
+  "type1_collection": {
+    "usage_global": "0x1e3acb0",
+    "encoded_usage": "0x20008b6d",
+    "usage_kind": "TypeInfo",
+    "metadata_usage_index": 17846,
+    "type_pointer": "0x1ea3bc8",
+    "il2cpp_type": 18,
+    "class_metadata_index": 4126,
+    "class_name": "dns",
+    "generic_inst": {
+      "generic_inst_index": 448,
+      "arguments": [
+        "System.Int32",
+        "person"
+      ]
+    }
+  },
+  "type1_method_refs": {
+    "0x1e3fa30": {
+      "usage_global": "0x1e3fa30",
+      "encoded_usage": "0xc00057ed",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 11254,
+      "method_definition_index": 10101,
+      "method_token": "0x6002776",
+      "declaring_type": "System.Collections.Generic.Dictionary`2",
+      "method_name": "GetEnumerator",
+      "generic_class_inst_index": 448,
+      "generic_method_inst_index": -1
+    },
+    "0x1e414d8": {
+      "usage_global": "0x1e414d8",
+      "encoded_usage": "0xc0005e97",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 12107,
+      "method_definition_index": 10131,
+      "method_token": "0x6002794",
+      "declaring_type": "Enumerator",
+      "method_name": "MoveNext",
+      "generic_class_inst_index": 448,
+      "generic_method_inst_index": -1
+    },
+    "0x1e414e0": {
+      "usage_global": "0x1e414e0",
+      "encoded_usage": "0xc0005e99",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 12108,
+      "method_definition_index": 10132,
+      "method_token": "0x6002795",
+      "declaring_type": "Enumerator",
+      "method_name": "get_Current",
+      "generic_class_inst_index": 448,
+      "generic_method_inst_index": -1
+    },
+    "0x1e41fa8": {
+      "usage_global": "0x1e41fa8",
+      "encoded_usage": "0xc0006147",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 12451,
+      "method_definition_index": 10216,
+      "method_token": "0x60027e9",
+      "declaring_type": "System.Collections.Generic.KeyValuePair`2",
+      "method_name": "get_Key",
+      "generic_class_inst_index": 448,
+      "generic_method_inst_index": -1
+    },
+    "0x1e41fb0": {
+      "usage_global": "0x1e41fb0",
+      "encoded_usage": "0xc0006149",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 12452,
+      "method_definition_index": 10217,
+      "method_token": "0x60027ea",
+      "declaring_type": "System.Collections.Generic.KeyValuePair`2",
+      "method_name": "get_Value",
+      "generic_class_inst_index": 448,
+      "generic_method_inst_index": -1
+    }
+  },
+  "type1_method_ref_sites": {
+    "0xbd5480": {
+      "adrp_instruction": "0xbd5480",
+      "add_instruction": "0xbd5484",
+      "register": "X8",
+      "resolved_global": "0x1e3fa30",
+      "method_name": "GetEnumerator",
+      "method_spec_index": 11254
+    },
+    "0xbd54b0": {
+      "adrp_instruction": "0xbd54b0",
+      "add_instruction": "0xbd54b4",
+      "register": "X23",
+      "resolved_global": "0x1e414d8",
+      "method_name": "MoveNext",
+      "method_spec_index": 12107
+    },
+    "0xbd54bc": {
+      "adrp_instruction": "0xbd54bc",
+      "add_instruction": "0xbd54c0",
+      "register": "X24",
+      "resolved_global": "0x1e414e0",
+      "method_name": "get_Current",
+      "method_spec_index": 12108
+    },
+    "0xbd54c8": {
+      "adrp_instruction": "0xbd54c8",
+      "add_instruction": "0xbd54cc",
+      "register": "X26",
+      "resolved_global": "0x1e41fb0",
+      "method_name": "get_Value",
+      "method_spec_index": 12452
+    },
+    "0xbd54d0": {
+      "adrp_instruction": "0xbd54d0",
+      "add_instruction": "0xbd54d4",
+      "register": "X27",
+      "resolved_global": "0x1e41fa8",
+      "method_name": "get_Key",
+      "method_spec_index": 12451
+    }
+  },
+  "disassembly_raw_pc_relative_pairs": {
+    "type0": 7,
+    "type1_common": 2,
+    "type1_roster": 8,
+    "type1_total": 10,
+    "authority": "UnityFramework raw ARM64 ADRP/ADD instruction words; Cpp2IL displayed ADRP targets are not trusted"
+  },
+  "checkprot_call_contexts": {
+    "type0": {
+      "caller": "root.addday",
+      "site": "0x00BD1004",
+      "type_argument": 0,
+      "target_argument": "root.addday loop index"
+    },
+    "type1": {
+      "caller": "person.addday",
+      "site": "0x00B106C0",
+      "type_argument": 1,
+      "target_argument": 0
+    }
+  },
+  "type0_resource_literals": {
+    "type0_grass_prefix": {
+      "storage_address": "0x1e6c510",
+      "encoded_usage": "0xa00050a1",
+      "usage_kind": "StringLiteral",
+      "literal_index": 10320,
+      "literal_length_bytes": 5,
+      "value": "grass"
+    },
+    "type0_rock_prefix": {
+      "storage_address": "0x1e6f600",
+      "encoded_usage": "0xa0005cdd",
+      "usage_kind": "StringLiteral",
+      "literal_index": 11886,
+      "literal_length_bytes": 4,
+      "value": "rock"
+    },
+    "type0_atk_scale": {
+      "storage_address": "0x1e68e40",
+      "encoded_usage": "0xa00042ed",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8566,
+      "literal_length_bytes": 3,
+      "value": "atk"
+    }
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_fields": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "person_dump": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "dns_fields": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "mydicfloat_dump": "f3a98d77741970620da5bcd547fdafd1a08b1925b5b04494dc9ae9f8203c03cd",
+    "mydicbool_dump": "2f4d7a5c78b03307dae5d5a27e06548f6568fada87d44fad42bd4bf31258b55b",
+    "ghidra_slice_evidence": "4e01dd214d55d1cddd9bf61cb99c6f7e44c6349fd385ec9325aa94feebcc5b44",
+    "type_inventory": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
+    "repair_disassembly": "8fc70c879bd64733d0b75eb4d35ad6ba3f21cd63a7762c62ad14c4c38b1926d9"
+  }
+}

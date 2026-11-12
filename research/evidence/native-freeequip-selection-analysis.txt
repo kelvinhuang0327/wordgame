@@ -1,0 +1,52 @@
+# `root.freeequip` equipment-gift selection
+
+Target: `/Applications/建立门派.app` 1.368 (build 4)
+UnityFramework SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+
+## Provenance
+
+The method is `root.freeequip(int p0n, int p1n)`, mapped at
+`0x00B76640-0x00B76BEC` in the installed UnityFramework. The direct native
+instruction listing is from Cpp2IL ISIL source
+`.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt` (SHA-256
+`04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4`). Cross-
+checked field layouts are from `equip.cs`, `cond.cs`, and `person.cs` under
+`.research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/`.
+
+## Static findings
+
+- The function resolves source ID `p0n` and recipient ID `p1n` before
+  scanning five equipment category collections, indices 0 through 4 in
+  ascending order.
+- Candidate owner is compared with `p0n` at
+  `0x00B768EC-0x00B768FC`. The equip layout identifies offset `+0x38` as
+  _owner. Candidate mar at `+0x40` must be false; the field name is preserved
+  without guessing its game meaning.
+- The candidate key is compared with the source person's equipped ID in the
+  current category (person.equip at `+0xC8`, native range
+  `0x00B76A00-0x00B76A24`); an already-equipped match is skipped.
+- The recipient is checked against the candidate's cond: the method loads
+  myobj.cond at `+0x18`, calls person.ccond(cond) at
+  `0x00B76AA0-0x00B76ABC`, and skips candidates when that check fails. equip
+  inherits myobj and stores cond at `+0x18`.
+- After a candidate passes all filters, control returns it immediately. Category
+  priority is therefore 0 through 4; ordering among entries inside one category
+  follows that collection's enumeration.
+- The cond structure contains five Int32[] fields c0 through c4 at offsets
+  `+0x10` through `+0x30`. person.ccond reads these arrays and consults
+  recipient equipped IDs (`+0xC8`), lgs (`+0x88`), _linggen (`+0x80`),
+  _level_l (`+0xD8`), and person.get_sex(). The meaning of individual
+  condition entries is not fully mapped.
+- The direct calls in root.freeequip do not include the known
+  UnityEngine.Random.value or integer Random.Range helper addresses.
+
+## Limits
+
+The collection enumeration behavior within a category is not established, so
+the winner among multiple matching entries in the same category cannot be
+predicted from this evidence. The full value semantics of the five cond arrays
+remain unresolved. A Ghidra 12.1.4 whole-framework import and auto-analysis
+exceeded the 720-second deadline, so the detailed method mapping here is based
+on Cpp2IL ISIL and field layouts without a completed Ghidra cross-check. The
+REA managed CIL inspection of the Cpp2IL Assembly-CSharp.dll also timed out after 300 seconds; no CIL confirmation was returned. The selection and event-179 gift have also not been compared against a controlled
+run of the original app.

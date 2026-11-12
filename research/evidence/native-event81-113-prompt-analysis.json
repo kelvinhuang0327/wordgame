@@ -1,0 +1,1915 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT81_EVENT113_PROMPTS_AND_EVENT113_PRODUCER_GATE",
+  "authority": "shipped-artifact static analysis",
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_fields_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "loadgame_isil": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292",
+    "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "equip_isil": "10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75",
+    "unity_random_isil": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
+    "person_fields_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "dns_fields_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "mylist_fields_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5",
+    "dictionary_isil": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+    "list_isil": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "list_enumerator_isil": "4463713f9c683e622bf256d4dff5eb7c2bee44e49c3ae9853938c53efbda2303",
+    "localization_sample": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "method": "root.dayevent()",
+  "prompt_builders": {
+    "event81": {
+      "input_array": "root.events[0] String[]",
+      "name_ids": [
+        1,
+        2
+      ],
+      "segments": [
+        "name{payload[1]}",
+        "eventt810",
+        "name{payload[2]}",
+        "eventt811"
+      ],
+      "callback_event_ids": {
+        "accept": 81,
+        "decline": 82
+      },
+      "resources": {
+        "eventt810": "和",
+        "eventt811": "情投意合，意欲結為道侣，是否同意？"
+      },
+      "producer_selection": {
+        "evidence_report": "research/evidence/native-autorecruitment-analysis.json",
+        "adday_entry_gates": {
+          "required": [
+            "source.age >= 15",
+            "source.onevent == false",
+            "source._leave == false"
+          ],
+          "pre_selector_side_effects": [
+            "dns.rejobt(source._job) is computed and retained before candidate selection",
+            "source.clearenemy()",
+            "source.clearrefriends()",
+            "source.clearfriends()"
+          ],
+          "conditional_prelude": "A _live/partner maintenance path runs before the event81 selector when source._live is true. The joined pre-selector region contains 135 static UnityEngine.Random callsites; branch and state conditions make the exact executed draw sequence unresolved.",
+          "preselector_random_callsite_census": {
+            "authority": "hash-pinned person.adday ISIL instructions cross-checked against direct ARM64 BL targets",
+            "instruction_window": [
+              "0x00B0DDA4",
+              "0x00B184D0"
+            ],
+            "static_callsite_count": 135,
+            "callsite_counts": {
+              "get_value": 98,
+              "Range(System.Single,System.Single)": 35,
+              "Range(System.Int32,System.Int32)": 2
+            },
+            "callsite_addresses": {
+              "get_value": [
+                "0x00B0DDD0",
+                "0x00B0DEB4",
+                "0x00B0DF04",
+                "0x00B0E194",
+                "0x00B0E2E8",
+                "0x00B0EC04",
+                "0x00B0EDDC",
+                "0x00B0EE58",
+                "0x00B0F0D4",
+                "0x00B0F1A0",
+                "0x00B0F83C",
+                "0x00B0FBB0",
+                "0x00B0FD6C",
+                "0x00B1005C",
+                "0x00B10828",
+                "0x00B10BF0",
+                "0x00B10D2C",
+                "0x00B10D64",
+                "0x00B10D8C",
+                "0x00B10DAC",
+                "0x00B11040",
+                "0x00B110B4",
+                "0x00B113D0",
+                "0x00B116CC",
+                "0x00B119F8",
+                "0x00B11D34",
+                "0x00B11D68",
+                "0x00B1220C",
+                "0x00B12524",
+                "0x00B12AF0",
+                "0x00B12EA0",
+                "0x00B131F4",
+                "0x00B13714",
+                "0x00B13730",
+                "0x00B137D0",
+                "0x00B138BC",
+                "0x00B138E8",
+                "0x00B13A00",
+                "0x00B13A44",
+                "0x00B13AA4",
+                "0x00B13BC0",
+                "0x00B13C38",
+                "0x00B13E50",
+                "0x00B13ED8",
+                "0x00B14114",
+                "0x00B142A4",
+                "0x00B14300",
+                "0x00B1445C",
+                "0x00B144D0",
+                "0x00B14544",
+                "0x00B145B8",
+                "0x00B1462C",
+                "0x00B14AC4",
+                "0x00B14BE8",
+                "0x00B14C08",
+                "0x00B14D74",
+                "0x00B14DE8",
+                "0x00B14E5C",
+                "0x00B14ED0",
+                "0x00B14F44",
+                "0x00B150A0",
+                "0x00B151E0",
+                "0x00B153A8",
+                "0x00B15648",
+                "0x00B157C4",
+                "0x00B15954",
+                "0x00B159A4",
+                "0x00B15B48",
+                "0x00B15BBC",
+                "0x00B15C30",
+                "0x00B15CA4",
+                "0x00B15D18",
+                "0x00B15E70",
+                "0x00B15F8C",
+                "0x00B16138",
+                "0x00B1624C",
+                "0x00B163D4",
+                "0x00B166E0",
+                "0x00B16CA0",
+                "0x00B16D14",
+                "0x00B16D88",
+                "0x00B16DFC",
+                "0x00B16E70",
+                "0x00B16F18",
+                "0x00B17478",
+                "0x00B178CC",
+                "0x00B17A48",
+                "0x00B17B40",
+                "0x00B17CB0",
+                "0x00B17CD8",
+                "0x00B17E60",
+                "0x00B17ED4",
+                "0x00B17F48",
+                "0x00B17FBC",
+                "0x00B18030",
+                "0x00B181F4",
+                "0x00B18414",
+                "0x00B18468"
+              ],
+              "Range(System.Single,System.Single)": [
+                "0x00B0DFA8",
+                "0x00B0E38C",
+                "0x00B0E684",
+                "0x00B0F4F4",
+                "0x00B0F600",
+                "0x00B0F964",
+                "0x00B0FC0C",
+                "0x00B0FEFC",
+                "0x00B10388",
+                "0x00B10C20",
+                "0x00B12318",
+                "0x00B12590",
+                "0x00B128EC",
+                "0x00B13548",
+                "0x00B137FC",
+                "0x00B1393C",
+                "0x00B1416C",
+                "0x00B142E0",
+                "0x00B14414",
+                "0x00B14B24",
+                "0x00B14D2C",
+                "0x00B156E0",
+                "0x00B15780",
+                "0x00B15A50",
+                "0x00B15B00",
+                "0x00B16070",
+                "0x00B162F0",
+                "0x00B1646C",
+                "0x00B16BB8",
+                "0x00B16C58",
+                "0x00B176F4",
+                "0x00B17934",
+                "0x00B17A90",
+                "0x00B17D84",
+                "0x00B17E18"
+              ],
+              "Range(System.Int32,System.Int32)": [
+                "0x00B10684",
+                "0x00B138A4"
+              ]
+            },
+            "limitation": "Static callsite inventory only; it does not assert dynamic execution, branch-path order, loop count, Unity RNG state, or draws inside indirect native calls."
+          },
+          "selector_source_gates": [
+            "source.partner == -1",
+            "source.tags excludes 14",
+            "source._level_l >= 2",
+            "source.friends is non-null and empty after clearfriends()",
+            "source.age >= 15"
+          ],
+          "instruction_range": [
+            "0x00B0DB30",
+            "0x00B185A4"
+          ]
+        },
+        "branch": {
+          "source_field": "person._job (+0x90)",
+          "mapper": "dns.rejobt(System.Int32 n)",
+          "mapper_result": "signed n < 10 returns n; 10 <= n <= 99 returns 0; n >= 100 returns floor((n & 0xFF) / 10)",
+          "factory_gate": "(dns.rejobt(source._job) | 2) == 2, so the mapped result must be 0 or 2",
+          "factory_gate_effect": "A mapped value other than 0 or 2 leaves the initialized -1 candidate ID unchanged.",
+          "scan_branch_effect": "The Random.value < 0.7 path scans persons0 only; after scan disposal it joins the common continuation and does not fall through to root.creatperson.",
+          "factory_arguments": {
+            "type": "the opposite sex selected from person.get_sex(): getter result 3 maps to 4, every other result maps to 3",
+            "level": "source._linggen (person field +0x80) passed as root.creatperson's second integer argument"
+          },
+          "mapper_instructions": {
+            "compare_99": "CMP W0, 0x63",
+            "divide_by_100_magic_low": "MOVZ W8, 0x851F",
+            "divide_by_100_magic_high": "MOVK W8, 0x51EB0000",
+            "divide_by_100_product": "UMADDL X8, X0, X8, X31",
+            "divide_by_100_shift": "UBFM X8, X8, 0x25, 0x3F",
+            "low_byte_for_divide_by_10": "AND W9, W0, 0xFF",
+            "divide_by_10_magic": "MOVZ W10, 0xCD",
+            "divide_by_10_product": "MUL W9, W9, W10",
+            "divide_by_10_shift": "UBFM W9, W9, 0xB, 0x1F",
+            "select_large_job_bucket": "CSEL W8, W8, W9, HI",
+            "compare_10": "CMP W0, 0xA",
+            "preserve_small_job_value": "CSEL W0, W0, W8, LT",
+            "return_mapped_job": "RET"
+          }
+        },
+        "append_gate": {
+          "required_before_append": [
+            "selected candidate ID is not -1",
+            "if source.father != -1 and candidate.father == source.father, Random.value must be >= 0.8 to retain the candidate",
+            "if source.mother != -1 and candidate.mother == source.mother, Random.value must be >= 0.8 to retain the candidate",
+            "candidate.get_sex() != source.get_sex(); same-sex candidates reset the stack-local candidate ID to -1",
+            "candidate.partner == -1",
+            "candidate._guest == false; guest candidates branch to a different handler path"
+          ],
+          "pre_append_side_effects": [
+            "person.setfriends0(candidateId) on the source",
+            "person.setfriends0(sourceId) on the candidate",
+            "candidate.onevent = true",
+            "source.onevent = true"
+          ],
+          "parent_match_probability": {
+            "reject_when": "Random.value < 0.8",
+            "float32_bits": "0x3F4CCCCD"
+          },
+          "payload": [
+            "event81",
+            "source.id.ToString()",
+            "selected candidate ID.ToString()"
+          ],
+          "pinned_instructions": {
+            "candidate_id_required": "B.EQ 0xB1BC30",
+            "source_father_field": "LDR W8, [X19 + 0x9C]",
+            "father_match_compare": "CMP W8, W9",
+            "father_mismatch_skips_probability": "B.NE 0xB1BB28",
+            "father_probability_draw": "BL 0x16E6848",
+            "father_reject_threshold_low": "MOVZ W8, 0xCCCD",
+            "father_reject_threshold_high": "MOVK W8, 0x3F4C0000",
+            "father_shared_rejects_below_threshold": "B.MI 0xB1BC28",
+            "source_mother_field": "LDR W8, [X19 + 0xA0]",
+            "mother_match_compare": "CMP W8, W9",
+            "mother_mismatch_skips_probability": "B.NE 0xB1BBB4",
+            "mother_probability_draw": "BL 0x16E6848",
+            "mother_reject_threshold_low": "MOVZ W8, 0xCCCD",
+            "mother_reject_threshold_high": "MOVK W8, 0x3F4C0000",
+            "mother_shared_rejects_below_threshold": "B.MI 0xB1BC28",
+            "candidate_sex_getter": "BL 0xB3EF28",
+            "source_sex_getter": "BL 0xB3EF28",
+            "candidate_sex_compare": "CMP W20, W0",
+            "opposite_sex_required": "B.NE 0xB20E68",
+            "same_sex_clears_candidate_id": "MOVN W8, 0x0",
+            "same_sex_sentinel_store": "STR W8, [X31 + 0x64]",
+            "candidate_id_rechecked": "B.EQ 0xB1BC30",
+            "candidate_partner_field": "LDR W8, [X8 + 0xA4]",
+            "candidate_partner_minus_one_check": "ADDS W31, W8, 0x1",
+            "partnered_candidate_skips_event81_append": "B.NE 0xB1BC30",
+            "source_setfriends0_call": "BL 0xB404C8",
+            "candidate_setfriends0_call": "BL 0xB404C8",
+            "candidate_onevent_set_true": "STRB W8, [X20 + 0x13C]",
+            "source_onevent_set_true": "STRB W8, [X19 + 0x13C]",
+            "candidate_guest_field": "LDRB W9, [X20 + 0x158]",
+            "guest_candidate_skips_event81_append": "TBZ X9, 0x0, 0xB219A4",
+            "event81_array_length": "MOVZ W1, 0x3",
+            "event81_source_id_to_string": "ADD X0, X19, 0x28",
+            "event81_selected_id_to_string": "ADD X0, X31, 0x64",
+            "event81_root_addevent_append": "BL 0xBD5900"
+          }
+        }
+      },
+      "partner_projection": {
+        "native_event_field": "person.partner (+0xA4)",
+        "replica_field": "partnerId, gated by nativePartnerKnown",
+        "separate_field": "person._partner0 (+0x164) -> partner0",
+        "unpartnered_sentinel": -1
+      },
+      "limitations": [
+        "The persons0 scan branch, type-2 relation filter, cleanup calls, and append gates are integrated. The generated guest's mapped creator fields, post-creator age/family/level/equipment-selection flow, guestevent schedule slice, event34 queue route, and dns.saveface.re face-vector append are integrated with explicit partial-coverage markers. Explicit queue snapshots retain insertion order and repeated IDs; partial/unwired face callers, null/empty/malformed face-row exception semantics, exact Unity RNG state and the 135-callsite pre-selector region remain unresolved, along with transitive createquip draw parity, event expiry effects, missing-record/null exception behavior, and original-app interaction/render parity."
+      ]
+    },
+    "event113": {
+      "input_array": "root.events[0] String[]",
+      "name_ids": [
+        1,
+        2
+      ],
+      "segments": [
+        "name{payload[1]}",
+        "eventt1130",
+        "name{payload[2]}",
+        "eventt1131"
+      ],
+      "callback_event_ids": {
+        "accept": 113,
+        "decline": 114
+      },
+      "resources": {
+        "eventt1130": "和",
+        "eventt1131": "日夜相處，漸生情愫，意欲結為道侶，是否同意呢？"
+      },
+      "eligibility_predicates": {
+        "dictionary": "dns.persons (Dictionary<Int32, person>, field offset 0x30)",
+        "checks": [
+          {
+            "payload_index": 1,
+            "key_register": "W21",
+            "call": "Dictionary<Int32, person>.ContainsKey at 0x00CC0DE4",
+            "false_branch": "0x00B937D8"
+          },
+          {
+            "payload_index": 2,
+            "key_register": "W20",
+            "call": "Dictionary<Int32, person>.ContainsKey at 0x00CC0DE4",
+            "false_branch": "0x00B937D8"
+          }
+        ]
+      },
+      "invalid_payload_disposition": {
+        "events_field": "root.events: List<String[]> at field offset 0xD0",
+        "missing_person_key_branch": "0x00B937D8",
+        "remove_index": 0,
+        "remove_method": "List<String[]>.RemoveAt(System.Int32) at 0x00D04938",
+        "resume_dispatch": "root.dayevent() at 0x00B93298",
+        "pinned_instructions": {
+          "event113_missing_payload_events_list": "LDR X0, [X19 + 0xD0]",
+          "event113_missing_payload_remove_index_zero": "MOVZ W1, 0x0",
+          "event113_missing_payload_remove_event": "BL 0xD04938",
+          "event113_missing_payload_resume_dayevent": "BL 0xB93298"
+        }
+      },
+      "pet_value_projection": {
+        "native_field": "person._pet (+0xDC)",
+        "replica_field": "nativePersonType, gated by nativePersonTypeKnown"
+      },
+      "producer_gate": {
+        "method": "person.addday()",
+        "eligibility": [
+          "Random.value < 1/36000",
+          "person.flags.Contains(1)",
+          "person.partner == -1"
+        ],
+        "random_threshold": {
+          "register": "D9",
+          "value": 2.777777777777778e-05,
+          "fraction": "1/36000",
+          "data_va": "0x01A9A530",
+          "source_instructions": {
+            "page": "0x00B0DEC0",
+            "load": "0x00B0DEC4"
+          }
+        },
+        "preselector": {
+          "random_value_call": "0x00B1C3DC",
+          "thresholds": {
+            "tag4_present": {
+              "register": "D10",
+              "value": 0.0002777777777777778,
+              "fraction": "1/3600",
+              "data_va": "0x01A9A520",
+              "source_instructions": {
+                "page": "0x00B0DDDC",
+                "load": "0x00B0DDE0"
+              }
+            },
+            "tag4_absent": {
+              "register": "D9",
+              "value": 2.777777777777778e-05,
+              "fraction": "1/36000",
+              "data_va": "0x01A9A530",
+              "source_instructions": {
+                "page": "0x00B0DEC0",
+                "load": "0x00B0DEC4"
+              }
+            }
+          },
+          "flow": [
+            "The preselector Random.value call occurs before the 1/36000 event113 roll.",
+            "FCSEL D1, D10, D9, NE selects 1/3600 when tags.Contains(4), otherwise 1/36000; a preselector miss branches directly to the event113 roll.",
+            "On a preselector hit, _pet == -1 or flags.Contains(1) branches directly to the event113 roll.",
+            "Only when _pet != -1 and flags lacks 1 does the producer look up _pet and compare its age; age >= 15 branches to 0x00B1E1B4 and skips the event113 roll."
+          ],
+          "pinned_instructions": {
+            "tags_list": "LDR X0, [X19 + 0xC0]",
+            "tags_contains_four_argument": "MOVZ W8, 0x4",
+            "tags_contains_four": "BL 0xD028EC",
+            "random_value_call": "BL 0x16E6848",
+            "select_tag_dependent_threshold": "FCSEL D1, D10, D9, NE",
+            "threshold_compare": "FCMP D1, D0",
+            "preselector_miss_branch": "B.LE 0xB1C474",
+            "pet_id_field": "LDR W8, [X19 + 0xDC]",
+            "pet_minus_one_test": "ADDS W31, W8, 0x1",
+            "pet_minus_one_branch": "B.EQ 0xB1C474",
+            "flags_contains_one": "BL 0xD028EC",
+            "flags_contains_one_branch": "TBNZ X0, 0x0, 0xB1C474",
+            "persons_dictionary": "LDR X0, [X8 + 0x30]",
+            "pet_lookup": "BL 0xCC027C",
+            "pet_age": "LDR W8, [X8 + 0x6C]",
+            "pet_age_threshold": "CMP W8, 0xF",
+            "pet_age_exit_branch": "B.GE 0xB1E1B4"
+          }
+        },
+        "payload": [
+          "event113",
+          "person.id.ToString()",
+          "person._pet.ToString()"
+        ],
+        "post_enqueue": "person.blankfriends() at 0x00B1E1AC",
+        "pinned_instructions": {
+          "random_value_call": "BL 0x16E6848",
+          "random_threshold_compare": "FCMP D0, D9",
+          "threshold_miss_branch": "B.PL 0xB1C4B4",
+          "flags_list": "LDR X0, [X19 + 0xE0]",
+          "flags_contains_argument": "MOVZ W8, 0x1",
+          "flags_contains_one": "BL 0xD028EC",
+          "flags_miss_branch": "TBZ X0, 0x0, 0xB1C4B4",
+          "partner_field": "LDR W8, [X19 + 0xA4]",
+          "partner_minus_one_test": "ADDS W31, W8, 0x1",
+          "partner_minus_one_branch": "B.EQ 0xB1E0F8",
+          "set_onevent_value": "MOVZ W8, 0x1",
+          "set_onevent_field": "STRB W8, [X19 + 0x13C]",
+          "clear_friends_call": "BL 0xB40900"
+        }
+      },
+      "limitations": [
+        "The producer and missing-key skip are modeled as an isolated callable slice, not wired into the shared advanceSeason RNG stream; exact executed call order across surrounding adday branches, missing non-sentinel pet-record exception behavior, and original-app event replay remain unverified."
+      ]
+    }
+  },
+  "event113_producer_gate": {
+    "method": "person.addday()",
+    "eligibility": [
+      "Random.value < 1/36000",
+      "person.flags.Contains(1)",
+      "person.partner == -1"
+    ],
+    "random_threshold": {
+      "register": "D9",
+      "value": 2.777777777777778e-05,
+      "fraction": "1/36000",
+      "data_va": "0x01A9A530",
+      "source_instructions": {
+        "page": "0x00B0DEC0",
+        "load": "0x00B0DEC4"
+      }
+    },
+    "preselector": {
+      "random_value_call": "0x00B1C3DC",
+      "thresholds": {
+        "tag4_present": {
+          "register": "D10",
+          "value": 0.0002777777777777778,
+          "fraction": "1/3600",
+          "data_va": "0x01A9A520",
+          "source_instructions": {
+            "page": "0x00B0DDDC",
+            "load": "0x00B0DDE0"
+          }
+        },
+        "tag4_absent": {
+          "register": "D9",
+          "value": 2.777777777777778e-05,
+          "fraction": "1/36000",
+          "data_va": "0x01A9A530",
+          "source_instructions": {
+            "page": "0x00B0DEC0",
+            "load": "0x00B0DEC4"
+          }
+        }
+      },
+      "flow": [
+        "The preselector Random.value call occurs before the 1/36000 event113 roll.",
+        "FCSEL D1, D10, D9, NE selects 1/3600 when tags.Contains(4), otherwise 1/36000; a preselector miss branches directly to the event113 roll.",
+        "On a preselector hit, _pet == -1 or flags.Contains(1) branches directly to the event113 roll.",
+        "Only when _pet != -1 and flags lacks 1 does the producer look up _pet and compare its age; age >= 15 branches to 0x00B1E1B4 and skips the event113 roll."
+      ],
+      "pinned_instructions": {
+        "tags_list": "LDR X0, [X19 + 0xC0]",
+        "tags_contains_four_argument": "MOVZ W8, 0x4",
+        "tags_contains_four": "BL 0xD028EC",
+        "random_value_call": "BL 0x16E6848",
+        "select_tag_dependent_threshold": "FCSEL D1, D10, D9, NE",
+        "threshold_compare": "FCMP D1, D0",
+        "preselector_miss_branch": "B.LE 0xB1C474",
+        "pet_id_field": "LDR W8, [X19 + 0xDC]",
+        "pet_minus_one_test": "ADDS W31, W8, 0x1",
+        "pet_minus_one_branch": "B.EQ 0xB1C474",
+        "flags_contains_one": "BL 0xD028EC",
+        "flags_contains_one_branch": "TBNZ X0, 0x0, 0xB1C474",
+        "persons_dictionary": "LDR X0, [X8 + 0x30]",
+        "pet_lookup": "BL 0xCC027C",
+        "pet_age": "LDR W8, [X8 + 0x6C]",
+        "pet_age_threshold": "CMP W8, 0xF",
+        "pet_age_exit_branch": "B.GE 0xB1E1B4"
+      }
+    },
+    "payload": [
+      "event113",
+      "person.id.ToString()",
+      "person._pet.ToString()"
+    ],
+    "post_enqueue": "person.blankfriends() at 0x00B1E1AC",
+    "pinned_instructions": {
+      "random_value_call": "BL 0x16E6848",
+      "random_threshold_compare": "FCMP D0, D9",
+      "threshold_miss_branch": "B.PL 0xB1C4B4",
+      "flags_list": "LDR X0, [X19 + 0xE0]",
+      "flags_contains_argument": "MOVZ W8, 0x1",
+      "flags_contains_one": "BL 0xD028EC",
+      "flags_miss_branch": "TBZ X0, 0x0, 0xB1C4B4",
+      "partner_field": "LDR W8, [X19 + 0xA4]",
+      "partner_minus_one_test": "ADDS W31, W8, 0x1",
+      "partner_minus_one_branch": "B.EQ 0xB1E0F8",
+      "set_onevent_value": "MOVZ W8, 0x1",
+      "set_onevent_field": "STRB W8, [X19 + 0x13C]",
+      "clear_friends_call": "BL 0xB40900"
+    }
+  },
+  "event81_generated_person_creator": {
+    "producer_method": "person.addday()",
+    "producer_call_site": "0x00B18938",
+    "creator_method": "root.creatperson(System.Int32 type, System.Int32 level)",
+    "creator_entry": "0x00B55A30",
+    "creator_face_cache": {
+      "dictionary": "dns.personsface at static field offset +0x40",
+      "key": "the temporary creator person ID in W24",
+      "value": "the Int32[22] result returned by dns.randomface(type, person.id)",
+      "set_item_method": "Dictionary<Int32, Int32[]>.set_Item",
+      "set_item_callsite": "0x00B55C34",
+      "saveface_queue": "This root.creatperson body stores the vector in personsface and has no direct root.savenewface call; qsavegame's separately pinned persons_face.sa append path serializes dns.saveface.re at static +0xA8.",
+      "persistence_limit": "This separates the generated cache entry from the explicit saveface queue. It does not exclude other writers or establish whether the creator-ID cache entry reaches disk, nor original-app archive acceptance."
+    },
+    "arguments": {
+      "type": "3 when source.get_sex() != 3; 4 when source.get_sex() == 3",
+      "level": "source._linggen (person field +0x80)",
+      "caller_x3": "0; not present in the recovered managed signature"
+    },
+    "confirmed_created_person_field": "creator argument type is stored as person._sex at +0x64",
+    "direct_unity_random_callsite_census": {
+      "unique_static_callsite_count": 24,
+      "by_method": {
+        "root.creatperson": [
+          {
+            "address": "0x00B55F1C",
+            "target": "0x016E6848",
+            "api": "UnityEngine.Random.value",
+            "instruction": "0x00B55F1C BL 0x16E6848"
+          },
+          {
+            "address": "0x00B55FFC",
+            "target": "0x016E6724",
+            "api": "UnityEngine.Random.Range(float, float)",
+            "instruction": "0x00B55FFC BL 0x16E6724"
+          },
+          {
+            "address": "0x00B5608C",
+            "target": "0x016E6724",
+            "api": "UnityEngine.Random.Range(float, float)",
+            "instruction": "0x00B5608C BL 0x16E6724"
+          },
+          {
+            "address": "0x00B56114",
+            "target": "0x016E6848",
+            "api": "UnityEngine.Random.value",
+            "instruction": "0x00B56114 BL 0x16E6848"
+          }
+        ],
+        "root.creatname": [
+          {
+            "address": "0x00B55918",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B55918 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B559E8",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B559E8 BL 0x16E6780"
+          }
+        ],
+        "dns.randomface": [
+          {
+            "address": "0x00B2BBF4",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BBF4 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BC38",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BC38 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BC7C",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BC7C BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BCC4",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BCC4 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BD08",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BD08 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BD4C",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BD4C BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BD90",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BD90 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BDB0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BDB0 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BDD0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BDD0 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BDF0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BDF0 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BE10",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BE10 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BE30",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BE30 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BE50",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BE50 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BE70",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BE70 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BE90",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BE90 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BEB0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BEB0 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BED0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BED0 BL 0x16E6780"
+          },
+          {
+            "address": "0x00B2BEF0",
+            "target": "0x016E6780",
+            "api": "UnityEngine.Random.Range(int, int)",
+            "instruction": "0x00B2BEF0 BL 0x16E6780"
+          }
+        ],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "root.beauty": [],
+        "person.addbookeff": [],
+        "person.addabookeff": [],
+        "person..ctor": []
+      },
+      "random_wrapper_entries": {
+        "range_float_entry": "STP D9, D8, [X31 - 0x30]!",
+        "range_int_entry": "STP X22, X21, [X31 - 0x30]!",
+        "value_entry": "STP X20, X19, [X31 - 0x20]!"
+      },
+      "interpretation": "24 unique call instructions are present across the creator and its named direct helper methods. Conditional paths and loops mean this is not a per-invocation RNG draw count; dynamic execution and Unity RNG state remain unresolved."
+    },
+    "mapped_helper_calls": [
+      {
+        "address": "0x00B55B30",
+        "target": "person..ctor() at 0x00B4CA48"
+      },
+      {
+        "address": "0x00B55C10",
+        "target": "dns.randomface(type, person.id) at 0x00B2BB2C"
+      },
+      {
+        "address": "0x00B55C40",
+        "target": "root.creatname(person, type) at 0x00B557DC"
+      },
+      {
+        "address": "0x00B55F14",
+        "target": "person.set_linggen() at 0x00B3F3E4"
+      },
+      {
+        "address": "0x00B56064",
+        "target": "person.set_linggen() at 0x00B3F3E4"
+      },
+      {
+        "address": "0x00B5618C",
+        "target": "person.addtag() at 0x00B3F434"
+      },
+      {
+        "address": "0x00B562A0",
+        "target": "root.beauty() at 0x00B56338"
+      },
+      {
+        "address": "0x00B562CC",
+        "target": "person.addbookeff() at 0x00B40B9C"
+      },
+      {
+        "address": "0x00B40DFC",
+        "target": "person.addabookeff(book) at 0x00B40E84"
+      }
+    ],
+    "pinned_instructions": {
+      "source_sex_receiver": "MOV X0, X19",
+      "source_sex_call": "BL 0xB3EF28",
+      "source_sex_compare": "CMP W0, 0x3",
+      "opposite_sex_base": "MOVZ W8, 0x3",
+      "opposite_sex_select": "CINC W20, W8, EQ",
+      "source_linggen_argument": "LDR W2, [X19 + 0x80]",
+      "creator_type_argument": "MOV X1, X20",
+      "extra_x3_argument": "MOVZ X3, 0x0",
+      "creator_call": "BL 0xB55A30",
+      "get_sex_reads_sex_field": "LDR W0, [X19 + 0x64]",
+      "creator_captures_level": "MOV X22, X2",
+      "creator_captures_type": "MOV X23, X1",
+      "creator_writes_sex_field": "STR W23, [X19 + 0x64]",
+      "person_constructor_call": "BL 0xB4CA48",
+      "person_constructor_entry": "STP X28, X27, [X31 - 0x60]!",
+      "creator_personsface_field_load": "LDR X25, [X8 + 0x40]",
+      "randomface_call": "BL 0xB2BB2C",
+      "creator_face_set_item": "BL 0xCC0444",
+      "randomface_method_entry": "STP X22, X21, [X31 - 0x30]!",
+      "creatname_call": "BL 0xB557DC",
+      "creatname_method_entry": "SUB X31, X31, 0x60",
+      "set_linggen_call": "BL 0xB3F3E4",
+      "set_linggen_second_call": "BL 0xB3F3E4",
+      "set_linggen_method_entry": "CMP W1, 0x7",
+      "addtag_call": "BL 0xB3F434",
+      "addtag_method_entry": "SUB X31, X31, 0x40",
+      "beauty_call": "BL 0xB56338",
+      "beauty_method_entry": "STP X29, X30, [X31 - 0x10]!",
+      "addbookeff_call": "BL 0xB40B9C",
+      "addbookeff_method_entry": "SUB X31, X31, 0xA0",
+      "addabookeff_call": "BL 0xB40E84",
+      "addabookeff_method_entry": "STP D9, D8, [X31 - 0x40]!",
+      "random_value_call_1": "BL 0x16E6848",
+      "random_range_float_call_1": "BL 0x16E6724",
+      "random_range_float_call_2": "BL 0x16E6724",
+      "random_value_call_2": "BL 0x16E6848"
+    },
+    "limitations": [
+      "These are static caller inputs and direct callsites, not a dynamic RNG draw count or whole-adday execution order.",
+      "The caller's post-creator assignments are separately mapped; dynamic RNG draws inside creator helpers and the generated branch's complete append/exception behavior remain unresolved."
+    ]
+  },
+  "event81_generated_person_postprocessing": {
+    "method": "person.adday() continuation after the 0x00B18938 root.creatperson call",
+    "known_effects": [
+      "Looks up the created person by ID and calls root.savenewface; the face vector is serialized and queued in dns.saveface.re (see native_face_save_queue evidence).",
+      "Sets fami to trunc(Random.Range(4, 6.99)).",
+      "Copies source level_l; a single Random.value increments it when <0.3 (cap 8), decrements it when >=0.3 and <0.6 (floor 0), and otherwise leaves it unchanged.",
+      "Sets live=true, guest=true, and level_s=2.",
+      "Sets age to trunc(agemax * 0.6 * Random.Range(0.8, 1.2)); age is raised to 15 if lower.",
+      "For each equipment category 0-4, independently rolls Random.value <0.5; success calls root.createquip(level_l, -1, category), sets item owner to -1, then calls person.setequip(category, item.id).",
+      "Calls root.guestevent(person) after the equipment routes."
+    ],
+    "native_face_save_queue": {
+      "method": "root.savenewface(System.Int32[] face)",
+      "event81_callsite": "0x00B18988",
+      "event81_input": "The created person's generated 22-slot appearance vector; slot 0 is the native person ID.",
+      "serialization": "JsonUtility.ToJson(face), called at 0x00B61D7C.",
+      "queue_field": "dns.saveface is mylist<String> at static field offset +0xA8; mylist<T>.re is List<T> at field offset +0x0.",
+      "append": "List<String>.Add is called at 0x00B61DBC after the wrapper/List null guards.",
+      "direct_callsite_census": {
+        "count": 15,
+        "dump_scope": "All current Cpp2IL ISIL text dumps; exact callsite and owner census checked against pinned person/root/loadgame dumps.",
+        "callers": [
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B0D350"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B13894"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B14394"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B14C9C"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B15A38"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B16120"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B17D6C"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B18988"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B19FE8"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B1D2FC"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void addday()",
+            "callsite": "0x00B211F4"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+            "method": "System.Void leaveevent()",
+            "callsite": "0x00B47524"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+            "method": "System.Void dischampion()",
+            "callsite": "0x00B83EA0"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+            "method": "System.Void disstartgame()",
+            "callsite": "0x00B610E4"
+          },
+          {
+            "dump": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadgame_d__46.txt",
+            "method": "System.Boolean MoveNext()",
+            "callsite": "0x00C07640"
+          }
+        ],
+        "unmodeled_callers": []
+      },
+      "verified_creator_routes": [
+        {
+          "replica_helper": "createNativeAutoRecruitment",
+          "native_method": "person.addday()",
+          "creator_callsite": "0x00B13844",
+          "saveface_callsite": "0x00B13894"
+        },
+        {
+          "replica_helper": "createNativeAddayFallbackGuest",
+          "native_method": "person.addday()",
+          "creator_callsite": "0x00B14344",
+          "saveface_callsite": "0x00B14394"
+        },
+        {
+          "replica_helper": "createNativeEvent71Child",
+          "native_method": "person.leaveevent()",
+          "creator_callsite": "0x00B47248",
+          "saveface_callsite": "0x00B47524"
+        },
+        {
+          "replica_helper": "createNativeEvent81GeneratedGuest",
+          "native_method": "person.addday()",
+          "creator_callsite": "0x00B18938",
+          "saveface_callsite": "0x00B18988"
+        },
+        {
+          "replica_helper": "createNativeAddayGuest",
+          "native_method": "person.addday()",
+          "creator_callsite": "0x00B20144",
+          "saveface_callsite": "0x00B211F4"
+        }
+      ],
+      "partially_modeled_routes": [
+        {
+          "replica_helper": "initializeNativeAddayPersonFace",
+          "native_method": "person.addday()",
+          "saveface_callsite": "0x00B0D350",
+          "coverage": "Missing-face path models beanface when both parent vectors exist in personsface, otherwise randomface when either key is absent; malformed vectors at present keys remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "root.loadgame()",
+          "saveface_callsite": "0x00C07640",
+          "coverage": "Valid imported live-person vectors found by ID in dns.personsface are attached to the person and marked nativeFaceSaveQueued; a missing key now queues the pinned empty-string JsonUtility.ToJson(null) result, and archive projection preserves that value in source person order. See native-person-face-lookup-miss-analysis.json. Present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "createGame",
+          "native_method": "root.disstartgame()",
+          "saveface_callsite": "0x00B610E4",
+          "coverage": "When the startup flow supplies a valid founder face vector, createGame retains it and marks nativeFaceSaveQueued; the full native startup face source remains partial."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B14C60",
+          "person_id_load_callsite": "0x00B14C6C",
+          "try_get_value_callsite": "0x00B14C88",
+          "saveface_callsite": "0x00B14C9C",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B159FC",
+          "person_id_load_callsite": "0x00B15A08",
+          "try_get_value_callsite": "0x00B15A24",
+          "saveface_callsite": "0x00B15A38",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B160E4",
+          "person_id_load_callsite": "0x00B160F0",
+          "try_get_value_callsite": "0x00B1610C",
+          "saveface_callsite": "0x00B16120",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B17D30",
+          "person_id_load_callsite": "0x00B17D3C",
+          "try_get_value_callsite": "0x00B17D58",
+          "saveface_callsite": "0x00B17D6C",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "createNativeAddayPartnerChild + generateNativeBeanFace + enqueueNativePersonFaceSave",
+          "native_method": "person.addday()",
+          "saveface_callsite": "0x00B19FE8",
+          "creator_context": {
+            "current_person": "X19 is person.addday's receiver; person.partner is +0xA4, person._level_l is +0xD8, person.tags is +0xC0, person.children is +0xA8, and person.friends is +0x140.",
+            "known_eligibility_gates": [
+              "The route's level-scaled roll is Random.value < 1/(3600*(person._level_l+1)); it occurs before the apprentice-cap and partner gates.",
+              "person.apprenticescount() must be below the native cap table entry selected by person._level_l.",
+              "person.partner must not be -1; root.checklive(partnerId) must succeed, or the resolved partner must be marked ispet.",
+              "person.children.Count must be <= 4, and person.friends must contain the partner ID."
+            ],
+            "partner": "The partner ID is resolved to X21 before root.creatperson; person.ispet is +0x78 and person.tags is +0xC0.",
+            "created_person": "root.creatperson returns the new person in X22 at 0x00B15F08; its ID at +0x28 keys dns.personsface.",
+            "appearance": "root.beanface(type, X20, X23) returns the new Int32[22] face in X20 at 0x00B15F30; the vector is inserted under X22.id at 0x00B15F7C and saved at 0x00B19FE8.",
+            "local_rng_order": [
+              "A separate Random.value < 0.5 selects creatperson type 4 when true, otherwise type 3, at 0x00B15E70.",
+              "When partner.ispet is true, another Random.value < 0.5 may copy face slot 3 from the partner vector into the generated vector.",
+              "After partner-tag inheritance, tag 22 and tag 23 each have a separate conditional Random.value < 0.5 gate sourced from the current person's tags."
+            ],
+            "limits": "This is the verified local route order; whole-xun Unity RNG state/order, all earlier eligibility branches, ID allocation, and complete creator side effects remain unresolved."
+          },
+          "inherited_partner_tags": [
+            {
+              "tag_id": 22,
+              "localized_name": "蒼龍血統",
+              "source": "X21.tags.Contains(22)",
+              "effect": "X22.addtag(22)",
+              "contains": "0x00B15FD8",
+              "add": "0x00B15FEC"
+            },
+            {
+              "tag_id": 23,
+              "localized_name": "赤鳳血統",
+              "source": "X21.tags.Contains(23)",
+              "effect": "X22.addtag(23)",
+              "contains": "0x00B19E74",
+              "add": "0x00B19E88"
+            }
+          ],
+          "producer": "person.addday calls root.beanface(System.Int32 type, System.Int32[] face1, System.Int32[] face2) at 0x00B15F30; its Int32[22] result is held in X20 and assigned to dns.personsface[X22.id] at 0x00B15F7C.",
+          "postprocessing": [
+            {
+              "face_index": 3,
+              "source": "X23 partner face vector",
+              "write": "0x00B15FBC",
+              "gate": "X21.ispet and Unity random float < 0.5; both vectors must have slot 3"
+            },
+            {
+              "face_index": 3,
+              "value": 2,
+              "write": "0x00B19F34",
+              "gate": "X19.tags.Contains(22), !X22.tags.Contains(22), then Unity random float < 0.5 at 0x00B19F14",
+              "success_effect": "X22.addtag(22) at 0x00B19F44"
+            },
+            {
+              "face_index": 3,
+              "value": 3,
+              "write": "0x00B19FAC",
+              "gate": "X19.tags.Contains(23), !X22.tags.Contains(23), then a separate Unity random float < 0.5 at 0x00B19F8C",
+              "success_effect": "X22.addtag(23) at 0x00B19FBC"
+            }
+          ],
+          "save_argument": "X20 is passed as the face argument at 0x00B19FE0; the direct root.savenewface call is 0x00B19FE8.",
+          "coverage": "The known-input adday partner-child route is wired through createNativeAddayPartnerChild and advanceSeason: its level/chance and apprentice gates, partner/friend/children checks, ID allocation, beanface projection, partner/source tag selectors, child linkage, history writes, and ordered face enqueue are covered by prototype regressions. This does not cover unresolved upstream alternate routes or establish native runtime parity.",
+          "unresolved": "Preceding alternate-route predicates/effects, incomplete partner and parent source records, exact person-ID allocation against the live native dictionary, whole-xun Unity RNG state/order, history timestamp/formatter parity, and controlled original-app output remain unresolved; malformed or missing parent face vectors stop as unknown."
+        },
+        {
+          "replica_helper": "createNativeAddayPet + generateNativePersonAppearance + finalizeNativeAddayPetAppearance + enqueueNativePersonFaceSave",
+          "native_method": "person.addday()",
+          "saveface_callsite": "0x00B1D2FC",
+          "producer": "dns.randomface(type, newPet.id) returns the Int32[22] vector at 0x00B1CF94; person.addday inserts it into dns.personsface[newPet.id] at 0x00B1CFC8.",
+          "postprocessing": [
+            {
+              "face_index": 3,
+              "value": 3,
+              "write": "0x00B1D298"
+            },
+            {
+              "face_indices": [
+                10,
+                11
+              ],
+              "value_source": "pinned Float64 constant",
+              "write": "0x00B1CFEC"
+            },
+            {
+              "face_index": 12,
+              "value": 110,
+              "write": "0x00B1CFE0"
+            },
+            {
+              "operation": "root.beauty",
+              "call": "0x00B1D2E0",
+              "result_passed_as_face": "0x00B1D2E4"
+            }
+          ],
+          "save_argument": "The root.beauty result is passed as X1; root.savenewface is called at 0x00B1D2FC when dns.root0 is non-null.",
+          "coverage": "The known-input pet route is wired through createNativeAddayPet and advanceSeason. It applies the modeled pet gates, raw randomface draws, slot overrides, root.beauty-equivalent face finalization, name generation, source/pet fields, and ordered face enqueue; focused adday pet tests cover success, misses, and malformed RNG.",
+          "unresolved": "Full upstream candidate/branch eligibility and alternate side-route effects, the pinned Float64 semantic meaning in slots 10-11, whole-xun Unity RNG order, creator field parity beyond mapped inputs, and controlled original-app output remain unresolved.",
+          "pet_generation_route_static_probe": {
+            "status": "PARTIALLY_SCHEDULED_FOR_KNOWN_GATES_AND_FACE_PAYLOAD",
+            "native_method": "person.addday()",
+            "gate_entry": "0x00B1BFD4",
+            "direct_predecessors": [
+              "0x00B1BD1C",
+              "0x00B1BD28",
+              "0x00B1BD78",
+              "0x00B1BDA8",
+              "0x00B1BDC8",
+              "0x00B1BDD4",
+              "0x00B1BE20"
+            ],
+            "gates": [
+              {
+                "address_range": [
+                  "0x00B1BFD4",
+                  "0x00B1C074"
+                ],
+                "source_tag_test": "person.tags.Contains(4) at 0x00B1BFEC",
+                "first_random": "UnityEngine.Random.value at 0x00B1BFF8",
+                "threshold_selection": {
+                  "when_tag_4_present": "1/36000",
+                  "otherwise": "1/360000",
+                  "compare": "Random.value < threshold continues the inner tag/flag checks; otherwise branches to 0xB1C074"
+                },
+                "secondary_checks": [
+                  "person.tags.Contains(20) at 0x00B1C030",
+                  "person.tags.Contains(21) at 0x00B1C050",
+                  "person.flags.Contains(0) at 0x00B1C06C"
+                ]
+              },
+              {
+                "address_range": [
+                  "0x00B1C074",
+                  "0x00B1C0EC"
+                ],
+                "source_tag_test": "person.tags.Contains(4) at 0x00B1C08C",
+                "second_random": "UnityEngine.Random.value at 0x00B1C098",
+                "threshold_selection": {
+                  "when_tag_4_present": "1/3600",
+                  "otherwise": "1/36000",
+                  "condition": "Random.value < threshold"
+                },
+                "flag_checks": [
+                  "person.flags.Contains(0) at 0x00B1C0C4",
+                  "person.flags.Remove(0) at 0x00B1C0E8 must return true to enter creation"
+                ]
+              }
+            ],
+            "decoded_threshold_literals": [
+              {
+                "name": "D9",
+                "value": 2.777777777777778e-05,
+                "used_at": [
+                  "0x00B1C00C",
+                  "0x00B1C0A4"
+                ]
+              },
+              {
+                "name": "D10",
+                "value": 0.0002777777777777778,
+                "used_at": [
+                  "0x00B1C0A4"
+                ]
+              },
+              {
+                "name": "D12",
+                "value": 2.777777777777778e-06,
+                "load": "0x00B1C008",
+                "used_at": [
+                  "0x00B1C00C"
+                ]
+              }
+            ],
+            "creation_entry": "On both routes, person.adday creates an ispet person, assigns its master to the source person, selects type 3/4, then calls dns.randomface; the face vector is beautified and saved through root.savenewface.",
+            "limitations": [
+              "This probe maps the static selector and payload path only; it does not schedule or execute pet creation in the prototype.",
+              "The surrounding adday RNG order and controlled original-app pet creation output remain unresolved."
+            ],
+            "gate_ingress_analysis": {
+              "friend_route_callgraph": {
+                "event_148_history_and_resources": {
+                  "event_148_gate_fragment": {
+                    "first_roll_gate_ingress": {
+                      "direct_predecessor_conditions": [
+                        {
+                          "address": "0x00B1EF24",
+                          "condition": "Random.value drawn at 0x00B1EF18 is compared with D11; route-specific reaching value unresolved."
+                        },
+                        {
+                          "address": "0x00B1EF30",
+                          "condition": "preceding Random.value < 1/36000"
+                        },
+                        {
+                          "address": "0x00B1EF44",
+                          "condition": "preceding Random.value < 1/36000"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "person_adday_missing_face_route": {
+        "entry_lookup": "person.id probes dns.personsface at 0x00B0D07C; an existing entry bypasses face creation.",
+        "parent_gates": "father and mother IDs separately probe dns.personsface at +0x40 at 0x00B0D104 and 0x00B0D13C; either missing key branches to randomface. These gates do not query dns.persons0.",
+        "parent_faces": "With both parent keys present, dns.personsface is queried for each face at 0x00B0D1CC and 0x00B0D1F8 before beanface.",
+        "beanface_callsite": "0x00B0D214",
+        "randomface_callsite": "0x00B0D2F0",
+        "child_id_slot_write": "person.adday writes the current person ID to the returned vector's slot 0 at 0x00B0D278 on the beanface path.",
+        "saveface_callsite": "0x00B0D350",
+        "unmodeled_adjacent_behavior": "The existing-face path's live/fly mutation and malformed parent-face exception behavior are not included in this missing-face helper."
+      },
+      "existing_adday_face_requeue_routes": [
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B14C60",
+          "person_id_load_callsite": "0x00B14C6C",
+          "try_get_value_callsite": "0x00B14C88",
+          "saveface_callsite": "0x00B14C9C",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B159FC",
+          "person_id_load_callsite": "0x00B15A08",
+          "try_get_value_callsite": "0x00B15A24",
+          "saveface_callsite": "0x00B15A38",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B160E4",
+          "person_id_load_callsite": "0x00B160F0",
+          "try_get_value_callsite": "0x00B1610C",
+          "saveface_callsite": "0x00B16120",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        },
+        {
+          "replica_helper": "convertNativeSaveToGame",
+          "native_method": "person.addday()",
+          "face_lookup_callsite": "0x00B17D30",
+          "person_id_load_callsite": "0x00B17D3C",
+          "try_get_value_callsite": "0x00B17D58",
+          "saveface_callsite": "0x00B17D6C",
+          "coverage": "Valid dns.personsface vectors are retained and queued; when a live-person face lookup misses and root0 exists, savenewface receives null, whose pinned JsonUtility.ToJson result is the empty string. Import and archive projection preserve that ordered queue entry; present malformed vectors remain unresolved."
+        }
+      ],
+      "qsavegame_flush": {
+        "method": "root.qsavegame()",
+        "queue_field": "dns.saveface at static +0xA8; mylist<String>.re is List<String> at +0x0",
+        "serialization": {
+          "to_json_callsite": "0x00B5469C",
+          "substring_callsite": "0x00B546B4",
+          "substring_start": 7,
+          "substring_length": "serialized length - 9"
+        },
+        "append_writer": {
+          "comma": {
+            "name": "qsavegame_saveface_comma",
+            "global_va": "0x1e595f0",
+            "file_offset": "0x1e595f0",
+            "encoded_usage": "0xa00004d1",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 616,
+            "metadata_data_index": 15805,
+            "byte_length": 1,
+            "literal": ",",
+            "reference_instruction_addresses": [
+              "0xb546c8",
+              "0xb546cc"
+            ]
+          },
+          "path": {
+            "name": "qsavegame_saveface_path",
+            "global_va": "0x1e59e48",
+            "file_offset": "0x1e59e48",
+            "encoded_usage": "0xa00006e7",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 883,
+            "metadata_data_index": 23350,
+            "byte_length": 16,
+            "literal": "/persons_face.sa",
+            "reference_instruction_addresses": [
+              "0xb546f8",
+              "0xb546fc"
+            ]
+          },
+          "stream_writer_constructor": "0x00B54730",
+          "append_argument": true,
+          "write_callsite": "0x00B54758"
+        },
+        "clear_after_write": {
+          "method_reference_global_va": "0x1e43c88",
+          "method_reference": {
+            "usage_global": "0x1e43c88",
+            "encoded_usage": "0xc000686d",
+            "usage_kind": "MethodRef",
+            "method_spec_index": 13366,
+            "method_definition_index": 10244,
+            "method_token": "0x6002805",
+            "declaring_type": "System.Collections.Generic.List`1",
+            "method_name": "Clear",
+            "generic_class_inst_index": 113,
+            "generic_method_inst_index": -1
+          },
+          "callsite": "0x00B54790",
+          "ordering": "List<String>.Clear follows StreamWriter.Write in the qsavegame instruction stream."
+        },
+        "conclusion": "The pinned native path appends queued face JSON rows to persons_face.sa and clears dns.saveface.re after Write; this writer does not merge or deduplicate queued IDs.",
+        "limitations": [
+          "The prototype now preserves append order and repeated-ID snapshots for routes that enqueue explicit nativeFaceSaveQueue entries; legacy boolean-only saves can only fall back to one current vector per marked person.",
+          "Unwired or partial savenewface callers and original-app ZIP acceptance/reload remain unverified."
+        ]
+      },
+      "persons_face_load_semantics": {
+        "archive_path": {
+          "name": "loadgame_persons_face_path",
+          "global_va": "0x1e59e40",
+          "file_offset": "0x1e59e40",
+          "encoded_usage": "0xa00006e5",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 882,
+          "metadata_data_index": 23337,
+          "byte_length": 13,
+          "literal": "/persons_face",
+          "reference_instruction_addresses": [
+            "0xc0038c",
+            "0xc00390"
+          ]
+        },
+        "table_value_type": "dns.personsface is Dictionary<Int32, Int32[]> at static field +0x40",
+        "iteration": {
+          "list_enumerator_move_next_callsite": "0x00C004B0",
+          "method_entry": "0x00CD3290",
+          "loop_back_edge": "0x00C00588 -> 0x00C004A8"
+        },
+        "assignment": {
+          "native_array": "Each non-null, non-empty deserialized Int32[] is held in X20; its slot 0 is loaded as the Int32 key.",
+          "dictionary_field_load": "dns.personsface at +0x40, loaded at 0x00C00568",
+          "set_item_callsite": "0x00C00584 -> Dictionary<TKey,TValue>.set_Item at 0x00CC0444",
+          "set_item_method": "System.Void set_Item(TKey key, TValue value)"
+        },
+        "duplicate_row_precedence": "Rows are traversed in serialized list order and each non-empty vector is assigned with Dictionary.set_Item using vector[0]. Repeated IDs therefore leave the final assigned vector in dns.personsface; this matches nativeAppearanceByPersonId's last-write-wins map before renderer-vector validation.",
+        "fail_fast_error_types": {
+          "null_vector_reference": {
+            "loadgame_branch": "0x00C00558 CBZ X20 -> 0x00C01C64",
+            "runtime_wrapper_call": "0x00A54BA0 -> 0x00A97BB8",
+            "managed_exception_type": "System.NullReferenceException",
+            "exception_name_address": "0x01C2D9BA"
+          },
+          "empty_vector": {
+            "loadgame_branch": "0x00C00560 CBZ W8 -> 0x00C01C6C before slot-0 read",
+            "runtime_wrapper_call": "0x00A54BAC -> 0x00A97C18",
+            "managed_exception_type": "System.IndexOutOfRangeException",
+            "exception_name_address": "0x01C2DA03"
+          },
+          "local_error_names": {
+            "missing_or_null_decoded_vector": "NullReferenceException",
+            "empty_vector": "IndexOutOfRangeException"
+          }
+        },
+        "limitations": [
+          "Null array references raise System.NullReferenceException and empty vectors raise System.IndexOutOfRangeException before assignment; the local importer maps absent/null decoded vectors and empty vectors to those error.name values. Missing-field and malformed JSON deserialization behavior remains unverified, as do exact native messages/stack traces.",
+          "A controlled generated .sa load/save/restart in the original app remains unverified."
+        ]
+      },
+      "loadgame_face_restore_route": {
+        "native_method": "root.loadgame() / <loadgame>d__46.MoveNext()",
+        "face_dictionary": "dns.personsface at static +0x40",
+        "dictionary_key": "current loaded person ID from person +0x28 at 0x00C07618",
+        "root_receiver": "dns.root0 at static +0x28",
+        "lookup": "Dictionary<Int32, Int32[]>.TryGetValue at 0x00C0762C",
+        "lookup_result_use": "The TryGetValue bool in X0 is not tested. The 0x00C07630 guard checks X21 (dns.root0), then 0x00C07634 loads the out-vector, 0x00C07638 restores X0=X21, and 0x00C07640 calls savenewface; the next instruction continues without testing the call result.",
+        "call_condition": "savenewface is called when dns.root0 is non-null, regardless of the TryGetValue bool result.",
+        "saveface_callsite": "0x00C07640",
+        "coverage": "The pinned loader assigns serialized persons_face rows in source order by vector[0], so duplicate IDs are last-write-wins. Valid imported vectors are attached by embedded ID and marked nativeFaceSaveQueued; when a lookup misses and root0 exists, the out-vector reaches savenewface regardless of TryGetValue's bool result. The pinned UnityEngine.JsonUtility.ToJson(null) result is the empty string, and savenewface appends that result to dns.saveface.re when its wrapper and List exist. The local importer and archive projection now preserve that ordered empty-string entry. See native-person-face-lookup-miss-analysis.json.",
+        "unresolved": "Present malformed vectors and missing-field/malformed JSON deserialization behavior, exact native exception messages/stack traces, later runtime replacement/mutation of the statically initialized dns.saveface.re queue, and original-app ZIP acceptance/load-save-restart remain unresolved."
+      },
+      "disstartgame_founder_face_route": {
+        "native_method": "root.disstartgame()",
+        "face_dictionary": "dns.personsface at static +0x40",
+        "lookup_callsite": "0x00B610DC",
+        "saveface_callsite": "0x00B610E4",
+        "coverage": "The local fresh-start constructor retains a validated supplied founder vector and marks it nativeFaceSaveQueued for archive projection.",
+        "unresolved": "The exact source of the native initial founder vector and missing lookup behavior remain partial."
+      },
+      "verified_deferred_routes": [
+        {
+          "replica_helper": "createNativeChampionshipCandidate + resolveNativeChampionshipDecision",
+          "creator_method": "root.showchampion1()",
+          "creator_callsite": "0x00B82528",
+          "save_method": "root.dischampion()",
+          "saveface_callsite": "0x00B83EA0",
+          "queue_timing": "only after the candidate's master-selection or no-master confirmation succeeds"
+        }
+      ],
+      "archive_projection": "Replica appends valid explicit nativeFaceSaveQueue snapshots in recorded order, including repeated IDs and changed vectors for the same ID. Mapped creator, import/restore, founder, and confirmed championship routes feed this queue; legacy boolean-only saves retain a one-vector-per-person fallback. The archive projection uses json-string encoding only when the source persons_face table format is confirmed.",
+      "unverified": "Unwired or partial savenewface callers, malformed/missing parent vectors on the beanface path, exact native exception messages/stack traces, missing-field/malformed JSON deserialization, original-app ZIP acceptance/reload, exact startup founder vector sourcing, the branch predicates and RNG order of the two classified adday postprocessing routes, and deferred championship decision timing remain unresolved. The root.loadgame missing-key path now has pinned null-to-empty-string serialization and queue append evidence; load duplicate-row precedence, native exception type names for null-reference/empty-array branches, local error.name mapping, and qsavegame append/clear calls are also hash-pinned or regression-tested. This does not prove original-app runtime acceptance or full game equivalence."
+    },
+    "equipment_categories": [
+      {
+        "category": 0,
+        "random_value_call": "0x00B1B828",
+        "createquip_call": "0x00B1B868",
+        "set_owner_call": "0x00B1B880",
+        "setequip_call": "0x00B1B894"
+      },
+      {
+        "category": 1,
+        "random_value_call": "0x00B1B89C",
+        "createquip_call": "0x00B1B8DC",
+        "set_owner_call": "0x00B1B8F4",
+        "setequip_call": "0x00B1B908"
+      },
+      {
+        "category": 2,
+        "random_value_call": "0x00B1B910",
+        "createquip_call": "0x00B1B950",
+        "set_owner_call": "0x00B1B968",
+        "setequip_call": "0x00B1B97C"
+      },
+      {
+        "category": 3,
+        "random_value_call": "0x00B1B984",
+        "createquip_call": "0x00B1B9C4",
+        "set_owner_call": "0x00B1B9DC",
+        "setequip_call": "0x00B1B9F0"
+      },
+      {
+        "category": 4,
+        "random_value_call": "0x00B1B9F8",
+        "createquip_call": "0x00B1BA38",
+        "set_owner_call": "0x00B1BA50",
+        "setequip_call": "0x00B1BA64"
+      }
+    ],
+    "direct_random_callsite_census": {
+      "adday_postcreator": [
+        {
+          "address": "0x00B189A0",
+          "target": "0x016E6724",
+          "api": "UnityEngine.Random.Range(float, float)",
+          "instruction": "0x00B189A0 BL 0x16E6724"
+        },
+        {
+          "address": "0x00B189DC",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B189DC BL 0x16E6848"
+        },
+        {
+          "address": "0x00B1B7C4",
+          "target": "0x016E6724",
+          "api": "UnityEngine.Random.Range(float, float)",
+          "instruction": "0x00B1B7C4 BL 0x16E6724"
+        },
+        {
+          "address": "0x00B1B828",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B1B828 BL 0x16E6848"
+        },
+        {
+          "address": "0x00B1B89C",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B1B89C BL 0x16E6848"
+        },
+        {
+          "address": "0x00B1B910",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B1B910 BL 0x16E6848"
+        },
+        {
+          "address": "0x00B1B984",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B1B984 BL 0x16E6848"
+        },
+        {
+          "address": "0x00B1B9F8",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B1B9F8 BL 0x16E6848"
+        }
+      ],
+      "root_guestevent": [
+        {
+          "address": "0x00B85B7C",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B85B7C BL 0x16E6848"
+        },
+        {
+          "address": "0x00B85BA0",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85BA0 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85C04",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B85C04 BL 0x16E6848"
+        },
+        {
+          "address": "0x00B85C20",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85C20 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85C50",
+          "target": "0x016E6848",
+          "api": "UnityEngine.Random.value",
+          "instruction": "0x00B85C50 BL 0x16E6848"
+        },
+        {
+          "address": "0x00B85C74",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85C74 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85CBC",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85CBC BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85D04",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85D04 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85D80",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85D80 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85DDC",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85DDC BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85E3C",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85E3C BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85E84",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85E84 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85ED0",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85ED0 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85F18",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85F18 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85F60",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85F60 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85FAC",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85FAC BL 0x16E6780"
+        },
+        {
+          "address": "0x00B85FF4",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B85FF4 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B86040",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B86040 BL 0x16E6780"
+        },
+        {
+          "address": "0x00B86088",
+          "target": "0x016E6780",
+          "api": "UnityEngine.Random.Range(int, int)",
+          "instruction": "0x00B86088 BL 0x16E6780"
+        }
+      ],
+      "adday_postcreator_static_site_count": 8,
+      "guestevent_static_site_count": 19,
+      "interpretation": "Static call instructions, not a per-invocation draw count; equipment routes are conditional and root.guestevent has its own branches. root.createquip transitive draws and whole-adday RNG state/order remain unresolved."
+    },
+    "pinned_instructions": {
+      "generated_id_dictionary_lookup": "BL 0xCC027C",
+      "dictionary_get_item_entry": "STP X28, X27, [X31 - 0x60]!",
+      "save_created_person_face": "BL 0xB61CF4",
+      "save_face_method_entry": "SUB X31, X31, 0x40",
+      "save_face_json_serialize": "BL 0x173EC80",
+      "save_face_dns_wrapper_field": "LDR X8, [X8 + 0xA8]",
+      "save_face_inner_list_field": "LDR X0, [X8 + 0x10]",
+      "save_face_list_add": "BL 0xB29F14",
+      "family_range": "BL 0x16E6724",
+      "family_range_min": "FMOV S0, 4",
+      "family_range_max_low": "MOVZ W8, 0xAE14",
+      "family_range_max_high": "MOVK W8, 0x40DF0000",
+      "family_range_truncate": "FCVTZS W8, S0",
+      "set_family": "BL 0xB3F424",
+      "copy_source_level_l": "LDR W1, [X19 + 0xD8]",
+      "set_initial_level_l": "BL 0xB40150",
+      "level_adjust_random_value": "BL 0x16E6848",
+      "increase_threshold": "MOVK X8, 0x3FD30000",
+      "increase_threshold_branch": "B.PL 0xB1B724",
+      "increase_level_by_one": "ADD W1, W8, 0x1",
+      "increase_level_cap_check": "CMP W8, 0x9",
+      "decrease_threshold_low": "ORR X8, X31, 0x3333333333333333",
+      "decrease_threshold_high": "MOVK X8, 0x3FE30000",
+      "decrease_threshold_branch": "B.PL 0xB1B768",
+      "decrease_level_by_one": "SUB W1, W8, 0x1",
+      "decrease_level_floor_check": "TBZ X8, 0x1F, 0xB1B768",
+      "decrease_level_floor_zero": "MOVZ W1, 0x0",
+      "set_live_true": "BL 0xB3F0C0",
+      "set_live_value": "MOVZ W1, 0x1",
+      "set_guest_true": "BL 0xB402AC",
+      "set_guest_value": "MOVZ W1, 0x1",
+      "set_level_s_two": "BL 0xB40210",
+      "set_level_s_value": "MOVZ W1, 0x2",
+      "agemax_call": "BL 0xB40AAC",
+      "age_range_min": "MOVZ W8, 0xCCCD",
+      "age_range_max": "MOVZ W8, 0x999A",
+      "age_random_range": "BL 0x16E6724",
+      "age_factor_sixty_percent": "MOVK X8, 0x3FE30000",
+      "age_calculation_truncate": "FCVTZS W8, D0",
+      "set_calculated_age": "BL 0xB3F384",
+      "age_minimum_check": "B.GT 0xB1B824",
+      "age_minimum_fifteen": "MOVZ W1, 0xF",
+      "set_age_minimum": "BL 0xB3F384",
+      "guestevent_person_argument": "MOV X1, X20",
+      "guestevent_call": "BL 0xB85B28",
+      "guestevent_entry": "SUB X31, X31, 0x30",
+      "createquip_entry": "SUB X31, X31, 0xB0",
+      "equip_set_owner_entry": "SUB X31, X31, 0x40",
+      "person_setequip_entry": "STP X20, X19, [X31 - 0x20]!"
+    },
+    "limitations": [
+      "The mapped generated-guest creator and post-creator fields plus the dns.saveface.re queue append are integrated. Explicit queue snapshots retain their local order and repeated-ID history; partial/unwired savenewface routes, duplicate-row reload behavior, original-app acceptance, whole-adday Unity RNG state, and transitive root.createquip draw parity remain unverified."
+    ]
+  },
+  "event81_generated_person_guest_routing": {
+    "person_guest_field": "person._guest at +0x158",
+    "routing": {
+      "guest_false": "branches to 0x00B219A4 and reaches the event81 non-guest producer at 0x00B21A34",
+      "guest_true": "falls through to a three-element String[] producer at 0x00B20F3C and root.addevent at 0x00B20FCC"
+    },
+    "guest_route_array_typeinfo": {
+      "global_va": "0x1e34250",
+      "encoded_usage": "0x20003f8f",
+      "usage_kind": 1,
+      "note": "Raw ARM64 ADRP/ADD resolves the String[] typeinfo cell used by newarr; Cpp2IL's displayed page target is not the raw binary target."
+    },
+    "guest_route_literal": {
+      "name": "event81_generated_guest_route_key",
+      "global_va": "0x1e6af60",
+      "file_offset": "0x1e6af60",
+      "encoded_usage": "0xa0004b35",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9626,
+      "metadata_data_index": 291039,
+      "byte_length": 7,
+      "literal": "event34",
+      "reference_instruction_addresses": [
+        "0xb20f6c",
+        "0xb20f70"
+      ],
+      "raw_arm64_words": {
+        "0x00B20F6C": "0xd0009a48",
+        "0x00B20F70": "0x913d8108"
+      }
+    },
+    "payload": [
+      "event34",
+      "person.id.ToString()",
+      "current [SP+0x64] candidate id.ToString()"
+    ],
+    "queue_dispatch": "root.dayevent's event34 dispatcher and callbacks 35/36 are mapped in native-autorecruitment-analysis.json; the existing nativeGuestRelationshipProposalModal consumes this event34 queue.",
+    "pinned_instructions": {
+      "candidate_guest_field": "LDRB W9, [X20 + 0x158]",
+      "guest_false_routes_to_event81_builder": "TBZ X9, 0x0, 0xB219A4",
+      "guest_true_falls_through_to_alternate_builder": "CBNZ W8, 0xB20F48",
+      "guest_route_array_typeinfo_page_cpp2il_display": "ADRP X8, 0x1314000",
+      "guest_route_array_typeinfo_address_cpp2il_display": "ADD X8, X8, 0x250",
+      "guest_route_key_page_cpp2il_display": "ADRP X8, 0x134A000",
+      "guest_route_key_address_cpp2il_display": "ADD X8, X8, 0xF60",
+      "guest_route_key_element0_index": "MOVZ X1, 0x0",
+      "guest_route_key_element0_set": "BL 0x9465BC",
+      "guest_route_source_id_receiver": "ADD X0, X19, 0x28",
+      "guest_route_source_id_to_string": "BL 0xF5955C",
+      "guest_route_source_id_element_index": "MOVZ W1, 0x1",
+      "guest_route_source_id_element_set": "BL 0x9465BC",
+      "guest_route_candidate_id_receiver": "ADD X0, X31, 0x64",
+      "guest_route_candidate_id_to_string": "BL 0xF5955C",
+      "guest_route_candidate_id_element_index": "MOVZ W1, 0x2",
+      "guest_route_candidate_id_element_set": "BL 0x9465BC",
+      "guest_route_array_length": "MOVZ W1, 0x3",
+      "guest_route_addevent": "BL 0xBD5900",
+      "event81_non_guest_addevent": "BL 0xBD5900"
+    },
+    "limitations": [
+      "root.checklive excludes guest records from dns.persons0; the generated guest now enters this event34 route from the mapped event81 creator path. Unity RNG state/order, complete adday execution parity, and the native root.events array's full payload representation remain incomplete."
+    ]
+  },
+  "decoded_string_literals": {
+    "event81_dispatch_key": {
+      "name": "event81_dispatch_key",
+      "global_va": "0x1e6af80",
+      "file_offset": "0x1e6af80",
+      "encoded_usage": "0xa0004b3d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9630,
+      "metadata_data_index": 291067,
+      "byte_length": 7,
+      "literal": "event81",
+      "reference_instruction_addresses": [
+        "0xb93fb4",
+        "0xb93fb8"
+      ]
+    },
+    "event81_name_template": {
+      "name": "event81_name_template",
+      "global_va": "0x1e6e478",
+      "file_offset": "0x1e6e478",
+      "encoded_usage": "0xa000587b",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11325,
+      "metadata_data_index": 310175,
+      "byte_length": 4,
+      "literal": "name",
+      "reference_instruction_addresses": [
+        "0xb94070",
+        "0xb94074"
+      ]
+    },
+    "event81_prefix": {
+      "name": "event81_prefix",
+      "global_va": "0x1e6b898",
+      "file_offset": "0x1e6b898",
+      "encoded_usage": "0xa0004d83",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9921,
+      "metadata_data_index": 293839,
+      "byte_length": 9,
+      "literal": "eventt810",
+      "reference_instruction_addresses": [
+        "0xb940c0",
+        "0xb940c4"
+      ]
+    },
+    "event81_suffix": {
+      "name": "event81_suffix",
+      "global_va": "0x1e6b8a0",
+      "file_offset": "0x1e6b8a0",
+      "encoded_usage": "0xa0004d85",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9922,
+      "metadata_data_index": 293848,
+      "byte_length": 9,
+      "literal": "eventt811",
+      "reference_instruction_addresses": [
+        "0xb9412c",
+        "0xb94130"
+      ]
+    },
+    "event113_dispatch_key": {
+      "name": "event113_dispatch_key",
+      "global_va": "0x1e6af48",
+      "file_offset": "0x1e6af48",
+      "encoded_usage": "0xa0004b2f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9623,
+      "metadata_data_index": 291015,
+      "byte_length": 8,
+      "literal": "event113",
+      "reference_instruction_addresses": [
+        "0xb94460",
+        "0xb94464"
+      ]
+    },
+    "event113_name_template": {
+      "name": "event113_name_template",
+      "global_va": "0x1e6e478",
+      "file_offset": "0x1e6e478",
+      "encoded_usage": "0xa000587b",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11325,
+      "metadata_data_index": 310175,
+      "byte_length": 4,
+      "literal": "name",
+      "reference_instruction_addresses": [
+        "0xb9459c",
+        "0xb945a0"
+      ]
+    },
+    "event113_prefix": {
+      "name": "event113_prefix",
+      "global_va": "0x1e6b040",
+      "file_offset": "0x1e6b040",
+      "encoded_usage": "0xa0004b6d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9654,
+      "metadata_data_index": 291288,
+      "byte_length": 10,
+      "literal": "eventt1130",
+      "reference_instruction_addresses": [
+        "0xb945e4",
+        "0xb945e8"
+      ]
+    },
+    "event113_suffix": {
+      "name": "event113_suffix",
+      "global_va": "0x1e6b048",
+      "file_offset": "0x1e6b048",
+      "encoded_usage": "0xa0004b6f",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9655,
+      "metadata_data_index": 291298,
+      "byte_length": 10,
+      "literal": "eventt1131",
+      "reference_instruction_addresses": [
+        "0xb94650",
+        "0xb94654"
+      ]
+    }
+  },
+  "pinned_instructions": {
+    "event81_mismatch_routes_to_event113": "CBZ W8, 0xB94438",
+    "event113_mismatch_routes_to_following_dispatch": "CBZ W8, 0xB94888",
+    "event81_payload_name_id": "LDR X0, [X8 + 0x28]",
+    "event81_payload_second_id": "LDR X0, [X8 + 0x30]",
+    "event113_payload_name_id": "LDR X0, [X8 + 0x28]",
+    "event113_payload_second_id": "LDR X0, [X8 + 0x30]",
+    "event81_accept_callback": "MOVZ W9, 0x51",
+    "event81_decline_callback": "MOVZ W9, 0x52",
+    "event113_accept_callback": "MOVZ W9, 0x71",
+    "event113_decline_callback": "MOVZ W9, 0x72",
+    "event113_first_predicate": "CBZ W0, 0xB937D8",
+    "event113_first_dictionary_receiver": "LDR X0, [X8 + 0x30]",
+    "event113_first_key_argument": "STR W21, [X31 + 0x58]",
+    "event113_first_contains_key_call": "BL 0xCC0DE4",
+    "event113_second_predicate": "CBZ W0, 0xB937D8",
+    "event113_second_dictionary_receiver": "LDR X0, [X8 + 0x30]",
+    "event113_second_key_argument": "STR W20, [X31 + 0x58]",
+    "event113_second_contains_key_call": "BL 0xCC0DE4",
+    "event113_missing_payload_events_list": "LDR X0, [X19 + 0xD0]",
+    "event113_missing_payload_remove_index_zero": "MOVZ W1, 0x0",
+    "event113_missing_payload_remove_event": "BL 0xD04938",
+    "event113_missing_payload_resume_dayevent": "BL 0xB93298"
+  },
+  "prototype_integration": {
+    "prompt_display_module": "src/native-event81-113-display.mjs",
+    "modal_entrypoint": "src/main.mjs nativeRelationshipProposalModal",
+    "choice_resolution": "src/game.mjs resolveNativeRelationshipProposal",
+    "event81_generated_guest_route": {
+      "runtime_helper": "src/game.mjs createNativeEvent81GeneratedGuest",
+      "creation_result": "generated-guest-event34-pending",
+      "creator_callsite": "0x00B18938",
+      "guest_route_callsite": "0x00B20FCC",
+      "advance_season_summary": "nativeEvent81GeneratedGuests",
+      "callback_role_projection": "Replica inference: resolveNativeGuestRelationshipProposal selects the joining guest from the two participant guest flags, covering the event81 route where the generated guest is the second participant; unresolved equal/unknown guest flags stop safely. Native callback-role equivalence is not runtime-confirmed.",
+      "coverage": "Mapped creator fields, post-creator family/level/age/equipment loop, guestevent scheduling slice, event34 prompt queue, role-aware callbacks, and guarded persons_face projection across five direct creator routes plus the deferred championship decision route are integrated; explicit queue snapshots preserve append order and repeated IDs, and local import rejects absent/null decoded vectors and empty arrays with error names matching the pinned native NullReferenceException/IndexOutOfRangeException branches, while missing-field/malformed JSON deserialization, exact messages/stacks, partial/unwired callers, original-app ZIP acceptance/reload, and full native RNG remain partial."
+    },
+    "status": "PARTIAL_EVENT81_SCAN_SELECTOR_CREATOR_POSTCREATOR_AND_GUEST_EVENT34_INTEGRATED; five direct generated-person routes plus the deferred championship decision route now project savenewface vectors into guarded persons_face save rows; the 15-callsite census is fully classified (five verified, nine partial, one deferred, zero unmodeled), while partial routes still lack exact trigger or side-effect semantics, including two adday postprocessing routes now pinned in evidence; qsavegame append/clear and persons_face duplicate-row last-write-wins load precedence are hash-pinned, explicit queue snapshots preserve local order/repeated IDs, and serialized persons_face rows with missing/null/empty vectors fail closed before prototype import, while a missing dictionary key queues its pinned empty-string serialization, but exact native exception details, malformed JSON, original-app acceptance, the 135-callsite pre-selector region, Unity-wide RNG state, transitive createquip draw parity, event expiry effects, and event81 callback parity remain incomplete; event113 tag-dependent preselector, rarity/flag/partner gate, conditional pet-age exit, blankfriends traversal, and missing-pet dispatch skip are modeled as an isolated helper; shared advanceSeason RNG placement remains unresolved; original-app UI and replay parity are not established"
+  },
+  "overall_gameplay_equivalence": "NOT_ESTABLISHED"
+}

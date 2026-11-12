@@ -1,0 +1,338 @@
+{
+  "schema_version": 3,
+  "date": "2026-10-25",
+  "scope": "Read-only browsing of the native dead-person and history tables already stored in the browser's IndexedDB archive.",
+  "implementation": {
+    "module": "src/native-archive-view.mjs",
+    "ui": "src/main.mjs",
+    "storage": "loadNativeSaveArchiveAsync reads the existing native-archive IndexedDB store on demand; the source tables are not copied into gameplay state.",
+    "entry_points": [
+      "Disciple roster → native dead-person archive",
+      "Chronicle → native history archive"
+    ],
+    "interaction": [
+      "50 rows per page",
+      "Dead-person search across name, ID, realm/layer, age, event number, sex, and job fields",
+      "History search across confirmed row values, preserved numeric payload, unique roster-name matches, and allowlisted rendered formatter text.",
+      "Selecting a history row displays the confirmed person.id/year/event-code row and corresponding [year, event-code, tail...] formatter input, a reconstructed formatter phrase or segment set for allowlisted events, the remaining resource details, and all original fields; rendered confirmed text can also be searched; row data stays unmodified."
+    ]
+  },
+  "live_native_table_shape": {
+    "source": "Read-only aggregate output of scripts/analyze_native_save_directory.mjs against the installed app's Documents directory.",
+    "privacy": "Only record counts, field names, primitive types, and aggregate array-shape counts were emitted. Individual save values, filenames outside the table labels, and the UUID were not emitted or written.",
+    "deadpersons_n_value": {
+      "record_count": 9494,
+      "record_type": "object",
+      "all_rows_have": {
+        "id": "number",
+        "namel": "string",
+        "namef": "string",
+        "_level_l": "number",
+        "_level_s": "number",
+        "_age": "number",
+        "_live": "boolean",
+        "_leave": "boolean",
+        "_fly": "boolean",
+        "eventnum": "number",
+        "equip": "array[5]<number>",
+        "_effect0": "array[11]<number>",
+        "_effect1": "array[11]<number>",
+        "_effect2": "array[11]<number>"
+      }
+    },
+    "persons_log": {
+      "record_count": 124802,
+      "record_type": "object",
+      "record_field": "re",
+      "re_array_length_counts": {
+        "3": 2535,
+        "4": 4035,
+        "5": 88507,
+        "6": 13694,
+        "7": 2403,
+        "8": 13628
+      },
+      "re_element_type": "number"
+    }
+  },
+  "history_payload_probe": {
+    "authority": "Aggregate-only probe of the installed save plus hash-pinned shipped history handlers and raw ARM64/IL2CPP literal decoding.",
+    "rows_scanned": 124802,
+    "statically_known_event_ids": [
+      7,
+      17,
+      18,
+      19,
+      20,
+      47,
+      48,
+      49,
+      63,
+      64,
+      68,
+      74,
+      93,
+      97,
+      105,
+      106,
+      125
+    ],
+    "known_event_id_matches_by_zero_based_payload_index": {
+      "0": 404,
+      "1": 3,
+      "2": 2019
+    },
+    "interpretation": "Hash-pinned person.addhistory evidence confirms person.history receives [year, event-code, tail...] and a separate [person.id, year, event-code, tail...] row is serialized into dns.saveinfolog. root.qsavegame serializes that list, removes the outer wrapper, and writes comma-separated rows to persons_log.sa; the native parser decodes each row as persons_log.re with a numeric array. The installed save's aggregate event-position counts corroborate the layout. root.redate derives year = floor(time / 36) + 1; the exact per-event cache refresh order and unknown tail meanings remain open.",
+    "localized_resource_candidates": {
+      "93": {
+        "key": "eventbt0",
+        "text": "使用仙靈延寿丹增加壽元",
+        "evidence": "research/evidence/native-lifespan-pill-analysis.json",
+        "limit": "The fixed text is confirmed in the sect formatter and a personal event-93 writer exists; the full personal-history output segment layout is not recovered."
+      },
+      "105": {
+        "key": "eventt1050",
+        "text": "被掌門逐出師門。他痛哭流涕，一步三回頭的下了山",
+        "evidence": "research/evidence/native-exile-action-analysis.json",
+        "limit": "The personal record [native-time, 105] and fixed event resource are confirmed; the full personal-history output segment layout is not recovered."
+      },
+      "106": {
+        "key": "eventt1060",
+        "text": "被掌門逐出師門。他離去前一言不發，眼神中似有恨意",
+        "evidence": "research/evidence/native-exile-action-analysis.json",
+        "limit": "The personal record [native-time, 106] and fixed event resource are confirmed; the full personal-history output segment layout is not recovered."
+      },
+      "125": {
+        "key": "eventt1251",
+        "text": "被逐出師門，心境動搖，突破成功率-5%",
+        "evidence": "research/evidence/native-exile-action-analysis.json",
+        "limit": "The personal input shape and formatter segment assembly are confirmed; original-app line wrapping and controlled rendering remain unverified."
+      }
+    },
+    "position_probe_evidence": [
+      "research/evidence/native-exile-history-analysis.json",
+      "research/evidence/native-person-death-analysis.json",
+      "research/evidence/native-lifespan-pill-analysis.json",
+      "research/evidence/native-guest-departure-analysis.json",
+      "research/evidence/native-person-history-year-analysis.json"
+    ],
+    "privacy": "Only aggregate event-code occurrences and aggregate live/dead person-ID join counts were emitted; no individual payloads, IDs, timestamps, or UUID were emitted.",
+    "derived_person_history_layout": {
+      "source_evidence": [
+        "research/evidence/native-exile-history-analysis.json",
+        "research/evidence/native-person-history-year-analysis.json"
+      ],
+      "target_field": "person.history at +0x50 receives [year, event-code, tail...]; an ID-prefixed copy is serialized as the persons_log row",
+      "person_history_payload_layout": [
+        "year value read from root.ints['year']",
+        "event-code",
+        "tail..."
+      ],
+      "constructed_json_row_layout": [
+        "person.id",
+        "year value read from root.ints['year']",
+        "event-code",
+        "tail..."
+      ],
+      "json_sink": "myarray<System.Int32> JSON string is appended to dns.saveinfolog.re; root.qsavegame writes its comma-separated rows to persons_log.sa",
+      "confidence": "confirmed by hash-pinned person.addhistory and root.qsavegame ARM64, IL2CPP TypeInfo/MethodRef metadata, and native parser shape",
+      "persons_log_binding_confidence": "confirmed: dns.saveinfolog records are written to persons_log.sa and decode to the installed persons_log.re numeric-array shape",
+      "native_year_semantics": {
+        "native_key": "year",
+        "source": "person.addhistory -> mydicint.get_Item(root.ints, 'year')",
+        "year_formula": "floor(time / 36) + 1 (written by root.redate)",
+        "header_precision": "year only; no month/xun is present in the decoded header",
+        "confidence": "derived from hash-pinned shipped ARM64 and IL2CPP metadata",
+        "evidence": "research/evidence/native-person-history-year-analysis.json",
+        "limitations": [
+          "The value is read from the year key at each call site; refresh order before every event is unverified.",
+          "Unknown trailing fields may carry additional values."
+        ]
+      }
+    },
+    "person_id_join_probe": {
+      "source": "Aggregate-only rerun of scripts/analyze_native_save_directory.mjs against the installed save",
+      "rows_scanned": 124802,
+      "rows_with_integer_at_index0": 124802,
+      "index0_matches_live_person_ids": 0,
+      "index0_matches_archived_dead_person_ids": 64068,
+      "index0_matches_either_person_table": 64068,
+      "interpretation": "The first field is statically confirmed as person.id. This aggregate join describes matches in the imported live and archived-dead tables; it does not identify rows whose person is absent from those two tables. No individual IDs were emitted."
+    }
+  },
+  "verification": {
+    "archive_view_tests": "PASS: 55/55 focused tests include exact event 19 and 20 payload shapes, malformed rows, and archive rendering.",
+    "ui_tests": "PASS: IndexedDB/DOM mock renders event 19 and 20 archive detail phrases and preserves the native archive read-only boundary.",
+    "full_suite": "PASS: npm test, 423/423 tests.",
+    "static_analysis": "PASS: hash-pinned event 19/20 analyzer.",
+    "syntax": "PASS: Node syntax checks for touched JS and Python AST parse for analyzer.",
+    "limitations": [
+      "Original-app runtime I/O parity and native UI line wrapping are not verified.",
+      "Broader game fidelity remains incomplete; this increment only covers native personal-history death events 19/20."
+    ]
+  },
+  "status": "PARTIAL: selected native personal-history events are evidence mapped; remaining event branches and original-app behavioral parity remain open.",
+  "personal_history_rendering": {
+    "status": "IMPLEMENTED_AND_AUTOMATED_TESTS_PASS",
+    "implementation": {
+      "adapter": "src/native-archive-view.mjs:nativeArchivePersonalHistoryRecord",
+      "renderer": "src/native-history-display.mjs:nativePersonHistoryDisplay",
+      "ui": "src/main.mjs:nativeArchivePage",
+      "original_archive_rows_mutated": false,
+      "year_source": "The year field in the confirmed persons_log row; formatter-only local season is adapted from this saved year.",
+      "strictness": "Only allowlisted event IDs with exact evidence-backed tail lengths and signed Int32 tail values are adapted; unsupported rows stay raw.",
+      "lookup_rules": "Person name/family/star lookups read livepersons_n_value first (the decoded native table name), falling back to the older persons_n_value fixture alias only when the native table is absent; archived dead records come from deadpersons_n_value. IDs must be unique across the selected live and dead tables. Books require a nonempty saved _name. Legacy names use the saved record and existing native-name resolver. Sect name comes from the imported native help map.",
+      "year_provenance_override": "Rendered metadata is labeled native-persons-log-row; this does not prove root.ints[year] refresh order before each event.",
+      "search": "Known rendered formatter text is included in archive-history query matching; raw numeric payload and unique name-candidate search remain available.",
+      "decoded_live_person_table": "livepersons_n_value; nativeArchiveLivePersonRecords preserves fallback to the persons_n_value alias for older fixtures."
+    },
+    "structured_formatter_events": {
+      "2": [
+        "year",
+        "event"
+      ],
+      "7": [
+        "year",
+        "event",
+        "sourcePersonId",
+        "legacyId"
+      ],
+      "12": [
+        "year",
+        "event",
+        "bookId"
+      ],
+      "17": [
+        "year",
+        "event",
+        "heirPersonId",
+        "legacyId"
+      ],
+      "18": [
+        "year",
+        "event",
+        "legacyId"
+      ],
+      "35": [
+        "year",
+        "event",
+        "partnerPersonId"
+      ],
+      "37": [
+        "year",
+        "event",
+        "age",
+        "partnerPersonId"
+      ],
+      "47": [
+        "year",
+        "event",
+        "relationCode",
+        "sourcePersonId"
+      ],
+      "48": [
+        "year",
+        "event",
+        "relationCode",
+        "sourcePersonId"
+      ],
+      "49": [
+        "year",
+        "event",
+        "relationCode",
+        "sourcePersonId"
+      ],
+      "68": [
+        "year",
+        "event",
+        "relationCode",
+        "sourcePersonId"
+      ],
+      "78": [
+        "year",
+        "event",
+        "familyCode",
+        "partnerPersonId"
+      ],
+      "79": [
+        "year",
+        "event",
+        "familyCode",
+        "partnerPersonId"
+      ],
+      "80": [
+        "year",
+        "event",
+        "age",
+        "sourcePersonId"
+      ],
+      "125": [
+        "year",
+        "event",
+        "relationCode",
+        "sourcePersonId"
+      ],
+      "139": [
+        "year",
+        "event"
+      ],
+      "19": [
+        "year",
+        "event",
+        "heirPersonId"
+      ],
+      "20": [
+        "year",
+        "event"
+      ]
+    },
+    "evidence_by_group": {
+      "2, 7, 12, 17, 18, 139": [
+        "research/evidence/native-person-history-formatter-analysis.json",
+        "research/evidence/native-person-death-analysis.json",
+        "research/evidence/native-sect-master-handover-analysis.json"
+      ],
+      "35, 37, 78, 79, 80": [
+        "research/evidence/native-partner-history-analysis.json"
+      ],
+      "47, 48, 49, 68, 125": [
+        "research/evidence/native-person-history-formatter-analysis.json",
+        "research/evidence/native-person-death-analysis.json",
+        "research/evidence/native-exile-action-analysis.json",
+        "research/evidence/native-guest-departure-analysis.json"
+      ],
+      "93, 97, 105, 106": [
+        "research/evidence/native-history-text-resources-analysis.json",
+        "research/evidence/native-lifespan-pill-analysis.json",
+        "research/evidence/native-person-death-analysis.json",
+        "research/evidence/native-exile-outcome-analysis.json"
+      ],
+      "19, 20": [
+        "research/evidence/native-personal-death-history-analysis.json",
+        "research/evidence/native-person-death-analysis.json",
+        "research/evidence/native-person-history-year-analysis.json"
+      ]
+    },
+    "confirmed_resource_fragments_only": [
+      93,
+      97,
+      105,
+      106
+    ],
+    "behavior_for_other_rows": "Keep raw numeric row; do not infer a tail schema or substitute candidate eventt resources.",
+    "verification": {
+      "source_syntax": "PASS: node --check on changed JS modules and tests; Python AST parse on the new analyzer.",
+      "automated_tests": "PASS: focused archive/history suite 55/55 and full npm test suite 423/423.",
+      "native_analysis": "PASS: npm run analyze:native-personal-death-history checks hash-pinned event dispatch, person.deadfly writer lengths/tails, metadata string keys, and formatter output array shapes.",
+      "browser_archive_render": "Not run in a browser; IndexedDB/DOM mock integration asserts both archived event details.",
+      "original_app_output_parity": "Not verified."
+    },
+    "limitations": [
+      "Only listed event IDs are adapted; all other history branches and unknown tail values remain raw.",
+      "Events 93, 97, 105 and 106 display only their directly confirmed resource phrase in this archive view, not a fully recovered year/name/phrase segment layout.",
+      "Duplicate person IDs and missing saved references are not guessed; unresolved name tokens can remain blank according to the shared renderer behavior.",
+      "Native year-cache refresh order at each event, native UI line wrapping and controlled original-app comparison remain unknown.",
+      "The archive adapter maps events 19/20 from hash-pinned deadfly writer and formatter evidence; real original-app output and native line wrapping still lack controlled comparison."
+    ]
+  }
+}

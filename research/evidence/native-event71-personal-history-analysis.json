@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT71_AND_EVENT87_PERSONAL_WRITERS_AND_FORMATTERS; EVENT87_SINGLE_SEGMENT_RESOURCE_CONFIRMED",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "authority": "shipped UnityFramework ARM64 plus REA/Ghidra focused slices, Cpp2IL, metadata and localized TextAsset",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "text_asset": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "rea_evidence_bundle": "1e8017039dd01ca8666ac8c88cb3f46adbf2824f1bafd50ef4f3cc9be09c6a05",
+    "rea_callback_evidence": "fb13cb1d169eba65cbd582c751cfc426b0bebb3c96df75c2d679a75308c5983b",
+    "rea_event87_evidence_bundle": "0082ce11484fb90efd098a386e8860a457c07f5116328afcaec134774c950d0c",
+    "prototype_game_source": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda",
+    "prototype_archive_source": "8bd424edc9740674a9d752211fb32ad1228fe602ba1c0b8805dd8bed37b7016e",
+    "prototype_display_source": "55c76d714546e2f74005685d7e9f8d37acabd87f4dd8b534751cde71fa20250b"
+  },
+  "callback_writer": {
+    "method": "root.doevent event-71 acceptance branch",
+    "rea_evidence_id": "ev_856daab38e44ae4ae46ef4bc32008d091f292d9df071d9bd8efec75ec508299f",
+    "input_fields": [
+      "event ID 71",
+      "source person ID",
+      "child person ID"
+    ],
+    "personal_event_71": {
+      "owner_person_id": "callback source person ID (param[1])",
+      "addhistory_call_site_va": "0x00BD69D4",
+      "payload_after_year_prefix": [
+        71,
+        "source person ID",
+        "child person ID"
+      ],
+      "formatter_input": [
+        "root.ints['year']",
+        71,
+        "source person ID",
+        "child person ID"
+      ]
+    },
+    "personal_event_87": {
+      "owner_person_id": "callback child person ID (param[2])",
+      "addhistory_call_site_va": "0x00BD8AA8",
+      "payload_after_year_prefix": [
+        87,
+        2,
+        "source person ID"
+      ],
+      "formatter_status": "confirmed; event 87 returns one date-prefixed segment using ieventt870"
+    },
+    "sect_event_71_call_site_va": "0x00BD6928",
+    "basis": "REA/Ghidra function evidence plus exact event-71 callback ARM64 field stores and person.addhistory call sites"
+  },
+  "event_71_formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_table_entry_va": "0x1a9a444",
+    "dispatch_halfword": "0x1609",
+    "branch_target_va": "0xaf6f58",
+    "rea_evidence_id": "ev_d4fec73af965df06e0938ee34ea596844829732354a38f0abc5ddfdcdf369e00",
+    "rea_slice": {
+      "path": ".research-cache/rea-focus/infohistory-event71-formatter.bin",
+      "sha256": "bebc184a653f151ed832913273bf08ac40d9acf4fcd7a78aae61dc4f14733cb1",
+      "entry_address": "0x00AF6F58",
+      "function_body_bytes": 320
+    },
+    "input_payload": [
+      "native year",
+      71,
+      "source person ID",
+      "child person ID"
+    ],
+    "output_segment_count": 2,
+    "output_segments": [
+      "event0 + list[0].ToString() + event1 + eventt710",
+      "info{list[3]}"
+    ],
+    "resource_bindings": {
+      "event0": {
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "localized_text": "第",
+        "role": "localized-static-resource",
+        "call_site_va": "0xaf6fb4"
+      },
+      "event1": {
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "localized_text": "年 ",
+        "role": "localized-static-resource",
+        "call_site_va": "0xaf6ff8"
+      },
+      "eventt710": {
+        "global_string_literal_slot_va": "0x1e6b818",
+        "string_literal_handle": "0xa0004d63",
+        "metadata_string_literal_index": 9905,
+        "localized_text": "失踪多年之後，突然回到了宗門並產下一子",
+        "role": "localized-static-resource",
+        "call_site_va": "0xaf7024"
+      },
+      "info": {
+        "global_string_literal_slot_va": "0x1e6cf80",
+        "string_literal_handle": "0xa000533d",
+        "metadata_string_literal_index": 10654,
+        "localized_text": null,
+        "role": "dynamic-person-name-token-prefix",
+        "call_site_va": "0xaf7080",
+        "token_format": "info{personId}",
+        "resolver_behavior": [
+          "Recognizes the info marker and looks up the parsed integer ID in the native person table.",
+          "Reads person.namel at +0x18 and person.namef at +0x20, then concatenates them in that order.",
+          "This resolver branch does not call root.censor or person.get_onstar before forwarding the resolved value.",
+          "A missing person ID branches to the shared String.Empty fallback."
+        ]
+      }
+    },
+    "raw_instruction_anchors": {
+      "0xaf6f58": "0xd00099e8",
+      "0xaf6f64": "0x52800041",
+      "0xaf6f68": "0x97fd7697",
+      "0xaf6fcc": "0x94118964",
+      "0xaf703c": "0x940c2763",
+      "0xaf7050": "0x97f93d5b",
+      "0xaf7080": "0x940bf57b",
+      "0xaf7090": "0x97f93d4b"
+    },
+    "basis": "REA/Ghidra focused function evidence, hash-pinned jump-table branch, StringLiteral handles, resource TextAsset, and the independent info-token resolver analysis"
+  },
+  "event_87_formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_table_entry_va": "0x1a9a464",
+    "dispatch_halfword": "0x1607",
+    "branch_target_va": "0xafe200",
+    "rea_evidence_id": "ev_0595d9a576ea1c0cf0c9056a42e407bcb0432ff6c93f140710f733fc1a27c2b4",
+    "rea_evidence_bundle": ".research-cache/rea-focus/infohistory-event87-corrected-evidence.json",
+    "rea_evidence_bundle_sha256": "0082ce11484fb90efd098a386e8860a457c07f5116328afcaec134774c950d0c",
+    "rea_slice": {
+      "path": ".research-cache/rea-focus/event87-formatter-entry-afe200.bin",
+      "sha256": "d424b9412cfa332f12aa9773e1c083458cca7e8820bba64820ce1e66d3587d82",
+      "entry_address": "0xafe200",
+      "function_body_bytes": 256
+    },
+    "input_payload": [
+      "native year",
+      87,
+      2,
+      "source person ID"
+    ],
+    "input_fields_used": [
+      "list[0] native year"
+    ],
+    "output_segment_count": 1,
+    "output_segments": [
+      "event0 + list[0].ToString() + event1 + ieventt870"
+    ],
+    "resource_bindings": {
+      "event0": {
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "localized_text": "第",
+        "key_load_instruction_va": "0xafe240",
+        "shared_helper_call_site_va": "0xafe25c"
+      },
+      "event1": {
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "localized_text": "年 ",
+        "key_load_instruction_va": "0xafe28c",
+        "shared_helper_call_site_va": "0xafe2a0"
+      },
+      "ieventt870": {
+        "global_string_literal_slot_va": "0x1e6ce38",
+        "string_literal_handle": "0xa00052eb",
+        "metadata_string_literal_index": 10613,
+        "localized_text": "在宗門內出生",
+        "key_load_instruction_va": "0xafe2b8",
+        "shared_helper_call_site_va": "0xafe2cc"
+      }
+    },
+    "raw_instruction_anchors": {
+      "0xafe200": "0xd00099a8",
+      "0xafe20c": "0x52800021",
+      "0xafe210": "0x97fd59ed",
+      "0xafe25c": "0x94070808",
+      "0xafe274": "0x94116cba",
+      "0xafe2a0": "0x940707f7",
+      "0xafe2cc": "0x940707ec",
+      "0xafe2e4": "0x940c0ab9",
+      "0xafe2f8": "0x97f920b1",
+      "0xafe2fc": "0x17ffee26"
+    },
+    "basis": "second jump-table entry for event 87, complete REA/Ghidra branch slice, native StringLiteral handles and matching localized TextAsset values"
+  },
+  "prototype_implementation": {
+    "source": "src/game.mjs resolveNativeBirthChoice accept callback",
+    "source_event_71": {
+      "owner": "source person",
+      "payload": [
+        71,
+        "sourcePersonId",
+        "childPersonId"
+      ],
+      "formatter_input": [
+        "captured root year or zero when unavailable",
+        71,
+        "sourcePersonId",
+        "childPersonId"
+      ]
+    },
+    "child_event_87": {
+      "owner": "child person",
+      "payload": [
+        87,
+        2,
+        "sourcePersonId"
+      ],
+      "formatter_input": [
+        "captured root year or zero when unavailable",
+        87,
+        2,
+        "sourcePersonId"
+      ],
+      "formatter_status": "confirmed single segment: event0 + native year + event1 + ieventt870"
+    },
+    "sequence": "distinct monotonic nativeHistorySequence values follow source event 71 then child event 87",
+    "archive_projection": "src/native-archive-view.mjs appends these rows only when year, writer fields, row encoding and unique history sequence are confirmed"
+  },
+  "event_87_formatter_branch": {
+    "dispatch_target_va": "0xafe200",
+    "rea_evidence_id": "ev_0595d9a576ea1c0cf0c9056a42e407bcb0432ff6c93f140710f733fc1a27c2b4",
+    "corrected_evidence_replaces_prior_neighboring_branch": "The previous 0xAF6F50 target was not event 87; the second dispatch table selects 0xAFE200.",
+    "output": "event0 + list[0].ToString() + event1 + ieventt870",
+    "localized_text": "在宗門內出生",
+    "status": "confirmed one-segment formatter"
+  },
+  "limitations": [
+    "The native infohistory String[] output is reconstructed statically; original-app visual wrapping and controlled runtime comparison remain unverified."
+  ]
+}

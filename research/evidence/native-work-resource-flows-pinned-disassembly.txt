@@ -1,0 +1,477 @@
+Pinned UnityFramework ARM64 disassembly for the work update call sites and cw3speed/cw4speed.
+Target version: 1.368 (build 4)
+Target SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Address ranges: 0x00BCDCC0–0x00BCDCDC and 0x00BD31D4–0x00BD38D3 (end addresses exclusive 0x00BCDCE0 and 0x00BD38D4)
+Tool: xcrun llvm-objdump --disassemble --arch=arm64
+Commands: xcrun llvm-objdump --disassemble --arch=arm64 --start-address=0xbcdcc0 --stop-address=0xbcdce0 <UnityFramework>
+          xcrun llvm-objdump --disassemble --arch=arm64 --start-address=0xbd31d4 --stop-address=0xbd38d4 <UnityFramework>
+
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  bcdcc0: 94001545     	bl	0xbd31d4 <il2cpp+0x1025d0>
+  bcdcc4: aa1303e0     	mov	x0, x19
+  bcdcc8: 94001623     	bl	0xbd3554 <il2cpp+0x102950>
+  bcdccc: aa1303e0     	mov	x0, x19
+  bcdcd0: 94001701     	bl	0xbd38d4 <il2cpp+0x102cd0>
+  bcdcd4: aa1303e0     	mov	x0, x19
+  bcdcd8: 94001849     	bl	0xbd3dfc <il2cpp+0x1031f8>
+  bcdcdc: aa1303e0     	mov	x0, x19
+
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  bd31d4: d101c3ff     	sub	sp, sp, #0x70
+  bd31d8: 6d0123e9     	stp	d9, d8, [sp, #0x10]
+  bd31dc: a90267fa     	stp	x26, x25, [sp, #0x20]
+  bd31e0: a9035ff8     	stp	x24, x23, [sp, #0x30]
+  bd31e4: a90457f6     	stp	x22, x21, [sp, #0x40]
+  bd31e8: a9054ff4     	stp	x20, x19, [sp, #0x50]
+  bd31ec: a9067bfd     	stp	x29, x30, [sp, #0x60]
+  bd31f0: 910183fd     	add	x29, sp, #0x60
+  bd31f4: aa0003f3     	mov	x19, x0
+  bd31f8: 9000a374     	adrp	x20, 0x203f000 <_write+0x203f000>
+  bd31fc: 3970ee88     	ldrb	w8, [x20, #0xc3b]
+  bd3200: 37000428     	tbnz	w8, #0x0, 0xbd3284 <il2cpp+0x102680>
+  bd3204: b0009360     	adrp	x0, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  bd3208: 91090000     	add	x0, x0, #0x240
+  bd320c: 97fa05c0     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3210: b0009300     	adrp	x0, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  bd3214: 91094000     	add	x0, x0, #0x250
+  bd3218: 97fa05bd     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd321c: b0009420     	adrp	x0, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd3220: 91100000     	add	x0, x0, #0x400
+  bd3224: 97fa05ba     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3228: b00094c0     	adrp	x0, 0x1e6c000 <_UnityPLCrashReportHostArchitecture+0x7111c>
+  bd322c: 91146000     	add	x0, x0, #0x518
+  bd3230: 97fa05b7     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3234: b0009420     	adrp	x0, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd3238: 9128a000     	add	x0, x0, #0xa28
+  bd323c: 97fa05b4     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3240: b00094c0     	adrp	x0, 0x1e6c000 <_UnityPLCrashReportHostArchitecture+0x7111c>
+  bd3244: 91148000     	add	x0, x0, #0x520
+  bd3248: 97fa05b1     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd324c: d00094e0     	adrp	x0, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd3250: 91210000     	add	x0, x0, #0x840
+  bd3254: 97fa05ae     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3258: d00094e0     	adrp	x0, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd325c: 91266000     	add	x0, x0, #0x998
+  bd3260: 97fa05ab     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3264: 900094e0     	adrp	x0, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd3268: 91110000     	add	x0, x0, #0x440
+  bd326c: 97fa05a8     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3270: f0009320     	adrp	x0, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bd3274: 9132c000     	add	x0, x0, #0xcb0
+  bd3278: 97fa05a5     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd327c: 52800028     	mov	w8, #0x1                ; =1
+  bd3280: 3930ee88     	strb	w8, [x20, #0xc3b]
+  bd3284: f90003ff     	str	xzr, [sp]
+  bd3288: f9405660     	ldr	x0, [x19, #0xa8]
+  bd328c: b4001600     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd3290: d00094f6     	adrp	x22, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd3294: 912102d6     	add	x22, x22, #0x840
+  bd3298: f94002c1     	ldr	x1, [x22]
+  bd329c: d2800002     	mov	x2, #0x0                ; =0
+  bd32a0: 97fd603a     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd32a4: f100041f     	cmp	x0, #0x1
+  bd32a8: 540013cb     	b.lt	0xbd3520 <il2cpp+0x10291c>
+  bd32ac: f9405660     	ldr	x0, [x19, #0xa8]
+  bd32b0: b40014e0     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd32b4: f0009338     	adrp	x24, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bd32b8: 9132c318     	add	x24, x24, #0xcb0
+  bd32bc: f94002c1     	ldr	x1, [x22]
+  bd32c0: d2800002     	mov	x2, #0x0                ; =0
+  bd32c4: 97fd6031     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd32c8: aa0003f5     	mov	x21, x0
+  bd32cc: f9400300     	ldr	x0, [x24]
+  bd32d0: b940e008     	ldr	w8, [x0, #0xe0]
+  bd32d4: 35000048     	cbnz	w8, 0xbd32dc <il2cpp+0x1026d8>
+  bd32d8: 97fa05e2     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  bd32dc: f9406674     	ldr	x20, [x19, #0xc8]
+  bd32e0: b4001374     	cbz	x20, 0xbd354c <il2cpp+0x102948>
+  bd32e4: b00094d7     	adrp	x23, 0x1e6c000 <_UnityPLCrashReportHostArchitecture+0x7111c>
+  bd32e8: 911482f7     	add	x23, x23, #0x520
+  bd32ec: 9e2202a0     	scvtf	s0, x21
+  bd32f0: f9400308     	ldr	x8, [x24]
+  bd32f4: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd32f8: bd42ad01     	ldr	s1, [x8, #0x2ac]
+  bd32fc: 1e200828     	fmul	s8, s1, s0
+  bd3300: f94002e1     	ldr	x1, [x23]
+  bd3304: aa1403e0     	mov	x0, x20
+  bd3308: d2800002     	mov	x2, #0x0                ; =0
+  bd330c: 97fda3a0     	bl	0xb3c18c <il2cpp+0x6b588>
+  bd3310: f94002e1     	ldr	x1, [x23]
+  bd3314: 1e22c108     	fcvt	d8, s8
+  bd3318: 1e682800     	fadd	d0, d0, d8
+  bd331c: aa1403e0     	mov	x0, x20
+  bd3320: d2800002     	mov	x2, #0x0                ; =0
+  bd3324: 97fda3c4     	bl	0xb3c234 <il2cpp+0x6b630>
+  bd3328: f9406674     	ldr	x20, [x19, #0xc8]
+  bd332c: b4001114     	cbz	x20, 0xbd354c <il2cpp+0x102948>
+  bd3330: b00094d5     	adrp	x21, 0x1e6c000 <_UnityPLCrashReportHostArchitecture+0x7111c>
+  bd3334: 911462b5     	add	x21, x21, #0x518
+  bd3338: b0009319     	adrp	x25, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  bd333c: 91094339     	add	x25, x25, #0x250
+  bd3340: f94002a1     	ldr	x1, [x21]
+  bd3344: aa1403e0     	mov	x0, x20
+  bd3348: d2800002     	mov	x2, #0x0                ; =0
+  bd334c: 97fda390     	bl	0xb3c18c <il2cpp+0x6b588>
+  bd3350: f94002a1     	ldr	x1, [x21]
+  bd3354: 1e682800     	fadd	d0, d0, d8
+  bd3358: aa1403e0     	mov	x0, x20
+  bd335c: d2800002     	mov	x2, #0x0                ; =0
+  bd3360: 97fda3b5     	bl	0xb3c234 <il2cpp+0x6b630>
+  bd3364: f9405e74     	ldr	x20, [x19, #0xb8]
+  bd3368: f9400320     	ldr	x0, [x25]
+  bd336c: 528000e1     	mov	w1, #0x7                ; =7
+  bd3370: 97fa0595     	bl	0xa549c4 <_mono_class_get_checked+0x11e4>
+  bd3374: aa0003f5     	mov	x21, x0
+  bd3378: f9405e60     	ldr	x0, [x19, #0xb8]
+  bd337c: b4000e80     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd3380: f94002e1     	ldr	x1, [x23]
+  bd3384: d2800002     	mov	x2, #0x0                ; =0
+  bd3388: 97fda6f9     	bl	0xb3cf6c <il2cpp+0x6c368>
+  bd338c: b4000e15     	cbz	x21, 0xbd354c <il2cpp+0x102948>
+  bd3390: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd3394: 34000de8     	cbz	w8, 0xbd3550 <il2cpp+0x10294c>
+  bd3398: aa0003e1     	mov	x1, x0
+  bd339c: aa1503e0     	mov	x0, x21
+  bd33a0: f8020c01     	str	x1, [x0, #0x20]!
+  bd33a4: 97fa0541     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd33a8: f9400308     	ldr	x8, [x24]
+  bd33ac: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd33b0: f9400d00     	ldr	x0, [x8, #0x18]
+  bd33b4: b4000cc0     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd33b8: d00094e8     	adrp	x8, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd33bc: 91266108     	add	x8, x8, #0x998
+  bd33c0: b0009379     	adrp	x25, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  bd33c4: 91090339     	add	x25, x25, #0x240
+  bd33c8: f9400101     	ldr	x1, [x8]
+  bd33cc: f9400323     	ldr	x3, [x25]
+  bd33d0: 910023e2     	add	x2, sp, #0x8
+  bd33d4: 9403b3aa     	bl	0xcc027c <il2cpp+0x1ef678>
+  bd33d8: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd33dc: 721f791f     	tst	w8, #0xfffffffe
+  bd33e0: 54000b80     	b.eq	0xbd3550 <il2cpp+0x10294c>
+  bd33e4: f94007e1     	ldr	x1, [sp, #0x8]
+  bd33e8: aa1503e0     	mov	x0, x21
+  bd33ec: f8028c01     	str	x1, [x0, #0x28]!
+  bd33f0: 97fa052e     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd33f4: f9405660     	ldr	x0, [x19, #0xa8]
+  bd33f8: b4000aa0     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd33fc: f94002c1     	ldr	x1, [x22]
+  bd3400: d2800002     	mov	x2, #0x0                ; =0
+  bd3404: 97fd5fe1     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd3408: f90003e0     	str	x0, [sp]
+  bd340c: 910003e0     	mov	x0, sp
+  bd3410: d2800001     	mov	x1, #0x0                ; =0
+  bd3414: 940e1dd7     	bl	0xf5ab70 <il2cpp+0x489f6c>
+  bd3418: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd341c: 7100091f     	cmp	w8, #0x2
+  bd3420: 54000989     	b.ls	0xbd3550 <il2cpp+0x10294c>
+  bd3424: aa0003e1     	mov	x1, x0
+  bd3428: aa1503e0     	mov	x0, x21
+  bd342c: f8030c01     	str	x1, [x0, #0x30]!
+  bd3430: 97fa051e     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd3434: f9400308     	ldr	x8, [x24]
+  bd3438: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd343c: f9400d00     	ldr	x0, [x8, #0x18]
+  bd3440: b4000860     	cbz	x0, 0xbd354c <il2cpp+0x102948>
+  bd3444: 900094e8     	adrp	x8, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd3448: 91110108     	add	x8, x8, #0x440
+  bd344c: f9400101     	ldr	x1, [x8]
+  bd3450: f9400323     	ldr	x3, [x25]
+  bd3454: 910023e2     	add	x2, sp, #0x8
+  bd3458: 9403b389     	bl	0xcc027c <il2cpp+0x1ef678>
+  bd345c: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd3460: 721e751f     	tst	w8, #0xfffffffc
+  bd3464: 54000760     	b.eq	0xbd3550 <il2cpp+0x10294c>
+  bd3468: f94007e1     	ldr	x1, [sp, #0x8]
+  bd346c: aa1503f6     	mov	x22, x21
+  bd3470: f8038ec1     	str	x1, [x22, #0x38]!
+  bd3474: aa1603e0     	mov	x0, x22
+  bd3478: 97fa050c     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd347c: b85e02c8     	ldur	w8, [x22, #-0x20]
+  bd3480: 7100111f     	cmp	w8, #0x4
+  bd3484: 54000669     	b.ls	0xbd3550 <il2cpp+0x10294c>
+  bd3488: b0009428     	adrp	x8, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd348c: 9128a108     	add	x8, x8, #0xa28
+  bd3490: f9400101     	ldr	x1, [x8]
+  bd3494: aa1503f6     	mov	x22, x21
+  bd3498: f8040ec1     	str	x1, [x22, #0x40]!
+  bd349c: aa1603e0     	mov	x0, x22
+  bd34a0: 97fa0502     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd34a4: f9400308     	ldr	x8, [x24]
+  bd34a8: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd34ac: 910ab100     	add	x0, x8, #0x2ac
+  bd34b0: d2800001     	mov	x1, #0x0                ; =0
+  bd34b4: 940e7c5c     	bl	0xf72624 <il2cpp+0x4a1a20>
+  bd34b8: b85d82c8     	ldur	w8, [x22, #-0x28]
+  bd34bc: 7100151f     	cmp	w8, #0x5
+  bd34c0: 54000489     	b.ls	0xbd3550 <il2cpp+0x10294c>
+  bd34c4: aa0003e1     	mov	x1, x0
+  bd34c8: aa1503f6     	mov	x22, x21
+  bd34cc: f8048ec0     	str	x0, [x22, #0x48]!
+  bd34d0: aa1603e0     	mov	x0, x22
+  bd34d4: 97fa04f5     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd34d8: b85d02c8     	ldur	w8, [x22, #-0x30]
+  bd34dc: 7100191f     	cmp	w8, #0x6
+  bd34e0: 54000389     	b.ls	0xbd3550 <il2cpp+0x10294c>
+  bd34e4: b0009428     	adrp	x8, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd34e8: 91100108     	add	x8, x8, #0x400
+  bd34ec: f9400101     	ldr	x1, [x8]
+  bd34f0: aa1503e0     	mov	x0, x21
+  bd34f4: f8050c01     	str	x1, [x0, #0x50]!
+  bd34f8: 97fa04ec     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd34fc: aa1503e0     	mov	x0, x21
+  bd3500: d2800001     	mov	x1, #0x0                ; =0
+  bd3504: 9408b66c     	bl	0xe00eb4 <il2cpp+0x3302b0>
+  bd3508: b4000234     	cbz	x20, 0xbd354c <il2cpp+0x102948>
+  bd350c: aa0003e2     	mov	x2, x0
+  bd3510: f94002e1     	ldr	x1, [x23]
+  bd3514: aa1403e0     	mov	x0, x20
+  bd3518: d2800003     	mov	x3, #0x0                ; =0
+  bd351c: 97fda6c8     	bl	0xb3d03c <il2cpp+0x6c438>
+  bd3520: aa1303e0     	mov	x0, x19
+  bd3524: 52800061     	mov	w1, #0x3                ; =3
+  bd3528: 94001e3c     	bl	0xbdae18 <il2cpp+0x10a214>
+  bd352c: a9467bfd     	ldp	x29, x30, [sp, #0x60]
+  bd3530: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+  bd3534: a94457f6     	ldp	x22, x21, [sp, #0x40]
+  bd3538: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+  bd353c: a94267fa     	ldp	x26, x25, [sp, #0x20]
+  bd3540: 6d4123e9     	ldp	d9, d8, [sp, #0x10]
+  bd3544: 9101c3ff     	add	sp, sp, #0x70
+  bd3548: d65f03c0     	ret
+  bd354c: 97fa0593     	bl	0xa54b98 <_mono_class_get_checked+0x13b8>
+  bd3550: 97fa0595     	bl	0xa54ba4 <_mono_class_get_checked+0x13c4>
+  bd3554: d101c3ff     	sub	sp, sp, #0x70
+  bd3558: 6d0123e9     	stp	d9, d8, [sp, #0x10]
+  bd355c: a90267fa     	stp	x26, x25, [sp, #0x20]
+  bd3560: a9035ff8     	stp	x24, x23, [sp, #0x30]
+  bd3564: a90457f6     	stp	x22, x21, [sp, #0x40]
+  bd3568: a9054ff4     	stp	x20, x19, [sp, #0x50]
+  bd356c: a9067bfd     	stp	x29, x30, [sp, #0x60]
+  bd3570: 910183fd     	add	x29, sp, #0x60
+  bd3574: aa0003f3     	mov	x19, x0
+  bd3578: 9000a374     	adrp	x20, 0x203f000 <_write+0x203f000>
+  bd357c: 3970f288     	ldrb	w8, [x20, #0xc3c]
+  bd3580: 37000428     	tbnz	w8, #0x0, 0xbd3604 <il2cpp+0x102a00>
+  bd3584: b0009360     	adrp	x0, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  bd3588: 91090000     	add	x0, x0, #0x240
+  bd358c: 97fa04e0     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd3590: b0009300     	adrp	x0, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  bd3594: 91094000     	add	x0, x0, #0x250
+  bd3598: 97fa04dd     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd359c: b0009420     	adrp	x0, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd35a0: 91100000     	add	x0, x0, #0x400
+  bd35a4: 97fa04da     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35a8: b0009420     	adrp	x0, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd35ac: 9128a000     	add	x0, x0, #0xa28
+  bd35b0: 97fa04d7     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35b4: d00094e0     	adrp	x0, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd35b8: 91268000     	add	x0, x0, #0x9a0
+  bd35bc: 97fa04d4     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35c0: d00094e0     	adrp	x0, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd35c4: 91212000     	add	x0, x0, #0x848
+  bd35c8: 97fa04d1     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35cc: 900094e0     	adrp	x0, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd35d0: 91182000     	add	x0, x0, #0x608
+  bd35d4: 97fa04ce     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35d8: 900094e0     	adrp	x0, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd35dc: 91184000     	add	x0, x0, #0x610
+  bd35e0: 97fa04cb     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35e4: 900094e0     	adrp	x0, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd35e8: 91110000     	add	x0, x0, #0x440
+  bd35ec: 97fa04c8     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35f0: f0009320     	adrp	x0, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bd35f4: 9132c000     	add	x0, x0, #0xcb0
+  bd35f8: 97fa04c5     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  bd35fc: 52800028     	mov	w8, #0x1                ; =1
+  bd3600: 3930f288     	strb	w8, [x20, #0xc3c]
+  bd3604: f90003ff     	str	xzr, [sp]
+  bd3608: f9405660     	ldr	x0, [x19, #0xa8]
+  bd360c: b4001600     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd3610: d00094f6     	adrp	x22, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd3614: 912122d6     	add	x22, x22, #0x848
+  bd3618: f94002c1     	ldr	x1, [x22]
+  bd361c: d2800002     	mov	x2, #0x0                ; =0
+  bd3620: 97fd5f5a     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd3624: f100041f     	cmp	x0, #0x1
+  bd3628: 540013cb     	b.lt	0xbd38a0 <il2cpp+0x102c9c>
+  bd362c: f9405660     	ldr	x0, [x19, #0xa8]
+  bd3630: b40014e0     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd3634: f0009338     	adrp	x24, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>
+  bd3638: 9132c318     	add	x24, x24, #0xcb0
+  bd363c: f94002c1     	ldr	x1, [x22]
+  bd3640: d2800002     	mov	x2, #0x0                ; =0
+  bd3644: 97fd5f51     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd3648: aa0003f5     	mov	x21, x0
+  bd364c: f9400300     	ldr	x0, [x24]
+  bd3650: b940e008     	ldr	w8, [x0, #0xe0]
+  bd3654: 35000048     	cbnz	w8, 0xbd365c <il2cpp+0x102a58>
+  bd3658: 97fa0502     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  bd365c: f9406674     	ldr	x20, [x19, #0xc8]
+  bd3660: b4001374     	cbz	x20, 0xbd38cc <il2cpp+0x102cc8>
+  bd3664: 900094f7     	adrp	x23, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd3668: 911842f7     	add	x23, x23, #0x610
+  bd366c: 9e2202a0     	scvtf	s0, x21
+  bd3670: f9400308     	ldr	x8, [x24]
+  bd3674: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd3678: bd42b101     	ldr	s1, [x8, #0x2b0]
+  bd367c: 1e200828     	fmul	s8, s1, s0
+  bd3680: f94002e1     	ldr	x1, [x23]
+  bd3684: aa1403e0     	mov	x0, x20
+  bd3688: d2800002     	mov	x2, #0x0                ; =0
+  bd368c: 97fda2c0     	bl	0xb3c18c <il2cpp+0x6b588>
+  bd3690: f94002e1     	ldr	x1, [x23]
+  bd3694: 1e22c108     	fcvt	d8, s8
+  bd3698: 1e682800     	fadd	d0, d0, d8
+  bd369c: aa1403e0     	mov	x0, x20
+  bd36a0: d2800002     	mov	x2, #0x0                ; =0
+  bd36a4: 97fda2e4     	bl	0xb3c234 <il2cpp+0x6b630>
+  bd36a8: f9406674     	ldr	x20, [x19, #0xc8]
+  bd36ac: b4001114     	cbz	x20, 0xbd38cc <il2cpp+0x102cc8>
+  bd36b0: 900094f5     	adrp	x21, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd36b4: 911822b5     	add	x21, x21, #0x608
+  bd36b8: b0009319     	adrp	x25, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  bd36bc: 91094339     	add	x25, x25, #0x250
+  bd36c0: f94002a1     	ldr	x1, [x21]
+  bd36c4: aa1403e0     	mov	x0, x20
+  bd36c8: d2800002     	mov	x2, #0x0                ; =0
+  bd36cc: 97fda2b0     	bl	0xb3c18c <il2cpp+0x6b588>
+  bd36d0: f94002a1     	ldr	x1, [x21]
+  bd36d4: 1e682800     	fadd	d0, d0, d8
+  bd36d8: aa1403e0     	mov	x0, x20
+  bd36dc: d2800002     	mov	x2, #0x0                ; =0
+  bd36e0: 97fda2d5     	bl	0xb3c234 <il2cpp+0x6b630>
+  bd36e4: f9405e74     	ldr	x20, [x19, #0xb8]
+  bd36e8: f9400320     	ldr	x0, [x25]
+  bd36ec: 528000e1     	mov	w1, #0x7                ; =7
+  bd36f0: 97fa04b5     	bl	0xa549c4 <_mono_class_get_checked+0x11e4>
+  bd36f4: aa0003f5     	mov	x21, x0
+  bd36f8: f9405e60     	ldr	x0, [x19, #0xb8]
+  bd36fc: b4000e80     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd3700: f94002e1     	ldr	x1, [x23]
+  bd3704: d2800002     	mov	x2, #0x0                ; =0
+  bd3708: 97fda619     	bl	0xb3cf6c <il2cpp+0x6c368>
+  bd370c: b4000e15     	cbz	x21, 0xbd38cc <il2cpp+0x102cc8>
+  bd3710: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd3714: 34000de8     	cbz	w8, 0xbd38d0 <il2cpp+0x102ccc>
+  bd3718: aa0003e1     	mov	x1, x0
+  bd371c: aa1503e0     	mov	x0, x21
+  bd3720: f8020c01     	str	x1, [x0, #0x20]!
+  bd3724: 97fa0461     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd3728: f9400308     	ldr	x8, [x24]
+  bd372c: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd3730: f9400d00     	ldr	x0, [x8, #0x18]
+  bd3734: b4000cc0     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd3738: d00094e8     	adrp	x8, 0x1e71000 <_UnityPLCrashReportHostArchitecture+0x7611c>
+  bd373c: 91268108     	add	x8, x8, #0x9a0
+  bd3740: b0009379     	adrp	x25, 0x1e40000 <_UnityPLCrashReportHostArchitecture+0x4511c>
+  bd3744: 91090339     	add	x25, x25, #0x240
+  bd3748: f9400101     	ldr	x1, [x8]
+  bd374c: f9400323     	ldr	x3, [x25]
+  bd3750: 910023e2     	add	x2, sp, #0x8
+  bd3754: 9403b2ca     	bl	0xcc027c <il2cpp+0x1ef678>
+  bd3758: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd375c: 721f791f     	tst	w8, #0xfffffffe
+  bd3760: 54000b80     	b.eq	0xbd38d0 <il2cpp+0x102ccc>
+  bd3764: f94007e1     	ldr	x1, [sp, #0x8]
+  bd3768: aa1503e0     	mov	x0, x21
+  bd376c: f8028c01     	str	x1, [x0, #0x28]!
+  bd3770: 97fa044e     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd3774: f9405660     	ldr	x0, [x19, #0xa8]
+  bd3778: b4000aa0     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd377c: f94002c1     	ldr	x1, [x22]
+  bd3780: d2800002     	mov	x2, #0x0                ; =0
+  bd3784: 97fd5f01     	bl	0xb2b388 <il2cpp+0x5a784>
+  bd3788: f90003e0     	str	x0, [sp]
+  bd378c: 910003e0     	mov	x0, sp
+  bd3790: d2800001     	mov	x1, #0x0                ; =0
+  bd3794: 940e1cf7     	bl	0xf5ab70 <il2cpp+0x489f6c>
+  bd3798: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd379c: 7100091f     	cmp	w8, #0x2
+  bd37a0: 54000989     	b.ls	0xbd38d0 <il2cpp+0x102ccc>
+  bd37a4: aa0003e1     	mov	x1, x0
+  bd37a8: aa1503e0     	mov	x0, x21
+  bd37ac: f8030c01     	str	x1, [x0, #0x30]!
+  bd37b0: 97fa043e     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd37b4: f9400308     	ldr	x8, [x24]
+  bd37b8: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd37bc: f9400d00     	ldr	x0, [x8, #0x18]
+  bd37c0: b4000860     	cbz	x0, 0xbd38cc <il2cpp+0x102cc8>
+  bd37c4: 900094e8     	adrp	x8, 0x1e6f000 <_UnityPLCrashReportHostArchitecture+0x7411c>
+  bd37c8: 91110108     	add	x8, x8, #0x440
+  bd37cc: f9400101     	ldr	x1, [x8]
+  bd37d0: f9400323     	ldr	x3, [x25]
+  bd37d4: 910023e2     	add	x2, sp, #0x8
+  bd37d8: 9403b2a9     	bl	0xcc027c <il2cpp+0x1ef678>
+  bd37dc: b9401aa8     	ldr	w8, [x21, #0x18]
+  bd37e0: 721e751f     	tst	w8, #0xfffffffc
+  bd37e4: 54000760     	b.eq	0xbd38d0 <il2cpp+0x102ccc>
+  bd37e8: f94007e1     	ldr	x1, [sp, #0x8]
+  bd37ec: aa1503f6     	mov	x22, x21
+  bd37f0: f8038ec1     	str	x1, [x22, #0x38]!
+  bd37f4: aa1603e0     	mov	x0, x22
+  bd37f8: 97fa042c     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd37fc: b85e02c8     	ldur	w8, [x22, #-0x20]
+  bd3800: 7100111f     	cmp	w8, #0x4
+  bd3804: 54000669     	b.ls	0xbd38d0 <il2cpp+0x102ccc>
+  bd3808: b0009428     	adrp	x8, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd380c: 9128a108     	add	x8, x8, #0xa28
+  bd3810: f9400101     	ldr	x1, [x8]
+  bd3814: aa1503f6     	mov	x22, x21
+  bd3818: f8040ec1     	str	x1, [x22, #0x40]!
+  bd381c: aa1603e0     	mov	x0, x22
+  bd3820: 97fa0422     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd3824: f9400308     	ldr	x8, [x24]
+  bd3828: f9405d08     	ldr	x8, [x8, #0xb8]
+  bd382c: 910ac100     	add	x0, x8, #0x2b0
+  bd3830: d2800001     	mov	x1, #0x0                ; =0
+  bd3834: 940e7b7c     	bl	0xf72624 <il2cpp+0x4a1a20>
+  bd3838: b85d82c8     	ldur	w8, [x22, #-0x28]
+  bd383c: 7100151f     	cmp	w8, #0x5
+  bd3840: 54000489     	b.ls	0xbd38d0 <il2cpp+0x102ccc>
+  bd3844: aa0003e1     	mov	x1, x0
+  bd3848: aa1503f6     	mov	x22, x21
+  bd384c: f8048ec0     	str	x0, [x22, #0x48]!
+  bd3850: aa1603e0     	mov	x0, x22
+  bd3854: 97fa0415     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd3858: b85d02c8     	ldur	w8, [x22, #-0x30]
+  bd385c: 7100191f     	cmp	w8, #0x6
+  bd3860: 54000389     	b.ls	0xbd38d0 <il2cpp+0x102ccc>
+  bd3864: b0009428     	adrp	x8, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>
+  bd3868: 91100108     	add	x8, x8, #0x400
+  bd386c: f9400101     	ldr	x1, [x8]
+  bd3870: aa1503e0     	mov	x0, x21
+  bd3874: f8050c01     	str	x1, [x0, #0x50]!
+  bd3878: 97fa040c     	bl	0xa548a8 <_mono_class_get_checked+0x10c8>
+  bd387c: aa1503e0     	mov	x0, x21
+  bd3880: d2800001     	mov	x1, #0x0                ; =0
+  bd3884: 9408b58c     	bl	0xe00eb4 <il2cpp+0x3302b0>
+  bd3888: b4000234     	cbz	x20, 0xbd38cc <il2cpp+0x102cc8>
+  bd388c: aa0003e2     	mov	x2, x0
+  bd3890: f94002e1     	ldr	x1, [x23]
+  bd3894: aa1403e0     	mov	x0, x20
+  bd3898: d2800003     	mov	x3, #0x0                ; =0
+  bd389c: 97fda5e8     	bl	0xb3d03c <il2cpp+0x6c438>
+  bd38a0: aa1303e0     	mov	x0, x19
+  bd38a4: 52800081     	mov	w1, #0x4                ; =4
+  bd38a8: 94001d5c     	bl	0xbdae18 <il2cpp+0x10a214>
+  bd38ac: a9467bfd     	ldp	x29, x30, [sp, #0x60]
+  bd38b0: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+  bd38b4: a94457f6     	ldp	x22, x21, [sp, #0x40]
+  bd38b8: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+  bd38bc: a94267fa     	ldp	x26, x25, [sp, #0x20]
+  bd38c0: 6d4123e9     	ldp	d9, d8, [sp, #0x10]
+  bd38c4: 9101c3ff     	add	sp, sp, #0x70
+  bd38c8: d65f03c0     	ret
+  bd38cc: 97fa04b3     	bl	0xa54b98 <_mono_class_get_checked+0x13b8>
+  bd38d0: 97fa04b5     	bl	0xa54ba4 <_mono_class_get_checked+0x13c4>

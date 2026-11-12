@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT70_PRE_REDATE_YEAR_CACHE_ORDER",
+  "target": {
+    "application": "建立門派",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "native_order": {
+    "ctoday_call": "mainloop0 calls root.ctoday before showlrect0",
+    "event70_dispatch": "root.ctoday calls person.leaveevent at 0x00BCEC9C -> 0x00B46F24",
+    "sect_writer": "event-70 success calls root.addhistorya([70,candidateId,sourceId]) at 0x00B4853C",
+    "formatter": "root.addhistorya synchronously calls history.re(list); event 70 reads root.ints['year'] at formatter call time",
+    "refresh_order": "mainloop0 calls showlrect0 -> root.redate only after root.ctoday returns",
+    "conclusion": "Event-70 sect history formats during ctoday before this mainloop cycle refreshes root.ints['year']; the preceding cached year is authoritative."
+  },
+  "prototype_order": {
+    "event_processing": "advanceSeason invokes advanceNativeLeaveEvent while processing people",
+    "year_refresh": "refreshNativeYearCacheBeforeAdday runs after person processing",
+    "record_capture": "the event-70 sect-history writer captures the current native year",
+    "display": "nativeSectLostDiscipleReturnDisplay renders the captured year",
+    "renderer_regression": "test/native-history-display.test.mjs checks the event-70 captured-year segments and year source",
+    "year_boundary_regression": "test/game-event71.test.mjs exercises advanceSeason at time 360 and asserts both history records keep year 10 before the cache advances to 11",
+    "conclusion": "The prototype's static event order and captured-year projection match the native pre-redate cache order."
+  },
+  "source_sha256": {
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "research/evidence/native-event70-history-analysis.json": "c43ffcc54da205775eae9fa750deb80533f58b317de5a39b28ddeeb9c693d2e5",
+    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160",
+    "research/evidence/native-sect-history-lifecycle-analysis.json": "6cc68397bb2edf6c3440f2eeefa044a47dc2b19fd3e07cf9ddd1dbb7b48a5895",
+    "research/evidence/native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+    "src/game.mjs": "26d34fed3b00bd5e23319c556ca133983869e657427d2dd7d61ab9dfe1377d23",
+    "src/native-history-display.mjs": "08208c05cd21a2e5643c4648b8cbf99797363f342c8bfc1d21d6e668fca4540d",
+    "test/native-history-display.test.mjs": "03a3f3380c05395aaee53d974e8078a4b6f0d2e461e0b90fe12873e935583c30",
+    "test/game-event71.test.mjs": "4c44bfe27c1cd68e98fd595d507e2081bc469cc4a5b107c3cc65d0facc6fac44"
+  },
+  "remaining_runtime_boundary": [
+    "Controlled original-app event-70 annual-boundary output remains unobserved.",
+    "Per-save dns.persons0 slot order and Unity global RNG parity remain unverified.",
+    "Sect-history persistence and native chronicle layout remain outside this timing analysis.",
+    "The prototype year-boundary regression does not establish original-app runtime output."
+  ]
+}

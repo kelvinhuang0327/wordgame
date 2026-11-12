@@ -1,0 +1,115 @@
+{
+  "status": "PASS_LOCAL_CHROME",
+  "checked_at": "2026-10-22T07:44:16.906Z",
+  "scenario": "Isolated fixture: select native author at 359/360 with 2/3 authored books, advance one xun, allocate duplicate base to volume two, append book ID, stop dispatch at 3/3, exclude capped author, persist to IndexedDB and reload in desktop/mobile pages.",
+  "generated_name": "金水神行篇卷貳",
+  "title_known": true,
+  "author_capacity_before": {
+    "count": 2,
+    "limit": 3
+  },
+  "author_capacity_after": {
+    "count": 3,
+    "limit": 3
+  },
+  "author_id_appended": true,
+  "dispatch_stopped": true,
+  "capped_author_excluded": true,
+  "saved_game_valid": true,
+  "reload_preserves_name_and_stop": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false,
+      "header_count": 1
+    }
+  ],
+  "browser_errors": [],
+  "screenshots": [
+    "research/evidence/native-book-title-ui-desktop.png",
+    "research/evidence/native-book-title-ui-mobile.png"
+  ],
+  "screenshot_sha256": {
+    "research/evidence/native-book-title-ui-desktop.png": "5b8240a5b3cf71c7fc0ec667f91ac9aafa2ca52d75f309da2f4086d26548cbef",
+    "research/evidence/native-book-title-ui-mobile.png": "46348e18e4ae3ff8acdbe21039177bdeb36f334b8f91a925ab1a665f177937f9"
+  },
+  "capture_mode": "Viewport screenshots; prior full-page mobile tiling artifact discarded.",
+  "limitations": "Local prototype only; no controlled original-app or pixel-parity claim. Temporary context does not change the user browser save.",
+  "progression_reopens_author": {
+    "status": "PASS_LOCAL_CHROME",
+    "prior_capacity": {
+      "count": 1,
+      "limit": 1
+    },
+    "after_breakthrough_capacity": {
+      "count": 1,
+      "limit": 2
+    },
+    "native_level_tracks_realm": true,
+    "candidate_reappears": true,
+    "writer_selection_persisted": true,
+    "browser_errors": [],
+    "harness_retry": "Initial wait incorrectly required a closed-select option to be visible; changed to attached state after the failure confirmed the correct option existed. Product behavior was unchanged."
+  },
+  "native_import_and_event12": {
+    "status": "PASS_LOCAL_CHROME",
+    "checked_at": "2026-10-22T08:52:26.312Z",
+    "fixture": "Controlled native-shaped two-person source, derived from an installed record template and converted by the current importer. Writer/progress values were deliberately set; this is not an original-runtime observation.",
+    "actual_server_sample": {
+      "people": 2004,
+      "progress_records": 2004,
+      "progressing_people": 0,
+      "writer_status": "paused"
+    },
+    "preview_preserves_prior_save": true,
+    "restored_progress": [
+      359,
+      37
+    ],
+    "exact_remaining_xuns_before": 1,
+    "completion_preserves_other_progress": 37,
+    "created_book_id": 8,
+    "author_stopped_at_limit": true,
+    "sect_event_payload": [
+      12,
+      11,
+      8
+    ],
+    "personal_input_payload": [
+      0,
+      12,
+      8
+    ],
+    "native_year_kept_unknown": true,
+    "reload_preserves_completion": true,
+    "mobile_latest_authored_book_visible": true,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "horizontal_overflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "horizontal_overflow": false
+      }
+    ],
+    "browser_errors": [],
+    "screenshots": [
+      "research/evidence/native-book-writing-import-ui-desktop.png",
+      "research/evidence/native-book-writing-event-ui-mobile.png"
+    ],
+    "screenshot_sha256": {
+      "research/evidence/native-book-writing-import-ui-desktop.png": "97209bdf179382581fb1d668854e702a6e72827b6367b327b4049dedfab9fb29",
+      "research/evidence/native-book-writing-event-ui-mobile.png": "d5c663d7fa76391ca9fc19c64fff9b1bc8dd53e2f6d6e04f8b2a89e9834b95f9"
+    },
+    "harness_retry": "The initial mobile tab selector matched both the primary tab and full-roster shortcut. It was narrowed to the primary tab; no product code changed."
+  }
+}

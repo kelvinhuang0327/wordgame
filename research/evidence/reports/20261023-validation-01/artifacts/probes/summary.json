@@ -1,0 +1,43 @@
+{
+  "executed": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "command": "npm run inspect:app",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/probes/inspect-app.log",
+      "tail": "    \"game_field_count\": 1012,\n    \"limitations\": [\n      \"Declarations only; no recovered native addresses or method bodies.\",\n      \"Generic and compiler-generated declarations are included in counts.\",\n      \"Names and literals do not establish runtime behavior.\"\n    ]\n  },\n  \"execution\": \"NOT RUN: static analysis does not launch the target\"\n}\n"
+    },
+    {
+      "command": "npm run inspect:unity",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/probes/inspect-unity.log",
+      "tail": "  ],\n  \"samples\": [\n    \"research/private/samples/resources.assets-37-af.json\",\n    \"research/private/samples/resources.assets-40-af.json\",\n    \"research/private/samples/sprite-111-c1_body0.png\",\n    \"research/private/samples/game-logo.png\"\n  ],\n  \"error_count\": 0\n}\n"
+    },
+    {
+      "command": "npm run capture:rea",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/probes/capture-rea.log",
+      "tail": "\n> sect-recreation-research@0.1.0 capture:rea\n> python3 scripts/capture_rea.py\n\n{\"file\": \"research/evidence/rea-artifact.json\", \"bytes\": 75124, \"keys\": [\"evidence_id\", \"subject\", \"provider\", \"analysis_profile\", \"predicate_type\", \"operation\", \"parameters\", \"raw_result\", \"normalized_result\", \"confidence\", \"authority\", \"environment\"]}\n{\"file\": \"research/evidence/rea-main-macho.json\", \"bytes\": 14747, \"keys\": [\"evidence_id\", \"subject\", \"provider\", \"analysis_profile\", \"predicate_type\", \"operation\", \"parameters\", \"raw_result\", \"normalized_result\", \"confidence\", \"authority\", \"environment\"]}\n{\"file\": \"research/evidence/rea-unity-macho.json\", \"bytes\": 408728, \"keys\": [\"evidence_id\", \"subject\", \"provider\", \"analysis_profile\", \"predicate_type\", \"operation\", \"parameters\", \"raw_result\", \"normalized_result\", \"confidence\", \"authority\", \"environment\"]}\n"
+    },
+    {
+      "command": "npm run check:rea",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/probes/check-rea.log",
+      "tail": "  \"protocol\": \"2025-03-26\",\n  \"tool_count\": 207,\n  \"called_tools\": [\n    \"open_binary\",\n    \"inspect_plist\",\n    \"close_binary\"\n  ],\n  \"limitation\": \"This direct MCP client verifies the configured server command; it does not prove the current Codex chat loaded project configuration.\"\n}\n"
+    }
+  ]
+}

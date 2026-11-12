@@ -1,0 +1,396 @@
+{
+  "status": "PARTIAL_STATIC_BACKEND_BOUNDARY_MAPPED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "scope": {
+    "network_requests_sent": 0,
+    "external_behavior_status": "NOT VERIFIED",
+    "description": "Static client configuration and request-control flow only; no endpoint was contacted."
+  },
+  "input_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "getpost_isil": "2baf4ae550c5803116099e619b5e25b7137634eba3a4dd5b2bddfa71c05f243b",
+    "getpostnowait_isil": "27d1f04836bf1b615eeceba22e4b960ada12c054628f21d669333abf51ec0d5c",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+  },
+  "api_bases": [
+    {
+      "role": "primary",
+      "url": "https://hydrozoadata.felisworks.com/hydrozoa/games/bac/bac/",
+      "metadata_literal_index": 10539,
+      "initializer_register": "x28",
+      "initial_fields": [
+        "dns.myurl",
+        "dns.myurl0"
+      ],
+      "mutable_field_note": "dns.myurl is switched to the backup base on the first eligible failover."
+    },
+    {
+      "role": "backup",
+      "url": "https://bac.felisworks.com:14433/bac/",
+      "metadata_literal_index": 10533,
+      "initializer_register": "x19",
+      "initial_fields": [
+        "dns.myurl1"
+      ],
+      "failover_write_field": "dns.myurl"
+    }
+  ],
+  "dns_url_fields": {
+    "fields": [
+      {
+        "name": "myurl",
+        "offset": "0x0"
+      },
+      {
+        "name": "myurl0",
+        "offset": "0x8"
+      },
+      {
+        "name": "myurl1",
+        "offset": "0x10"
+      }
+    ],
+    "initializer_literal_registers": {
+      "start": "0xb2d4e0",
+      "end_exclusive": "0xb2d4f0",
+      "native_body_sha256": "8add2110565253493b2b34c309a301434ec03643227aa4048a8454feb4f673cf",
+      "instructions": {
+        "0xb2d4e0": "adrp x28, 0x1e6c000",
+        "0xb2d4e4": "add x28, x28, #0xbe8",
+        "0xb2d4e8": "adrp x19, 0x1e6c000",
+        "0xb2d4ec": "add x19, x19, #0xbb8"
+      }
+    },
+    "initializer_store_window": {
+      "start": "0xb2dd50",
+      "end_exclusive": "0xb2dd98",
+      "native_body_sha256": "591a279725178b09c835db445a762918348da389255bc51f18e176379cb7f29a",
+      "assignments": {
+        "0xb2dd50": "ldr x1, [x28]",
+        "0xb2dd64": "str x1, [x0]",
+        "0xb2dd6c": "ldr x1, [x28]",
+        "0xb2dd7c": "str x1, [x0, #0x8]!",
+        "0xb2dd84": "ldr x1, [x19]",
+        "0xb2dd90": "str x1, [x0, #0x10]!"
+      }
+    },
+    "backup_switch": {
+      "method": "dns.TryUseBackupMyUrl",
+      "method_native_body_sha256": "695454aec2e71c6fad05b1d212e03315e7c4d27ad031dc178a539706d9b6dd22",
+      "backup_literal": "https://bac.felisworks.com:14433/bac/",
+      "literal_index": 10533,
+      "static_semantics": "If myurl was not already equal to the backup URL, write the backup URL to myurl and return true; if already equal, return false."
+    }
+  },
+  "php_route_references": [
+    {
+      "method": "ReportSaveErrorSafely",
+      "route": "geterr.php",
+      "metadata_literal_index": 10295
+    },
+    {
+      "method": "al4",
+      "route": "getv1.php",
+      "metadata_literal_index": 10303
+    },
+    {
+      "method": "buydrug",
+      "route": "buydrug.php",
+      "metadata_literal_index": 8816
+    },
+    {
+      "method": "canFailoverEndpoint",
+      "route": "mycheck_google.php",
+      "metadata_literal_index": 11314
+    },
+    {
+      "method": "canFailoverEndpoint",
+      "route": "mycheck_ios.php",
+      "metadata_literal_index": 11315
+    },
+    {
+      "method": "canFailoverEndpoint",
+      "route": "mycheck_ios_v2.php",
+      "metadata_literal_index": 11316
+    },
+    {
+      "method": "changepw",
+      "route": "changepw.php",
+      "metadata_literal_index": 8875
+    },
+    {
+      "method": "deleteaccount",
+      "route": "deleteaccount.php",
+      "metadata_literal_index": 9321
+    },
+    {
+      "method": "entersignin",
+      "route": "signin.php",
+      "metadata_literal_index": 12114
+    },
+    {
+      "method": "entersignup",
+      "route": "signup.php",
+      "metadata_literal_index": 12122
+    },
+    {
+      "method": "getpost1",
+      "route": "geterr.php",
+      "metadata_literal_index": 10295
+    },
+    {
+      "method": "getv",
+      "route": "getv1.php",
+      "metadata_literal_index": 10303
+    },
+    {
+      "method": "getv1",
+      "route": "getv1.php",
+      "metadata_literal_index": 10303
+    },
+    {
+      "method": "posterr",
+      "route": "geterr.php",
+      "metadata_literal_index": 10295
+    },
+    {
+      "method": "qsavegame",
+      "route": "geterr.php",
+      "metadata_literal_index": 10295
+    },
+    {
+      "method": "signinpost",
+      "route": "signin.php",
+      "metadata_literal_index": 12114
+    },
+    {
+      "method": "signuppost",
+      "route": "signup.php",
+      "metadata_literal_index": 12122
+    },
+    {
+      "method": "tocheck1",
+      "route": "mycheck_google.php",
+      "metadata_literal_index": 11314
+    },
+    {
+      "method": "tocheck1",
+      "route": "mycheck_ios_v2.php",
+      "metadata_literal_index": 11316
+    },
+    {
+      "method": "useitem1",
+      "route": "useitemv.php",
+      "metadata_literal_index": 12900
+    }
+  ],
+  "failover_policy": {
+    "method": "root.canFailoverEndpoint",
+    "excluded_routes": [
+      "mycheck_google.php",
+      "mycheck_ios.php",
+      "mycheck_ios_v2.php"
+    ],
+    "static_semantics": "Returns false when url0 equals any of the three listed routes; otherwise the final String inequality result is returned.",
+    "native_body_sha256": "198d52d5a9833c7754ca5614c640e4e45f8e14d9f26b59461844274954a3fb16"
+  },
+  "backup_retry_conditions": {
+    "method": "root.tryUseBackupApi",
+    "native_body_sha256": "4c0c6d2ad090b623a2447ba2d8762d9eb3197b8259d6772a59da00e950e27a60",
+    "static_semantics": [
+      "Returns false for a null UnityWebRequest.",
+      "For a non-null request, a true signatureFailure argument enters the backup-switch path.",
+      "Otherwise, the method enters that path when UnityWebRequest.result equals numeric value 2 or responseCode is at least 500.",
+      "The backup-switch path returns false if dns.TryUseBackupMyUrl reports that the URL was already switched; after a successful switch it logs a warning and returns true."
+    ],
+    "coroutine_gate": "Both getpost coroutines call root.canFailoverEndpoint(url) before root.tryUseBackupApi(request, signatureFailure)."
+  },
+  "request_integrity": {
+    "request_header": {
+      "name": "X-Hydrozoa-Request-Nonce",
+      "literal_index": 7908
+    },
+    "response_headers": [
+      {
+        "name": "X-Hydrozoa-Response-Nonce",
+        "metadata_literal_index": 7909
+      },
+      {
+        "name": "X-Hydrozoa-Response-Signature",
+        "metadata_literal_index": 7910
+      }
+    ],
+    "verifier": "ApiResponseSignature.Verify(responseBody, requestNonce, responseNonceHeader, responseSignatureHeader)",
+    "primary_only": "When requestWasPrimary is false, the method returns true without reading response headers or invoking the signature verifier.",
+    "failure_behavior": "The verifier logs a warning and returns false when verification fails.",
+    "native_body_sha256": "320d312811c10cf0509f79c780dadec37d02fe77d04972174a8aef58494690d7"
+  },
+  "coroutine_call_chains": {
+    "getpost": [
+      "0x197EAD0",
+      "0x197F040",
+      "0x197F058",
+      "0x197F070",
+      "0x197F0C4",
+      "0x9388",
+      "0xA548A8",
+      "0xA5490C",
+      "0xA54924",
+      "0xA54A60",
+      "0xA54B84",
+      "0xA54B98",
+      "0xA5506C",
+      "0xCC027C",
+      "ApiResponseSignature.CreateNonce",
+      "Application.get_platform",
+      "Application.get_version",
+      "Component.SendMessage",
+      "Debug.Log",
+      "DownloadHandler.get_text",
+      "MonoBehaviour.StartCoroutine",
+      "Random.get_value",
+      "Single.ToString",
+      "String.Concat",
+      "String.IndexOf",
+      "String.op_Equality",
+      "String.op_Inequality",
+      "UnityWebRequest.Dispose",
+      "UnityWebRequest.Post",
+      "UnityWebRequest.SendWebRequest",
+      "UnityWebRequest.SetRequestHeader",
+      "UnityWebRequest.get_downloadHandler",
+      "UnityWebRequest.get_error",
+      "UnityWebRequest.get_result",
+      "UnityWebRequest.set_timeout",
+      "WWWForm..ctor",
+      "WWWForm.AddField",
+      "root.canFailoverEndpoint",
+      "root.checknet",
+      "root.diswaiticon",
+      "root.getpost",
+      "root.getpost1",
+      "root.posterr",
+      "root.showtip",
+      "root.showwaiticon",
+      "root.tryUseBackupApi",
+      "root.verifyServerResponse"
+    ],
+    "getpostnowait": [
+      "0x197EAD0",
+      "0x197F040",
+      "0x197F058",
+      "0x197F070",
+      "0x197F0C4",
+      "0x9388",
+      "0xA548A8",
+      "0xA5490C",
+      "0xA54924",
+      "0xA54A60",
+      "0xA54B84",
+      "0xA54B98",
+      "0xA5506C",
+      "0xCC027C",
+      "ApiResponseSignature.CreateNonce",
+      "Application.get_platform",
+      "Application.get_version",
+      "Component.SendMessage",
+      "DownloadHandler.get_text",
+      "MonoBehaviour.StartCoroutine",
+      "Random.get_value",
+      "Single.ToString",
+      "String.Concat",
+      "String.IndexOf",
+      "String.op_Equality",
+      "String.op_Inequality",
+      "UnityWebRequest.Dispose",
+      "UnityWebRequest.Post",
+      "UnityWebRequest.SendWebRequest",
+      "UnityWebRequest.SetRequestHeader",
+      "UnityWebRequest.get_downloadHandler",
+      "UnityWebRequest.get_error",
+      "UnityWebRequest.get_result",
+      "UnityWebRequest.set_timeout",
+      "WWWForm..ctor",
+      "WWWForm.AddField",
+      "root.canFailoverEndpoint",
+      "root.checknet",
+      "root.getpost1",
+      "root.getpostnowait",
+      "root.mylog",
+      "root.posterr",
+      "root.showtip",
+      "root.tryUseBackupApi",
+      "root.verifyServerResponse"
+    ]
+  },
+  "native_methods": {
+    "root.canFailoverEndpoint": {
+      "entry": "0xbdd008",
+      "end_exclusive": "0xbdd0c4",
+      "instruction_count": 47,
+      "native_body_sha256": "198d52d5a9833c7754ca5614c640e4e45f8e14d9f26b59461844274954a3fb16",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "d49d4d425127418da6f95f1ecc87faa1f621bd83d3ea846ee6ae31636f2fb179"
+    },
+    "root.tryUseBackupApi": {
+      "entry": "0xbdd0c4",
+      "end_exclusive": "0xbdd214",
+      "instruction_count": 84,
+      "native_body_sha256": "4c0c6d2ad090b623a2447ba2d8762d9eb3197b8259d6772a59da00e950e27a60",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "db841199fb9b7a3a6b41de322c1c25b6eb87ef4030c72e9ec9e2f54409373143"
+    },
+    "root.verifyServerResponse": {
+      "entry": "0xbdd214",
+      "end_exclusive": "0xbdd334",
+      "instruction_count": 72,
+      "native_body_sha256": "320d312811c10cf0509f79c780dadec37d02fe77d04972174a8aef58494690d7",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "a674d8f3ce8b861e0618c7e495cb72a2bc2418ac800686bcbdfd57746a0015d3"
+    },
+    "dns.TryUseBackupMyUrl": {
+      "entry": "0xb2affc",
+      "end_exclusive": "0xb2b0b0",
+      "instruction_count": 45,
+      "native_body_sha256": "695454aec2e71c6fad05b1d212e03315e7c4d27ad031dc178a539706d9b6dd22",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "bee90d47496b380646661bb88c9d0046bfbf6b9b903c3e2eeb29829e9aeeddef"
+    },
+    "dns..cctor": {
+      "entry": "0xb2d4bc",
+      "end_exclusive": "0xb33100",
+      "instruction_count": 5905,
+      "native_body_sha256": "c3fd398df7affc5ffbd40c64305ecf1801b6d8951bc84e06871aa7206ec57490",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "fd0301e9c63317961c8fb24b652ed8aac958d813a69bc6736cc228dd952c0b2f"
+    },
+    "root.<getpost>d__408.MoveNext": {
+      "entry": "0xbfb9c8",
+      "end_exclusive": "0xbfc52c",
+      "instruction_count": 729,
+      "native_body_sha256": "7d458376e3b639913aa4e09becc760f958e00c639bd43ef44a567e7fa2d4ec11",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "91ba78772c432d029f4320fac7c22524404b9f0f8898bf8b262af7278692e8da"
+    },
+    "root.<getpostnowait>d__409.MoveNext": {
+      "entry": "0xbfc5ac",
+      "end_exclusive": "0xbfce6c",
+      "instruction_count": 560,
+      "native_body_sha256": "2ec926dc9c2d43614bd5168a2ffeaa723a7d93be311a71b843700fed8eeda5a5",
+      "raw_instruction_roundtrip": true,
+      "isil_body_sha256": "9151ca558698f76c7e45256c946f41bc5ab253e38b95c1c0862570a464639025"
+    }
+  },
+  "unverified": [
+    "Server availability, response bodies, authentication acceptance, account operations, purchases, and transaction side effects.",
+    "Whether each route currently exists or returns the historically expected data.",
+    "Original-runtime request scheduling, retry timing, and user-visible output under controlled network conditions."
+  ]
+}

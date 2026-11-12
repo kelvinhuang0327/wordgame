@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "asset_files": {
+      "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+    }
+  },
+  "analysis": {
+    "source": "UnityPy serialized-object inspection of level0 and globalgamemanagers.assets",
+    "preview_fightbar": {
+      "path_id": 142,
+      "hierarchy": "Canvas/root/crect0/content/block4/fightbar",
+      "size_delta": [
+        433.7799987792969,
+        10.0
+      ],
+      "anchored_position": [
+        53.29999923706055,
+        -376.20001220703125
+      ],
+      "graphic": {
+        "class": "Image",
+        "namespace": "UnityEngine.UI",
+        "assembly": "UnityEngine.UI",
+        "source_pointer": {
+          "file_id": 1,
+          "path_id": 2050
+        }
+      },
+      "serialized_image": {
+        "serialized_offsets": {
+          "material_pointer": 32,
+          "color_rgba": 44,
+          "raycast_target": 60,
+          "maskable": 80,
+          "sprite_pointer": 88,
+          "image_type": 100,
+          "preserve_aspect": 104,
+          "fill_center": 108,
+          "fill_method": 112,
+          "fill_amount": 116,
+          "fill_clockwise": 120,
+          "fill_origin": 124,
+          "use_sprite_mesh": 128,
+          "pixels_per_unit_multiplier": 132
+        },
+        "material_pointer": {
+          "file_id": 0,
+          "path_id": 0
+        },
+        "color_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raycast_target": false,
+        "maskable": true,
+        "sprite_pointer": {
+          "file_id": 0,
+          "path_id": 0
+        },
+        "sprite_assigned": false,
+        "image_type": {
+          "value": 1,
+          "name": "Sliced"
+        },
+        "preserve_aspect": false,
+        "fill_center": true,
+        "fill_method": {
+          "value": 4,
+          "name": "Radial360"
+        },
+        "fill_amount": 1.0,
+        "fill_clockwise": true,
+        "fill_origin": 0,
+        "use_sprite_mesh": false,
+        "pixels_per_unit_multiplier": 1.0
+      }
+    },
+    "instances": [
+      {
+        "path_id": 142,
+        "hierarchy": "Canvas/root/crect0/content/block4/fightbar",
+        "size_delta": [
+          433.7799987792969,
+          10.0
+        ],
+        "anchored_position": [
+          53.29999923706055,
+          -376.20001220703125
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 406,
+        "hierarchy": "Canvas/root/crect1/rect/content/block2/c0/p0/tarname/fightbar",
+        "size_delta": [
+          440.0,
+          10.0
+        ],
+        "anchored_position": [
+          0.0,
+          -82.10002136230469
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 923,
+        "hierarchy": "Canvas/root/crect0/content/block2/fightbar",
+        "size_delta": [
+          433.7799987792969,
+          10.0
+        ],
+        "anchored_position": [
+          53.106998443603516,
+          -253.0
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 1075,
+        "hierarchy": "Canvas/root/crect1/rect/content/block3/c0/p0/tarname/fightbar",
+        "size_delta": [
+          440.0,
+          10.0
+        ],
+        "anchored_position": [
+          0.0,
+          -82.10002136230469
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 1174,
+        "hierarchy": "Canvas/root/crect1/rect/content/block5/c0/p0/tarname/fightbar",
+        "size_delta": [
+          440.0,
+          10.0
+        ],
+        "anchored_position": [
+          0.0,
+          -82.10002136230469
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 1290,
+        "hierarchy": "Canvas/root/crect1/rect/content/block6/c0/p0/tarname/fightbar",
+        "size_delta": [
+          440.0,
+          10.0
+        ],
+        "anchored_position": [
+          0.0,
+          -82.10002136230469
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      },
+      {
+        "path_id": 1470,
+        "hierarchy": "Canvas/root/crect1/rect/content/block4/c0/p0/tarname/fightbar",
+        "size_delta": [
+          440.0,
+          10.0
+        ],
+        "anchored_position": [
+          0.0,
+          -82.10002136230469
+        ],
+        "graphic": {
+          "class": "Image",
+          "namespace": "UnityEngine.UI",
+          "assembly": "UnityEngine.UI",
+          "source_pointer": {
+            "file_id": 1,
+            "path_id": 2050
+          }
+        },
+        "serialized_image": {
+          "serialized_offsets": {
+            "material_pointer": 32,
+            "color_rgba": 44,
+            "raycast_target": 60,
+            "maskable": 80,
+            "sprite_pointer": 88,
+            "image_type": 100,
+            "preserve_aspect": 104,
+            "fill_center": 108,
+            "fill_method": 112,
+            "fill_amount": 116,
+            "fill_clockwise": 120,
+            "fill_origin": 124,
+            "use_sprite_mesh": 128,
+            "pixels_per_unit_multiplier": 132
+          },
+          "material_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "raycast_target": false,
+          "maskable": true,
+          "sprite_pointer": {
+            "file_id": 0,
+            "path_id": 0
+          },
+          "sprite_assigned": false,
+          "image_type": {
+            "value": 1,
+            "name": "Sliced"
+          },
+          "preserve_aspect": false,
+          "fill_center": true,
+          "fill_method": {
+            "value": 4,
+            "name": "Radial360"
+          },
+          "fill_amount": 1.0,
+          "fill_clockwise": true,
+          "fill_origin": 0,
+          "use_sprite_mesh": false,
+          "pixels_per_unit_multiplier": 1.0
+        }
+      }
+    ],
+    "canvas_scalers": [
+      {
+        "path_id": 6697,
+        "hierarchy": "Canvas4",
+        "game_object_name": "Canvas4",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 0.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 4,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 6729,
+        "hierarchy": "Canvas",
+        "game_object_name": "Canvas",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 0.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 0,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 6795,
+        "hierarchy": "Canvas6",
+        "game_object_name": "Canvas6",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 1.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 3,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 6819,
+        "hierarchy": "Canvas2",
+        "game_object_name": "Canvas2",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 1.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 2,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 7140,
+        "hierarchy": "Canvas3",
+        "game_object_name": "Canvas3",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 0.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 4,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 7285,
+        "hierarchy": "Canvas1",
+        "game_object_name": "Canvas1",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 0.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 1,
+          "pixel_perfect": false
+        }
+      },
+      {
+        "path_id": 7448,
+        "hierarchy": "Canvas5",
+        "game_object_name": "Canvas5",
+        "settings": {
+          "serialized_offsets": {
+            "ui_scale_mode": 32,
+            "reference_pixels_per_unit": 36,
+            "scale_factor": 40,
+            "reference_resolution": 44,
+            "screen_match_mode": 52,
+            "match_width_or_height": 56,
+            "physical_unit": 60,
+            "fallback_screen_dpi": 64,
+            "default_sprite_dpi": 68,
+            "dynamic_pixels_per_unit": 72,
+            "preset_info_is_world": 76
+          },
+          "ui_scale_mode": {
+            "value": 1,
+            "name": "ScaleWithScreenSize"
+          },
+          "reference_pixels_per_unit": 100.0,
+          "scale_factor": 1.0,
+          "reference_resolution": [
+            1280.0,
+            720.0
+          ],
+          "screen_match_mode": {
+            "value": 0,
+            "name": "MatchWidthOrHeight"
+          },
+          "match_width_or_height": 0.0,
+          "physical_unit": 3,
+          "fallback_screen_dpi": 96.0,
+          "default_sprite_dpi": 96.0,
+          "dynamic_pixels_per_unit": 1.0,
+          "preset_info_is_world": false
+        },
+        "canvas": {
+          "enabled": true,
+          "render_mode": "ScreenSpaceOverlay",
+          "target_display": 0,
+          "sorting_order": 4,
+          "pixel_perfect": false
+        }
+      }
+    ],
+    "fightbar_scale": {
+      "canvas_hierarchy": "Canvas",
+      "reference_resolution": [
+        1280.0,
+        720.0
+      ],
+      "formula": "screen_width / reference_resolution_width",
+      "reference_unit_to_screen_pixel": "Unity unit × screen_width / 1280",
+      "fightbar_width_formula": "433.7799988 × screen_width / 1280",
+      "fightbar_height_formula": "10 × screen_width / 1280",
+      "match_width_or_height": 0,
+      "formula_source": "https://github.com/Unity-Technologies/uGUI/blob/main/com.unity.ugui/Documentation~/script-CanvasScaler.md",
+      "runtime_screen_width": null,
+      "note": "Scale behavior is resolved from the serialized CanvasScaler and Unity uGUI documentation; the original runtime screen resolution and screenshot pixel parity remain unverified."
+    },
+    "scope": "Static hierarchy, Image script identity and appearance, RectTransform dimensions, and CanvasScaler settings. The width-based scale formula is resolved; original runtime screen resolution, Image runtime assignment/update, and input/output parity remain unresolved."
+  }
+}

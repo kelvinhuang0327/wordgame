@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:checkprot
+> python3 scripts/decode_native_checkprot.py
+
+{"output": "research/evidence/native-checkprot-analysis.json", "def_key": "def", "shared_literal_consumers": 5, "breach_defense_reset": "verified", "type1_formula": "verified; recipient roster and job gates resolved; injury applies when nativeFloats is known", "type1_collection": "dns.persons: Dictionary<int, person>", "type0_formula": "grass0-7/rock0-7; positive-only; three sampled attempts; amount=max(1,trunc(value*fraction))", "callers": "root.addday passes type=0; person.addday passes type=1", "checked_instruction_words": 135, "checked_call_targets": 34}

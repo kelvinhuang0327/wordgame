@@ -1,0 +1,67 @@
+{
+  "evidence_version": 1,
+  "subject": "Single read-only observation of the already-running original app main window",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "main_executable_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+  },
+  "authority": "shipped-artifact",
+  "confidence": "observed",
+  "operation": "observe_native_ui",
+  "evidence_id": "ev_e417130e4b741873d079b0071b2e4503841ab3027747d7295f7aca71fef8d1cc",
+  "evidence_bundle": "research/evidence/native-ui-observation-20261029.json",
+  "screenshot": {
+    "path": "research/evidence/native-ui-observation-20261029.png",
+    "mime_type": "image/png",
+    "width": 1060,
+    "height": 773,
+    "sha256": "fc159a8a60e6c750d072182bd2e3623f4f0a08a78241e10869e3ef578215190e"
+  },
+  "window": {
+    "title": "建立门派",
+    "capture_scope": "one already-running PID/window; no launch or action"
+  },
+  "visual_observations": {
+    "sect_name": "凌霄宗",
+    "date": "第9628年7月下旬",
+    "visible_sidebar_rows": [
+      "靈石：1641836.29萬",
+      "內門弟子：533/3487",
+      "外門弟子：8080/8080",
+      "閒置弟子：580+0/年",
+      "庇護民眾：505.17萬，+32.40/旬",
+      "庇護人數上限：3948.04萬",
+      "飛升人數：32",
+      "天梯修復進度：100/100",
+      "月下草：11092.88萬（viewport bottom）"
+    ],
+    "center_overlay": "A time-limited relationship proposal modal with 是/否 buttons was already open at capture; it was not touched.",
+    "right_column": "Recent sect history cards are visible and vertically scrollable.",
+    "accessibility": "REA returned nine window/chrome nodes and no gaps; Unity canvas content is visual-only in this capture."
+  },
+  "prototype_delta": {
+    "fixed": "The protectedPeople status label now uses the observed native label 庇護民眾.",
+    "fixed_ledger_display": "Native resource ID 1 is the same people float ledger already shown with its per-xun rate, so it no longer renders as a duplicate native item row. The underlying nativeItems[1] value remains available to game rules and persistence.",
+    "retained": "IDs 2–17 remain separately labeled native material rows; overview rows cover disciple counts, capacity, annual idle count, ascensions, and tianti progress.",
+    "native_sidebar_order": "In imported native-save mode, render money, inner/outer disciple counts, idle disciples, protected population, population cap, ascension count, tianti progress, then native material IDs 2–17 in captured order.",
+    "native_sidebar_presentation": "Match the captured two-line label/value layout; format ledgers with native float display; omit prototype-only aggregate herbs/ore/pill rows and raw native type debug labels in imported-save mode.",
+    "native_ledger_retain": "Native resource ID 1 remains in the persisted resource ledger and game rules while its display shares the protected-population row.",
+    "native_resource_trend": "Imported-save material IDs 2–17 and the production ledger now choose ▲▲/▼▼ from the matching grass{n}speed/rock{n}speed float ledger, while preserving the grass{n}/rock{n} balance as the displayed amount. Zero/missing speed entries are blank. The screenshot-observed money arrows remain unresolved because the visible money-row caller is not mapped.",
+    "native_money_balance_clamp": "The native overview reads the money float balance and writes it to zero when negative. Imported native mode now mirrors that display-time write to nativeFloats, the retained save float map, and resources.stones."
+  },
+  "limitations": [
+    "One screen from one existing saved-game state; no other scene or screen transition was observed.",
+    "No controls were pressed and no state was changed.",
+    "The modal obscured the center scene and was left unchanged.",
+    "The screenshot is a direct observation; sidebar text notes are analyst transcriptions, not AX text or OCR.",
+    "A single capture does not establish pixel-perfect parity, complete interaction behavior, or gameplay equivalence.",
+    "Static ISIL maps the grass/rock trend arrows to their speed float ledgers; this does not reveal the numeric rates in the captured save.",
+    "The screenshot shows arrows beside money, but a search across all 6,500 available ISIL text dumps found only the moneyspeeds method definition and no caller, so money-arrow parity remains unresolved.",
+    "The source-backed money balance clamp does not identify the screenshot-observed money trend-arrow caller; that arrow path remains unresolved."
+  ],
+  "checked_at": "2026-10-29T07:48:25+08:00"
+}

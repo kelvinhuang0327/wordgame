@@ -1,0 +1,40 @@
+
+> sect-recreation-research@0.1.0 analyze:person-appearance
+> python3 scripts/analyze_native_person_appearance.py
+
+{
+  "status": "PASS_STATIC_PERSON_FACE_TABLES_AND_DRAW_LAYOUT",
+  "face_tables": {
+    "c_bodyn": [
+      9,
+      3
+    ],
+    "c_bhairn": [
+      20,
+      18
+    ],
+    "c_fhairn": [
+      21,
+      24
+    ],
+    "c_clothn": [
+      3,
+      9
+    ],
+    "c_brown": [
+      9,
+      7
+    ],
+    "c_eyen": [
+      20,
+      12
+    ],
+    "c_moun": [
+      20,
+      14
+    ]
+  },
+  "successful_path_random_range_calls": 18,
+  "output_vector_length": 22,
+  "evidence": "research/evidence/native-person-face-generation-analysis.json"
+}

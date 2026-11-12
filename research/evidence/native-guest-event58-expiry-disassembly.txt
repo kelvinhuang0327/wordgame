@@ -1,0 +1,412 @@
+# Native guest event 58 expiry: pinned ARM64 static slices
+
+UnityFramework SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+global-metadata.dat SHA-256: `378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e`
+person ISIL SHA-256: `e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be`
+Event switch evidence SHA-256: `00cdca59998fcb946d21cfeaa73b73491110b61e29edd73dd84004eef7dde290`
+Analysis: static LLDB disassembly only; the original application was not launched.
+
+(lldb) target create '/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework'
+Current executable set to '/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework' (arm64).
+(lldb) disassemble -s 0x00b1034c -e 0x00b10588
+UnityFramework`___lldb_unnamed_symbol_b0cda8:
+UnityFramework[0xb1034c] <+13732>: mov    x0, x19
+UnityFramework[0xb10350] <+13736>: mov    x1, #0x0                  ; =0 
+UnityFramework[0xb10354] <+13740>: bl     0xb46da0                  ; ___lldb_unnamed_symbol_b46da0
+UnityFramework[0xb10358] <+13744>: ldr    x8, [x19, #0x148]
+UnityFramework[0xb1035c] <+13748>: cbz    x8, 0xb22620              ; <+88184>
+UnityFramework[0xb10360] <+13752>: ldr    w8, [x8, #0x18]
+UnityFramework[0xb10364] <+13756>: cmp    w8, #0x1
+UnityFramework[0xb10368] <+13760>: b.lt   0xb11a8c                  ; <+19684>
+UnityFramework[0xb1036c] <+13764>: ucvtf  s0, w8
+UnityFramework[0xb10370] <+13768>: mov    w8, #0xd70a               ; =55050 
+UnityFramework[0xb10374] <+13772>: movk   w8, #0xbc23, lsl #16
+UnityFramework[0xb10378] <+13776>: fmov   s1, w8
+UnityFramework[0xb1037c] <+13780>: fadd   s1, s0, s1
+UnityFramework[0xb10380] <+13784>: fmov   s0, wzr
+UnityFramework[0xb10384] <+13788>: mov    x0, #0x0                  ; =0 
+UnityFramework[0xb10388] <+13792>: bl     0x16e6724                 ; ___lldb_unnamed_symbol_16e6724
+UnityFramework[0xb1038c] <+13796>: fcvtzs w8, s0
+UnityFramework[0xb10390] <+13800>: mov    w9, #0x7f800000           ; =2139095040 
+UnityFramework[0xb10394] <+13804>: fmov   s1, w9
+UnityFramework[0xb10398] <+13808>: fcmp   s0, s1
+UnityFramework[0xb1039c] <+13812>: mov    w9, #-0x80000000          ; =-2147483648 
+UnityFramework[0xb103a0] <+13816>: csel   w22, w9, w8, eq
+UnityFramework[0xb103a4] <+13820>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb103a8] <+13824>: cbz    x0, 0xb228a0              ; <+88824>
+UnityFramework[0xb103ac] <+13828>: adrp   x8, 4915
+UnityFramework[0xb103b0] <+13832>: add    x8, x8, #0x2c0            ; UnityPLCrashReportHostArchitecture + 295900
+UnityFramework[0xb103b4] <+13836>: ldr    x3, [x8]
+UnityFramework[0xb103b8] <+13840>: add    x2, sp, #0x10
+UnityFramework[0xb103bc] <+13844>: mov    x1, x22
+UnityFramework[0xb103c0] <+13848>: bl     0xd0192c                  ; ___lldb_unnamed_symbol_d0192c
+UnityFramework[0xb103c4] <+13852>: ldr    w20, [sp, #0x10]
+UnityFramework[0xb103c8] <+13856>: ldr    x0, [x25]
+UnityFramework[0xb103cc] <+13860>: ldr    w8, [x0, #0xe0]
+UnityFramework[0xb103d0] <+13864>: cbnz   w8, 0xb103dc              ; <+13876>
+UnityFramework[0xb103d4] <+13868>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb103d8] <+13872>: ldr    x0, [x25]
+UnityFramework[0xb103dc] <+13876>: ldr    x8, [x0, #0xb8]
+UnityFramework[0xb103e0] <+13880>: ldr    x0, [x8, #0x30]
+UnityFramework[0xb103e4] <+13884>: cbz    x0, 0xb228c0              ; <+88856>
+UnityFramework[0xb103e8] <+13888>: adrp   x8, 4911
+UnityFramework[0xb103ec] <+13892>: add    x8, x8, #0xa48            ; UnityPLCrashReportHostArchitecture + 281444
+UnityFramework[0xb103f0] <+13896>: ldr    x3, [x8]
+UnityFramework[0xb103f4] <+13900>: stur   w20, [x29, #-0x98]
+UnityFramework[0xb103f8] <+13904>: sub    x1, x29, #0x98
+UnityFramework[0xb103fc] <+13908>: add    x2, sp, #0x10
+UnityFramework[0xb10400] <+13912>: bl     0xcc027c                  ; ___lldb_unnamed_symbol_cc027c
+UnityFramework[0xb10404] <+13916>: ldr    x21, [sp, #0x10]
+UnityFramework[0xb10408] <+13920>: cbz    x21, 0xb228e0             ; <+88888>
+UnityFramework[0xb1040c] <+13924>: ldr    x0, [x21, #0x140]
+UnityFramework[0xb10410] <+13928>: cbz    x0, 0xb228e8              ; <+88896>
+UnityFramework[0xb10414] <+13932>: ldur   w8, [x19, #0x28]
+UnityFramework[0xb10418] <+13936>: adrp   x23, 4915
+UnityFramework[0xb1041c] <+13940>: add    x23, x23, #0x268          ; UnityPLCrashReportHostArchitecture + 295812
+UnityFramework[0xb10420] <+13944>: ldr    x2, [x23]
+UnityFramework[0xb10424] <+13948>: str    w8, [sp, #0x10]
+UnityFramework[0xb10428] <+13952>: add    x1, sp, #0x10
+UnityFramework[0xb1042c] <+13956>: bl     0xd028ec                  ; ___lldb_unnamed_symbol_d028ec
+UnityFramework[0xb10430] <+13960>: tbz    w0, #0x0, 0xb11a6c        ; <+19652>
+UnityFramework[0xb10434] <+13964>: ldr    w8, [x21, #0x6c]
+UnityFramework[0xb10438] <+13968>: cmp    w8, #0xf
+UnityFramework[0xb1043c] <+13972>: b.lt   0xb11a8c                  ; <+19684>
+UnityFramework[0xb10440] <+13976>: ldr    x0, [x19, #0x140]
+UnityFramework[0xb10444] <+13980>: cbz    x0, 0xb22fd0              ; <+90664>
+UnityFramework[0xb10448] <+13984>: ldr    x2, [x23]
+UnityFramework[0xb1044c] <+13988>: str    w22, [sp, #0x10]
+UnityFramework[0xb10450] <+13992>: add    x1, sp, #0x10
+UnityFramework[0xb10454] <+13996>: bl     0xd028ec                  ; ___lldb_unnamed_symbol_d028ec
+UnityFramework[0xb10458] <+14000>: tbnz   w0, #0x0, 0xb11a8c        ; <+19684>
+UnityFramework[0xb1045c] <+14004>: ldr    x0, [x25]
+UnityFramework[0xb10460] <+14008>: ldr    w8, [x0, #0xe0]
+UnityFramework[0xb10464] <+14012>: cbnz   w8, 0xb10470              ; <+14024>
+UnityFramework[0xb10468] <+14016>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb1046c] <+14020>: ldr    x0, [x25]
+UnityFramework[0xb10470] <+14024>: ldr    x8, [x0, #0xb8]
+UnityFramework[0xb10474] <+14028>: ldr    x0, [x8, #0x28]
+UnityFramework[0xb10478] <+14032>: cbz    x0, 0xb23370              ; <+91592>
+UnityFramework[0xb1047c] <+14036>: mov    x1, x20
+UnityFramework[0xb10480] <+14040>: mov    x2, #0x0                  ; =0 
+UnityFramework[0xb10484] <+14044>: bl     0xb727b0                  ; ___lldb_unnamed_symbol_b727b0
+UnityFramework[0xb10488] <+14048>: tbz    w0, #0x0, 0xb11a8c        ; <+19684>
+UnityFramework[0xb1048c] <+14052>: ldr    w8, [x21, #0x138]
+UnityFramework[0xb10490] <+14056>: sub    w1, w8, #0x5
+UnityFramework[0xb10494] <+14060>: mov    x0, x21
+UnityFramework[0xb10498] <+14064>: mov    x2, #0x0                  ; =0 
+UnityFramework[0xb1049c] <+14068>: bl     0xb40294                  ; ___lldb_unnamed_symbol_b40294
+UnityFramework[0xb104a0] <+14072>: adrp   x22, 4900
+UnityFramework[0xb104a4] <+14076>: add    x22, x22, #0x8            ; UnityPLCrashReportHostArchitecture + 233764
+UnityFramework[0xb104a8] <+14080>: ldr    x0, [x22]
+UnityFramework[0xb104ac] <+14084>: mov    w1, #0x5                  ; =5 
+UnityFramework[0xb104b0] <+14088>: bl     0xa549c4                  ; ___lldb_unnamed_symbol_a549c4
+UnityFramework[0xb104b4] <+14092>: mov    x1, x0
+UnityFramework[0xb104b8] <+14096>: cbz    x1, 0xb23930              ; <+93064>
+UnityFramework[0xb104bc] <+14100>: ldr    w8, [x1, #0x18]
+UnityFramework[0xb104c0] <+14104>: cmp    w8, #0x1
+UnityFramework[0xb104c4] <+14108>: b.ls   0xb23938                  ; <+93072>
+UnityFramework[0xb104c8] <+14112>: mov    w9, #0x3a                 ; =58 
+UnityFramework[0xb104cc] <+14116>: str    w9, [x1, #0x24]
+UnityFramework[0xb104d0] <+14120>: cmp    w8, #0x2
+UnityFramework[0xb104d4] <+14124>: b.eq   0xb23940                  ; <+93080>
+UnityFramework[0xb104d8] <+14128>: str    w20, [x1, #0x28]
+UnityFramework[0xb104dc] <+14132>: cmp    w8, #0x3
+UnityFramework[0xb104e0] <+14136>: b.ls   0xb23948                  ; <+93088>
+UnityFramework[0xb104e4] <+14140>: ldr    w9, [x19, #0x94]
+UnityFramework[0xb104e8] <+14144>: str    w9, [x1, #0x2c]
+UnityFramework[0xb104ec] <+14148>: cmp    w8, #0x4
+UnityFramework[0xb104f0] <+14152>: b.eq   0xb23950                  ; <+93096>
+UnityFramework[0xb104f4] <+14156>: ldur   w8, [x19, #0x28]
+UnityFramework[0xb104f8] <+14160>: str    w8, [x1, #0x30]
+UnityFramework[0xb104fc] <+14164>: mov    x0, x21
+UnityFramework[0xb10500] <+14168>: mov    x2, #0x0                  ; =0 
+UnityFramework[0xb10504] <+14172>: bl     0xb452a4                  ; ___lldb_unnamed_symbol_b452a4
+UnityFramework[0xb10508] <+14176>: ldr    x0, [x25]
+UnityFramework[0xb1050c] <+14180>: ldr    w8, [x0, #0xe0]
+UnityFramework[0xb10510] <+14184>: cbnz   w8, 0xb1051c              ; <+14196>
+UnityFramework[0xb10514] <+14188>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb10518] <+14192>: ldr    x0, [x25]
+UnityFramework[0xb1051c] <+14196>: ldr    x8, [x0, #0xb8]
+UnityFramework[0xb10520] <+14200>: ldr    x21, [x8, #0x28]
+UnityFramework[0xb10524] <+14204>: ldr    x0, [x22]
+UnityFramework[0xb10528] <+14208>: mov    w1, #0x4                  ; =4 
+UnityFramework[0xb1052c] <+14212>: bl     0xa549c4                  ; ___lldb_unnamed_symbol_a549c4
+UnityFramework[0xb10530] <+14216>: mov    x1, x0
+UnityFramework[0xb10534] <+14220>: cbz    x1, 0xb23958              ; <+93104>
+UnityFramework[0xb10538] <+14224>: ldr    w8, [x1, #0x18]
+UnityFramework[0xb1053c] <+14228>: cbz    w8, 0xb23960              ; <+93112>
+UnityFramework[0xb10540] <+14232>: mov    w9, #0x3a                 ; =58 
+UnityFramework[0xb10544] <+14236>: str    w9, [x1, #0x20]
+UnityFramework[0xb10548] <+14240>: cmp    w8, #0x1
+UnityFramework[0xb1054c] <+14244>: b.eq   0xb23968                  ; <+93120>
+UnityFramework[0xb10550] <+14248>: str    w20, [x1, #0x24]
+UnityFramework[0xb10554] <+14252>: cmp    w8, #0x2
+UnityFramework[0xb10558] <+14256>: b.ls   0xb23970                  ; <+93128>
+UnityFramework[0xb1055c] <+14260>: ldr    w9, [x19, #0x94]
+UnityFramework[0xb10560] <+14264>: str    w9, [x1, #0x28]
+UnityFramework[0xb10564] <+14268>: cmp    w8, #0x3
+UnityFramework[0xb10568] <+14272>: b.eq   0xb23978                  ; <+93136>
+UnityFramework[0xb1056c] <+14276>: ldur   w8, [x19, #0x28]
+UnityFramework[0xb10570] <+14280>: str    w8, [x1, #0x2c]
+UnityFramework[0xb10574] <+14284>: cbz    x21, 0xb23980             ; <+93144>
+UnityFramework[0xb10578] <+14288>: mov    x0, x21
+UnityFramework[0xb1057c] <+14292>: mov    x2, #0x0                  ; =0 
+UnityFramework[0xb10580] <+14296>: bl     0xb72b70                  ; ___lldb_unnamed_symbol_b72b70
+UnityFramework[0xb10584] <+14300>: b      0xb11a8c                  ; <+19684>
+(lldb) disassemble -s 0x00b11a6c -e 0x00b11ad0
+UnityFramework`___lldb_unnamed_symbol_b0cda8:
+UnityFramework[0xb11a6c] <+19652>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb11a70] <+19656>: cbz    x0, 0xb22ce8              ; <+89920>
+UnityFramework[0xb11a74] <+19660>: adrp   x8, 4914
+UnityFramework[0xb11a78] <+19664>: add    x8, x8, #0x288            ; UnityPLCrashReportHostArchitecture + 295844
+UnityFramework[0xb11a7c] <+19668>: ldr    x2, [x8]
+UnityFramework[0xb11a80] <+19672>: str    w22, [sp, #0x10]
+UnityFramework[0xb11a84] <+19676>: add    x1, sp, #0x10
+UnityFramework[0xb11a88] <+19680>: bl     0xd04348                  ; ___lldb_unnamed_symbol_d04348
+UnityFramework[0xb11a8c] <+19684>: ldr    x0, [x25]
+UnityFramework[0xb11a90] <+19688>: ldr    w8, [x0, #0xe0]
+UnityFramework[0xb11a94] <+19692>: cbnz   w8, 0xb11aa0              ; <+19704>
+UnityFramework[0xb11a98] <+19696>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb11a9c] <+19700>: ldr    x0, [x25]
+UnityFramework[0xb11aa0] <+19704>: ldr    x8, [x0, #0xb8]
+UnityFramework[0xb11aa4] <+19708>: ldr    x0, [x8, #0x30]
+UnityFramework[0xb11aa8] <+19712>: cbz    x0, 0xb22668              ; <+88256>
+UnityFramework[0xb11aac] <+19716>: ldr    x20, [x8, #0x28]
+UnityFramework[0xb11ab0] <+19720>: ldur   w8, [x19, #0x28]
+UnityFramework[0xb11ab4] <+19724>: adrp   x9, 4910
+UnityFramework[0xb11ab8] <+19728>: add    x9, x9, #0xa48            ; UnityPLCrashReportHostArchitecture + 281444
+UnityFramework[0xb11abc] <+19732>: ldr    x3, [x9]
+UnityFramework[0xb11ac0] <+19736>: stur   w8, [x29, #-0x98]
+UnityFramework[0xb11ac4] <+19740>: sub    x1, x29, #0x98
+UnityFramework[0xb11ac8] <+19744>: add    x2, sp, #0x10
+UnityFramework[0xb11acc] <+19748>: bl     0xcc027c                  ; ___lldb_unnamed_symbol_cc027c
+(lldb) disassemble -s 0x00b46da0 -e 0x00b46f20
+UnityFramework`___lldb_unnamed_symbol_b46da0:
+UnityFramework[0xb46da0] <+0>:   sub    sp, sp, #0x60
+UnityFramework[0xb46da4] <+4>:   stp    x26, x25, [sp, #0x10]
+UnityFramework[0xb46da8] <+8>:   stp    x24, x23, [sp, #0x20]
+UnityFramework[0xb46dac] <+12>:  stp    x22, x21, [sp, #0x30]
+UnityFramework[0xb46db0] <+16>:  stp    x20, x19, [sp, #0x40]
+UnityFramework[0xb46db4] <+20>:  stp    x29, x30, [sp, #0x50]
+UnityFramework[0xb46db8] <+24>:  add    x29, sp, #0x50
+UnityFramework[0xb46dbc] <+28>:  mov    x19, x0
+UnityFramework[0xb46dc0] <+32>:  adrp   x20, 5369
+UnityFramework[0xb46dc4] <+36>:  ldrb   w8, [x20, #0xb5a]
+UnityFramework[0xb46dc8] <+40>:  tbnz   w8, #0x0, 0xb46e10        ; <+112>
+UnityFramework[0xb46dcc] <+44>:  adrp   x0, 4857
+UnityFramework[0xb46dd0] <+48>:  add    x0, x0, #0xa48            ; UnityPLCrashReportHostArchitecture + 281444
+UnityFramework[0xb46dd4] <+52>:  bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb46dd8] <+56>:  adrp   x0, 4861
+UnityFramework[0xb46ddc] <+60>:  add    x0, x0, #0x290            ; UnityPLCrashReportHostArchitecture + 295852
+UnityFramework[0xb46de0] <+64>:  bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb46de4] <+68>:  adrp   x0, 4861
+UnityFramework[0xb46de8] <+72>:  add    x0, x0, #0x2b8            ; UnityPLCrashReportHostArchitecture + 295892
+UnityFramework[0xb46dec] <+76>:  bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb46df0] <+80>:  adrp   x0, 4861
+UnityFramework[0xb46df4] <+84>:  add    x0, x0, #0x2c0            ; UnityPLCrashReportHostArchitecture + 295900
+UnityFramework[0xb46df8] <+88>:  bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb46dfc] <+92>:  adrp   x0, 4852
+UnityFramework[0xb46e00] <+96>:  add    x0, x0, #0xcb0            ; UnityPLCrashReportHostArchitecture + 261580
+UnityFramework[0xb46e04] <+100>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb46e08] <+104>: mov    w8, #0x1                  ; =1 
+UnityFramework[0xb46e0c] <+108>: strb   w8, [x20, #0xb5a]
+UnityFramework[0xb46e10] <+112>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb46e14] <+116>: cbz    x0, 0xb46f20              ; <+384>
+UnityFramework[0xb46e18] <+120>: ldr    w8, [x0, #0x18]
+UnityFramework[0xb46e1c] <+124>: cmp    w8, #0x1
+UnityFramework[0xb46e20] <+128>: b.lt   0xb46f04                  ; <+356>
+UnityFramework[0xb46e24] <+132>: mov    w20, #0x0                 ; =0 
+UnityFramework[0xb46e28] <+136>: adrp   x22, 4852
+UnityFramework[0xb46e2c] <+140>: add    x22, x22, #0xcb0          ; UnityPLCrashReportHostArchitecture + 261580
+UnityFramework[0xb46e30] <+144>: adrp   x23, 4861
+UnityFramework[0xb46e34] <+148>: add    x23, x23, #0x2c0          ; UnityPLCrashReportHostArchitecture + 295900
+UnityFramework[0xb46e38] <+152>: adrp   x24, 4857
+UnityFramework[0xb46e3c] <+156>: add    x24, x24, #0xa48          ; UnityPLCrashReportHostArchitecture + 281444
+UnityFramework[0xb46e40] <+160>: adrp   x25, 4861
+UnityFramework[0xb46e44] <+164>: add    x25, x25, #0x290          ; UnityPLCrashReportHostArchitecture + 295852
+UnityFramework[0xb46e48] <+168>: b      0xb46e58                  ; <+184>
+UnityFramework[0xb46e4c] <+172>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb46e50] <+176>: add    w20, w20, #0x1
+UnityFramework[0xb46e54] <+180>: cbz    x0, 0xb46f20              ; <+384>
+UnityFramework[0xb46e58] <+184>: ldr    w8, [x0, #0x18]
+UnityFramework[0xb46e5c] <+188>: cmp    w20, w8
+UnityFramework[0xb46e60] <+192>: b.ge   0xb46f04                  ; <+356>
+UnityFramework[0xb46e64] <+196>: ldr    x8, [x22]
+UnityFramework[0xb46e68] <+200>: ldr    w9, [x8, #0xe0]
+UnityFramework[0xb46e6c] <+204>: cbnz   w9, 0xb46e84              ; <+228>
+UnityFramework[0xb46e70] <+208>: mov    x0, x8
+UnityFramework[0xb46e74] <+212>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb46e78] <+216>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb46e7c] <+220>: cbz    x0, 0xb46f20              ; <+384>
+UnityFramework[0xb46e80] <+224>: ldr    x8, [x22]
+UnityFramework[0xb46e84] <+228>: ldr    x8, [x8, #0xb8]
+UnityFramework[0xb46e88] <+232>: ldr    x21, [x8, #0x30]
+UnityFramework[0xb46e8c] <+236>: ldr    x3, [x23]
+UnityFramework[0xb46e90] <+240>: mov    x2, sp
+UnityFramework[0xb46e94] <+244>: mov    x1, x20
+UnityFramework[0xb46e98] <+248>: bl     0xd0192c                  ; ___lldb_unnamed_symbol_d0192c
+UnityFramework[0xb46e9c] <+252>: cbz    x21, 0xb46f20             ; <+384>
+UnityFramework[0xb46ea0] <+256>: ldr    w8, [sp]
+UnityFramework[0xb46ea4] <+260>: ldr    x3, [x24]
+UnityFramework[0xb46ea8] <+264>: str    w8, [sp, #0xc]
+UnityFramework[0xb46eac] <+268>: add    x1, sp, #0xc
+UnityFramework[0xb46eb0] <+272>: mov    x2, sp
+UnityFramework[0xb46eb4] <+276>: mov    x0, x21
+UnityFramework[0xb46eb8] <+280>: bl     0xcc027c                  ; ___lldb_unnamed_symbol_cc027c
+UnityFramework[0xb46ebc] <+284>: ldr    x8, [sp]
+UnityFramework[0xb46ec0] <+288>: cbz    x8, 0xb46f20              ; <+384>
+UnityFramework[0xb46ec4] <+292>: ldrb   w9, [x8, #0x60]
+UnityFramework[0xb46ec8] <+296>: cmp    w9, #0x1
+UnityFramework[0xb46ecc] <+300>: b.ne   0xb46ee0                  ; <+320>
+UnityFramework[0xb46ed0] <+304>: ldr    w8, [x8, #0x28]
+UnityFramework[0xb46ed4] <+308>: ldr    w9, [x19, #0x28]
+UnityFramework[0xb46ed8] <+312>: cmp    w8, w9
+UnityFramework[0xb46edc] <+316>: b.ne   0xb46e4c                  ; <+172>
+UnityFramework[0xb46ee0] <+320>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb46ee4] <+324>: cbz    x0, 0xb46f20              ; <+384>
+UnityFramework[0xb46ee8] <+328>: ldr    x2, [x25]
+UnityFramework[0xb46eec] <+332>: mov    x1, x20
+UnityFramework[0xb46ef0] <+336>: bl     0xd04938                  ; ___lldb_unnamed_symbol_d04938
+UnityFramework[0xb46ef4] <+340>: ldr    x0, [x19, #0x148]
+UnityFramework[0xb46ef8] <+344>: cbz    x0, 0xb46f20              ; <+384>
+UnityFramework[0xb46efc] <+348>: ldr    w8, [x0, #0x18]
+UnityFramework[0xb46f00] <+352>: cbnz   w8, 0xb46e54              ; <+180>
+UnityFramework[0xb46f04] <+356>: ldp    x29, x30, [sp, #0x50]
+UnityFramework[0xb46f08] <+360>: ldp    x20, x19, [sp, #0x40]
+UnityFramework[0xb46f0c] <+364>: ldp    x22, x21, [sp, #0x30]
+UnityFramework[0xb46f10] <+368>: ldp    x24, x23, [sp, #0x20]
+UnityFramework[0xb46f14] <+372>: ldp    x26, x25, [sp, #0x10]
+UnityFramework[0xb46f18] <+376>: add    sp, sp, #0x60
+UnityFramework[0xb46f1c] <+380>: ret    
+(lldb) disassemble -s 0x00b452a4 -e 0x00b45484
+UnityFramework`___lldb_unnamed_symbol_b452a4:
+UnityFramework[0xb452a4] <+0>:   sub    sp, sp, #0x40
+UnityFramework[0xb452a8] <+4>:   stp    x22, x21, [sp, #0x10]
+UnityFramework[0xb452ac] <+8>:   stp    x20, x19, [sp, #0x20]
+UnityFramework[0xb452b0] <+12>:  stp    x29, x30, [sp, #0x30]
+UnityFramework[0xb452b4] <+16>:  add    x29, sp, #0x30
+UnityFramework[0xb452b8] <+20>:  mov    x19, x1
+UnityFramework[0xb452bc] <+24>:  mov    x20, x0
+UnityFramework[0xb452c0] <+28>:  adrp   x21, 5370
+UnityFramework[0xb452c4] <+32>:  ldrb   w8, [x21, #0xb6b]
+UnityFramework[0xb452c8] <+36>:  adrp   x22, 4853
+UnityFramework[0xb452cc] <+40>:  add    x22, x22, #0xcb0          ; UnityPLCrashReportHostArchitecture + 261580
+UnityFramework[0xb452d0] <+44>:  tbz    w8, #0x0, 0xb452f8        ; <+84>
+UnityFramework[0xb452d4] <+48>:  mov    w8, #0x1                  ; =1 
+UnityFramework[0xb452d8] <+52>:  strb   w8, [x20, #0x10]
+UnityFramework[0xb452dc] <+56>:  ldr    x0, [x22]
+UnityFramework[0xb452e0] <+60>:  ldr    w8, [x0, #0xe0]
+UnityFramework[0xb452e4] <+64>:  cbz    w8, 0xb4535c              ; <+184>
+UnityFramework[0xb452e8] <+68>:  ldr    x8, [x0, #0xb8]
+UnityFramework[0xb452ec] <+72>:  ldr    x8, [x8, #0x28]
+UnityFramework[0xb452f0] <+76>:  cbnz   x8, 0xb45370              ; <+204>
+UnityFramework[0xb452f4] <+80>:  b      0xb4547c                  ; <+472>
+UnityFramework[0xb452f8] <+84>:  adrp   x0, 4847
+UnityFramework[0xb452fc] <+88>:  add    x0, x0, #0x8              ; UnityPLCrashReportHostArchitecture + 233764
+UnityFramework[0xb45300] <+92>:  bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb45304] <+96>:  adrp   x0, 4861
+UnityFramework[0xb45308] <+100>: add    x0, x0, #0x5a8            ; UnityPLCrashReportHostArchitecture + 292548
+UnityFramework[0xb4530c] <+104>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb45310] <+108>: adrp   x0, 4862
+UnityFramework[0xb45314] <+112>: add    x0, x0, #0xc80            ; UnityPLCrashReportHostArchitecture + 298396
+UnityFramework[0xb45318] <+116>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb4531c] <+120>: adrp   x0, 4908
+UnityFramework[0xb45320] <+124>: add    x0, x0, #0xd98            ; UnityPLCrashReportHostArchitecture + 487092
+UnityFramework[0xb45324] <+128>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb45328] <+132>: adrp   x0, 4853
+UnityFramework[0xb4532c] <+136>: add    x0, x0, #0xcb0            ; UnityPLCrashReportHostArchitecture + 261580
+UnityFramework[0xb45330] <+140>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb45334] <+144>: adrp   x0, 4846
+UnityFramework[0xb45338] <+148>: add    x0, x0, #0xbc8            ; UnityPLCrashReportHostArchitecture + 232676
+UnityFramework[0xb4533c] <+152>: bl     0xa5490c                  ; ___lldb_unnamed_symbol_a5490c
+UnityFramework[0xb45340] <+156>: mov    w8, #0x1                  ; =1 
+UnityFramework[0xb45344] <+160>: strb   w8, [x21, #0xb6b]
+UnityFramework[0xb45348] <+164>: mov    w8, #0x1                  ; =1 
+UnityFramework[0xb4534c] <+168>: strb   w8, [x20, #0x10]
+UnityFramework[0xb45350] <+172>: ldr    x0, [x22]
+UnityFramework[0xb45354] <+176>: ldr    w8, [x0, #0xe0]
+UnityFramework[0xb45358] <+180>: cbnz   w8, 0xb452e8              ; <+68>
+UnityFramework[0xb4535c] <+184>: bl     0xa54a60                  ; ___lldb_unnamed_symbol_a54a60
+UnityFramework[0xb45360] <+188>: ldr    x0, [x22]
+UnityFramework[0xb45364] <+192>: ldr    x8, [x0, #0xb8]
+UnityFramework[0xb45368] <+196>: ldr    x8, [x8, #0x28]
+UnityFramework[0xb4536c] <+200>: cbz    x8, 0xb4547c              ; <+472>
+UnityFramework[0xb45370] <+204>: ldr    x0, [x8, #0xa8]
+UnityFramework[0xb45374] <+208>: cbz    x0, 0xb4547c              ; <+472>
+UnityFramework[0xb45378] <+212>: adrp   x8, 4908
+UnityFramework[0xb4537c] <+216>: add    x8, x8, #0xd98            ; UnityPLCrashReportHostArchitecture + 487092
+UnityFramework[0xb45380] <+220>: ldr    x1, [x8]
+UnityFramework[0xb45384] <+224>: bl     0xb2b388                  ; ___lldb_unnamed_symbol_b2b388
+UnityFramework[0xb45388] <+228>: cbz    x19, 0xb4547c             ; <+472>
+UnityFramework[0xb4538c] <+232>: ldr    w8, [x19, #0x18]
+UnityFramework[0xb45390] <+236>: cbz    w8, 0xb45480              ; <+476>
+UnityFramework[0xb45394] <+240>: adrp   x9, 4847
+UnityFramework[0xb45398] <+244>: add    x9, x9, #0x8              ; UnityPLCrashReportHostArchitecture + 233764
+UnityFramework[0xb4539c] <+248>: str    w0, [x19, #0x20]
+UnityFramework[0xb453a0] <+252>: ldr    x0, [x9]
+UnityFramework[0xb453a4] <+256>: add    w1, w8, #0x1
+UnityFramework[0xb453a8] <+260>: bl     0xa549c4                  ; ___lldb_unnamed_symbol_a549c4
+UnityFramework[0xb453ac] <+264>: cbz    x0, 0xb4547c              ; <+472>
+UnityFramework[0xb453b0] <+268>: mov    x21, x0
+UnityFramework[0xb453b4] <+272>: ldr    w8, [x0, #0x18]
+UnityFramework[0xb453b8] <+276>: cbz    w8, 0xb45480              ; <+476>
+UnityFramework[0xb453bc] <+280>: ldr    w8, [x20, #0x28]
+UnityFramework[0xb453c0] <+284>: str    w8, [x21, #0x20]
+UnityFramework[0xb453c4] <+288>: mov    x0, x19
+UnityFramework[0xb453c8] <+292>: mov    x1, x21
+UnityFramework[0xb453cc] <+296>: mov    w2, #0x1                  ; =1 
+UnityFramework[0xb453d0] <+300>: mov    x3, #0x0                  ; =0 
+UnityFramework[0xb453d4] <+304>: bl     0xf85760                  ; ___lldb_unnamed_symbol_f85760
+UnityFramework[0xb453d8] <+308>: ldr    x0, [x20, #0x50]
+UnityFramework[0xb453dc] <+312>: cbz    x0, 0xb4547c              ; <+472>
+UnityFramework[0xb453e0] <+316>: adrp   x8, 4861
+UnityFramework[0xb453e4] <+320>: add    x8, x8, #0x5a8            ; UnityPLCrashReportHostArchitecture + 292548
+UnityFramework[0xb453e8] <+324>: ldr    x2, [x8]
+UnityFramework[0xb453ec] <+328>: mov    x1, x19
+UnityFramework[0xb453f0] <+332>: bl     0xb29f14                  ; ___lldb_unnamed_symbol_b29f14
+UnityFramework[0xb453f4] <+336>: str    x21, [sp, #0x8]
+UnityFramework[0xb453f8] <+340>: add    x0, sp, #0x8
+UnityFramework[0xb453fc] <+344>: mov    x1, x21
+UnityFramework[0xb45400] <+348>: bl     0xa548a8                  ; ___lldb_unnamed_symbol_a548a8
+UnityFramework[0xb45404] <+352>: ldr    x8, [x22]
+UnityFramework[0xb45408] <+356>: ldr    x8, [x8, #0xb8]
+UnityFramework[0xb4540c] <+360>: ldr    x8, [x8, #0xb0]
+UnityFramework[0xb45410] <+364>: cbz    x8, 0xb4547c              ; <+472>
+UnityFramework[0xb45414] <+368>: adrp   x9, 4846
+UnityFramework[0xb45418] <+372>: add    x9, x9, #0xbc8            ; UnityPLCrashReportHostArchitecture + 232676
+UnityFramework[0xb4541c] <+376>: ldr    x19, [x8, #0x10]
+UnityFramework[0xb45420] <+380>: ldr    x8, [sp, #0x8]
+UnityFramework[0xb45424] <+384>: str    x8, [sp]
+UnityFramework[0xb45428] <+388>: ldr    x0, [x9]
+UnityFramework[0xb4542c] <+392>: mov    x1, sp
+UnityFramework[0xb45430] <+396>: bl     0xa54a68                  ; ___lldb_unnamed_symbol_a54a68
+UnityFramework[0xb45434] <+400>: mov    x1, #0x0                  ; =0 
+UnityFramework[0xb45438] <+404>: bl     0x173ec80                 ; ___lldb_unnamed_symbol_173ec80
+UnityFramework[0xb4543c] <+408>: cbz    x19, 0xb4547c             ; <+472>
+UnityFramework[0xb45440] <+412>: mov    x1, x0
+UnityFramework[0xb45444] <+416>: adrp   x8, 4862
+UnityFramework[0xb45448] <+420>: add    x8, x8, #0xc80            ; UnityPLCrashReportHostArchitecture + 298396
+UnityFramework[0xb4544c] <+424>: ldr    x2, [x8]
+UnityFramework[0xb45450] <+428>: mov    x0, x19
+UnityFramework[0xb45454] <+432>: bl     0xb29f14                  ; ___lldb_unnamed_symbol_b29f14
+UnityFramework[0xb45458] <+436>: str    xzr, [sp, #0x8]
+UnityFramework[0xb4545c] <+440>: add    x0, sp, #0x8
+UnityFramework[0xb45460] <+444>: mov    x1, #0x0                  ; =0 
+UnityFramework[0xb45464] <+448>: bl     0xa548a8                  ; ___lldb_unnamed_symbol_a548a8
+UnityFramework[0xb45468] <+452>: ldp    x29, x30, [sp, #0x30]
+UnityFramework[0xb4546c] <+456>: ldp    x20, x19, [sp, #0x20]
+UnityFramework[0xb45470] <+460>: ldp    x22, x21, [sp, #0x10]
+UnityFramework[0xb45474] <+464>: add    sp, sp, #0x40
+UnityFramework[0xb45478] <+468>: ret    
+UnityFramework[0xb4547c] <+472>: bl     0xa54b98                  ; ___lldb_unnamed_symbol_a54b98
+UnityFramework[0xb45480] <+476>: bl     0xa54ba4                  ; ___lldb_unnamed_symbol_a54ba4
+(lldb) disassemble -s 0x00b4028c -e 0x00b402a0
+UnityFramework`___lldb_unnamed_symbol_b4028c:
+UnityFramework[0xb4028c] <+0>: ldr    w0, [x0, #0x138]
+UnityFramework[0xb40290] <+4>: ret    
+
+UnityFramework`___lldb_unnamed_symbol_b40294:
+UnityFramework[0xb40294] <+0>: str    w1, [x0, #0x138]
+UnityFramework[0xb40298] <+4>: mov    w8, #0x1                  ; =1 
+UnityFramework[0xb4029c] <+8>: strb   w8, [x0, #0x10]
+(lldb) quit

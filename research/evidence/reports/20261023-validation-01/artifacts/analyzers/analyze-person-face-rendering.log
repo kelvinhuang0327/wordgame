@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:person-face-rendering
+> .venv/bin/python scripts/analyze_native_person_face_rendering.py
+
+{"face_sprites": 257, "prefab_layers": 12, "literal_strings": 12, "evidence": "research/evidence/native-person-face-rendering-analysis.json"}

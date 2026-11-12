@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NATIVE_DISPLAY_DATE_PROJECTION; PASS_FULL_SUITE_571_OF_571; CONTROLLED_ORIGINAL_SCREEN_UNVERIFIED",
+  "scope": "Visible date label and one-shot completion toast only; logical game time and saved calendar remain unchanged.",
+  "native_evidence": {
+    "path": "research/evidence/native-time-loop-analysis.json",
+    "sha256": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+    "authority": "hash-pinned shipped ARM64/IL2CPP static call-order analysis",
+    "calls": [
+      "mainloop0 -> ctoday",
+      "mainloop0 -> showlrect0 -> root.redate",
+      "mainloop0 -> root.addday",
+      "mainloop0 -> root.dayevent"
+    ],
+    "redate_direct_call_sites": [
+      {
+        "method": "System.Void showlrect0()",
+        "address": "0x00B65404"
+      }
+    ],
+    "interpretation": "The original refreshes the visible calendar from the current time before root.addday increments time. The one-shot loop consumes one queued update and clears its pending flag, so the next request provides the next calendar refresh. This supports retaining the pre-increment date through the completed one-shot render.",
+    "certainty_boundary": "Static flow supports this projection; runtime-only rendering side effects and a controlled screenshot immediately after an original-app update remain unverified."
+  },
+  "prototype": {
+    "files": {
+      "src/main.mjs": "025e562402ba8bba837d3b33a395028a2f08bf10747494d4673fd8b2df3e901c",
+      "test/ui.test.mjs": "7d74fc4b9cef1f1aa73ee1dd955ed5acc5bc4d62f6927a5371991d9d6846b96a",
+      "scripts/decode_native_time_speed.py": "24beadfa41b3b594099514b2a4a5004a238195b0f2fc19803cc875a11cabd7d3",
+      "research/evidence/native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925"
+    },
+    "projection": "Capture currentSeasonLabel(game) before advanceSeason; advanceSeason commits the next logical xun; render the captured label until a later tick, load, new game, or import refreshes it.",
+    "persistence": "displayedNativeDate is transient UI state and is not serialized. The persisted seasonCount/year/month/xun remain internally consistent.",
+    "verified_ui_surfaces": [
+      "status sidebar date",
+      "single-xun completion toast"
+    ],
+    "not_changed": [
+      "native save time",
+      "calendar conversion",
+      "event log timestamps",
+      "other labels derived from the current logical time"
+    ]
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern=\"matches the six prototype primary tabs and keeps secondary routes reachable\" test/ui.test.mjs",
+    "status": "PASS",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "tests_skipped_by_name_filter": 75,
+    "assertions": [
+      "queued update does not change the persisted time before the interval",
+      "first completed update advances logical time once and retains the pre-increment visible date",
+      "next update advances logical time again and refreshes the visible date from the previously committed time"
+    ],
+    "syntax_checks": [
+      "node --check src/main.mjs",
+      "node --check test/ui.test.mjs"
+    ],
+    "full_suite": {
+      "status": "PASS",
+      "command": "npm test",
+      "runtime": "Node v20.19.5",
+      "passed": 571,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 7938.150833,
+      "checked_at": "2026-10-28T20:06:21+08:00"
+    },
+    "localhost": "HTTP 200 from localhost:4174 during validation; 2026-10-28T20:11:53+08:00",
+    "controlled_original_runtime_comparison": "UNVERIFIED; retained screenshot and current save are different years."
+  },
+  "remaining_unknowns": [
+    "A controlled original-app screenshot after a one-shot update.",
+    "Exact Unity polling phase and browser timer parity.",
+    "The native timing and formatter paths for other event labels."
+  ]
+}

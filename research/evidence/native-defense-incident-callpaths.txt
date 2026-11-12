@@ -1,0 +1,325 @@
+Target
+------
+Bundle: com.hydrozoa.bac 1.368 (build 4)
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+
+Sources
+-------
+.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt
+  SHA-256: 04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt
+  SHA-256: e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+
+root.addday -> root.checkprot
+-----------------------------
+The root.addday body first increments root.ints["time"] by one. It computes
+floor(time / 36) * 36 and compares that value with the incremented time; when
+they differ, it branches past this incident path. Thus the type-0 random gate
+is visited only at each 36-xun year boundary (time 36, 72, ...), not on every
+xun:
+
+  0x00BD0A84 read root.ints["time"]
+  0x00BD0A8C add one
+  0x00BD0A98 write root.ints["time"]
+  0x00BD0AC8-0x00BD0AE8 reciprocal-multiply sequence for floor(time / 36) * 36
+  0x00BD0AEC compare reconstructed boundary with incremented time
+  0x00BD0AF0 B.NE 0x00BD0BC8 (skip when not at a year boundary)
+
+At that boundary, UnityEngine.Random.value must be strictly below the float32
+threshold 0x3991A2B4 (0.00027777778450399637, approximately 1/3600). Only then
+does the method build candidates from indices below dns.fightatk.Length, keeping
+the indices whose root.flags["fighttar" + index] value is true. An empty list
+skips the encounter. The selected index is trunc(Random.Range(0,
+candidateCount - 0.01)), and the incoming scalar is fightatk[index] * 0.25f:
+
+  0x00BD0FD0 LDR X8, [X8 + 0x1E0]
+  0x00BD0FD8 LDR W9, [X8 + 0x18]
+  0x00BD0FDC CMP W20, W9
+  0x00BD0FE4 ADD X8, X8, W20, 0x2, SXTW
+  0x00BD0FE8 LDR S0, [X8 + 0x20]
+  0x00BD0FF0 FMOV S1, 0.25
+  0x00BD0FF4 FMUL S0, S0, S1
+  0x00BD0FFC MOVZ W1, 0x0
+  0x00BD1000 MOV X2, X20
+  0x00BD1004 BL 0xBD4CF8
+
+The root.flags field is at +0xC0 and has type mydicbool. root.varinit constructs
+an empty dictionary there; mydicbool.get_Item returns false for a missing key.
+This proves fresh-game target switches begin disabled. The prototype exposes
+eight fighttar switches and now checks this annual schedule before consuming the
+rare RNG draw. The native-time value is represented by the prototype's xun
+counter; importing the original app's saved time and matching Unity's global RNG
+state remain unverified. Recheck the complete schedule and call site with
+`npm run analyze:checkprot` and `research/evidence/native-checkprot-analysis.json`.
+
+person.addday -> root.checkprot
+-------------------------------
+The person.addday body calls the same helper with type 1 and target 0. The scalar
+is the disciple's current attack field multiplied by an integer returned from a
+helper called with arguments 1 and 3:
+
+  0x00B10674 LDR W23, [X19 + 0xEC]
+  0x00B10678 MOVZ W0, 0x1
+  0x00B1067C MOVZ W1, 0x3
+  0x00B10684 BL 0x16E6780
+  0x00B106AC MUL W8, W22, W23
+  0x00B106B0 SCVTF S0, W8
+  0x00B106B4 MOVZ W1, 0x1
+  0x00B106B8 MOVZ W2, 0x0
+  0x00B106C0 BL 0xBD4CF8
+
+The helper's exact random-stream behavior and the type-1 outcome are not inferred
+from these call-site instructions.
+
+root.checkprot threshold probe
+------------------------------
+The callee receives the scalar in S0, preserves it, and invokes an integer-returning
+helper with bounds 80 and 120. It divides that result by 100, multiplies by the
+incoming scalar, retrieves an integer value through a dictionary lookup, and takes
+a separate branch when the scaled scalar is greater than that value:
+
+  0x00BD4E4C MOVZ W0, 0x50
+  0x00BD4E50 MOVZ W1, 0x78
+  0x00BD4E58 BL 0x16E6780
+  0x00BD4E70 SCVTF S0, W8
+  0x00BD4E74 MOVZ W8, 0x42C80000
+  0x00BD4E78 FMOV S1, W8
+  0x00BD4E7C FDIV S0, S0, S1
+  0x00BD4E80 FMUL S9, S0, S8
+  0x00BD4E8C BL 0xB2B388
+  0x00BD4E98 FCMP S9, S10
+  0x00BD4E9C B.GT 0xBD4F30
+
+Follow-up recovery: Unity's integer Random.Range overload has an exclusive upper
+bound. Therefore person.addday's helper call with (1, 3) yields 1 or 2, and
+root.checkprot's (80, 120) call yields 80 through 119. The latter is divided by
+100 and multiplied by the incoming scalar before comparison.
+
+The root.checkprot return is recoverable from its terminal instructions: after
+refreshing the defense display, it returns true when the scaled incoming value is
+less than or equal to the dictionary value (FCMP S9, S10; CSET W0, LE at
+0x00BD5808). On that branch it converts the scaled incoming float to an integer,
+subtracts it from the current dictionary value, and calls mydicint.set_Item. The
+key resolves from the raw ADRP/ADD target and IL2CPP metadata to the string "def".
+The same literal slot is referenced by root.showcrect1, root.flashdef, root.showcrect10,
+and the repair callback. Those display/repair paths read or update the same root.ints
+entry, and repair computes missing defense as protdef capacity minus that value.
+On the greater-than branch, root.checkprot reads the current value and calls
+mydicint.set_Item with zero before continuing into additional effects not fully
+reconstructed here. The check, display, and repair key references plus this reset are
+verified by scripts/decode_native_checkprot.py and
+research/evidence/native-checkprot-analysis.json.
+
+person.addday type-1 partner-retrieval path
+-------------------------------------------
+Before the check, person.addday calls person.clearfriends(), reads the list at
+person+0x140, and requires at least one entry. Cross-referencing the person
+metadata field named `friends` with person.setfriends, person.defriends,
+person.blankfriends, and person.clearfriends identifies +0x140 as the friends
+list. The caller selects entry 0 after clearfriends has run. It also checks
+whether the source person's tags collection at +0xC0 contains trait 13; if so,
+the event path is skipped. The shipped Traditional Chinese strings identify
+tag13 as “多情” and tag13c as “可能在私人生活上略為肆意”.
+
+The cleanup performed by clearfriends walks that list and calls defriends to
+remove an entry if the resolved candidate is not live, is the source person,
+has the same sex as the source, matches either of the source's stored parent
+IDs, matches the family exception, or is found in the source's children list. A
+candidate with partner0 != -1 bypasses these removal checks. The field mapping
+is supported by the native accessors and reciprocal relationship methods:
+person.setfather writes +0x9C; person.setmother writes +0xA0; person.get_fami
+and set_fami access +0x94; setfather/setmother update the collection at +0xA8
+with the person's ID, identifying it as children; IL2CPP field order maps the
+remaining +0x40 check to person.enemy0. The cleanup's exact family condition is
+therefore: when source enemy0 != -1, remove a candidate with fami == 7. The
+separate setenemy method operates on +0x150, distinct from both enemy0 and the
+children list.
+
+The ordered person field declarations provide a layout cross-check: `enemy0`,
+`_history`, `history`, `type1`, `par0`, `_live`, `_sex`, `_fly`, …, `_job`,
+`_fami`, `master`, `father`, `mother`, `partner`, `children`, `apprentices`,
+`books`, `tags`. Native accessors anchor `_sex` at +0x64, `_job` at +0x90,
+`_fami` at +0x94, and `tags` at +0xC0. This places `enemy0` at +0x40 and
+corroborates the relation-field sequence; father/mother/children are also
+directly exercised by their relationship methods.
+
+The corresponding clearfriends instructions are at 0x00B46CA8-0x00B46D70.
+The field checks are: partner0 at +0x164 (0x00B46CA8), live/self/sex
+(0x00B46CB4-0x00B46D18), enemy0 and fami (0x00B46D18-0x00B46D2C), mother and
+father IDs (0x00B46D30-0x00B46D48), and children membership at +0xA8
+(0x00B46D4C-0x00B46D70). The names/offsets are independently corroborated by
+get_fami/set_fami at 0x00B3F41C-0x00B3F428, setmother at 0x00B487FC,
+setpartner at 0x00B4C038, setfather at 0x00B4C25C, and the children-list
+updates in setmother (0x00B4889C-0x00B488E8) and setfather
+(0x00B4C2FC-0x00B4C348).
+
+For the selected ID, root.checklive must succeed and resolve a living candidate;
+the candidate's native job value must not be 1, and the source person's level_l
+must be greater than or equal to the candidate's. It then calls root.checkprot
+with type 1 and target 0, using source current attack times the integer result of
+Random.Range(1, 3). This recovers the local trigger gates, but not the probability
+or control-flow gate that enters this block, or how the native event system
+populates the friends/refriends lists.
+
+If root.checkprot returns true, the caller constructs event type 63 (0x3F) and
+records the source and target IDs. The Traditional Chinese resource entries
+eventt630/eventt631 describe a demon cultivator demanding a disciple believed to
+be their partner; eventt632 says the formation stops the group and they withdraw.
+
+If root.checkprot returns false, the caller constructs event type 64 (0x40), then
+on the target calls person.set_live(false), person.set_leave(true), and
+person.set_partner0(source person ID). The setter addresses map respectively to
+person fields +0x60, +0x136, and +0x164. It subsequently calls
+person.leavec(-1). The localization entries eventt640/eventt641 describe the
+formation failing, patrol members being injured, and the disciple being carried
+away. This branch is a capture/departure outcome, not a death call.
+
+person.fallin friend-add method
+-------------------------------
+The method `person.fallin(person p0)` at 0x00B45134-0x00B452A4 supplies a
+partially recovered native rule for adding IDs to `friends`; it does not by
+itself establish the complete surrounding event logic. It rejects a
+null candidate, equal sexes, and any pair for which root.checkrela(sourceId,
+candidateId, type=0) returns true (call at 0x00B451D4-0x00B451E4). If the
+source already has at least two friends, the source must have tag 13 (多情);
+otherwise the method returns. The chance is selected from the source's tags:
+tag 9 (貌寢) gives a threshold of 0.01, and its absence gives 0.1. It reads
+UnityEngine.Random.value and calls source.setfriends(candidateId) only when the
+sample is below that threshold (comparison at 0x00B45228-0x00B45284). The
+method's statically observed caller sites in person.addday include
+0x00B0F184/0x00B0F194 and 0x00B13F8C/0x00B13F9C. The first reciprocal pair
+path is linked to the native `par0` field below; the second pair is mapped to a
+rare equipment-gift path, with its equipment-selection helper still unresolved.
+
+For this call, root.checkrela(type=0) first rejects equal IDs, then obtains
+root.getpe(sourceId) and root.getpe(candidateId) and returns true if the lists
+share any value other than -1 (0x00B72A80-0x00B72B34). root.getpe builds its
+list from the person's father and mother IDs and recursively appends their
+ancestor lists (0x00BD9E54-0x00BDA254). The optional type>=1 checks for direct
+master/partner relations are skipped for fallin's type=0 call. This establishes
+the helper's common-ancestor rule without establishing the caller's candidate
+selection or scheduling.
+
+person.addday par0 relationship-pair creation and processing
+------------------------------------------------------------
+The Cpp2IL-generated `person` field layout for this app build identifies `id`
+at +0x28, `type1` at +0x58, `par0` at +0x5C, and `age` at +0x6C. The current
+UnityFramework SHA-256 is
+4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a, matching
+`rea-unity-macho.json`.
+
+In `person.addday`, the path at 0x00B200D4 checks `age >= 18`, then continues
+only if UnityEngine.Random.value is below the float32 threshold 0x3649539C
+(3.000000106112566e-6). It next chooses `creatperson` type 3 or 4 using a 0.5
+comparison and calls `root.creatperson(type, level=0)` at 0x00B20144. On a
+non-null result it sets guest=true, fami=17, assigns type1 from
+`(int) UnityEngine.Random.Range(0.0f, 8.99f)`, sets leave=true, and sets
+level_l and level_s to 0. The type1 dispatch starts at 0x00B20208. The float draw is truncated to
+values 0-8. Values 0-2 write 4 to the shared Int32[] payload slot 1, values 3-5
+write 5, and values 6, 7, and 8 write their own value; the groups converge at
+0x00B211C8 after their array-presence/length guards. The payload is then passed
+to root.savenewface at 0x00B211F4. The common path writes the creating person's
+id into the new person's par0 field at 0x00B211F8-0x00B211FC, appends 30 to
+newPerson.flags at 0x00B21200-0x00B21220, sets eventtime from
+`Random.Range(360, 3600)`, and writes age=`2 + floor(eventtime / 3600)` and
+eventnum=567 (0x237) at 0x00B21224-0x00B21274. Here eventtime is in
+[360, 3600), so age is 2. The upper integer bound is exclusive under Unity's
+integer Random.Range contract; person.set_age writes +0x6C at 0x00B3F384. This
+recovers the shared delayed-guest path for all valid type1 values, but not every
+field generated by root.creatperson or the later event-567 outcome.
+
+When `person.addday` processes an existing par0 at 0x00B0F120-0x00B0F194,
+it calls `root.checklive(par0)` and skips the pair if that returns false. It then
+looks up the person by par0 in the root-owned person map; when found, it calls
+fallin in both directions: candidate->current person at 0x00B0F184 and current
+person->candidate at 0x00B0F194. Each direction independently applies the
+sex/ancestry/tag gates and 1% or 10% random friend-add threshold documented
+above.
+
+The second reciprocal pair at 0x00B13F8C/0x00B13F9C is a separate equipment-gift
+outcome. Its direct gates are: `current.flags` contains 30; `current.par0` passes
+root.checklive; UnityEngine.Random.value is below float32 0x3991A2B4
+(0.00027777778450399637, approximately 1/3600); and
+root.freeequip(current.id, current.par0) returns an equip. The method then calls
+equip.set_owner(current.par0), resolves the par0 person, and calls fallin in
+both directions. If the caller entered `person.addday` through the same type1
+6-8 guest branch above, flag 30 is the marker added at 0x00B21214.
+
+The surrounding path first checks current tags 4, 12, and 13 and, when none are
+present, examines a live current.partner. A partner with neither tag 4 nor 12,
+job other than 1, and level_l less than or equal to the current person diverts
+to 0x00B216C0. At 0x00B13DF4, tag 0 selects denominator 720 instead of 3600;
+tag 9 multiplies that denominator by 10. When the resulting first random sample
+is below its reciprocal and current age is at least 15, control diverts to
+0x00B14AF4; otherwise it reaches the flag-30/par0 gift check. The full behavior
+of the 0x00B216C0 diversion and refriends path is not yet integrated.
+
+After an equip is returned, `person.addday` records event type 179 with the
+current and par0 IDs plus equip.type and equip.id in root history and both
+people's histories (0x00B13FA0-0x00B140A0). The shipped Traditional Chinese
+localization key eventt1790 reads “贈送了恩人”. `root.freeequip` now has a
+partially mapped selection rule: it resolves both people and scans five
+equipment categories in order 0–4. A candidate must be owned by the first
+person, have `mar=false`, differ from the source person's currently equipped ID in
+that category, and pass the recipient's `person.ccond(equip.cond)`. The method
+returns the first matching candidate; ordering within a category follows
+collection enumeration and remains unknown. `person.ccond` reads five integer
+condition arrays and consults recipient equipment IDs, sex, linggen flags,
+linggen index, and major realm, though the entry-value semantics are not fully
+mapped. Field offsets and call ranges are recorded in
+[the freeequip analysis](native-freeequip-selection-analysis.txt).
+
+This maps guest marker creation, two reciprocal processing paths, and the
+event-179 equipment gift to a `par0` counterpart. The prototype now processes
+the ordinary reciprocal `fallin` path once per xun only when both records carry
+explicit native relationship data and a known `get_sex()` code (3 or 4). It
+records the native `friends`/`refriends` lists, displays known friends in the
+disciple detail, and preserves older saves by migrating relation fields as
+unknown rather than inferring sex or ancestry. `clearNativeFriends` models the
+observed cleanup rules, including the `partner0 != -1` exception, but the
+unknown native call gate is not wired into routine xun processing.
+
+The new-guest event's complete type1 outcomes, `root.freeequip`'s within-category
+enumeration order, timing relative to the native daily person iteration, the
+0x00B216C0 diversion, the complete `refriends` schedule, and Unity's runtime
+random stream remain unresolved. The inner `person.ccond` criteria are only
+partially mapped. This is static binary evidence plus local prototype tests,
+not an original-app runtime comparison. The type-0 raw-key loss formula is now
+connected to root.addday for annual boundaries, enabled targets, and known
+native-float snapshots. Mapping grass0–7/rock0–7 to visible prototype inventory,
+the original Unity RNG stream, original saved-time import, and remaining
+type-1-related patrol/person fallout remain unresolved.
+
+Event 63 scheduling and countdown
+---------------------------------
+The exact scheduled-event branch is in `root.guestevent(person p0)` at
+`0x00B85B28` in the pinned UnityFramework (`4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`).
+At `0x00B85B6C-0x00B85B74`, the method compares `p0.fami` at `+0x94` with 7;
+`person.get_fami/set_fami` independently confirm that field at `0x00B3F41C` /
+`0x00B3F424`. For `fami != 7` it branches away. For `fami == 7`, it calls
+`UnityEngine.Random.value` at `0x00B85B78`, compares the result with a binary64
+constant loaded from `0x001A3C9C8` (`9a9999999999b93f`, exactly 0.1), and branches
+away when the value is greater than or equal to 0.1. Therefore this method
+assigns event 63 when the value is below the 0.1 threshold, given that it is
+called for a person whose `fami` is 7 (a nominal 10% `Random.value` gate). This
+is not the full incident probability: the upstream callers and their frequency
+remain unresolved.
+
+The successful branch calls `UnityEngine.Random.Range(360, 7200)` at
+`0x00B85B94-0x00B85BA0`, writes the returned integer through
+`person.set_eventtime` (`0x00B402C4`, field `+0x15C`), then stores event number 63
+(`0x3f`) at `+0x160` (`0x00B85BB4-0x00B85BB8`). In `person.addday`, the event
+countdown path at `0x00B0D908-0x00B0D944` runs only when `_guest` at `+0x158` is
+true. It decrements `_eventtime` by one per `addday` pass; while the value is at
+least 1 it returns to the normal path. Once it falls below 1, the switch on
+`eventnum` at `0x00B0D948-0x00B0D96C` dispatches event 63 (switch index
+`0x3f - 0x22 = 29`) to `0x00B10588`, the previously analyzed partner-retrieval
+block. Thus the event assignment gate and countdown-to-case path are known,
+while the gameplay path that schedules a fami-7 guest and the effective full
+incident rate are not.
+
+Raw ARM64 ranges were checked with `xcrun llvm-objdump` against the pinned
+UnityFramework. The 0.1 literal was independently read from the Mach-O
+`__TEXT` segment using its VM-to-file mapping and interpreted as IEEE-754
+binary64. Cpp2IL field metadata supplies the `fami` / `_guest` / `_eventtime` /
+`eventnum` names; the addresses and behavior above come from raw ARM64 bytes.

@@ -1,0 +1,220 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_version": "2022.3.62f3",
+    "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "analysis_method": {
+    "source": [
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "focused REA/Ghidra 12.1.4 evidence for UnityFramework gofight and helper functions"
+    ],
+    "basis": "Cpp2IL ARM64 ISIL, raw ARM64 instruction cross-checks, IL2CPP declarations, localized strings, and a focused Ghidra 12.1.4 decompilation of the shipped UnityFramework",
+    "native_runtime_comparison": false,
+    "decompiler_provider": "REA / Ghidra 12.1.4 for the hash-pinned gofight slice; other analyses retain their per-evidence provider and limitations.",
+    "focused_gofight_evidence": "native-combat-gofight-ghidra-evidence.json"
+  },
+  "methods": {
+    "person.get_atk": {
+      "address": "0x00B4022C",
+      "confirmed_behavior": "Returns the current attack value loaded from person field offset 0xEC (_atk)."
+    },
+    "person.getatkmax": {
+      "address_range": [
+        "0x00B4485C",
+        "0x00B44CA4"
+      ],
+      "confirmed_behavior": "Computes and writes the maximum attack to person field offset 0x11C (atkmax). It reads dns.baseatk[_level_l][_level_s], adds dns.lg_atkmax[linggenId], three effect-vector percentage terms, direct tag-1/6/20-or-21 bonuses, and (for non-guests) root.rooteffect[2]; multiplies the sum by base attack / 100; then adds the three effect-vector flat terms and (for non-guests) root.rooteffect[3]. The ARM64 path uses single-precision operations and truncates toward zero. If tag 10 exists, it then multiplies the integer maximum by float32(0.9), truncates again, and clamps to at least 1. Finally it clamps current attack down when it exceeds the new maximum.",
+      "formula": {
+        "base_table": "dns.baseatk[person._level_l][person._level_s]",
+        "lineage_table": "dns.lg_atkmax[person._linggen]",
+        "lineage_values": [
+          180,
+          150,
+          130,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "percentage_sources": [
+          "person._effect0[2]",
+          "person._effect1[2]",
+          "person._effect2[2]",
+          "direct trait points: tag 6 +100, tag 1 +10, and either tag 20 or tag 21 +100",
+          "root.rooteffect[2] when person._guest is false"
+        ],
+        "flat_sources": [
+          "person._effect0[3]",
+          "person._effect1[3]",
+          "person._effect2[3]",
+          "root.rooteffect[3] when person._guest is false"
+        ],
+        "expression": "base = max(1, trunc_float32((baseatk * sum_percentage_points / 100) + sum_flat_points)); result = tag10 ? max(1, trunc_float32(float32(base) * float32(0.9))) : base",
+        "field_offsets": {
+          "person._linggen": "0x80",
+          "person._level_l": "0xD8",
+          "person._level_s": "0xE8",
+          "person._effect0": "0xF8",
+          "person._effect1": "0x100",
+          "person._effect2": "0x108",
+          "person._guest": "0x158",
+          "person._atk": "0xEC",
+          "person.atkmax": "0x11C",
+          "dns.baseatk": "0x200",
+          "dns.lg_atkmax": "0x228",
+          "root.rooteffect": "0xA0"
+        },
+        "localized_direct_traits": [
+          {
+            "tag": 1,
+            "multiplier_points": 10,
+            "localization": "武力增加10%"
+          },
+          {
+            "tag": 6,
+            "multiplier_points": 100,
+            "localization": "武力值增加100%"
+          },
+          {
+            "tag": 20,
+            "multiplier_points": 100,
+            "localization": "武力增加100%"
+          },
+          {
+            "tag": 21,
+            "multiplier_points": 100,
+            "localization": "武力增加100%"
+          }
+        ],
+        "tag20_tag21_branch": "The native code tests tag 20 first and tag 21 only when tag 20 is absent, so both together add 100 rather than 200.",
+        "tag10_post_formula_branch": "A separate direct tag-10 Contains check scales the already-truncated atkmax by float32(0.9), truncates, and enforces the minimum of 1. The localized tag-10 text does not describe this attack modifier.",
+        "evidence_file": "native-max-attack-disassembly.txt",
+        "instruction_evidence_sha256": "cc0b5b26e04c3d498dc800c754015e17e7a0e3500de0d93b7f6f437d9b817d9a"
+      },
+      "prototype_status": "The arithmetic is implemented for records that include native linggenId, three finite effect vectors, and the sect root-effect vector. Existing prototype/legacy records missing native linggen fields retain their stored-max compatibility estimate."
+    },
+    "person.resetatk": {
+      "address": "0x00B46928",
+      "confirmed_behavior": "Calls getatkmax, copies _atkmax (0x11C) to current _atk (0xEC), and sets a boolean state field."
+    },
+    "person.get_live": {
+      "address": "0x00B3F0B8",
+      "confirmed_behavior": "Reads the _live boolean field at offset 0x60."
+    },
+    "person.get_age": {
+      "address": "0x00B3F37C",
+      "confirmed_behavior": "Reads the age field at offset 0x6C."
+    },
+    "person.get_job": {
+      "address": "0x00B3F404",
+      "confirmed_behavior": "Reads the job field at offset 0x90."
+    },
+    "root.showfightatk": {
+      "address": "0x00B71F10",
+      "confirmed_behavior": "Iterates personnel accepted by checklivewithonevent and accumulates current _atk and maximum _atkmax into separate totals. This method is a preview; it does not establish the actual battle outcome formula."
+    },
+    "root.healall": {
+      "address_range": [
+        "0x00B7D95C",
+        "0x00B7DB98"
+      ],
+      "confirmed_behavior": "Iterates the supplied HashSet<int> member IDs and calls root.heal for each member."
+    },
+    "root.heal": {
+      "address_range": [
+        "0x00B7DB9C",
+        "0x00B7E32C"
+      ],
+      "confirmed_behavior": "Uses max(1, floor(_atkmax / 20000)) attack points per restorative pill. It requires at least one pill to enter the treatment path, uses whole pills based on the missing attack, restores up to _atkmax, and can partially heal when stock is insufficient."
+    },
+    "root.autofightteam": {
+      "entry_address": "0x00B7E330",
+      "confirmed_behavior": "Runs checklive for candidates, skips positive native job assignments, then selects persons aged at least 15 with current attack at least 5 and strictly greater than 70% of maximum attack. The qualifying branch calls person.set_job(-1). Full numeric job mutation and stateful behavior for underage or otherwise ineligible prior selections are not ported."
+    },
+    "root.gofight": {
+      "entry_address": "0x00B79FE8",
+      "direct_caller": {
+        "method": "root.<showcrect0>b__106_11",
+        "entry_address": "0x00BE294C",
+        "observed_sequence": [
+          "root.playsebt",
+          "tail-branch to root.gofight"
+        ],
+        "coverage_note": "Ghidra reports this as the resolved direct caller; computed and indirect references remain unknown."
+      },
+      "confirmed_behavior": "The body accesses root.ints at +0xA8, writes and reads the key fightbar, references fightbar/Image and named button/control strings, and computes 1 - stored_fightbar / the integer at (*(root-global + 0xB8) + 0x1E8) before passing a scaled float to a helper. Static string usages are decoded from the matching IL2CPP metadata. This is a progress/presentation path; no victory, defeat, damage, death, or reward settlement rule was recovered here.",
+      "helper_observations": {
+        "0x00B2B388": "Cpp2IL identifies mydicint.get_Item; Ghidra shows dictionary lookup by the supplied key.",
+        "0x00B2BA28": "Ghidra shows writes of two 32-bit arguments to the object referenced at root-global +0xB8, at offsets +0x108 and +0x10C; semantic field names are unresolved."
+      },
+      "evidence": [
+        "native-combat-gofight-ghidra-evidence.json",
+        "native-combat-gofight-analysis.json",
+        "scripts/decode_native_combat_gofight.py"
+      ],
+      "scope_limit": "The resolved direct-call graph does not cover computed/indirect edges. This method does not establish the battle outcome formula or settlement side effects."
+    },
+    "root.checklive": {
+      "address": "0x00B727B0",
+      "confirmed_behavior": "Rejects the -1 special-person sentinel, missing IDs, non-live persons, pets, persons marked leave, and guests. When person.fly is true, calls person.set_live(false) before checking live status.",
+      "field_offsets": {
+        "person.fly": "0x68",
+        "person.ispet": "0x78 (layout-matched to the IL2CPP person field)",
+        "person._live": "0x60",
+        "person.leave": "0x136",
+        "person._guest": "0x158"
+      },
+      "evidence_file": "native-combat-eligibility-disassembly.txt"
+    }
+  },
+  "localization": {
+    "dan0": "還春丹",
+    "dan0c": "恢復二萬分之一的武力值，最低恢復1",
+    "heal": "治療",
+    "healt": "*點擊治療按鈕會消耗還春丹恢復武力值，還春丹尚有",
+    "healbt": "治癒全隊",
+    "help_fight": "組織門內弟子剿除魔修，成功的話能夠增加受到宗門庇護的民眾人數，同時可以收穫一些靈石和資源。\n只有掌門和不擔任宗門職務的弟子可以編入除魔隊伍。\n和魔修戰鬥受傷會導致弟子的武力值下降，在過於危險的戰鬥中甚至會發生弟子陣亡，請謹慎進行編隊和選擇敵人。\n武力值不足60%的人員會緩慢的自動恢復武力值。"
+  },
+  "prototype_mapping": {
+    "maximum_attack": "Implements the recovered float32 formula for records with native linggenId and effect vectors; legacy saves without these fields retain the stored maximum. Successful native-profile breakthroughs recompute the maximum and restore current attack to it.",
+    "treatment": "Implemented per-person and selected-team healing; current attack is restored using the recovered pill rule and integer inventory behavior.",
+    "injury_model": "Battle and danger-event damage now reduce current attack. Injury does not block breakthrough or team selection.",
+    "team_eligibility": "Manual and automatic lineups use isFightTeamEligible: living, not flying, not a pet, not leaving, not a guest, not assigned to a prototype work role, and not the native -1 special-person sentinel. A fly=true check mirrors root.checklive by setting the prototype alive flag to false; the leader slot is not modeled.",
+    "auto_team": "Implements the statically observed age >= 15, current attack >= 5, and strict current attack > 70% maximum attack conditions. When a save has no age field, age 18 remains an explicit prototype assumption.",
+    "season_recovery": {
+      "confirmed_threshold": "below 60% of maximum attack",
+      "prototype_rate": "One native addday pass per prototype xun: max(1, trunc(float32(float32(maxAttack) * float32(0.6)) / float32(3600))) attack",
+      "confirmed_rate": "Native float32 calculation with truncation toward zero and a minimum of 1; one increment per addday call",
+      "age_gate": "Recovery is skipped when age >= dns.age[realm][layer] + agedrug*100 + (property==17 ? 200 : 0)",
+      "age_counter": "person.addday decrements agecount each time tick; at zero or below, resets it to 36 and increments age. Native constructor initializes agecount to 36.",
+      "prototype_mapping": "advanceSeason applies one addday-equivalent age/recovery pass per living disciple",
+      "evidence": "research/evidence/native-daily-recovery-disassembly.txt",
+      "rate_status": "CONFIRMED_BY_STATIC_DISASSEMBLY; controlled original-app comparison unavailable"
+    },
+    "season_breakthrough": {
+      "native_behavior": "person.addday checks canlvup after experience updates and calls lvup when the native experience threshold is met. A successful lvup returns code 0 and skips the remaining age/recovery path; a failed lvup returns code 1 and continues the tick.",
+      "prototype_mapping": "advanceSeason attempts breakthrough after its experience gain. Success applies the existing native-derived state transition and skips age/recovery for that tick; failure clears experience, preserves pill bonus, and continues.",
+      "evidence": "research/evidence/native-daily-recovery-disassembly.txt",
+      "controlled_runtime_comparison": "NOT AVAILABLE",
+      "random_stream": "Uses the prototype RNG; Unity Random sequence remains unresolved"
+    },
+    "battle_preview": "Displays separate current and maximum attack sums for unique living party members.",
+    "battle_outcome": "ESTIMATED; compares current attack sum to native fightatk with a prototype random factor."
+  },
+  "limitations": [
+    "The original per-person linggen index and three fully aggregated effect vectors were unavailable for the active prototype roster, so those records continue using estimated saved maximum-attack values.",
+    "Localized tag 11 says attack is reduced by 10%, but its path through other effect aggregation has not been proven. Separately, getatkmax directly tests tag 10 and applies a 0.9 post-formula multiplier despite tag 10's localized description not mentioning attack.",
+    "Equipment/book/legacy aggregation into the three effect vectors is not fully reconstructed; the formula is exact when those native vectors are supplied.",
+    "Native auto-lineup numeric _job mutations and the leader/player slot are not fully reproduced.",
+    "The original application's repeated input/output behavior could not be tested because process attachment is denied.",
+    "The native fight result, damage, and participant cap remain unresolved.",
+    "The localized text confirms victories increase protected people and that dangerous fights can kill disciples; exact state values and death rules remain unresolved.",
+    "The healing formula is statically analyzed; no controlled original-app healing run was available.",
+    "gofight UI trace only covers progress/presentation and is not battle-result evidence; indirect call edges remain unknown."
+  ]
+}

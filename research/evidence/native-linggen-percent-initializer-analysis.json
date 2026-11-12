@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "field": {
+      "name": "root.percent",
+      "type": "Int32[8]",
+      "native_field_offset": "0x128",
+      "constructor_store_va": "0xbe14e0",
+      "creatperson_read_va": "0x00B55F20"
+    },
+    "initializer": {
+      "method": "root..ctor",
+      "array_length": 8,
+      "array_create_call_va": "0xbe14cc",
+      "initialize_array_call_va": "0xbe14dc",
+      "field_handle_load_va": "0xbe14d4",
+      "field_handle_source_va": "0x1e57288",
+      "percent_field_store_va": "0xbe14e0",
+      "raw_arm64_targets_verified": true
+    },
+    "fieldrva_candidates": {
+      "private_implementation_details_fieldrva_count": 134,
+      "eight_int32_nonnegative_sum_100_candidate_count": 1,
+      "unique_candidate": {
+        "field_name": "A2D33D013C908CCBDE591782E65A50D8E72D26181A84683D86FF7576FBF9D50C",
+        "field_offset": "0xB14",
+        "length_bytes": 32,
+        "sha256": "a2d33d013c908ccbde591782e65a50d8e72d26181a84683d86ff7576fbf9d50c",
+        "values_int32": [
+          39,
+          20,
+          20,
+          7,
+          7,
+          3,
+          3,
+          1
+        ]
+      },
+      "candidate_to_root_percent_association": "CONFIRMED_BY_FIELDREF_FIELDDEF_AND_FIELDRVA"
+    },
+    "field_handle_resolution": {
+      "status": "resolved",
+      "metadata_usage_kind": "FieldInfo",
+      "metadata_usage_encoded": "0x800000b3",
+      "field_ref_index": 89,
+      "declaring_type": "<PrivateImplementationDetails>",
+      "field_token": "0x40003c8",
+      "static_blob_field_name": "A2D33D013C908CCBDE591782E65A50D8E72D26181A84683D86FF7576FBF9D50C",
+      "fieldrva_sha256": "a2d33d013c908ccbde591782e65a50d8e72d26181a84683d86ff7576fbf9d50c",
+      "fieldrva_values_int32": [
+        39,
+        20,
+        20,
+        7,
+        7,
+        3,
+        3,
+        1
+      ],
+      "decoder_result": {
+        "encoded_usage": "0x800000b3",
+        "usage_kind": "FieldInfo",
+        "field_ref_index": 89,
+        "declaring_type_index": 8430,
+        "declaring_type_va": "0x1e82478",
+        "declaring_type_definition_index": 4302,
+        "declaring_type": "<PrivateImplementationDetails>",
+        "local_field_index": 89,
+        "global_field_index": 19663,
+        "field_token": "0x40003c8",
+        "static_blob_field_name": "A2D33D013C908CCBDE591782E65A50D8E72D26181A84683D86FF7576FBF9D50C",
+        "field_rva_status": "resolved",
+        "value_type_index": 17928,
+        "value_type_va": "0x1ea40d8",
+        "value_type_definition_index": 4291,
+        "value_type": "__StaticArrayInitTypeSize=32",
+        "metadata_offset": "0x3901f8",
+        "length_bytes": 32,
+        "sha256": "a2d33d013c908ccbde591782e65a50d8e72d26181a84683d86ff7576fbf9d50c",
+        "field_name_matches_blob_sha256": true,
+        "blob_hex": "2700000014000000140000000700000007000000030000000300000001000000",
+        "values_int32": [
+          39,
+          20,
+          20,
+          7,
+          7,
+          3,
+          3,
+          1
+        ],
+        "status": "resolved"
+      },
+      "interpretation": "The raw constructor load resolves through the IL2CPP FieldRef, FieldDef, and FieldRVA tables to the same 32-byte static blob; root.percent-to-weights association is directly confirmed."
+    }
+  },
+  "evidence": {
+    "sources": {
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "root.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+      },
+      "_PrivateImplementationDetails_.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+        "sha256": "95e25e267ec6667928ee92b9e5a7788f613d051fb61e363c7aec727e32302568"
+      },
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+      }
+    },
+    "raw_instruction_words": {
+      "0xbe14c8": "0x52800101",
+      "0xbe14cc": "0x97f9cd3e",
+      "0xbe14d4": "0xf9400361",
+      "0xbe14dc": "0x940a9675",
+      "0xbe14e0": "0xf9009674",
+      "0xbe145c": "0xd00093bb",
+      "0xbe1460": "0x910a237b"
+    }
+  },
+  "limitations": [
+    "Exact seeded scalar linggen IDs, earlier Unity Random draws, and global RNG parity remain unresolved.",
+    "No original-app runtime comparison was performed."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "question": "Which native realm thresholds gate localized alchemy recipes and forging tiers?",
+  "static_method": {
+    "name": "root.worklock(System.Int32 num, System.Int32 tar)",
+    "address": "0x00BAF4EC",
+    "table": "dns.worklock",
+    "table_object_offset": "0x300",
+    "person_realm_field": "person._level_l",
+    "person_realm_field_offset": "0xD8",
+    "disassembly_excerpt": "research/evidence/native-work-target-unlock-disassembly.txt",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+  },
+  "localized_roles": {
+    "source": "research/private/samples/resources.assets-40-af.json",
+    "source_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "alchemy": {
+      "keys": [
+        "work5tart0",
+        "work5tart1"
+      ],
+      "text": [
+        "需要掌門開發配方",
+        "以上才能煉製"
+      ],
+      "role": "掌門"
+    },
+    "forging": {
+      "keys": [
+        "work6tart0",
+        "work6tart1"
+      ],
+      "text": [
+        "需要樓主是",
+        "以上才能煉製"
+      ],
+      "role": "樓主"
+    }
+  },
+  "thresholds": {
+    "realm_labels": [
+      "練氣",
+      "築基",
+      "金丹",
+      "元嬰",
+      "出竅",
+      "分神",
+      "合體",
+      "渡劫",
+      "大乘",
+      "飛升"
+    ],
+    "pill_targets": {
+      "table_row": 5,
+      "values": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7
+      ]
+    },
+    "equipment_tiers": {
+      "table_row": 6,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "interpretation": "Each value is the minimum person._level_l realm index accepted for the corresponding table slot. This is a native table/method observation; the UI/controller identity mapping is not fully proven."
+  },
+  "prototype_behavior": {
+    "status": "IMPLEMENTED_AND_TESTED",
+    "alchemy_controller": "sectMasterId (role mapping inferred from localization)",
+    "forging_controller": "appointed forge manager (mapping to 樓主 inferred)",
+    "locked_target": "selector option disabled; selected target progress pauses and remains stored",
+    "save_version": 9,
+    "regression_tests": {
+      "total": 43,
+      "passed": 43,
+      "failed": 0,
+      "worklock_rows_compared_to_extracted_static_table": true,
+      "target_realm_combinations_checked": 190
+    }
+  },
+  "visual_validation": {
+    "browser": "Google Chrome controlled through Playwright Core; isolated temporary contexts, no original app or user save opened.",
+    "desktop": {
+      "viewport": "1440x1000",
+      "document_width": 1440,
+      "selected_targets": {
+        "alchemy": "pill id 2 (結金散)",
+        "forge": "equipment target id 2 (宙階)"
+      },
+      "locked_options": {
+        "alchemy": 6,
+        "forge": 5
+      },
+      "screenshot": "research/evidence/native-work-system-target-locks-ui-desktop.png",
+      "sha256": "28ebb7e22b0ad593c683c0c59db36c2814350627ab02d52a1bb8e5a62b5681b4",
+      "realm_notes": [
+        "原生境界門檻：掌門已達築基。",
+        "原生境界門檻：樓主已達金丹。"
+      ]
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "document_width": 390,
+      "horizontal_overflow": false,
+      "selected_targets": {
+        "alchemy": "pill id 2 (結金散)",
+        "forge": "equipment target id 2 (宙階)"
+      },
+      "locked_options": {
+        "alchemy": 6,
+        "forge": 5
+      },
+      "screenshot": "research/evidence/native-work-system-target-locks-ui-mobile.png",
+      "sha256": "dbb1a89765dc7ebe7ead40b06c078d5008e8cca3eabdf5edc9796cfa7b529a76",
+      "realm_notes": [
+        "原生境界門檻：掌門已達築基。",
+        "原生境界門檻：樓主已達金丹。"
+      ]
+    },
+    "page_or_console_errors": 0
+  },
+  "unresolved": [
+    "Native controller role and assignment transition beyond the localized labels.",
+    "Facility-tier unlock progression and target-availability transitions.",
+    "Workshop work speed, fixed per-xun material deductions, output quantities and rounding.",
+    "Controlled original-app input/output parity.",
+    "The localized alchemy text mentions recipe development, but a separate development action/flag has not been recovered; the prototype implements the proven realm comparison only."
+  ],
+  "confidence": "The worklock index/threshold comparison, table values, person realm offset, and localization strings are directly observed in shipped static evidence. Binding those roles to the prototype state fields is inferred."
+}

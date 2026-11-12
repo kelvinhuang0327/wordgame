@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "asset_files": {
+      "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f"
+    }
+  },
+  "analysis": {
+    "source": "UnityPy serialized-object inspection of resources.assets and globalgamemanagers.assets",
+    "row_templates": {
+      "chooseteambt": {
+        "root_path_id": 367,
+        "nodes": [
+          {
+            "path": "chooseteambt",
+            "path_id": 655,
+            "size_delta": [
+              540.7999877929688,
+              70.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Button",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt/bt",
+            "path_id": 652,
+            "size_delta": [
+              70.47000122070312,
+              32.0
+            ],
+            "anchored_position": [
+              226.32000732421875,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Button",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "Animator"
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt/bt/Text",
+            "path_id": 670,
+            "size_delta": [
+              0.0,
+              0.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "治疗"
+            ]
+          },
+          {
+            "path": "chooseteambt/text0",
+            "path_id": 654,
+            "size_delta": [
+              412.1499938964844,
+              70.0
+            ],
+            "anchored_position": [
+              334.7300109863281,
+              -35.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "武力值 9000000/155555555"
+            ]
+          },
+          {
+            "path": "chooseteambt/namebt",
+            "path_id": 653,
+            "size_delta": [
+              115.69650268554688,
+              70.0
+            ],
+            "anchored_position": [
+              -199.59674072265625,
+              -35.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Button",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt/namebt/Text",
+            "path_id": 656,
+            "size_delta": [
+              0.0,
+              0.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "西门狗蛋★"
+            ]
+          }
+        ]
+      },
+      "chooseteambt0": {
+        "root_path_id": 446,
+        "nodes": [
+          {
+            "path": "chooseteambt0",
+            "path_id": 731,
+            "size_delta": [
+              540.7999877929688,
+              70.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt0/text1",
+            "path_id": 734,
+            "size_delta": [
+              129.1999969482422,
+              69.97699737548828
+            ],
+            "anchored_position": [
+              476.260009765625,
+              -35.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "领队"
+            ]
+          },
+          {
+            "path": "chooseteambt0/bt",
+            "path_id": 735,
+            "size_delta": [
+              70.47000122070312,
+              32.0
+            ],
+            "anchored_position": [
+              226.32000732421875,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Button",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "Animator"
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt0/bt/Text",
+            "path_id": 737,
+            "size_delta": [
+              0.0,
+              0.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "治疗"
+            ]
+          },
+          {
+            "path": "chooseteambt0/text0",
+            "path_id": 732,
+            "size_delta": [
+              411.1600036621094,
+              70.0
+            ],
+            "anchored_position": [
+              335.25,
+              -35.00000762939453
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "武力值 80000000/80000000"
+            ]
+          },
+          {
+            "path": "chooseteambt0/namebt",
+            "path_id": 736,
+            "size_delta": [
+              116.7155990600586,
+              70.0
+            ],
+            "anchored_position": [
+              -199.0922088623047,
+              -35.000022888183594
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Image",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "Button",
+                  "namespace": "UnityEngine.UI",
+                  "assembly": "UnityEngine.UI"
+                }
+              }
+            ],
+            "serialized_visible_text": []
+          },
+          {
+            "path": "chooseteambt0/namebt/Text",
+            "path_id": 733,
+            "size_delta": [
+              0.0,
+              0.0
+            ],
+            "anchored_position": [
+              0.0,
+              0.0
+            ],
+            "components": [
+              {
+                "type": "RectTransform"
+              },
+              {
+                "type": "CanvasRenderer"
+              },
+              {
+                "type": "MonoBehaviour",
+                "script": {
+                  "class": "TextMeshProUGUI",
+                  "namespace": "TMPro",
+                  "assembly": "Unity.TextMeshPro"
+                }
+              }
+            ],
+            "serialized_visible_text": [
+              "西门狗蛋★"
+            ]
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "ordinary_template": "chooseteambt",
+      "leader_marked_template": "chooseteambt0",
+      "leader_label": "领队",
+      "ordinary_root_has_button": true,
+      "leader_root_has_button": false,
+      "both_templates_have_name_button": true,
+      "both_templates_have_treatment_button": true,
+      "treatment_button_path": "chooseteambt0/bt",
+      "ordinary_template_has_leader_label": false
+    },
+    "scope": "Static row-template names, hierarchy, component types, serialized text, and RectTransform geometry only. The ordinary template has a root Button while the leader-marked template does not; both retain namebt and treatment Buttons. This does not establish which runtime person receives the templates, whether the master is auto-included, selection persistence, or callback binding."
+  }
+}

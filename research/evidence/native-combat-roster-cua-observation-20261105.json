@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-05",
+  "status": "PASS_PROTOTYPE_COMBAT_ROSTER_VISIBLE_AND_LINKED",
+  "target": "Local prototype combat roster modal",
+  "environment": {
+    "app_url": "http://localhost:4174/",
+    "browser": "ChatGPT in-app browser",
+    "viewport_css_px": [
+      1280,
+      720
+    ]
+  },
+  "observations": {
+    "opened_from": "Home combat panel 編隊 button",
+    "modal_visible": true,
+    "modal_bounds_css_px": {
+      "width": 600,
+      "height": 590.4,
+      "left": 340,
+      "top": 64.8
+    },
+    "roster_row_count": 4,
+    "roster_region_height_css_px": 443.5,
+    "labelled_by": "fightteam-title",
+    "aria_controls_target_exists_after_fix": true,
+    "prior_2026_10_30_blank_panel_observation_reproduced": false
+  },
+  "limitations": [
+    "This is a prototype browser observation, not a native Unity runtime comparison.",
+    "The viewport uses the current local browser state; it does not establish roster ordering or population parity for every imported save."
+  ]
+}

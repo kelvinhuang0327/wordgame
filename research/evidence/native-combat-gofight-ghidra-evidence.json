@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "architecture": "arm64",
+    "version": "1.368 build 4"
+  },
+  "provider": {
+    "id": "ghidra",
+    "version": "12.1.4",
+    "analysis_profile_digest": "3fc72c9b4b78498fb992b938f8f3389dc670244a293c1d40abf5e1d10162ed3b"
+  },
+  "queries": {
+    "gofight_pseudocode": {
+      "evidence_id": "ev_814579e00c7d2a7b148642aaa14311e69bfc76e01517116e00c7d24d9dc205b3",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x00B79FE8"
+      },
+      "normalized_result": "\nvoid FUN_00b79fe8(float param_1,long param_2)\n\n{\n  long lVar1;\n  long lVar2;\n  int iVar3;\n  long local_58;\n  \n  if ((DAT_0203fbbd & 1) == 0) {\n    FUN_00a5490c(&DAT_01e4cbd0);\n    FUN_00a5490c(&DAT_01e6bdd0);\n    FUN_00a5490c(&DAT_01e6bdf0);\n    FUN_00a5490c(&DAT_01e6c4a8);\n    FUN_00a5490c(&DAT_01e6a018);\n    FUN_00a5490c(&DAT_01e69510);\n    FUN_00a5490c(&DAT_01e69558);\n    FUN_00a5490c(&DAT_01e6f2c8);\n    FUN_00a5490c(&DAT_01e6bdc8);\n    FUN_00a5490c(&DAT_01e6d9b8);\n    FUN_00a5490c(&DAT_01e69520);\n    FUN_00a5490c(&DAT_01e3acb0);\n    DAT_0203fbbd = 1;\n  }\n  lVar1 = param_2;\n  FUN_016e8ae4(param_2,0);\n  if (lVar1 != 0) {\n    FUN_016f8f94();\n    lVar2 = *(long *)(param_2 + 0xa8);\n    if (*(int *)(DAT_01e3acb0 + 0xe0) == 0) {\n      thunk_FUN_00aae7d8();\n    }\n    if ((((lVar2 != 0) &&\n         (FUN_00b3c924(lVar2,DAT_01e6bdc8,(long)*(int *)(*(long *)(DAT_01e3acb0 + 0xb8) + 0x1e8),0),\n         lVar1 != 0)) && (lVar2 = lVar1, FUN_016f8f94(lVar1,DAT_01e6bdf0,0), lVar2 != 0)) &&\n       (FUN_016e8b34(), lVar2 != 0)) {\n      FUN_016ecc84();\n      lVar2 = lVar1;\n      FUN_016f8f94(lVar1,DAT_01e6bdc8,0);\n      if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n        FUN_016ecc84();\n        lVar2 = lVar1;\n        FUN_016f8f94(lVar1,DAT_01e69510,0);\n        if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n          FUN_016ecc84();\n          lVar2 = lVar1;\n          FUN_016f8f94(lVar1,DAT_01e69520,0);\n          if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n            FUN_016ecc84();\n            lVar2 = lVar1;\n            FUN_016f8f94(lVar1,DAT_01e69558,0);\n            if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n              FUN_016ecc84();\n              lVar2 = lVar1;\n              FUN_016f8f94(lVar1,DAT_01e6f2c8,0);\n              if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n                FUN_016ecc84();\n                lVar2 = lVar1;\n                FUN_016f8f94(lVar1,DAT_01e6d9b8,0);\n                if ((lVar2 != 0) && (FUN_016e8b34(), lVar2 != 0)) {\n                  FUN_016ecc84();\n                  FUN_016f8f94(lVar1,DAT_01e6bdd0,0);\n                  if ((lVar1 != 0) && (FUN_016e8b34(), lVar1 != 0)) {\n                    FUN_00c32504();\n                    if ((local_58 != 0) &&\n                       (((lVar1 = local_58, FUN_016e8ae4(local_58,0), lVar1 != 0 &&\n                         (FUN_016f7e98(), lVar1 != 0)) && (FUN_016e8b34(), lVar1 != 0)))) {\n                      FUN_00c32504();\n                      if (local_58 != 0) {\n                        FUN_016f6d0c(local_58,0);\n                        lVar1 = *(long *)(param_2 + 0xa8);\n                        if (lVar1 != 0) {\n                          FUN_00b2b388(lVar1,DAT_01e6bdc8,0);\n                          iVar3 = *(int *)(*(long *)(DAT_01e3acb0 + 0xb8) + 0x1e8);\n                          FUN_016f6d0c(local_58,0);\n                          FUN_00b2ba28(param_1 * (1.0 - (float)lVar1 / (float)iVar3),0);\n                          FUN_016f6dcc(local_58,0);\n                          return;\n                        }\n                      }\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n                    /* WARNING: Subroutine does not return */\n  FUN_00a54b98();\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "subject_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      }
+    },
+    "gofight_callees": {
+      "evidence_id": "ev_18541056cb15a85d003a316c7155fc91913b93783b247a599526d61c3c90c633",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0x00B79FE8"
+      },
+      "normalized_result": [
+        "0xa5490c",
+        "0xa54a60",
+        "0xa54b98",
+        "0xb2b388",
+        "0xb2ba28",
+        "0xb3c924",
+        "0xc32504",
+        "0x16e8ae4",
+        "0x16e8b34",
+        "0x16ecc84",
+        "0x16f6d0c",
+        "0x16f6dcc",
+        "0x16f7e98",
+        "0x16f8f94"
+      ],
+      "relationship_coverage": {
+        "status": "complete",
+        "diagnostics": [
+          "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+        ]
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "subject_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      }
+    },
+    "gofight_callers": {
+      "evidence_id": "ev_ae5d2637d48e697c914c4bc7f865b5c417a2d81cebc1ad0c7b7771453f0dd1f8",
+      "operation": "procedure_callers",
+      "parameters": {
+        "procedure": "0x00B79FE8"
+      },
+      "normalized_result": [
+        "0xbe294c"
+      ],
+      "relationship_coverage": {
+        "status": "complete",
+        "diagnostics": [
+          "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+        ]
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "subject_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      }
+    },
+    "h_damage": {
+      "evidence_id": "ev_beb7e4bd4a53be2c691d09a6190290959fa9233845499eaa1ffa9c71f642ea71",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x00B2B388"
+      },
+      "normalized_result": "\nundefined8 FUN_00b2b388(long param_1,undefined8 param_2)\n\n{\n  long lVar1;\n  undefined8 local_38;\n  \n  if ((DAT_0203fb2a & 1) == 0) {\n    FUN_00a5490c(&DAT_01e40088);\n    FUN_00a5490c(&DAT_01e40098);\n    DAT_0203fb2a = 1;\n  }\n  lVar1 = *(long *)(param_1 + 0x10);\n  if (lVar1 != 0) {\n    FUN_00cc0de4(lVar1,param_2,DAT_01e40088);\n    if ((int)lVar1 == 0) {\n      return 0;\n    }\n    if (*(long *)(param_1 + 0x10) != 0) {\n      FUN_00cc027c(*(long *)(param_1 + 0x10),param_2,&local_38,DAT_01e40098);\n      return local_38;\n    }\n  }\n                    /* WARNING: Subroutine does not return */\n  FUN_00a54b98();\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "subject_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      }
+    },
+    "h_setdamage": {
+      "evidence_id": "ev_f2e691f2239159b7a2f8ba3c9719f9aa58488ec0cbb51a1efa6c162188e9cdae",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x00B2BA28"
+      },
+      "normalized_result": "\nundefined4 FUN_00b2ba28(undefined4 param_1,undefined4 param_2)\n\n{\n  long lVar1;\n  \n  if ((DAT_0203fae7 & 1) == 0) {\n    FUN_00a5490c(&DAT_01e3acb0);\n    DAT_0203fae7 = 1;\n  }\n  if (*(int *)(DAT_01e3acb0 + 0xe0) == 0) {\n    thunk_FUN_00aae7d8();\n  }\n  lVar1 = *(long *)(DAT_01e3acb0 + 0xb8);\n  *(undefined4 *)(lVar1 + 0x108) = param_1;\n  *(undefined4 *)(lVar1 + 0x10c) = param_2;\n  return param_1;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "subject_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      }
+    }
+  },
+  "scope_notes": [
+    "Ghidra pseudocode is a decompiler representation, not original C# source.",
+    "Call relationship coverage includes resolved direct Ghidra call references only; unresolved indirect/computed calls remain unknown.",
+    "The ephemeral Ghidra program was closed after collection; the original executable was not modified and the original application was not launched."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_TIANTI_DEADFLY_GATE_AND_LVUPTIME_RESET",
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "architecture": "arm64"
+  },
+  "authority": "Exact installed UnityFramework ARM64 bytes, pinned Cpp2IL ISIL, and metadata StringLiteral decoding",
+  "source_pins": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "person_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "mydicint_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+      "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    "person_fields": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    }
+  },
+  "native_behavior": {
+    "high_realm_ascension_reset": {
+      "field": "person.lvuptime",
+      "offset": "0x168",
+      "field_declaration": "public int lvuptime; //Field offset: 0x168",
+      "store_site": "0xb43b0c",
+      "store_instruction": "0xb9016a7f",
+      "effect": "Write zero to lvuptime in the high-realm ascension sequence before set_live(false)."
+    },
+    "shared_tail_gate": "The non-guest person.lvup tail reads the updated ints['tianti'] value at 0xB43F68.",
+    "literal_decoding": [
+      {
+        "name": "tianti_increment_key",
+        "global_va": "0x1e70d40",
+        "file_offset": "0x1e70d40",
+        "encoded_usage": "0xa00062ad",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 12630,
+        "metadata_data_index": 325942,
+        "byte_length": 6,
+        "literal": "tianti",
+        "reference_instruction_addresses": [
+          "0xb43e0c",
+          "0xb43e10"
+        ]
+      },
+      {
+        "name": "tianti_deadfly_gate_key",
+        "global_va": "0x1e70d40",
+        "file_offset": "0x1e70d40",
+        "encoded_usage": "0xa00062ad",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 12630,
+        "metadata_data_index": 325942,
+        "byte_length": 6,
+        "literal": "tianti",
+        "reference_instruction_addresses": [
+          "0xb43f5c",
+          "0xb43f60"
+        ]
+      }
+    ],
+    "threshold": {
+      "key": "tianti",
+      "comparison": "updated tianti >= 10 branches around person.deadfly; the call path is taken when updated tianti < 10, subject to initialized native state and surrounding null guards.",
+      "compare_site": "0xb43f6c",
+      "compare_instruction": "0x7100281f",
+      "branch_site": "0xb43f70",
+      "branch_instruction": "0x54000dca",
+      "branch_target": "0xb44128"
+    },
+    "deadfly_call": {
+      "site": "0xb4411c",
+      "instruction": "0x940006a9",
+      "target": "0xb45bc0",
+      "person_method_entry": "0x00B45BC0",
+      "guest_gate_site": "0xb45ca8",
+      "guest_gate_word": "0x37005c48"
+    },
+    "subbranches": {
+      "gameend_unequal_target": "0xb4407c",
+      "gameend_true_target": "0xb4407c",
+      "convergence": "Both side branches rejoin at 0xB4407C before the person.deadfly call; the tianti >= 10 branch skips it at 0xB44128."
+    }
+  },
+  "prototype_mapping": {
+    "source": "src/game.mjs",
+    "behavior": "After a successful non-guest high-realm tianti update, call the mapped deadfly equipment/apprentice/legacy/job helpers only when effectiveProgress < 10. Guests skip the tail. Unknown tianti state leaves deadfly outcome explicitly unknown.",
+    "regression": "test/game.test.mjs: advanceSeason applies the native cday high-realm forced lvup and early-return gates"
+  },
+  "limitations": [
+    "The full non-guest history/relationship tail is still partial, and other RNG call ordering is not established.",
+    "Full Unity RNG state parity and controlled original-app behavior are unverified."
+  ],
+  "checked_at": "2026-10-29T03:51:17+08:00"
+}

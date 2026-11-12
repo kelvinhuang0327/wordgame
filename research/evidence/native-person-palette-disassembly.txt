@@ -1,0 +1,26 @@
+Native person color selector and Color32 palette — static evidence
+Target: 建立门派 1.368 build 4, ARM64
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+The dns.getbdc/getec lookup and color words were checked against the raw ARM64 bytes.
+
+dns.getbdc @ 0x00B2B444 reads dns.bodycolor @ 0xE8 and compares three selectors.
+  selectors: [[0, 31, 117], [0, 80, 115], [0, 100, 110], [0, 100, 100], [0, 100, 90], [0, 100, 80], [0, 100, 60], [0, 100, 40]]
+  bodycolors Color32 palette (RGBA): [[255, 248, 238, 255], [255, 236, 212, 255], [255, 223, 194, 255], [255, 203, 176, 255], [229, 183, 159, 255], [204, 162, 141, 255], [153, 122, 106, 255], [102, 81, 71, 255]]
+  returns the matching row index; returns 0 when no row matches.
+
+dns.getec @ 0x00B2B690 reads dns.eyecolor @ 0xF8 and compares t0/t1/t2.
+  selectors: [[18, 160, 100], [78, 160, 100], [138, 160, 100], [188, 160, 100], [258, 160, 100], [328, 160, 160], [350, 140, 100], [0, 100, 30], [0, 0, 200]]
+  eyecolors Color32 palette (RGBA): [[232, 96, 91, 255], [203, 76, 255, 255], [110, 116, 255, 255], [47, 168, 211, 255], [67, 197, 15, 255], [255, 231, 0, 255], [231, 146, 38, 255], [57, 37, 23, 255], [255, 255, 255, 255]]
+  returns the matching row index; returns 0 when no row matches.
+
+root.showcreatface calls getbdc at 0x00B5E454 for face1 (肤色) and getec at
+0x00B5E914 for face3 (瞳色).
+Both returned indices are stored in root.ints via mydicint.set_Item(string, Int64): bdc for body color and ec for eye color.
+mydicint.get_Item returns zero for a missing key. The eye selector arguments load from native UI component fields +0x54/+0x58/+0x5C.
+Hash-pinned root creator callbacks write body/eye selector tuples into appearance vector slots 10–12 and 13–15; IL2CPP array data begins at 0x20.
+root.showcreatface reads the face array from dns.personsface (dictionary field +0x40) and guards the array length before reading eye slots 13–15.
+Prototype helper: src/native-person-palette.mjs.
+facekey/facevalue list semantics remain unmapped. The browser page saves global bdc/ec indices and renders a temporary preview using a selected disciple vector.
+Original-runtime pixel parity and persistence of callback-edited vectors remain unresolved.
+
+Reproduce with: npm run analyze:person-palette

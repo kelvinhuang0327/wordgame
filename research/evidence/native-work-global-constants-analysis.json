@@ -1,0 +1,180 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "field_layout_source": "research/evidence/native-work-field-layout.txt",
+  "raw_disassembly": "research/evidence/native-secret-realm-workflow-disassembly.txt",
+  "fields": [
+    {
+      "type": "static float",
+      "native_value": 0.02,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      },
+      "name": "work2_money",
+      "offset": "0x2A4",
+      "observed_use": "cw2speed adds float32(work2_money × w2) to money and moneyspeed when w2 >= 1."
+    },
+    {
+      "type": "static float",
+      "native_value": 0.02,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      },
+      "name": "work2_people",
+      "offset": "0x2A8",
+      "observed_use": "cw2speed adds float32(work2_people × w2) to people and peoplespeed on each update."
+    },
+    {
+      "name": "work3_grass",
+      "type": "static float",
+      "token": "0x4000060",
+      "offset": "0x2AC",
+      "observed_use": "cw3speed adds the multiplied assigned count to grass0 and grass0speed (靈草) ledger keys.",
+      "native_value": 0.02,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    },
+    {
+      "name": "work4_rock",
+      "type": "static float",
+      "token": "0x4000061",
+      "offset": "0x2B0",
+      "observed_use": "cw4speed adds the multiplied assigned count to rock0 and rock0speed (靈材) ledger keys.",
+      "native_value": 0.02,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    },
+    {
+      "name": "work5_drug",
+      "type": "static float",
+      "token": "0x4000062",
+      "offset": "0x2B4",
+      "observed_use": "cw5speed multiplies this value by the affordable count and credits the dan0 (還春丹) ledger key.",
+      "native_value": 0.01,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    },
+    {
+      "name": "work5_grass",
+      "type": "static float",
+      "token": "0x4000063",
+      "offset": "0x2B8",
+      "observed_use": "cw5speed uses this value to cap affordable slots and deducts from grass0/grass0speed (靈草) ledger keys.",
+      "native_value": 0.04,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    },
+    {
+      "name": "work6_money",
+      "type": "static float",
+      "token": "0x4000064",
+      "offset": "0x2BC",
+      "observed_use": "cw6speed multiplies this value by the affordable count and credits money/moneyspeed (靈石) ledger keys.",
+      "native_value": 0.16,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    },
+    {
+      "name": "work6_rock",
+      "type": "static float",
+      "token": "0x4000065",
+      "offset": "0x2C0",
+      "observed_use": "cw6speed uses this value to cap affordable slots and deducts from rock0/rock0speed (靈材) ledger keys.",
+      "native_value": 0.04,
+      "initializer": {
+        "method": "dns..cctor",
+        "instruction_address": "0x00B30EE4",
+        "instruction": "STP Q0, Q1, [X9]"
+      }
+    }
+  ],
+  "method_addresses": {
+    "root_cw5speed": "0x00BD38D4",
+    "root_cw6speed": "0x00BD3DFC",
+    "root_cw3speed": "0x00BD31D4",
+    "root_cw4speed": "0x00BD3554",
+    "root_cw2speed": "0x00BD2B30"
+  },
+  "limits": [
+    "The eight float coefficients and their dns static-field mapping are recovered from a pinned dns..cctor vector store and same-target Cpp2IL field layout.",
+    "The pinned mainloop0 → ctoday path calls cw2speed through cw6speed once each per xun update. The w2 local assignment path, w3–w6 job-slot mapping, efficiency aggregation, visible inventory conversion and runtime parity remain unverified.",
+    "Imported saves with known int/float maps apply the recovered w2–w6 fixed ledger flows; fresh-game farm/mining output and workshop recipe/progress remain prototype estimates pending controlled original-app comparison.",
+    "No controlled original-app input/output comparison is available; live memory mutation after static construction is not observed."
+  ],
+  "ghidra_method_evidence": "research/evidence/native-work-system-ghidra.json",
+  "resource_key_analysis": "research/evidence/native-work-resource-keys.json",
+  "resource_key_analysis_sha256": "8f2ae7e8e290dbfc49cce3f3df80f76b3b722aa429f2a9861ca4f7c5d82e47de",
+  "cw3_cw4_raw_disassembly": "research/evidence/native-work-resource-flows-pinned-disassembly.txt",
+  "field_layout_note": "Fresh Cpp2IL output was generated from the pinned UnityFramework and metadata; use it for static-field offsets only. Its ISIL ADRP targets disagree with raw bytes, so method behavior is sourced from pinned raw ARM64 disassembly.",
+  "direct_write_scan": {
+    "evidence": "research/evidence/native-work-scalar-write-scan.json",
+    "method_source": {
+      "format": "Cpp2IL ARM64 disassembly and ISIL",
+      "directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+      "file_count": 161,
+      "method_count": 1251,
+      "sha256_sorted_file_names_and_contents": "ff4a56cc96f11cd6114b5c179b16ff79fca8ce25cfe507480da6913ae00ce59b"
+    },
+    "finding": "The scalar-only 1,251-method scan found no direct S/W stores. It did not include SIMD stores; dns..cctor contains a recovered STP Q0,Q1 initializer for all eight work-rate fields.",
+    "cctor_literal_initializers_recovered": 8,
+    "expected_startup_state": "dns..cctor initializes the eight fields to the values listed in static_constructor.work_rate_values; subsequent runtime mutations are not observed."
+  },
+  "static_constructor": {
+    "method": "dns..cctor",
+    "address": "0x00B30EC0",
+    "vector_store": {
+      "address": "0x00B30EE4",
+      "instruction": "STP Q0, Q1, [X9]",
+      "base_field_offset": "0x2A4",
+      "field_count": 8,
+      "field_mapping_verified": true
+    },
+    "constant_pool_va": "0x01A9A6C0",
+    "constant_pool_bytes": "0ad7233c0ad7233d0ad7233e0ad7233d",
+    "work_rate_values": {
+      "work2_money": 0.02,
+      "work2_people": 0.02,
+      "work3_grass": 0.02,
+      "work4_rock": 0.02,
+      "work5_drug": 0.01,
+      "work5_grass": 0.04,
+      "work6_money": 0.16,
+      "work6_rock": 0.04
+    },
+    "field_offsets": {
+      "work2_money": "0x2A4",
+      "work2_people": "0x2A8",
+      "work3_grass": "0x2AC",
+      "work4_rock": "0x2B0",
+      "work5_drug": "0x2B4",
+      "work5_grass": "0x2B8",
+      "work6_money": "0x2BC",
+      "work6_rock": "0x2C0"
+    },
+    "evidence": "research/evidence/native-secret-realm-workflow-disassembly.txt"
+  },
+  "cw2_raw_disassembly": "research/evidence/native-secret-realm-workflow-disassembly.txt"
+}

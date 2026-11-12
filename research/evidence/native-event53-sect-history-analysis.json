@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT53_SECT_HISTORY_FIVE_SEGMENT_FORMATTER",
+  "target": {
+    "application": "/Applications/建立門派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "research/evidence/native-event53-personal-history-analysis.json": "9d27c1db50d8f70aa5702c492781064a8f741e557fe1faed2515e16b88b11277",
+    "research/evidence/native-history-text-resources-analysis.json": "0ce94a5ece43f2ab2bf11265330ff085049a13ae016f705dbda0806d7710ba8e",
+    ".research-cache/rea-focus/history-event53-sect-formatter-ad2114.bin": "a3676797fbd7df7cdf6d9586e5f65cee1caf56c60f8d838e463d156151f74af1",
+    ".research-cache/rea-focus/history-event53-sect-rea-evidence.json": "063a8c1b5779284e14cbafc1b776ab48a6fae4338ee6c40fa660acbc305fbd49"
+  },
+  "writer": {
+    "method": "root.doevent(Int32[]) -> root.addhistorya(Int32[])",
+    "event_id": 53,
+    "payload": [
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "history_call_sites": [
+      "0x00BD89EC -> root.addhistorya",
+      "0x00BD9E38 -> root.addhistorya"
+    ],
+    "synchronous_formatter_chain": [
+      "root.addhistorya",
+      "history.re(list)",
+      "root.gethistoty1(...)"
+    ]
+  },
+  "dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "primary_table_offset": "0x1a99f40",
+    "entry_offset": "0x1a99faa",
+    "halfword": "0xfe",
+    "branch_base": "0xad1d1c",
+    "branch_target": "0xad2114",
+    "rea_slice_entry": "0xad2114"
+  },
+  "formatter": {
+    "allocated_string_array_length": 5,
+    "year_source": "root.ints['year'] read before the history.re event dispatch; root.addhistorya invokes history.re synchronously",
+    "input_payload": [
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "input_indexes": {
+      "created_person_id": 2,
+      "caller_person_id": 1
+    },
+    "output_segments": [
+      "event0 + root.ints['year'].ToString() + event1 + eventt510",
+      "info{list[2]}",
+      "eventt511",
+      "name{list[1]}",
+      "eventt530"
+    ],
+    "localized_resources": [
+      {
+        "key": "event0",
+        "slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_literal_index": 9620,
+        "role": "localized-resource-key",
+        "localized_text": "第"
+      },
+      {
+        "key": "event1",
+        "slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_literal_index": 9622,
+        "role": "localized-resource-key",
+        "localized_text": "年 "
+      },
+      {
+        "key": "eventt510",
+        "slot_va": "0x1e6b680",
+        "string_literal_handle": "0xa0004cfd",
+        "metadata_literal_index": 9854,
+        "role": "localized-resource-key",
+        "localized_text": "名叫"
+      },
+      {
+        "key": "info",
+        "slot_va": "0x1e6cf80",
+        "string_literal_handle": "0xa000533d",
+        "metadata_literal_index": 10654,
+        "role": "dynamic-token-prefix",
+        "localized_text": null
+      },
+      {
+        "key": "eventt511",
+        "slot_va": "0x1e6b688",
+        "string_literal_handle": "0xa0004cff",
+        "metadata_literal_index": 9855,
+        "role": "localized-resource-key",
+        "localized_text": "的年輕人聲稱自己曾受"
+      },
+      {
+        "key": "name",
+        "slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_literal_index": 11325,
+        "role": "dynamic-token-prefix",
+        "localized_text": "姓名 "
+      },
+      {
+        "key": "eventt530",
+        "slot_va": "0x1e6b6a0",
+        "string_literal_handle": "0xa0004d05",
+        "metadata_literal_index": 9858,
+        "role": "localized-resource-key",
+        "localized_text": "的恩惠，希望拜入他的門下，掌門趕走了他"
+      }
+    ],
+    "localized_text": {
+      "event0": "第",
+      "event1": "年 ",
+      "eventt510": "名叫",
+      "eventt511": "的年輕人聲稱自己曾受",
+      "eventt530": "的恩惠，希望拜入他的門下，掌門趕走了他"
+    },
+    "assembled_output": "第{year}年 名叫{createdPersonName}的年輕人聲稱自己曾受{callerName}的恩惠，希望拜入他的門下，掌門趕走了他",
+    "name_tokens": {
+      "info": "created-person ID; native namel + namef without censor/star, missing ID resolves to String.Empty",
+      "name": "caller ID; native namel + namef with censor and native star suffix when present"
+    }
+  },
+  "rea_evidence": {
+    "bundle": ".research-cache/rea-focus/history-event53-sect-rea-evidence.json",
+    "bundle_sha256": "063a8c1b5779284e14cbafc1b776ab48a6fae4338ee6c40fa660acbc305fbd49",
+    "analysis_evidence_id": "ev_d9bb2003301dfd0e0025744fba9d51f223c815187785d4af51e428caf9665d19",
+    "assembly_view_evidence_ids": {
+      "assembly_0": "ev_48a001b1645c7a9adac6737b1702d1a495fa2412d5ba78cfce1edddad619f1d3",
+      "assembly_40": "ev_2e16d1225ad7a629e50fefd98641f5a0f42f93e00a0e287e24535b595d5ea09e",
+      "assembly_80": "ev_f7b2a06847235ab45cdc8f10c27d31248b6b2bfb9dcb8263c9c1582f0be82259"
+    },
+    "slice": ".research-cache/rea-focus/history-event53-sect-formatter-ad2114.bin",
+    "slice_sha256": "a3676797fbd7df7cdf6d9586e5f65cee1caf56c60f8d838e463d156151f74af1",
+    "slice_bytes": 16384,
+    "function_body_bytes": 500,
+    "assembly_instructions": 125
+  },
+  "prototype_implementation": {
+    "year_capture": "src/game.mjs appendNativeRelationshipEventHistory(eventId=53)",
+    "renderer": "src/native-history-display.mjs nativeSectAutoRecruitmentDeclineDisplay",
+    "chronicle_page": "src/main.mjs chroniclePage",
+    "unit_and_ui_tests": [
+      "test/native-history-display.test.mjs",
+      "test/native-autorecruitment.test.mjs",
+      "test/ui.test.mjs"
+    ]
+  },
+  "unknowns": [
+    "The original App was not controlled to compare a live event-53 callback or rendered result.",
+    "Persistence of the sect-history list through root.qsavegame and original screen ordering/layout remains unknown; the prototype sect card stays session-only.",
+    "The local UI does not reproduce a clickable native info token or confirm original wrapping and line spacing."
+  ]
+}

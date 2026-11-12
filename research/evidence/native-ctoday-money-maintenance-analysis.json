@@ -1,0 +1,97 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "method": {
+    "name": "root.ctoday",
+    "address": "0x00BCD9CC",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "hash_pinned_inputs": {
+      "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "root_isil_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "recovered_static_game_data": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    }
+  },
+  "money_key": {
+    "global_va": "0x1e6e320",
+    "file_offset": "0x1e6e320",
+    "encoded_usage": "0xa0005825",
+    "usage_kind": 5,
+    "metadata_string_literal_index": 11282,
+    "byte_length": 5,
+    "literal": "money"
+  },
+  "fee_table": {
+    "name": "dns.lv_money",
+    "native_field_offset": "0x298",
+    "element_type": "Single[]",
+    "values": [
+      0.10000000149011612,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0,
+      1000000.0,
+      10000000.0,
+      10000000.0
+    ],
+    "field_rva_sha256": "e5985aa8e08bf8c9988ce25dc9e6521804c3089066157dbb35735c32478ff06d",
+    "index_field": "person._level_l @ 0xD8",
+    "fee_load": "0x00BCED38 LDR S0, [X9 + 0x20]"
+  },
+  "control_flow": {
+    "job_gate": {
+      "field": "person._job @ 0x90",
+      "branch": "0xbcec84",
+      "condition": "_job < 1 enters the money-fee path; _job >= 1 clears nomoney and skips the fee",
+      "target": "0xbceca4",
+      "nomoney_store": [
+        "person",
+        "0x69",
+        "false"
+      ]
+    },
+    "money_gate": {
+      "lookup_call": "0xb3c18c",
+      "lookup_key": "money",
+      "comparison": "money balance > float32(lv_money[_level_l]) pays and clears nomoney; balance <= fee sets nomoney=true without a debit",
+      "branch": "0xbced44",
+      "insufficient_target": "0xbcedd8",
+      "paid_nomoney_store": [
+        "person",
+        "0x69",
+        "false"
+      ],
+      "insufficient_nomoney_store": [
+        "person",
+        "0x69",
+        "true"
+      ],
+      "debit": "mydicfloat.set_Item('money', balance - float32(lv_money[_level_l]))",
+      "set_item_call": "0xb3c234"
+    },
+    "cday_call": {
+      "address": "0xbcede4",
+      "target": "0xb41070",
+      "after_nomoney_update": true
+    },
+    "money_global_targets_from_raw_binary": {
+      "0xbcecec": "0x1e6e320",
+      "0xbced8c": "0x1e6e320",
+      "0xbcedc0": "0x1e6e320"
+    },
+    "cpp2il_global_target_note": "The hash-pinned ISIL listing prints the money ADRP target as 0x12A0000, while raw ARM64 ADRP/ADD decoding targets 0x1E6E320; the binary target is corroborated as the metadata string literal 'money'."
+  },
+  "replica_scope": {
+    "implemented_when": "person.nativeJob is an integer, or person.job has a recovered action-code family whose sign is known, and person.realm indexes dns.lv_money",
+    "native_save_balance": "uses the imported root.floats money value; an absent dictionary key reads as zero",
+    "new_game_balance": "uses the local visible stones balance when no imported float dictionary exists",
+    "known_limit": "Mapped action roles provide only the recovered positive/nonpositive sign gate; an exact slot-specific numeric nativeJob is not inferred. Unrecognized action roles retain the estimated behavior."
+  }
+}

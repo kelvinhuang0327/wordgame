@@ -1,0 +1,76 @@
+{
+  "evidence_version": 1,
+  "status": "PASS_FOCUSED_NATIVE_ACTION_SCENE_UI",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": 4,
+    "architecture": "arm64"
+  },
+  "native_evidence": {
+    "static_scene_labels": "research/evidence/native-workunlock-scene-association-analysis.json",
+    "main_peak_level": "research/evidence/native-main-peak-upgrade-analysis.json",
+    "writer_selector_callback_static_analysis": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass197_0.txt",
+      "sha256": "0445b69ebefbf57fd5abfe0452f931310e6dbe1f697989063f0a840ea3679876",
+      "method": "System.Void <showcrect1>b__10()",
+      "observed_call": "root.showchoosewriter",
+      "scope": "A writer-selector callback exists in the showcrect1 generated closure.",
+      "limitation": "The static evidence does not identify the serialized child GameObject to which this callback is attached."
+    },
+    "live_passive_observation": {
+      "date": "2026-10-31",
+      "screen": "行動頁 > 主峰",
+      "visible_state": "10054年11月下旬",
+      "method": "Passive screenshot observation only; no game controls were activated.",
+      "visible_items": ["採藥人", "掘礦人", "屋舍 lv56", "護山大陣 lv16", "撰寫功法"],
+      "visible_values": {
+        "採藥人": "1530/1680, minus and plus controls",
+        "掘礦人": "1530/1680, minus and plus controls",
+        "屋舍": "upgrade button cost 10535871511 靈石",
+        "護山大陣": "5720800/7000000 defense, repair button",
+        "撰寫功法": "writer 百里狐 and a blue progress bar; no numeric progress was visible"
+      },
+      "limitations": [
+        "The screenshot was observed live in the original app but was not saved as a durable image artifact.",
+        "The observation was not a same-save or pixel-aligned comparison against the prototype.",
+        "Original game state was not changed or advanced."
+      ]
+    }
+  },
+  "prototype": {
+    "files": ["src/main.mjs", "src/styles.css"],
+    "route": "overview / 行動",
+    "component": "nativeActionScenePanel",
+    "visible_labels": ["採藥人", "掘礦人", "屋舍", "護山大陣", "撰寫功法"],
+    "value_sources": {
+      "採藥人": "getNativeWorkCountCapacity reads workforceCounts.herbs, native ints.w3, work3lv × 30, waimen, w2 and other workforce counts. Minus/plus controls use adjustWorkforceCount; native-count data is required to present a number.",
+      "掘礦人": "getNativeWorkCountCapacity reads workforceCounts.mining, native ints.w4, work4lv × 30, waimen, w2 and other workforce counts. Minus/plus controls use adjustWorkforceCount; native-count data is required to present a number.",
+      "屋舍": "getNativeMainPeakUpgrade reads native ints.work0lv and native/live floats.money; its upgrade button calls upgradeNativeMainPeak and is disabled when unavailable.",
+      "護山大陣": "Imported ints.def supplies current defense and native import maps it to the protdef level threshold; the maximum comes from protdef. The row stays unknown without a numeric native def key. Repair uses getGuardFormationRepairPreview and repairGuardFormation.",
+      "撰寫功法": "Local bookWriterId and per-disciple nativeBookWriteProgress render a progress element with the 360-xun threshold. Numeric fraction is available to assistive technology; original screenshot only showed the bar."
+    },
+    "unresolved_label_join": "Static block0 row 4 says 藏書閣閣主; the live original screen shows the action text 撰寫功法. Their exact association remains unconfirmed.",
+    "interaction": "Workforce buttons change the corresponding local count and native w3/w4 key through the existing controller. Housing and guard buttons use existing upgrade/repair controllers. The writing button opens the library route and focuses the existing writer selector, matching the selector-entry purpose suggested by the showcrect1 chooser callback; exact serialized-child callback binding remains unconfirmed."
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='overview reproduces the observed block0' test/ui.test.mjs",
+    "result": "PASS: 1 matching test, 0 failures; 106 nonmatching tests skipped.",
+    "coverage": [
+      "observed workforce ratios and minus/plus controls",
+      "house level/cost and native control state",
+      "guard level/defense and repair action",
+      "writer name and accessible progress",
+      "workforce increment synchronizes w3 while preserving unrelated w4",
+      "missing native ledgers show unknown instead of roster-derived figures",
+      "missing ints.def does not display a fabricated 0/0 guard state"
+    ],
+    "syntax": "node --check src/main.mjs and node --check test/ui.test.mjs passed; evidence JSON parses and replica-matrix.csv has 23 valid seven-column rows."
+  },
+  "remaining_gaps": [
+    "Original screenshot was not retained as a file, so pixel comparison is unavailable.",
+    "Original and prototype were not opened with the same save to verify live count, cost, defense, or writer values.",
+    "Static block0 label-to-facility association for row 4 remains unresolved.",
+    "Original page layout, progress percentage, and control outcomes remain unverified beyond the visible passive screenshot."
+  ]
+}

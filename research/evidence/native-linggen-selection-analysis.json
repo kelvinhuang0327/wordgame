@@ -1,0 +1,237 @@
+{
+  "evidence_version": 1,
+  "status": "PASS_HASH_PINNED_LEVELP_CLEAR_AND_LINGGEN_SELECTION",
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "method": {
+    "name": "root.creatperson(System.Int32 type, System.Int32 level)",
+    "range": [
+      "0x00B55A30",
+      "0x00B56330"
+    ],
+    "root_dump_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "field_declaration_sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+  },
+  "fields": {
+    "root.percent": {
+      "type": "Int32[]",
+      "offset": "0x128",
+      "weights": [
+        39,
+        20,
+        20,
+        7,
+        7,
+        3,
+        3,
+        1
+      ]
+    },
+    "root.levelp": {
+      "type": "List<Int32>",
+      "offset": "0x130",
+      "construction": "cleared and rebuilt for every root.creatperson call before candidate additions",
+      "clear": {
+        "semantics": "List<T>.Clear: increment version; set size to zero; call Array.Clear on occupied backing elements only when IsReferenceOrContainsReferences<T>() is true",
+        "inline_root_range": [
+          "0x00B55C44",
+          "0x00B55CA4"
+        ],
+        "generic_list_clear_entry": "0x00D02884",
+        "root_clear_helper_call": "0x00B55C68",
+        "root_array_clear_call": "0x00B55C94",
+        "root_array_clear_branch": "0x00B55C6C CBZ W0, 0xB55C9C",
+        "root_size_reset_both_branches": [
+          "0x00B55C74",
+          "0x00B55C9C"
+        ],
+        "root_clear_raw_instruction_words": {
+          "0x00B55C44": "0xF9409AB7",
+          "0x00B55C48": "0xB4002B57",
+          "0x00B55C50": "0xB9401EE9",
+          "0x00B55C54": "0x11000529",
+          "0x00B55C58": "0xB9001EE9",
+          "0x00B55C68": "0x97FBFE79",
+          "0x00B55C6C": "0x34000180",
+          "0x00B55C70": "0xB9401AE2",
+          "0x00B55C74": "0xB9001AFF",
+          "0x00B55C78": "0x7100045F",
+          "0x00B55C84": "0x5400012B",
+          "0x00B55C88": "0xF9400AE0",
+          "0x00B55C8C": "0x52800001",
+          "0x00B55C90": "0xD2800003",
+          "0x00B55C94": "0x9410BE14",
+          "0x00B55C9C": "0xB9001AFF",
+          "0x00B55CA8": "0xF9409AA0"
+        },
+        "list_clear_raw_instruction_words": {
+          "0x00D02894": "0xB9401C08",
+          "0x00D02898": "0x11000508",
+          "0x00D0289C": "0xB9001C08",
+          "0x00D028AC": "0x97F54B68",
+          "0x00D028B0": "0x34000160",
+          "0x00D028B4": "0xB9401A62",
+          "0x00D028B8": "0xB9001A7F",
+          "0x00D028BC": "0x7100045F",
+          "0x00D028C0": "0x5400010B",
+          "0x00D028C4": "0xF9400A60",
+          "0x00D028C8": "0x52800001",
+          "0x00D028CC": "0xD2800003",
+          "0x00D028D8": "0x140A0B03",
+          "0x00D028DC": "0xB9001A7F",
+          "0x00D028E8": "0xD65F03C0"
+        },
+        "list_dump_sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+        "list_field_declaration_sha256": "f5cc8ccb8c556bcf8f61739115fdb8d33ec83ee0c47c0ed94556e3c3730c80f5",
+        "helper_call_target": "0x00A5564C",
+        "array_clear_target": "0x00F854E4"
+      }
+    }
+  },
+  "level_order": {
+    "input": "level; valid input 0..7",
+    "algorithm": "after clearing levelp, append level; for distance 1..7 append level+distance if <=7, then level-distance if >=0",
+    "candidate_add_call_sites": [
+      "0x00B55CBC",
+      "0x00B55CE0",
+      "0x00B55D00",
+      "0x00B55D40",
+      "0x00B55DB4",
+      "0x00B55DD0",
+      "0x00B55DF4",
+      "0x00B55E1C",
+      "0x00B55E38",
+      "0x00B55E5C",
+      "0x00B55E7C",
+      "0x00B55EA0",
+      "0x00B55EC0",
+      "0x00B55EE4",
+      "0x00B55F04"
+    ],
+    "candidate_add_targets": {
+      "0x00B55CBC": "0x00B29F14",
+      "0x00B55CE0": "0x00B29F14",
+      "0x00B55D00": "0x00B29F14",
+      "0x00B55D40": "0x00B29F14",
+      "0x00B55DB4": "0x00B29F14",
+      "0x00B55DD0": "0x00B29F14",
+      "0x00B55DF4": "0x00B29F14",
+      "0x00B55E1C": "0x00B29F14",
+      "0x00B55E38": "0x00B29F14",
+      "0x00B55E5C": "0x00B29F14",
+      "0x00B55E7C": "0x00B29F14",
+      "0x00B55EA0": "0x00B29F14",
+      "0x00B55EC0": "0x00B29F14",
+      "0x00B55EE4": "0x00B29F14",
+      "0x00B55F04": "0x00B29F14"
+    },
+    "examples": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "3": [
+        3,
+        4,
+        2,
+        5,
+        1,
+        6,
+        0,
+        7
+      ],
+      "7": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "lookup": {
+      "call_site": "0x00B56054",
+      "target": "0x00D0192C",
+      "method": "List<T>.get_Item(System.Int32 index)"
+    }
+  },
+  "selection": {
+    "weights": [
+      39,
+      20,
+      20,
+      7,
+      7,
+      3,
+      3,
+      1
+    ],
+    "cumulative_thresholds": [
+      39,
+      59,
+      79,
+      86,
+      93,
+      96,
+      99,
+      100
+    ],
+    "random_value_call_va": "0x00B55F1C",
+    "multiply_by_100_va": [
+      "0x00B55F3C",
+      "0x00B55F40"
+    ],
+    "comparison": "roll < cumulative prefix sum; equality falls through to the next bucket",
+    "default_scalar": 6,
+    "roll_100_behavior": "no bucket matches; initialized scalar 6 remains"
+  },
+  "prototype": {
+    "source": "src/game.mjs: generateNativeLinggenId(level, rng)",
+    "behavior": "reconstructs a fresh levelOrder per call, matching root.levelp.Clear() followed by candidate additions",
+    "unity_global_rng_parity": "not reproduced",
+    "seeded_people_scalar_ids": "unverified"
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "root.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+      },
+      "List`1.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/List`1.txt",
+        "sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+      },
+      "List`1.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/mscorlib/System/Collections/Generic/List`1.cs",
+        "sha256": "f5cc8ccb8c556bcf8f61739115fdb8d33ec83ee0c47c0ed94556e3c3730c80f5"
+      },
+      "game.mjs": {
+        "path": "src/game.mjs",
+        "sha256": "6424787d08f38c4075269f63d2c923d2094bd6f08ffb6e692ae828041222f0db"
+      }
+    },
+    "disassembly_excerpt": "research/evidence/native-linggen-selection-disassembly.txt",
+    "analyzer": "scripts/analyze_native_linggen_selection.py"
+  }
+}

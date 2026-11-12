@@ -1,0 +1,653 @@
+{
+  "subject": "Native root.creatbook content generation",
+  "status": "PASS_HASH_PINNED_STATIC_RECOVERY_WITH_LIMITATIONS",
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "sources": [
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/book.txt",
+      "sha256": "d19777eadf1079933c86a428212d896a6ec32d8c9ca29b30f14a09d05f9bb604"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/myobj.txt",
+      "sha256": "3bc8ab267fb66e9b7269e8ad0318384ce587d1b0974652502efbb55644b3d072"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/cond.txt",
+      "sha256": "94d58250adf1510dbf28ee381f44bdd6323d6060e6348cba9f8606849fa6e260"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+      "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2.txt",
+      "sha256": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    {
+      "path": "research/evidence/native-legacy-creation-analysis.json",
+      "sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b"
+    },
+    {
+      "path": "research/evidence/native-person-ccond-analysis.json",
+      "sha256": "fa2398098fc32482709fe630fc056046a5b1d1edfae3567870c417f559378b12"
+    },
+    {
+      "path": "research/evidence/il2cpp-game-types.json",
+      "sha256": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb"
+    }
+  ],
+  "native_record_shape": {
+    "book_fields": [
+      "author",
+      "_name"
+    ],
+    "myobj_fields": [
+      "id",
+      "cond",
+      "effect"
+    ],
+    "condition_fields": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "condition_lengths": {
+      "c0": 2,
+      "c1": 8,
+      "c2": 8,
+      "c3": 9,
+      "c4": 6
+    },
+    "condition_defaults": {
+      "c0": [
+        1,
+        1
+      ],
+      "c1": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "c2": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "c3": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "c4": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "effect_length": 11,
+    "author_store": {
+      "address": "0x00BB7D8C",
+      "instruction": "STR W20, [X19 + 0x28]"
+    },
+    "native_id_store": {
+      "address": "0x00BB807C",
+      "instruction": "STR W20, [X19 + 0x10]"
+    }
+  },
+  "condition_generation": {
+    "c1": {
+      "source": "author.lgs[0..7]",
+      "rule": "For each active lgs flag, the first active index receives one Random.value gate (> 0.5); after that first active index, every later active flag is required without another gate. If the first draw fails, that first index is skipped and the remaining active indices are required.",
+      "instruction_addresses": [
+        "0x00BB7E18",
+        "0x00BB7E2C",
+        "0x00BB7E30",
+        "0x00BB7E58"
+      ]
+    },
+    "c2": {
+      "source": "author._linggen",
+      "chance": 0.2,
+      "rule": "Random.value < 0.2 sets c2[author._linggen] = 2; otherwise c2 stays at its constructor default.",
+      "instruction_addresses": [
+        "0x00BB7E64",
+        "0x00BB7E78",
+        "0x00BB7E7C",
+        "0x00BB7EA4"
+      ]
+    },
+    "c3": {
+      "source": "author._level_l",
+      "rule": "Always sets c3[max(author._level_l, 1) - 1] = 2.",
+      "instruction_addresses": [
+        "0x00BB7EA8",
+        "0x00BB7EB0",
+        "0x00BB7ED0",
+        "0x00BB7EE8"
+      ]
+    },
+    "c0_c4": "No write to either field appears in the pinned root.creatbook body; they retain the exact constructor defaults."
+  },
+  "effect_generation": {
+    "effect_base": [
+      3.0,
+      0.0,
+      3.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      0.0,
+      0.0,
+      3.0
+    ],
+    "effect_base_raw_u32": [
+      1077936128,
+      0,
+      1077936128,
+      1084227584,
+      1077936128,
+      1077936128,
+      1077936128,
+      1077936128,
+      0,
+      0,
+      1077936128
+    ],
+    "effect_base_field": "dns.bookeffectbase @ +0x360",
+    "effect_multiplier": 2.0,
+    "effect_multiplier_source": {
+      "native_field": "dns.bookeffectbasem",
+      "declared_type": "Single",
+      "field_offset": "0x368",
+      "static_initializer_va": "0xb32d88",
+      "static_initializer_raw_instruction": "0x52a80009",
+      "static_store_va": "0xb32d8c",
+      "runtime_load_va": "0x00BB7FD4",
+      "runtime_load_instruction": "LDR S9, [X9 + 0x368]"
+    },
+    "selection": "Float Random.Range(0, 10.99), converted toward zero to an index; zero-valued base entries are rerolled until a nonzero slot is selected.",
+    "quantization": "The single selected effect slot is multiplied by the base, multiplier, author-level factor and (Random.value + 0.5); result × 100 is converted toward zero and divided by 100.",
+    "scale_factor": "author._level_l at +0xD8; hash-pinned ARM64 load, IL2CPP field declaration and getter establish the field identity and its conversion/use in the effect formula.",
+    "level_scale_trace": {
+      "source_method": "root.creatbook(System.Int32 p0n)",
+      "person_reference": {
+        "parameter_store": {
+          "address": "0x00BB7D74",
+          "instruction": "STR W20, [X31 + 0x10]"
+        },
+        "dictionary_get_item": {
+          "call_address": "0x00BB7D80",
+          "call_instruction": "BL 0xCC027C",
+          "method_signature": "TValue get_Item(TKey key)",
+          "method_entry": "0x00CC027C",
+          "dictionary_dump": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2.txt",
+          "dictionary_dump_sha256": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb"
+        },
+        "person_pointer_load": {
+          "address": "0x00BB7D88",
+          "instruction": "LDR X21, [X31 + 0x20]"
+        },
+        "interpretation": "The method stores p0n as the key, calls the hash-pinned Dictionary.get_Item(TKey key) body at 0xCC027C, passes the adjacent +0x20 generic-result slot, then loads the returned TValue pointer into X21. Subsequent +0x80 and +0xD8 reads match the pinned person layout."
+      },
+      "field_identity": {
+        "linggen": {
+          "address": "0x00BB7E8C",
+          "instruction": "LDRSW X10, [X21 + 0x80]",
+          "declared_field": "person._linggen",
+          "field_offset": "0x80"
+        },
+        "level": {
+          "address": "0x00BB7EA8",
+          "instruction": "LDR W9, [X21 + 0xD8]!",
+          "declared_field": "person._level_l",
+          "field_offset": "0xD8"
+        },
+        "field_declaration_source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+        "field_declaration_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+      },
+      "getter_cross_check": {
+        "method": "person.get_level_l()",
+        "address": "0x00B40148",
+        "instruction": "LDR W0, [X0 + 0xD8]",
+        "source_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+      },
+      "formula_use": [
+        {
+          "address": "0x00BB7FD8",
+          "instruction": "LDR S10, [X21]",
+          "meaning": "read _level_l from the post-indexed +0xD8 address"
+        },
+        {
+          "address": "0x00BB7FE8",
+          "instruction": "SCVTF S2, S10",
+          "meaning": "convert the integer level to float"
+        },
+        {
+          "address": "0x00BB7FEC",
+          "instruction": "FMUL S1, S1, S2",
+          "meaning": "multiply the effect term by the level"
+        }
+      ],
+      "confidence": "hash-pinned-static-field-load",
+      "runtime_boundary": "This proves the static field read and formula use in the pinned binary. It does not establish Unity RNG parity or controlled original-app output parity."
+    },
+    "instruction_addresses": [
+      "0x00BB7F24",
+      "0x00BB7F3C",
+      "0x00BB7F80",
+      "0x00BB7FD4",
+      "0x00BB7FD8",
+      "0x00BB7FE4",
+      "0x00BB7FE8",
+      "0x00BB7FEC",
+      "0x00BB7FF4",
+      "0x00BB7FF8",
+      "0x00BB8004",
+      "0x00BB8008",
+      "0x00BB8010",
+      "0x00BB8048"
+    ],
+    "limitations": [
+      "The Unity RNG state and full call sequence are not reproduced. book.initname performs no random draw.",
+      "The local model follows the native unbounded reroll loop. A caller-supplied RNG that repeatedly selects zero-valued base slots can therefore fail to terminate, as the native loop would."
+    ]
+  },
+  "title_and_distribution": {
+    "title": "book.initname scans c1 in ascending index order and appends the localized lg{index} for every entry equal to 2. It then appends book{index} for the FIRST positive effect and returns, without continuing the effect scan. Missing/null lookup values concatenate as empty strings. There are no RNG calls in the reviewed body.",
+    "raw_literal_references": {
+      "book.initname": [
+        {
+          "name": "",
+          "reference_instructions": [
+            "0xb34b5c",
+            "0xb34b60"
+          ],
+          "storage_address": "0x1e582b0",
+          "encoded_usage": "0xa0000001",
+          "literal_index": 0,
+          "value": ""
+        },
+        {
+          "name": "lg",
+          "reference_instructions": [
+            "0xb34b74",
+            "0xb34b78"
+          ],
+          "storage_address": "0x1e6da90",
+          "encoded_usage": "0xa0005601",
+          "literal_index": 11008,
+          "value": "lg"
+        },
+        {
+          "name": "",
+          "reference_instructions": [
+            "0xb34b80",
+            "0xb34b84"
+          ],
+          "storage_address": "0x1e582b0",
+          "encoded_usage": "0xa0000001",
+          "literal_index": 0,
+          "value": ""
+        },
+        {
+          "name": "book",
+          "reference_instructions": [
+            "0xb34b8c",
+            "0xb34b90"
+          ],
+          "storage_address": "0x1e69330",
+          "encoded_usage": "0xa0004429",
+          "literal_index": 8724,
+          "value": "book"
+        },
+        {
+          "name": "lg",
+          "reference_instructions": [
+            "0xb34bc8",
+            "0xb34bcc"
+          ],
+          "storage_address": "0x1e6da90",
+          "encoded_usage": "0xa0005601",
+          "literal_index": 11008,
+          "value": "lg"
+        },
+        {
+          "name": "book",
+          "reference_instructions": [
+            "0xb34cec",
+            "0xb34cf0"
+          ],
+          "storage_address": "0x1e69330",
+          "encoded_usage": "0xa0004429",
+          "literal_index": 8724,
+          "value": "book"
+        }
+      ],
+      "root.rebookname": [
+        {
+          "name": "bookn0",
+          "reference_instructions": [
+            "0xbacec4",
+            "0xbacec8"
+          ],
+          "storage_address": "0x1e69340",
+          "encoded_usage": "0xa000442d",
+          "literal_index": 8726,
+          "value": "bookn0"
+        },
+        {
+          "name": "bookn0",
+          "reference_instructions": [
+            "0xbacf24",
+            "0xbacf28"
+          ],
+          "storage_address": "0x1e69340",
+          "encoded_usage": "0xa000442d",
+          "literal_index": 8726,
+          "value": "bookn0"
+        }
+      ],
+      "root.renum": [
+        {
+          "name": "",
+          "reference_instructions": [
+            "0xbacb20",
+            "0xbacb24"
+          ],
+          "storage_address": "0x1e582b0",
+          "encoded_usage": "0xa0000001",
+          "literal_index": 0,
+          "value": ""
+        },
+        {
+          "name": "n",
+          "reference_instructions": [
+            "0xbacb38",
+            "0xbacb3c"
+          ],
+          "storage_address": "0x1e6e438",
+          "encoded_usage": "0xa000586b",
+          "literal_index": 11317,
+          "value": "n"
+        },
+        {
+          "name": "n1000",
+          "reference_instructions": [
+            "0xbacb44",
+            "0xbacb48"
+          ],
+          "storage_address": "0x1e6e470",
+          "encoded_usage": "0xa0005879",
+          "literal_index": 11324,
+          "value": "n1000"
+        },
+        {
+          "name": "n10",
+          "reference_instructions": [
+            "0xbacb50",
+            "0xbacb54"
+          ],
+          "storage_address": "0x1e6e460",
+          "encoded_usage": "0xa0005875",
+          "literal_index": 11322,
+          "value": "n10"
+        },
+        {
+          "name": "n100",
+          "reference_instructions": [
+            "0xbacb5c",
+            "0xbacb60"
+          ],
+          "storage_address": "0x1e6e468",
+          "encoded_usage": "0xa0005877",
+          "literal_index": 11323,
+          "value": "n100"
+        },
+        {
+          "name": "",
+          "reference_instructions": [
+            "0xbacb68",
+            "0xbacb6c"
+          ],
+          "storage_address": "0x1e582b0",
+          "encoded_usage": "0xa0000001",
+          "literal_index": 0,
+          "value": ""
+        },
+        {
+          "name": "n",
+          "reference_instructions": [
+            "0xbacb90",
+            "0xbacb94"
+          ],
+          "storage_address": "0x1e6e438",
+          "encoded_usage": "0xa000586b",
+          "literal_index": 11317,
+          "value": "n"
+        },
+        {
+          "name": "n1000",
+          "reference_instructions": [
+            "0xbacc2c",
+            "0xbacc30"
+          ],
+          "storage_address": "0x1e6e470",
+          "encoded_usage": "0xa0005879",
+          "literal_index": 11324,
+          "value": "n1000"
+        },
+        {
+          "name": "n100",
+          "reference_instructions": [
+            "0xbaccec",
+            "0xbaccf0"
+          ],
+          "storage_address": "0x1e6e468",
+          "encoded_usage": "0xa0005877",
+          "literal_index": 11323,
+          "value": "n100"
+        },
+        {
+          "name": "n10",
+          "reference_instructions": [
+            "0xbacdac",
+            "0xbacdb0"
+          ],
+          "storage_address": "0x1e6e460",
+          "encoded_usage": "0xa0005875",
+          "literal_index": 11322,
+          "value": "n10"
+        }
+      ]
+    },
+    "title_random_draws": 0,
+    "first_positive_effect_return": [
+      "0x00B34CA8",
+      "0x00B34D24",
+      "0x00B34D28",
+      "0x00B34D2C",
+      "0x00B34D44"
+    ],
+    "localized_book_related_terms": {
+      "source": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "values_by_key": {
+        "lg0": "金",
+        "lg1": "水",
+        "lg2": "木",
+        "lg3": "火",
+        "lg4": "土",
+        "lg5": "冰",
+        "lg6": "風",
+        "lg7": "雷",
+        "n1": "壹",
+        "n2": "貳",
+        "n3": "參",
+        "n4": "肆",
+        "n5": "伍",
+        "n6": "陸",
+        "n7": "柒",
+        "n8": "捌",
+        "n9": "玖",
+        "n10": "拾",
+        "n100": "佰",
+        "n1000": "仟",
+        "bookn0": "卷",
+        "bookn1": "異卷",
+        "book0": "訣",
+        "book1": "心法",
+        "book2": "功",
+        "book3": "術",
+        "book4": "聚木陣",
+        "book5": "聚金陣",
+        "book6": "丹鼎篇",
+        "book7": "法器篇",
+        "book10": "神行篇"
+      },
+      "scope": "Raw ARM64 StringLiteral handles confirm lg/book lookup prefixes in book.initname, bookn0 in root.rebookname, and n/n10/n100/n1000 in root.renum. bookn1 belongs to the separate rebookname0 path, not the recovered creatbook suffix path."
+    },
+    "deduplication": "root.creatbook starts at volume 1, obtains the base name through book.get_name, and calls rebookname(base, volume). It scans pre-existing indexed books (dictionary count minus the just-inserted book); equality restarts the scan with the next volume. The first free candidate is stored and serialized. root.rebookname concatenates base + bookn0 (卷) + root.renum(volume).",
+    "volume_number_rule": "root.renum visits thousands, hundreds, tens and units in that order, appending n{quotient} and the place key only for a nonzero place. No zero is inserted and the leading 壹 is retained in 壹拾. Lookups use the resource table directly, including an empty lookup for missing keys; this is not a general Chinese numeral formatter.",
+    "save_corroboration": "node scripts/verify_native_book_names.mjs compares computed names against the installed save and emits aggregate-only native-book-name-save-validation.json. It does not execute the original app or establish RNG parity.",
+    "recipient_update": "root.creatbook loops roster IDs, calls root.checklive and then person.addabookeff(book). root.checklive rejects the -1 sentinel, missing IDs, pets, non-live, leaving, onevent, and guests; fly first sets live=false. No job or age filter appears in this gate, so work-assigned people remain eligible for book distribution. person.addabookeff applies the ccond gate and updates _effect0.",
+    "recipient_eligibility": {
+      "gate": "root.checklive",
+      "checks": [
+        "id != -1 and resolves in roster dictionary",
+        "not fly (fly mutates live=false)",
+        "not ispet",
+        "live",
+        "not leave",
+        "not onevent",
+        "not guest"
+      ],
+      "no_filters_found": [
+        "job",
+        "age"
+      ],
+      "instruction_addresses": [
+        "0x00B727FC",
+        "0x00B7288C",
+        "0x00B728A4",
+        "0x00B728A8",
+        "0x00B728B0",
+        "0x00B728BC",
+        "0x00B728C4",
+        "0x00B728CC",
+        "0x00BB81CC",
+        "0x00BB825C"
+      ],
+      "fly_side_effect": "person.set_live(false) before remaining eligibility checks"
+    },
+    "dns_book_table": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        9
+      ],
+      "native_field": "dns.book @ +0x268",
+      "meaning": "Per-author book-count limit indexed by person._level_l. showchoosewriter requires count below the limit; ccrect1 appends the generated ID and stops the author at count >= limit. The pinned consumer instructions are recorded in native-book-writing-analysis.json."
+    }
+  },
+  "prototype": {
+    "condition_model": "Implements the hash-pinned c1/c2/c3 writes and constructor defaults only when author nativeLinggenFlags, linggenId and nativeLevelL are all present and valid.",
+    "effect_model": "Implements one selected nonzero effect slot and float32 quantization using dns.bookeffectbasem and author._level_l; the author-level field load and multiplication are hash-pinned to ARM64 instructions and corroborated by the IL2CPP field declaration/getter. Unity RNG state and complete original-app output remain unverified.",
+    "recipient_model": "On completion, applies the modeled book through the known condition/c1 helper to root.checklive-equivalent roster members, without combat's job filter. A fly=true member is marked alive=false and excluded; missing person inputs remain unknown.",
+    "random_model": "Uses the caller-supplied random stream and modeled call count, but does not reproduce Unity global RNG state or claim parity.",
+    "title_model": "Implements the recovered lg/book assembly, first-positive effect return, native numeral lookup, and first-free 卷 suffix without any RNG draw. Earlier partial records remain readable with titleKnown=false; newly generated records retain the exact baseName with titleKnown=true. Incomplete author inputs retain an unknown placeholder.",
+    "implementation_sources": [
+      {
+        "path": "src/game.mjs",
+        "sha256": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda"
+      },
+      {
+        "path": "src/main.mjs",
+        "sha256": "c5c0b640c6292f9bd5880b3a554a217ba10dd908b765a827802291f561acd671"
+      },
+      {
+        "path": "test/game.test.mjs",
+        "sha256": "334a850fd34c7fed18739fee4ef634c12f738cda992e22dec064f036b9c8e505"
+      },
+      {
+        "path": "src/native-book-names.mjs",
+        "sha256": "d836e3491a9e78a69e96d9501244718bac0ff543e14af39762b041550b8a5bd7"
+      },
+      {
+        "path": "test/native-book-names.test.mjs",
+        "sha256": "8c90e5129acd21b494c07260e28e5e73cf382b7f131aefb72d7173b88751b0f5"
+      }
+    ]
+  },
+  "unknown": [
+    "UnityEngine.Random global-state parity and exact draw results.",
+    "Controlled original-app output to validate generated title, condition and effect together.",
+    "Controlled original-app validation of root.checklive eligibility and addabookeff outcomes."
+  ]
+}

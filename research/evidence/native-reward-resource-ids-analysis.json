@@ -1,0 +1,717 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "unity_version": "2022.3.62f3",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_version": 31,
+    "metadata_registration_va": "0x1d57c58"
+  },
+  "analysis_method": {
+    "basis": "hash-pinned ARM64 selector branches and IL2CPP StringLiteral handles, matching Traditional Chinese TextAsset keys, Cpp2IL root/dns method dumps, and extracted resource pair tables",
+    "runtime_comparison": false
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "cpp2il_root_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_dns_dump": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "traditional_chinese_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "recovered_static_game_data": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+  },
+  "cpp2il_assembly_dump_tree_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe",
+  "root_rereward": {
+    "address": "0xbb3400",
+    "type_parameter_register": "W19",
+    "selector": {
+      "type_1_branch_target": "0xbb34d0",
+      "nonzero_other_type_target": "0xbb3530",
+      "type_0_falls_through_to_money": true,
+      "type_1_uses_people": true,
+      "out_of_range_label": {
+        "global_va": "0x1e582b0",
+        "encoded_usage": "0xa0000001",
+        "metadata_literal_index": 0,
+        "literal": "",
+        "instruction_addresses": [
+          "0xbb3548",
+          "0xbb354c"
+        ]
+      },
+      "indexed_groups": {
+        "g": {
+          "resource_types": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "index_expression": "type - 2",
+          "label_key_pattern": "g{index}",
+          "formatter": "dns.relvcolors(type - 2) when tt != 1"
+        },
+        "r": {
+          "resource_types": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "index_expression": "type - 10",
+          "label_key_pattern": "r{index}",
+          "formatter": "dns.relvcolors(type - 10) when tt != 1"
+        }
+      },
+      "dispatch_type_partition_0_to_17": {
+        "direct": [
+          0,
+          1
+        ],
+        "g": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "r": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "out_of_range_examples": [
+        -1,
+        18,
+        19,
+        1000
+      ]
+    },
+    "resource_labels": {
+      "0": {
+        "key": "money",
+        "localized": "靈石",
+        "string_literal": {
+          "global_va": "0x1e6e320",
+          "encoded_usage": "0xa0005825",
+          "metadata_literal_index": 11282,
+          "literal": "money",
+          "instruction_addresses": [
+            "0xbb34c4",
+            "0xbb34c8"
+          ]
+        }
+      },
+      "1": {
+        "key": "people",
+        "localized": "庇護民眾",
+        "string_literal": {
+          "global_va": "0x1e6ef08",
+          "encoded_usage": "0xa0005b1f",
+          "metadata_literal_index": 11663,
+          "literal": "people",
+          "instruction_addresses": [
+            "0xbb34f8",
+            "0xbb34fc"
+          ]
+        }
+      },
+      "2": {
+        "key": "g0",
+        "localized": "月下草",
+        "group": "herb",
+        "index": 0,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "3": {
+        "key": "g1",
+        "localized": "赤紅靈果",
+        "group": "herb",
+        "index": 1,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "4": {
+        "key": "g2",
+        "localized": "凝露花",
+        "group": "herb",
+        "index": 2,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "5": {
+        "key": "g3",
+        "localized": "混元根",
+        "group": "herb",
+        "index": 3,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "6": {
+        "key": "g4",
+        "localized": "無根玄葉",
+        "group": "herb",
+        "index": 4,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "7": {
+        "key": "g5",
+        "localized": "狐哭竹",
+        "group": "herb",
+        "index": 5,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "8": {
+        "key": "g6",
+        "localized": "煙雲錦芝",
+        "group": "herb",
+        "index": 6,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "9": {
+        "key": "g7",
+        "localized": "七寶靈枝",
+        "group": "herb",
+        "index": 7,
+        "index_expression": "type - 2",
+        "prefix_string_literal": {
+          "global_va": "0x1e6c1b0",
+          "encoded_usage": "0xa0004fc9",
+          "metadata_literal_index": 10212,
+          "literal": "g",
+          "instruction_addresses": [
+            "0xbb35ac",
+            "0xbb35b0"
+          ]
+        }
+      },
+      "10": {
+        "key": "r0",
+        "localized": "青玉",
+        "group": "material",
+        "index": 0,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "11": {
+        "key": "r1",
+        "localized": "銅晶",
+        "group": "material",
+        "index": 1,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "12": {
+        "key": "r2",
+        "localized": "玄鐵",
+        "group": "material",
+        "index": 2,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "13": {
+        "key": "r3",
+        "localized": "黑金",
+        "group": "material",
+        "index": 3,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "14": {
+        "key": "r4",
+        "localized": "曜紅金木",
+        "group": "material",
+        "index": 4,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "15": {
+        "key": "r5",
+        "localized": "凝靈軟石",
+        "group": "material",
+        "index": 5,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "16": {
+        "key": "r6",
+        "localized": "亂紋蒼玉",
+        "group": "material",
+        "index": 6,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      },
+      "17": {
+        "key": "r7",
+        "localized": "九棱玄晶",
+        "group": "material",
+        "index": 7,
+        "index_expression": "type - 10",
+        "prefix_string_literal": {
+          "global_va": "0x1e6f280",
+          "encoded_usage": "0xa0005bfd",
+          "metadata_literal_index": 11774,
+          "literal": "r",
+          "instruction_addresses": [
+            "0xbb3620",
+            "0xbb3624"
+          ]
+        }
+      }
+    },
+    "raw_instruction_checks": {
+      "0xbb3490": "0x7100067f",
+      "0xbb3494": "0x540001e0",
+      "0xbb3498": "0x350004d3",
+      "0xbb34c4": "0xf00095c8",
+      "0xbb34c8": "0x910c8108",
+      "0xbb34f8": "0xf00095c8",
+      "0xbb34fc": "0x913c2108",
+      "0xbb3530": "0x51002a75",
+      "0xbb3534": "0x310022bf",
+      "0xbb3538": "0x54000182",
+      "0xbb353c": "0x51004a68",
+      "0xbb3540": "0x3100211f",
+      "0xbb3544": "0x540004e2",
+      "0xbb3548": "0xb0009528",
+      "0xbb354c": "0x910ac108",
+      "0xbb3594": "0x51000a68",
+      "0xbb35ac": "0xb00095c8",
+      "0xbb35b0": "0x9106c108",
+      "0xbb360c": "0xb90007f5",
+      "0xbb3620": "0x900095e8",
+      "0xbb3624": "0x910a0108",
+      "0xbb365c": "0x51000a75",
+      "0xbb3668": "0x97fde2d5",
+      "0xbb36bc": "0x97fde2c0"
+    },
+    "resource_pair_table_ids": {
+      "fightreward": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "work2reward": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "protcost": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "dancost": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "equipcost": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "repaircost": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "workunlock": [
+        8
+      ]
+    },
+    "indexed_group_evidence": {
+      "g_prefix": {
+        "global_va": "0x1e6c1b0",
+        "encoded_usage": "0xa0004fc9",
+        "metadata_literal_index": 10212,
+        "literal": "g",
+        "instruction_addresses": [
+          "0xbb35ac",
+          "0xbb35b0"
+        ]
+      },
+      "r_prefix": {
+        "global_va": "0x1e6f280",
+        "encoded_usage": "0xa0005bfd",
+        "metadata_literal_index": 11774,
+        "literal": "r",
+        "instruction_addresses": [
+          "0xbb3620",
+          "0xbb3624"
+        ]
+      },
+      "dns_relvcolors_address": "0xb2c1bc",
+      "dns_relvcolors_uses_indexed_color_array_at_offset": "0x150",
+      "managed_dump_method": "System.String relvcolors(System.Int32 num)"
+    },
+    "out_of_range_native_label": {
+      "global_va": "0x1e582b0",
+      "encoded_usage": "0xa0000001",
+      "metadata_literal_index": 0,
+      "literal": "",
+      "instruction_addresses": [
+        "0xbb3548",
+        "0xbb354c"
+      ]
+    },
+    "fight_target_preview_call": "<showfighttar>b__134_0 passes each reward pair's first Int32 through root.rereward",
+    "pinned_root_isil_direct_call_inventory": [
+      {
+        "method": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+        "isil_instruction_index": 1195
+      },
+      {
+        "method": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+        "isil_instruction_index": 1298
+      },
+      {
+        "method": "System.String recosts(System.Int32[] l0, System.Int32 type = 0)",
+        "isil_instruction_index": 66
+      },
+      {
+        "method": "System.Void showcrect1title()",
+        "isil_instruction_index": 459
+      },
+      {
+        "method": "System.Void showcrect1title()",
+        "isil_instruction_index": 512
+      },
+      {
+        "method": "System.Void <showfighttar>b__134_0()",
+        "isil_instruction_index": 162
+      }
+    ],
+    "pinned_assembly_isil_direct_call_inventory": [
+      {
+        "dump": "history.txt",
+        "method": "System.String[] re(System.Int32[] list)",
+        "isil_instruction_index": 2279
+      },
+      {
+        "dump": "history.txt",
+        "method": "System.String[] re(System.Int32[] list)",
+        "isil_instruction_index": 4128
+      },
+      {
+        "dump": "history.txt",
+        "method": "System.String[] re(System.Int32[] list)",
+        "isil_instruction_index": 5424
+      },
+      {
+        "dump": "history.txt",
+        "method": "System.String[] re(System.Int32[] list)",
+        "isil_instruction_index": 7053
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+        "isil_instruction_index": 1195
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+        "isil_instruction_index": 1298
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.String recosts(System.Int32[] l0, System.Int32 type = 0)",
+        "isil_instruction_index": 66
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.Void showcrect1title()",
+        "isil_instruction_index": 459
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.Void showcrect1title()",
+        "isil_instruction_index": 512
+      },
+      {
+        "dump": "root.txt",
+        "method": "System.Void <showfighttar>b__134_0()",
+        "isil_instruction_index": 162
+      },
+      {
+        "dump": "root_NestedType___c__DisplayClass179_0.txt",
+        "method": "System.Void <showequipbt>b__0()",
+        "isil_instruction_index": 105
+      }
+    ],
+    "assembly_dump_scope": {
+      "directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+      "text_dump_count": 161,
+      "tree_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe"
+    },
+    "fightreward_symbol_reference_count_in_assembly_isil": 0,
+    "callsite_boundary": "The complete hash-pinned Assembly-CSharp ISIL inventory has eleven direct root.rereward calls: four in history.re string assembly, one in the equipment button callback, and six in root work/cost/title/fight-preview display construction. The combat call is the fight-target preview renderer; this formatter inventory contains no reward-ledger write and does not establish that no separate non-formatter settlement path exists."
+  },
+  "native_cost_display_ledger_boundary": {
+    "display_path": {
+      "method": "root.recosts(System.Int32[], System.Int32)",
+      "resource_id_argument": "pair resource ID is forwarded as rereward's first argument",
+      "observed_caller": "root.showcrect1 passes display mode 1 to root.recosts",
+      "resource_id_0_label": "靈石",
+      "example_pair": {
+        "table": "dancost",
+        "target_index": 0,
+        "values": [
+          0,
+          3
+        ]
+      }
+    },
+    "w5_transaction_path": {
+      "method": "root.cwtime(5)",
+      "input_key_pattern": "dan{resourceId}",
+      "completion_output_key_pattern": "dan{selectedTarget}",
+      "dan0_localized": "還春丹",
+      "evidence_file": "research/evidence/native-work-resource-keys.json"
+    },
+    "interpretation": "Native cost display labels and W5 cwtime ledger keys are separate observed paths. Preserve the display label and transaction key independently; their intended shared-inventory meaning is unresolved."
+  },
+  "fightreward_type_1_amounts": [
+    {
+      "target_index": 0,
+      "amount": 10
+    },
+    {
+      "target_index": 1,
+      "amount": 30
+    },
+    {
+      "target_index": 2,
+      "amount": 90
+    },
+    {
+      "target_index": 3,
+      "amount": 200
+    },
+    {
+      "target_index": 4,
+      "amount": 300
+    },
+    {
+      "target_index": 5,
+      "amount": 400
+    },
+    {
+      "target_index": 6,
+      "amount": 500
+    },
+    {
+      "target_index": 7,
+      "amount": 1000
+    }
+  ],
+  "prototype_mapping": {
+    "resource_0": "local stones balance",
+    "resource_1": "local protectedPeople balance, and imported nativeFloats.people when present",
+    "v23_save_migration": "moves resources.nativeItems[1] into protectedPeople and updates an imported people float balance",
+    "outcome_boundary": "Reward credits occur only after the prototype's estimated win; native victory/damage/death settlement remains unresolved."
+  },
+  "ledger_scope_boundary": "The 0-17 names are root.rereward display labels. The complete managed direct-call inventory places uses in history/equipment/cost/title/fight-preview formatting; it does not prove ledger writes. root.recosts forwards cost pair IDs through this display path, but W5 root.cwtime uses dan{resourceId} transaction input keys and dan{targetId} as output; display names do not establish the semantics of those keys.",
+  "limitations": [
+    "The native selector maps display IDs 0-17 and returns an empty label outside that range; the prototype now matches this fallback. Native reward writes, shared ledger semantics, and the protected-population cap remain unresolved.",
+    "The cost UI maps pair IDs through root.rereward, while W5 cwtime constructs dan{resourceId} input keys and increments dan{targetId}; the intended mapping between the displayed label and this ledger namespace remains unresolved.",
+    "The native fight outcome, damage, death, party cap, and controlled original-app comparison remain unresolved."
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "summary": "Traditional Chinese localization confirms manager-gated farm/mining and crafting, efficiency contributors, per-xun crafting inputs, and retention of unfinished craft progress when switching targets. Focused cwtime analysis recovered dancost/equipcost divided by worktime[type][target], the slot speed/time key shape, progress reset, W5 dan output, and the W6 equipment-creation branch. A hash-pinned flashworknum analysis now establishes the missing link: retarspeed(type, slot) / 100 is stored under work{type}tar{slot}speed, the same key cwtime reads. The prototype applies imported W2–W6 per-slot progress and target settlement; W2 iterates work21lv and syncs the native target progress and reward ledgers, with missing speed keys remaining zero; W5 output increments the native dan ledger. Imported W6 completion now passes the native p0 maker, allocates a category-scoped native gear ID, refreshes the equipment panel, and records event 11; Unity RNG and generated category/effect parity remain estimated. Hash-pinned native role and callback evidence maps role-code key families, per-slot lv bounds, append behavior, and preserved holes. W3–W6 target labels derive from changeworktar prefixes and native table lengths. Native count defaults/caps, full menu visibility, wall-clock cadence, Unity RNG, displayed inventory conversion, and controlled original-app parity remain unresolved. The imported five-peak appointment now also follows the pinned root.showwork → root.showchoosejob(num, 0) route, writes work2boss–work6boss with the matching native job code, filters candidates at _job >= 1, and releases the former mapping on reassignment.",
+  "localization_evidence": {
+    "source": "research/private/samples/resources.assets-40-af.json",
+    "source_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "help_keys": [
+      "helpw3",
+      "helpw4",
+      "helpw50",
+      "helpw51",
+      "helpw52",
+      "helpw60",
+      "helpw61",
+      "helpw62"
+    ],
+    "verified_rules": [
+      "Herb planting and mining stop when their respective manager is absent.",
+      "Farm and mine efficiency combines peak-master, manager, and assistant contributions and affects per-xun yield.",
+      "Alchemy and forging require their workshop head; assigned outside disciples consume fixed materials each xun, and insufficient materials stop production.",
+      "Alchemy and forging preserve unfinished progress when the target changes; efficiency affects crafting speed and materials consumed per finished item.",
+      "Opening higher-tier farm/mining or workshop facilities enables higher-level internal disciples or higher-level recipes.",
+      "Alchemy recipe and forging tier targets are gated by controller realm thresholds read from the native worklock table; the localized role names are 掌門 and 樓主 respectively."
+    ],
+    "target_unlock_keys": {
+      "work5tart0": "需要掌門開發配方",
+      "work5tart1": "以上才能煉製",
+      "work6tart0": "需要樓主是",
+      "work6tart1": "以上才能煉製"
+    }
+  },
+  "method_evidence": {
+    "source": {
+      "ctoday_and_cw3_cw4": "research/evidence/native-work-resource-flows-pinned-disassembly.txt and research/evidence/native-secret-realm-workflow-disassembly.txt",
+      "cw5_cw6_cwtime": "research/evidence/native-work-system-ghidra-disassembly.txt",
+      "field_layout": "research/evidence/native-work-field-layout.txt",
+      "work_rate_initializer": "research/evidence/native-secret-realm-workflow-disassembly.txt",
+      "person_cday_work_efficiencies": "research/evidence/native-person-effect-vectors-analysis.json and research/evidence/native-person-effect-vectors-disassembly.txt",
+      "retarspeed": "research/evidence/native-work-retarspeed-rea-evidence.json (REA Evidence ev_2b28319787809316de235636f2b4e8315743d023a2db7f4a5ef96d60b3412d65)"
+    },
+    "consumer": "Pinned current-binary ARM64 and Cpp2IL root evidence establish ctoday calls cw2speed, cw3speed, cw4speed, cw5speed and cw6speed once each in order during the xun update.",
+    "methods": [
+      {
+        "name": "root.cw2speed",
+        "address": "0x00BD2B30",
+        "observed": "Pinned ARM64 instructions load work2_money at dns offset 0x2A4 and work2_people at 0x2A8, multiply each by the native w2 integer lookup in Single precision, then update moneyspeed/money and peoplespeed/people as Double ledgers. The money branch runs only when w2 >= 1; the people branch writes its keys on every cw2speed call. The same-target Cpp2IL field layout and decoded string globals identify the rate and ledger keys.",
+        "coverage_limit": "The prototype applies these fixed per-xun flows for imported int/float maps. The exact native w2 person/role assignment and control UI, wall-clock polling phase, missing-float-to-visible-inventory behavior, and live runtime parity remain unresolved."
+      },
+      {
+        "name": "root.cw3speed",
+        "address": "0x00BD31D4",
+        "observed": "Pinned raw ARM64 instructions load the work3_grass static float at dns offset 0x2AC, multiply by the assigned count, add the result to both grass0 and grass0speed ledger entries, then call cwtime with work type 3. The named field and offset mapping comes from a fresh Cpp2IL field-layout pass against the same binary and metadata.",
+        "coverage_limit": "The pinned dns..cctor sets work3_grass to 0.02, and root call context establishes one cw3speed invocation per mainloop0 xun. Mapping w3 to local roster slots, efficiency aggregation, live runtime parity, and displayed-resource conversion remain unresolved."
+      },
+      {
+        "name": "root.cw4speed",
+        "address": "0x00BD3554",
+        "observed": "Pinned raw ARM64 instructions load the work4_rock static float at dns offset 0x2B0, multiply by the assigned count, add the result to both rock0 and rock0speed ledger entries, then call cwtime with work type 4. The named field and offset mapping comes from a fresh Cpp2IL field-layout pass against the same binary and metadata.",
+        "coverage_limit": "The pinned dns..cctor sets work4_rock to 0.02, and root call context establishes one cw4speed invocation per mainloop0 xun. Mapping w4 to local roster slots, efficiency aggregation, live runtime parity, and displayed-resource conversion remain unresolved."
+      },
+      {
+        "name": "root.cw5speed",
+        "address": "0x00BD38D4",
+        "observed": "Ghidra pseudocode loads static float offsets 0x2B8 and 0x2B4, which the pinned Cpp2IL dns field layout maps to dns.work5_grass and dns.work5_drug. It caps affordable w5 by the grass0 balance, subtracts float32(work5_grass × affordable count) from grass0 and float32(work5_grass × configured count) from grass0speed, credits float32(work5_drug × affordable count) to dan0, then calls root.cwtime(root, 5).",
+        "coverage_limit": "The pinned constants and affordability/input ledger math are recovered. The prototype applies the fixed flow once per xun, then its imported W5 cwtime path reads each slot speed, debits dancost/worktime inputs, advances/reset progress, and increments dan{target} at completion. Count-to-person mapping, visible inventory conversion, wall-clock cadence, and controlled runtime parity remain unresolved."
+      },
+      {
+        "name": "root.cw6speed",
+        "address": "0x00BD3DFC",
+        "observed": "Ghidra pseudocode loads static float offsets 0x2C0 and 0x2BC, which the pinned Cpp2IL dns field layout maps to dns.work6_rock and dns.work6_money. It caps affordable w6 by rock0, subtracts float32(work6_rock × affordable count) from rock0 and float32(work6_rock × configured count) from rock0speed, credits float32(work6_money × affordable count) to money and moneyspeed, then calls root.cwtime(root, 6).",
+        "coverage_limit": "The pinned constants and affordability/input ledger math are recovered. The prototype applies the fixed flow once per xun, then its imported W6 cwtime path reads each slot speed, debits equipcost/worktime inputs, and advances/reset progress. The imported W6 p0 maker/native-ID/equipment-refresh/event-11 branch is now modeled; Unity RNG/output parity remains estimated; count-to-person mapping, visible conversion, wall-clock cadence, and controlled runtime parity remain unresolved."
+      },
+      {
+        "name": "root.cwtime",
+        "address": "0x00BDAE18",
+        "observed": "Focused Ghidra pseudocode selects dns.dancost for work type 5 and dns.equipcost for type 6, divides each cost amount by dns.worktime[type][target] in single-precision arithmetic, applies the per-work-unit amount in the xun settlement path, reads work{type}tar{slot}speed and accumulates into work{type}tar{slot}time{selectedTarget} once per xun, compares against worktime[type][selectedTarget], resets the progress value to zero at completion, increments dan{selectedTarget} for alchemy, and enters the equipment-creation branch for forging.",
+        "coverage_limit": "Pinned evidence recovers the slot speed/time keys, worktime thresholds, per-xun recipe debits, progress reset, W5 dan increment, and W6 equipment-creation branch. flashworknum-to-cwtime speed-key linkage is verified in research/evidence/native-work-speed-generation.json. The prototype applies imported W5/W6 per-slot progress, W5 output, and the W6 p0 maker/native-ID/equipment-refresh/event-11 path; wall-clock cadence, Unity RNG/output parity, and controlled runtime parity remain incomplete."
+      },
+      {
+        "name": "root.worklock",
+        "address": "0x00BAF4EC",
+        "observed": "Indexes dns.worklock by the requested work type and target, reads a person-like controller realm field at object offset 0xD8 (matching person._level_l), and compares it with the target threshold. This controls whether the requested production target is accepted.",
+        "coverage_limit": "The static method and localization establish a level gate and table values, but the original role-to-controller field transition and facility-level unlock flow are not completely reconstructed."
+      }
+    ],
+    "tool_limit": "Fresh Cpp2IL output from the pinned target reproduces field offsets, but its ISIL ADRP target at 0x00BD31F8 disagrees with the exact raw instruction word; use the pinned LLVM ARM64 disassembly for method control flow and resource-ledger behavior.",
+    "work_rate_initializer_evidence": "dns..cctor at 0x00B30EC0 loads .02 and a four-float constant vector, then stores the eight fields with STP Q0,Q1 at 0x00B30EE4.",
+    "individual_work_values": {
+      "method": "person.cday",
+      "field": "person._work @ +0x120",
+      "indices": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "effect_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "evidence": "research/evidence/native-person-effect-vectors-analysis.json",
+      "prototype": "calculateNativeWorkEfficiency computes and displays per-disciple rates; values are flagged estimated when source vectors are absent.",
+      "scope_limit": "This recovers the individual percentage inputs. It does not establish the exact peak-master/manager/assistant aggregation, tick rate, or visible resource conversion."
+    },
+    "retarspeed_presentation_path": {
+      "method": "root.retarspeed(System.Int32 num, System.Int32 tar)",
+      "entry": "0x00BAFACC",
+      "native_target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "focused_slice": {
+        "path": ".research-cache/rea-focus/root-retarspeed.bin",
+        "start_address": "0x00BAFACC",
+        "byte_length": 2736,
+        "sha256": "fedafe3b3b0308dba1f337e6a75ba01ea17b5796b228a6c0c90b5969e534fe3a"
+      },
+      "rea_pseudocode_evidence": {
+        "evidence_id": "ev_2b28319787809316de235636f2b4e8315743d023a2db7f4a5ef96d60b3412d65",
+        "bundle": "research/evidence/native-work-retarspeed-rea-evidence.json",
+        "provider": "Ghidra 12.1.4",
+        "authority": "shipped-artifact",
+        "confidence": "observed"
+      },
+      "observed_callers": [
+        {
+          "method": "root.flashworknum(System.Int32 num)",
+          "observed_call_sites": 1
+        },
+        {
+          "method": "root.showworktar(System.Int32 num, System.Int32 tar)",
+          "observed_call_sites": 2
+        },
+        {
+          "method": "root.changeworktar(System.Int32 num, System.Int32 tar)",
+          "observed_call_sites": 3
+        }
+      ],
+      "observed_aggregation": [
+        "The first root.ints lookup uses the raw- and metadata-verified key work{num}boss; absence falls back to 100, while the resolved base person supplies person._work[num].",
+        "The complete body builds the target-scoped work{num}tar{target}boss, work{num}tar{target}lv, and work{num}tar{target}p{index} keys. It initializes a zero-based member index, compares it with lv, and visits p{index} only while index < lv. If the referenced member cannot be resolved, the path writes -1 to that p slot and advances to the next index; this method does not compact later slots.",
+        "The root.retarspeed method adds signed-int-truncated person._work[num] minus 100 for each resolved member on the observed path. The focused decoder verifies the 5-/6-element String.Concat input arrays and all 9 concat call sites; these are string-building array lengths, not work-role indices.",
+        "The slot score is not presentation-only: root.flashworknum calls retarspeed(num, slot), divides by 100, and stores work{num}tar{slot}speed; root.cwtime reads the normalized same key work{type}tar{slot}speed. See research/evidence/native-work-speed-generation.json. Original runtime cadence and downstream W6 creation side effects remain separate questions."
+      ],
+      "interpretation": "Static code links the retarspeed result to cwtime through the per-type, per-roster-slot float key. This confirms the settlement input relationship while leaving original runtime cadence, Unity timing, and output parity open.",
+      "scope_limit": "Ghidra pseudocode still reports a fragment-tail decode issue and unresolved absolute globals in the headerless slice. The separate SHA-pinned flashworknum/cwtime ISIL and raw ARM64 analysis establishes the shared speed-key flow. Visible menu ordering, indirect role-helper behavior outside covered callbacks, and runtime parity remain open.",
+      "literal_key_evidence": {
+        "source": "research/evidence/native-work-retarspeed-literals.json",
+        "script": "scripts/decode_native_retarspeed_literals.py",
+        "static_string_literals": {
+          "work": "work",
+          "boss": "boss",
+          "tar": "tar",
+          "lv": "lv",
+          "p": "p"
+        },
+        "first_map_key_pattern": "work{num}boss",
+        "first_map_key_meaning": "The native dictionary lookup key is observed; the user-facing meaning of its boss group remains only partially inferred.",
+        "key_patterns": [
+          "work{num}boss",
+          "work{num}tar{target}boss",
+          "work{num}tar{target}lv",
+          "work{num}tar{target}p{index}"
+        ],
+        "raw_literal_reference_count": 11,
+        "concat_call_site_count": 9,
+        "evidence_note": "The lv key value is compared with a zero-based contributor index; the indexed p key participates in person resolution. These literal names do not establish user-facing job labels."
+      },
+      "analysis_correction": {
+        "finding": "The constants 5 and 6 in the focused pseudocode are lengths passed while constructing string arrays for String.Concat. They are not established as role-array indices.",
+        "evidence": "scripts/decode_native_retarspeed_literals.py verifies all observed string-array allocation lengths and String.Concat call sites against raw ARM64 and SHA-pinned Cpp2IL ISIL."
+      },
+      "slot_iteration": {
+        "evidence": "research/evidence/native-work-role-paths.json#retarspeed_slot_iteration",
+        "decoder": "scripts/decode_native_work_role_paths.py",
+        "verified": [
+          "zero-based p index is initialized at 0 and bounded by lv",
+          "unresolved p slots receive -1 and iteration advances",
+          "retarspeed itself does not compact later p indices"
+        ],
+        "unresolved": [
+          "indirect helper paths outside the pinned add/clear callbacks",
+          "whether the presentation preview feeds seasonal settlement"
+        ],
+        "member_slot_lifecycle_evidence": "research/evidence/native-work-role-paths.json#member_slot_lifecycle"
+      }
+    },
+    "retarspeed_callsite_scan": {
+      "source": "research/evidence/native-work-retarspeed-callers.json",
+      "script": "scripts/decode_native_retarspeed_xrefs.py",
+      "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "direct_call_sites": 6,
+      "covered_work_update_bodies_without_direct_calls": [
+        "root.cw3speed",
+        "root.cw4speed",
+        "root.cw5speed",
+        "root.cwtime"
+      ],
+      "caller_identity_reconciliation": "The hash-pinned Cpp2IL ISIL method sections map all six addresses: flashworknum=1, showworktar=2, changeworktar=3. The decoder cross-checks each address against the complete Mach-O direct-BL scan.",
+      "limit": "The scan covers AArch64 BL immediates and hash-pinned Cpp2IL ISIL caller identities. The separate flashworknum body analysis verifies the shared work{type}tar{slot}speed key read by cwtime; indirect BLR calls and original runtime timing remain outside this direct-call scan.",
+      "managed_callers": {
+        "root.flashworknum": {
+          "direct_call_sites": 1,
+          "entry_address": "0xb9fd10"
+        },
+        "root.showworktar": {
+          "direct_call_sites": 2,
+          "entry_address": "0xbad054"
+        },
+        "root.changeworktar": {
+          "direct_call_sites": 3,
+          "entry_address": "0xbb057c"
+        }
+      }
+    },
+    "root_setjob_role_paths": {
+      "method": "root.setjob(System.Int32 num, System.Int32 p0n)",
+      "decoder": "scripts/decode_native_work_role_paths.py",
+      "evidence": "research/evidence/native-work-role-paths.json",
+      "observed": "Hash-pinned ARM64, metadata literals, and Cpp2IL ISIL establish the 2–9, 10–99, and 100–999 dispatches, decimal workType/target/member digits, key component order, concat overloads, and dictionary writes.",
+      "coverage_limit": "W3-W6 label-to-table-index correspondence derives from category-specific changeworktar branches, localization keys, and table lengths. Original menu ordering/visibility, indirect roster mutations outside covered append/clear callbacks, and runtime parity remain unresolved."
+    }
+  },
+  "prototype_status": {
+    "herbs_and_mining": "The prototype stores root.ints w3/w4 as independent counts from person.nativeJob manager/assistant assignments. Native cw3speed/cw4speed add float32(0.02 × w3/w4) once per mainloop0 xun to grass0/grass0speed and rock0/rock0speed. When an imported save has a known floats map, the local seasonal loop applies these exact ledger deltas and mirrors grass0/rock0 into its resource balance. Fresh-game balances retain the explicitly estimated manager-gated yields of +4 herbs and +3 ore per count per xun. Native defaults/caps, person-to-count mapping, live runtime parity, and visible integer display conversion remain unknown. The v20 model persists per-target member lv bounds, appends new member assignments at lv, and preserves holes on covered role changes; indirect roster helper effects remain open. Individual _work[3]/[4] percentages are computed and shown on disciple detail.",
+    "alchemy_and_forge": "Imported saves with native int/float maps apply cw5speed/cw6speed fixed flows once per xun, then settle every saved work51lv/work61lv slot using its own target, speed key, progress key, recipe debit, and worktime threshold. Speed values use saved work vectors where available or the evidence-derived retarspeed aggregation; missing native dictionary keys read as zero. W5 completion increments dan{target}; W6 completion passes work6tar{slot}p0 as maker (missing native key defaults to zero), creates gear with a category-scoped native ID, and appends event 11 with [11, roster slot, gear type, gear level]. Unity RNG, generated subtype/effect parity, and original timing remain estimated. Fresh-game fixed-ledger and crafting behavior remains an explicitly labeled prototype.",
+    "manager_assignment_assumption": "Native root.rejob title families and root.setjob slot-key encoding are recovered. Covered showworktar callbacks append at the current per-slot lv and increment it; covered dischoosejob clears old role mappings without direct lv decrement or reindex. The prototype assigns workers and managers to an explicit work-category roster slot, updates the saved lv bound, preserves holes, and refreshes its native speed key when role membership changes. Exact menu ordering, indirect helper effects outside pinned callbacks, and live runtime parity remain open. The shared W2 showchoosejob direct filter is recovered as successful non-null lookup plus native _job >= 1; the person.dojob1 branch changes row construction and rejoins before common collection. Opaque helper behavior, runtime row visibility and refresh cadence remain open. Imported base-boss assignments are now synchronized with work{2..6}boss through the peak-master control; the selected person’s previous decoded role key is cleared and eligible saved speed ledgers are refreshed. Runtime chooser presentation and original-app parity remain open.",
+    "save_migration": "The prototype migrates legacy versions 1 through 19 to v20. v11 and older manager IDs map to the saved selected target native head code when a one-digit target path exists; target 10 falls back to target zero as a local compatibility policy; v16-v19 duplicate assistant-family codes are repaired when available; v17 adds peak-master roles; v18 adds independent w3-w6 counts. The v19-to-v20 migration derives each target lv bound through the highest currently assigned p slot. Older saves cannot recover trailing empty slots, so that migration is conservative. Native starting work-count values remain unknown.",
+    "ui_disclosure": "The production page exposes independent w2-w6 count controls and target-slot controls. Imported W2 pages show the selected native slot ledger and apply its recovered per-slot cwtime progress/reward path; missing speed keys remain zero. Imported W5/W6 pages show each slot target, manager, saved speed, progress and worktime threshold, and apply the recovered cwtime path; imported W6 completion creates gear with the p0 maker and native ID and records event 11, while random category/effect output remains estimated. Role assignment selects a native roster slot separately from the selected pill/equipment target. Retarspeed arithmetic and the flashworknum-to-cwtime speed key are statically verified. Native count defaults/caps, full menu visibility, wall-clock cadence, Unity RNG, displayed inventory conversion, and original-app parity remain disclosed as unresolved. The captain/deputy chooser labels its verified native _job >= 1 filter; the dojob1 row-construction branch is documented separately from eligibility.",
+    "workshop_targets": "The UI allows selecting one of 11 localized pill targets or eight equipment tiers per native target slot. Target names map through dan0-dan10 and mlevel0-mlevel7. Imported W5/W6 settlement reads each slot selection and its corresponding speed/progress keys; W5 completion credits dan{target}. W6 completion now models the p0 maker, category-scoped native ID, equipment refresh, and event-11 payload; Unity RNG and random category/effect parity remain estimated. Fresh-game target progress remains a prototype estimate; original menu order/visibility, remaining role gates, wall-clock cadence, and live parity remain open.",
+    "target_controller_mapping": "Localization labels the alchemy controller as 掌門 and the forging controller as 樓主; root.rejob confirms numeric title code 1 for 掌門 and family 60-69 for 百器峰器樓樓主. The prototype binds alchemy gates to sectMasterId and derives forge heads from the target-specific native work code, using the selected catalog index as the candidate target digit; W3-W6 labels are derived against the matching native table indices. Original menu presentation and controller/worker transitions are not fully reconstructed.",
+    "retarspeed_candidate_preview": "The UI computes the observed retarspeed aggregation per native roster slot. flashworknum divides the score by 100 and writes the work{type}tar{slot}speed key read by cwtime. Imported W5/W6 pages use the saved slot speed and progress; p slots follow the persisted lv bound and retain holes. Original runtime timing and menu visibility remain unresolved; W6 maker, native ID, and event-11 side effects are modeled, while Unity RNG/output parity remains unresolved.",
+    "money_and_people": "The prototype reads the imported native ints.w2 count (missing keys default to zero) and, when native float maps exist, applies cw2speed once per xun before w3–w6. For w2 >= 1 it adds float32(work2_money × w2) to money/moneyspeed; every update adds float32(work2_people × w2) to people/peoplespeed. The visible stone balance mirrors money. Protected people mirrors the float ledger only when the imported floats map already had people; when it falls back to ints.people the visible count is retained because that conversion is not confirmed. The w2 assignment roster and control UI remain unresolved.",
+    "current_cwtime_disclosure_validation": {
+      "status": "PASS_BROWSER_CONTENT_AND_DOM",
+      "browser": "Codex in-app browser through CUA",
+      "url": "http://localhost:4174/",
+      "observed": "The Five Peaks page renders separate W5/W6 roster-slot targets, managers, saved speed values, per-slot progress, worktime thresholds, and the shared flashworknum-to-cwtime key explanation for imported maps. W6 maker/native ID/event-11 completion is modeled; random category/effect output remains labeled estimated.",
+      "viewport": "1224x720 browser screenshot; full horizontal-overflow measurement not performed.",
+      "limitations": "This confirms prototype DOM content and static-data labeling, not controlled original-app timing or equipment-output parity."
+    },
+    "native_target_slot_selection": {
+      "status": "PARTIAL_STATIC_CATALOG_MAPPING_AND_VALUE_EDITING",
+      "verified": "The prototype reads and writes each open work2–work6 slot through work{type}tar{slot}. W2 uses its recovered localized 0–8 catalog. W3 displays derived g0–g7 herb names and W4 displays derived r0–r7 ore names; W5 displays dan0–dan10 and W6 displays mlevel0–mlevel7. Each catalog aligns with the saved target-index flow and native table lengths. Missing selection keys default to 0 when the native integer map is present. Out-of-range imported values remain visible as preserved values and cannot be newly selected.",
+      "scope_limit": "W3-W6 label-to-index mappings derive from pinned static branches, localization keys, and table lengths. W5/W6 saved slot selections now drive their imported cwtime path. Original menu ordering/visibility, role-gate presentation, and live runtime parity remain unresolved."
+    },
+    "native_target_catalog_analysis": {
+      "status": "PASS_STATIC_DERIVATION_W3_TO_W6",
+      "analysis": "research/evidence/native-work-target-catalog-analysis.json",
+      "analyzer": "scripts/analyze_native_work_target_catalogs.py",
+      "verified": "Hash-pinned changeworktar category branches select g/r/dan/mlevel prefixes; localized names align with target indices at counts 8/8/11/8 for W3/W4/W5/W6."
+    },
+    "secret_realm": "Imported saves with native int/float maps iterate work21lv W2 slots once per modeled xun, read each work2tar{slot} target and work2tar{slot}speed rate, advance work2tar{slot}time{target}, reset it at the recovered worktime threshold, and credit the estimated reward key. Native cwtime slot iteration and missing-speed zero behavior are statically pinned. Both retained float maps stay synchronized after settlement. The imported native-key ledger is separate from the fresh-game per-target expedition simulator, whose behavior remains explicitly estimated; refresh timing, cadence and controlled original-app parity remain open."
+  },
+  "unresolved": [
+    "Pinned raw ARM64 and hash-pinned ISIL confirm codes 10–99 split into workType=floor(code/10), target=code%10, and codes 100–999 split into workType=floor(code/100), target=floor(code/10)%10, member=code%10. The derived W3–W6 names are mapped to target indices; original menu order/visibility, role-gate presentation, and indirect roster mutations outside covered append/clear methods remain unknown.",
+    "Native starting values/caps and exact aggregate-count-to-person mapping remain unknown. Hash-pinned raw ARM64 and ISIL establish that flashworknum stores retarspeed(type, slot) / 100 under work{type}tar{slot}speed, which cwtime reads. Wall-clock cadence, indirect helper effects outside covered callbacks, and original runtime parity remain open.",
+    "Exact facility-tier unlock gates, complete role-to-controller mapping, and option visibility remain partly unresolved. Per-slot speed generation and the W5/W6 settlement key mapping are statically recovered; runtime progress behavior across target/roster edits and cadence still need replay.",
+    "Whether every native resource input maps to the prototype semantic inventory fields, output rounding/caps, and exact progress carry-over keys remain unresolved.",
+    "Controlled original-app input/output validation is unavailable; Frida attachment remains unavailable.",
+    "A separate recipe-development action/flag implied by the alchemy localization has not been identified; current implementation covers the directly observed realm threshold.",
+    "The exact native w2 count-to-person/role mapping and control path, wall-clock polling phase, rate aggregation, and float-ledger-to-visible-inventory conversion remain unresolved.",
+    "Original root.showwork base-boss chooser row visibility and runtime refresh timing have not been verified."
+  ],
+  "confidence": "Localization rules are directly observed in the shipped Traditional Chinese table; method behavior comes from target-hash-pinned ARM64 disassembly and Ghidra, with fresh Cpp2IL field layout used only for field-name/offset mapping. Yield formula and native runtime parity remain unverified.",
+  "local_visual_validation": {
+    "status": "PASS_DIRECT_CHROMIUM",
+    "browser": "Isolated headless Google Chrome with a temporary profile under research/evidence; the profile was removed after capture.",
+    "actions": [
+      "Seed a temporary sect in the isolated browser profile.",
+      "Assign one disciple to each of the four production jobs and appoint each as its matching work manager.",
+      "Advance one xun and verify the estimated herb and ore balance changes.",
+      "Capture the production page at desktop and mobile widths.",
+      "Verify both decoded fixed-flow notes are visible and check for horizontal overflow."
+    ],
+    "desktop": {
+      "viewport": "1440x1000",
+      "job_cards": 6,
+      "native_rule_notes": 9,
+      "active_manager_slots": 4,
+      "herbs_after_one_xun": 32,
+      "ore_after_one_xun": 21,
+      "alchemy_progress_percent": 28,
+      "forge_progress_percent": 25,
+      "screenshot": "research/evidence/native-work-system-production-ui.png",
+      "sha256": "141bf84e3fba207e555e8bc88ac2a318a0f551ae0075a72d29cfd0ad7efd56cd",
+      "visible_native_xun_cost_baselines": [
+        "alchemy target 0: 1 靈石 cwtime recipe input per active estimated slot; extra native flow 靈草→還春丹 has unknown per-slot amounts and is not modeled.",
+        "forge target 0: 3 靈石 cwtime recipe input per active estimated slot; extra native flow 靈材→靈石 has unknown per-slot amounts and is not modeled."
+      ]
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "job_cards": 6,
+      "native_rule_notes": 9,
+      "active_manager_slots": 4,
+      "document_width": 390,
+      "horizontal_overflow": false,
+      "screenshot": "research/evidence/native-work-system-production-ui-mobile.png",
+      "sha256": "e778a92aab67a9b201d1422f8520a7a90aea051abf62e166df7cc8b0144b3a77",
+      "visible_native_xun_cost_baselines": [
+        "alchemy target 0: 1 靈石 cwtime recipe input per active estimated slot; extra native flow 靈草→還春丹 has unknown per-slot amounts and is not modeled.",
+        "forge target 0: 3 靈石 cwtime recipe input per active estimated slot; extra native flow 靈材→靈石 has unknown per-slot amounts and is not modeled."
+      ]
+    },
+    "rea_capture_browser_scenario": "The REA-owned scenario call timed out at the 300-second tool limit. The local Chromium captures above used an isolated temporary browser and direct CDP control.",
+    "target_selection": {
+      "status": "PASS_LOCAL_CHROMIUM_NATIVE_LOCKS",
+      "desktop": {
+        "viewport": "1440x1000",
+        "selected_targets": {
+          "alchemy": "pill id 2 (結金散)",
+          "forge": "equipment target id 2 (宙階)"
+        },
+        "disabled_options": {
+          "alchemy": 6,
+          "forge": 5
+        },
+        "document_width": 1440,
+        "screenshot": "research/evidence/native-work-system-target-locks-ui-desktop.png",
+        "sha256": "28ebb7e22b0ad593c683c0c59db36c2814350627ab02d52a1bb8e5a62b5681b4",
+        "realm_notes": [
+          "原生境界門檻：掌門已達築基。",
+          "原生境界門檻：樓主已達金丹。"
+        ]
+      },
+      "mobile": {
+        "viewport": "390x844",
+        "selected_targets": {
+          "alchemy": "pill id 2 (結金散)",
+          "forge": "equipment target id 2 (宙階)"
+        },
+        "disabled_options": {
+          "alchemy": 6,
+          "forge": 5
+        },
+        "document_width": 390,
+        "horizontal_overflow": false,
+        "screenshot": "research/evidence/native-work-system-target-locks-ui-mobile.png",
+        "sha256": "dbb1a89765dc7ebe7ead40b06c078d5008e8cca3eabdf5edc9796cfa7b529a76",
+        "realm_notes": [
+          "原生境界門檻：掌門已達築基。",
+          "原生境界門檻：樓主已達金丹。"
+        ]
+      }
+    },
+    "work_count_control_smoke": {
+      "status": "PASS_LOCAL_CHROME_DOM_AND_INTERACTION",
+      "browser": "Isolated Chrome preview at http://127.0.0.1:4175 on a fresh local origin.",
+      "viewport": "1024x768",
+      "actions": [
+        "Created a temporary local prototype sect and opened 五峰營運.",
+        "Confirmed w3-w6 controls and native-key labels appear in the page accessibility tree.",
+        "Incremented w3 from 1 to 2, observed the updated output and toast, then decremented it back to 1.",
+        "Captured the visible production-card layout with the controls in view."
+      ],
+      "limitations": "This validates the local prototype UI only and does not establish original-app visual or behavioral parity."
+    }
+  },
+  "target_unlock_evidence": "research/evidence/native-work-target-unlock-analysis.json",
+  "focused_ghidra_evidence": "research/evidence/native-work-system-ghidra.json",
+  "focused_ghidra_pseudocode": "research/evidence/native-work-system-ghidra-disassembly.txt",
+  "global_work_field_analysis": "research/evidence/native-work-global-constants-analysis.json",
+  "resource_key_analysis": "research/evidence/native-work-resource-keys.json",
+  "native_role_evidence": "native-job-role-analysis.json",
+  "rate_disclosure_visual_validation": {
+    "status": "PASS_CURRENT_COPY_DESKTOP_AND_MOBILE",
+    "browser": "Headless Google Chrome via playwright-core with temporary browser context",
+    "actions": [
+      "Created local prototype state",
+      "Opened 五峰營運",
+      "Captured current rate-disclosure copy at desktop and mobile widths",
+      "Checked document width and browser errors"
+    ],
+    "job_cards": 6,
+    "desktop": {
+      "viewport": "1440x1000",
+      "document_width": 1440,
+      "native_rate_copy_visible": true,
+      "screenshot": "research/evidence/native-work-system-rates-ui-desktop.png",
+      "sha256": "cdd189974c0ec01f9d57506cf50c4ea1002b04c5072930fbfccde186e0baf72d"
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "document_width": 390,
+      "horizontal_overflow": false,
+      "native_rate_copy_visible": true,
+      "screenshot": "research/evidence/native-work-system-rates-ui-mobile.png",
+      "sha256": "d5e5d46383c27c43a2a45ef15a7408a1d491c95dca5034badf54bdcf7e6b4c21"
+    },
+    "browser_errors": []
+  },
+  "focused_count_control_analysis": "research/evidence/native-work-count-controls-analysis.json",
+  "resource_key_analysis_sha256": "8f2ae7e8e290dbfc49cce3f3df80f76b3b722aa429f2a9861ca4f7c5d82e47de",
+  "equipment_creation_analysis": "research/evidence/native-work-equipment-creation-analysis.json"
+}

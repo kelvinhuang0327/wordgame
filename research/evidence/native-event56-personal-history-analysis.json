@@ -1,0 +1,173 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_EVENT56_PERSONAL_HISTORY_FORMATTER",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "infohistory_isil_sha256": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "resources_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "runtime_replay_performed": false
+  },
+  "dispatch": {
+    "event_id": 56,
+    "table_va": "0x1a9a3ba",
+    "table_entry_va": "0x1a9a426",
+    "halfword_offset": "0x42",
+    "branch_base": "0xaf1734",
+    "branch_target": "0xaf183c"
+  },
+  "formatter": {
+    "input_layout": [
+      "year",
+      56,
+      "victimPersonId",
+      "attackerFamilyCode",
+      "attackerPersonId"
+    ],
+    "output_array_length": 5,
+    "ordered_output_segments": [
+      "event0 + year + event1",
+      "name{list[2]} (victim person)",
+      "eventt560 + fami{list[3]} + de",
+      "info{list[4]} (attacker person)",
+      "eventt561"
+    ],
+    "payload_layout": [
+      56,
+      "victimPersonId",
+      "attackerFamilyCode",
+      "attackerPersonId"
+    ],
+    "output_index_instruction_pcs": {
+      "date": "0xaf1900",
+      "victim_name": "0xaf1940",
+      "injury_prefix_family_possessive": "0xaf1a3c",
+      "attacker_info": "0xaf1a7c",
+      "injury_suffix": "0xaf97bc"
+    },
+    "resource_bindings": {
+      "event0": {
+        "encoded": 2684373801,
+        "index": 9620,
+        "text": "event0",
+        "slot_va": "0x1e6af30",
+        "resource_asset_entry_for_literal_key": "第",
+        "role": "localized-text",
+        "call_pc": "0xaf1898",
+        "call_target": "0xcc027c"
+      },
+      "event1": {
+        "encoded": 2684373805,
+        "index": 9622,
+        "text": "event1",
+        "slot_va": "0x1e6af40",
+        "resource_asset_entry_for_literal_key": "年 ",
+        "role": "localized-text",
+        "call_pc": "0xaf18dc",
+        "call_target": "0xcc027c"
+      },
+      "name": {
+        "encoded": 2684377211,
+        "index": 11325,
+        "text": "name",
+        "slot_va": "0x1e6e478",
+        "resource_asset_entry_for_literal_key": "姓名 ",
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf1934",
+        "call_target": "0xdf466c",
+        "rendered_as": "name{victimPersonId}"
+      },
+      "eventt560": {
+        "encoded": 2684374287,
+        "index": 9863,
+        "text": "eventt560",
+        "slot_va": "0x1e6b6c8",
+        "resource_asset_entry_for_literal_key": "被",
+        "role": "localized-text",
+        "call_pc": "0xaf1998",
+        "call_target": "0xcc027c"
+      },
+      "fami": {
+        "encoded": 2684374701,
+        "index": 10070,
+        "text": "fami",
+        "slot_va": "0x1e6bd40",
+        "resource_asset_entry_for_literal_key": "出身 ",
+        "role": "dynamic-reference-token-prefix",
+        "format_call_pc": "0xaf19d8",
+        "format_call_target": "0xdf466c",
+        "lookup_call_pc": "0xaf19f0",
+        "lookup_call_target": "0xcc027c",
+        "rendered_as": "fami{attackerFamilyCode}"
+      },
+      "de": {
+        "encoded": 2684373145,
+        "index": 9292,
+        "text": "de",
+        "slot_va": "0x1e6a4f0",
+        "resource_asset_entry_for_literal_key": "的",
+        "role": "localized-text",
+        "call_pc": "0xaf1a1c",
+        "call_target": "0xcc027c"
+      },
+      "info": {
+        "encoded": 2684375869,
+        "index": 10654,
+        "text": "info",
+        "slot_va": "0x1e6cf80",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf1a70",
+        "call_target": "0xdf466c",
+        "rendered_as": "info{attackerPersonId}"
+      },
+      "eventt561": {
+        "encoded": 2684374289,
+        "index": 9864,
+        "text": "eventt561",
+        "slot_va": "0x1e6b6d0",
+        "resource_asset_entry_for_literal_key": "設計陷害，身受重傷",
+        "role": "localized-text",
+        "call_pc": "0xaf97b0",
+        "call_target": "0xcc027c"
+      }
+    },
+    "localized_family_values": {
+      "0": "異界",
+      "1": "鄉野農民",
+      "2": "修真世家",
+      "3": "皇室",
+      "4": "妙音門",
+      "5": "萬劍山",
+      "6": "星機閣",
+      "7": "魔域"
+    },
+    "personal_vs_sect_difference": "The personal handler resolves fami{attackerFamilyCode} but does not add the standalone localized fami prefix used by the sect-history formatter."
+  },
+  "instruction_words": {
+    "array_length_5": {
+      "va": "0xaf1848",
+      "word": "0x528000a1"
+    },
+    "output_date_index_0": {
+      "va": "0xaf1900",
+      "word": "0xd2800001"
+    },
+    "output_victim_index_1": {
+      "va": "0xaf1940",
+      "word": "0x52800021"
+    },
+    "output_injury_index_2": {
+      "va": "0xaf1a3c",
+      "word": "0x52800041"
+    },
+    "output_attacker_index_3": {
+      "va": "0xaf1a7c",
+      "word": "0x52800061"
+    },
+    "output_suffix_index_4": {
+      "va": "0xaf97bc",
+      "word": "0x52800081"
+    }
+  },
+  "method": "ARM64 Mach-O dispatch and literal-slot decoding, cross-checked with hash-pinned Cpp2IL ISIL and localized resource extraction."
+}

@@ -1,0 +1,211 @@
+# Native expulsion relationship effects and history
+
+Target: `/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework`
+UnityFramework SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+
+Sources are Cpp2IL-generated ARM64 listings and field layouts from the pinned
+UnityFramework. They are analysis outputs, not original source code.
+
+## Relations visited by `person.exile()` (`0x00B49A2C`)
+
+Field layout from `.research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs`
+(SHA-256 `19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7`):
+
+```text
+id          +0x28
+master      +0x98
+father      +0x9C
+mother      +0xA0
+partner     +0xA4
+children    +0xA8
+apprentices +0xB0
+friends     +0x140
+refriends   +0x148
+ispet       +0x78
+leave       +0x136
+guest       +0x158
+live        +0x60
+feel        +0x138
+onchange    +0x10
+history     +0x50
+```
+
+After `person.leavec0()`, the method calls `person.relaleave0(p9, rela)` at
+`0x00B4A0EC` for the listed relation targets. It does not traverse ordinary
+`friends` (`+0x140`) for this helper; it traverses `refriends` (`+0x148`).
+
+## Temporary relation-ID cache and traversal gates
+
+The person layout declares a private `List<Int32> ac` at `+0x188`. At entry,
+`person.exile()` increments that list's version, sets its count to zero, and
+clears its occupied backing-array range. For each relation candidate it calls
+`List<Int32>.Contains(id)` before applying the relation effect; after calling
+`relaleave0`, it appends that ID to the temporary list. Thus a repeated ID is
+processed only by its first successful traversal path. A master already seen
+as the partner is skipped before the master probability draw. A master whose
+probability draw misses is not appended and may still be visited by a later
+relation path.
+
+```text
+0x00B49AD0 LDR X20, [X19 + 0x188]   ; private person.ac list
+0x00B49AE4 LDR W9, [X20 + 0x1C]     ; List version
+0x00B49AEC STR W9, [X20 + 0x1C]     ; incremented version stored above
+0x00B49B04 LDR W2, [X20 + 0x18]     ; old count
+0x00B49B08 STR WZR, [X20 + 0x18]    ; count = 0
+0x00B49B14 LDR X0, [X20 + 0x10]     ; backing array
+0x00B49B20 BL 0xF854E4              ; Array.Clear(items, 0, old count)
+0x00B49B6C BL 0xD028EC              ; List<Int32>.Contains(partner ID)
+0x00B49BB8 BL 0xB4A0EC              ; relaleave0(partner, 3)
+0x00B49BD4 BL 0xB29F14              ; append partner ID to person.ac
+0x00B49BF8 BL 0xD028EC              ; List<Int32>.Contains(master ID)
+0x00B49C78 BL 0x16E6848             ; Random.value, after the master duplicate gate
+0x00B49C90 BL 0xB4A0EC              ; relaleave0(master, 4), only on probability pass
+0x00B49CAC BL 0xB29F14              ; append master ID after the relation call
+0x00B49E88 BL 0xB727B0              ; root.checklive(child ID)
+0x00B49EA8 BL 0xD028EC              ; child duplicate gate
+0x00B49F8C BL 0xB727B0              ; root.checklive(apprentice ID)
+0x00B49FAC BL 0xD028EC              ; apprentice duplicate gate
+0x00B4A084 BL 0xB727B0              ; root.checklive(refriend ID)
+0x00B4A0A4 BL 0xD028EC              ; reciprocal-friend duplicate gate
+```
+
+The `leavec0()` and `exile()` instruction bodies read partner, master, parent,
+child, apprentice, and reciprocal-friend IDs but contain no stores to those
+serialized relationship fields and no removals from those relation lists. The
+`ac` list is the temporary deduplication cache, not a persistent relationship
+cleanup operation. In the prototype these paths use a per-action visited-ID
+set, call the modeled `checklive` gate for children/apprentices/refriends, and
+preserve the serialized relationship links.
+
+| Source | Native relation code | Evidence |
+|---|---:|---|
+| Partner | 3 | `MOVZ W2, 3` at `0x00B49BB4` |
+| Master | 4 | `MOVZ W2, 4` at `0x00B49C8C` |
+| Father | 5 | `MOVZ W2, 5` at `0x00B49D18` |
+| Mother | 5 | `MOVZ W2, 5` at `0x00B49DA4` |
+| Child whose father ID equals the exiled person's ID | 1 | compare at `0x00B49EB8`; `CINC W2, W27, NE` at `0x00B49EBC` |
+| Other child | 2 | same conditional increment |
+| Apprentice | 0 | `MOVZ W2, 0` at `0x00B49FBC` |
+| Reciprocal friend | -1 | `MOVN W2, 0` at `0x00B4A0B4` |
+
+The master relation is conditional. Native code finds the exiled person's index
+in the master's apprentice list, adds one, converts the result to `Single`,
+computes `1.0 / (index + 1)`, then applies the master relation only when
+`UnityEngine.Random.value < probability`. The comparison is strict. If a known
+list does not contain the person, `IndexOf` returns -1, the denominator is zero,
+and ARM64 floating-point division yields positive infinity; every finite random
+value passes that native edge path. In normal records the list is expected to
+contain its apprentice. This random draw occurs after the partner path and
+before the father path.
+
+Selected exact call sites from
+`.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt`
+(SHA-256 `e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be`):
+
+```text
+0x00B49BB4 MOVZ W2, 0x3             ; partner relation
+0x00B49BB8 BL 0xB4A0EC              ; relaleave0
+0x00B49C64 ADD W8, W0, 0x1          ; master-list index + 1
+0x00B49C68 SCVTF S0, W8
+0x00B49C70 FDIV S8, S1, S0          ; 1.0 / denominator
+0x00B49C78 BL 0x16E6848             ; UnityEngine.Random.value
+0x00B49C7C FCMP S0, S8
+0x00B49C80 B.PL 0xB49CB0             ; skip unless random < probability
+0x00B49C8C MOVZ W2, 0x4             ; master relation
+0x00B49C90 BL 0xB4A0EC
+0x00B49D18 MOVZ W2, 0x5             ; father relation
+0x00B49D1C BL 0xB4A0EC
+0x00B49DA4 MOVZ W2, 0x5             ; mother relation
+0x00B49DA8 BL 0xB4A0EC
+0x00B49EBC CINC W2, W27, NE         ; child relation code 1 or 2
+0x00B49EC8 BL 0xB4A0EC
+0x00B49FBC MOVZ W2, 0x0             ; apprentice relation
+0x00B49FC0 BL 0xB4A0EC
+0x00B4A0B4 MOVN W2, 0x0             ; reciprocal-friend relation -1
+0x00B4A0B8 BL 0xB4A0EC
+```
+
+## `person.relaleave0(person p9, int rela)` (`0x00B4A0EC`)
+
+The helper returns when `p9` is null, not live, already marked leave, a guest,
+or a pet. Its eligible path subtracts five from `_feel`, sets `onchange`, and
+creates two separate event-125 records.
+
+```text
+0x00B4A138 CBZ X19, 0xB4A270
+0x00B4A13C LDRB W8, [X19 + 0x60]   ; live
+0x00B4A144 B.NE 0xB4A160
+0x00B4A148 LDRB W8, [X19 + 0x136]  ; leave
+0x00B4A14C TBNZ W8, 0x0, 0xB4A160
+0x00B4A150 LDRB W8, [X19 + 0x158]  ; guest
+0x00B4A154 TBNZ W8, 0x0, 0xB4A160
+0x00B4A158 LDRB W8, [X19 + 0x78]   ; ispet
+0x00B4A15C TBZ W8, 0x0, 0xB4A174
+0x00B4A178 SUB W8, W8, 0x5
+0x00B4A17C STR W8, [X19 + 0x138]   ; _feel
+0x00B4A184 STRB W8, [X19 + 0x10]  ; onchange
+```
+
+`person.history` is at `person +0x50`. `relaleave0` allocates a four-element
+record, writes event ID 125 to element 1, `rela` to element 2, and the source
+(exiled person) ID to element 3, then calls `person.addhistory`:
+
+```text
+0x00B4A1B0 MOVZ W9, 0x7D
+0x00B4A1B4 STR W9, [X1 + 0x24]     ; [1] = 125
+0x00B4A1C0 STR W20, [X1 + 0x28]    ; [2] = rela
+0x00B4A1CC LDR W8, [X21 + 0x28]    ; source person ID
+0x00B4A1D0 STR W8, [X1 + 0x2C]     ; [3] = source ID
+0x00B4A1D8 BL 0xB452A4             ; person.addhistory
+```
+
+`person.addhistory` writes the result of helper `0x00B2B388` to element 0
+(`0x00B4539C STR W0, [X19 + 0x20]`). The helper's value semantics and rendered
+time are not decoded, so the prototype stores this slot as unknown.
+
+The year path is now pinned more narrowly. `root.exile(int num)` calls
+`person.exile()` at `0x00B85934`; its complete method body has no direct call to
+`root.redate()` (`0x00B65F6C`). During the ordinary update loop,
+`root.mainloop0()` calls `root.showlrect0()` at `0x00BCD28C`, and
+`showlrect0()` calls `redate()` at `0x00B65404`. This proves the normal loop
+refreshes the year cache, but it does not establish whether the native Button
+callback runs before or after that refresh in the same frame. The callback
+binding and event-system order remain unverified, so the precise year stored by
+an expulsion is still unknown.
+
+`root.hislist` is at `root +0x190`. The second record is passed to
+`root.addhistorya` with a different field order:
+
+```text
+0x00B4A21C MOVZ W9, 0x7D
+0x00B4A220 STR W9, [X1 + 0x20]     ; [0] = 125
+0x00B4A22C LDR W9, [X21 + 0x28]   ; source person ID
+0x00B4A230 STR W9, [X1 + 0x24]   ; [1] = source ID
+0x00B4A23C STR W20, [X1 + 0x28]  ; [2] = rela
+0x00B4A248 LDR W8, [X19 + 0x28]  ; related person ID (p9)
+0x00B4A24C STR W8, [X1 + 0x2C]  ; [3] = related ID
+0x00B4A26C B 0xB72B70            ; root.addhistorya
+```
+
+Thus the prototype's exact root payload shape is `[125, sourcePersonId,
+relationCode, relatedPersonId]`; it must not be confused with the personal
+record, whose first item is native time and whose next items are event 125,
+relation code, and source ID.
+
+Traditional Chinese localization `eventt1251` in
+`research/private/samples/resources.assets-40-af.json` is:
+`被逐出師門，心境動搖，突破成功率-5%`.
+
+## Prototype boundary
+
+The prototype applies the decoded relation codes, strict master-index
+probability, and eligibility gates to explicitly known roster relations. It
+decreases eligible feel by five and stores event 125 in both the related
+person's history and the root history. The root payload order matches the
+native writes. Personal history time is deliberately marked unknown. Legacy
+records with unknown relationship lists do not receive inferred penalties.
+
+The complete native relation cache/deduplication and list cleanup, history
+rendering, `root.guestevent` downstream effects and Unity global random-stream parity remain
+unresolved. Event 105/106 selection and history layouts are covered separately in
+`native-exile-outcome-disassembly.txt`.

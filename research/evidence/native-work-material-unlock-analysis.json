@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "scope": "Native W3/W4 material-target lock and unlock transaction; does not assign names or units to dns.workunlock rows.",
+    "lock_route": {
+      "method": "root.worklock(num, slotIndex)",
+      "selected_target_key": "work{num}tar{slotIndex}",
+      "selected_target_value": "The integer dictionary value is used as the suffix for the category material key.",
+      "category_3": {
+        "resource_key": "grass{targetIndex}",
+        "bool_gate": "mydicbool.get_Item returns false -> worklock status 1 (locked)."
+      },
+      "category_4": {
+        "resource_key": "rock{targetIndex}",
+        "bool_gate": "mydicbool.get_Item returns false -> worklock status 1 (locked)."
+      },
+      "ui_route": "root.changeworktar calls root.worklock; on status 1 it builds the unlock UI and checks the matching grassN/rockN balance against 1 before activating the unlock control."
+    },
+    "unlock_transaction": {
+      "method": "root.unlockma(num, targetIndex)",
+      "accepted_categories": [
+        3,
+        4
+      ],
+      "category_3_key_prefix": "grass",
+      "category_4_key_prefix": "rock",
+      "float_map_offset": "root + 0xC8",
+      "minimum_balance": 1,
+      "debit": 1,
+      "insufficient_balance": "Returns without writing the float or bool maps.",
+      "bool_map_offset": "root + 0xC0",
+      "success_flag": "sets grass{targetIndex} or rock{targetIndex} to true",
+      "success_refresh": "root.showwork0(num)",
+      "callback_arguments": "The nested callback passes the captured num and captured selected target value (not roster-slot index) to unlockma."
+    },
+    "literal_references": [
+      {
+        "adrp_instruction": "0xbb32fc",
+        "add_instruction": "0xbb3300",
+        "storage_address": "0x1e6c510",
+        "encoded_usage": "0xa00050a1",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10320,
+        "literal_length_bytes": 5,
+        "value": "grass"
+      },
+      {
+        "adrp_instruction": "0xbb331c",
+        "add_instruction": "0xbb3320",
+        "storage_address": "0x1e6f600",
+        "encoded_usage": "0xa0005cdd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 11886,
+        "literal_length_bytes": 4,
+        "value": "rock"
+      },
+      {
+        "adrp_instruction": "0xbaf784",
+        "add_instruction": "0xbaf788",
+        "storage_address": "0x1e6c510",
+        "encoded_usage": "0xa00050a1",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10320,
+        "literal_length_bytes": 5,
+        "value": "grass"
+      },
+      {
+        "adrp_instruction": "0xbaf7b4",
+        "add_instruction": "0xbaf7b8",
+        "storage_address": "0x1e6f600",
+        "encoded_usage": "0xa0005cdd",
+        "usage_kind": "StringLiteral",
+        "literal_index": 11886,
+        "literal_length_bytes": 4,
+        "value": "rock"
+      }
+    ],
+    "direct_call_targets": {
+      "float_get_item": "0xb3c18c",
+      "float_set_item": "0xb3c234",
+      "bool_set_item": "0xb3b9c0",
+      "refresh_work_page": "0xbab3bc",
+      "worklock_bool_get_item": "0xb3b8fc",
+      "callback_to_unlockma": "0xbb3288"
+    },
+    "workunlock_table_relation": {
+      "status": "not-established",
+      "reason": "The workunlock rows are consumed in root.showcrect1; the recovered W3/W4 unlockma transaction reads grass/rock maps and does not read dns.workunlock in this method body.",
+      "table_values": [
+        [
+          8,
+          100
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          1000
+        ],
+        [
+          8,
+          100
+        ]
+      ]
+    }
+  },
+  "evidence": {
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "unlock_callback_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass221_0.txt",
+      "sha256": "77c3ac93b7627c02f1993339e06788e618c7694d0d40d72d4cffccbd306f47a5"
+    },
+    "static_data": {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    "instruction_addresses": [
+      "0x00BAF754",
+      "0x00BAF784",
+      "0x00BAF7B4",
+      "0x00BAF7C4",
+      "0x00BAF808",
+      "0x00BB091C",
+      "0x00BB0A10",
+      "0x00BB0A18",
+      "0x00BB0D8C",
+      "0x00BB0DA0",
+      "0x00BB32D8",
+      "0x00BB32E0",
+      "0x00BB3340",
+      "0x00BB3344",
+      "0x00BB334C",
+      "0x00BB339C",
+      "0x00BB33D4",
+      "0x00BB33E0",
+      "0x00BF0B9C",
+      "0x00BF0BAC"
+    ]
+  },
+  "limitations": [
+    "The exact user-facing label and narrative meaning of grassN/rockN unlock flags are not recovered.",
+    "The eight dns.workunlock rows remain unassigned to named targets; their cost semantics are not connected to this transaction.",
+    "The original UI's runtime interaction and save/reload parity have not been captured in a controlled replay."
+  ]
+}

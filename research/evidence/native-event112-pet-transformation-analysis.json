@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_HASH_PINNED_EVENT112_PERSONAL_AND_SECT_FORMATTERS",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "producer": {
+    "method": "person.adday()",
+    "pet_age_gate_target": "0x00B1E1B4",
+    "input_payload": [
+      "year",
+      112,
+      "ownerPersonId",
+      "petId"
+    ],
+    "personal_writer_call": "0x00B1E21C -> person.addhistory",
+    "sect_payload": [
+      112,
+      "ownerPersonId",
+      "petId"
+    ],
+    "sect_writer_call": "0x00B1E28C -> root.addhistorya",
+    "owner_id_source": "person.id at +0x28",
+    "pet_id_source": "person._pet at +0xDC",
+    "owner_flag": 1
+  },
+  "personal_formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch": {
+      "table_va": "0x1a9a452",
+      "entry_va": "0x1a9a496",
+      "halfword": "0x1850",
+      "branch_base_va": "0x00AF89E4",
+      "branch_target_va": "0xafeb24"
+    },
+    "output_array_length": 4,
+    "payload_indexes": {
+      "year": 0,
+      "owner_person_id": 2,
+      "pet_id": 3
+    },
+    "ordered_output": [
+      [
+        "event0",
+        "year",
+        "event1"
+      ],
+      [
+        "name",
+        "ownerPersonId"
+      ],
+      [
+        "eventt1120"
+      ],
+      [
+        "name",
+        "petId"
+      ]
+    ],
+    "event_text": {
+      "key": "eventt1120",
+      "text": "的靈寵成功化形為",
+      "lookup_field_va": "0x00136D038",
+      "mapping_basis": "The event branch performs one event-specific help-dictionary lookup; eventt1120 is the sole event-112 text candidate in the same-build TextAsset.",
+      "mapping_confidence": "derived"
+    },
+    "name_token_resolution": "name{personId}",
+    "date_resource_keys": [
+      "event0",
+      "event1"
+    ],
+    "date_key_basis": "The same infohistory resource dictionary uses event0/event1 as the native year prefix/unit in hash-pinned personal branches."
+  },
+  "sect_dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "low_range": {
+      "first_event_id": 0,
+      "last_event_id": 66,
+      "out_of_range_target": "0x00AD93E0"
+    },
+    "high_range": {
+      "first_event_id": 67,
+      "last_event_id": 135,
+      "table_va": "0x1a99fc6",
+      "isil_table_address": "0x00FC0FC6",
+      "coordinate_note": "The ISIL listing shows an RVA-style table address; raw ARM64 ADRP/ADD resolution yields the Mach-O virtual address pinned here."
+    },
+    "event_id": 112,
+    "table_entry_va": "0x1a9a020",
+    "halfword": "0xca5",
+    "branch_base_va": "0x00AD9404",
+    "branch_target_va": "0xadc698",
+    "output_array_length": 4,
+    "payload_indexes": {
+      "owner_person_id": 1,
+      "pet_id": 2
+    },
+    "ordered_output": [
+      [
+        "event0",
+        "year",
+        "event1"
+      ],
+      [
+        "name",
+        "ownerPersonId"
+      ],
+      [
+        "eventt1120"
+      ],
+      [
+        "name",
+        "petId"
+      ]
+    ],
+    "event_text": {
+      "key": "eventt1120",
+      "text": "的靈寵成功化形為",
+      "mapping_basis": "The branch performs one event-specific localized lookup; eventt1120 is the sole event-112-specific text candidate in the same-build resource export.",
+      "mapping_confidence": "derived"
+    },
+    "date_resource_keys": [
+      "event0",
+      "event1"
+    ],
+    "date_key_basis": "The same sect history formatter uses event0/event1 for the year prefix and unit in hash-pinned event-110/111 branches.",
+    "name_token_resolution": "name{personId}",
+    "semantic_status": "PARTIAL_HASH_PINNED_ISIL_BRANCH_AND_DISPATCH",
+    "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters; eventt1120 is the sole event-112-specific text candidate. REA/Ghidra dossier and original-app rendering comparison remain unavailable."
+  },
+  "limitations": [
+    "Sect event112 segment ordering is derived from hash-pinned ISIL instruction flow and shared resource mappings, not a completed REA/Ghidra dossier.",
+    "A focused REA/Ghidra analyze_function request timed out after the 450-second client deadline; no function dossier was returned.",
+    "Original-app personal-history wrapping and refresh timing were not dynamically compared.",
+    "Shared person.adday RNG order outside the verified event-112 early return remains incomplete."
+  ]
+}

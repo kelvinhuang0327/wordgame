@@ -1,0 +1,15 @@
+
+> sect-recreation-research@0.1.0 analyze:person-names
+> python3 scripts/analyze_native_person_name_generation.py
+
+{
+  "status": "PASS_STATIC_NAME_TABLE_AND_SELECTOR_MAPPING",
+  "name_pool_entries": {
+    "allnamel": 503,
+    "allnamef": 569,
+    "allnamef1": 419
+  },
+  "root_creatname_random_range_calls": 2,
+  "preceding_dns_randomface_call_sites": 18,
+  "evidence": "research/evidence/native-person-name-generation-analysis.json"
+}

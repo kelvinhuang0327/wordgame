@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_STARTUP_FACE_EDITOR_13_OF_13_CONTROLS",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "evidence": {
+    "sources": {
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass79_0.txt": {
+        "sha256": "7c0dc55e48eb71ab033cf6e1a29c03dc4e19173b1cdf151d90958d556016a183"
+      },
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass80_0.txt": {
+        "sha256": "73ff6650c8ef4ac25f2ff33438269672224fe1574b8d7ef41d198fa52b21051b"
+      },
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": {
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "research/private/samples/resources.assets-37-af.json": {
+        "sha256": "262068affe6550f5fa885142e581f7be0fa8667bb905f298927dc7dbd5383934"
+      },
+      "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0": {
+        "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+      },
+      "face_generation": "research/evidence/native-person-face-generation-analysis.json",
+      "palette": "research/evidence/native-person-palette-analysis.json",
+      "rendering": "research/evidence/native-person-face-rendering-analysis.json"
+    },
+    "unity_slider_reader": {
+      "library": "UnityPy",
+      "version": "1.25.0",
+      "payload_fields_offset": 336
+    },
+    "fresh_start_callbacks": {
+      "male": {
+        "native_type": 3,
+        "person_sex_field_offset": "0x64",
+        "calls": [
+          "dns.randomface(3, 0)",
+          "root.showmalebt"
+        ]
+      },
+      "female": {
+        "native_type": 4,
+        "person_sex_field_offset": "0x64",
+        "calls": [
+          "dns.randomface(4, 0)",
+          "root.showmalebt"
+        ]
+      },
+      "edit_face": "root.startgame callback b__3 calls root.showcreatface"
+    }
+  },
+  "prototype_mapping": {
+    "implemented_category_keys": [
+      "face0",
+      "face1",
+      "face2",
+      "face3",
+      "face4",
+      "face5",
+      "face6",
+      "face7",
+      "face8",
+      "face9",
+      "face10",
+      "face11",
+      "face12"
+    ],
+    "unimplemented_native_category_keys": [],
+    "face_part_vector_slots": {
+      "face0": {
+        "slot": 2,
+        "table": "c_bodyn"
+      },
+      "face2": {
+        "slot": 5,
+        "table": "c_eyen"
+      },
+      "face4": {
+        "slot": 4,
+        "table": "c_brown"
+      },
+      "face5": {
+        "slot": 6,
+        "table": "c_moun"
+      },
+      "face6": {
+        "slot": 8,
+        "table": "c_fhairn"
+      },
+      "face8": {
+        "slot": 7,
+        "table": "c_bhairn"
+      },
+      "face11": {
+        "slot": 9,
+        "table": "c_clothn"
+      }
+    },
+    "palette_vector_slots": {
+      "bodycolor": [
+        10,
+        11,
+        12
+      ],
+      "eyecolor": [
+        13,
+        14,
+        15
+      ]
+    },
+    "native_slider_vector_slots": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "native_color_sliders": [
+      {
+        "method": "b__16(System.Single v)",
+        "category": "face7",
+        "slot": 16,
+        "array_offset": "0x60",
+        "minimum": 0,
+        "maximum": 360,
+        "material": "hair",
+        "component": "hue",
+        "scale": 1,
+        "native_unity_slider": {
+          "game_object_path_id": 1697,
+          "slider_game_object_path_id": 1660,
+          "slider_component_path_id": 7551,
+          "script": "UnityEngine.UI.Slider",
+          "minimum": 0.0,
+          "maximum": 360.0,
+          "whole_numbers": true,
+          "serialized_default": 0.0,
+          "position": [
+            538.8,
+            -387.0
+          ],
+          "size": [
+            190.3,
+            38.3
+          ],
+          "slider_position": [
+            361.2,
+            0.0
+          ],
+          "slider_size": [
+            632.4429,
+            50.0
+          ]
+        },
+        "vector_slot_confidence": "derived-from-ordered-slider-bindings-and-callback-array-writes"
+      },
+      {
+        "method": "b__17(System.Single v)",
+        "category": "face9",
+        "slot": 17,
+        "array_offset": "0x64",
+        "minimum": 20,
+        "maximum": 200,
+        "material": "hair",
+        "component": "saturation",
+        "scale": 100,
+        "native_unity_slider": {
+          "game_object_path_id": 1714,
+          "slider_game_object_path_id": 1702,
+          "slider_component_path_id": 7588,
+          "script": "UnityEngine.UI.Slider",
+          "minimum": 20.0,
+          "maximum": 200.0,
+          "whole_numbers": true,
+          "serialized_default": 20.0,
+          "position": [
+            538.8,
+            -473.0
+          ],
+          "size": [
+            190.3,
+            38.3
+          ],
+          "slider_position": [
+            361.2,
+            0.0
+          ],
+          "slider_size": [
+            632.4429,
+            50.0
+          ]
+        },
+        "vector_slot_confidence": "derived-from-ordered-slider-bindings-and-callback-array-writes"
+      },
+      {
+        "method": "b__18(System.Single v)",
+        "category": "face10",
+        "slot": 18,
+        "array_offset": "0x68",
+        "minimum": 20,
+        "maximum": 200,
+        "material": "hair",
+        "component": "value",
+        "scale": 100,
+        "native_unity_slider": {
+          "game_object_path_id": 1682,
+          "slider_game_object_path_id": 1679,
+          "slider_component_path_id": 7567,
+          "script": "UnityEngine.UI.Slider",
+          "minimum": 20.0,
+          "maximum": 200.0,
+          "whole_numbers": true,
+          "serialized_default": 20.0,
+          "position": [
+            538.8,
+            -559.0
+          ],
+          "size": [
+            190.3,
+            38.3
+          ],
+          "slider_position": [
+            361.2,
+            0.0
+          ],
+          "slider_size": [
+            632.4429,
+            50.0
+          ]
+        },
+        "vector_slot_confidence": "derived-from-ordered-slider-bindings-and-callback-array-writes"
+      },
+      {
+        "method": "b__21(System.Single v)",
+        "category": "face12",
+        "slot": 19,
+        "array_offset": "0x6C",
+        "minimum": 0,
+        "maximum": 360,
+        "material": "cloth",
+        "component": "hue",
+        "scale": 1,
+        "native_unity_slider": {
+          "game_object_path_id": 24,
+          "slider_game_object_path_id": 992,
+          "slider_component_path_id": 7021,
+          "script": "UnityEngine.UI.Slider",
+          "minimum": 0.0,
+          "maximum": 360.0,
+          "whole_numbers": true,
+          "serialized_default": 0.0,
+          "position": [
+            538.8,
+            -723.0
+          ],
+          "size": [
+            190.3,
+            38.3
+          ],
+          "slider_position": [
+            361.2,
+            0.0
+          ],
+          "slider_size": [
+            632.4429,
+            50.0
+          ]
+        },
+        "vector_slot_confidence": "derived-from-ordered-slider-bindings-and-callback-array-writes"
+      }
+    ],
+    "native_slider_value_unit": "integer hue degrees; saturation/brightness are percent divided by 100 for shader input",
+    "cloth_saturation_brightness_slots": [
+      20,
+      21
+    ],
+    "cloth_saturation_brightness_ui": "no matching startup Slider object or callback found; original generated values are retained",
+    "body_palette_rows": 8,
+    "eye_palette_rows": 9,
+    "native_portrait_renderer": "src/native-person-face-renderer.mjs",
+    "founder_save_field": "disciples[0].nativeAppearance"
+  },
+  "verification": {
+    "startup_gender_callback_static_mapping": "PASS",
+    "change_face_callback_mapping": "PASS",
+    "localized_native_category_labels": "PASS",
+    "face_index_tables_and_slots": "PASS",
+    "body_eye_palette_vector_slots": "PASS",
+    "hair_cloth_slider_ranges_and_ordered_vector_writers": "PASS",
+    "startup_slider_input_writes_native_slots": "PASS",
+    "startup_slider_input_invokes_preview_refresh": "PASS_STATIC_CALLSITE",
+    "prototype_startup_and_save_wiring": "PASS",
+    "ui_regression_assertions": "PASS"
+  },
+  "limitations": [
+    "The local startup preview uses a seeded local integer provider; UnityEngine.Random state and seeded initial appearance parity remain unresolved.",
+    "The original UI slider-to-callback association is derived from ordered native bindings plus the category objects; the callback's vector offsets and scaling are directly checked.",
+    "Original-app interactive new-game save acceptance and rendered pixel parity are not established by this static analysis.",
+    "The startup page does not reproduce editing an already-saved disciple, and the cloth saturation/brightness values have no startup controls in the recovered scene.",
+    "The matrix preserves the recovered shader algebra but not intermediate GPU half-float rounding; Unity color-space transfer and original-app rendered pixels are not compared.",
+    "The exact native _Hue/_Sat/_Val parameters, vector slots, scaling, and string-overload call targets are statically verified; controlled original-app pixel parity is not available.",
+    "person.facekey/facevalue list semantics remain unmapped; the 22-slot appearance vector is stored separately in persons_face and joined by its slot-0 person ID. Palette preview edits are temporary copies and do not persist to a disciple.",
+    "Tattoo sprites, facial transform offsets, portrait-cache behavior, and controlled original-app screenshots are not reproduced."
+  ]
+}

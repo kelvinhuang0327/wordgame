@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT143_144_SECT_WRITERS_AND_FORMATTERS",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "architecture": "arm64"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "writers": {
+    "event143": {
+      "writer_method": "person.addday()",
+      "row": [
+        143,
+        "candidatePersonId",
+        "sourcePersonId"
+      ],
+      "row_length": 3,
+      "addhistorya_call_va": "0xb21cb0",
+      "basis": "hash-pinned person.addday raw ISIL"
+    },
+    "event144": {
+      "writer_method": "person.addday()",
+      "row": [
+        144,
+        "candidatePersonId",
+        "sourcePersonId"
+      ],
+      "row_length": 3,
+      "addhistorya_call_va": "0xb22034",
+      "basis": "hash-pinned person.addday raw ISIL"
+    },
+    "forwarder": {
+      "method": "root.addhistorya(System.Int32[] list)",
+      "history_re_call_va": "0xb72d1c",
+      "basis": "hash-pinned root.addhistorya raw ISIL"
+    }
+  },
+  "dispatch": {
+    "first_range_branch_target": "0xae1b74",
+    "second_table_va": "0x1a9a050",
+    "second_table_index_expression": "eventId - 0x88",
+    "second_table_branch_base_va": "0xada76c",
+    "events": {
+      "143": {
+        "index_after_sub_0x88": 7,
+        "entry_va": "0x1a9a05e",
+        "entry_halfword": "0x2b65",
+        "branch_target_va": "0xae5500",
+        "basis": "hash-pinned raw ARM64 ADRP/ADD/ADR/LDRH/ADD/BR table decode"
+      },
+      "144": {
+        "index_after_sub_0x88": 8,
+        "entry_va": "0x1a9a060",
+        "entry_halfword": "0x3129",
+        "branch_target_va": "0xae6c10",
+        "basis": "hash-pinned raw ARM64 ADRP/ADD/ADR/LDRH/ADD/BR table decode"
+      }
+    }
+  },
+  "formatters": {
+    "input_shape": "[eventId, candidatePersonId, sourcePersonId]",
+    "year_source": "root.ints['year']; the formatter directly pins event0 + Int32.ToString(year) + event1 in slot 0, consistent with other sect history.re formatters",
+    "output_segment_count": 5,
+    "output_store_slots": {
+      "143": [
+        {
+          "index": 0,
+          "index_instruction_va": "0xae55b4",
+          "store_call_va": "0xae55b8",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "index_instruction_va": "0xae55f8",
+          "store_call_va": "0xae55fc",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "index_instruction_va": "0xae5630",
+          "store_call_va": "0xae5634",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "index_instruction_va": "0xae566c",
+          "store_call_va": "0xae5670",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "index_instruction_va": "0xae56a4",
+          "store_call_va": "0xae56a8",
+          "store_helper_va": "0x9465bc"
+        }
+      ],
+      "144": [
+        {
+          "index": 0,
+          "index_instruction_va": "0xae6cc4",
+          "store_call_va": "0xae6cc8",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "index_instruction_va": "0xae6d08",
+          "store_call_va": "0xae6d0c",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "index_instruction_va": "0xae6d40",
+          "store_call_va": "0xae6d44",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "index_instruction_va": "0xae6d7c",
+          "store_call_va": "0xae6d80",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "index_instruction_va": "0xae6db4",
+          "store_call_va": "0xae6db8",
+          "store_helper_va": "0x9465bc"
+        }
+      ]
+    },
+    "event143_output_slots": [
+      [
+        "event0",
+        "year.ToString()",
+        "event1"
+      ],
+      [
+        "name{list[1]}"
+      ],
+      [
+        "eventt1430"
+      ],
+      [
+        "name{list[2]}"
+      ],
+      [
+        "eventt1431"
+      ]
+    ],
+    "event144_output_slots": [
+      [
+        "event0",
+        "year.ToString()",
+        "event1"
+      ],
+      [
+        "name{list[1]}"
+      ],
+      [
+        "eventt1430"
+      ],
+      [
+        "name{list[2]}"
+      ],
+      [
+        "eventt1440"
+      ]
+    ],
+    "literal_bindings": {
+      "event143": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "name": {
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "literal": "name"
+        },
+        "eventt1430": {
+          "slot_va": "0x1e6b260",
+          "handle": "0xa0004bf5",
+          "metadata_string_literal_index": 9722,
+          "literal": "eventt1430"
+        },
+        "eventt1431": {
+          "slot_va": "0x1e6b268",
+          "handle": "0xa0004bf7",
+          "metadata_string_literal_index": 9723,
+          "literal": "eventt1431"
+        }
+      },
+      "event144": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "name": {
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "literal": "name"
+        },
+        "eventt1430": {
+          "slot_va": "0x1e6b260",
+          "handle": "0xa0004bf5",
+          "metadata_string_literal_index": 9722,
+          "literal": "eventt1430"
+        },
+        "eventt1440": {
+          "slot_va": "0x1e6b270",
+          "handle": "0xa0004bf9",
+          "metadata_string_literal_index": 9724,
+          "literal": "eventt1440"
+        }
+      }
+    },
+    "resource_text": {
+      "eventt1430": "被",
+      "eventt1431": "的溫柔所打動，心中升起了與之一生一世的想法，卻意外得知對方竟只是將自己作為亡妻的替身，怒火中燒，只願與之一刀兩斷",
+      "eventt1440": "的溫柔所打動，心中升起了與之一生一世的想法，卻意外得知對方竟只是將自己作為亡夫的替身，怒火中燒，只願與之一刀兩斷"
+    }
+  },
+  "limitations": [
+    "The analyzer pins static dispatch, writer, handle, and store-call evidence; it does not execute the original app.",
+    "The native segment order and resource bindings are pinned; exact original-app line wrapping/layout is not compared against a controlled runtime capture.",
+    "The prototype can render only when root.ints['year'] and both person names are available; runtime fallback behavior for missing references is not established."
+  ]
+}

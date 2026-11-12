@@ -1,0 +1,1 @@
+{"output": "research/evidence/native-exile-history-analysis.json", "relation_codes": 8, "personal_record": ["person.id", "root.ints['year']", 125, "relation-code", "source-person-id"], "root_payload": [125, "source-person-id", "relation-code", "related-person-id"], "checked_instruction_words": 37, "checked_call_targets": 10}

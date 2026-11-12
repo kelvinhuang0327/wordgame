@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:combat-team-selection
+> python3 scripts/analyze_native_combat_team_selection.py
+
+Verified native combat team selection evidence: research/evidence/native-combat-team-selection-analysis.json

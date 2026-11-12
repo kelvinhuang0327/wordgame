@@ -1,0 +1,76 @@
+{
+  "analysis_id": "prototype-native-experience-speed-ui-analysis",
+  "checked_at": "2026-10-28T20:23:54+08:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "change": "The prototype action page displays the per-xun native experience increment beside current experience only when the saved nativeExpSpeed cache is finite. Unknown rates remain omitted rather than replaced by the estimated experience-growth model.",
+  "native_evidence": {
+    "static_analysis": "research/evidence/native-experience-growth-analysis.json",
+    "static_analysis_sha256": "1c744a54825a4bfb5bc2b48f7e6f208fb807a076c4d1c10e7c8fbb58a0309bd1",
+    "native_field": "person._expspeed",
+    "native_field_offset": "0x118",
+    "native_accumulation": "person.addday adds _expspeed to _exp with float32 arithmetic before the level-up check.",
+    "reference_screenshot": {
+      "path": "research/private/runtime/native-action-main-2026-10-22.png",
+      "sha256": "550746464639b398c038f468f435a7a16262ee81fb94dad14fdec869396d0878",
+      "observed_display": "The native action page shows a positive two-decimal increment beside current experience, e.g. +1.40.",
+      "scope_limit": "This is a retained screenshot observation, not a controlled same-save comparison with the current prototype."
+    }
+  },
+  "prototype_implementation": {
+    "rendering": "src/main.mjs reads master.nativeExpSpeed and renders it only when Number.isFinite returns true; the value is appended to current experience as +N.NN.",
+    "unknown_behavior": "When the imported or calculated native cache is absent or non-finite, the increment is not rendered. The UI does not use the estimated gain as if it were native output.",
+    "format": "Two decimal places follow the retained native screenshot example. Exact native formatting across all rates has not been independently proven.",
+    "style": "src/styles.css"
+  },
+  "verification": {
+    "focused_test": {
+      "command": "node --test --test-reporter=spec --test-name-pattern='converts native people, roles, relations, equipment, books, legacies and maps losslessly where mapped|overview reproduces the native leader and hunt actions' test/native-save-import.test.mjs test/ui.test.mjs",
+      "result": "PASS: 2 selected, 0 failed, 104 filtered by name"
+    },
+    "assertions": [
+      "Native save import preserves the fixture _expspeed value 0.5 as nativeExpSpeed.",
+      "Unknown nativeExpSpeed does not produce a displayed rate.",
+      "A cached nativeExpSpeed of 1.4 renders +1.40 and a matching accessible label.",
+      "The leader and hunt controls on the overview remain reachable."
+    ],
+    "syntax": "node --check src/main.mjs, src/native-save-import.mjs, test/native-save-import.test.mjs, and test/ui.test.mjs passed.",
+    "full_suite": {
+      "command": "npm test",
+      "runtime": "Node v20.19.5",
+      "passed": 571,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 7557.683125
+    },
+    "localhost": {
+      "endpoint": "http://localhost:4174/",
+      "method": "GET",
+      "http_status": 200
+    }
+  },
+  "live_browser_observation": {
+    "endpoint": "http://localhost:4174/",
+    "method": "read-only DOM snapshot",
+    "observed_leader_experience": "靈力 70 / 100",
+    "observed_rate_attribute": null,
+    "scope_limit": "The current local profile does not show a rate; the snapshot does not establish its serialized cache state. A DOM test separately verifies finite-cache rendering and unknown-cache omission. No original-app comparison was performed."
+  },
+  "source_sha256": {
+    "src/main.mjs": "8ba91c056d6537302a31157579eb4fe7a3946f409481787af617eb9a5d942374",
+    "src/styles.css": "5fa5ec865d4e551a1319966fb3be94e11caf48fd3327fb16cbbc242822e4e227",
+    "test/ui.test.mjs": "36c2cc260279d581b25470174afc69efc949c5260ddb1208d914b2fb9275cb57",
+    "test/native-save-import.test.mjs": "a9847b69df68012a5125a603fea0cbe60b946d167131d2fcb960a51543786d3b"
+  },
+  "remaining_gaps": [
+    "The native screenshot and prototype test do not use the same save state, so live output parity is not established.",
+    "Starting-roster records without numeric native linggen IDs and complete effect vectors continue to use estimated growth internally; this UI change does not make those rates native-exact.",
+    "The exact Unity random stream and all native _expspeed rounding/display cases remain unresolved.",
+    "This closes one visible home-page detail only; overall gameplay and visual equivalence remain partial."
+  ],
+  "status": "PARTIAL_UI_PARITY_IMPLEMENTED; SAME_STATE_NATIVE_RUNTIME_COMPARISON_UNVERIFIED"
+}

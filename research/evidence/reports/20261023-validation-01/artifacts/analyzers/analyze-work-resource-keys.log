@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:work-resource-keys
+> python3 scripts/decode_native_work_resource_keys.py
+
+decoded 26 native work strings and cwtime progress -> research/evidence/native-work-resource-keys.json

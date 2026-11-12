@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "manifest_file_count": 458,
+  "baseline_digest": "07e65deb27482a69a71c4a27f2fc6e88345bc06125ea65cdc0faa34a655f1759",
+  "all_files_match": true,
+  "source_scope_excludes": "research/evidence/"
+}

@@ -1,0 +1,83 @@
+建立門派 1.368 build 4 — 逐出事件 105／106 分支（精選 ARM64）
+
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Cpp2IL root.txt SHA-256: 04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a
+Cpp2IL person.txt SHA-256: e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+Authority: shipped ARM64 instructions, IL2CPP string-literal metadata, and hash-pinned Cpp2IL method and field listings.
+
+## Event selection in root.exile(int num)
+
+```text
+0x00B8593C BL 0x16E6848             ; UnityEngine.Random.value
+0x00B85940 FMOV S1, 0.5
+0x00B85944 FCMP S0, S1
+0x00B85948 B.PL 0xB85974            ; value >= 0.5 selects event 106
+0x00B8594C LDR X0, [X21 + 0xC0]     ; person.tags
+...
+0x00B8596C BL 0xD028EC              ; List<int>.Contains(10)
+0x00B85970 TBZ X0, 0x0, 0xB85A08    ; absent tag 10 selects event 105
+```
+
+Therefore event 106 is selected when the draw is at least 0.5, or when it is
+below 0.5 and the person's tags contain 10. Event 105 is selected only when the
+draw is below 0.5 and tag 10 is absent. The comparison is strict on the event
+105 side: exactly 0.5 selects 106.
+
+## Event-106 enemy lookup
+
+The event-106 branch reads `root.ints` at `root + 0xA8`, loads a string-literal
+usage handle from the raw ADRP/ADD target, passes it to `mydicint.get_Item`, and
+passes the returned person ID to `person.setenemy`:
+
+```text
+0x00B85974 LDR X0, [X19 + 0xA8]     ; root.ints
+0x00B8597C ADRP X8, 0x12E8000
+0x00B85980 ADD X8, X8, 0x6C0
+0x00B85984 LDR X1, [X8]             ; IL2CPP string-literal handle
+0x00B8598C BL 0xB2B388              ; mydicint.get_Item("job1")
+0x00B85990 MOV X1, X0               ; resolved person ID
+0x00B8599C BL 0xB4066C              ; person.setenemy
+```
+
+The decoded usage handle is stored at `0x1E6D6C0` and resolves through the
+hash-pinned metadata literal table to `job1`. The role-title evidence maps code
+1 / key `job1` to「掌門」; `root.showjob1` and `root.ValidateLoadedJobs` also
+read that key from `root.ints`. The prototype represents its current 掌門 ID
+through `game.sectMasterId`. `person.setenemy` adds the relation independently on both
+sides, skipping an addition when that side already lists the other person as a
+friend or enemy. The prototype applies those duplicate/friend gates to its
+available relationship arrays; omitted prior relationships in incomplete
+legacy data cannot be ruled out.
+
+## Root and personal history layouts
+
+Each root history array is allocated with length 2. The 106 branch writes
+`[106, num]` and calls `root.addhistorya`; the 105 branch writes `[105, num]`
+and calls the same method. The selected person receives a separate length-2
+personal history array with the event ID in element 1, then
+`person.addhistory` fills element 0 from `mydicint.get_Item`:
+
+```text
+0x00B859C4 MOVZ W9, 0x6A            ; event 106
+0x00B859C8 STR W9, [X1 + 0x20]      ; root payload[0]
+0x00B859D4 STR W20, [X1 + 0x24]     ; root payload[1] = num
+0x00B859DC BL 0xB72B70              ; root.addhistorya
+...
+0x00B85A2C MOVZ W9, 0x69            ; event 105
+0x00B85A30 STR W9, [X1 + 0x20]      ; root payload[0]
+0x00B85A3C STR W20, [X1 + 0x24]     ; root payload[1] = num
+0x00B85A44 BL 0xB72B70              ; root.addhistorya
+...
+0x00B85A6C STR W8, [X1 + 0x24]      ; personal history[1] = event ID
+0x00B85A78 BL 0xB452A4              ; person.addhistory writes the time slot
+```
+
+Both event routes then reach the separate `root.guestevent(person)` call after
+family selection; its downstream behavior is documented in
+`native-exile-action-analysis.json` and `native-exile-outcome-analysis.json`.
+
+Decoder: `scripts/decode_native_exile_outcome.py`; run with
+`npm run analyze:exile-outcome`. It hash-pins the target, metadata, role-title,
+and Cpp2IL inputs; checks the decoded string-literal handle, 23 instruction
+words, seven call targets, and the event branch targets.

@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT110_111_RESOURCE_AND_FORMATTER",
+  "target": {
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "native-history-token-resolution-analysis.json": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
+    "native-event110-111-formatter-resource-resolution.json": "fe23b71a31043f8d33ea5dd2ef61cd17743f014ea4c87669994411b06d4bf95d"
+  },
+  "method": {
+    "personal": "infohistory.re(System.Int32[] list) at 0x00AF06CC",
+    "sect": "history.re(System.Int32[] list) at 0x00AD0C04",
+    "localized_lookup_helper": "0x00CC027C",
+    "name_concat_helper": "0x00DF466C",
+    "output_array_store_helper": "0x009465BC"
+  },
+  "name_token_resolution": "name{personId} resolves the native person name, including censor and on-star behavior; token evidence is hash-pinned.",
+  "events": {
+    "personal_110": {
+      "method": "infohistory.re",
+      "branch": "0xb0013c",
+      "writer_payload": "[year, 110, personId]",
+      "string_array_length": 5,
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-text",
+          "text": "第",
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_literal_index": 9620,
+          "branch_load_sites": [
+            "0xb0017c",
+            "0xb00180",
+            "0xb00184"
+          ]
+        },
+        {
+          "key": "event1",
+          "role": "localized-text",
+          "text": "年 ",
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_literal_index": 9622,
+          "branch_load_sites": [
+            "0xb001c8",
+            "0xb001cc",
+            "0xb001d0"
+          ]
+        },
+        {
+          "key": "name",
+          "role": "dynamic-name-token",
+          "text": "name{personId}",
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_literal_index": 11325,
+          "branch_load_sites": [
+            "0xb00224",
+            "0xb00228",
+            "0xb0022c"
+          ]
+        },
+        {
+          "key": "eventt1100",
+          "role": "localized-text",
+          "text": "的靈寵為其尋到了萬年靈髓，",
+          "slot_va": "0x1e6b018",
+          "handle": "0xa0004b63",
+          "metadata_literal_index": 9649,
+          "branch_load_sites": [
+            "0xb00258",
+            "0xb0025c",
+            "0xb00260"
+          ]
+        },
+        {
+          "key": "eventt1101",
+          "role": "localized-text",
+          "text": "的突破率增加20%",
+          "slot_va": "0x1e6b020",
+          "handle": "0xa0004b65",
+          "metadata_literal_index": 9650,
+          "branch_load_sites": [
+            "0xb002c8",
+            "0xb002cc",
+            "0xb002d0"
+          ]
+        }
+      ],
+      "dynamic_name_prefix": "name{personId}",
+      "output_stores": [
+        {
+          "index": 0,
+          "mov_pc": "0xb00200",
+          "store_call_pc": "0xb00204"
+        },
+        {
+          "index": 1,
+          "mov_pc": "0xb00240",
+          "store_call_pc": "0xb00244"
+        },
+        {
+          "index": 2,
+          "mov_pc": "0xb00278",
+          "store_call_pc": "0xb0027c"
+        },
+        {
+          "index": 3,
+          "mov_pc": "0xb002b0",
+          "store_call_pc": "0xb002b4"
+        },
+        {
+          "index": 4,
+          "mov_pc": "0xb002e8",
+          "store_call_pc": "0xb002ec"
+        }
+      ],
+      "resource_and_token_order": [
+        "event0",
+        "event1",
+        "name",
+        "eventt1100",
+        "eventt1101"
+      ]
+    },
+    "personal_111": {
+      "method": "infohistory.re",
+      "branch": "0xafb6e4",
+      "writer_payload": "[year, 111, pet, personId]",
+      "string_array_length": 7,
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-text",
+          "text": "第",
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_literal_index": 9620,
+          "branch_load_sites": [
+            "0xafb724",
+            "0xafb728",
+            "0xafb72c"
+          ]
+        },
+        {
+          "key": "event1",
+          "role": "localized-text",
+          "text": "年 ",
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_literal_index": 9622,
+          "branch_load_sites": [
+            "0xafb770",
+            "0xafb774",
+            "0xafb778"
+          ]
+        },
+        {
+          "key": "name",
+          "role": "dynamic-name-token",
+          "text": "name{personId}",
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_literal_index": 11325,
+          "branch_load_sites": [
+            "0xafb7cc",
+            "0xafb7d0",
+            "0xafb7d4"
+          ]
+        },
+        {
+          "key": "eventt1110",
+          "role": "localized-text",
+          "text": "為",
+          "slot_va": "0x1e6b028",
+          "handle": "0xa0004b67",
+          "metadata_literal_index": 9651,
+          "branch_load_sites": [
+            "0xafb800",
+            "0xafb804",
+            "0xafb808"
+          ]
+        },
+        {
+          "key": "eventt1111",
+          "role": "localized-text",
+          "text": "尋到了萬年靈髓，",
+          "slot_va": "0x1e6b030",
+          "handle": "0xa0004b69",
+          "metadata_literal_index": 9652,
+          "branch_load_sites": [
+            "0xafb870",
+            "0xafb874",
+            "0xafb878"
+          ]
+        },
+        {
+          "key": "eventt1101",
+          "role": "localized-text",
+          "text": "的突破率增加20%",
+          "slot_va": "0x1e6b020",
+          "handle": "0xa0004b65",
+          "metadata_literal_index": 9650,
+          "branch_load_sites": [
+            "0xafb8e0",
+            "0xafb8e4",
+            "0xafb8e8"
+          ]
+        }
+      ],
+      "dynamic_name_prefix": "name{personId}",
+      "output_stores": [
+        {
+          "index": 0,
+          "mov_pc": "0xafb7a8",
+          "store_call_pc": "0xafb7ac"
+        },
+        {
+          "index": 1,
+          "mov_pc": "0xafb7e8",
+          "store_call_pc": "0xafb7ec"
+        },
+        {
+          "index": 2,
+          "mov_pc": "0xafb820",
+          "store_call_pc": "0xafb824"
+        },
+        {
+          "index": 3,
+          "mov_pc": "0xafb858",
+          "store_call_pc": "0xafb85c"
+        },
+        {
+          "index": 4,
+          "mov_pc": "0xafb890",
+          "store_call_pc": "0xafb894"
+        },
+        {
+          "index": 5,
+          "mov_pc": "0xafb8c8",
+          "store_call_pc": "0xafb8cc"
+        },
+        {
+          "index": 6,
+          "mov_pc": "0xafb900",
+          "store_call_pc": "0xafb904"
+        }
+      ],
+      "resource_and_token_order": [
+        "event0",
+        "event1",
+        "name",
+        "eventt1110",
+        "eventt1111",
+        "eventt1101"
+      ]
+    },
+    "sect_110": {
+      "method": "history.re",
+      "branch": "0xadb2ec",
+      "writer_payload": "[110, personId]",
+      "string_array_length": 5,
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-text",
+          "text": "第",
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_literal_index": 9620,
+          "branch_load_sites": [
+            "0xadb324",
+            "0xadb328",
+            "0xadb32c"
+          ]
+        },
+        {
+          "key": "event1",
+          "role": "localized-text",
+          "text": "年 ",
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_literal_index": 9622,
+          "branch_load_sites": [
+            "0xadb368",
+            "0xadb36c",
+            "0xadb370"
+          ]
+        },
+        {
+          "key": "name",
+          "role": "dynamic-name-token",
+          "text": "name{personId}",
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_literal_index": 11325,
+          "branch_load_sites": [
+            "0xadb3c4",
+            "0xadb3c8",
+            "0xadb3cc"
+          ]
+        },
+        {
+          "key": "eventt1100",
+          "role": "localized-text",
+          "text": "的靈寵為其尋到了萬年靈髓，",
+          "slot_va": "0x1e6b018",
+          "handle": "0xa0004b63",
+          "metadata_literal_index": 9649,
+          "branch_load_sites": [
+            "0xadb3f8",
+            "0xadb3fc",
+            "0xadb400"
+          ]
+        },
+        {
+          "key": "eventt1101",
+          "role": "localized-text",
+          "text": "的突破率增加20%",
+          "slot_va": "0x1e6b020",
+          "handle": "0xa0004b65",
+          "metadata_literal_index": 9650,
+          "branch_load_sites": [
+            "0xadb46c",
+            "0xadb470",
+            "0xadb474"
+          ]
+        }
+      ],
+      "dynamic_name_prefix": "name{personId}",
+      "output_stores": [
+        {
+          "index": 0,
+          "mov_pc": "0xadb3a0",
+          "store_call_pc": "0xadb3a4"
+        },
+        {
+          "index": 1,
+          "mov_pc": "0xadb3e0",
+          "store_call_pc": "0xadb3e4"
+        },
+        {
+          "index": 2,
+          "mov_pc": "0xadb418",
+          "store_call_pc": "0xadb41c"
+        },
+        {
+          "index": 3,
+          "mov_pc": "0xadb454",
+          "store_call_pc": "0xadb458"
+        },
+        {
+          "index": 4,
+          "mov_pc": "0xadb48c",
+          "store_call_pc": "0xadb490"
+        }
+      ],
+      "resource_and_token_order": [
+        "event0",
+        "event1",
+        "name",
+        "eventt1100",
+        "eventt1101"
+      ]
+    },
+    "sect_111": {
+      "method": "history.re",
+      "branch": "0xadb0d0",
+      "writer_payload": "[111, pet, personId]",
+      "string_array_length": 7,
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-text",
+          "text": "第",
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_literal_index": 9620,
+          "branch_load_sites": [
+            "0xadb108",
+            "0xadb10c",
+            "0xadb110"
+          ]
+        },
+        {
+          "key": "event1",
+          "role": "localized-text",
+          "text": "年 ",
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_literal_index": 9622,
+          "branch_load_sites": [
+            "0xadb14c",
+            "0xadb150",
+            "0xadb154"
+          ]
+        },
+        {
+          "key": "name",
+          "role": "dynamic-name-token",
+          "text": "name{personId}",
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_literal_index": 11325,
+          "branch_load_sites": [
+            "0xadb1a8",
+            "0xadb1ac",
+            "0xadb1b0"
+          ]
+        },
+        {
+          "key": "eventt1110",
+          "role": "localized-text",
+          "text": "為",
+          "slot_va": "0x1e6b028",
+          "handle": "0xa0004b67",
+          "metadata_literal_index": 9651,
+          "branch_load_sites": [
+            "0xadb1dc",
+            "0xadb1e0",
+            "0xadb1e4"
+          ]
+        },
+        {
+          "key": "eventt1111",
+          "role": "localized-text",
+          "text": "尋到了萬年靈髓，",
+          "slot_va": "0x1e6b030",
+          "handle": "0xa0004b69",
+          "metadata_literal_index": 9652,
+          "branch_load_sites": [
+            "0xadb24c",
+            "0xadb250",
+            "0xadb254"
+          ]
+        },
+        {
+          "key": "eventt1101",
+          "role": "localized-text",
+          "text": "的突破率增加20%",
+          "slot_va": "0x1e6b020",
+          "handle": "0xa0004b65",
+          "metadata_literal_index": 9650,
+          "branch_load_sites": [
+            "0xadb2c0",
+            "0xadb2c4",
+            "0xadb2c8"
+          ]
+        }
+      ],
+      "dynamic_name_prefix": "name{personId}",
+      "output_stores": [
+        {
+          "index": 0,
+          "mov_pc": "0xadb184",
+          "store_call_pc": "0xadb188"
+        },
+        {
+          "index": 1,
+          "mov_pc": "0xadb1c4",
+          "store_call_pc": "0xadb1c8"
+        },
+        {
+          "index": 2,
+          "mov_pc": "0xadb1fc",
+          "store_call_pc": "0xadb200"
+        },
+        {
+          "index": 3,
+          "mov_pc": "0xadb234",
+          "store_call_pc": "0xadb238"
+        },
+        {
+          "index": 4,
+          "mov_pc": "0xadb26c",
+          "store_call_pc": "0xadb270"
+        },
+        {
+          "index": 5,
+          "mov_pc": "0xadb2a8",
+          "store_call_pc": "0xadb2ac"
+        },
+        {
+          "index": 6,
+          "mov_pc": "0xadb2e0",
+          "store_call_pc": "0xadb2e4"
+        }
+      ],
+      "resource_and_token_order": [
+        "event0",
+        "event1",
+        "name",
+        "eventt1110",
+        "eventt1111",
+        "eventt1101"
+      ]
+    }
+  },
+  "limitations": [
+    "Native app runtime comparison, exact history-page wrapping, and event 113 upstream RNG parity remain unverified.",
+    "The sect formatter reads root.ints['year'] synchronously; the replica stores the event-time year snapshot when available."
+  ]
+}

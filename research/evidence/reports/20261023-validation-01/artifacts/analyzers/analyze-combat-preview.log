@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:combat-preview
+> python3 scripts/decode_native_combat_preview.py
+
+{"method": {"name": "root.showfightatk", "address": "0xb71f10"}, "verified_arm64_words": 36, "verified_set_active_calls": 6, "verified_set_active_values": 8, "string_literals": 5, "branch_targets": {"0xb72564": "0xb725cc", "0xb72608": "0xb7268c"}, "labels": {"dangerous": "非常危險", "ordinary": "普普通通", "easy": "輕鬆獲勝"}, "target_scale_example_attack_100": 30.000001907348633, "output": "research/evidence/native-combat-preview-analysis.json"}

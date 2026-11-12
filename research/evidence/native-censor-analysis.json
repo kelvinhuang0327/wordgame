@@ -1,0 +1,2667 @@
+{
+  "status": "PARTIAL_WITH_LIMITATIONS",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64"
+  },
+  "source_sha256": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7"
+  },
+  "method": {
+    "name": "root.censor(System.String input)",
+    "entry_va": "0x00b59d18",
+    "list_add_call_count": 326,
+    "unique_literal_count": 303,
+    "list_add_method": {
+      "usage_global": "0x1e43c80",
+      "encoded_usage": "0xc000686b",
+      "usage_kind": "MethodRef",
+      "method_spec_index": 13365,
+      "method_definition_index": 10236,
+      "method_token": "0x60027fd",
+      "declaring_type": "System.Collections.Generic.List`1",
+      "method_name": "Add",
+      "generic_class_inst_index": 113,
+      "generic_method_inst_index": -1
+    },
+    "replacement": {
+      "value": "***",
+      "literal_index": 603,
+      "usage_handle": "0xa00004b7",
+      "storage_va": "0x1e59588"
+    },
+    "replace_overload": "System.String.Replace(System.String oldValue, System.String newValue)",
+    "replace_entry_va": "0xe029d8",
+    "old_value_construction": {
+      "native_helper_stub": "0x197f928",
+      "resolved_stub_symbol": "_memcpy",
+      "status": "The oldValue is passed from a stack temporary prepared through a helper and memcpy; its exact characters remain unresolved, so exceptional behavior is not claimed."
+    },
+    "return_dataflow": {
+      "loop_reloads_original_input": true,
+      "replace_return_saved_back_to_input": false,
+      "replace_return_value": "System.String.Replace returns through X0 after String.ReplaceHelper.",
+      "root_censor_returns": "X19, which holds the original input loaded from the argument stack slot.",
+      "normal_string_output_changes": false
+    },
+    "terms_in_native_add_order": [
+      "习近平",
+      "平近习",
+      "xjp",
+      "习太子",
+      "习明泽",
+      "老习",
+      "温家宝",
+      "温加宝",
+      "温x",
+      "温jia宝",
+      "温宝宝",
+      "温加饱",
+      "温加保",
+      "张培莉",
+      "温云松",
+      "温如春",
+      "温jb",
+      "胡温",
+      "胡x",
+      "胡jt",
+      "胡boss",
+      "胡总",
+      "胡王八",
+      "hujintao",
+      "胡jintao",
+      "胡j涛",
+      "胡惊涛",
+      "胡景涛",
+      "胡紧掏",
+      "湖紧掏",
+      "胡紧套",
+      "锦涛",
+      "hjt",
+      "胡派",
+      "胡主席",
+      "刘永清",
+      "胡海峰",
+      "胡海清",
+      "江泽民",
+      "民泽江",
+      "江胡",
+      "江哥",
+      "江主席",
+      "江书记",
+      "江浙闽",
+      "江沢民",
+      "江浙民",
+      "择民",
+      "则民",
+      "茳泽民",
+      "zemin",
+      "ze民",
+      "老江",
+      "老j",
+      "江core",
+      "江x",
+      "江派",
+      "江zm",
+      "jzm",
+      "江戏子",
+      "江蛤蟆",
+      "江某某",
+      "江贼",
+      "江猪",
+      "江氏集团",
+      "江绵恒",
+      "江绵康",
+      "王冶坪",
+      "江泽慧",
+      "邓小平",
+      "平小邓",
+      "xiao平",
+      "邓xp",
+      "邓晓平",
+      "邓朴方",
+      "邓榕",
+      "邓质方",
+      "毛泽东",
+      "猫泽东",
+      "猫则东",
+      "猫贼洞",
+      "毛zd",
+      "毛zx",
+      "z东",
+      "ze东",
+      "泽d",
+      "zedong",
+      "毛太祖",
+      "毛相",
+      "主席画像",
+      "改革历程",
+      "朱镕基",
+      "朱容基",
+      "朱镕鸡",
+      "朱容鸡",
+      "朱云来",
+      "李鹏",
+      "李peng",
+      "里鹏",
+      "李月月鸟",
+      "李小鹏",
+      "李小琳",
+      "华主席",
+      "华国",
+      "国锋",
+      "国峰",
+      "锋同志",
+      "白春礼",
+      "薄熙来",
+      "薄一波",
+      "蔡赴朝",
+      "蔡武",
+      "曹刚川",
+      "常万全",
+      "陈炳德",
+      "陈德铭",
+      "陈建国",
+      "陈良宇",
+      "陈绍基",
+      "陈同海",
+      "陈至立",
+      "戴秉国",
+      "丁一平",
+      "董建华",
+      "杜德印",
+      "杜世成",
+      "傅锐",
+      "郭伯雄",
+      "郭金龙",
+      "贺国强",
+      "胡春华",
+      "耀邦",
+      "华建敏",
+      "黄华华",
+      "黄丽满",
+      "黄兴国",
+      "回良玉",
+      "贾庆林",
+      "贾廷安",
+      "靖志远",
+      "李长春",
+      "李春城",
+      "李建国",
+      "李克强",
+      "李岚清",
+      "李沛瑶",
+      "李荣融",
+      "李瑞环",
+      "李铁映",
+      "李先念",
+      "李学举",
+      "李源潮",
+      "栗智",
+      "梁光烈",
+      "廖锡龙",
+      "林树森",
+      "林炎志",
+      "林左鸣",
+      "令计划",
+      "柳斌杰",
+      "刘奇葆",
+      "刘少奇",
+      "刘延东",
+      "刘云山",
+      "刘志军",
+      "龙新民",
+      "路甬祥",
+      "罗箭",
+      "吕祖善",
+      "马飚",
+      "马恺",
+      "孟建柱",
+      "欧广源",
+      "强卫",
+      "沈跃跃",
+      "宋平顺",
+      "粟戎生",
+      "苏树林",
+      "孙家正",
+      "铁凝",
+      "屠光绍",
+      "王东明",
+      "汪东兴",
+      "王鸿举",
+      "王沪宁",
+      "王乐泉",
+      "王洛林",
+      "王岐山",
+      "王胜俊",
+      "王太华",
+      "王学军",
+      "王兆国",
+      "王振华",
+      "吴邦国",
+      "吴定富",
+      "吴官正",
+      "无官正",
+      "吴胜利",
+      "吴仪",
+      "奚国华",
+      "习仲勋",
+      "徐才厚",
+      "许其亮",
+      "徐绍史",
+      "杨洁篪",
+      "叶剑英",
+      "由喜贵",
+      "于幼军",
+      "俞正声",
+      "袁纯清",
+      "曾培炎",
+      "曾庆红",
+      "曾宪梓",
+      "曾荫权",
+      "张德江",
+      "张定发",
+      "张高丽",
+      "张立昌",
+      "张荣坤",
+      "张志国",
+      "赵洪祝",
+      "紫阳",
+      "周生贤",
+      "周永康",
+      "朱海仑",
+      "中南海",
+      "大陆当局",
+      "中国当局",
+      "北京当局",
+      "共产党",
+      "党产共",
+      "共贪党",
+      "阿共",
+      "产党共",
+      "公产党",
+      "工产党",
+      "共c党",
+      "共x党",
+      "共铲",
+      "供产",
+      "共惨",
+      "供铲党",
+      "供铲谠",
+      "供铲裆",
+      "共残党",
+      "共残主义",
+      "共产主义的幽灵",
+      "拱铲",
+      "老共",
+      "中共",
+      "中珙",
+      "中gong",
+      "gc党",
+      "贡挡",
+      "gong党",
+      "g产",
+      "狗产蛋",
+      "共残裆",
+      "恶党",
+      "邪党",
+      "共产专制",
+      "共产王朝",
+      "裆中央",
+      "土共",
+      "土g",
+      "共狗",
+      "g匪",
+      "共匪",
+      "仇共",
+      "政府",
+      "症腐",
+      "政腐",
+      "政付",
+      "正府",
+      "政俯",
+      "政f",
+      "zhengfu",
+      "政zhi",
+      "挡中央",
+      "档中央",
+      "中央领导",
+      "中国zf",
+      "中央zf",
+      "国wu院",
+      "中华帝国",
+      "gong和",
+      "大陆官方",
+      "北京政权",
+      "江泽民",
+      "胡锦涛",
+      "温家宝",
+      "习近平",
+      "习仲勋",
+      "贺国强",
+      "贺子珍",
+      "周永康",
+      "李长春",
+      "李德生",
+      "王岐山",
+      "姚依林",
+      "回良玉",
+      "李源潮",
+      "李干成",
+      "戴秉国",
+      "黄镇",
+      "刘延东",
+      "刘瑞龙",
+      "俞正声",
+      "黄敬",
+      "薄熙",
+      "薄一波",
+      "周小川",
+      "周建南",
+      "温云松",
+      "徐明",
+      "江泽慧",
+      "江绵恒",
+      "江绵康",
+      "李小鹏",
+      "李鹏",
+      "李小琳",
+      "朱云来",
+      "朱容基",
+      "法轮功",
+      "李洪志",
+      "新疆骚乱"
+    ],
+    "term_call_sites": [
+      {
+        "order": 0,
+        "call_va": "0xb5ac70",
+        "literal_slot_va": "0x1e72730",
+        "literal_index": 13460,
+        "term": "习近平"
+      },
+      {
+        "order": 1,
+        "call_va": "0xb5ac80",
+        "literal_slot_va": "0x1e729d0",
+        "literal_index": 13544,
+        "term": "平近习"
+      },
+      {
+        "order": 2,
+        "call_va": "0xb5ac90",
+        "literal_slot_va": "0x1e71ce8",
+        "literal_index": 13131,
+        "term": "xjp"
+      },
+      {
+        "order": 3,
+        "call_va": "0xb5aca0",
+        "literal_slot_va": "0x1e72720",
+        "literal_index": 13458,
+        "term": "习太子"
+      },
+      {
+        "order": 4,
+        "call_va": "0xb5acb8",
+        "literal_slot_va": "0x1e72728",
+        "literal_index": 13459,
+        "term": "习明泽"
+      },
+      {
+        "order": 5,
+        "call_va": "0xb5acd0",
+        "literal_slot_va": "0x1e72e80",
+        "literal_index": 13694,
+        "term": "老习"
+      },
+      {
+        "order": 6,
+        "call_va": "0xb5ace0",
+        "literal_slot_va": "0x1e72da8",
+        "literal_index": 13667,
+        "term": "温家宝"
+      },
+      {
+        "order": 7,
+        "call_va": "0xb5acf8",
+        "literal_slot_va": "0x1e72d88",
+        "literal_index": 13663,
+        "term": "温加宝"
+      },
+      {
+        "order": 8,
+        "call_va": "0xb5ad10",
+        "literal_slot_va": "0x1e72d70",
+        "literal_index": 13660,
+        "term": "温x"
+      },
+      {
+        "order": 9,
+        "call_va": "0xb5ad28",
+        "literal_slot_va": "0x1e72d68",
+        "literal_index": 13659,
+        "term": "温jia宝"
+      },
+      {
+        "order": 10,
+        "call_va": "0xb5ad40",
+        "literal_slot_va": "0x1e72da0",
+        "literal_index": 13666,
+        "term": "温宝宝"
+      },
+      {
+        "order": 11,
+        "call_va": "0xb5ad58",
+        "literal_slot_va": "0x1e72d90",
+        "literal_index": 13664,
+        "term": "温加饱"
+      },
+      {
+        "order": 12,
+        "call_va": "0xb5ad70",
+        "literal_slot_va": "0x1e72d80",
+        "literal_index": 13662,
+        "term": "温加保"
+      },
+      {
+        "order": 13,
+        "call_va": "0xb5ad88",
+        "literal_slot_va": "0x1e729f0",
+        "literal_index": 13548,
+        "term": "张培莉"
+      },
+      {
+        "order": 14,
+        "call_va": "0xb5ad98",
+        "literal_slot_va": "0x1e72d78",
+        "literal_index": 13661,
+        "term": "温云松"
+      },
+      {
+        "order": 15,
+        "call_va": "0xb5adb0",
+        "literal_slot_va": "0x1e72d98",
+        "literal_index": 13665,
+        "term": "温如春"
+      },
+      {
+        "order": 16,
+        "call_va": "0xb5adc8",
+        "literal_slot_va": "0x1e72d60",
+        "literal_index": 13658,
+        "term": "温jb"
+      },
+      {
+        "order": 17,
+        "call_va": "0xb5ade0",
+        "literal_slot_va": "0x1e72f00",
+        "literal_index": 13710,
+        "term": "胡温"
+      },
+      {
+        "order": 18,
+        "call_va": "0xb5adf8",
+        "literal_slot_va": "0x1e72eb8",
+        "literal_index": 13701,
+        "term": "胡x"
+      },
+      {
+        "order": 19,
+        "call_va": "0xb5ae10",
+        "literal_slot_va": "0x1e72ea8",
+        "literal_index": 13699,
+        "term": "胡jt"
+      },
+      {
+        "order": 20,
+        "call_va": "0xb5ae28",
+        "literal_slot_va": "0x1e72e98",
+        "literal_index": 13697,
+        "term": "胡boss"
+      },
+      {
+        "order": 21,
+        "call_va": "0xb5ae40",
+        "literal_slot_va": "0x1e72ec8",
+        "literal_index": 13703,
+        "term": "胡总"
+      },
+      {
+        "order": 22,
+        "call_va": "0xb5ae58",
+        "literal_slot_va": "0x1e72f08",
+        "literal_index": 13711,
+        "term": "胡王八"
+      },
+      {
+        "order": 23,
+        "call_va": "0xb5ae70",
+        "literal_slot_va": "0x1e6cc70",
+        "literal_index": 10556,
+        "term": "hujintao"
+      },
+      {
+        "order": 24,
+        "call_va": "0xb5ae88",
+        "literal_slot_va": "0x1e72ea0",
+        "literal_index": 13698,
+        "term": "胡jintao"
+      },
+      {
+        "order": 25,
+        "call_va": "0xb5aea0",
+        "literal_slot_va": "0x1e72eb0",
+        "literal_index": 13700,
+        "term": "胡j涛"
+      },
+      {
+        "order": 26,
+        "call_va": "0xb5aeb8",
+        "literal_slot_va": "0x1e72ed0",
+        "literal_index": 13704,
+        "term": "胡惊涛"
+      },
+      {
+        "order": 27,
+        "call_va": "0xb5aed0",
+        "literal_slot_va": "0x1e72ee0",
+        "literal_index": 13706,
+        "term": "胡景涛"
+      },
+      {
+        "order": 28,
+        "call_va": "0xb5aee8",
+        "literal_slot_va": "0x1e72f18",
+        "literal_index": 13713,
+        "term": "胡紧掏"
+      },
+      {
+        "order": 29,
+        "call_va": "0xb5af00",
+        "literal_slot_va": "0x1e72db0",
+        "literal_index": 13668,
+        "term": "湖紧掏"
+      },
+      {
+        "order": 30,
+        "call_va": "0xb5af18",
+        "literal_slot_va": "0x1e72f10",
+        "literal_index": 13712,
+        "term": "胡紧套"
+      },
+      {
+        "order": 31,
+        "call_va": "0xb5af30",
+        "literal_slot_va": "0x1e73100",
+        "literal_index": 13774,
+        "term": "锦涛"
+      },
+      {
+        "order": 32,
+        "call_va": "0xb5af48",
+        "literal_slot_va": "0x1e6c978",
+        "literal_index": 10461,
+        "term": "hjt"
+      },
+      {
+        "order": 33,
+        "call_va": "0xb5af60",
+        "literal_slot_va": "0x1e72ee8",
+        "literal_index": 13707,
+        "term": "胡派"
+      },
+      {
+        "order": 34,
+        "call_va": "0xb5af78",
+        "literal_slot_va": "0x1e72ec0",
+        "literal_index": 13702,
+        "term": "胡主席"
+      },
+      {
+        "order": 35,
+        "call_va": "0xb5af90",
+        "literal_slot_va": "0x1e72860",
+        "literal_index": 13498,
+        "term": "刘永清"
+      },
+      {
+        "order": 36,
+        "call_va": "0xb5afa8",
+        "literal_slot_va": "0x1e72ef0",
+        "literal_index": 13708,
+        "term": "胡海峰"
+      },
+      {
+        "order": 37,
+        "call_va": "0xb5afc0",
+        "literal_slot_va": "0x1e72ef8",
+        "literal_index": 13709,
+        "term": "胡海清"
+      },
+      {
+        "order": 38,
+        "call_va": "0xb5afd8",
+        "literal_slot_va": "0x1e72cf0",
+        "literal_index": 13644,
+        "term": "江泽民"
+      },
+      {
+        "order": 39,
+        "call_va": "0xb5aff0",
+        "literal_slot_va": "0x1e72c90",
+        "literal_index": 13632,
+        "term": "民泽江"
+      },
+      {
+        "order": 40,
+        "call_va": "0xb5b008",
+        "literal_slot_va": "0x1e72d28",
+        "literal_index": 13651,
+        "term": "江胡"
+      },
+      {
+        "order": 41,
+        "call_va": "0xb5b020",
+        "literal_slot_va": "0x1e72cc0",
+        "literal_index": 13638,
+        "term": "江哥"
+      },
+      {
+        "order": 42,
+        "call_va": "0xb5b038",
+        "literal_slot_va": "0x1e72cb0",
+        "literal_index": 13636,
+        "term": "江主席"
+      },
+      {
+        "order": 43,
+        "call_va": "0xb5b050",
+        "literal_slot_va": "0x1e72cb8",
+        "literal_index": 13637,
+        "term": "江书记"
+      },
+      {
+        "order": 44,
+        "call_va": "0xb5b068",
+        "literal_slot_va": "0x1e72d08",
+        "literal_index": 13647,
+        "term": "江浙闽"
+      },
+      {
+        "order": 45,
+        "call_va": "0xb5b080",
+        "literal_slot_va": "0x1e72ce0",
+        "literal_index": 13642,
+        "term": "江沢民"
+      },
+      {
+        "order": 46,
+        "call_va": "0xb5b098",
+        "literal_slot_va": "0x1e72d00",
+        "literal_index": 13646,
+        "term": "江浙民"
+      },
+      {
+        "order": 47,
+        "call_va": "0xb5b0b0",
+        "literal_slot_va": "0x1e72a58",
+        "literal_index": 13561,
+        "term": "择民"
+      },
+      {
+        "order": 48,
+        "call_va": "0xb5b0c8",
+        "literal_slot_va": "0x1e72870",
+        "literal_index": 13500,
+        "term": "则民"
+      },
+      {
+        "order": 49,
+        "call_va": "0xb5b0e0",
+        "literal_slot_va": "0x1e72f30",
+        "literal_index": 13716,
+        "term": "茳泽民"
+      },
+      {
+        "order": 50,
+        "call_va": "0xb5b0f8",
+        "literal_slot_va": "0x1e71f10",
+        "literal_index": 13200,
+        "term": "zemin"
+      },
+      {
+        "order": 51,
+        "call_va": "0xb5b110",
+        "literal_slot_va": "0x1e71f20",
+        "literal_index": 13202,
+        "term": "ze民"
+      },
+      {
+        "order": 52,
+        "call_va": "0xb5b128",
+        "literal_slot_va": "0x1e72e90",
+        "literal_index": 13696,
+        "term": "老江"
+      },
+      {
+        "order": 53,
+        "call_va": "0xb5b140",
+        "literal_slot_va": "0x1e72e78",
+        "literal_index": 13693,
+        "term": "老j"
+      },
+      {
+        "order": 54,
+        "call_va": "0xb5b158",
+        "literal_slot_va": "0x1e72c98",
+        "literal_index": 13633,
+        "term": "江core"
+      },
+      {
+        "order": 55,
+        "call_va": "0xb5b170",
+        "literal_slot_va": "0x1e72ca0",
+        "literal_index": 13634,
+        "term": "江x"
+      },
+      {
+        "order": 56,
+        "call_va": "0xb5b188",
+        "literal_slot_va": "0x1e72cf8",
+        "literal_index": 13645,
+        "term": "江派"
+      },
+      {
+        "order": 57,
+        "call_va": "0xb5b1a0",
+        "literal_slot_va": "0x1e72ca8",
+        "literal_index": 13635,
+        "term": "江zm"
+      },
+      {
+        "order": 58,
+        "call_va": "0xb5b1b8",
+        "literal_slot_va": "0x1e6d760",
+        "literal_index": 10906,
+        "term": "jzm"
+      },
+      {
+        "order": 59,
+        "call_va": "0xb5b1d0",
+        "literal_slot_va": "0x1e72cc8",
+        "literal_index": 13639,
+        "term": "江戏子"
+      },
+      {
+        "order": 60,
+        "call_va": "0xb5b1e8",
+        "literal_slot_va": "0x1e72d30",
+        "literal_index": 13652,
+        "term": "江蛤蟆"
+      },
+      {
+        "order": 61,
+        "call_va": "0xb5b200",
+        "literal_slot_va": "0x1e72cd0",
+        "literal_index": 13640,
+        "term": "江某某"
+      },
+      {
+        "order": 62,
+        "call_va": "0xb5b218",
+        "literal_slot_va": "0x1e72d38",
+        "literal_index": 13653,
+        "term": "江贼"
+      },
+      {
+        "order": 63,
+        "call_va": "0xb5b230",
+        "literal_slot_va": "0x1e72d10",
+        "literal_index": 13648,
+        "term": "江猪"
+      },
+      {
+        "order": 64,
+        "call_va": "0xb5b248",
+        "literal_slot_va": "0x1e72cd8",
+        "literal_index": 13641,
+        "term": "江氏集团"
+      },
+      {
+        "order": 65,
+        "call_va": "0xb5b260",
+        "literal_slot_va": "0x1e72d20",
+        "literal_index": 13650,
+        "term": "江绵恒"
+      },
+      {
+        "order": 66,
+        "call_va": "0xb5b278",
+        "literal_slot_va": "0x1e72d18",
+        "literal_index": 13649,
+        "term": "江绵康"
+      },
+      {
+        "order": 67,
+        "call_va": "0xb5b290",
+        "literal_slot_va": "0x1e72df0",
+        "literal_index": 13676,
+        "term": "王冶坪"
+      },
+      {
+        "order": 68,
+        "call_va": "0xb5b2a8",
+        "literal_slot_va": "0x1e72ce8",
+        "literal_index": 13643,
+        "term": "江泽慧"
+      },
+      {
+        "order": 69,
+        "call_va": "0xb5b2c0",
+        "literal_slot_va": "0x1e730a8",
+        "literal_index": 13763,
+        "term": "邓小平"
+      },
+      {
+        "order": 70,
+        "call_va": "0xb5b2d8",
+        "literal_slot_va": "0x1e729c0",
+        "literal_index": 13542,
+        "term": "平小邓"
+      },
+      {
+        "order": 71,
+        "call_va": "0xb5b2f0",
+        "literal_slot_va": "0x1e71ce0",
+        "literal_index": 13130,
+        "term": "xiao平"
+      },
+      {
+        "order": 72,
+        "call_va": "0xb5b308",
+        "literal_slot_va": "0x1e730a0",
+        "literal_index": 13762,
+        "term": "邓xp"
+      },
+      {
+        "order": 73,
+        "call_va": "0xb5b320",
+        "literal_slot_va": "0x1e730b0",
+        "literal_index": 13764,
+        "term": "邓晓平"
+      },
+      {
+        "order": 74,
+        "call_va": "0xb5b338",
+        "literal_slot_va": "0x1e730b8",
+        "literal_index": 13765,
+        "term": "邓朴方"
+      },
+      {
+        "order": 75,
+        "call_va": "0xb5b350",
+        "literal_slot_va": "0x1e730c0",
+        "literal_index": 13766,
+        "term": "邓榕"
+      },
+      {
+        "order": 76,
+        "call_va": "0xb5b368",
+        "literal_slot_va": "0x1e730c8",
+        "literal_index": 13767,
+        "term": "邓质方"
+      },
+      {
+        "order": 77,
+        "call_va": "0xb5b380",
+        "literal_slot_va": "0x1e72c80",
+        "literal_index": 13630,
+        "term": "毛泽东"
+      },
+      {
+        "order": 78,
+        "call_va": "0xb5b398",
+        "literal_slot_va": "0x1e72dc8",
+        "literal_index": 13671,
+        "term": "猫泽东"
+      },
+      {
+        "order": 79,
+        "call_va": "0xb5b3b0",
+        "literal_slot_va": "0x1e72dc0",
+        "literal_index": 13670,
+        "term": "猫则东"
+      },
+      {
+        "order": 80,
+        "call_va": "0xb5b3c8",
+        "literal_slot_va": "0x1e72dd0",
+        "literal_index": 13672,
+        "term": "猫贼洞"
+      },
+      {
+        "order": 81,
+        "call_va": "0xb5b3e0",
+        "literal_slot_va": "0x1e72c68",
+        "literal_index": 13627,
+        "term": "毛zd"
+      },
+      {
+        "order": 82,
+        "call_va": "0xb5b3f8",
+        "literal_slot_va": "0x1e72c70",
+        "literal_index": 13628,
+        "term": "毛zx"
+      },
+      {
+        "order": 83,
+        "call_va": "0xb5b410",
+        "literal_slot_va": "0x1e71fb0",
+        "literal_index": 13220,
+        "term": "z东"
+      },
+      {
+        "order": 84,
+        "call_va": "0xb5b428",
+        "literal_slot_va": "0x1e71f18",
+        "literal_index": 13201,
+        "term": "ze东"
+      },
+      {
+        "order": 85,
+        "call_va": "0xb5b440",
+        "literal_slot_va": "0x1e72d58",
+        "literal_index": 13657,
+        "term": "泽d"
+      },
+      {
+        "order": 86,
+        "call_va": "0xb5b458",
+        "literal_slot_va": "0x1e71f08",
+        "literal_index": 13199,
+        "term": "zedong"
+      },
+      {
+        "order": 87,
+        "call_va": "0xb5b470",
+        "literal_slot_va": "0x1e72c78",
+        "literal_index": 13629,
+        "term": "毛太祖"
+      },
+      {
+        "order": 88,
+        "call_va": "0xb5b488",
+        "literal_slot_va": "0x1e72c88",
+        "literal_index": 13631,
+        "term": "毛相"
+      },
+      {
+        "order": 89,
+        "call_va": "0xb5b4a0",
+        "literal_slot_va": "0x1e72710",
+        "literal_index": 13456,
+        "term": "主席画像"
+      },
+      {
+        "order": 90,
+        "call_va": "0xb5b4b8",
+        "literal_slot_va": "0x1e72a70",
+        "literal_index": 13564,
+        "term": "改革历程"
+      },
+      {
+        "order": 91,
+        "call_va": "0xb5b4d0",
+        "literal_slot_va": "0x1e72b50",
+        "literal_index": 13592,
+        "term": "朱镕基"
+      },
+      {
+        "order": 92,
+        "call_va": "0xb5b4e8",
+        "literal_slot_va": "0x1e72b38",
+        "literal_index": 13589,
+        "term": "朱容基"
+      },
+      {
+        "order": 93,
+        "call_va": "0xb5b500",
+        "literal_slot_va": "0x1e72b58",
+        "literal_index": 13593,
+        "term": "朱镕鸡"
+      },
+      {
+        "order": 94,
+        "call_va": "0xb5b518",
+        "literal_slot_va": "0x1e72b40",
+        "literal_index": 13590,
+        "term": "朱容鸡"
+      },
+      {
+        "order": 95,
+        "call_va": "0xb5b530",
+        "literal_slot_va": "0x1e72b30",
+        "literal_index": 13588,
+        "term": "朱云来"
+      },
+      {
+        "order": 96,
+        "call_va": "0xb5b548",
+        "literal_slot_va": "0x1e72bf8",
+        "literal_index": 13613,
+        "term": "李鹏"
+      },
+      {
+        "order": 97,
+        "call_va": "0xb5b560",
+        "literal_slot_va": "0x1e72b60",
+        "literal_index": 13594,
+        "term": "李peng"
+      },
+      {
+        "order": 98,
+        "call_va": "0xb5b578",
+        "literal_slot_va": "0x1e730e8",
+        "literal_index": 13771,
+        "term": "里鹏"
+      },
+      {
+        "order": 99,
+        "call_va": "0xb5b590",
+        "literal_slot_va": "0x1e72bb8",
+        "literal_index": 13605,
+        "term": "李月月鸟"
+      },
+      {
+        "order": 100,
+        "call_va": "0xb5b5a8",
+        "literal_slot_va": "0x1e72b88",
+        "literal_index": 13599,
+        "term": "李小鹏"
+      },
+      {
+        "order": 101,
+        "call_va": "0xb5b5c0",
+        "literal_slot_va": "0x1e72b80",
+        "literal_index": 13598,
+        "term": "李小琳"
+      },
+      {
+        "order": 102,
+        "call_va": "0xb5b5d8",
+        "literal_slot_va": "0x1e72888",
+        "literal_index": 13503,
+        "term": "华主席"
+      },
+      {
+        "order": 103,
+        "call_va": "0xb5b5f0",
+        "literal_slot_va": "0x1e72890",
+        "literal_index": 13504,
+        "term": "华国"
+      },
+      {
+        "order": 104,
+        "call_va": "0xb5b608",
+        "literal_slot_va": "0x1e72910",
+        "literal_index": 13520,
+        "term": "国锋"
+      },
+      {
+        "order": 105,
+        "call_va": "0xb5b620",
+        "literal_slot_va": "0x1e72908",
+        "literal_index": 13519,
+        "term": "国峰"
+      },
+      {
+        "order": 106,
+        "call_va": "0xb5b638",
+        "literal_slot_va": "0x1e730f8",
+        "literal_index": 13773,
+        "term": "锋同志"
+      },
+      {
+        "order": 107,
+        "call_va": "0xb5b650",
+        "literal_slot_va": "0x1e72e48",
+        "literal_index": 13687,
+        "term": "白春礼"
+      },
+      {
+        "order": 108,
+        "call_va": "0xb5b668",
+        "literal_slot_va": "0x1e72f60",
+        "literal_index": 13722,
+        "term": "薄熙来"
+      },
+      {
+        "order": 109,
+        "call_va": "0xb5b680",
+        "literal_slot_va": "0x1e72f50",
+        "literal_index": 13720,
+        "term": "薄一波"
+      },
+      {
+        "order": 110,
+        "call_va": "0xb5b698",
+        "literal_slot_va": "0x1e72f48",
+        "literal_index": 13719,
+        "term": "蔡赴朝"
+      },
+      {
+        "order": 111,
+        "call_va": "0xb5b6b0",
+        "literal_slot_va": "0x1e72f40",
+        "literal_index": 13718,
+        "term": "蔡武"
+      },
+      {
+        "order": 112,
+        "call_va": "0xb5b6c8",
+        "literal_slot_va": "0x1e72af8",
+        "literal_index": 13581,
+        "term": "曹刚川"
+      },
+      {
+        "order": 113,
+        "call_va": "0xb5b6e0",
+        "literal_slot_va": "0x1e729b0",
+        "literal_index": 13540,
+        "term": "常万全"
+      },
+      {
+        "order": 114,
+        "call_va": "0xb5b6f8",
+        "literal_slot_va": "0x1e73128",
+        "literal_index": 13779,
+        "term": "陈炳德"
+      },
+      {
+        "order": 115,
+        "call_va": "0xb5b710",
+        "literal_slot_va": "0x1e73120",
+        "literal_index": 13778,
+        "term": "陈德铭"
+      },
+      {
+        "order": 116,
+        "call_va": "0xb5b728",
+        "literal_slot_va": "0x1e73118",
+        "literal_index": 13777,
+        "term": "陈建国"
+      },
+      {
+        "order": 117,
+        "call_va": "0xb5b740",
+        "literal_slot_va": "0x1e73140",
+        "literal_index": 13782,
+        "term": "陈良宇"
+      },
+      {
+        "order": 118,
+        "call_va": "0xb5b758",
+        "literal_slot_va": "0x1e73130",
+        "literal_index": 13780,
+        "term": "陈绍基"
+      },
+      {
+        "order": 119,
+        "call_va": "0xb5b770",
+        "literal_slot_va": "0x1e73110",
+        "literal_index": 13776,
+        "term": "陈同海"
+      },
+      {
+        "order": 120,
+        "call_va": "0xb5b788",
+        "literal_slot_va": "0x1e73138",
+        "literal_index": 13781,
+        "term": "陈至立"
+      },
+      {
+        "order": 121,
+        "call_va": "0xb5b7a0",
+        "literal_slot_va": "0x1e72a50",
+        "literal_index": 13560,
+        "term": "戴秉国"
+      },
+      {
+        "order": 122,
+        "call_va": "0xb5b7b8",
+        "literal_slot_va": "0x1e726b0",
+        "literal_index": 13444,
+        "term": "丁一平"
+      },
+      {
+        "order": 123,
+        "call_va": "0xb5b7d0",
+        "literal_slot_va": "0x1e72f38",
+        "literal_index": 13717,
+        "term": "董建华"
+      },
+      {
+        "order": 124,
+        "call_va": "0xb5b7e8",
+        "literal_slot_va": "0x1e72c08",
+        "literal_index": 13615,
+        "term": "杜德印"
+      },
+      {
+        "order": 125,
+        "call_va": "0xb5b800",
+        "literal_slot_va": "0x1e72c00",
+        "literal_index": 13614,
+        "term": "杜世成"
+      },
+      {
+        "order": 126,
+        "call_va": "0xb5b818",
+        "literal_slot_va": "0x1e72790",
+        "literal_index": 13472,
+        "term": "傅锐"
+      },
+      {
+        "order": 127,
+        "call_va": "0xb5b830",
+        "literal_slot_va": "0x1e730d8",
+        "literal_index": 13769,
+        "term": "郭伯雄"
+      },
+      {
+        "order": 128,
+        "call_va": "0xb5b848",
+        "literal_slot_va": "0x1e730e0",
+        "literal_index": 13770,
+        "term": "郭金龙"
+      },
+      {
+        "order": 129,
+        "call_va": "0xb5b860",
+        "literal_slot_va": "0x1e72fc0",
+        "literal_index": 13734,
+        "term": "贺国强"
+      },
+      {
+        "order": 130,
+        "call_va": "0xb5b878",
+        "literal_slot_va": "0x1e72ed8",
+        "literal_index": 13705,
+        "term": "胡春华"
+      },
+      {
+        "order": 131,
+        "call_va": "0xb5b890",
+        "literal_slot_va": "0x1e72e70",
+        "literal_index": 13692,
+        "term": "耀邦"
+      },
+      {
+        "order": 132,
+        "call_va": "0xb5b8a8",
+        "literal_slot_va": "0x1e72898",
+        "literal_index": 13505,
+        "term": "华建敏"
+      },
+      {
+        "order": 133,
+        "call_va": "0xb5b8c0",
+        "literal_slot_va": "0x1e73170",
+        "literal_index": 13788,
+        "term": "黄华华"
+      },
+      {
+        "order": 134,
+        "call_va": "0xb5b8d8",
+        "literal_slot_va": "0x1e73160",
+        "literal_index": 13786,
+        "term": "黄丽满"
+      },
+      {
+        "order": 135,
+        "call_va": "0xb5b8f0",
+        "literal_slot_va": "0x1e73168",
+        "literal_index": 13787,
+        "term": "黄兴国"
+      },
+      {
+        "order": 136,
+        "call_va": "0xb5b908",
+        "literal_slot_va": "0x1e728f8",
+        "literal_index": 13517,
+        "term": "回良玉"
+      },
+      {
+        "order": 137,
+        "call_va": "0xb5b920",
+        "literal_slot_va": "0x1e72fd0",
+        "literal_index": 13736,
+        "term": "贾庆林"
+      },
+      {
+        "order": 138,
+        "call_va": "0xb5b938",
+        "literal_slot_va": "0x1e72fd8",
+        "literal_index": 13737,
+        "term": "贾廷安"
+      },
+      {
+        "order": 139,
+        "call_va": "0xb5b950",
+        "literal_slot_va": "0x1e73148",
+        "literal_index": 13783,
+        "term": "靖志远"
+      },
+      {
+        "order": 140,
+        "call_va": "0xb5b968",
+        "literal_slot_va": "0x1e72bf0",
+        "literal_index": 13612,
+        "term": "李长春"
+      },
+      {
+        "order": 141,
+        "call_va": "0xb5b980",
+        "literal_slot_va": "0x1e72bb0",
+        "literal_index": 13604,
+        "term": "李春城"
+      },
+      {
+        "order": 142,
+        "call_va": "0xb5b998",
+        "literal_slot_va": "0x1e72ba0",
+        "literal_index": 13602,
+        "term": "李建国"
+      },
+      {
+        "order": 143,
+        "call_va": "0xb5b9b0",
+        "literal_slot_va": "0x1e72b70",
+        "literal_index": 13596,
+        "term": "李克强"
+      },
+      {
+        "order": 144,
+        "call_va": "0xb5b9c8",
+        "literal_slot_va": "0x1e72b90",
+        "literal_index": 13600,
+        "term": "李岚清"
+      },
+      {
+        "order": 145,
+        "call_va": "0xb5b9e0",
+        "literal_slot_va": "0x1e72bc0",
+        "literal_index": 13606,
+        "term": "李沛瑶"
+      },
+      {
+        "order": 146,
+        "call_va": "0xb5b9f8",
+        "literal_slot_va": "0x1e72be0",
+        "literal_index": 13610,
+        "term": "李荣融"
+      },
+      {
+        "order": 147,
+        "call_va": "0xb5ba10",
+        "literal_slot_va": "0x1e72bd8",
+        "literal_index": 13609,
+        "term": "李瑞环"
+      },
+      {
+        "order": 148,
+        "call_va": "0xb5ba28",
+        "literal_slot_va": "0x1e72be8",
+        "literal_index": 13611,
+        "term": "李铁映"
+      },
+      {
+        "order": 149,
+        "call_va": "0xb5ba40",
+        "literal_slot_va": "0x1e72b68",
+        "literal_index": 13595,
+        "term": "李先念"
+      },
+      {
+        "order": 150,
+        "call_va": "0xb5ba58",
+        "literal_slot_va": "0x1e72b78",
+        "literal_index": 13597,
+        "term": "李学举"
+      },
+      {
+        "order": 151,
+        "call_va": "0xb5ba70",
+        "literal_slot_va": "0x1e72bd0",
+        "literal_index": 13608,
+        "term": "李源潮"
+      },
+      {
+        "order": 152,
+        "call_va": "0xb5ba88",
+        "literal_slot_va": "0x1e72c38",
+        "literal_index": 13621,
+        "term": "栗智"
+      },
+      {
+        "order": 153,
+        "call_va": "0xb5baa0",
+        "literal_slot_va": "0x1e72c50",
+        "literal_index": 13624,
+        "term": "梁光烈"
+      },
+      {
+        "order": 154,
+        "call_va": "0xb5bab8",
+        "literal_slot_va": "0x1e729e0",
+        "literal_index": 13546,
+        "term": "廖锡龙"
+      },
+      {
+        "order": 155,
+        "call_va": "0xb5bad0",
+        "literal_slot_va": "0x1e72c20",
+        "literal_index": 13618,
+        "term": "林树森"
+      },
+      {
+        "order": 156,
+        "call_va": "0xb5bae8",
+        "literal_slot_va": "0x1e72c28",
+        "literal_index": 13619,
+        "term": "林炎志"
+      },
+      {
+        "order": 157,
+        "call_va": "0xb5bb00",
+        "literal_slot_va": "0x1e72c18",
+        "literal_index": 13617,
+        "term": "林左鸣"
+      },
+      {
+        "order": 158,
+        "call_va": "0xb5bb18",
+        "literal_slot_va": "0x1e72760",
+        "literal_index": 13466,
+        "term": "令计划"
+      },
+      {
+        "order": 159,
+        "call_va": "0xb5bb30",
+        "literal_slot_va": "0x1e72c30",
+        "literal_index": 13620,
+        "term": "柳斌杰"
+      },
+      {
+        "order": 160,
+        "call_va": "0xb5bb48",
+        "literal_slot_va": "0x1e72840",
+        "literal_index": 13494,
+        "term": "刘奇葆"
+      },
+      {
+        "order": 161,
+        "call_va": "0xb5bb60",
+        "literal_slot_va": "0x1e72848",
+        "literal_index": 13495,
+        "term": "刘少奇"
+      },
+      {
+        "order": 162,
+        "call_va": "0xb5bb78",
+        "literal_slot_va": "0x1e72850",
+        "literal_index": 13496,
+        "term": "刘延东"
+      },
+      {
+        "order": 163,
+        "call_va": "0xb5bb90",
+        "literal_slot_va": "0x1e72838",
+        "literal_index": 13493,
+        "term": "刘云山"
+      },
+      {
+        "order": 164,
+        "call_va": "0xb5bba8",
+        "literal_slot_va": "0x1e72858",
+        "literal_index": 13497,
+        "term": "刘志军"
+      },
+      {
+        "order": 165,
+        "call_va": "0xb5bbc0",
+        "literal_slot_va": "0x1e73188",
+        "literal_index": 13791,
+        "term": "龙新民"
+      },
+      {
+        "order": 166,
+        "call_va": "0xb5bbd8",
+        "literal_slot_va": "0x1e72fe8",
+        "literal_index": 13739,
+        "term": "路甬祥"
+      },
+      {
+        "order": 167,
+        "call_va": "0xb5bbf0",
+        "literal_slot_va": "0x1e72e68",
+        "literal_index": 13691,
+        "term": "罗箭"
+      },
+      {
+        "order": 168,
+        "call_va": "0xb5bc08",
+        "literal_slot_va": "0x1e728a8",
+        "literal_index": 13507,
+        "term": "吕祖善"
+      },
+      {
+        "order": 169,
+        "call_va": "0xb5bc20",
+        "literal_slot_va": "0x1e73158",
+        "literal_index": 13785,
+        "term": "马飚"
+      },
+      {
+        "order": 170,
+        "call_va": "0xb5bc38",
+        "literal_slot_va": "0x1e73150",
+        "literal_index": 13784,
+        "term": "马恺"
+      },
+      {
+        "order": 171,
+        "call_va": "0xb5bc50",
+        "literal_slot_va": "0x1e72990",
+        "literal_index": 13536,
+        "term": "孟建柱"
+      },
+      {
+        "order": 172,
+        "call_va": "0xb5bc68",
+        "literal_slot_va": "0x1e72c58",
+        "literal_index": 13625,
+        "term": "欧广源"
+      },
+      {
+        "order": 173,
+        "call_va": "0xb5bc80",
+        "literal_slot_va": "0x1e72a28",
+        "literal_index": 13555,
+        "term": "强卫"
+      },
+      {
+        "order": 174,
+        "call_va": "0xb5bc98",
+        "literal_slot_va": "0x1e72d48",
+        "literal_index": 13655,
+        "term": "沈跃跃"
+      },
+      {
+        "order": 175,
+        "call_va": "0xb5bcb0",
+        "literal_slot_va": "0x1e72998",
+        "literal_index": 13537,
+        "term": "宋平顺"
+      },
+      {
+        "order": 176,
+        "call_va": "0xb5bcc8",
+        "literal_slot_va": "0x1e72e58",
+        "literal_index": 13689,
+        "term": "粟戎生"
+      },
+      {
+        "order": 177,
+        "call_va": "0xb5bce0",
+        "literal_slot_va": "0x1e72f28",
+        "literal_index": 13715,
+        "term": "苏树林"
+      },
+      {
+        "order": 178,
+        "call_va": "0xb5bcf8",
+        "literal_slot_va": "0x1e72988",
+        "literal_index": 13535,
+        "term": "孙家正"
+      },
+      {
+        "order": 179,
+        "call_va": "0xb5bd10",
+        "literal_slot_va": "0x1e730f0",
+        "literal_index": 13772,
+        "term": "铁凝"
+      },
+      {
+        "order": 180,
+        "call_va": "0xb5bd28",
+        "literal_slot_va": "0x1e729a0",
+        "literal_index": 13538,
+        "term": "屠光绍"
+      },
+      {
+        "order": 181,
+        "call_va": "0xb5bd40",
+        "literal_slot_va": "0x1e72dd8",
+        "literal_index": 13673,
+        "term": "王东明"
+      },
+      {
+        "order": 182,
+        "call_va": "0xb5bd58",
+        "literal_slot_va": "0x1e72d40",
+        "literal_index": 13654,
+        "term": "汪东兴"
+      },
+      {
+        "order": 183,
+        "call_va": "0xb5bd70",
+        "literal_slot_va": "0x1e72e30",
+        "literal_index": 13684,
+        "term": "王鸿举"
+      },
+      {
+        "order": 184,
+        "call_va": "0xb5bd88",
+        "literal_slot_va": "0x1e72e18",
+        "literal_index": 13681,
+        "term": "王沪宁"
+      },
+      {
+        "order": 185,
+        "call_va": "0xb5bda0",
+        "literal_slot_va": "0x1e72de0",
+        "literal_index": 13674,
+        "term": "王乐泉"
+      },
+      {
+        "order": 186,
+        "call_va": "0xb5bdb8",
+        "literal_slot_va": "0x1e72e20",
+        "literal_index": 13682,
+        "term": "王洛林"
+      },
+      {
+        "order": 187,
+        "call_va": "0xb5bdd0",
+        "literal_slot_va": "0x1e72e08",
+        "literal_index": 13679,
+        "term": "王岐山"
+      },
+      {
+        "order": 188,
+        "call_va": "0xb5bde8",
+        "literal_slot_va": "0x1e72e28",
+        "literal_index": 13683,
+        "term": "王胜俊"
+      },
+      {
+        "order": 189,
+        "call_va": "0xb5be00",
+        "literal_slot_va": "0x1e72df8",
+        "literal_index": 13677,
+        "term": "王太华"
+      },
+      {
+        "order": 190,
+        "call_va": "0xb5be18",
+        "literal_slot_va": "0x1e72e00",
+        "literal_index": 13678,
+        "term": "王学军"
+      },
+      {
+        "order": 191,
+        "call_va": "0xb5be30",
+        "literal_slot_va": "0x1e72de8",
+        "literal_index": 13675,
+        "term": "王兆国"
+      },
+      {
+        "order": 192,
+        "call_va": "0xb5be48",
+        "literal_slot_va": "0x1e72e10",
+        "literal_index": 13680,
+        "term": "王振华"
+      },
+      {
+        "order": 193,
+        "call_va": "0xb5be60",
+        "literal_slot_va": "0x1e728d0",
+        "literal_index": 13512,
+        "term": "吴邦国"
+      },
+      {
+        "order": 194,
+        "call_va": "0xb5be78",
+        "literal_slot_va": "0x1e728c0",
+        "literal_index": 13510,
+        "term": "吴定富"
+      },
+      {
+        "order": 195,
+        "call_va": "0xb5be90",
+        "literal_slot_va": "0x1e728b8",
+        "literal_index": 13509,
+        "term": "吴官正"
+      },
+      {
+        "order": 196,
+        "call_va": "0xb5bea8",
+        "literal_slot_va": "0x1e72ab0",
+        "literal_index": 13572,
+        "term": "无官正"
+      },
+      {
+        "order": 197,
+        "call_va": "0xb5bec0",
+        "literal_slot_va": "0x1e728c8",
+        "literal_index": 13511,
+        "term": "吴胜利"
+      },
+      {
+        "order": 198,
+        "call_va": "0xb5bed8",
+        "literal_slot_va": "0x1e728b0",
+        "literal_index": 13508,
+        "term": "吴仪"
+      },
+      {
+        "order": 199,
+        "call_va": "0xb5bef0",
+        "literal_slot_va": "0x1e72948",
+        "literal_index": 13527,
+        "term": "奚国华"
+      },
+      {
+        "order": 200,
+        "call_va": "0xb5bf08",
+        "literal_slot_va": "0x1e72718",
+        "literal_index": 13457,
+        "term": "习仲勋"
+      },
+      {
+        "order": 201,
+        "call_va": "0xb5bf20",
+        "literal_slot_va": "0x1e72a30",
+        "literal_index": 13556,
+        "term": "徐才厚"
+      },
+      {
+        "order": 202,
+        "call_va": "0xb5bf38",
+        "literal_slot_va": "0x1e72fb0",
+        "literal_index": 13732,
+        "term": "许其亮"
+      },
+      {
+        "order": 203,
+        "call_va": "0xb5bf50",
+        "literal_slot_va": "0x1e72a40",
+        "literal_index": 13558,
+        "term": "徐绍史"
+      },
+      {
+        "order": 204,
+        "call_va": "0xb5bf68",
+        "literal_slot_va": "0x1e72c10",
+        "literal_index": 13616,
+        "term": "杨洁篪"
+      },
+      {
+        "order": 205,
+        "call_va": "0xb5bf80",
+        "literal_slot_va": "0x1e728a0",
+        "literal_index": 13506,
+        "term": "叶剑英"
+      },
+      {
+        "order": 206,
+        "call_va": "0xb5bf98",
+        "literal_slot_va": "0x1e72e38",
+        "literal_index": 13685,
+        "term": "由喜贵"
+      },
+      {
+        "order": 207,
+        "call_va": "0xb5bfb0",
+        "literal_slot_va": "0x1e72738",
+        "literal_index": 13461,
+        "term": "于幼军"
+      },
+      {
+        "order": 208,
+        "call_va": "0xb5bfc8",
+        "literal_slot_va": "0x1e72788",
+        "literal_index": 13471,
+        "term": "俞正声"
+      },
+      {
+        "order": 209,
+        "call_va": "0xb5bfe0",
+        "literal_slot_va": "0x1e72f68",
+        "literal_index": 13723,
+        "term": "袁纯清"
+      },
+      {
+        "order": 210,
+        "call_va": "0xb5bff8",
+        "literal_slot_va": "0x1e72b00",
+        "literal_index": 13582,
+        "term": "曾培炎"
+      },
+      {
+        "order": 211,
+        "call_va": "0xb5c010",
+        "literal_slot_va": "0x1e72b10",
+        "literal_index": 13584,
+        "term": "曾庆红"
+      },
+      {
+        "order": 212,
+        "call_va": "0xb5c028",
+        "literal_slot_va": "0x1e72b08",
+        "literal_index": 13583,
+        "term": "曾宪梓"
+      },
+      {
+        "order": 213,
+        "call_va": "0xb5c040",
+        "literal_slot_va": "0x1e72b18",
+        "literal_index": 13585,
+        "term": "曾荫权"
+      },
+      {
+        "order": 214,
+        "call_va": "0xb5c058",
+        "literal_slot_va": "0x1e72a00",
+        "literal_index": 13550,
+        "term": "张德江"
+      },
+      {
+        "order": 215,
+        "call_va": "0xb5c070",
+        "literal_slot_va": "0x1e729f8",
+        "literal_index": 13549,
+        "term": "张定发"
+      },
+      {
+        "order": 216,
+        "call_va": "0xb5c088",
+        "literal_slot_va": "0x1e72a20",
+        "literal_index": 13554,
+        "term": "张高丽"
+      },
+      {
+        "order": 217,
+        "call_va": "0xb5c0a0",
+        "literal_slot_va": "0x1e72a10",
+        "literal_index": 13552,
+        "term": "张立昌"
+      },
+      {
+        "order": 218,
+        "call_va": "0xb5c0b8",
+        "literal_slot_va": "0x1e72a18",
+        "literal_index": 13553,
+        "term": "张荣坤"
+      },
+      {
+        "order": 219,
+        "call_va": "0xb5c0d0",
+        "literal_slot_va": "0x1e72a08",
+        "literal_index": 13551,
+        "term": "张志国"
+      },
+      {
+        "order": 220,
+        "call_va": "0xb5c0e8",
+        "literal_slot_va": "0x1e72fe0",
+        "literal_index": 13738,
+        "term": "赵洪祝"
+      },
+      {
+        "order": 221,
+        "call_va": "0xb5c100",
+        "literal_slot_va": "0x1e72e60",
+        "literal_index": 13690,
+        "term": "紫阳"
+      },
+      {
+        "order": 222,
+        "call_va": "0xb5c118",
+        "literal_slot_va": "0x1e728f0",
+        "literal_index": 13516,
+        "term": "周生贤"
+      },
+      {
+        "order": 223,
+        "call_va": "0xb5c130",
+        "literal_slot_va": "0x1e728e8",
+        "literal_index": 13515,
+        "term": "周永康"
+      },
+      {
+        "order": 224,
+        "call_va": "0xb5c148",
+        "literal_slot_va": "0x1e72b48",
+        "literal_index": 13591,
+        "term": "朱海仑"
+      },
+      {
+        "order": 225,
+        "call_va": "0xb5c160",
+        "literal_slot_va": "0x1e726d0",
+        "literal_index": 13448,
+        "term": "中南海"
+      },
+      {
+        "order": 226,
+        "call_va": "0xb5c178",
+        "literal_slot_va": "0x1e72940",
+        "literal_index": 13526,
+        "term": "大陆当局"
+      },
+      {
+        "order": 227,
+        "call_va": "0xb5c190",
+        "literal_slot_va": "0x1e726e0",
+        "literal_index": 13450,
+        "term": "中国当局"
+      },
+      {
+        "order": 228,
+        "call_va": "0xb5c1a8",
+        "literal_slot_va": "0x1e72878",
+        "literal_index": 13501,
+        "term": "北京当局"
+      },
+      {
+        "order": 229,
+        "call_va": "0xb5c1c0",
+        "literal_slot_va": "0x1e727d0",
+        "literal_index": 13480,
+        "term": "共产党"
+      },
+      {
+        "order": 230,
+        "call_va": "0xb5c1d8",
+        "literal_slot_va": "0x1e727a0",
+        "literal_index": 13474,
+        "term": "党产共"
+      },
+      {
+        "order": 231,
+        "call_va": "0xb5c1f0",
+        "literal_slot_va": "0x1e72810",
+        "literal_index": 13488,
+        "term": "共贪党"
+      },
+      {
+        "order": 232,
+        "call_va": "0xb5c208",
+        "literal_slot_va": "0x1e73108",
+        "literal_index": 13775,
+        "term": "阿共"
+      },
+      {
+        "order": 233,
+        "call_va": "0xb5c220",
+        "literal_slot_va": "0x1e72740",
+        "literal_index": 13462,
+        "term": "产党共"
+      },
+      {
+        "order": 234,
+        "call_va": "0xb5c238",
+        "literal_slot_va": "0x1e727a8",
+        "literal_index": 13475,
+        "term": "公产党"
+      },
+      {
+        "order": 235,
+        "call_va": "0xb5c250",
+        "literal_slot_va": "0x1e729a8",
+        "literal_index": 13539,
+        "term": "工产党"
+      },
+      {
+        "order": 236,
+        "call_va": "0xb5c268",
+        "literal_slot_va": "0x1e727b0",
+        "literal_index": 13476,
+        "term": "共c党"
+      },
+      {
+        "order": 237,
+        "call_va": "0xb5c280",
+        "literal_slot_va": "0x1e727b8",
+        "literal_index": 13477,
+        "term": "共x党"
+      },
+      {
+        "order": 238,
+        "call_va": "0xb5c298",
+        "literal_slot_va": "0x1e72818",
+        "literal_index": 13489,
+        "term": "共铲"
+      },
+      {
+        "order": 239,
+        "call_va": "0xb5c2b0",
+        "literal_slot_va": "0x1e72768",
+        "literal_index": 13467,
+        "term": "供产"
+      },
+      {
+        "order": 240,
+        "call_va": "0xb5c2c8",
+        "literal_slot_va": "0x1e727e8",
+        "literal_index": 13483,
+        "term": "共惨"
+      },
+      {
+        "order": 241,
+        "call_va": "0xb5c2e0",
+        "literal_slot_va": "0x1e72770",
+        "literal_index": 13468,
+        "term": "供铲党"
+      },
+      {
+        "order": 242,
+        "call_va": "0xb5c2f8",
+        "literal_slot_va": "0x1e72780",
+        "literal_index": 13470,
+        "term": "供铲谠"
+      },
+      {
+        "order": 243,
+        "call_va": "0xb5c310",
+        "literal_slot_va": "0x1e72778",
+        "literal_index": 13469,
+        "term": "供铲裆"
+      },
+      {
+        "order": 244,
+        "call_va": "0xb5c328",
+        "literal_slot_va": "0x1e727f8",
+        "literal_index": 13485,
+        "term": "共残党"
+      },
+      {
+        "order": 245,
+        "call_va": "0xb5c340",
+        "literal_slot_va": "0x1e727f0",
+        "literal_index": 13484,
+        "term": "共残主义"
+      },
+      {
+        "order": 246,
+        "call_va": "0xb5c358",
+        "literal_slot_va": "0x1e727c8",
+        "literal_index": 13479,
+        "term": "共产主义的幽灵"
+      },
+      {
+        "order": 247,
+        "call_va": "0xb5c370",
+        "literal_slot_va": "0x1e72a60",
+        "literal_index": 13562,
+        "term": "拱铲"
+      },
+      {
+        "order": 248,
+        "call_va": "0xb5c388",
+        "literal_slot_va": "0x1e72e88",
+        "literal_index": 13695,
+        "term": "老共"
+      },
+      {
+        "order": 249,
+        "call_va": "0xb5c3a0",
+        "literal_slot_va": "0x1e726c0",
+        "literal_index": 13446,
+        "term": "中共"
+      },
+      {
+        "order": 250,
+        "call_va": "0xb5c3b8",
+        "literal_slot_va": "0x1e726f8",
+        "literal_index": 13453,
+        "term": "中珙"
+      },
+      {
+        "order": 251,
+        "call_va": "0xb5c3d0",
+        "literal_slot_va": "0x1e726b8",
+        "literal_index": 13445,
+        "term": "中gong"
+      },
+      {
+        "order": 252,
+        "call_va": "0xb5c3e8",
+        "literal_slot_va": "0x1e6c250",
+        "literal_index": 10232,
+        "term": "gc党"
+      },
+      {
+        "order": 253,
+        "call_va": "0xb5c400",
+        "literal_slot_va": "0x1e72fb8",
+        "literal_index": 13733,
+        "term": "贡挡"
+      },
+      {
+        "order": 254,
+        "call_va": "0xb5c418",
+        "literal_slot_va": "0x1e6c4c8",
+        "literal_index": 10311,
+        "term": "gong党"
+      },
+      {
+        "order": 255,
+        "call_va": "0xb5c430",
+        "literal_slot_va": "0x1e6c618",
+        "literal_index": 10353,
+        "term": "g产"
+      },
+      {
+        "order": 256,
+        "call_va": "0xb5c448",
+        "literal_slot_va": "0x1e72db8",
+        "literal_index": 13669,
+        "term": "狗产蛋"
+      },
+      {
+        "order": 257,
+        "call_va": "0xb5c460",
+        "literal_slot_va": "0x1e72800",
+        "literal_index": 13486,
+        "term": "共残裆"
+      },
+      {
+        "order": 258,
+        "call_va": "0xb5c478",
+        "literal_slot_va": "0x1e72a48",
+        "literal_index": 13559,
+        "term": "恶党"
+      },
+      {
+        "order": 259,
+        "call_va": "0xb5c490",
+        "literal_slot_va": "0x1e730d0",
+        "literal_index": 13768,
+        "term": "邪党"
+      },
+      {
+        "order": 260,
+        "call_va": "0xb5c4a8",
+        "literal_slot_va": "0x1e727c0",
+        "literal_index": 13478,
+        "term": "共产专制"
+      },
+      {
+        "order": 261,
+        "call_va": "0xb5c4c0",
+        "literal_slot_va": "0x1e727d8",
+        "literal_index": 13481,
+        "term": "共产王朝"
+      },
+      {
+        "order": 262,
+        "call_va": "0xb5c4d8",
+        "literal_slot_va": "0x1e72f70",
+        "literal_index": 13724,
+        "term": "裆中央"
+      },
+      {
+        "order": 263,
+        "call_va": "0xb5c4f0",
+        "literal_slot_va": "0x1e72920",
+        "literal_index": 13522,
+        "term": "土共"
+      },
+      {
+        "order": 264,
+        "call_va": "0xb5c508",
+        "literal_slot_va": "0x1e72918",
+        "literal_index": 13521,
+        "term": "土g"
+      },
+      {
+        "order": 265,
+        "call_va": "0xb5c520",
+        "literal_slot_va": "0x1e72808",
+        "literal_index": 13487,
+        "term": "共狗"
+      },
+      {
+        "order": 266,
+        "call_va": "0xb5c538",
+        "literal_slot_va": "0x1e6c620",
+        "literal_index": 10354,
+        "term": "g匪"
+      },
+      {
+        "order": 267,
+        "call_va": "0xb5c550",
+        "literal_slot_va": "0x1e727e0",
+        "literal_index": 13482,
+        "term": "共匪"
+      },
+      {
+        "order": 268,
+        "call_va": "0xb5c568",
+        "literal_slot_va": "0x1e72748",
+        "literal_index": 13463,
+        "term": "仇共"
+      },
+      {
+        "order": 269,
+        "call_va": "0xb5c580",
+        "literal_slot_va": "0x1e72a98",
+        "literal_index": 13569,
+        "term": "政府"
+      },
+      {
+        "order": 270,
+        "call_va": "0xb5c598",
+        "literal_slot_va": "0x1e72e40",
+        "literal_index": 13686,
+        "term": "症腐"
+      },
+      {
+        "order": 271,
+        "call_va": "0xb5c5b0",
+        "literal_slot_va": "0x1e72aa0",
+        "literal_index": 13570,
+        "term": "政腐"
+      },
+      {
+        "order": 272,
+        "call_va": "0xb5c5c8",
+        "literal_slot_va": "0x1e72a88",
+        "literal_index": 13567,
+        "term": "政付"
+      },
+      {
+        "order": 273,
+        "call_va": "0xb5c5e0",
+        "literal_slot_va": "0x1e72c60",
+        "literal_index": 13626,
+        "term": "正府"
+      },
+      {
+        "order": 274,
+        "call_va": "0xb5c5f8",
+        "literal_slot_va": "0x1e72a90",
+        "literal_index": 13568,
+        "term": "政俯"
+      },
+      {
+        "order": 275,
+        "call_va": "0xb5c610",
+        "literal_slot_va": "0x1e72a78",
+        "literal_index": 13565,
+        "term": "政f"
+      },
+      {
+        "order": 276,
+        "call_va": "0xb5c628",
+        "literal_slot_va": "0x1e71f98",
+        "literal_index": 13217,
+        "term": "zhengfu"
+      },
+      {
+        "order": 277,
+        "call_va": "0xb5c640",
+        "literal_slot_va": "0x1e72a80",
+        "literal_index": 13566,
+        "term": "政zhi"
+      },
+      {
+        "order": 278,
+        "call_va": "0xb5c658",
+        "literal_slot_va": "0x1e72a68",
+        "literal_index": 13563,
+        "term": "挡中央"
+      },
+      {
+        "order": 279,
+        "call_va": "0xb5c670",
+        "literal_slot_va": "0x1e72c48",
+        "literal_index": 13623,
+        "term": "档中央"
+      },
+      {
+        "order": 280,
+        "call_va": "0xb5c688",
+        "literal_slot_va": "0x1e726f0",
+        "literal_index": 13452,
+        "term": "中央领导"
+      },
+      {
+        "order": 281,
+        "call_va": "0xb5c6a0",
+        "literal_slot_va": "0x1e726d8",
+        "literal_index": 13449,
+        "term": "中国zf"
+      },
+      {
+        "order": 282,
+        "call_va": "0xb5c6b8",
+        "literal_slot_va": "0x1e726e8",
+        "literal_index": 13451,
+        "term": "中央zf"
+      },
+      {
+        "order": 283,
+        "call_va": "0xb5c6d0",
+        "literal_slot_va": "0x1e72900",
+        "literal_index": 13518,
+        "term": "国wu院"
+      },
+      {
+        "order": 284,
+        "call_va": "0xb5c6e8",
+        "literal_slot_va": "0x1e726c8",
+        "literal_index": 13447,
+        "term": "中华帝国"
+      },
+      {
+        "order": 285,
+        "call_va": "0xb5c700",
+        "literal_slot_va": "0x1e6c4d0",
+        "literal_index": 10312,
+        "term": "gong和"
+      },
+      {
+        "order": 286,
+        "call_va": "0xb5c718",
+        "literal_slot_va": "0x1e72938",
+        "literal_index": 13525,
+        "term": "大陆官方"
+      },
+      {
+        "order": 287,
+        "call_va": "0xb5c730",
+        "literal_slot_va": "0x1e72880",
+        "literal_index": 13502,
+        "term": "北京政权"
+      },
+      {
+        "order": 288,
+        "call_va": "0xb5c748",
+        "literal_slot_va": "0x1e72cf0",
+        "literal_index": 13644,
+        "term": "江泽民"
+      },
+      {
+        "order": 289,
+        "call_va": "0xb5c760",
+        "literal_slot_va": "0x1e72f20",
+        "literal_index": 13714,
+        "term": "胡锦涛"
+      },
+      {
+        "order": 290,
+        "call_va": "0xb5c778",
+        "literal_slot_va": "0x1e72da8",
+        "literal_index": 13667,
+        "term": "温家宝"
+      },
+      {
+        "order": 291,
+        "call_va": "0xb5c790",
+        "literal_slot_va": "0x1e72730",
+        "literal_index": 13460,
+        "term": "习近平"
+      },
+      {
+        "order": 292,
+        "call_va": "0xb5c7a0",
+        "literal_slot_va": "0x1e72718",
+        "literal_index": 13457,
+        "term": "习仲勋"
+      },
+      {
+        "order": 293,
+        "call_va": "0xb5c7b8",
+        "literal_slot_va": "0x1e72fc0",
+        "literal_index": 13734,
+        "term": "贺国强"
+      },
+      {
+        "order": 294,
+        "call_va": "0xb5c7d0",
+        "literal_slot_va": "0x1e72fc8",
+        "literal_index": 13735,
+        "term": "贺子珍"
+      },
+      {
+        "order": 295,
+        "call_va": "0xb5c7e0",
+        "literal_slot_va": "0x1e728e8",
+        "literal_index": 13515,
+        "term": "周永康"
+      },
+      {
+        "order": 296,
+        "call_va": "0xb5c7f8",
+        "literal_slot_va": "0x1e72bf0",
+        "literal_index": 13612,
+        "term": "李长春"
+      },
+      {
+        "order": 297,
+        "call_va": "0xb5c810",
+        "literal_slot_va": "0x1e72ba8",
+        "literal_index": 13603,
+        "term": "李德生"
+      },
+      {
+        "order": 298,
+        "call_va": "0xb5c820",
+        "literal_slot_va": "0x1e72e08",
+        "literal_index": 13679,
+        "term": "王岐山"
+      },
+      {
+        "order": 299,
+        "call_va": "0xb5c838",
+        "literal_slot_va": "0x1e72950",
+        "literal_index": 13528,
+        "term": "姚依林"
+      },
+      {
+        "order": 300,
+        "call_va": "0xb5c850",
+        "literal_slot_va": "0x1e728f8",
+        "literal_index": 13517,
+        "term": "回良玉"
+      },
+      {
+        "order": 301,
+        "call_va": "0xb5c868",
+        "literal_slot_va": "0x1e72bd0",
+        "literal_index": 13608,
+        "term": "李源潮"
+      },
+      {
+        "order": 302,
+        "call_va": "0xb5c880",
+        "literal_slot_va": "0x1e72b98",
+        "literal_index": 13601,
+        "term": "李干成"
+      },
+      {
+        "order": 303,
+        "call_va": "0xb5c898",
+        "literal_slot_va": "0x1e72a50",
+        "literal_index": 13560,
+        "term": "戴秉国"
+      },
+      {
+        "order": 304,
+        "call_va": "0xb5c8b0",
+        "literal_slot_va": "0x1e73180",
+        "literal_index": 13790,
+        "term": "黄镇"
+      },
+      {
+        "order": 305,
+        "call_va": "0xb5c8c0",
+        "literal_slot_va": "0x1e72850",
+        "literal_index": 13496,
+        "term": "刘延东"
+      },
+      {
+        "order": 306,
+        "call_va": "0xb5c8d8",
+        "literal_slot_va": "0x1e72868",
+        "literal_index": 13499,
+        "term": "刘瑞龙"
+      },
+      {
+        "order": 307,
+        "call_va": "0xb5c8e8",
+        "literal_slot_va": "0x1e72788",
+        "literal_index": 13471,
+        "term": "俞正声"
+      },
+      {
+        "order": 308,
+        "call_va": "0xb5c900",
+        "literal_slot_va": "0x1e73178",
+        "literal_index": 13789,
+        "term": "黄敬"
+      },
+      {
+        "order": 309,
+        "call_va": "0xb5c918",
+        "literal_slot_va": "0x1e72f58",
+        "literal_index": 13721,
+        "term": "薄熙"
+      },
+      {
+        "order": 310,
+        "call_va": "0xb5c930",
+        "literal_slot_va": "0x1e72f50",
+        "literal_index": 13720,
+        "term": "薄一波"
+      },
+      {
+        "order": 311,
+        "call_va": "0xb5c948",
+        "literal_slot_va": "0x1e728d8",
+        "literal_index": 13513,
+        "term": "周小川"
+      },
+      {
+        "order": 312,
+        "call_va": "0xb5c960",
+        "literal_slot_va": "0x1e728e0",
+        "literal_index": 13514,
+        "term": "周建南"
+      },
+      {
+        "order": 313,
+        "call_va": "0xb5c978",
+        "literal_slot_va": "0x1e72d78",
+        "literal_index": 13661,
+        "term": "温云松"
+      },
+      {
+        "order": 314,
+        "call_va": "0xb5c990",
+        "literal_slot_va": "0x1e72a38",
+        "literal_index": 13557,
+        "term": "徐明"
+      },
+      {
+        "order": 315,
+        "call_va": "0xb5c9a8",
+        "literal_slot_va": "0x1e72ce8",
+        "literal_index": 13643,
+        "term": "江泽慧"
+      },
+      {
+        "order": 316,
+        "call_va": "0xb5c9c0",
+        "literal_slot_va": "0x1e72d20",
+        "literal_index": 13650,
+        "term": "江绵恒"
+      },
+      {
+        "order": 317,
+        "call_va": "0xb5c9d8",
+        "literal_slot_va": "0x1e72d18",
+        "literal_index": 13649,
+        "term": "江绵康"
+      },
+      {
+        "order": 318,
+        "call_va": "0xb5c9f0",
+        "literal_slot_va": "0x1e72b88",
+        "literal_index": 13599,
+        "term": "李小鹏"
+      },
+      {
+        "order": 319,
+        "call_va": "0xb5ca08",
+        "literal_slot_va": "0x1e72bf8",
+        "literal_index": 13613,
+        "term": "李鹏"
+      },
+      {
+        "order": 320,
+        "call_va": "0xb5ca20",
+        "literal_slot_va": "0x1e72b80",
+        "literal_index": 13598,
+        "term": "李小琳"
+      },
+      {
+        "order": 321,
+        "call_va": "0xb5ca38",
+        "literal_slot_va": "0x1e72b30",
+        "literal_index": 13588,
+        "term": "朱云来"
+      },
+      {
+        "order": 322,
+        "call_va": "0xb5ca50",
+        "literal_slot_va": "0x1e72b38",
+        "literal_index": 13589,
+        "term": "朱容基"
+      },
+      {
+        "order": 323,
+        "call_va": "0xb5ca68",
+        "literal_slot_va": "0x1e72d50",
+        "literal_index": 13656,
+        "term": "法轮功"
+      },
+      {
+        "order": 324,
+        "call_va": "0xb5ca80",
+        "literal_slot_va": "0x1e72bc8",
+        "literal_index": 13607,
+        "term": "李洪志"
+      },
+      {
+        "order": 325,
+        "call_va": "0xb5ca98",
+        "literal_slot_va": "0x1e72aa8",
+        "literal_index": 13571,
+        "term": "新疆骚乱"
+      }
+    ],
+    "inference_boundary": "The native output dataflow discards each String.Replace result and returns the original input. The helper-built oldValue contents and any exceptional behavior they could cause remain unknown; controlled original-runtime output was not observed."
+  },
+  "controlled_original_runtime_output": "not_observed"
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "purpose": "Distinguish the repository-configured REA client from the active Codex MCP REA binding, confirm the investigation route, and record the scoped Codex setup repair. The version divergence is confirmed; its contribution to the earlier Ghidra latency remains unproven.",
+  "repository_configured_check": {
+    "command": "npm run check:rea",
+    "status": "PASS",
+    "launcher": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/rea --mcp",
+    "working_directory": "/Users/kelvin/VibeCoding-WorkSpace/wordgame",
+    "server_version": "6.8.0",
+    "protocol": "2025-03-26",
+    "tool_count": 229,
+    "target_inspection": "Unity IL2CPP metadata version 31; 52,181 methods",
+    "limitation": "The direct MCP client verifies the configured local server, but does not prove that the current Codex chat loaded this project configuration."
+  },
+  "active_codex_mcp_observation": {
+    "operation": "mcp__rea__binary_session",
+    "open_target": false,
+    "server_version": "6.7.0",
+    "package_version": "6.7.0",
+    "reported_command_path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/node_modules/rea-agents/scripts/rea.mjs",
+    "alignment_state": "unknown",
+    "server_started_at": "2026-10-27T08:39:04.645Z",
+    "skill_expected_version": "42",
+    "active_tool_count": 207,
+    "project_local_package_version_at_recheck": "6.8.0",
+    "ghidra": "12.1.4 available",
+    "hopper": "unavailable: launcher missing",
+    "latest_failure": {
+      "checked_at": "2026-10-28T11:30:17+08:00",
+      "operation": "binary_session and get_evidence_bundle summary",
+      "status": "startup_failed",
+      "message": "Do not repeat this startup. Restart the MCP client before another REA attempt.",
+      "impact": "No fresh REA evidence was collected in this audit; conclusions use previously saved hash-pinned evidence and local project records."
+    }
+  },
+  "rea_setup_repair": {
+    "command": "./scripts/rea setup --client codex --skill-client codex --yes --format json",
+    "status": "APPLIED",
+    "applied_actions": [
+      "configured_codex",
+      "installed_skill"
+    ],
+    "backup_path": "/Users/kelvin/.codex/config.toml.rea.backup",
+    "registration_after_setup": "aligned",
+    "skill_after_setup": {
+      "state": "aligned",
+      "version": "49",
+      "tool_count": 229
+    },
+    "direct_mcp_check_after_setup": {
+      "command": "npm run check:rea",
+      "status": "PASS",
+      "server_version": "6.8.0",
+      "tool_count": 229,
+      "il2cpp_metadata_version": 31,
+      "method_count": 52181
+    },
+    "restart_required": true,
+    "active_session_after_setup": "Still reports REA 6.7.0 until Codex restarts; a new server handshake has not yet been observed."
+  },
+  "methodology_assessment": {
+    "overall": "Using REA for shipped-app reverse engineering is appropriate. The observed long step was an inefficient analysis route, not evidence that REA as a whole is unsuitable.",
+    "inefficient_step": "A single-function query on the 34,051,040-byte UnityFramework caused cold Ghidra full-memory/code auto-analysis before returning any function. It was cancelled after 4m28 without a procedure result.",
+    "preferred_flow": "Use IL2CPP metadata and existing Cpp2IL/ARM64 dumps to find the exact feature, method, and address first; use REA's linked method-address inventory and focused native analysis only for facts the managed reconstruction cannot answer. Reuse a completed analysis session or matching snapshot for related native queries.",
+    "dayevent_contract_observation": "root.dischoosejob1 records history event 139, then calls root.dayevent() without an event ID. The existing Cpp2IL ISIL body for root.dayevent reads a root-owned event collection and dispatches by queued string keys; observed handlers include root.job1dead, root.gameend, and root.showaskwhitname, and the method can recurse. The static evidence does not link those handlers to event 139. Its effects depend on pending queue and runtime/UI state, so the replica should keep this follow-up unresolved rather than inventing a direct event-139 effect.",
+    "slice_limit": "A hash-pinned 912-byte raw function slice completed in under 15 seconds and recovered the count increment path, but its tail contains bad instruction data. It is useful corroboration for that bounded path, not a replacement for function boundaries, caller/context analysis, or runtime evidence.",
+    "causality_limit": "The stale 6.7 MCP registration and missing skill are confirmed integration defects and have been repaired in configuration, but the active session still exposes 6.7.0 and skill v42 until Codex restarts. Available evidence does not prove that either mismatch alone caused the earlier Ghidra startup latency."
+  },
+  "reproducible_workflow": "For Unity IL2CPP, begin with metadata and existing Cpp2IL/ARM64 evidence, link only the selected methods to exact native addresses, and follow the narrowest REA route that answers the remaining question. Avoid repeatedly asking Ghidra to cold-import the complete UnityFramework for individual functions. If raw slices are used, hash-pin them and keep conclusions inside valid instruction boundaries. Do not count a cancelled or incomplete analysis as behavioral output.",
+  "interpretation": "The project-local CLI is 6.8.0 while the active Codex MCP binding was 6.7.0, and REA doctor confirmed a stale Codex registration and missing skill. Scoped setup has now aligned the Codex config and installed skill version 49; the active session still needs a Codex restart. The slow 4m28 attempt has a separately observed cause: Ghidra was analyzing the full 34MB Mach-O before returning the requested procedure. The version mismatch is a confirmed integration problem, but its causal contribution to that specific latency is unproven.",
+  "targeted_cli_recheck": {
+    "status": "PASS",
+    "rea_version": "6.8.0",
+    "provider": "Ghidra 12.1.4",
+    "operation": "decompile one hash-pinned raw function slice",
+    "command": "./scripts/rea decompile .research-cache/rea-focus/root.showwork-b2.bin 0xbee988 --target-format raw-binary --architecture arm64 --entry-point 0xbee988 --provider ghidra --format json",
+    "input_bytes": 912,
+    "input_sha256": "1335415783a1e39e3a0f0e7544b7fe57eae5c33c0c870c76a392824d1166297e",
+    "evidence_id": "ev_366e6c561936e102863032ab93588ef92dc9ca2a8dde6684aceb4e4a1fe6af6b",
+    "elapsed_observation": "completed in under 15 seconds across two observed CLI calls",
+    "result": "Pseudocode shows cxianzhiwaimen, native w+category lookup, capacity checks, and count+1 dictionary write.",
+    "limitation": "The function-slice pseudocode reports bad instruction data at its tail; conclusions are limited to the recovered increment path and do not resolve global indirect effects."
+  },
+  "whole_binary_cli_attempt": {
+    "status": "CANCELLED_BY_OPERATOR_INCOMPLETE",
+    "operation": "single-function decompile request against the complete UnityFramework Mach-O",
+    "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "observed_target_bytes": 34051040,
+    "provider": "Ghidra 12.1.4",
+    "elapsed_before_cancellation": "4 minutes 28 seconds",
+    "state_at_cancellation": "Ghidra still in full-memory/code auto-analysis; no procedure result had returned.",
+    "interpretation": "Measured analysis latency and an operator-cancelled incomplete run; not evidence about game behavior and not a completed REA analysis."
+  },
+  "methodology_audit": {
+    "checked_at": "2026-10-28T11:30:17+08:00",
+    "conclusion": "REA is the right tool family for this shipped Unity IL2CPP app. The investigation should use IL2CPP/C++2IL mappings and existing dumps to select exact functions before a focused Ghidra query; broad or cold queries against UnityFramework were inefficient.",
+    "observed_waits": [
+      {
+        "operation": "single-function query on 34,051,040-byte UnityFramework",
+        "duration_ms": 268000,
+        "result": "cancelled during cold Ghidra auto-analysis without a function dossier"
+      },
+      {
+        "operation": "Ghidra xrefs for person.set_live cache population",
+        "duration_ms": 300000,
+        "result": "no Evidence returned"
+      },
+      {
+        "operation": "Ghidra xrefs for person death archive linkage",
+        "duration_ms": 300000,
+        "result": "no Evidence returned"
+      }
+    ],
+    "known_failed_wait_lower_bound_ms": 868000,
+    "known_failed_wait_lower_bound": "14 minutes 28 seconds, excluding all other analysis and implementation time",
+    "version_alignment": "The project-local package is 6.8.0/229 tools while the saved active Codex MCP observation is 6.7.0/207 tools; configuration repair was applied but restart is required. A subsequent MCP call returned the startup error instructing the client not to retry the same startup.",
+    "causality_limit": "The evidence confirms the inefficient cold-analysis route, repeated 300-second xref waits, version divergence, and current MCP startup failure. It does not prove the version divergence caused the Ghidra latency."
+  },
+  "node_runtime_repair_followup": {
+    "checked_at": "2026-10-28",
+    "cause_confirmed": "Codex supplied Node 24.19.0 while the installed REA 6.8.0 requires Node 24.22.1 or newer.",
+    "runtime": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/rea-node-runtime/node_modules/node/bin/node",
+    "runtime_version": "24.22.1",
+    "workspace_launcher": "scripts/rea now prefers the workspace runtime and enforces the current REA minimums.",
+    "codex_mcp_config": "/Users/kelvin/.codex/config.toml",
+    "config_change": "Prepended the pinned Node and JDK bin directories to only the REA server PATH; command, args, timeout, Ghidra and JAVA_HOME preserved.",
+    "backup": "/Users/kelvin/.codex/config.toml.rea-backup-20261028-node-24-22",
+    "backup_sha256": "8b2f23b56abe4c63efc92220fbdbb7f8ea3476b8c40e0fe2a1317550ba4648af",
+    "after_sha256": "59081ae725abeed05fa7e919b44a316219cc866dc7c1a47b010344f394a1d36b",
+    "scoped_doctor": {
+      "status": "PASS",
+      "node": "24.22.1",
+      "target": "/Applications/建立门派.app",
+      "ghidra": "12.1.4 arm64 PASS",
+      "codex_registration": "aligned",
+      "healthy": true,
+      "environment_healthy": false,
+      "environment_healthy_scope": "Audit-wide optional clients/providers; selected target/provider checks above all pass."
+    },
+    "active_codex_mcp": "The current chat binding reported startup failure before this configuration update; a Codex/REA MCP reload is required to activate the pinned PATH.",
+    "mcp_smoke_test": {
+      "command": "npm run check:rea",
+      "status": "PASS",
+      "server_version": "6.8.0",
+      "protocol": "2025-03-26",
+      "tool_count": 229,
+      "operations": [
+        "open_binary",
+        "inspect_plist",
+        "inspect_il2cpp_metadata",
+        "close_binary"
+      ],
+      "metadata_summary": {
+        "version": 31,
+        "methods": 52181
+      },
+      "evidence_file": "research/evidence/rea-mcp.json",
+      "limitation": "Direct project-client pass does not prove the active Codex chat has reloaded the global MCP environment."
+    }
+  },
+  "il2cpp_metadata_cli_recheck": {
+    "report": "research/evidence/native-il2cpp-rea-metadata-analysis.json",
+    "metadata_bundle": "research/evidence/native-il2cpp-rea-metadata-evidence.json",
+    "metadata_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "metadata_only": "PASS; all 31 sections decoded for version 31; 66 images, 8,146 types, 52,181 methods, 33,399 fields, 57,687 parameters, 13,853 literals.",
+    "selected_root_methods": {
+      "root_type_index": 4275,
+      "root_type_evidence_id": "ev_b85b3665cc73e3896df31e7ff7fdd17a0bd25e98706c194f87a6c8562b7d1f07",
+      "method_query_evidence_id": "ev_6c34b0c04a780dd9655826642687744bd19d88fa87b26855ca7ff24ccd0df966",
+      "rows": [
+        {
+          "name": "retarspeed",
+          "method_index": 31802
+        },
+        {
+          "name": "checkprot",
+          "method_index": 31898
+        },
+        {
+          "name": "cwtime",
+          "method_index": 31924
+        }
+      ]
+    },
+    "binary_linkage": "REA 6.8.0 rejected method-address linking against the hash-matched UnityFramework with unsupported-pointer-encoding: Mach-O chained fixups are not decoded; partial evidence ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd.",
+    "methodology": "Use the metadata bundle for declaration indices; correlate implementation behavior through existing hash-pinned Cpp2IL/Ghidra evidence and selected raw function slices. Do not infer method bodies from names or counts."
+  }
+}

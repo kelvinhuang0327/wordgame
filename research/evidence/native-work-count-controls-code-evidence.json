@@ -1,0 +1,435 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "mydicint_isil_sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+  },
+  "missing_integer_key": {
+    "managed_getter": "mydicint.get_Item(System.String)",
+    "entry_address": "0x00B2B388",
+    "lookup_call_instruction": "0x00B2B3E8",
+    "missing_key_branch_instruction": "0x00B2B3EC",
+    "default_value_instruction": "0x00B2B428",
+    "default_value": 0,
+    "return_instruction": "0x00B2B43C",
+    "semantics": "An absent key in an initialized native integer map reads as zero; a missing w2 key can be incremented from zero and materialized by the native callback."
+  },
+  "key_prefix": {
+    "global_va": "0x1e71818",
+    "file_offset": "0x1e71818",
+    "encoded_usage": "0xa0006563",
+    "usage_kind": 5,
+    "metadata_string_literal_index": 12977,
+    "byte_length": 1,
+    "literal": "w",
+    "meaning": "The native work-count callbacks append the selected integer category to this exact literal.",
+    "w2_binding": "num=2 produces the same literal key w2 read by cw2speed."
+  },
+  "target_slot_iteration": {
+    "method": "root.showwork(System.Int32 num)",
+    "entry_address": "0xba77dc",
+    "end_exclusive": "0xba8e18",
+    "unityframework_slice_sha256": "016c873ac609d8dc5f9ae5ad0dfb69c7063681ed67d4c93795ebfd3acf6b7c9d",
+    "cpp2il_root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "count_key_pattern": "work{num}1lv",
+    "count_key_literal_sites": [
+      {
+        "literal": "work",
+        "reference_instructions": [
+          "0xba8d34",
+          "0xba8d38"
+        ]
+      },
+      {
+        "literal": "1lv",
+        "reference_instructions": [
+          "0xba8d40",
+          "0xba8d44"
+        ]
+      }
+    ],
+    "loop": {
+      "count_lookup_instructions": [
+        "0xba8d64",
+        "0xba8da8"
+      ],
+      "index_initialization_instruction": "0xba8d9c",
+      "index_initial_value": 0,
+      "bound_compare_instruction": "0xba8dac",
+      "loop_exit_instruction": "0xba8db0",
+      "condition": "index < ints.work{num}1lv",
+      "showworktar_call_instruction": "0xba8dc0",
+      "showworktar_entry": "0xbad054",
+      "call_arguments": [
+        "num",
+        "zero-based target index"
+      ],
+      "index_increment_instruction": "0xba8dc4",
+      "interpretation": "For category 2, work21lv sets how many numbered work2 target-roster slots showwork renders, from index 0 through work21lv-1."
+    },
+    "scope_limit": "This proves the number of target-roster slots rendered from work{num}1lv; it does not prove a one-to-one mapping between aggregate w2 counts and named disciples.",
+    "raw_instruction_words": {
+      "0xba8d34": "0xb0009657",
+      "0xba8d38": "0x912602f7",
+      "0xba8d50": "0x94095f7c",
+      "0xba8d64": "0x97fe0989",
+      "0xba8d68": "0xf100041f",
+      "0xba8d6c": "0x5400046b",
+      "0xba8d9c": "0x52800016",
+      "0xba8da8": "0x97fe0978",
+      "0xba8dac": "0xeb36c01f",
+      "0xba8db0": "0x5400024d",
+      "0xba8db4": "0xb9400281",
+      "0xba8dbc": "0xaa1603e2",
+      "0xba8dc0": "0x940010a5",
+      "0xba8dc4": "0x110006d6",
+      "0xba8df0": "0xb5fffd95"
+    }
+  },
+  "capacity": {
+    "helper": {
+      "method": "root.cxianzhiwaimen",
+      "address": "0xba2320",
+      "end_exclusive": "0xba24a8",
+      "slice_sha256": "ee30ac7a36eb6d46c177f648e8dc7d23a352267e6efa2ae317f718dccfcf552f",
+      "key_literals": {
+        "waimen": {
+          "global_va": "0x1e71870",
+          "file_offset": "0x1e71870",
+          "encoded_usage": "0xa0006579",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 12988,
+          "byte_length": 6,
+          "literal": "waimen"
+        },
+        "work_prefix": {
+          "global_va": "0x1e71980",
+          "file_offset": "0x1e71980",
+          "encoded_usage": "0xa00065bd",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 13022,
+          "byte_length": 4,
+          "literal": "work"
+        },
+        "work_level_suffix": {
+          "global_va": "0x1e6de38",
+          "file_offset": "0x1e6de38",
+          "encoded_usage": "0xa00056eb",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 11125,
+          "byte_length": 2,
+          "literal": "lv"
+        },
+        "xianzhiwaimen": {
+          "global_va": "0x1e71cd8",
+          "file_offset": "0x1e71cd8",
+          "encoded_usage": "0xa0006693",
+          "usage_kind": 5,
+          "metadata_string_literal_index": 13129,
+          "byte_length": 13,
+          "literal": "xianzhiwaimen"
+        }
+      },
+      "formula": "ints.xianzhiwaimen = ints.waimen - ints.w2 - ints.w3 - ints.w4 - ints.w5 - ints.w6",
+      "raw_instruction_words": {
+        "0xba23b0": "0x9121c108",
+        "0xba23d4": "0x9120c108",
+        "0xba23f4": "0x91210108",
+        "0xba2414": "0x91212108",
+        "0xba2434": "0x91214108",
+        "0xba2454": "0x91218108",
+        "0xba245c": "0x91336273",
+        "0xba2470": "0x8b1702c8",
+        "0xba2474": "0x8b190309",
+        "0xba2478": "0x8b090108",
+        "0xba247c": "0xcb0002a9",
+        "0xba2480": "0xcb080122",
+        "0xba24a0": "0x17fe6921"
+      }
+    },
+    "per_category_gate": {
+      "key": "work{num}lv",
+      "limit_multiplier": 30,
+      "limit_source": {
+        "field": "dns.houselvup",
+        "offset": "0x2a0",
+        "initializer_address": "0x00B30EC8",
+        "raw_instruction_words": {
+          "0xb30ec8": "0x528003ca",
+          "0xb30ed8": "0xb902a10a"
+        }
+      },
+      "predicate": "current w{num} < work{num}lv * dns.houselvup",
+      "strictness": "At equality the native callback returns without incrementing."
+    },
+    "outer_pool_gate": "The refreshed ints.xianzhiwaimen value must be at least 1.",
+    "handler_raw_instruction_words": {
+      "0xbeea38": "0x97fece3a",
+      "0xbeea90": "0x91260339",
+      "0xbeea98": "0x9138e35a",
+      "0xbeeabc": "0x94084821",
+      "0xbeeaec": "0xb982a108",
+      "0xbeeaf0": "0x9b087c08",
+      "0xbeeaf4": "0xeb08029f",
+      "0xbeeaf8": "0x5400016b",
+      "0xbeeafc": "0x1400007f",
+      "0xbeeb14": "0xb982a108",
+      "0xbeeb18": "0x9b087ea8",
+      "0xbeeb1c": "0xeb08029f",
+      "0xbeeb20": "0x54000eca",
+      "0xbeeb38": "0x91336108",
+      "0xbeeb48": "0xf100041f",
+      "0xbeeb4c": "0x54000d6b",
+      "0xbeeb90": "0x91000402",
+      "0xbeeba0": "0x97fd3761"
+    }
+  },
+  "handlers": {
+    "decrement": {
+      "method": "root.<showwork>b__1",
+      "address": "0xbee6cc",
+      "end_exclusive": "0xbee988",
+      "slice_sha256": "31dbce86381a30cf2574a34bdd818edd25d32ae7ae6d479ce60e8b57b6403b07",
+      "evidence_bundle": "research/evidence/native-work-count-controls-rea-evidence.json",
+      "evidence_id": "ev_b1778a4a83efb72504e80ea2e2d340cef3d4a7709a78b35e6c917db51f598654",
+      "behavior": "Builds w+num, returns when the count is below 1, otherwise writes count-1 to the root integer dictionary."
+    },
+    "increment": {
+      "method": "root.<showwork>b__2",
+      "address": "0xbee988",
+      "end_exclusive": "0xbeed18",
+      "slice_sha256": "1335415783a1e39e3a0f0e7544b7fe57eae5c33c0c870c76a392824d1166297e",
+      "evidence_bundle": "research/evidence/native-work-showwork-adjusters-rea-evidence.json",
+      "evidence_id": "ev_b1bc5f46a6cb9828be3ad2fa893b3adfa577467836a3f37dea6ad299e7c73a2f",
+      "behavior": "Builds w+num and writes count+1 after cxianzhiwaimen and additional capacity checks."
+    },
+    "target_slot_add": {
+      "method": "root.<showwork>b__4",
+      "address": "0xbeed18",
+      "slice_sha256": "bbb3924fe0759b46e7945da2f39720979980892faf13c695f2d8de6de72f37fb",
+      "evidence_bundle": "research/evidence/native-work-showwork-adjusters-rea-evidence.json",
+      "evidence_id": "ev_aa1264cd436e3e8fb3d8c187cf5edfe0f043c914829f324ee85a8b0abaf7f55b",
+      "behavior": "Reads work{num}1lv, subtracts dns.officecost(current slots) from rock0, increments work{num}1lv, and refreshes showworktar(num, new count-1); it does not use the w+num aggregate-count key.",
+      "count_key_pattern": "work{num}1lv",
+      "resource_key": "rock0",
+      "cost_function": "dns.officecost",
+      "cost_model": {
+        "method_address": "0xb2c414",
+        "slice_sha256": "36939304bde50da4b66cd5ef228f3d4fe5cdca3a6a31cb1c9d562e846dc42c1c",
+        "formula": "The native double constants begin slightly above 992 and 2; FCVTZS truncates to the listed exact integer costs.",
+        "current_slots_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cost_values": [
+          992,
+          1984,
+          3968,
+          7936,
+          15872,
+          31744,
+          63488,
+          126976,
+          253952
+        ],
+        "raw_instruction_words": {
+          "0xb2c414": "0x7100041f",
+          "0xb2c418": "0x540001cb",
+          "0xb2c41c": "0x11000408",
+          "0xb2c420": "0x7100091f",
+          "0xb2c424": "0x52800048",
+          "0xb2c428": "0x1a80d508",
+          "0xb2c42c": "0x51000508",
+          "0xb2c430": "0xd2c80009",
+          "0xb2c434": "0xf2e811e9",
+          "0xb2c438": "0x9e670120",
+          "0xb2c43c": "0x1e609001",
+          "0xb2c440": "0x1e610800",
+          "0xb2c444": "0x71000508",
+          "0xb2c448": "0x54ffffc1",
+          "0xb2c44c": "0x14000004",
+          "0xb2c450": "0xd2c80008",
+          "0xb2c454": "0xf2e811e8",
+          "0xb2c458": "0x9e670100",
+          "0xb2c45c": "0x1e780008",
+          "0xb2c460": "0xd2effe09",
+          "0xb2c464": "0x9e670121",
+          "0xb2c468": "0x1e612000",
+          "0xb2c46c": "0x52b00009",
+          "0xb2c470": "0x1a880120",
+          "0xb2c474": "0xd65f03c0"
+        }
+      },
+      "resource_update": {
+        "operation": "rock0_after = rock0_before - float(officecost(current work{num}1lv))",
+        "read_instruction": "0x00BEEE28",
+        "subtract_instruction": "0x00BEEEAC",
+        "write_instruction": "0x00BEEEB8",
+        "callback_compares_balance_to_cost": false,
+        "callback_gate_scope": "The pinned b4 callback does not reject a click by comparing rock0 balance with officecost; it directly subtracts and stores."
+      },
+      "route_guard": {
+        "method": "dns.housecost(10)",
+        "method_address": "0xb2c3bc",
+        "slice_sha256": "70cee1678cdbd97d5a2cbc60014f9f34a38e59cb01e2686d8d3074d9f83a31e4",
+        "result": 2000,
+        "threshold": 299,
+        "normal_charge_branch": "housecost(10) > 299",
+        "alternate_branch": "If housecost(10) <= 299, b4 sets rock0 to 0 and returns before incrementing the slot count.",
+        "raw_instruction_words": {
+          "0xb2c3bc": "0x37f80280",
+          "0xb2c3c0": "0x7101901f",
+          "0xb2c3c4": "0x52800c88",
+          "0xb2c3c8": "0x1a883008",
+          "0xb2c3cc": "0x11000508",
+          "0xb2c3d0": "0x52800640",
+          "0xb2c3d4": "0xb203e7e9",
+          "0xb2c3d8": "0xf2e7fec9",
+          "0xb2c3dc": "0x9e670120",
+          "0xb2c3e0": "0xd2effe09",
+          "0xb2c3e4": "0x9e670121",
+          "0xb2c3e8": "0xd2f00009",
+          "0xb2c3ec": "0x9e620002",
+          "0xb2c3f0": "0x1e600842",
+          "0xb2c3f4": "0x9e78004a",
+          "0xb2c3f8": "0x1e612040",
+          "0xb2c3fc": "0x9a8a0120",
+          "0xb2c400": "0x71000508",
+          "0xb2c404": "0x54ffff41",
+          "0xb2c408": "0xd65f03c0",
+          "0xb2c40c": "0x52800640",
+          "0xb2c410": "0xd65f03c0"
+        }
+      },
+      "slot_limit": {
+        "maximum_count": 9,
+        "compare_instruction": "0x00BEEF54",
+        "branch_instruction": "0x00BEEF58",
+        "effect": "The native plus UI is disabled when the incremented count is 9 or greater."
+      },
+      "literal_references": [
+        {
+          "literal": "work",
+          "reference_instructions": [
+            "0xbeed54",
+            "0xbeed58"
+          ]
+        },
+        {
+          "literal": "rock0",
+          "reference_instructions": [
+            "0xbeed78",
+            "0xbeed7c"
+          ]
+        },
+        {
+          "literal": "1lv",
+          "reference_instructions": [
+            "0xbeed84",
+            "0xbeed88"
+          ]
+        },
+        {
+          "literal": "rock0",
+          "reference_instructions": [
+            "0xbeee14",
+            "0xbeee18"
+          ]
+        },
+        {
+          "literal": "work",
+          "reference_instructions": [
+            "0xbeee4c",
+            "0xbeee50"
+          ]
+        },
+        {
+          "literal": "1lv",
+          "reference_instructions": [
+            "0xbeee58",
+            "0xbeee5c"
+          ]
+        },
+        {
+          "literal": "rock0",
+          "reference_instructions": [
+            "0xbef200",
+            "0xbef204"
+          ]
+        }
+      ],
+      "raw_instruction_words": {
+        "0xbeeddc": "0xd2800001",
+        "0xbeede0": "0x97ffb7bd",
+        "0xbeede4": "0xf94002c0",
+        "0xbeede8": "0xb940e008",
+        "0xbeedec": "0x34001f68",
+        "0xbeedf0": "0x52800140",
+        "0xbeedf4": "0xd2800001",
+        "0xbeedf8": "0x97fcf571",
+        "0xbeedfc": "0xf9400a68",
+        "0xbeee00": "0xf104ac1f",
+        "0xbeee04": "0x54001f8d",
+        "0xbeee14": "0xb0009419",
+        "0xbeee18": "0x91182339",
+        "0xbeee1c": "0xf9400321",
+        "0xbeee28": "0x97fd34d9",
+        "0xbeee9c": "0xd2800001",
+        "0xbeeea0": "0x97fcf55d",
+        "0xbeeea8": "0x1e620000",
+        "0xbeeeac": "0x1e603900",
+        "0xbeeeb8": "0x97fd34df",
+        "0xbeef00": "0x91000402",
+        "0xbeef10": "0x97fd3685",
+        "0xbeef54": "0xf100241f",
+        "0xbeef58": "0x540001eb",
+        "0xbef138": "0x97fef7c7"
+      }
+    }
+  },
+  "rea_cli_recheck": {
+    "evidence": "research/evidence/native-work-count-controls-rea-cli-recheck-20261028.json",
+    "evidence_id": "ev_366e6c561936e102863032ab93588ef92dc9ca2a8dde6684aceb4e4a1fe6af6b",
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "function_slice_sha256": "1335415783a1e39e3a0f0e7544b7fe57eae5c33c0c870c76a392824d1166297e",
+    "entry_address": "0xbee988",
+    "observed": "REA 6.8 CLI decompilation of the exact 912-byte increment-handler slice independently shows cxianzhiwaimen, the w+category count lookup, capacity gates, and the count+1 dictionary write.",
+    "scope_limit": "This confirms the aggregate counter callback's direct path only; it does not resolve indirect effects elsewhere or the global mapping from work counts to named disciples."
+  },
+  "verified_behavior": [
+    "The native work-count key is exactly w plus the showwork category number; category 2 therefore selects ints.w2.",
+    "The b1 callback leaves counts below 1 unchanged and otherwise decrements the integer dictionary entry by one.",
+    "root.cxianzhiwaimen recomputes remaining outer-work capacity as waimen minus the configured w2-w6 counts and stores it in xianzhiwaimen.",
+    "The b2 callback requires current w{num} < work{num}lv * dns.houselvup (houselvup initializes to 30) and xianzhiwaimen >= 1 before incrementing.",
+    "These callbacks update the aggregate root integer dictionary; they do not directly assign a named disciple's nativeJob code. A targeted REA 6.8 CLI recheck of the exact b2 function slice independently confirms its count+1 path.",
+    "root.showwork uses work{num}1lv as the number of target-roster slots and calls showworktar(num, index) for each zero-based index below that value; for category 2 this is work21lv.",
+    "root.<showwork>b__4 is the target-slot add callback: it increments work{num}1lv, passes count-1 to showworktar, and disables its plus UI at count >= 9.",
+    "dns.officecost returns 992, 1984, 3968, 7936, 15872, 31744, 63488, 126976, and 253952 for current slot counts 0 through 8; b4 subtracts the returned amount from rock0 before incrementing the work{num}1lv count.",
+    "The b4 housecost(10) route guard returns 2000 for build 1.368.4, exceeding the 299 threshold and selecting the normal officecost charge path; the alternate branch sets rock0 to zero and returns without adding a slot.",
+    "The pinned b4 callback has no rock0-balance-versus-officecost rejection check and directly writes the resulting float balance."
+  ],
+  "unknowns": [
+    "The exact mapping from w2 to individual exorcism members and their nativeJob codes remains unresolved.",
+    "Slot expansion updates the count and resource ledger, but the full target-specific UI/gameplay state created by every showworktar index remains partially modeled.",
+    "The exact mapping between target-roster slots and named w2 disciples remains unconfirmed.",
+    "No controlled original-app input/output comparison was available."
+  ],
+  "coverage": {
+    "source": "shipped UnityFramework raw ARM64 instruction words and byte-pinned function slices, IL2CPP v31 metadata literals, hash-pinned Cpp2IL root and mydicint method identities, existing REA evidence for the showwork handlers, and the direct REA 6.8 CLI recheck of the exact b2 function slice.",
+    "limits": "The b2 capacity predicates, work{num}1lv target-slot iteration, b4 officecost/rock0 update, nine-slot gate, housecost(10) route selection, and showworktar refresh route are statically verified. Full target-specific UI/gameplay parity, exact w2-to-person role mapping, and controlled original-app comparison remain open."
+  }
+}

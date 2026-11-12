@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "status": "UNRESOLVED_LOAD_TIME_OVERRIDE",
+  "question": "Does Unity scene/object loading or root initialization replace root.cttypes constructor values before root.createquip reads them?",
+  "scope": "Read-only installed-package scene, serialized object, type-tree availability, BuildSettings scene selection, root-owner native field accesses, and startup evidence. No app launch, user-save reads, RNG call graph, or product source changes.",
+  "sources": {
+    "UnityFramework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "bytes": 34051040,
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "level0": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+      "bytes": 1292904,
+      "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+    },
+    "globalgamemanagers.assets": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+      "bytes": 313312,
+      "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269"
+    },
+    "globalgamemanagers": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers",
+      "bytes": 165132,
+      "sha256": "940fbcc85b0a6b4b5896c76c18eec23dd589986c109c1b6dba714c0ce80d29a2"
+    },
+    "resources.assets": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets",
+      "bytes": 884168,
+      "sha256": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f"
+    },
+    "sharedassets0.assets": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/sharedassets0.assets",
+      "bytes": 8985804,
+      "sha256": "26597fa3d95024b5c34678b6b82285058e95e60c7b5fd739533ddeeea281d916"
+    },
+    "global-metadata.dat": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "bytes": 6504164,
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "cttypes-analysis.json": {
+      "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-createquip-cttypes-analysis.json",
+      "bytes": 15061,
+      "sha256": "f1142ca9b19e3918bb53e5d91cbd92e66c379be7fb520b852ec49668053d2902"
+    },
+    "scene-startup-binding-analysis.json": {
+      "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-scene-startup-binding-analysis.json",
+      "bytes": 2354,
+      "sha256": "f556502f61d1e2166732bd6a6c659c47fe03c60a742fe296cab0c1c39f10d921"
+    },
+    "root.txt": {
+      "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "bytes": 8022612,
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "root.cs": {
+      "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "bytes": 84614,
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+    }
+  },
+  "rea_formatted_inventory": {
+    "operation": "REA inspect_artifact summary for the installed ProductName.app",
+    "evidence_id": "ev_43263f6b6cf44a0c141ef26dcf2846510bfc804090ebe9fae7ff2e66968c7421",
+    "artifact_path": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "artifact_sha256": "7886cdac4f1f5db8a3f28197c544ecca5fb9c810b827efb702468dc567206be4",
+    "graph_sha256": "c4beea63f0d843260dca4b43c3b5e5fb9f09a82216d9a6417bebbe3aacb1dc1f",
+    "source_coverage": "complete container-entry inventory (185 entries); REA artifact inventory explicitly limits itself to static inventory and format-specific semantics were not derived from it.",
+    "unity_asset_parser_capability": "REA bundle-resources lane accepts plist, Interface Builder, Assets.car and keyed archives; Unity SerializedFile/type-tree parsing is not an available operation in that lane. REA inspect_artifact on this directory provided only inventory, not Unity object fields."
+  },
+  "asset_parse": {
+    "parser": "UnityPy",
+    "version": "1.25.0",
+    "python": "3.12.14",
+    "serialized_files_in_Data": [
+      "globalgamemanagers",
+      "globalgamemanagers.assets",
+      "level0",
+      "resources.assets",
+      "sharedassets0.assets",
+      "unity default resources",
+      "unity_builtin_extra"
+    ],
+    "installed_build_scenes": {
+      "source_asset": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers",
+        "sha256": "940fbcc85b0a6b4b5896c76c18eec23dd589986c109c1b6dba714c0ce80d29a2"
+      },
+      "object_type": "BuildSettings",
+      "object_path_id": 11,
+      "scene_paths": [
+        "Assets/Scenes/start.unity"
+      ],
+      "scene_file": "level0"
+    },
+    "root_scene_object": {
+      "asset": "level0",
+      "mono_behaviour_path_id": 7029,
+      "game_object_path_id": 996,
+      "script_pointer": {
+        "file_id": 1,
+        "path_id": 273
+      },
+      "script": {
+        "class": "root",
+        "namespace": "",
+        "assembly": "Assembly-CSharp"
+      },
+      "raw_payload_bytes": 172,
+      "raw_payload_sha256": "b68a63462185f1de349d8e72816bbf139bb66cb5b0aa0a52361d1da56034fd39",
+      "base_header_observation": {
+        "hide_flags_u32_at_0": 0,
+        "game_object_path_id_i64_at_4": 996,
+        "enabled_u8_at_12": 1,
+        "script_file_id_i32_at_16": 1,
+        "script_path_id_i64_at_20": 273,
+        "base_header_end_offset": 32
+      }
+    },
+    "root_scene_object_raw_bytes_hex": "00000000e4030000000000000100000001000000110100000000000000000000000000005005000000000000000000000802000000000000000000005f02000000000000000000006e0400000000000000000000ed0200000000000000000000c606000000000000000000000200000000000000000000000b000000000000000000803f0000004000004040000080400000a0400000c0400000e04000000041000010410000204100000000",
+    "root_game_object_serialized_fields": {
+      "object_type": "GameObject",
+      "path_id": 996,
+      "type_tree_fields": [
+        "m_Component",
+        "m_IsActive",
+        "m_Layer",
+        "m_Name",
+        "m_Tag"
+      ],
+      "m_Name": "root",
+      "component_pointers": [
+        {
+          "component": {
+            "m_FileID": 0,
+            "m_PathID": 4634
+          }
+        },
+        {
+          "component": {
+            "m_FileID": 0,
+            "m_PathID": 7029
+          }
+        },
+        {
+          "component": {
+            "m_FileID": 0,
+            "m_PathID": 7028
+          }
+        }
+      ],
+      "evidence_asset": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+        "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+      }
+    },
+    "root_monobehaviour_custom_type_tree": {
+      "status": "UNRESOLVED",
+      "error_type": "ValueError",
+      "error": "Expected to read 172 bytes, but only read 32 bytes",
+      "available_base_header_bytes": 32,
+      "object_payload_bytes": 172,
+      "meaning": "UnityPy identifies the serialized MonoBehaviour object and its base references, but the build supplies no parseable custom root type tree for the remaining payload."
+    }
+  },
+  "observations": [
+    {
+      "id": "O1_ROOT_SCENE_OBJECT",
+      "kind": "observation",
+      "claim": "The sole serialized MonoBehaviour resolving to the `root` MonoScript is path ID 7029 in `level0`; it points to GameObject path ID 996 named `root`; its script PPtr is file ID 1/path ID 273, resolved to Assembly-CSharp.root.",
+      "evidence": {
+        "asset": {
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+          "bytes": 1292904,
+          "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+        },
+        "script_table_asset": {
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+          "bytes": 313312,
+          "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269"
+        },
+        "object": {
+          "asset": "level0",
+          "mono_behaviour_path_id": 7029,
+          "game_object_path_id": 996,
+          "script_pointer": {
+            "file_id": 1,
+            "path_id": 273
+          },
+          "script": {
+            "class": "root",
+            "namespace": "",
+            "assembly": "Assembly-CSharp"
+          },
+          "raw_payload_bytes": 172,
+          "raw_payload_sha256": "b68a63462185f1de349d8e72816bbf139bb66cb5b0aa0a52361d1da56034fd39",
+          "base_header_observation": {
+            "hide_flags_u32_at_0": 0,
+            "game_object_path_id_i64_at_4": 996,
+            "enabled_u8_at_12": 1,
+            "script_file_id_i32_at_16": 1,
+            "script_path_id_i64_at_20": 273,
+            "base_header_end_offset": 32
+          }
+        }
+      }
+    },
+    {
+      "id": "O2_TYPE_TREE_FAILURE",
+      "kind": "observation",
+      "claim": "UnityPy resolves the MonoBehaviour's 32-byte base header and 172-byte payload, but `read_typetree()` raises `ValueError: Expected to read 172 bytes, but only read 32 bytes`; the serialized custom root fields and their field labels are therefore not decoded.",
+      "evidence": {
+        "asset": {
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+          "bytes": 1292904,
+          "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+        },
+        "object_path_id": 7029,
+        "raw_payload_bytes": 172,
+        "raw_payload_sha256": "b68a63462185f1de349d8e72816bbf139bb66cb5b0aa0a52361d1da56034fd39",
+        "failure": {
+          "status": "UNRESOLVED",
+          "error_type": "ValueError",
+          "error": "Expected to read 172 bytes, but only read 32 bytes",
+          "available_base_header_bytes": 32,
+          "object_payload_bytes": 172,
+          "meaning": "UnityPy identifies the serialized MonoBehaviour object and its base references, but the build supplies no parseable custom root type tree for the remaining payload."
+        }
+      }
+    },
+    {
+      "id": "O3_BUILD_SCENE",
+      "kind": "observation",
+      "claim": "BuildSettings object path ID is recorded in globalgamemanagers and lists only Assets/Scenes/start.unity, whose installed serialized scene is `level0`.",
+      "evidence": {
+        "asset": {
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers",
+          "bytes": 165132,
+          "sha256": "940fbcc85b0a6b4b5896c76c18eec23dd589986c109c1b6dba714c0ce80d29a2"
+        },
+        "object_type": "BuildSettings",
+        "object_path_id": 11,
+        "scenes": [
+          "Assets/Scenes/start.unity"
+        ]
+      }
+    },
+    {
+      "id": "O4_NATIVE_FIELD_WRITES",
+      "kind": "observation",
+      "claim": "The pinned complete generated root-owner listing records one cttypes field store: root..ctor at 0x00BE159C (`STR X20, [X19,#0x170]`); createquip reads the array reference at 0x00B76DB0 and its selected float element at 0x00B76DD0. Constructor FieldRVA bytes decode to [3.99f, 3.99f, 3.99f, 3.99f, 5.99f].",
+      "evidence": {
+        "report_path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-createquip-cttypes-analysis.json",
+        "report_sha256": "f1142ca9b19e3918bb53e5d91cbd92e66c379be7fb520b852ec49668053d2902",
+        "accesses": [
+          {
+            "kind": "write",
+            "method": "System.Void .ctor()",
+            "address": "0x00BE159C",
+            "raw_word": "0xF900BA74",
+            "operation": "stores the initialized array reference in root+0x170"
+          },
+          {
+            "kind": "read",
+            "method": "equip createquip(System.Int32 lv, System.Int32 maker, System.Int32 type0 = -1)",
+            "address": "0x00B76DB0",
+            "raw_word": "0xF940BA68",
+            "operation": "loads the array reference; element read follows at 0x00B76DD0"
+          }
+        ],
+        "initial_values": {
+          "address": "0x00BE157C",
+          "raw_word": "0x528000A1",
+          "llvm": "mov w1, #0x5 ; =5"
+        },
+        "source_binary": {
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+          "bytes": 34051040,
+          "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+        },
+        "independent_raw_and_llvm_decode": [
+          {
+            "address": "0x00BE159C",
+            "file_offset": 12457372,
+            "raw_word": "0xF900BA74",
+            "llvm": "str x20, [x19, #0x170]"
+          },
+          {
+            "address": "0x00B76DB0",
+            "file_offset": 12021168,
+            "raw_word": "0xF940BA68",
+            "llvm": "ldr x8, [x19, #0x170]"
+          },
+          {
+            "address": "0x00B76DD0",
+            "file_offset": 12021200,
+            "raw_word": "0xBD402101",
+            "llvm": "ldr s1, [x8, #0x20]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "O5_NO_SERIALIZEFIELD_DECLARATION",
+      "kind": "observation",
+      "claim": "The pinned Cpp2IL root.cs declares `private Single[] cttypes` at field offset 0x170 without a shown SerializeField annotation; this is only a declaration-level observation and cannot substitute for decoding the actual scene payload or all load-time/reflection writers.",
+      "evidence": {
+        "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/.research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+        "declaration": "private Single[] cttypes; //Field offset: 0x170"
+      }
+    }
+  ],
+  "inferences": [
+    {
+      "id": "I1_CONSTRUCTOR_BASELINE",
+      "claim": "The native constructor establishes the five FieldRVA-backed defaults for a newly constructed root instance; createquip's indexed reads are consistent with those defaults if no load/deserialization/reflection/native mutation subsequently replaces the reference or elements.",
+      "basis": [
+        "O4_NATIVE_FIELD_WRITES"
+      ],
+      "confidence": "conditional"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1_SERIALIZED_CTTYPES_VALUE",
+      "status": "UNRESOLVED",
+      "question": "Does the root MonoBehaviour custom serialized payload encode a cttypes replacement or element values?",
+      "why_unresolved": "The concrete root type tree is not available/decodable from installed `level0`; UnityPy reports only the 32-byte base header consumed from a 172-byte object. Raw bytes are preserved, but without the type tree/field layout they cannot be safely attributed to cttypes.",
+      "missing_capability_or_asset": "A decoder or matching Unity type-tree/schema for the build's root MonoBehaviour payload (including any stripped TypeTree data/schema needed to parse the remainder of `level0` path ID 7029).",
+      "bounded_assets_checked": [
+        "level0",
+        "globalgamemanagers.assets",
+        "globalgamemanagers",
+        "resources.assets",
+        "sharedassets0.assets"
+      ],
+      "boundary": "The installed Unity Data tree had those five SerializedFiles; no standalone prefab files or additional scene files were inventoried there. This does not cover external downloads, runtime-created objects, reflection, managed field injection, or memory mutation."
+    },
+    {
+      "id": "U2_EXTERNAL_LOAD_WRITERS",
+      "status": "UNRESOLVED",
+      "question": "Can Unity deserialization, reflection, another managed path, plugin, or runtime code replace root.cttypes after construction?",
+      "why_unresolved": "The root custom payload could not be typed, and static census of root-owned generated methods does not cover Unity's generic object deserialization machinery, external reflection/native writes, or runtime execution ordering.",
+      "evidence_boundary": "The existing root owner census found only the constructor store and createquip load at field offset 0x170; it is not a whole-process or runtime writer proof."
+    }
+  ],
+  "conclusion": "UNRESOLVED: constructor values are confirmed, and no later direct root-owner field store was found in the pinned class dump, but installation-package evidence does not decode root MonoBehaviour path ID 7029's custom type tree/payload. Therefore it cannot establish whether scene load supplies an override or prove that runtime reads preserve the constructor values.",
+  "research_boundaries": [
+    "No original app launch or runtime capture.",
+    "No user save, preferences, or sandbox data read.",
+    "No runtime reflection or memory instrumentation.",
+    "No claim that private/no-SerializeField declaration or bounded static searches prove absence of load-time replacement.",
+    "No RNG call graph analysis."
+  ]
+}

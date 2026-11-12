@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "PASS_READ_ONLY_CURRENT_INSTALLED_SAVE_CONVERSION_AND_EQUIPMENT_FACE_RENDER_VALIDATION",
+  "checked_at": "2026-10-29T03:18:39.727Z",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368"
+  },
+  "endpoint": "http://127.0.0.1:4174/api/native-save/import",
+  "http_status": 200,
+  "game_save_valid": true,
+  "people_imported": 2759,
+  "people_rejected": 0,
+  "people_with_finite_imported_expspeed": 2759,
+  "dead_people_archived": 18631,
+  "history_records_archived": 168855,
+  "books_imported": 240,
+  "legacy_records_imported": 690,
+  "equipment_imported": 29163,
+  "equipment_available": 29401,
+  "native_equipment_faces": {
+    "tables_available": 1,
+    "records_available": 5813,
+    "unique_vectors_imported": 238,
+    "imported_vectors_by_category": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 238
+    },
+    "duplicate_rows_collapsed": 5575,
+    "conflicting_ids_skipped": 0,
+    "orphan_rows_skipped": 0,
+    "invalid_rows_skipped": 0,
+    "map_count_matches_report": true,
+    "all_vectors_validate_and_render": true
+  },
+  "decoded_tables": 18,
+  "decoded_maps": 6,
+  "archive_record_count": 261460,
+  "archive_stored": false,
+  "verifier_side_effects": {
+    "writes_to_installed_save": false,
+    "writes_to_browser_storage": false,
+    "emits_uuid_or_person_values": false
+  },
+  "limitations": [
+    "The loopback endpoint returns a projection; browser persistence is performed only by a separate UI confirmation action.",
+    "This verifies one installed snapshot and local validation, not original-app reload acceptance or complete gameplay equivalence."
+  ],
+  "privacy": "Only table aggregates, category counts, validation status, and endpoint metadata are written; native person and equipment IDs and vector values are omitted.",
+  "evidence": "research/evidence/native-save-equipment-faces-current-import-20261029.json"
+}

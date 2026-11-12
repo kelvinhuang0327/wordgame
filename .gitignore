@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+.research-cache/
+__pycache__/
+.DS_Store
+research/private/
+public/assets/

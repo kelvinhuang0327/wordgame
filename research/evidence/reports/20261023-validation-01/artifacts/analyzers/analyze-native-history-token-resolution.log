@@ -1,0 +1,7 @@
+
+> sect-recreation-research@0.1.0 analyze:native-history-token-resolution
+> python3 scripts/analyze_native_history_token_resolution.py
+
+PASS: hash-pinned root.gethistoty1 forwards the original String[] to root.showtextwithbt without reordering
+PASS: hash-pinned root.showtextwithbt resolves info/name/book/legacy tokens and native missing-ID fallbacks
+PASS: REA Ghidra slice covers 7,216 bytes; report research/evidence/native-history-token-resolution-analysis.json

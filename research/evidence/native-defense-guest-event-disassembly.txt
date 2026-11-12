@@ -1,0 +1,259 @@
+# Native event 63 scheduling and dispatch: raw evidence
+
+Target: `/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework`
+Application: 建立门派 1.368 (build 4), ARM64 UnityFramework
+UnityFramework SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+Commands below read the shipped binary; they do not execute or modify it.
+
+## root.guestevent fami gate and scheduling (`0x00B85B28-0x00B85BCC`)
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b85b28: d100c3ff     	sub	sp, sp, #0x30
+  b85b2c: a9014ff4     	stp	x20, x19, [sp, #0x10]
+  b85b30: a9027bfd     	stp	x29, x30, [sp, #0x20]
+  b85b34: 910083fd     	add	x29, sp, #0x20
+  b85b38: aa0103f3     	mov	x19, x1
+  b85b3c: d000a5d4     	adrp	x20, 0x203f000 <_write+0x203f000>
+  b85b40: 3970ba88     	ldrb	w8, [x20, #0xc2e]
+  b85b44: 37000128     	tbnz	w8, #0x0, 0xb85b68 <il2cpp+0xb4f64>
+  b85b48: d00095e0     	adrp	x0, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>
+  b85b4c: 9109a000     	add	x0, x0, #0x268
+  b85b50: 97fb3b6f     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  b85b54: d00095e0     	adrp	x0, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>
+  b85b58: 910ae000     	add	x0, x0, #0x2b8
+  b85b5c: 97fb3b6c     	bl	0xa5490c <_mono_class_get_checked+0x112c>
+  b85b60: 52800028     	mov	w8, #0x1                ; =1
+  b85b64: 3930ba88     	strb	w8, [x20, #0xc2e]
+  b85b68: b4002a73     	cbz	x19, 0xb860b4 <il2cpp+0xb54b0>
+  b85b6c: b9409668     	ldr	w8, [x19, #0x94]
+  b85b70: 71001d1f     	cmp	w8, #0x7
+  b85b74: 540002c1     	b.ne	0xb85bcc <il2cpp+0xb4fc8>
+  b85b78: d2800000     	mov	x0, #0x0                ; =0
+  b85b7c: 942d8333     	bl	0x16e6848 <il2cpp+0xc15c44>
+  b85b80: 1e22c001     	fcvt	d1, s0
+  b85b84: f00075a8     	adrp	x8, 0x1a3c000 <_write+0x1a3c000>
+  b85b88: fd44e502     	ldr	d2, [x8, #0x9c8]
+  b85b8c: 1e622020     	fcmp	d1, d2
+  b85b90: 54000885     	b.pl	0xb85ca0 <il2cpp+0xb509c>
+  b85b94: 52802d00     	mov	w0, #0x168              ; =360
+  b85b98: 52838401     	mov	w1, #0x1c20             ; =7200
+  b85b9c: d2800002     	mov	x2, #0x0                ; =0
+  b85ba0: 942d82f8     	bl	0x16e6780 <il2cpp+0xc15b7c>
+  b85ba4: aa0003e1     	mov	x1, x0
+  b85ba8: aa1303e0     	mov	x0, x19
+  b85bac: d2800002     	mov	x2, #0x0                ; =0
+  b85bb0: 97fee9c5     	bl	0xb402c4 <il2cpp+0x6f6c0>
+  b85bb4: 528007a8     	mov	w8, #0x3d               ; =61
+  b85bb8: b9016268     	str	w8, [x19, #0x160]
+  b85bbc: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+  b85bc0: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+  b85bc4: 9100c3ff     	add	sp, sp, #0x30
+  b85bc8: d65f03c0     	ret
+```
+
+## person.addday event timer and switch (`0x00B0D908-0x00B0D974`)
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b0d908: 39456268     	ldrb	w8, [x19, #0x158]
+  b0d90c: 7100051f     	cmp	w8, #0x1
+  b0d910: 54001101     	b.ne	0xb0db30 <il2cpp+0x3cf2c>
+  b0d914: b9415e68     	ldr	w8, [x19, #0x15c]
+  b0d918: 71000501     	subs	w1, w8, #0x1
+  b0d91c: 54ffd30b     	b.lt	0xb0d37c <il2cpp+0x3c778>
+  b0d920: b9416269     	ldr	w9, [x19, #0x160]
+  b0d924: 7100053f     	cmp	w9, #0x1
+  b0d928: 54ffd2ab     	b.lt	0xb0d37c <il2cpp+0x3c778>
+  b0d92c: b812c3a8     	stur	w8, [x29, #-0xd4]
+  b0d930: aa1303e0     	mov	x0, x19
+  b0d934: d2800002     	mov	x2, #0x0                ; =0
+  b0d938: 9400ca63     	bl	0xb402c4 <il2cpp+0x6f6c0>
+  b0d93c: b9415e68     	ldr	w8, [x19, #0x15c]
+  b0d940: 7100051f     	cmp	w8, #0x1
+  b0d944: 54ffd1ca     	b.ge	0xb0d37c <il2cpp+0x3c778>
+  b0d948: b9416268     	ldr	w8, [x19, #0x160]
+  b0d94c: 51008909     	sub	w9, w8, #0x22
+  b0d950: 7102453f     	cmp	w9, #0x91
+  b0d954: 540061e8     	b.hi	0xb0e590 <il2cpp+0x3d98c>
+  b0d958: b0007c68     	adrp	x8, 0x1a9a000 <_Unityprotobuf_c_empty_string+0xbe1>
+  b0d95c: 9115c108     	add	x8, x8, #0x570
+  b0d960: 10ffd0ea     	adr	x10, 0xb0d37c <il2cpp+0x3c778>
+  b0d964: 7869790b     	ldrh	w11, [x8, x9, lsl #1]
+  b0d968: 8b0b094a     	add	x10, x10, x11, lsl #2
+  b0d96c: d61f0140     	br	x10
+  b0d970: b940da68     	ldr	w8, [x19, #0xd8]
+```
+
+## event 63 handler entry (`0x00B10588-0x00B106D0`)
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b10588: aa1303e0     	mov	x0, x19
+  b1058c: d2800001     	mov	x1, #0x0                ; =0
+  b10590: 9400d977     	bl	0xb46b6c <il2cpp+0x75f68>
+  b10594: f940a268     	ldr	x8, [x19, #0x140]
+  b10598: b4090488     	cbz	x8, 0xb22628 <il2cpp+0x51a24>
+  b1059c: b9401908     	ldr	w8, [x8, #0x18]
+  b105a0: 7100051f     	cmp	w8, #0x1
+  b105a4: 54016d0b     	b.lt	0xb13344 <il2cpp+0x42740>
+  b105a8: f9406260     	ldr	x0, [x19, #0xc0]
+  b105ac: b40916e0     	cbz	x0, 0xb22888 <il2cpp+0x51c84>
+  b105b0: f0009988     	adrp	x8, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>
+  b105b4: 9109a108     	add	x8, x8, #0x268
+  b105b8: f9400102     	ldr	x2, [x8]
+  b105bc: 528001a8     	mov	w8, #0xd                ; =13
+  b105c0: b90013e8     	str	w8, [sp, #0x10]
+  b105c4: 910043e1     	add	x1, sp, #0x10
+  b105c8: 9407c8c9     	bl	0xd028ec <il2cpp+0x231ce8>
+  b105cc: 37016bc0     	tbnz	w0, #0x0, 0xb13344 <il2cpp+0x42740>
+  b105d0: f940a260     	ldr	x0, [x19, #0x140]
+  b105d4: b4093620     	cbz	x0, 0xb22c98 <il2cpp+0x52094>
+  b105d8: f0009988     	adrp	x8, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>
+  b105dc: 910b0108     	add	x8, x8, #0x2c0
+  b105e0: f9400103     	ldr	x3, [x8]
+  b105e4: 910043e2     	add	x2, sp, #0x10
+  b105e8: 52800001     	mov	w1, #0x0                ; =0
+  b105ec: 9407c4d0     	bl	0xd0192c <il2cpp+0x230d28>
+  b105f0: b94013f4     	ldr	w20, [sp, #0x10]
+  b105f4: f9400320     	ldr	x0, [x25]
+  b105f8: b940e008     	ldr	w8, [x0, #0xe0]
+  b105fc: 35000068     	cbnz	w8, 0xb10608 <il2cpp+0x3fa04>
+  b10600: 97fd1118     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b10604: f9400320     	ldr	x0, [x25]
+  b10608: f9405c08     	ldr	x8, [x0, #0xb8]
+  b1060c: f9401900     	ldr	x0, [x8, #0x30]
+  b10610: b4093500     	cbz	x0, 0xb22cb0 <il2cpp+0x520ac>
+  b10614: f0009968     	adrp	x8, 0x1e3f000 <_UnityPLCrashReportHostArchitecture+0x4411c>
+  b10618: 91292108     	add	x8, x8, #0xa48
+  b1061c: f9400103     	ldr	x3, [x8]
+  b10620: b81683b4     	stur	w20, [x29, #-0x98]
+  b10624: d10263a1     	sub	x1, x29, #0x98
+  b10628: 910043e2     	add	x2, sp, #0x10
+  b1062c: 9406bf14     	bl	0xcc027c <il2cpp+0x1ef678>
+  b10630: f9400328     	ldr	x8, [x25]
+  b10634: f9405d08     	ldr	x8, [x8, #0xb8]
+  b10638: f9401500     	ldr	x0, [x8, #0x28]
+  b1063c: b4093460     	cbz	x0, 0xb22cc8 <il2cpp+0x520c4>
+  b10640: f9400bf5     	ldr	x21, [sp, #0x10]
+  b10644: aa1403e1     	mov	x1, x20
+  b10648: d2800002     	mov	x2, #0x0                ; =0
+  b1064c: 94018859     	bl	0xb727b0 <il2cpp+0xa1bac>
+  b10650: 360167a0     	tbz	w0, #0x0, 0xb13344 <il2cpp+0x42740>
+  b10654: b4094c35     	cbz	x21, 0xb22fd8 <il2cpp+0x523d4>
+  b10658: b94092a8     	ldr	w8, [x21, #0x90]
+  b1065c: 7100051f     	cmp	w8, #0x1
+  b10660: 54016720     	b.eq	0xb13344 <il2cpp+0x42740>
+  b10664: b940da68     	ldr	w8, [x19, #0xd8]
+  b10668: b940daa9     	ldr	w9, [x21, #0xd8]
+  b1066c: 6b09011f     	cmp	w8, w9
+  b10670: 540166ab     	b.lt	0xb13344 <il2cpp+0x42740>
+  b10674: b940ee77     	ldr	w23, [x19, #0xec]
+  b10678: 52800020     	mov	w0, #0x1                ; =1
+  b1067c: 52800061     	mov	w1, #0x3                ; =3
+  b10680: d2800002     	mov	x2, #0x0                ; =0
+  b10684: 942f583f     	bl	0x16e6780 <il2cpp+0xc15b7c>
+  b10688: aa0003f6     	mov	x22, x0
+  b1068c: f9400320     	ldr	x0, [x25]
+  b10690: b940e008     	ldr	w8, [x0, #0xe0]
+  b10694: 35000068     	cbnz	w8, 0xb106a0 <il2cpp+0x3fa9c>
+  b10698: 97fd10f2     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b1069c: f9400320     	ldr	x0, [x25]
+  b106a0: f9405c08     	ldr	x8, [x0, #0xb8]
+  b106a4: f9401500     	ldr	x0, [x8, #0x28]
+  b106a8: b4099400     	cbz	x0, 0xb23928 <il2cpp+0x52d24>
+  b106ac: 1b177ec8     	mul	w8, w22, w23
+  b106b0: 1e220100     	scvtf	s0, w8
+  b106b4: 52800021     	mov	w1, #0x1                ; =1
+  b106b8: 52800002     	mov	w2, #0x0                ; =0
+  b106bc: d2800003     	mov	x3, #0x0                ; =0
+  b106c0: 9403118e     	bl	0xbd4cf8 <il2cpp+0x1040f4>
+  b106c4: 36015ae0     	tbz	w0, #0x0, 0xb13220 <il2cpp+0x4261c>
+  b106c8: 90009936     	adrp	x22, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  b106cc: 910022d6     	add	x22, x22, #0x8
+```
+
+## threshold constant mapping
+
+The `ADRP x8, 0x1a3c000` + `LDR d2, [x8, #0x9c8]` pair at `0x00B85B84-0x00B85B88` addresses `0x001A3C9C8`.
+Mach-O `__TEXT` maps this VM address to file offset `0x1A3C9C8`; the eight bytes are `9a9999999999b93f` and decode as IEEE-754 binary64 `0.1`.
+The nearby `0x001A4EC20` constant is not the fami-7 gate; it belongs to a later branch in `root.guestevent`.
+The event-number switch at `0x00B0D948-0x00B0D96C` forms its halfword table at `0x001A9A570`; event 63 uses index `63 - 0x22 = 29`. The raw table entry at file/VM offset `0x001A9A5AA` is little-endian `83 0c` (`0x0c83`). The dispatch base is `0x00B0D37C`, so `0x00B0D37C + (0x0c83 << 2) = 0x00B10588`, matching the handler entry captured above.
+
+## root.exile family selection before root.guestevent (`0x00B85A70-0x00B85B20`)
+
+This path runs after the person has been marked as a guest and `person.exile()` has been called. `UnityEngine.Random.value` is compared with the binary64 constant at `0x001A45B70` (`9a9999999999c93f`, 0.2). A sample below 0.2 selects `Random.Range(4.0f, 6.99f)` and truncates to family value 4, 5, or 6. A sample greater than or equal to 0.2 calls `person.set_fami(7)` and `person.addtag(15)`. Both paths then call `root.guestevent(person)`. Conditional on reaching this family-selection block, the fami-7 path is a nominal 80% gate; combined with the 0.1 event-63 gate, the nominal threshold product is 0.08, assuming the Unity random draws behave as independent uniform samples. This is not an observed overall incident rate: entry to this block, the call frequency of `root.exile`, and other `root.guestevent` callers remain unresolved.
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b85a70: aa1503e0     	mov	x0, x21
+  b85a74: d2800002     	mov	x2, #0x0                ; =0
+  b85a78: 97fefe0b     	bl	0xb452a4 <il2cpp+0x746a0>
+  b85a7c: d2800000     	mov	x0, #0x0                ; =0
+  b85a80: 942d8372     	bl	0x16e6848 <il2cpp+0xc15c44>
+  b85a84: 1e22c000     	fcvt	d0, s0
+  b85a88: 90007608     	adrp	x8, 0x1a45000 <_write+0x1a45000>
+  b85a8c: fd45b901     	ldr	d1, [x8, #0xb70]
+  b85a90: 1e612000     	fcmp	d0, d1
+  b85a94: 54000225     	b.pl	0xb85ad8 <il2cpp+0xb4ed4>
+  b85a98: 5295c288     	mov	w8, #0xae14             ; =44564
+  b85a9c: 72a81be8     	movk	w8, #0x40df, lsl #16
+  b85aa0: 1e270101     	fmov	s1, w8
+  b85aa4: 1e221000     	fmov	s0, #4.00000000
+  b85aa8: d2800000     	mov	x0, #0x0                ; =0
+  b85aac: 942d831e     	bl	0x16e6724 <il2cpp+0xc15b20>
+  b85ab0: 1e380008     	fcvtzs	w8, s0
+  b85ab4: 52aff009     	mov	w9, #0x7f800000         ; =2139095040
+  b85ab8: 1e270121     	fmov	s1, w9
+  b85abc: 1e212000     	fcmp	s0, s1
+  b85ac0: 52b00009     	mov	w9, #-0x80000000        ; =-2147483648
+  b85ac4: 1a880121     	csel	w1, w9, w8, eq
+  b85ac8: aa1503e0     	mov	x0, x21
+  b85acc: d2800002     	mov	x2, #0x0                ; =0
+  b85ad0: 97fee655     	bl	0xb3f424 <il2cpp+0x6e820>
+  b85ad4: 14000009     	b	0xb85af8 <il2cpp+0xb4ef4>
+  b85ad8: aa1503e0     	mov	x0, x21
+  b85adc: 528000e1     	mov	w1, #0x7                ; =7
+  b85ae0: d2800002     	mov	x2, #0x0                ; =0
+  b85ae4: 97fee650     	bl	0xb3f424 <il2cpp+0x6e820>
+  b85ae8: aa1503e0     	mov	x0, x21
+  b85aec: 528001e1     	mov	w1, #0xf                ; =15
+  b85af0: d2800002     	mov	x2, #0x0                ; =0
+  b85af4: 97fee650     	bl	0xb3f434 <il2cpp+0x6e830>
+  b85af8: aa1503e1     	mov	x1, x21
+  b85afc: 9400000b     	bl	0xb85b28 <il2cpp+0xb4f24>
+  b85b00: aa1303e0     	mov	x0, x19
+  b85b04: 52800001     	mov	w1, #0x0                ; =0
+  b85b08: 9400016c     	bl	0xb860b8 <il2cpp+0xb54b4>
+  b85b0c: a9437bfd     	ldp	x29, x30, [sp, #0x30]
+  b85b10: a9424ff4     	ldp	x20, x19, [sp, #0x20]
+  b85b14: a94157f6     	ldp	x22, x21, [sp, #0x10]
+  b85b18: 910103ff     	add	sp, sp, #0x40
+  b85b1c: d65f03c0     	ret
+```
+
+The threshold address is in Mach-O `__TEXT` at file offset `0x1A45B70`; its
+little-endian bytes are `9a9999999999c93f` (IEEE-754 binary64 0.2). The
+`Random.Range` upper float immediate is `0x40DFAE14`, which decodes to
+`6.989999771118164`. The integer result is truncated before it is passed to
+`set_fami`.

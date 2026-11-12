@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:work-count-controls
+> python3 scripts/decode_native_work_count_controls.py
+
+verified w2 work-count UI handlers -> research/evidence/native-work-count-controls-code-evidence.json

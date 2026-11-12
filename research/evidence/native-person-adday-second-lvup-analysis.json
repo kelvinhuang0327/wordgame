@@ -1,0 +1,251 @@
+{
+  "status": "PASS_HASH_PINNED_SPECIAL_SECOND_LVUP_BRANCH_AND_AFTERMATH",
+  "target": {
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "unityframework_bytes": 34051040,
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis_method": {
+    "sources": [
+      "raw ARM64 words from the installed UnityFramework",
+      "LLDB instruction slices",
+      "Cpp2IL ARM64 ISIL method body",
+      "Cpp2IL root.ctoday method body and call ordering",
+      "Cpp2IL person field declaration",
+      "shipped Traditional Chinese resource sample"
+    ],
+    "native_runtime_comparison": false,
+    "rea_deep_analysis": "Not used to recover these history writers. The active REA MCP selected Ghidra 12.1.4; its first native query triggered a full 34,051,040-byte UnityFramework import/auto-analysis and was cancelled after about 4m28 without a function result. For this bounded payload question, hash-pinned Cpp2IL ISIL plus exact original ARM64 words provide the needed writer and field-order evidence."
+  },
+  "evidence_sha256": {
+    "cpp2il_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_person_declaration": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "native_event_91_92_personal_formatter": "232b3ae52bfbf268caae5f83efae4da69941453bec2cb6de6c5155676eb14b6e",
+    "localized_resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "lldb_disassembly": "ead4ae251982eb059882476786bb78d84037e74b6a46414db9b127335cf861c3"
+  },
+  "instruction_words": {
+    "0x00b13d14": "0xb940a668",
+    "0x00b13d1c": "0x540006c0",
+    "0x00b13d4c": "0x36000540",
+    "0x00b13df0": "0x5406c68d",
+    "0x00b216c8": "0x94007618",
+    "0x00b216cc": "0x7100101f",
+    "0x00b216d4": "0x1a881517",
+    "0x00b216e4": "0x94007754",
+    "0x00b216f4": "0x52800081",
+    "0x00b2170c": "0x52800b69",
+    "0x00b21710": "0xb90022a9",
+    "0x00b21720": "0xb90026a9",
+    "0x00b2172c": "0xb9002ab7",
+    "0x00b21738": "0xb940a668",
+    "0x00b2173c": "0xb9002ea8",
+    "0x00b21744": "0x528000a1",
+    "0x00b21760": "0x52800b69",
+    "0x00b21764": "0xb90026c9",
+    "0x00b21774": "0xb9002ac9",
+    "0x00b21780": "0xb9002ed7",
+    "0x00b2178c": "0xb940a668",
+    "0x00b21790": "0xb90032c8",
+    "0x00b217b0": "0x54001625",
+    "0x00b217b4": "0x52a85908",
+    "0x00b217b8": "0xb9011268",
+    "0x00b217c4": "0x9400826f",
+    "0x00b41a54": "0xb940ea69",
+    "0x00b41a58": "0x7100293f",
+    "0x00b41a5c": "0x5400370a",
+    "0x00b41f3c": "0x94000b5b",
+    "0x00b4213c": "0x52800128",
+    "0x00b42140": "0xb900ea68",
+    "0x00b42144": "0x52a85908",
+    "0x00b42148": "0xb9011268",
+    "0x00b4214c": "0xaa1303e0",
+    "0x00b42174": "0x14000003",
+    "0x00b42354": "0xbd411260",
+    "0x00b44f2c": "0xbd011268",
+    "0x00b44f84": "0xbd411268",
+    "0x00b44fb4": "0xbd011268",
+    "0x00b44fc8": "0xb9011268",
+    "0x00bcebc4": "0x97fdc92b",
+    "0x00bcebd0": "0x97fcf876",
+    "0x00bcede4": "0x97fdc8a3",
+    "0x00bcee24": "0x97fcf7e1",
+    "0x00b21a7c": "0x52800b88",
+    "0x00b21a80": "0xb90022a8",
+    "0x00b21a90": "0xb90026c8",
+    "0x00b21aa0": "0x94007588",
+    "0x00b21ab0": "0x94008dfd",
+    "0x00b21adc": "0x94014425",
+    "0x00b21aec": "0x94008dee",
+    "0x00b21afc": "0x94007571",
+    "0x00b21b0c": "0x94008e5e",
+    "0x00b21b1c": "0x9400aa14",
+    "0x00b21b2c": "0x7101711f",
+    "0x00b21b40": "0x94008e51"
+  },
+  "special_branch": {
+    "method": "person.adday()",
+    "second_lvup_callsite": "0x00B217C4",
+    "confirmed_preconditions_in_this_path": [
+      "current person's job ID is not 1",
+      "current person has a partner ID other than -1",
+      "root.checklive(partnerId) returns true",
+      "current person lacks tag IDs 17, 18, 4, 12, and 13",
+      "partner lacks tag IDs 4 and 12",
+      "partner job is not 1",
+      "partner native level is less than or equal to the current person's level"
+    ],
+    "tag_choice": "person.get_sex() == 4 selects tag 18; otherwise tag 17",
+    "tag_names": {
+      "17": "殺妻證道",
+      "18": "殺夫證道"
+    },
+    "history": "Before the 0.3 Random.value gate, person.adday creates a sect Int32[4] [91, currentPerson.id, tagId, currentPerson.partner] and a person Int32[5] [0, 91, currentPerson.id, tagId, currentPerson.partner]. Both records change to event 92 when the roll is >= 0.3. After the roll/forced lvup, currentPerson.set_live(false) runs, currentPerson.addhistory writes the root.ints year into person input index 0, root.addhistorya appends the sect payload, and partner.addhistory writes the same year-prefixed person payload. The event-91/92 formatter's five ordered segments are separately hash-pinned.",
+    "history_payloads": {
+      "sect_input": [
+        91,
+        "currentPerson.id",
+        "tagId(17|18)",
+        "currentPerson.partner"
+      ],
+      "personal_array_before_addhistory": [
+        0,
+        91,
+        "currentPerson.id",
+        "tagId(17|18)",
+        "currentPerson.partner"
+      ],
+      "personal_payload_after_addhistory": [
+        "root.ints['year']",
+        91,
+        "currentPerson.id",
+        "tagId(17|18)",
+        "currentPerson.partner"
+      ],
+      "partner_field_offset": "person.partner at +0xA4",
+      "age_field_offset": "person._age at +0x6C; not stored in this payload",
+      "personal_writers": [
+        "currentPerson",
+        "partner"
+      ],
+      "call_order": [
+        "currentPerson.set_live(false)",
+        "currentPerson.addhistory(personalPayload)",
+        "root.addhistorya(sectPayload)",
+        "partner.addhistory(personalPayload)",
+        "partner.set_live(false)"
+      ],
+      "event_92_rewrites": [
+        "sectPayload[0] = 92",
+        "personalPayload[1] = 92"
+      ],
+      "formatter_evidence": "research/evidence/native-adday-partner-history-formatter-analysis.json",
+      "formatter_status": "hash-pinned-event-91-92-five-segment-output"
+    },
+    "roll": "Random.value >= 0.3 branches past the immediate level-up call; values below 0.3 continue.",
+    "forced_rate": "The success path writes float32 100.0 to person._lvupsrate at +0x110, then calls person.lvup.",
+    "aftermath": [
+      "The >=0.3 branch changes both prepared event records from 91 to 92.",
+      "Both branches set the current person and partner live flags to false and write histories for the current person, sect, and partner; partner.dead(currentPerson.id) and partner.relasetenemy(currentPerson.id) then run.",
+      "Only the event-92 branch then calls currentPerson.dead(-1); event-91 skips that call and returns through the shared person.adday epilogue."
+    ],
+    "relasetenemy_evidence": {
+      "report": "research/evidence/native-person-relasetenemy-analysis.json",
+      "report_sha256": "63c8aa6231c03ecdb737b8bc3cbb0bc11500d1fc91418f0de7241524f337cc9b",
+      "status": "MAPPED_DIRECT_RELATIVE_ENEMY_CLEANUP",
+      "native_callsite": "0x00B21B1C -> person.relasetenemy(0x00B4C36C)",
+      "effect": "partner.relasetenemy(currentPerson.id) clears currentPerson.id from each checklive master, father, mother, partner, apprentice and child enemy list, marking visited relatives changed."
+    },
+    "event_text_fragments": {
+      "eventt910": "百年不得突破，心魔橫生，竟意圖",
+      "eventt911": "，在殺死了自己的道侶",
+      "eventt912": "後，",
+      "eventt913": "強行突破了一個境界",
+      "eventt920": "神志漸回，舉目而望，萬念俱灰，自斷心脈而死"
+    },
+    "live_setter": "person.set_live writes _live at +0x60 and a change marker at +0x10; the conditional root-side update remains outside the prototype."
+  },
+  "rate_cache_lifecycle": {
+    "field": "person._lvupsrate at +0x110",
+    "special_adday_override": {
+      "site": "0x00B217B8",
+      "value": 100,
+      "immediate_person_lvup_call_site": "0x00B217C4"
+    },
+    "direct_field_accesses": {
+      "person_adday_store_sites": [
+        "0xb217b8"
+      ],
+      "person_lvup_read_sites": [
+        "0xb42354"
+      ],
+      "person_lvup_store_sites": [],
+      "scope": "Complete Cpp2IL method instruction listings; the pinned original binary verifies the special override and lvup read words."
+    },
+    "ctoday_call_order": [
+      {
+        "cil_index": 1038,
+        "call": "person.cday",
+        "native_site": "0x00BCEBC4",
+        "target": "0x00B41070"
+      },
+      {
+        "cil_index": 1041,
+        "call": "person.adday",
+        "native_site": "0x00BCEBD0",
+        "target": "0x00B0CDA8"
+      },
+      {
+        "cil_index": 1187,
+        "call": "person.cday",
+        "native_site": "0x00BCEDE4",
+        "target": "0x00B41070"
+      },
+      {
+        "cil_index": 1201,
+        "call": "person.adday",
+        "native_site": "0x00BCEE24",
+        "target": "0x00B0CDA8"
+      }
+    ],
+    "cday_rate_paths": {
+      "normal_rate_refresh_call_site": "0x00B41F3C",
+      "normal_rate_refresh_target": "0x00B44CA8",
+      "getlvupsrate_store_sites": [
+        "0xb44f2c",
+        "0xb44fb4",
+        "0xb44fc8"
+      ],
+      "level_s_ge_10_path": {
+        "gate_site": "0x00B41A5C",
+        "gate_target": "0xb4213c",
+        "effect": "sets _level_s to 9 and _lvupsrate to 100, then tail-branches to person.lvup",
+        "rate_store_site": "0x00B42148",
+        "lvup_target": "0xb42180"
+      },
+      "cday_rate_store_sites": [
+        "0xb42148"
+      ]
+    },
+    "conclusion": "person.adday and person.lvup contain no direct clear of _lvupsrate after the special 100 write. Later person.cday paths can recompute the rate through getlvupsrate or force it to 100 on the _level_s >= 10 path.",
+    "limitations": [
+      "Indirect or transitive writes through callees are not excluded by direct field-access scanning.",
+      "Persistence across death, revival, serialization, and save reload has not been compared with the original app.",
+      "The ctoday evidence pins two cday-before-adday sequences but does not establish every runtime branch reaching them."
+    ]
+  },
+  "prototype_status": {
+    "status": "PARTIALLY_INTEGRATED",
+    "details": [
+      "advanceSeason now calls the mapped event branch after the locally modeled event-78 proposal pass, with the exact known job, partner, checklive, tag, and level gates.",
+      "The prototype models tag 17/18 choice, the strict 0.3 split, event-91 forced lvup rate 100, both live-flag writes, partner.dead(currentPerson.id), the hash-pinned relasetenemy cleanup across known master/parent/partner/apprentice/child enemy lists, and event-92 currentPerson.dead(-1).",
+      "The exact sect/current/partner history payloads, writer order, and five-segment event-91/92 personal formatter are integrated and save-validated; original UI wrapping and parity remain unverified.",
+      "The relasetenemy projection stops with explicit partial status when a live relative's enemy list is unknown; the set_live conditional root-side update remains unmodeled.",
+      "Exact adday predecessor order, _lvupsrate persistence across death/save/revival, full Unity RNG phase, and controlled original-app comparison remain unresolved; the direct adday/lvup path has no explicit clear, and later cday paths may recompute or force the cache."
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "analysis_id": "native-w2-role-speed-refresh",
+  "date": "2026-10-28",
+  "question": "Does root.setjob refresh saved per-slot work speed after W2 captain/deputy role-key changes?",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+  },
+  "question_evidence": {
+    "managed_method": "System.Void root.setjob(System.Int32 num, System.Int32 p0n)",
+    "entry_address": "0x00B9E28C",
+    "role_codes": {
+      "captain": "20 + rosterSlot (decimal range 10–99 for work type 2)",
+      "deputy": "200 + rosterSlot * 10 + deputySlot (decimal range 100–999 for work type 2)"
+    },
+    "post_write_flow": [
+      {
+        "role_key_setter": "0x00B9E5BC",
+        "path": "captain / 10–99 role code",
+        "then": [
+          {
+            "address": "0x00B9E704",
+            "call": "root.showworktarboss"
+          },
+          {
+            "address": "0x00B9E710",
+            "call": "root.flashworknum(workType)"
+          }
+        ]
+      },
+      {
+        "role_key_setter": "0x00B9E6F8",
+        "path": "deputy / 100–999 role code",
+        "then": [
+          {
+            "address": "0x00B9E704",
+            "call": "root.showworktarboss"
+          },
+          {
+            "address": "0x00B9E710",
+            "call": "root.flashworknum(workType)"
+          }
+        ]
+      }
+    ],
+    "clear_behavior": "p0n = -1 is passed to the destination role-key setter; the same post-write flashworknum path is reached.",
+    "speed_effect": "flashworknum recomputes retarspeed for each roster slot in the decoded work type and stores float32(rate / 100) at work{type}tar{slot}speed.",
+    "settlement_link": "root.cwtime reads that same speed key for each slot below work{type}1lv.",
+    "transaction_order": [
+      "dischoosejob clears the candidate previous role key through setjob(previousRole, -1)",
+      "the candidate native _job is changed",
+      "setjob(newRole, personId) writes the destination role key and refreshes its work type speed",
+      "dischoosejob0 refreshes the chooser view"
+    ]
+  },
+  "prototype": {
+    "file": "src/game.mjs",
+    "function": "setNativeW2SlotRole",
+    "behavior": "Apply the final role-key and nativeJob transition, refresh the selected person’s vacated non-W2 work type when applicable, then refresh all saved W2 roster-slot speeds.",
+    "final_state_parity": "Matches the static post-transaction saved speed state for known exact _work vectors and the imported W2 slot count.",
+    "intermediate_callback_parity": "The prototype applies the role transaction synchronously and does not expose each transient intermediate flashworknum invocation as a separate UI state."
+  },
+  "confidence": "HASH_PINNED_STATIC_REFRESH_ORDER_AND_PROTOTYPE_FINAL_STATE_MATCH",
+  "limitations": [
+    "Evidence is hash-pinned Cpp2IL ISIL / REA-derived static control flow, not original source code.",
+    "No controlled original-app role edit and save/reload comparison was run.",
+    "The prototype retains the imported saved speed when the role-rate inputs are estimated or incomplete; native W2 _work[2] remains estimated for incomplete person vectors and unknown non-guest root.rooteffect.",
+    "Exact frame timing and visual refresh behavior are not established."
+  ],
+  "source_sha256": {
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "research/evidence/native-work-speed-generation.json": "df9d01f1830b72bc020c1b216c7346e1a958ed75491eeda5804f847e705d3ce2",
+    "research/evidence/native-w2-team-slot-mapping-analysis.json": "9110b6a89d0f6f2c011455ef2c7ef7ca062ec66ad81ddd951a68e9669c580ad7",
+    "research/evidence/native-work-setjob-rea-evidence.json": "1ab9a59fd367eb7fed16ca3577bea7d27fc29c737436ec3ff1d3d7293a990d5c",
+    "research/evidence/native-work-role-paths.json": "e931d877d92888871d33384892078b2f032835c9e113d37769fe2308b1f2b9a5"
+  }
+}

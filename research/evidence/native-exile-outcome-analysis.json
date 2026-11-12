@@ -1,0 +1,144 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned shipped ARM64 instructions and Cpp2IL-generated field/method listings",
+  "selection": {
+    "random_source": "UnityEngine.Random.value",
+    "threshold": 0.5,
+    "rule": "Random.value >= 0.5 selects event 106; below 0.5 selects event 106 when tags contains 10, otherwise event 105.",
+    "event_106_enemy_effect": "root.exile reads root.ints[\"job1\"] and passes the resulting person ID to person.setenemy.",
+    "event_106_enemy_key": {
+      "storage_address": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": "StringLiteral",
+      "literal_index": 10886,
+      "literal_length_bytes": 4,
+      "value": "job1"
+    },
+    "role_key_localization": {
+      "key": "job1",
+      "title": "掌門",
+      "evidence": "research/evidence/native-job-role-analysis.json"
+    },
+    "role_key_consumers": [
+      "root.showjob1 reads root.ints[\"job1\"]",
+      "root.ValidateLoadedJobs reads root.ints[\"job1\"]"
+    ],
+    "prototype_target_field": "game.sectMasterId represents the current 掌門 person ID",
+    "person_setenemy_behavior": "Adds the target to each side's enemy list only when that side's friend/enemy lists do not already contain the counterpart."
+  },
+  "root_history": {
+    "storage_field": "root.hislist at +0x190",
+    "event_105_payload": [
+      105,
+      "root.exile num"
+    ],
+    "event_106_payload": [
+      106,
+      "root.exile num"
+    ],
+    "payload_array_length": 2
+  },
+  "personal_history": {
+    "storage_field": "person.history at +0x50",
+    "event_105_record": [
+      "native-time-value",
+      105
+    ],
+    "event_106_record": [
+      "native-time-value",
+      106
+    ],
+    "time_value": "person.addhistory fills element 0 through mydicint.get_Item; exact key meaning and UI rendering remain unknown."
+  },
+  "prototype_boundary": {
+    "modeled": "The 0.5 branch, tag-10 gate, event-106 job1 key and sect-master enemy relation, root history payload, and personal event ID for events 105/106.",
+    "unresolved": [
+      "Completeness of pre-existing relationship lists can affect whether person.setenemy changes each side; the prototype preserves known list conflicts but cannot establish omitted relationships.",
+      "root.guestevent downstream scheduling and event 63/64 effects beyond the separately mapped prefix.",
+      "UnityEngine.Random global-state parity."
+    ]
+  },
+  "key_decode": {
+    "method": "root.exile(System.Int32 num)",
+    "instructions": [
+      "0x00B8597C ADRP X8",
+      "0x00B85980 ADD X8, X8, #0x6c0",
+      "0x00B85984 LDR X1, [X8]"
+    ],
+    "root_ints_field_offset": "root.ints +0xA8",
+    "lookup_call": "mydicint.get_Item(string) at 0x00B2B388",
+    "result_call": "person.setenemy at 0x00B4066C",
+    "literal_storage_address": "0x1e6d6c0",
+    "literal": {
+      "storage_address": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": "StringLiteral",
+      "literal_index": 10886,
+      "literal_length_bytes": 4,
+      "value": "job1"
+    },
+    "string_usage_rule": "The string key is recovered from the raw ADRP/ADD target, its IL2CPP usage handle, and the hash-pinned global-metadata.dat string-literal descriptor."
+  },
+  "person_setenemy_evidence": {
+    "method": "person.setenemy(System.Int32 id0) at 0x00B4066C",
+    "source_lists": {
+      "enemy": "person.enemy +0x150",
+      "friends": "person.friends +0x140"
+    },
+    "target_lists": {
+      "enemy": "target.enemy +0x150",
+      "friends": "target.friends +0x140"
+    },
+    "behavior": "Checks each side independently: add the counterpart to enemy only if it is not already in enemy and is not in friends; a source-side duplicate/friend does not prevent checking the reciprocal side.",
+    "mutation": "Sets onchange on both records when the resolved target and lists exist.",
+    "evidence": "Hash-pinned person.txt instructions and person.cs field offsets."
+  },
+  "instruction_words": {
+    "0xb8593c": "0x942d83c3",
+    "0xb85940": "0x1e2c1001",
+    "0xb85944": "0x1e212000",
+    "0xb85948": "0x54000165",
+    "0xb8596c": "0x9405f3e0",
+    "0xb85970": "0x360004c0",
+    "0xb8597c": "0x90009748",
+    "0xb85980": "0x911b0108",
+    "0xb85984": "0xf9400101",
+    "0xb8598c": "0x97fe967f",
+    "0xb8599c": "0x97feeb34",
+    "0xb859c4": "0x52800d49",
+    "0xb859c8": "0xb9002029",
+    "0xb859d4": "0xb9002434",
+    "0xb859d8": "0xaa1303e0",
+    "0xb85a00": "0x52800d48",
+    "0xb85a2c": "0x52800d29",
+    "0xb85a30": "0xb9002029",
+    "0xb85a3c": "0xb9002434",
+    "0xb85a40": "0xaa1303e0",
+    "0xb85a60": "0x721f791f",
+    "0xb85a6c": "0xb9002428",
+    "0xb85a78": "0x97fefe0b"
+  },
+  "call_targets": {
+    "random_value": "0x16e6848",
+    "tag_contains": "0xd028ec",
+    "root_ints_get_item": "0xb2b388",
+    "person_setenemy": "0xb4066c",
+    "event_106_root_history": "0xb72b70",
+    "event_105_root_history": "0xb72b70",
+    "personal_event_history": "0xb452a4"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "cpp2il_root_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_person_dump": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_fields": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "cpp2il_person_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "native_job_role_analysis": "08381af8e0edaa96d1d15723378c1c769fe1d51fa23d7b9ca77c10dc8c33f46d"
+  }
+}

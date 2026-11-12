@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "bodycolor": {
+      "native_field_offset": "0xe8",
+      "selector_rows": [
+        [
+          0,
+          31,
+          117
+        ],
+        [
+          0,
+          80,
+          115
+        ],
+        [
+          0,
+          100,
+          110
+        ],
+        [
+          0,
+          100,
+          100
+        ],
+        [
+          0,
+          100,
+          90
+        ],
+        [
+          0,
+          100,
+          80
+        ],
+        [
+          0,
+          100,
+          60
+        ],
+        [
+          0,
+          100,
+          40
+        ]
+      ],
+      "palette_field": "dns.bodycolors",
+      "palette_field_offset": "0xf0",
+      "palette_rows_rgba": [
+        [
+          255,
+          248,
+          238,
+          255
+        ],
+        [
+          255,
+          236,
+          212,
+          255
+        ],
+        [
+          255,
+          223,
+          194,
+          255
+        ],
+        [
+          255,
+          203,
+          176,
+          255
+        ],
+        [
+          229,
+          183,
+          159,
+          255
+        ],
+        [
+          204,
+          162,
+          141,
+          255
+        ],
+        [
+          153,
+          122,
+          106,
+          255
+        ],
+        [
+          102,
+          81,
+          71,
+          255
+        ]
+      ],
+      "lookup_method_va": "0x00B2B444",
+      "lookup_result": "first matching selector row; zero when no row matches"
+    },
+    "eyecolor": {
+      "native_field_offset": "0xf8",
+      "selector_rows": [
+        [
+          18,
+          160,
+          100
+        ],
+        [
+          78,
+          160,
+          100
+        ],
+        [
+          138,
+          160,
+          100
+        ],
+        [
+          188,
+          160,
+          100
+        ],
+        [
+          258,
+          160,
+          100
+        ],
+        [
+          328,
+          160,
+          160
+        ],
+        [
+          350,
+          140,
+          100
+        ],
+        [
+          0,
+          100,
+          30
+        ],
+        [
+          0,
+          0,
+          200
+        ]
+      ],
+      "palette_field": "dns.eyecolors",
+      "palette_field_offset": "0x100",
+      "palette_rows_rgba": [
+        [
+          232,
+          96,
+          91,
+          255
+        ],
+        [
+          203,
+          76,
+          255,
+          255
+        ],
+        [
+          110,
+          116,
+          255,
+          255
+        ],
+        [
+          47,
+          168,
+          211,
+          255
+        ],
+        [
+          67,
+          197,
+          15,
+          255
+        ],
+        [
+          255,
+          231,
+          0,
+          255
+        ],
+        [
+          231,
+          146,
+          38,
+          255
+        ],
+        [
+          57,
+          37,
+          23,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "lookup_method_va": "0x00B2B690",
+      "lookup_result": "matching selector row; zero when no row matches"
+    },
+    "ui_calls": [
+      {
+        "caller": "root.showcreatface",
+        "callee": "dns.getbdc",
+        "call_va": "0x00B5E454",
+        "localized_key": "face1",
+        "localized_label": "肤色"
+      },
+      {
+        "caller": "root.showcreatface",
+        "callee": "dns.getec",
+        "call_va": "0x00B5E914",
+        "localized_key": "face3",
+        "localized_label": "瞳色"
+      }
+    ],
+    "saved_palette_selection": {
+      "dictionary_field": "root.ints",
+      "dictionary_field_offset": "0xa8",
+      "setter_signature": "System.Void mydicint.set_Item(System.String i, System.Int64 value)",
+      "setter_entry_va": "0xb3c924",
+      "missing_key_default": 0,
+      "selectors": {
+        "bodycolor": {
+          "lookup_method_va": "0xb5e454",
+          "lookup_result_index": true,
+          "root_ints_key": "bdc",
+          "set_item_call_va": "0xb5e474",
+          "key_string_reference": {
+            "string": "bdc",
+            "storage_address": "0x1e68ff0",
+            "encoded_usage": "0xa0004359",
+            "literal_index": 8620,
+            "arm64_adrp_va": "0xb5e45c",
+            "arm64_add_va": "0xb5e460",
+            "arm64_load_va": "0xb5e464"
+          }
+        },
+        "eyecolor": {
+          "lookup_method_va": "0xb5e914",
+          "lookup_result_index": true,
+          "root_ints_key": "ec",
+          "set_item_call_va": "0xb5e934",
+          "key_string_reference": {
+            "string": "ec",
+            "storage_address": "0x1e6aab0",
+            "encoded_usage": "0xa0004a09",
+            "literal_index": 9476,
+            "arm64_adrp_va": "0xb5e91c",
+            "arm64_add_va": "0xb5e920",
+            "arm64_load_va": "0xb5e924"
+          }
+        }
+      },
+      "selector_input_sources": {
+        "array_data_offset": "0x20",
+        "array_element_size": 4,
+        "bodycolor": [
+          {
+            "appearance_vector_slot": 10,
+            "component_byte_offset": "0x48"
+          },
+          {
+            "appearance_vector_slot": 11,
+            "component_byte_offset": "0x4c"
+          },
+          {
+            "appearance_vector_slot": 12,
+            "component_byte_offset": "0x50"
+          }
+        ],
+        "eyecolor": [
+          {
+            "call_argument": "t0",
+            "source_load_va": "0xb5e88c",
+            "component_byte_offset": "0x54",
+            "appearance_vector_slot": 13
+          },
+          {
+            "call_argument": "t1",
+            "source_load_va": "0xb5e8d0",
+            "component_byte_offset": "0x58",
+            "appearance_vector_slot": 14
+          },
+          {
+            "call_argument": "t2",
+            "source_load_va": "0xb5e904",
+            "component_byte_offset": "0x5c",
+            "appearance_vector_slot": 15
+          }
+        ],
+        "source_dictionary": "dns.personsface",
+        "source_dictionary_field_offset": "0x40",
+        "component_identity": "root.showcreatface loads a face array from dns.personsface; each byte offset is translated from the IL2CPP array data start at 0x20."
+      },
+      "vector_palette_writers": {
+        "bodycolor": [
+          {
+            "method": "root+<>c__DisplayClass80_0.<showcreatface>b__2()",
+            "writes": [
+              {
+                "store_va": "0xbf5f24",
+                "source_load_va": "0xbf5f20",
+                "array_element_byte_offset": "0x48",
+                "appearance_vector_slot": 10
+              },
+              {
+                "store_va": "0xbf5fb4",
+                "source_load_va": "0xbf5fb0",
+                "array_element_byte_offset": "0x4c",
+                "appearance_vector_slot": 11
+              },
+              {
+                "store_va": "0xbf6044",
+                "source_load_va": "0xbf6040",
+                "array_element_byte_offset": "0x50",
+                "appearance_vector_slot": 12
+              }
+            ]
+          },
+          {
+            "method": "root+<>c__DisplayClass80_0.<showcreatface>b__3()",
+            "writes": [
+              {
+                "store_va": "0xbf6328",
+                "source_load_va": "0xbf6324",
+                "array_element_byte_offset": "0x48",
+                "appearance_vector_slot": 10
+              },
+              {
+                "store_va": "0xbf63b8",
+                "source_load_va": "0xbf63b4",
+                "array_element_byte_offset": "0x4c",
+                "appearance_vector_slot": 11
+              },
+              {
+                "store_va": "0xbf6448",
+                "source_load_va": "0xbf6444",
+                "array_element_byte_offset": "0x50",
+                "appearance_vector_slot": 12
+              }
+            ]
+          }
+        ],
+        "eyecolor": [
+          {
+            "method": "root+<>c__DisplayClass80_0.<showcreatface>b__6()",
+            "writes": [
+              {
+                "store_va": "0xbf6c0c",
+                "source_load_va": "0xbf6c08",
+                "array_element_byte_offset": "0x54",
+                "appearance_vector_slot": 13
+              },
+              {
+                "store_va": "0xbf6c9c",
+                "source_load_va": "0xbf6c98",
+                "array_element_byte_offset": "0x58",
+                "appearance_vector_slot": 14
+              },
+              {
+                "store_va": "0xbf6d2c",
+                "source_load_va": "0xbf6d28",
+                "array_element_byte_offset": "0x5c",
+                "appearance_vector_slot": 15
+              }
+            ]
+          },
+          {
+            "method": "root+<>c__DisplayClass80_0.<showcreatface>b__7()",
+            "writes": [
+              {
+                "store_va": "0xbf7010",
+                "source_load_va": "0xbf700c",
+                "array_element_byte_offset": "0x54",
+                "appearance_vector_slot": 13
+              },
+              {
+                "store_va": "0xbf70a0",
+                "source_load_va": "0xbf709c",
+                "array_element_byte_offset": "0x58",
+                "appearance_vector_slot": 14
+              },
+              {
+                "store_va": "0xbf7130",
+                "source_load_va": "0xbf712c",
+                "array_element_byte_offset": "0x5c",
+                "appearance_vector_slot": 15
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+      },
+      "dns.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+        "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "root palette callbacks": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass80_0.txt",
+        "sha256": "73ff6650c8ef4ac25f2ff33438269672224fe1574b8d7ef41d198fa52b21051b"
+      },
+      "dns.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+        "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+      },
+      "recovered-static-game-data.json": {
+        "path": "research/evidence/recovered-static-game-data.json",
+        "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+      },
+      "resources.assets-37-af.json": {
+        "path": "research/private/samples/resources.assets-37-af.json",
+        "sha256": "262068affe6550f5fa885142e581f7be0fa8667bb905f298927dc7dbd5383934"
+      },
+      "root.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+        "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+      },
+      "mydicint.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+        "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+      },
+      "mydicint.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicint.cs",
+        "sha256": "a4e634940a922d008af6be45808ab5335312e18289358de65d0b63607c6b03b7"
+      }
+    },
+    "prototype_helper": "src/native-person-palette.mjs"
+  },
+  "limitations": [
+    "Per-person facekey/facevalue list semantics remain unmapped; this evidence covers the native body/eye selector triplets in the 22-slot face vector.",
+    "The local page renders a temporary palette preview and does not persist the edited vector to a disciple; original-app rendered pixel parity has not been compared."
+  ]
+}

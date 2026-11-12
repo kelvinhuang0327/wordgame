@@ -1,0 +1,73 @@
+{
+  "evidence_version": 1,
+  "status": "PASS_HASH_PINNED_NATIVE_OVERVIEW_MONEY_NEGATIVE_CLAMP",
+  "checked_at": "2026-10-29",
+  "subject": "原生主畫面金錢餘額負值歸零",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "finding": {
+    "method": "root.showlrect0()",
+    "entry": "0x00B64D08",
+    "key": "money",
+    "key_global_va": "0x1e6e320",
+    "get_item": {
+      "address": "0xb65380",
+      "target": "0xb3c18c"
+    },
+    "condition": "Read the Double balance and compare it with 0. B.PL skips the write for nonnegative values; a negative value falls through to set_Item.",
+    "write": {
+      "address": "0xb653c0",
+      "target": "0xb3c234",
+      "value": 0.0
+    },
+    "rule": "When the native overview update reads money < 0, it writes money = 0. Existing nonnegative balances are unchanged.",
+    "raw_instruction_words": {
+      "0xb6536c": "0xb0009856",
+      "0xb65370": "0x910c82d6",
+      "0xb65378": "0xf94002c1",
+      "0xb65380": "0x97ff5b83",
+      "0xb65384": "0x1e602008",
+      "0xb65388": "0x540001e5",
+      "0xb653b4": "0xf94002c1",
+      "0xb653b8": "0x9e6703e0",
+      "0xb653c0": "0x97ff5b9d"
+    },
+    "string_literal_evidence": {
+      "global_va": "0x1e6e320",
+      "file_offset": "0x1e6e320",
+      "encoded_usage": "0xa0005825",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11282,
+      "byte_length": 5,
+      "literal": "money"
+    }
+  },
+  "prototype_delta": {
+    "implemented": "Rendering the imported native overview now clamps a negative money float to zero and synchronizes nativeFloats, nativeSaveMaps.floats, and resources.stones.",
+    "scope": "Imported native float-map mode only; local prototype-only saves retain their existing resource behavior."
+  },
+  "sources": {
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "global_metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    }
+  },
+  "limitations": [
+    "This proves the money balance clamp only; it does not map the visible money trend-arrow caller. root.moneyspeeds() reads moneyspeed, but no direct call site was found in the searched ISIL text corpus.",
+    "The analysis establishes the in-memory map write. It does not establish autosave timing or every other path that may alter money."
+  ]
+}

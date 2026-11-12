@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-29",
+  "status": "MATCHED_PINNED_BUILD",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "verification": {
+    "command": "npm run verify:installed-build",
+    "evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "rea_metadata_version": 31,
+    "rea_counts": {
+      "sections": 31,
+      "images": 66,
+      "types": 8146,
+      "methods": 52181,
+      "fields": 33399,
+      "properties": 9042,
+      "events": 146,
+      "parameters": 57687,
+      "string_literals": 13853
+    },
+    "metadata_binary_link": {
+      "status": "UNSUPPORTED_TARGET",
+      "partial_evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd",
+      "reason": "REA metadata linker does not decode this Mach-O chained-fixups pointer encoding."
+    }
+  },
+  "interpretation": [
+    "The installed UnityFramework and metadata files exactly match the hashes used by the pinned build 1.368 analyses.",
+    "The metadata-only parse confirms the installed metadata inventory and does not prove native code behavior or link metadata methods to addresses.",
+    "Behavioral claims continue to require hash-pinned ARM64/Cpp2IL or focused native-provider evidence; the unsupported metadata link is not treated as a match or a negative result."
+  ],
+  "source_evidence": [
+    "research/evidence/native-secret-realm-workflow-analysis.json",
+    "research/evidence/native-il2cpp-rea-metadata-evidence.json",
+    "scripts/verify_installed_build.py"
+  ]
+}

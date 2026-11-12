@@ -1,0 +1,184 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_version": "2022.3.62f3",
+    "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "analysis_method": {
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt and root.txt; scripts/analyze_native_ctoday_money_maintenance.py and research/evidence/native-ctoday-money-maintenance-analysis.json",
+    "basis": "Cpp2IL ARM64 ISIL, raw-instruction address checks, native role-setter/cday/ctoday call paths, and recovered IL2CPP FieldRVA table values; raw ARM64 ADRP/ADD and conditional-branch decoding for root.ctoday money maintenance",
+    "native_runtime_comparison": false,
+    "decompiler_provider": "UNAVAILABLE; Ghidra decompiler, Hopper, IDA, and Kuna were not configured"
+  },
+  "methods": {
+    "person.cday": {
+      "address": "0x00B41070",
+      "output_field": "person._expspeed @ 0x118",
+      "confirmed_behavior": "Computes a fractional per-xun experience rate from dns.lg_exp indexed by linggenId, the first value in each of three effect vectors, direct tag/identity/partner bonuses, and root.rooteffect[0] for non-guests. Native tag 15 doubles the computed rate; nomoney with _job <= 0 halves it afterward. ARM64 uses float32 additions, multiplication, and division.",
+      "table": {
+        "name": "dns.lg_exp",
+        "dns_field_offset": "0x230",
+        "values": [
+          180,
+          150,
+          130,
+          100,
+          90,
+          80,
+          70,
+          60
+        ],
+        "field_rva_sha256": "b97b33117ef31fcdf452f1d6356ba5875316968ec2ad88c0dc41c1457a866a1c",
+        "evidence": "recovered-static-game-data.json#static_arrays.lg_exp"
+      },
+      "field_offsets": {
+        "person.fly": "0x68",
+        "person.nomoney": "0x69",
+        "person.id": "0x40",
+        "person._linggen": "0x80",
+        "person._job": "0x90",
+        "person.partner": "0xA4",
+        "person.tags": "0xC0",
+        "person._level_l": "0xD8",
+        "person._exp": "0xD4",
+        "person._effect0": "0xF8",
+        "person._effect1": "0x100",
+        "person._effect2": "0x108",
+        "person._expspeed": "0x118",
+        "person._guest": "0x158",
+        "root.rooteffect": "0xA0"
+      },
+      "direct_percentage_points": {
+        "base": 100,
+        "person_id_not_minus_one": 20,
+        "living_partner": 10,
+        "tags": {
+          "2": 5,
+          "7": 100,
+          "16": 100,
+          "22": 50,
+          "23": 50
+        }
+      },
+      "rate_multipliers": {
+        "native_tag_15": 2
+      },
+      "expression": "float32(float32(float32(lg_exp[linggenId]) / 100) * float32(basePoints + directBonuses + effect0[0] + effect1[0] + effect2[0] + (guest ? 0 : rootEffect[0])) / 100), then float32(*2) when tag 15 is present, then float32(/2) when nomoney is true and _job <= 0",
+      "gates": {
+        "realm_cutoff": "If fly is false and _level_l/realm >= 8, cday branches past this rate calculation and leaves the previous _expspeed value in place.",
+        "tag_15_multiplier": "After calculating the base rate, cday checks for tag ID 15 and doubles _expspeed when present.",
+        "nomoney_half_rate": "When person.nomoney at 0x69 is true and _job at 0x90 is <= 0, cday halves _expspeed. A positive _job skips this branch.",
+        "nomoney_field_name_evidence": "Cpp2IL person declaration: nomoney bool @ 0x69; IL2CPP metadata field token 0x400010f.",
+        "prototype_job_sign_mapping": "Derived sign-only mapping: person.set_job stores an integer directly at _job @ 0x90; localized positive role IDs represent assigned roles. In this prototype, cultivate is the unassigned state and all other current role IDs represent active work. This selects only the <= 0 or > 0 gate and does not assert a native numeric ID mapping."
+      },
+      "native_instruction_evidence": "native-experience-growth-disassembly.txt",
+      "native_instruction_evidence_sha256": "406348906e44ad47a5b00f1935195532236f38a3ff3d5e2d777da77b6328d5b9"
+    },
+    "person.addday": {
+      "address": "0x00B0CDA8",
+      "confirmed_behavior": "Loads _exp and _expspeed, adds them with a float32 FADD, stores the new experience, then checks canlvup and may call lvup.",
+      "experience_field": "0xD4",
+      "experience_rate_field": "0x118",
+      "native_instruction_evidence": "native-experience-growth-disassembly.txt",
+      "native_instruction_evidence_sha256": "406348906e44ad47a5b00f1935195532236f38a3ff3d5e2d777da77b6328d5b9"
+    },
+    "root.ctoday money maintenance": {
+      "address": "0x00BCD9CC",
+      "source_report": "research/evidence/native-ctoday-money-maintenance-analysis.json",
+      "output_field": "person.nomoney @ 0x69",
+      "confirmed_behavior": "For _job < 1, root.ctoday reads root.floats[\"money\"] and compares it with float32(dns.lv_money[_level_l]); balance > fee debits the fee and clears nomoney, while balance <= fee leaves money unchanged and sets nomoney=true. _job >= 1 clears nomoney without charging. person.cday follows the state update.",
+      "fee_table": {
+        "name": "dns.lv_money",
+        "dns_field_offset": "0x298",
+        "index_field": "person._level_l @ 0xD8",
+        "values": [
+          0.10000000149011612,
+          1,
+          10,
+          100,
+          1000,
+          10000,
+          100000,
+          1000000,
+          10000000,
+          10000000
+        ]
+      },
+      "evidence": "Hash-pinned root.ctoday listing plus raw ARM64 branch, field-offset, call-target and metadata string-literal checks."
+    }
+  },
+  "prototype_status": {
+    "status": "IMPLEMENTED_FOR_NATIVE_PROFILE_RECORDS",
+    "details": [
+      "NATIVE_GAME_TABLES.lg_exp mirrors the recovered eight values.",
+      "The exact cday path requires proven personal effect vectors, the native partner field value, and (for non-guests) a proven root-effect vector; zero-filled prototype placeholders alone do not qualify.",
+      "A fresh root.startgame founder has exact mapped XP inputs: person ID 0, linggenId 6, three zero-filled 11-slot effect vectors, a known zero root effect, and person.partner=-1 from the constructor STP store covering +0xA4. The pinned root.startgame body has no direct partner store or setpartner call; checklive(-1) is false, so there is no living-partner bonus and the first cday rate is float32 0.84 per xun without XP-modifying traits or the no-money penalty.",
+      "The seeded four-person prototype demo roster and imported/legacy records missing native linggen, effect, or partner provenance still use the estimated experience-gain path.",
+      "Records use the cday rate and float32 adday accumulation only when linggenId and all cday input provenance are known.",
+      "nativeExpSpeed is persisted to retain the previous rate when the realm-eight gate skips recomputation.",
+      "The optional fly flag bypasses the realm-eight gate.",
+      "Native tag 15 doubles the base rate.",
+      "The nomoney half-rate branch is applied when nomoney is true and the resolved job sign is nonpositive: an explicit nativeJob ID takes precedence, otherwise the recovered action-code family supplies only its sign. Guard (-1) and cultivation (0) are nonpositive; known work families are positive, without fabricating slot-specific IDs.",
+      "The per-person root.ctoday fee and nomoney update now run before cday when a numeric nativeJob or a recognized action-code family provides the sign and realm is valid; it debits the imported money float ledger or the new-game stones balance. This replaces the prototype one-stone cultivation charge where the job gate is known."
+    ],
+    "test_file": "test/game.test.mjs",
+    "fresh_start_founder_xp": {
+      "status": "EXACT_FOR_HASH_PINNED_FRESH_START_INPUTS",
+      "evidence": [
+        "native-starting-roster-analysis.json",
+        "native-person-constructor-defaults-analysis.json",
+        "native-experience-growth-analysis.json#methods.person.cday"
+      ],
+      "native_person_id": 0,
+      "linggen_id": 6,
+      "linggen_rate": 70,
+      "personal_effect_vectors": "three 11-slot vectors initialized to zero by person..ctor",
+      "root_effect": "11-slot zero vector known for root.startgame fresh game",
+      "native_partner_field": {
+        "field": "person.partner",
+        "offset": "0xA4",
+        "constructor_and_mapped_startgame_value": -1,
+        "constructor_store": "STP X8, X8 at +0x98 covers the partner field; X8 is -1 from MOVN X8, 0",
+        "checklive": "root.checklive(-1) returns false; no living-partner percentage points are added"
+      },
+      "default_rate_terms": {
+        "base_points": 100,
+        "person_id_bonus": 20,
+        "partner_bonus": 0,
+        "partner_basis": "person.partner=-1 is the native no-partner sentinel and fails checklive",
+        "root_effect_bonus": 0,
+        "selected_xp_trait_bonus": 0,
+        "nomoney_job_penalty": false
+      },
+      "formula": "float32(float32(float32(lg_exp[6] / 100) * 120) / 100)",
+      "experience_per_xun": 0.8399999737739563,
+      "scope": "Fresh native new game before generated characters; selected XP traits still apply through the same recovered cday formula. The constructor-to-startgame write scan excludes unexpanded helper side effects."
+    },
+    "experience_input_provenance_gate": {
+      "personal_effects": "nativeEffectsRefreshComplete when boolean, otherwise nativeEffectsKnown must be true",
+      "partner": "nativePartnerKnown or complete native relationship state; fresh constructors preserve person.partner=-1 and imported rows retain the raw integer partner value, including the -1 sentinel, in nativeImportedRecord.",
+      "sect_effect": "nativeRootEffectKnown must be true for non-guests; guests do not consume this term",
+      "unknown_behavior": "Return null and keep the estimated season-gain fallback rather than calculating with placeholder zero arrays."
+    },
+    "verification_increment": {
+      "date": "2026-10-30",
+      "focused_game_test": "node --test --test-reporter=spec --test-name-pattern='fresh games apply only the selected native initial-trait IDs|native xun experience follows cday|native xun experience advances use float32|fresh native founder gains the exact cday' test/game.test.mjs",
+      "game_passed": 4,
+      "game_failed": 0,
+      "game_skipped": 290,
+      "native_save_import_test": "node --test --test-reporter=spec test/native-save-import.test.mjs",
+      "native_save_import_passed": 38,
+      "native_save_import_failed": 0,
+      "analyzer": "npm run analyze:person-constructor-defaults",
+      "analyzer_status": "PASS_HASH_PINNED_PERSON_CONSTRUCTOR_DEFAULTS",
+      "scope": "Fresh founder exact rate and first-xun accumulation, cday modifiers, unknown personal/root/partner provenance gates, native import of the partner field sentinel. The full suite was not rerun."
+    }
+  },
+  "known_limits": [
+    "The seeded four-person prototype demo roster and imported/legacy records without native numeric linggen/effect/partner provenance still use estimated experience gains; the hash-pinned fresh-start founder ID 0 uses the exact rate without a partner bonus.",
+    "Exact slot-specific numeric native _job codes for every prototype role are not inferred. Recognized action-code families reproduce the positive/nonpositive fee and experience gates; unknown action roles retain the estimated path.",
+    "The exact Unity random stream and controlled original-app input/output comparison are unavailable."
+  ]
+}

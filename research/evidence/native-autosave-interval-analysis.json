@@ -1,0 +1,118 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_AUTOSAVE_SELECTOR_AND_COUNTDOWN",
+  "date": "2026-10-26",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "source_sha256": {
+    "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "static_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "fresh_start_analysis": "537dd8c99af5406d757dc797ab4b3a4afdff201e3dfdc3ab1a4f1ec35b0c5fba",
+    "game_types": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
+    "traditional_chinese_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "selector": {
+    "key": "savetime",
+    "field": "dns.savetime",
+    "localized_setting_label": "存檔時間",
+    "metadata_token": "0x4000033",
+    "native_field_offset": "0x168",
+    "array_length": 4,
+    "options": [
+      {
+        "index": 0,
+        "key": "savetime",
+        "displayLabel": "每1年",
+        "dayEventCalls": 36
+      },
+      {
+        "index": 1,
+        "key": "savetime",
+        "displayLabel": "每5年",
+        "dayEventCalls": 180
+      },
+      {
+        "index": 2,
+        "key": "savetime",
+        "displayLabel": "每30年",
+        "dayEventCalls": 1080
+      },
+      {
+        "index": 3,
+        "key": "savetime",
+        "displayLabel": "每100年",
+        "dayEventCalls": 3600
+      }
+    ],
+    "fresh_game_default_index": 1,
+    "fresh_game_default_day_event_calls": 180,
+    "native_map_field": "root.sf",
+    "native_map_field_type": "mydicint",
+    "native_map_field_offset": "0xB0",
+    "native_map_load_instruction": "0x00B58010",
+    "fresh_default_evidence": {
+      "setter_instruction": "0x00B5802C",
+      "key_pointer_in_load_sequence": "0x1e6f848",
+      "value_instruction": "0x00B58024",
+      "value": 1,
+      "set_item_target": "0xb3c924"
+    }
+  },
+  "countdown": {
+    "method": "root.savegameloop",
+    "counter_field_offset": "0x28C",
+    "unit": "root.savegameloop invocations, reached through root.dayevent",
+    "selected_value_use": "loads dns.savetime[index] into the root countdown when the countdown is nonpositive",
+    "per_invocation_behavior": "decrements a positive countdown once; when nonpositive, creates and schedules the qsavegame0 coroutine, then decrements the reloaded interval",
+    "dayevent_callers_verified": [
+      "root.mainloop0"
+    ],
+    "settings_refresh_option_count": 4,
+    "control_flow_checks": {
+      "save_loop_reads_dns_savetime_array": true,
+      "save_loop_reads_selected_index": true,
+      "save_loop_loads_selected_interval": true,
+      "save_loop_decrements_countdown": true,
+      "save_loop_starts_fast_save_coroutine": true,
+      "dayevent_calls_save_loop": true,
+      "mainloop_calls_dayevent": true,
+      "settings_refresh_scans_four_options": true
+    },
+    "raw_arm64_instruction_words": {
+      "0x00b58010": "0xf9405a60",
+      "0x00b58018": "0xf00098a8",
+      "0x00b5801c": "0x91212108",
+      "0x00b58020": "0xf9400101",
+      "0x00b58024": "0x52800022",
+      "0x00b5802c": "0x97ff923e",
+      "0x00bcd118": "0x7100011f",
+      "0x00bcd11c": "0x540000ed",
+      "0x00bcd120": "0x51000508",
+      "0x00bcd124": "0xb9028e68",
+      "0x00bcd160": "0xf940b534",
+      "0x00bcd178": "0x97fd7884",
+      "0x00bcd190": "0xb9402108",
+      "0x00bcd194": "0xb9028e68",
+      "0x00bcd1d4": "0x9400fb47",
+      "0x00bcd1f8": "0x942c83a0",
+      "0x00bcd200": "0x51000508",
+      "0x00bcd204": "0xb9028e68"
+    }
+  },
+  "prototype_boundary": {
+    "setting_stored_as": "nativeAutoSaveIntervalIndex plus nativeSaveMaps.sf.savetime; settings callbacks write root.sf when available and use ints only for legacy int-only maps, preserving any existing ints.savetime value",
+    "browser_persistence": "prototype persists browser state after each state change",
+    "native_disk_save_timing_recreated": false
+  },
+  "limitations": [
+    "Static ARM64 and Cpp2IL evidence recovers selector values, fresh-start index, countdown units and quick-save coroutine scheduling.",
+    "The original settings screen and shipped Traditional Chinese labels were observed; countdown completion and native file-write timing were not compared in the runtime.",
+    "root.dayevent can be invoked from multiple callbacks; one countdown step is one savegameloop invocation, not necessarily one calendar xun."
+  ]
+}

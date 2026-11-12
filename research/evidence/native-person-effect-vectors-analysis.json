@@ -1,0 +1,247 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source": {
+    "native_disassembly": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+    "native_disassembly_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "field_layout": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+    "field_layout_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "method": "Cpp2IL ARM64 native instruction listing and generated IL2CPP person field declaration",
+    "runtime_observation": false
+  },
+  "person_effect_vectors": {
+    "element_type": "Single",
+    "length": 11,
+    "fields": [
+      {
+        "name": "_effect0",
+        "offset": "0xF8",
+        "allocation_length_immediate": "0xB",
+        "allocation_call_va": "0x00B4CD10"
+      },
+      {
+        "name": "_effect1",
+        "offset": "0x100",
+        "allocation_length_immediate": "0xB",
+        "allocation_call_va": "0x00B4CD2C"
+      },
+      {
+        "name": "_effect2",
+        "offset": "0x108",
+        "allocation_length_immediate": "0xB",
+        "allocation_call_va": "0x00B4CD48"
+      }
+    ],
+    "confidence": "directly derived: all three constructor calls allocate 11 elements and store to the matching declared Single[] fields"
+  },
+  "equipment_effect_accumulation": {
+    "method": "person.addequipeff",
+    "start_va": "0x00B3F500",
+    "loop_start_va": "0x00B3F750",
+    "person_destination": "person._effect1",
+    "first_effect_index": 8,
+    "exclusive_end_field": "dns.effectlength",
+    "effectlength": 11,
+    "last_effect_index": 10,
+    "expression": "float32(person._effect1[i] + float32(equipment.effect[i] * per-item factor))",
+    "indices": [
+      8,
+      9,
+      10
+    ],
+    "evidence_file": "native-person-effect-vectors-disassembly.txt",
+    "confidence": "directly derived from the loop index, dns.effectlength value, vector loads, float operations, and store"
+  },
+  "personal_work_efficiencies": {
+    "method": "person.cday",
+    "source_file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+    "source_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "work_vector_field": "person._work @ +0x120",
+    "effect_vector_fields": [
+      "person._effect0 @ +0xF8",
+      "person._effect1 @ +0x100",
+      "person._effect2 @ +0x108"
+    ],
+    "guest_field": "person._guest @ +0x158",
+    "formulas": [
+      {
+        "work_type": 3,
+        "work_index": 3,
+        "effect_index": 4,
+        "formula": "float32(100 + effect0[4] + effect1[4] + effect2[4] + (guest ? 0 : rootEffect[4]) + (tag3 ? 10 : 0))",
+        "instruction_window": "0x00B41480–0x00B41538, 0x00B4153C–0x00B4165C, and 0x00B41668–0x00B416C0"
+      },
+      {
+        "work_type": 4,
+        "work_index": 4,
+        "effect_index": 5,
+        "formula": "float32(100 + effect0[5] + effect1[5] + effect2[5] + (guest ? 0 : rootEffect[5]) + (tag3 ? 10 : 0))",
+        "instruction_window": "0x00B415F8–0x00B41664 and 0x00B41668–0x00B416C0"
+      },
+      {
+        "work_type": 5,
+        "work_index": 5,
+        "effect_index": 6,
+        "formula": "float32(100 + effect0[6] + effect1[6] + effect2[6] + (guest ? 0 : rootEffect[6]) + (tag8 ? 100 : 0))",
+        "instruction_window": "0x00B416C0–0x00B417DC and 0x00B417E0–0x00B41828"
+      },
+      {
+        "work_type": 6,
+        "work_index": 6,
+        "effect_index": 7,
+        "formula": "float32(100 + effect0[7] + effect1[7] + effect2[7] + (guest ? 0 : rootEffect[7]))",
+        "instruction_window": "0x00B41828–0x00B41A08"
+      }
+    ],
+    "localization": {
+      "effect4": "種植效率加成",
+      "effect5": "採礦效率加成",
+      "effect6": "煉丹效率加成",
+      "effect7": "煉器效率加成",
+      "tag3": "手腳麻利",
+      "tag8": "伴生異火"
+    },
+    "confidence": "Derived from the pinned-target Cpp2IL ARM64 instruction listing and generated field layout; no controlled runtime observation.",
+    "limitations": [
+      "These are per-person _work percentages, not the complete manager/assistant/team aggregation or final yield formula.",
+      "The native production tick cadence, work-key-to-roster mapping, and resource-ledger conversion remain unresolved.",
+      "Seeded prototype disciples lack verified native effect vectors and therefore display estimated values."
+    ],
+    "instruction_source_method": "Cpp2IL ARM64 listing for person.cday beginning at line 4794 of the pinned Assembly-CSharp/person.txt; field declarations come from generated person.cs.",
+    "work_value_storage": {
+      "array_field": "person._work @ +0x120",
+      "array_data_offset": "0x20",
+      "element_offsets": {
+        "_work[3]": "0x2C",
+        "_work[4]": "0x30",
+        "_work[5]": "0x34",
+        "_work[6]": "0x38"
+      },
+      "precision": "Single-precision arithmetic in native instruction order",
+      "work_type_label_source": "Traditional Chinese localized effect labels for IDs 4–7"
+    },
+    "prototype_ui": {
+      "route": "弟子名冊 / selected disciple detail",
+      "selector": "data-native-work=3..6",
+      "disclosure": "per-person percentage only; team aggregation, xun cadence, and final production remain unresolved"
+    }
+  },
+  "prototype": {
+    "save_version": 22,
+    "representation": "Each disciple effects collection contains three 11-element number arrays matching person._effect0/_effect1/_effect2; rootEffect contains 11 entries matching root.rooteffect.",
+    "migration": "v13 person saves preserve their 3x9 arrays and append two zeroes at indices 9 and 10. v1-v14 saves preserve nine root-effect values and append zeroes at indices 9 and 10; v1-v15 saves migrate to v16 and receive an empty expedition state, v16 saves migrate to v17 with duplicate assistant role codes moved to unused slots, v17 saves migrate to v18 for the peak-master role feature, v18 saves migrate to v19 with independent work-count state, v19-to-v20 adds per-target member lv bounds, v20-to-v21 adds target-specific exploration teams, and v21-to-v22 adds native book-writer selection and per-person 360-xun progress.",
+    "implemented_effects": "All three person vectors and the sect root effect vector retain the native 11-slot width; effects 8 and 9 are connected to breakthrough chance and mapped death handling. ID 9 uses the recovered danger table, float32 effect terms, guest/root exclusion, tag 5 reduction, family-7 doubling, and post-lvup stage gates; death and tag-12 self-protection are modeled with incomplete native side effects; dns.fueffect is statically initialized to -1 by the hash-pinned dns.cctor store, and the prototype writes the resulting partial _lvupdrate cache after mapped cday refresh while external runtime mutation remains unobserved. ID 10 computes the mapped person._work[2] exploration percentage from all three person effect vectors, per-item equipment scaling, and the non-guest sect term, and displays it on the disciple detail card. IDs 4–7 compute the recovered individual _work[3]–[6] percentages, including guest/root exclusion and tag 3/tag 8 bonuses, and appear on the disciple card; production still uses explicit estimates because team aggregation and update cadence are unknown. Native peak-master codes 2–6 are assignable to one disciple per peak and persist through v19 saves; their production effect remains unmodeled. Native root.ints w3–w6 work counts now have independent saved controls, seasonal harvest/workshop throughput uses those counts, and legacy saves backfill them from their active roster. The prototype uses work[2] to estimate secret-realm party speed, with progress retention, force/leader gates, and candidate-resource settlement. Personal work-rate, peak-master and work-count controls have DOM tests; personal work-rate layout has desktop/mobile visual checks, while peak-master and work-count visual checks are tracked separately; no original-App pixel or I/O parity is claimed.",
+    "not_claimed": "Native party-speed aggregation, worktime units and tick cadence, completion frequency, reward probabilities, the complete Lock Tower path, and generated book contents/effects remain unresolved; playable expedition rules are explicitly estimated where native evidence is incomplete."
+  },
+  "remaining_unknowns": [
+    "Verify that no external/runtime writer mutates dns.fueffect after its hash-pinned dns.cctor static initialization to -1; controlled native saved-person/runtime scalar observation remains unperformed.",
+    "Complete tag-12 friend-rescue, native history/loot, guest-specific death, and person.dead(-1) side effects after the mapped self-protection/death branch.",
+    "Resolve exact native secret-realm team eligibility/capacity, aggregation and rounding, worktime unit/tick cadence, carry-over/cancellation, reward settlement, and Lock Tower transitions; the current v22 prototype implements confirmed help gates and an explicitly estimated playable loop.",
+    "Resolve peak-master, manager, assistant, facility, and equipment aggregation of the individual work percentages into final production speed and output."
+  ],
+  "disassembly_excerpt": {
+    "path": "research/evidence/native-person-effect-vectors-disassembly.txt",
+    "excerpt_sha256": "583491db38c7ac55326afb4c277323320b00dc9d9fa1458ff5a9dbeeb9760d29"
+  },
+  "equipment_effect_consumers": {
+    "effect_9": {
+      "localized_label": "死亡機率減少",
+      "method": "person.cday",
+      "destination": "person._lvupdrate @ +0x114",
+      "base_table": "dns.danger[person._level_l]",
+      "formula": "float32(danger[realm] + float32(dns.fueffect * person._fu) + person._effect0[9] + person._effect1[9] + person._effect2[9] + (guest ? 0 : root.rooteffect[9]))",
+      "post_terms": [
+        "subtract 10 when tag 5 is present",
+        "clamp to a minimum of 0",
+        "double when family code is 7"
+      ],
+      "breakthrough_consumer": "person.lvup compares a scaled random float with _lvupdrate on level/stage-gated branches",
+      "limitations": [
+        "The mapped death and tag-12 self-protection branches are integrated, but friend-rescue, history/loot, guest-specific death, and person.dead(-1) side effects are incomplete.",
+        "The static dns.fueffect value is pinned to -1; controlled runtime mutation and external writers were not exhaustively ruled out."
+      ],
+      "prototype_mapping": {
+        "risk_gate": "After successful progression, realm 8 skips the direct comparison; realms below 2 compare at layer >= 8; other realms compare at layer > 1 (native branch caps layer values above 9 to 9 before comparison).",
+        "random_order": "Random.get_value is called at 0x00B43764 before the realm/layer gate; the prototype consumes one injected draw after each successful local breakthrough. Unity's global stream is not reproduced.",
+        "tag_12": "A risk hit with tag 12 keeps live=true and sets attack to 1; the prototype logs survival but does not implement friend rescue, history, or later relation effects.",
+        "no_tag_12": "A risk hit without tag 12 sets alive=false; the prototype does not replay person.dead(-1)'s complete native side effects.",
+        "cday_cache": "Selected-master cday refresh writes the derived nativeLvupdrate using the static dns.fueffect=-1; runtime mutation and incomplete generated-person fields retain estimated provenance."
+      },
+      "confidence": "directly mapped field offsets, indexed loads, arithmetic and store from Cpp2IL ARM64 instructions",
+      "static_fu_effect": {
+        "field": "dns.fueffect",
+        "value": -1,
+        "field_offset": "0x174",
+        "initializer_evidence": "research/evidence/native-autoselect-analysis.json: dns.cctor 64-bit store at 0x00B2F6A0 writes autoselecttime=60 and adjacent fueffect=-1",
+        "cday_read": "0x00B41FC4 LDR W8, [X8 + 0x174]",
+        "runtime_mutation_observed": false
+      }
+    },
+    "effect_10": {
+      "localized_label": "探索速度增加",
+      "method": "person.cday",
+      "destination": "person._work[2] @ +0x120, array element store +0x28",
+      "formula": "float32(100 + person._effect0[10] + person._effect1[10] + person._effect2[10] + (guest ? 0 : root.rooteffect[10]))",
+      "downstream_consumers": [
+        {
+          "method": "root.respeed(num, p0n)",
+          "use": "Looks up a person, reads person._work[num], and formats the value as the selected work rate.",
+          "address": "0x00BAF92C"
+        },
+        {
+          "method": "root.retarspeed(num, tar)",
+          "use": "Reads person._work[num] within target-speed calculation; called from changeworktar.",
+          "address": "0x00BAFACC"
+        },
+        {
+          "method": "root+<>c__DisplayClass224_0.<showchoosejob>b__0",
+          "use": "Reads candidate person._work[capturedWorkType] and returns that rate for the choose-job path.",
+          "address": "0x00BF0BBC"
+        }
+      ],
+      "localization_source": {
+        "file": "research/private/samples/resources.assets-40-af.json",
+        "jobt2": "秘境探索",
+        "infot12": "探索速度",
+        "effect10": "探索速度增加"
+      },
+      "prototype_mapping": {
+        "implemented": "calculateNativeExplorationEfficiency reproduces the float32 _work[2] formula, guest/root exclusion, and exact equipment factor when linggen/c1 data exists; missing source arrays mark the value estimated.",
+        "ui": "Shows the resulting percentage on the disciple detail card.",
+        "not_implemented": "Exact native party aggregation, worktime unit/cadence, carry-over/pause/cancel semantics, reward selection/settlement, and Lock Tower behavior.",
+        "estimated_playable_slice": "The v18 expedition route persists team/target/progress and applies an explicitly estimated xun cadence and reward draw, using the mapped _work[2] value.",
+        "limitations": [
+          "Mapped methods confirm that work-type 2 reads _work[2], but exact team aggregation/rounding and per-xun progression remain unverified.",
+          "The original-app progression/reward result has not been observed."
+        ]
+      },
+      "limitations": [
+        "Mapped methods confirm that work-type 2 reads _work[2], but the complete target-speed and per-xun progression formula is not reconstructed.",
+        "The original-app progression/reward result has not been observed."
+      ],
+      "confidence": "The cday formula and indexed _work reads are directly mapped from Cpp2IL ARM64 instructions; work type 2 is named by the bundled Traditional Chinese localization."
+    }
+  },
+  "root_effect_vector": {
+    "field": "root.rooteffect",
+    "element_type": "Single",
+    "offset": "0xA0",
+    "length": 11,
+    "allocation_length_immediate": "0xB",
+    "allocation_call_va": "0x00BE0508",
+    "confidence": "directly derived from root field layout and constructor allocation/store instructions"
+  },
+  "save_version": 22,
+  "migration": "v13 person saves preserve their 3x9 arrays and append two zeroes at indices 9 and 10. v1-v14 saves preserve nine root-effect values and append zeroes at indices 9 and 10 during v15; v1-v15 prototype saves migrate to v16 with an empty expedition state, v16 saves migrate to v17 with duplicate assistant role codes moved to unused slots, v17 saves migrate to v18 for peak-master roles, and v18 saves migrate to v19 with independent work-count state; v19-to-v20 migration adds per-target member lv bounds; v20-to-v21 moves the legacy exploration team into a roster keyed by the selected target.; v21-to-v22 adds native book-writer selection and per-person 360-xun progress",
+  "fueffect_static_initializer_evidence": {
+    "report": "research/evidence/native-autoselect-analysis.json",
+    "status": "PASS_HASH_PINNED_STATIC_ANALYSIS",
+    "static_value": -1,
+    "runtime_mutation_observed": false
+  }
+}

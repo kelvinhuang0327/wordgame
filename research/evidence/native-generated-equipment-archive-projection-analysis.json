@@ -1,0 +1,224 @@
+{
+  "evidence_version": 1,
+  "status": "PASS_STATIC_GENERATED_EQUIPMENT_PROJECTION; PASS_NATIVE_TABLE_ROUNDTRIP; ORIGINAL_APP_ACCEPTANCE_UNVERIFIED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "authority": "Hash-pinned root.createquip/equip constructor and save-path analysis, native save importer field mapping, native equipment slot analysis, and decoded records from the installed app save. This proves projected row shape and local codec round-trip, not that the original app accepts or reloads the generated ZIP.",
+  "sources": {
+    "src/game.mjs": "d9cbe48bb8f5aa0efe27ac9ccf196947aaf330240e7bfaedf3e4dbf42b21c07d",
+    "src/main.mjs": "d8c61c8ce2c3bf442eb821897e5b34c2e8ac6c04d85bceee7a68ec7bb76c64f3",
+    "src/native-archive-view.mjs": "cbd7705fa4fe144860616f3bcbc9d802185631bee601820918bca6fa4a11e297",
+    "src/native-save-import.mjs": "9ae085eadaf74202beabe176845a9f24fc3c7047fb8b9f878cc6d157bf57c85e",
+    "src/native-person-appearance.mjs": "1a4c9ca7aefa324338061ed43e65c8a1bd7cd12c728cd14dc6395f061e78bec9",
+    "scripts/native_save_format.mjs": "8089885167457664af291cb190ac5a0d65e465754bd89bd8882c6e20610b23c9",
+    "test/native-archive-view.test.mjs": "0b70fc750828226cd97b042154b866ca4a5c289be8a8c01030400e5dff02ac1a",
+    "test/native-archive-ui.test.mjs": "849eb1424579afc10a896cc874b2de5098d09bf544b621811d820fe80a9d44f2",
+    "test/game.test.mjs": "756a7afa2876a084163ac3ecc2d4b4b5c76a297f16a6077c655e7d1368f7be6e",
+    "research/evidence/native-autorecruitment-analysis.json": "e7646c79977da88cfdd559f09a5692450b640b9263ea4990410d25e33f6f17d2",
+    "research/evidence/equipment-generation-analysis.json": "636dabcf2e592123783740a144b1abfe40ad277f701edc34a56eb7fb6227f42d",
+    "research/evidence/native-equipment-condition-generation-analysis.json": "80759a5018dc03afc4e766c75eee938a6090fb775ef0231d2bc0649e6872868a",
+    "research/evidence/native-equipment-slots-analysis.json": "a09cc87c8b444ac49278202eb22d11eeb77869dc3b84d31aabdd8d85aed69f67",
+    "research/evidence/native-equipment-soul-face-analysis.json": "9805e0ef8a885f196f96bb50e66c1cfd58aa4d944b365b394585948833a0697d",
+    ".research-cache/original-app-sandbox-documents-20261021/equips4_n_value.sa": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d",
+    ".research-cache/original-app-sandbox-documents-20261021/equips4_face.sa": "642a4e187af871a6893411d184f1229eb01cd9e211644fc3e1cd7f3ab916fe0c"
+  },
+  "source_table_observation": {
+    "sample": ".research-cache/original-app-sandbox-documents-20261021/equips4_n_value.sa",
+    "sha256": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d",
+    "rows": 4186,
+    "record_encoding": "json-string for every sample row",
+    "record_fields": [
+      "id",
+      "cond",
+      "effect",
+      "onchange",
+      "soulb",
+      "type",
+      "type1",
+      "tempcan",
+      "_owner",
+      "maker",
+      "mar",
+      "_name",
+      "level",
+      "soul",
+      "soulname",
+      "facekey",
+      "facevalue"
+    ],
+    "all_category_equipment_rows": 20315,
+    "all_category_field_presence": {
+      "onchange": 20315,
+      "soulb": 20315,
+      "type": 20315,
+      "type1": 20315,
+      "tempcan": 20315,
+      "_owner": 20315,
+      "maker": 20315,
+      "mar": 20315,
+      "_name": 20315,
+      "level": 20315,
+      "soul": 20315,
+      "soulname": 20315,
+      "facekey": 20315,
+      "facevalue": 20315
+    },
+    "all_category_observed_encodings": "All five category tables decode as native JSON-string rows in the captured original save.",
+    "face_table": {
+      "path": ".research-cache/original-app-sandbox-documents-20261021/equips4_face.sa",
+      "sha256": "642a4e187af871a6893411d184f1229eb01cd9e211644fc3e1cd7f3ab916fe0c",
+      "rows": 5729,
+      "record_encoding": "json-string for every sample row",
+      "record_fields": [
+        "re"
+      ],
+      "vector_length": 22,
+      "vector_value_type": "number"
+    }
+  },
+  "native_schema": {
+    "tables": [
+      "equips0_n_value",
+      "equips1_n_value",
+      "equips2_n_value",
+      "equips3_n_value",
+      "equips4_n_value"
+    ],
+    "row_fields": [
+      "id",
+      "cond",
+      "effect",
+      "onchange",
+      "soulb",
+      "type",
+      "type1",
+      "tempcan",
+      "_owner",
+      "maker",
+      "mar",
+      "_name",
+      "level",
+      "soul",
+      "soulname",
+      "facekey",
+      "facevalue"
+    ],
+    "category_field": "type = categoryId; type1 = native subtype id",
+    "identity": "id is category-scoped; model nativeId maps to row id.",
+    "owner": "nativeOwner maps to _owner.",
+    "arrays": {
+      "effect_length": 11,
+      "condition_fields": {
+        "c0": 2,
+        "c1": 8,
+        "c2": 8,
+        "c3": 9,
+        "c4": 6
+      },
+      "facekey": "string[]",
+      "facevalue": "int32[]"
+    },
+    "constructor_defaults": "onchange, soulb, tempcan, mar and soul initialize false/false/false/false/0; soulname is empty; facekey and facevalue are empty lists; cond defaults to the confirmed c0-c4 arrays before generated c1 values are written.",
+    "face_row": {
+      "table": "equips{categoryId}_face",
+      "record_field": "re",
+      "record_value": "Int32[22]",
+      "encoding": "JSON-string row",
+      "identity": "re[0] is the native equipment ID; re[1] is selector type 3 or 4."
+    }
+  },
+  "projection": {
+    "generated_sources": [
+      "craftEquipment",
+      "createNativeAutoRecruitmentEquipment",
+      "applyNativeTiantiLevelUp"
+    ],
+    "eligibility": "Only items carrying nativeSaveRecordProjectable=true are considered. The native ID and category must be valid and unique, every native field must have the recovered type/shape, and its native category table must exist with complete JSON-string encoding metadata.",
+    "behavior": "Append a complete JsonUtility-shaped row using JSON-string record encoding. The row is made effective before live person.equip slot projection, so a known local slot can reference the newly appended native ID.",
+    "collisions_and_unknowns": "Existing source IDs, duplicate local candidates, malformed/incomplete items, absent tables, and unrecognized encodings are skipped. Input source rows are never mutated.",
+    "float_mapping": "The 11-element effect vector is rounded to IEEE-754 float32 before native JSON serialization.",
+    "projected_row_fields": {
+      "id": "nativeId",
+      "cond": "nativeConditions.c0-c4",
+      "effect": "float32(effects)",
+      "onchange": "onchange",
+      "soulb": "soulb",
+      "type": "categoryId",
+      "type1": "nativeType1",
+      "tempcan": "tempcan",
+      "_owner": "nativeOwner",
+      "maker": "maker",
+      "mar": "mar",
+      "_name": "name",
+      "level": "level",
+      "soul": "soul",
+      "soulname": "soulname",
+      "facekey": "facekey",
+      "facevalue": "facevalue"
+    },
+    "portraits": {
+      "source": "game.nativeEquipmentFacesByCategory[categoryId][nativeId]",
+      "behavior": "For valid vectors, append a JSON-string {re: vector} row when its category/id is absent. When source rows for that ID are consistent duplicates and the runtime vector changed, update every duplicate to the same vector; leave conflicting, malformed or unknown rows untouched.",
+      "validation": "22 Int32 values, matching equipment ID, selector 3/4, fixed native fields, and c_* table bounds from native-person-appearance data.",
+      "consistency": "Updating every identical duplicate keeps native last-write behavior while preserving the importer’s rule that conflicting duplicate face IDs are skipped."
+    },
+    "generated_source_note": "Tianti milestone rewards use hash-pinned equip/myobj/cond constructor defaults, including onchange=false and tempcan=false, and are tagged only after the native fields required by the archive projector are populated."
+  },
+  "verification": {
+    "focused": {
+      "command": "node --test --test-reporter=tap test/native-archive-view.test.mjs test/native-archive-ui.test.mjs test/game.test.mjs",
+      "passed": 324,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 3441.858541,
+      "checked_at": "2026-10-29T02:48:54+08:00"
+    },
+    "full_suite": {
+      "command": "npm test",
+      "passed": 598,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 7602.544917,
+      "checked_at": "2026-10-29T02:52:46+08:00"
+    },
+    "cases": [
+      "new row includes the complete native field shape",
+      "new row uses category table and JSON-string encoding",
+      "known living slot resolves to generated native ID",
+      "source archive remains unchanged",
+      "encode/decode round-trip preserves row and slot",
+      "incomplete generated items are skipped",
+      "a newly generated soul-face vector is appended to its category face table",
+      "matching equipment portrait rows round-trip with JSON-string encoding",
+      "consistent duplicate face rows are updated together",
+      "invalid or orphan portrait vectors are skipped",
+      "tianti gold milestone reward carries recovered constructor defaults",
+      "tianti gold reward projects into the category equipment table and survives native codec round-trip",
+      "generated reward projection does not mutate the source archive"
+    ],
+    "syntax_checks": [
+      "node --check src/game.mjs",
+      "node --check src/native-archive-view.mjs",
+      "node --check src/native-save-import.mjs",
+      "node --check test/native-archive-view.test.mjs"
+    ],
+    "localhost": {
+      "url": "http://localhost:4174/",
+      "status": 200,
+      "checked_at": "2026-10-29T02:40:32+08:00"
+    },
+    "checked_at": "2026-10-29T02:52:46+08:00"
+  },
+  "limitations": [
+    "The original app has not loaded or accepted the regenerated .sa package; restart, save-side effects and native reload behavior remain unverified.",
+    "Unity RNG parity and exact native float-to-JSON textual formatting are not established.",
+    "Tianti milestone gold rewards now project with recovered constructor defaults; other gift/event-created items without complete static provenance remain skipped.",
+    "The local crafting name is serialized as the current prototype name; exact original-app manual-forge display-name parity has not been compared.",
+    "The native save-face queue is statically observed, but its later transport/flush semantics are unknown. Projecting the observed equipsN_face table shape is structural; original-app persistence acceptance remains unverified.",
+    "Other equipment mutations and unrelated save domains remain partially projected."
+  ]
+}

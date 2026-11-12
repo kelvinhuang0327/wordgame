@@ -1,0 +1,11 @@
+PASS GET /: playable HTML entry and nosniff header
+PASS GET /src/main.mjs: served UI module
+PASS HEAD /src/game.mjs: metadata response without body
+PASS GET /public/assets/arrow-left.png: valid served PNG
+PASS missing route: 404
+PASS encoded traversal attempt: rejected with 403
+PASS unsupported method: 405 with Allow header
+PASS cross-origin native-save import: 403
+PASS isolated empty native-save summary: 503, no original save read
+PASS same-origin import with isolated empty data: failure preserves prior browser progress
+ASSERTIONS 10/10

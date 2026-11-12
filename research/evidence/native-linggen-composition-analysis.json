@@ -1,0 +1,107 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_fields": {
+    "person.linggen": {
+      "type": "Int32",
+      "offset": "0x80",
+      "setter": "person.set_linggen @ 0x00B3F3E4–0x00B3F400",
+      "setter_limit": "values above 7 are clamped to 7"
+    },
+    "person.lgs": {
+      "type": "Boolean[8]",
+      "offset": "0x88",
+      "constructor_allocation": "person..ctor @ 0x00B4CBE4–0x00B4CC04"
+    }
+  },
+  "method": {
+    "name": "root.creatperson(Int32 type, Int32 level)",
+    "start_va": "0x00B55A30",
+    "end_va": "0x00B56330",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "scope": "post-selection lgs composition; weighted scalar selection and dynamic levelp ordering are modeled in native-linggen-selection-analysis.json using the confirmed [39,20,20,7,7,3,3,1] weights; the FieldInfo-to-FieldRVA mapping is detailed in native-linggen-percent-initializer-analysis.json",
+    "confidence": "static behavior derived from Cpp2IL ARM64 disassembly; not an original-app runtime observation"
+  },
+  "composition": {
+    "special_scalar_condition": "(linggen | 2) == 2",
+    "special_scalars": [
+      0,
+      2
+    ],
+    "special_range": {
+      "api": "UnityEngine.Random.Range(Single, Single)",
+      "bounds": [
+        5,
+        7.99
+      ],
+      "call_va": "0x00B55FFC",
+      "conversion_va": "0x00B56008",
+      "result": "one lgs flag at index 5, 6, or 7 is set true"
+    },
+    "ordinary_scalars": {
+      "accepted": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_range": {
+        "api": "UnityEngine.Random.Range(Single, Single)",
+        "bounds": [
+          0,
+          4.99
+        ],
+        "call_va": "0x00B5608C",
+        "conversion_va": "0x00B56090"
+      },
+      "assignment_count": "linggen > 3 ? linggen - 2 : 1",
+      "assignment_count_va": "0x00B560A8–0x00B560BC",
+      "flag_store_va": "0x00B560DC",
+      "wrap": {
+        "instruction_va": "0x00B560E8",
+        "rule": "incremented index >= 5 selects 0; otherwise use index + 1",
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "prototype": {
+    "source": "src/game.mjs: generateNativeLinggenFlags",
+    "behavior": "Reproduces lgs composition given an already-selected scalar linggen and an RNG callback; weighted scalar selection and its dynamic level ordering are documented in native-linggen-selection-analysis.json.",
+    "limits": [
+      "The root.percent FieldInfo-to-FieldRVA association is confirmed by raw root..ctor ARM64 and IL2CPP FieldRef/FieldDef/FieldRVA decoding; seeded prototype scalar IDs and Unity RNG stream/distribution parity remain unresolved.",
+      "Unity RNG state, earlier random draws, and sampling-distribution parity are not reproduced.",
+      "Seeded prototype records lack verified scalar linggen IDs and are not assigned guessed flags."
+    ],
+    "initializer_evidence": "native-linggen-percent-initializer-analysis.json"
+  },
+  "validation": {
+    "test": "test/game.test.mjs: native person creation generates lgs composition from the selected linggen index",
+    "covered": [
+      "special scalar 0 and 2 select indices 5–7",
+      "ordinary scalar 1 and 3 produce one flag",
+      "scalars 4–7 generate one through five assignments",
+      "ordinary wrap across index 4 returns to 0",
+      "invalid scalar indices are rejected"
+    ]
+  },
+  "disassembly_excerpt": {
+    "path": "research/evidence/native-linggen-composition-disassembly.txt",
+    "root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_layout_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T19:12:00+08:00",
+  "status": "PASS_DESKTOP_WINDOW_FRAME_AND_COLUMN_GEOMETRY; PAGE_CONTENT_PARITY_PARTIAL",
+  "scope": "Align the desktop prototype window frame, titlebar, and three-column shell to the captured original at the same logical viewport and device scale.",
+  "native_reference": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "screenshot": "research/evidence/original-app-window-20261028.png",
+    "sha256": "9246e6c317fb136a3e4750b690af4baa9d2f55ce07d101e3a828309534d59fe1",
+    "pixel_dimensions": [
+      2216,
+      1640
+    ],
+    "estimated_window_geometry_px": {
+      "outer_left": 38,
+      "titlebar_top": 32,
+      "content_top": 96,
+      "outer_right": 2178
+    },
+    "estimated_content_dimensions_px": [
+      2140,
+      1544
+    ],
+    "estimated_column_share_percent": {
+      "status_sidebar": 22.3,
+      "main_content": 53.7,
+      "event_sidebar": 24.0
+    },
+    "measurement_basis": "Pixel positions were read from the saved original window screenshot; column shares carry forward the prior screenshot-based measurement in native-ui-layout-proportion-analysis.json."
+  },
+  "prototype_capture": {
+    "url": "http://localhost:4174/",
+    "http_status": 200,
+    "screenshot": "research/evidence/prototype-native-layout-dpr2-20261028.png",
+    "sha256": "4c09b99140961cc0ceb5e952403ea0158829bc1868ae90e3bb65f5913cda1ec4",
+    "pixel_dimensions": [
+      2216,
+      1640
+    ],
+    "browser": "Google Chrome launched with project-local Playwright Core",
+    "device_scale_factor": 2,
+    "viewport_css_pixels": [
+      1108,
+      820
+    ],
+    "state": "Isolated empty browser storage; clicked 建立山門 to render a fresh local game; no original-app control was used.",
+    "measured_geometry_css_pixels": {
+      "header": {
+        "x": 20,
+        "y": 16,
+        "width": 1068,
+        "height": 32
+      },
+      "layout": {
+        "x": 20,
+        "y": 48,
+        "width": 1068,
+        "height": 772
+      },
+      "columns": {
+        "status_sidebar": 237.703125,
+        "main_content": 572.453125,
+        "event_sidebar": 255.84375
+      },
+      "main_page_y": 114
+    },
+    "measured_column_share_percent": {
+      "status_sidebar": 22.3,
+      "main_content": 53.7,
+      "event_sidebar": 24.0
+    },
+    "document_width_css_pixels": 1108
+  },
+  "implementation": {
+    "changes": [
+      "Desktop shell uses a 16 CSS px top inset and a 32 CSS px titlebar with decorative inactive window controls.",
+      "Header and content shell use 20 CSS px side margins and share the same width.",
+      "At desktop widths 851–1120, the three tracks use the measured 22.3/53.7/24 proportions.",
+      "Sidebar top padding and main-page top spacing align with the native client-area start.",
+      "Mobile widths retain the existing 62 CSS px header and one-column app layout."
+    ],
+    "source_files": [
+      {
+        "path": "src/main.mjs",
+        "sha256": "b867b6334e96748571c27e3083527da450bd3697062564e53dc0070666650163"
+      },
+      {
+        "path": "src/styles.css",
+        "sha256": "c004d15e99436fb0b05c566d8d4fbf34300deeffecae127ca8b1612e0dcd9163"
+      }
+    ]
+  },
+  "responsive_capture_checks": [
+    {
+      "viewport_css_px": 390,
+      "http_status": 200,
+      "document_width_px": 390,
+      "header_height_px": 62,
+      "layout": "single column",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_css_px": 850,
+      "http_status": 200,
+      "document_width_px": 850,
+      "header_height_px": 62,
+      "layout": "single column",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_css_px": 851,
+      "http_status": 200,
+      "document_width_px": 851,
+      "layout": "three columns",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_css_px": 1108,
+      "http_status": 200,
+      "document_width_px": 1108,
+      "layout": "three columns",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport_css_px": 1440,
+      "http_status": 200,
+      "document_width_px": 1440,
+      "layout": "three columns",
+      "horizontal_overflow": false
+    }
+  ],
+  "limitations": [
+    "The original screenshot has an imported late-game save and an open modal; the prototype screenshot uses a fresh local game, so this proves only the window shell and global column geometry.",
+    "Page-specific control geometry, disabled states, text wrapping, artwork, saved-state layout, and click-by-click parity remain unverified.",
+    "Column boundaries in the original are screenshot estimates rather than live native UI measurements."
+  ]
+}

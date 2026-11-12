@@ -1,0 +1,237 @@
+[
+  {
+    "path": "AppIcon60x60@2x.png",
+    "size": 5806,
+    "sha256": "0e90c9be5a44ab96c38c0eef3fa872cf852bd2545c6479332b6afe3e627ca825"
+  },
+  {
+    "path": "AppIcon76x76@2x~ipad.png",
+    "size": 7554,
+    "sha256": "6098a8da7bd000abbf95b0dc103383c0ed2715b20463b57ccecc6549a31da8ce"
+  },
+  {
+    "path": "Assets.car",
+    "size": 46504,
+    "sha256": "d0365487ad78685131a2cb2496f86ce161a3e70b3f0486a7f212820873596b52"
+  },
+  {
+    "path": "Data/Managed/Metadata/global-metadata.dat",
+    "size": 6504164,
+    "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  {
+    "path": "Data/Managed/Resources/System.Data.dll-resources.dat",
+    "size": 93718,
+    "sha256": "98a7950ec6de3242c2e190dfa630188dfa32511a125542b94baa952d1c757d49"
+  },
+  {
+    "path": "Data/Managed/Resources/System.Drawing.dll-resources.dat",
+    "size": 25453,
+    "sha256": "7c33aa707bc3fdc83991b81a97d6fc622b140762a767300f08f616c2c0a91255"
+  },
+  {
+    "path": "Data/Managed/Resources/mscorlib.dll-resources.dat",
+    "size": 337563,
+    "sha256": "c5baa176a5b72cd545266340e42102d393a5e43d38c95796bc828918bb95277f"
+  },
+  {
+    "path": "Data/Managed/mono/4.0/machine.config",
+    "size": 33598,
+    "sha256": "e60aec2c5115d65b3acb3c55ea21576dbd770f579166c017125571e46ae560ed"
+  },
+  {
+    "path": "Data/Raw/UnityServicesProjectConfiguration.json",
+    "size": 1214,
+    "sha256": "096f8711e9611b5b6dd7f7909d37984093946d8a0438f192684a3ba89e1695d8"
+  },
+  {
+    "path": "Data/Resources/unity_builtin_extra",
+    "size": 417600,
+    "sha256": "179cb0603e37e8d16cd102f3efc5c935516b144a160c0f9f2d16ac1f6180cce8"
+  },
+  {
+    "path": "Data/RuntimeInitializeOnLoads.json",
+    "size": 11368,
+    "sha256": "7f7b263b0fd71931d406517e456daea2e8b47fc389adf77cc2ae361667ccd784"
+  },
+  {
+    "path": "Data/ScriptingAssemblies.json",
+    "size": 4096,
+    "sha256": "6befed6422235f069b844e232d13b2d80e3085b6fdef15b556bf5c0ed62356b2"
+  },
+  {
+    "path": "Data/boot.config",
+    "size": 113,
+    "sha256": "60b9c1e6f39514d368373237e2664b477b82de677dab126ad917615d89b1c95c"
+  },
+  {
+    "path": "Data/globalgamemanagers",
+    "size": 165132,
+    "sha256": "940fbcc85b0a6b4b5896c76c18eec23dd589986c109c1b6dba714c0ce80d29a2"
+  },
+  {
+    "path": "Data/globalgamemanagers.assets",
+    "size": 313312,
+    "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269"
+  },
+  {
+    "path": "Data/globalgamemanagers.assets.resS",
+    "size": 1250704,
+    "sha256": "f12192b51cb4cec078751076f714e426ccfa6fade045f56d65a5e40678f05248"
+  },
+  {
+    "path": "Data/level0",
+    "size": 1292904,
+    "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+  },
+  {
+    "path": "Data/resources.assets",
+    "size": 884168,
+    "sha256": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f"
+  },
+  {
+    "path": "Data/resources.assets.resS",
+    "size": 12261920,
+    "sha256": "97a5f105f2922a946a76c0b3a26dd9cbeeb006b5745c9031bc3f5d1789cf6fc0"
+  },
+  {
+    "path": "Data/resources.resource",
+    "size": 11548864,
+    "sha256": "9b4e272dd3d203f345dd8527b6f509d66fd80e9eb3fa21b915d79b91442f6859"
+  },
+  {
+    "path": "Data/sharedassets0.assets",
+    "size": 8985804,
+    "sha256": "26597fa3d95024b5c34678b6b82285058e95e60c7b5fd739533ddeeea281d916"
+  },
+  {
+    "path": "Data/sharedassets0.assets.resS",
+    "size": 17818272,
+    "sha256": "44ffa0d8408673fcba5474a5821d588a012b2866e1133073b8617ef936b30e45"
+  },
+  {
+    "path": "Data/unity default resources",
+    "size": 695864,
+    "sha256": "ba56d706e7078e7603f3149c1335d29122ef59591ccf4b8bf363514d8f6a2b4f"
+  },
+  {
+    "path": "Frameworks/UnityFramework.framework/Info.plist",
+    "size": 807,
+    "sha256": "126ae3a5f9294c6227ff23118fa8ff0b94cb890e3630e4349573b0c5c746c0ac"
+  },
+  {
+    "path": "Frameworks/UnityFramework.framework/PrivacyInfo.xcprivacy",
+    "size": 1512,
+    "sha256": "1cd73a2fdfd39572784ec165bafae6661374fed735365fd2f9c44d8f13c315e9"
+  },
+  {
+    "path": "Frameworks/UnityFramework.framework/UnityFramework",
+    "size": 34051040,
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  {
+    "path": "Frameworks/UnityFramework.framework/_CodeSignature/CodeResources",
+    "size": 2106,
+    "sha256": "53cfaec6209d795272d20b4d5033df47343613721068473540ea71b67944a3eb"
+  },
+  {
+    "path": "Info.plist",
+    "size": 5817,
+    "sha256": "4e3c1b9ac6e7c3ec640cc488f3447c7d875ad6f50819c552885b1f0aade9bc66"
+  },
+  {
+    "path": "LaunchScreen-iPad.png",
+    "size": 239894,
+    "sha256": "0520f84f6fc3d426b9283ec860f60672de5a302d2e7a526410241326e1e7554c"
+  },
+  {
+    "path": "LaunchScreen-iPad.storyboardc/Info.plist",
+    "size": 333,
+    "sha256": "0c4bdfb10ab88fb30ae0ac81f4211a031624a678491af2a9803feffd316721c3"
+  },
+  {
+    "path": "LaunchScreen-iPad.storyboardc/UIViewController-UnityLaunchScreen-ViewController.nib",
+    "size": 962,
+    "sha256": "c05da469ccf319c394038b8358a79ad618466c3d165a590a25dd3fc566a061fb"
+  },
+  {
+    "path": "LaunchScreen-iPad.storyboardc/UnityLaunchScreen-ViewController-view-UnityLaunchScreen-RootView.nib",
+    "size": 2878,
+    "sha256": "bfacb0b08b99fd5d8c3081927058dbdf165eaeb9ceafd2c2f8ec38db877ec0a9"
+  },
+  {
+    "path": "LaunchScreen-iPhone.storyboardc/Info.plist",
+    "size": 333,
+    "sha256": "0c4bdfb10ab88fb30ae0ac81f4211a031624a678491af2a9803feffd316721c3"
+  },
+  {
+    "path": "LaunchScreen-iPhone.storyboardc/UIViewController-UnityLaunchScreen-ViewController.nib",
+    "size": 962,
+    "sha256": "c05da469ccf319c394038b8358a79ad618466c3d165a590a25dd3fc566a061fb"
+  },
+  {
+    "path": "LaunchScreen-iPhone.storyboardc/UnityLaunchScreen-ViewController-view-UnityLaunchScreen-RootView.nib",
+    "size": 5298,
+    "sha256": "9e78c036ff2691935bef7fef3307ca9e387c19ec391c3e3e09075888a40ebd10"
+  },
+  {
+    "path": "LaunchScreen-iPhoneLandscape.png",
+    "size": 239894,
+    "sha256": "0520f84f6fc3d426b9283ec860f60672de5a302d2e7a526410241326e1e7554c"
+  },
+  {
+    "path": "LaunchScreen-iPhonePortrait.png",
+    "size": 271712,
+    "sha256": "74e9bb0bc0ad9005d351d1b3b905d299a824bbbab4503d1e3f34696e61771b7a"
+  },
+  {
+    "path": "PkgInfo",
+    "size": 8,
+    "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+  },
+  {
+    "path": "ProductName",
+    "size": 87392,
+    "sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+  },
+  {
+    "path": "SC_Info/Manifest.plist",
+    "size": 369,
+    "sha256": "258f98cc8ea72adf8de86abfc9630d4347a29cb36a5506d672f0314546ad214d"
+  },
+  {
+    "path": "SC_Info/ProductName.sinf",
+    "size": 1056,
+    "sha256": "759927cc1ff60e68a18daa2e623fbdd65b648c591b5af692c05dcb8e3649dcbb"
+  },
+  {
+    "path": "SC_Info/ProductName.supf",
+    "size": 924,
+    "sha256": "9c1c487af07ed561e9f7245afdd43cb01dd5f22c17d09944a02a0f400267fd2f"
+  },
+  {
+    "path": "SC_Info/ProductName.supp",
+    "size": 1028,
+    "sha256": "8dd6f7651517eab32eb32b86523591805438f53335828b4ec217cb1bda4116cd"
+  },
+  {
+    "path": "SC_Info/ProductName.supx",
+    "size": 80,
+    "sha256": "eb1d78d86048a69f714bb009501c7236f2c7e85e2ff2a47a7ccbb8bf7191c13a"
+  },
+  {
+    "path": "SC_Info/ProductName.v4.supp",
+    "size": 1008,
+    "sha256": "86578a4aac9bd18630e9a8cf5f552f64b4b734fb6bb1d1e293890b99fcd2c606"
+  },
+  {
+    "path": "SC_Info/ProductName.v5.supf",
+    "size": 904,
+    "sha256": "984d0df95d7b9e68bfaefe552af2c45775f4b3b42289566566d91b790df81fcd"
+  },
+  {
+    "path": "_CodeSignature/CodeResources",
+    "size": 15685,
+    "sha256": "60dafea35aa0683da0667454a54b2dad0d209794aef7478317dde04cde1cfab6"
+  }
+]

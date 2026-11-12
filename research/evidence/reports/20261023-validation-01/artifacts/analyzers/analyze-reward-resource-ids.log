@@ -1,0 +1,166 @@
+
+> sect-recreation-research@0.1.0 analyze:reward-resource-ids
+> python3 scripts/decode_native_reward_resource_ids.py
+
+{
+  "output": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-reward-resource-ids-analysis.json",
+  "mapped_resource_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "resource_labels": {
+    "0": "靈石",
+    "1": "庇護民眾",
+    "2": "月下草",
+    "3": "赤紅靈果",
+    "4": "凝露花",
+    "5": "混元根",
+    "6": "無根玄葉",
+    "7": "狐哭竹",
+    "8": "煙雲錦芝",
+    "9": "七寶靈枝",
+    "10": "青玉",
+    "11": "銅晶",
+    "12": "玄鐵",
+    "13": "黑金",
+    "14": "曜紅金木",
+    "15": "凝靈軟石",
+    "16": "亂紋蒼玉",
+    "17": "九棱玄晶"
+  },
+  "resource_pair_table_ids": {
+    "fightreward": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "work2reward": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "protcost": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "dancost": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "equipcost": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "repaircost": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "workunlock": [
+      8
+    ]
+  },
+  "fightreward_type_1": [
+    {
+      "target_index": 0,
+      "amount": 10
+    },
+    {
+      "target_index": 1,
+      "amount": 30
+    },
+    {
+      "target_index": 2,
+      "amount": 90
+    },
+    {
+      "target_index": 3,
+      "amount": 200
+    },
+    {
+      "target_index": 4,
+      "amount": 300
+    },
+    {
+      "target_index": 5,
+      "amount": 400
+    },
+    {
+      "target_index": 6,
+      "amount": 500
+    },
+    {
+      "target_index": 7,
+      "amount": 1000
+    }
+  ],
+  "ledger_scope_boundary": "The 0-17 names are root.rereward display labels. The complete managed direct-call inventory places uses in history/equipment/cost/title/fight-preview formatting; it does not prove ledger writes. root.recosts forwards cost pair IDs through this display path, but W5 root.cwtime uses dan{resourceId} transaction input keys and dan{targetId} as output; display names do not establish the semantics of those keys."
+}

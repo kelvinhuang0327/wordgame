@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_HASH_PINNED_EVENT110_111_FORMATTER_FIELDS",
+  "target": {
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "infohistory_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "history_isil": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "resource_export": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "token_resolution_report": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2"
+  },
+  "method": {
+    "personal": "infohistory.re(System.Int32[] list) at 0x00AF06CC",
+    "sect": "history.re(System.Int32[] list) at 0x00AD0C04",
+    "localized_lookup_helper": "0x00CC027C",
+    "two_string_concat_helper": "0x00DF466C",
+    "three_string_concat_helper": "0x00E00B40"
+  },
+  "events": {
+    "personal_110": {
+      "branch": "0x00B0013C",
+      "string_array_length": 5,
+      "writer_payload": "[year, 110, personId]",
+      "ordered_output": [
+        "lookup(field@0x136AF30) + list[0] + lookup(field@0x136AF40)",
+        "Concat(prefixField@0x136E478, list[2])",
+        "lookup(field@0x136B018)",
+        "Concat(prefixField@0x136E478, list[2])",
+        "lookup(field@0x136B020)"
+      ],
+      "payload_mapping": {
+        "list[0]": "year",
+        "list[2]": "personId"
+      },
+      "resource_resolution": "The lookup and prefix field addresses are directly referenced by this branch; exact localization keys and Traditional Chinese values for these fields are unresolved. The prefix field cannot be uniquely identified as name{} or info{} from current token evidence."
+    },
+    "personal_111": {
+      "branch": "0x00AFB6E4",
+      "string_array_length": 7,
+      "writer_payload": "[year, 111, pet, personId]",
+      "ordered_output": [
+        "lookup(field@0x136FF30) + list[0] + lookup(field@0x136FF40)",
+        "Concat(prefixField@0x1373478, list[2])",
+        "lookup(field@0x1370028)",
+        "Concat(prefixField@0x1373478, list[2])",
+        "lookup(field@0x1370030)",
+        "Concat(prefixField@0x1373478, list[3])",
+        "lookup(field@0x1370020)"
+      ],
+      "payload_mapping": {
+        "list[0]": "year",
+        "list[2]": "pet",
+        "list[3]": "personId"
+      },
+      "resource_resolution": "The lookup and prefix field addresses are directly referenced by this branch; exact localization keys and Traditional Chinese values for these fields are unresolved. The prefix field cannot be uniquely identified as name{} or info{} from current token evidence."
+    },
+    "sect_110": {
+      "branch": "0x00ADB2EC",
+      "string_array_length": 5,
+      "writer_payload": "[110, personId]",
+      "ordered_output": [
+        "lookup(field@0x138FF30) + list[1] + lookup(field@0x138FF40)",
+        "Concat(prefixField@0x1393478, list[1])",
+        "lookup(field@0x1390018)",
+        "Concat(prefixField@0x1393478, list[1])",
+        "lookup(field@0x1390020)"
+      ],
+      "payload_mapping": {
+        "list[1]": "personId"
+      },
+      "resource_resolution": "The lookup and prefix field addresses are directly referenced by this branch; exact localization keys and Traditional Chinese values for these fields are unresolved. The prefix field cannot be uniquely identified as name{} or info{} from current token evidence."
+    },
+    "sect_111": {
+      "branch": "0x00ADB0D0",
+      "string_array_length": 7,
+      "writer_payload": "[111, pet, personId]",
+      "ordered_output": [
+        "lookup(field@0x138FF30) + list[1] + lookup(field@0x138FF40)",
+        "Concat(prefixField@0x1393478, list[1])",
+        "lookup(field@0x1390028)",
+        "Concat(prefixField@0x1393478, list[1])",
+        "lookup(field@0x1390030)",
+        "Concat(prefixField@0x1393478, list[2])",
+        "lookup(field@0x1390020)"
+      ],
+      "payload_mapping": {
+        "list[1]": "pet",
+        "list[2]": "personId"
+      },
+      "resource_resolution": "The lookup and prefix field addresses are directly referenced by this branch; exact localization keys and Traditional Chinese values for these fields are unresolved. The prefix field cannot be uniquely identified as name{} or info{} from current token evidence."
+    }
+  },
+  "limitations": [
+    "No exact static-field-to-localization-key-to-Traditional-Chinese-text mapping was established for the referenced fields from the pinned metadata and resource export.",
+    "No neighboring event template was used to fill missing keys or strings.",
+    "No source code was changed; the original application was not launched and user saves were not accessed."
+  ]
+}

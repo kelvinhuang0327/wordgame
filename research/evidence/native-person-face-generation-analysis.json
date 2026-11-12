@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "analysis": {
+    "call_order": [
+      {
+        "caller": "root.creatperson",
+        "callee": "dns.randomface",
+        "call_va": "0x00B55C10"
+      },
+      {
+        "caller": "root.creatperson",
+        "callee": "root.creatname",
+        "call_va": "0x00B55C40"
+      }
+    ],
+    "result_vector": {
+      "native_type": "Int32[22]",
+      "output_count": 22,
+      "pid_index": 0,
+      "type_index": 1,
+      "unwritten_zero_indices": [
+        3
+      ],
+      "explicit_zero_indices": [
+        10
+      ]
+    },
+    "type_index": {
+      "formula": "type - 3",
+      "valid_native_types": [
+        3,
+        4
+      ]
+    },
+    "tables": {
+      "c_bodyn": {
+        "field_offset": "0x178",
+        "allocation_va": "0xb2f6ac",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          9,
+          3
+        ],
+        "element_immediate_vas": [
+          "0xb2f6c0",
+          "0xb2f6d0"
+        ],
+        "static_store_va": "0xb2f6e0",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc94c6",
+          "static_store": "0xf900bd01"
+        },
+        "draw_call_va": "0xb2bbf4",
+        "output_index": 2
+      },
+      "c_bhairn": {
+        "field_offset": "0x180",
+        "allocation_va": "0xb2f6f4",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          20,
+          18
+        ],
+        "element_immediate_vas": [
+          "0xb2f708",
+          "0xb2f718"
+        ],
+        "static_store_va": "0xb2f728",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc94b4",
+          "static_store": "0xf900c101"
+        },
+        "draw_call_va": "0xb2bc38",
+        "output_index": 7
+      },
+      "c_fhairn": {
+        "field_offset": "0x188",
+        "allocation_va": "0xb2f73c",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          21,
+          24
+        ],
+        "element_immediate_vas": [
+          "0xb2f750",
+          "0xb2f760"
+        ],
+        "static_store_va": "0xb2f770",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc94a2",
+          "static_store": "0xf900c501"
+        },
+        "draw_call_va": "0xb2bc7c",
+        "output_index": 8
+      },
+      "c_clothn": {
+        "field_offset": "0x198",
+        "allocation_va": "0xb2f7cc",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          3,
+          9
+        ],
+        "element_immediate_vas": [
+          "0xb2f7e0",
+          "0xb2f7f0"
+        ],
+        "static_store_va": "0xb2f800",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc947e",
+          "static_store": "0xf900cd01"
+        },
+        "draw_call_va": "0xb2bcc4",
+        "output_index": 9
+      },
+      "c_brown": {
+        "field_offset": "0x190",
+        "allocation_va": "0xb2f784",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          9,
+          7
+        ],
+        "element_immediate_vas": [
+          "0xb2f798",
+          "0xb2f7a8"
+        ],
+        "static_store_va": "0xb2f7b8",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc9490",
+          "static_store": "0xf900c901"
+        },
+        "draw_call_va": "0xb2bd08",
+        "output_index": 4
+      },
+      "c_eyen": {
+        "field_offset": "0x1a0",
+        "allocation_va": "0xb2f814",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          20,
+          12
+        ],
+        "element_immediate_vas": [
+          "0xb2f828",
+          "0xb2f838"
+        ],
+        "static_store_va": "0xb2f848",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc946c",
+          "static_store": "0xf900d101"
+        },
+        "draw_call_va": "0xb2bd4c",
+        "output_index": 5
+      },
+      "c_moun": {
+        "field_offset": "0x1a8",
+        "allocation_va": "0xb2f85c",
+        "array_length": 2,
+        "values_by_type_3_then_4": [
+          20,
+          14
+        ],
+        "element_immediate_vas": [
+          "0xb2f870",
+          "0xb2f880"
+        ],
+        "static_store_va": "0xb2f890",
+        "raw_instruction_words": {
+          "allocation_call": "0x97fc945a",
+          "static_store": "0xf900d501"
+        },
+        "draw_call_va": "0xb2bd90",
+        "output_index": 6
+      }
+    },
+    "ordered_table_draws": [
+      {
+        "table": "c_bodyn",
+        "call_va": "0xb2bbf4",
+        "range_by_type": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "output_index": 2
+      },
+      {
+        "table": "c_bhairn",
+        "call_va": "0xb2bc38",
+        "range_by_type": [
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "output_index": 7
+      },
+      {
+        "table": "c_fhairn",
+        "call_va": "0xb2bc7c",
+        "range_by_type": [
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            25
+          ]
+        ],
+        "output_index": 8
+      },
+      {
+        "table": "c_clothn",
+        "call_va": "0xb2bcc4",
+        "range_by_type": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "output_index": 9
+      },
+      {
+        "table": "c_brown",
+        "call_va": "0xb2bd08",
+        "range_by_type": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "output_index": 4
+      },
+      {
+        "table": "c_eyen",
+        "call_va": "0xb2bd4c",
+        "range_by_type": [
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            13
+          ]
+        ],
+        "output_index": 5
+      },
+      {
+        "table": "c_moun",
+        "call_va": "0xb2bd90",
+        "range_by_type": [
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "output_index": 6
+      }
+    ],
+    "ordered_fixed_draws": [
+      {
+        "call_va": "0xb2bdb0",
+        "range": [
+          63,
+          110
+        ],
+        "output_index": 12
+      },
+      {
+        "call_va": "0xb2bdd0",
+        "range": [
+          34,
+          130
+        ],
+        "output_index": 11,
+        "also_writes_zero_index": 10
+      },
+      {
+        "call_va": "0xb2bdf0",
+        "range": [
+          20,
+          160
+        ],
+        "output_index": 18
+      },
+      {
+        "call_va": "0xb2be10",
+        "range": [
+          20,
+          120
+        ],
+        "output_index": 17
+      },
+      {
+        "call_va": "0xb2be30",
+        "range": [
+          0,
+          360
+        ],
+        "output_index": 16
+      },
+      {
+        "call_va": "0xb2be50",
+        "range": [
+          20,
+          160
+        ],
+        "output_index": 21
+      },
+      {
+        "call_va": "0xb2be70",
+        "range": [
+          20,
+          120
+        ],
+        "output_index": 20
+      },
+      {
+        "call_va": "0xb2be90",
+        "range": [
+          0,
+          360
+        ],
+        "output_index": 19
+      },
+      {
+        "call_va": "0xb2beb0",
+        "range": [
+          20,
+          160
+        ],
+        "output_index": 15
+      },
+      {
+        "call_va": "0xb2bed0",
+        "range": [
+          20,
+          120
+        ],
+        "output_index": 14
+      },
+      {
+        "call_va": "0xb2bef0",
+        "range": [
+          0,
+          360
+        ],
+        "output_index": 13
+      }
+    ],
+    "successful_path_random_range_call_count": 18,
+    "random_range_semantics": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+    "root_beauty_postprocess": {
+      "status": "PASS_HASH_PINNED_ROOT_BEAUTY_VECTOR_TRANSFORM",
+      "method": {
+        "name": "root.beauty(System.Int32[] p0face)",
+        "entry_va": "0x00B56338"
+      },
+      "creator_flow": {
+        "raw_vector_source": "root.creatperson calls dns.randomface(type,pid) at 0x00B55C10 and stores the returned vector in its face map keyed by person ID at 0x00B55C34.",
+        "beauty_gate": "After tag removals, List<Int32>.Contains(0) at 0x00B5624C; CBZ W0 at 0x00B56250 skips beauty and branches to 0x00B562C4 when tag 0 is absent.",
+        "beauty_input": "root.creatperson retrieves the vector by person.id (+0x28), passes the same reference as root.beauty's array argument, then stores that reference back in the same dictionary.",
+        "beauty_call_va": "0x00B562A0",
+        "person_id_offset": "0x28",
+        "dictionary_get_va": "0x00B56294",
+        "dictionary_writeback_va": "0x00B562C0",
+        "mutates_input_in_place": true
+      },
+      "vector_indices": {
+        "type": 1,
+        "face_family": 2,
+        "brow": 4,
+        "eyes": 5,
+        "mouth": 6
+      },
+      "transform_by_type": {
+        "4": {
+          "face_family": 3,
+          "eyes": {
+            "when_unsigned_value_at_most": 12,
+            "selector_mask": "0x1C02",
+            "matching_selectors": [
+              1,
+              10,
+              11,
+              12
+            ],
+            "write": 8
+          },
+          "mouth": {
+            "when_unsigned_value_at_most": 1,
+            "write": 10
+          }
+        },
+        "3": {
+          "face_family": 8,
+          "eyes": {
+            "when_unsigned_value_at_most": 13,
+            "selector_mask": "0x3422",
+            "matching_selectors": [
+              1,
+              5,
+              10,
+              12,
+              13
+            ],
+            "write": 2
+          },
+          "mouth": {
+            "when_unsigned_value_at_most": 12,
+            "selector_mask": "0x1F03",
+            "matching_selectors": [
+              0,
+              1,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "write": 4
+          },
+          "brow": {
+            "when_unsigned_value_at_most": 6,
+            "selector_mask": "0x64",
+            "matching_selectors": [
+              2,
+              5,
+              6
+            ],
+            "write": 0
+          }
+        }
+      },
+      "random_draws_consumed": 0,
+      "prototype_integration": {
+        "status": "PASS_SEVEN_CREATOR_ROUTES_TAG_0_GATE_ROOT_BEAUTY",
+        "call_sites": [
+          "createNativeAddayGuestFromRolls",
+          "createNativeAddayPartnerChild",
+          "createNativeEvent71Child",
+          "createNativeChampionshipCandidate",
+          "createNativeAutoRecruitment",
+          "createNativeAddayFallbackGuest",
+          "createNativeEvent81GeneratedGuest"
+        ],
+        "helper": "applyNativeCreatorBeauty",
+        "gate": "creator-generated tags include 0",
+        "child_routes": [
+          "createNativeAddayPartnerChild",
+          "createNativeEvent71Child"
+        ],
+        "avatar_renderer_consumes": "person.nativeAppearance",
+        "scope": "This inventories tag-gated prototype calls. Child routes gate the temporary root.creatperson face before beanface replaces it; only the hash-pinned root.creatperson callsite proves the native direct flow."
+      },
+      "instructions": {
+        "0x00B56350": {
+          "raw_arm64_word": "0xB9402429",
+          "isil": "LDR W9, [X1 + 0x24]"
+        },
+        "0x00B56354": {
+          "raw_arm64_word": "0x7100113F",
+          "isil": "CMP W9, 0x4"
+        },
+        "0x00B56358": {
+          "raw_arm64_word": "0x54000361",
+          "isil": "B.NE 0xB563C4"
+        },
+        "0x00B56364": {
+          "raw_arm64_word": "0x52800069",
+          "isil": "MOVZ W9, 0x3"
+        },
+        "0x00B56368": {
+          "raw_arm64_word": "0xB9002829",
+          "isil": "STR W9, [X1 + 0x28]"
+        },
+        "0x00B56374": {
+          "raw_arm64_word": "0xB9403429",
+          "isil": "LDR W9, [X1 + 0x34]"
+        },
+        "0x00B56378": {
+          "raw_arm64_word": "0x7100313F",
+          "isil": "CMP W9, 0xC"
+        },
+        "0x00B5637C": {
+          "raw_arm64_word": "0x54000108",
+          "isil": "B.HI 0xB5639C"
+        },
+        "0x00B56384": {
+          "raw_arm64_word": "0x1AC92149",
+          "isil": "LSLV W9, W10, W9"
+        },
+        "0x00B56388": {
+          "raw_arm64_word": "0x5283804A",
+          "isil": "MOVZ W10, 0x1C02"
+        },
+        "0x00B5638C": {
+          "raw_arm64_word": "0x6A0A013F",
+          "isil": "ANDS W31, W9, W10, 0x0"
+        },
+        "0x00B56390": {
+          "raw_arm64_word": "0x54000060",
+          "isil": "B.EQ 0xB5639C"
+        },
+        "0x00B56394": {
+          "raw_arm64_word": "0x52800109",
+          "isil": "MOVZ W9, 0x8"
+        },
+        "0x00B56398": {
+          "raw_arm64_word": "0xB9003429",
+          "isil": "STR W9, [X1 + 0x34]"
+        },
+        "0x00B563A4": {
+          "raw_arm64_word": "0xB9403828",
+          "isil": "LDR W8, [X1 + 0x38]"
+        },
+        "0x00B563A8": {
+          "raw_arm64_word": "0x7100051F",
+          "isil": "CMP W8, 0x1"
+        },
+        "0x00B563AC": {
+          "raw_arm64_word": "0x54000068",
+          "isil": "B.HI 0xB563B8"
+        },
+        "0x00B563B0": {
+          "raw_arm64_word": "0x52800148",
+          "isil": "MOVZ W8, 0xA"
+        },
+        "0x00B563B4": {
+          "raw_arm64_word": "0xB9003828",
+          "isil": "STR W8, [X1 + 0x38]"
+        },
+        "0x00B563CC": {
+          "raw_arm64_word": "0x52800109",
+          "isil": "MOVZ W9, 0x8"
+        },
+        "0x00B563D0": {
+          "raw_arm64_word": "0xB9002829",
+          "isil": "STR W9, [X1 + 0x28]"
+        },
+        "0x00B563DC": {
+          "raw_arm64_word": "0xB9403429",
+          "isil": "LDR W9, [X1 + 0x34]"
+        },
+        "0x00B563E0": {
+          "raw_arm64_word": "0x7100353F",
+          "isil": "CMP W9, 0xD"
+        },
+        "0x00B563E4": {
+          "raw_arm64_word": "0x54000108",
+          "isil": "B.HI 0xB56404"
+        },
+        "0x00B563EC": {
+          "raw_arm64_word": "0x1AC92149",
+          "isil": "LSLV W9, W10, W9"
+        },
+        "0x00B563F0": {
+          "raw_arm64_word": "0x5286844A",
+          "isil": "MOVZ W10, 0x3422"
+        },
+        "0x00B563F4": {
+          "raw_arm64_word": "0x6A0A013F",
+          "isil": "ANDS W31, W9, W10, 0x0"
+        },
+        "0x00B563F8": {
+          "raw_arm64_word": "0x54000060",
+          "isil": "B.EQ 0xB56404"
+        },
+        "0x00B563FC": {
+          "raw_arm64_word": "0x52800049",
+          "isil": "MOVZ W9, 0x2"
+        },
+        "0x00B56400": {
+          "raw_arm64_word": "0xB9003429",
+          "isil": "STR W9, [X1 + 0x34]"
+        },
+        "0x00B5640C": {
+          "raw_arm64_word": "0xB9403828",
+          "isil": "LDR W8, [X1 + 0x38]"
+        },
+        "0x00B56410": {
+          "raw_arm64_word": "0x7100311F",
+          "isil": "CMP W8, 0xC"
+        },
+        "0x00B56414": {
+          "raw_arm64_word": "0x54000108",
+          "isil": "B.HI 0xB56434"
+        },
+        "0x00B5641C": {
+          "raw_arm64_word": "0x1AC82128",
+          "isil": "LSLV W8, W9, W8"
+        },
+        "0x00B56420": {
+          "raw_arm64_word": "0x5283E069",
+          "isil": "MOVZ W9, 0x1F03"
+        },
+        "0x00B56424": {
+          "raw_arm64_word": "0x6A09011F",
+          "isil": "ANDS W31, W8, W9, 0x0"
+        },
+        "0x00B56428": {
+          "raw_arm64_word": "0x54000060",
+          "isil": "B.EQ 0xB56434"
+        },
+        "0x00B5642C": {
+          "raw_arm64_word": "0x52800088",
+          "isil": "MOVZ W8, 0x4"
+        },
+        "0x00B56430": {
+          "raw_arm64_word": "0xB9003828",
+          "isil": "STR W8, [X1 + 0x38]"
+        },
+        "0x00B56434": {
+          "raw_arm64_word": "0xB9403028",
+          "isil": "LDR W8, [X1 + 0x30]"
+        },
+        "0x00B56438": {
+          "raw_arm64_word": "0x7100191F",
+          "isil": "CMP W8, 0x6"
+        },
+        "0x00B5643C": {
+          "raw_arm64_word": "0x54FFFBE8",
+          "isil": "B.HI 0xB563B8"
+        },
+        "0x00B56444": {
+          "raw_arm64_word": "0x1AC82128",
+          "isil": "LSLV W8, W9, W8"
+        },
+        "0x00B56448": {
+          "raw_arm64_word": "0x52800C89",
+          "isil": "MOVZ W9, 0x64"
+        },
+        "0x00B5644C": {
+          "raw_arm64_word": "0x6A09011F",
+          "isil": "ANDS W31, W8, W9, 0x0"
+        },
+        "0x00B56450": {
+          "raw_arm64_word": "0x54FFFB40",
+          "isil": "B.EQ 0xB563B8"
+        },
+        "0x00B56454": {
+          "raw_arm64_word": "0xB900303F",
+          "isil": "STR W31, [X1 + 0x30]"
+        },
+        "0x00B55C10": {
+          "raw_arm64_word": "0x97FF57C7",
+          "isil": "BL 0xB2BB2C"
+        },
+        "0x00B55C18": {
+          "raw_arm64_word": "0xAA0003E2",
+          "isil": "MOV X2, X0"
+        },
+        "0x00B55C28": {
+          "raw_arm64_word": "0xB90003F8",
+          "isil": "STR W24, [X31]"
+        },
+        "0x00B55C34": {
+          "raw_arm64_word": "0x9405AA04",
+          "isil": "BL 0xCC0444"
+        },
+        "0x00B5624C": {
+          "raw_arm64_word": "0x9406B1A8",
+          "isil": "BL 0xD028EC"
+        },
+        "0x00B56250": {
+          "raw_arm64_word": "0x340003A0",
+          "isil": "CBZ W0, 0xB562C4"
+        },
+        "0x00B56274": {
+          "raw_arm64_word": "0xB9402A77",
+          "isil": "LDR W23, [X19 + 0x28]"
+        },
+        "0x00B56294": {
+          "raw_arm64_word": "0x9405A7FA",
+          "isil": "BL 0xCC027C"
+        },
+        "0x00B56298": {
+          "raw_arm64_word": "0xF94003F6",
+          "isil": "LDR X22, [X31]"
+        },
+        "0x00B5629C": {
+          "raw_arm64_word": "0xAA1603E1",
+          "isil": "MOV X1, X22"
+        },
+        "0x00B562A0": {
+          "raw_arm64_word": "0x94000026",
+          "isil": "BL 0xB56338"
+        },
+        "0x00B562B0": {
+          "raw_arm64_word": "0xB90003F7",
+          "isil": "STR W23, [X31]"
+        },
+        "0x00B562B8": {
+          "raw_arm64_word": "0xAA1503E0",
+          "isil": "MOV X0, X21"
+        },
+        "0x00B562BC": {
+          "raw_arm64_word": "0xAA1603E2",
+          "isil": "MOV X2, X22"
+        },
+        "0x00B562C0": {
+          "raw_arm64_word": "0x9405A861",
+          "isil": "BL 0xCC0444"
+        }
+      },
+      "source_sha256": {
+        "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "cpp2il_root": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "cpp2il_person_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+      },
+      "limitation": "Static transform and prototype projection are verified; original-app rendered pixels and Unity global RNG state are not compared."
+    }
+  },
+  "evidence": {
+    "sources": {
+      "UnityFramework": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+        "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+      },
+      "global-metadata.dat": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+        "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+      },
+      "dns.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+        "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+      },
+      "root.txt": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "dns.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+        "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+      },
+      "person.cs": {
+        "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+        "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+      }
+    },
+    "prototype_helper": "src/native-person-appearance.mjs",
+    "prototype_game_integration": "src/game.mjs"
+  },
+  "limitations": [
+    "This reproduces dns.randomface's raw integer vector only when supplied with the same bounded integer draws; Unity's global random algorithm and state are not reproduced.",
+    "root.beauty's deterministic transform is mapped and gated by generated tag 0 across seven prototype creator routes; only the hash-pinned root.creatperson callsite proves the native direct flow. Final original-app sprite/pixel parity has not been compared at runtime.",
+    "root.creatperson has additional random draws before and after dns.randomface; full person-generation RNG order and seeded roster data remain unresolved."
+  ]
+}

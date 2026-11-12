@@ -1,0 +1,9 @@
+RUN inspect:app
+PASS inspect:app
+RUN inspect:unity
+PASS inspect:unity
+RUN capture:rea
+PASS capture:rea
+RUN check:rea
+PASS check:rea
+{"executed":4,"passed":4,"failed":0}

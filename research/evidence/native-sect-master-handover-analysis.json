@@ -1,0 +1,142 @@
+{
+  "analysis": "native-sect-master-handover",
+  "analysis_version": 3,
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_layout": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "native_picker": {
+    "method": "root.showchoosejob1",
+    "candidate_dictionary": "A Dictionary<Int32, person> loaded from a static-field slot at +0x30 and passed to setjobbts; the declaring type/field identity of that slot is unresolved.",
+    "setjobbts_type": 1,
+    "setjobbts_num": 0,
+    "row_builder": "root.setjobbts calls root.show10job(type0)",
+    "eligibility_order": [
+      "root.checklivewithonevent(personId)",
+      "person._job == 1 is excluded only when type0 >= 2; type 1 skips this role gate",
+      "person._age >= 15"
+    ],
+    "checklivewithonevent_fields": {
+      "fly": "person._fly at +0x68 triggers person.set_live(false)",
+      "rejects": [
+        "person.ispet at +0x78",
+        "person._live != 1 at +0x60",
+        "person._leave at +0x136",
+        "person._guest == 1 at +0x158"
+      ],
+      "onevent": "person.onevent at +0x13C is not read by this helper"
+    },
+    "row_limit": {
+      "maximum_rows": 30,
+      "counter_register": "W20",
+      "counter_init": "0x00BB4CF0",
+      "limit_check": "0x00BB4D20 compares W20 with 30 and 0x00BB4D24 exits to 0x00BB5FC0 when the cap is reached",
+      "accepted_row_increment": "0x00BB5B00 increments W20 after the row-building path",
+      "ordering": "The row builder iterates its supplied Dictionary<Int32, person>; the dictionary's declaring field identity and runtime enumeration order are unresolved. The local model preserves game.disciples array order before applying the 30-row cap."
+    },
+    "age_field": "person._age",
+    "age_offset": "0x6C",
+    "minimum_age": 15,
+    "age_gate_addresses": [
+      "0x00BB4E64",
+      "0x00BB4E68",
+      "0x00BB4E6C"
+    ],
+    "work_role_gate": "show10job only rejects _job == 1 when type0 >= 2; type 1 skips that gate",
+    "row_population_and_visual_parity": "eligibility gates and 30-row cap are mapped; dictionary field identity/runtime ordering, row text/layout, and original visual behavior remain unresolved"
+  },
+  "handover": {
+    "method": "root.dischoosejob1(System.Int32 n)",
+    "job1_string_literal": {
+      "name": "job1",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xba1ba4",
+        "0xba1ba8"
+      ]
+    },
+    "cancel_sentinel": -1,
+    "cancel_branch": "0x00BA1D50 -> 0x00BA2088",
+    "old_master_job_setter": "person.set_job(0)",
+    "new_master_previous_role_release": "root.setjob(previousNativeJob, -1) when previousNativeJob >= 2",
+    "new_master_job_setter": "person.set_job(1)",
+    "native_dojob1_stores": [
+      "0x00BA1E1C",
+      "0x00BA1FB8"
+    ],
+    "job1_dictionary_set_item": "0x00BA1E34",
+    "call_targets": {
+      "old_master_set_job": {
+        "site": "0x00BA1DD0",
+        "target": "0x00B3F40C"
+      },
+      "native_role_release": {
+        "site": "0x00BA1F04",
+        "target": "0x00B9E28C"
+      },
+      "new_master_set_job": {
+        "site": "0x00BA1F84",
+        "target": "0x00B3F40C"
+      },
+      "showjob1": {
+        "site": "0x00BA1FC0",
+        "target": "0x00B6C758"
+      },
+      "personal_history": {
+        "site": "0x00BA2028",
+        "target": "0x00B452A4"
+      },
+      "sect_history": {
+        "site": "0x00BA2060",
+        "target": "0x00B72B70"
+      },
+      "dayevent": {
+        "site": "0x00BA2068",
+        "target": "0x00B93298"
+      },
+      "replacement_picker_checklive": {
+        "site": "0x00BB4E44",
+        "target": "0x00B7A388"
+      }
+    }
+  },
+  "history": {
+    "event_id": 139,
+    "personal_history_call": "0x00BA2028",
+    "sect_history_call": "0x00BA2060",
+    "sect_payload_layout": [
+      139,
+      "selectedPersonId"
+    ],
+    "dayevent_call": "0x00BA2068",
+    "downstream_dayevent_effects": "unresolved",
+    "personal_history_year_and_display": "unresolved"
+  },
+  "raw_arm64_age_gate_words": {
+    "0x00BB4E64": "0xB9406EC8",
+    "0x00BB4E68": "0x71003D1F",
+    "0x00BB4E6C": "0x5400650B"
+  },
+  "raw_arm64_row_limit_words": {
+    "0x00BB4CF0": "0x52800014",
+    "0x00BB4D20": "0x7A5EAA80",
+    "0x00BB4D24": "0x540094EA",
+    "0x00BB5B00": "0x11000694"
+  },
+  "limitations": [
+    "Static code and metadata establish direct writes but do not establish Unity RNG or scene timing.",
+    "The dictionary's static-field declaring type/identity and runtime enumeration order, row text/layout, and original picker visual behavior remain partially mapped.",
+    "root.dayevent follow-up effects and personal-history year/display formatting remain unresolved.",
+    "Controlled interaction with the installed original app was unavailable during this increment."
+  ]
+}

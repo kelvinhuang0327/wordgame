@@ -1,0 +1,93 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "authority": "Same-build Cpp2IL field layout and the hash-pinned native equipment-slot analysis establish person.equip and person.setequip behavior. The prototype projection operates on imported native rows and does not constitute an original-app reload test.",
+  "sources": {
+    "person_layout": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    "equipment_layout": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+      "sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+    },
+    "native_slot_report": {
+      "path": "research/evidence/native-equipment-slots-analysis.json",
+      "sha256": "a09cc87c8b444ac49278202eb22d11eeb77869dc3b84d31aabdd8d85aed69f67"
+    },
+    "importer": {
+      "path": "src/native-save-import.mjs",
+      "sha256": "1295922f2a83b9446af98c401429fd4d1491faf85832c030e03d76cde1137ae9"
+    },
+    "game_operations": {
+      "path": "src/game.mjs",
+      "sha256": "b45d4be47a32225487d819c9f498dfee68b5c5dbc7c7b16d59570d14401c7503"
+    },
+    "projection": {
+      "path": "src/native-archive-view.mjs",
+      "sha256": "67616933aaaf2c7aeced5e3a1423f79a6f5b36a803ab87bb7c82e988b9699ae9"
+    }
+  },
+  "native_layout": {
+    "person.equip": {
+      "type": "System.Int32[]",
+      "offset": "0xC8",
+      "slot_count": 5
+    },
+    "equip._owner": {
+      "type": "System.Int32",
+      "offset": "0x38"
+    },
+    "person.setequip": "Bounds-checks the supplied type against the equipment array and stores the supplied native item ID at person.equip[type].",
+    "equip_category_mapping": "Native slot 0–4 follows the five imported category tables equips0_n_value through equips4_n_value."
+  },
+  "projection": {
+    "live_person_slots": "Only when source equip is an existing five-entry Int32 array with values >= -1, local slot state is valid, and nativeEquipmentSlotsKnown[slot] is true. Local null maps to -1; a local item maps only when its category equals the slot and the corresponding native category/id source row exists.",
+    "equipment_owners": "Only imported equipment with nativeOwnerKnown=true, a valid existing _owner source value, and nativeOwnerRaw equal to that source value is considered. Duplicate native IDs target the effective last row, matching the importer dictionary behavior.",
+    "writeback": "All source table rows are copied; only the copied live person/equipment rows change. Native .sa files are generated later by the separate in-memory ZIP exporter.",
+    "new_or_unknown_items": "Generated manual-forge and native auto-recruitment records with a complete mapped equip row are appended to an existing category table; the local live slot can reference that new ID. Other new, malformed or incomplete items remain skipped. Unknown and malformed slot values preserve their source values.",
+    "provenance": "equipItem and unequipItem mark only explicitly written local slots known; imported unknown sibling slots remain unknown.",
+    "generated_equipment": "research/evidence/native-generated-equipment-archive-projection-analysis.json",
+    "generated_equipment_portraits": "Native face vectors are projected to category face tables when valid; consistent duplicate rows are updated together. See native-generated-equipment-archive-projection-analysis.json."
+  },
+  "verification": {
+    "focused_command": "node --test test/native-archive-view.test.mjs test/native-archive-ui.test.mjs test/game.test.mjs",
+    "focused_passed": 313,
+    "focused_failed": 0,
+    "full_suite_command": "npm test",
+    "full_suite_passed": 584,
+    "full_suite_failed": 0,
+    "full_suite_duration_ms": 7390.219709,
+    "in_memory_table_round_trip": "PASS: projected slot arrays and owner values survive encodeNativeSaveDirectory/decodeNativeSaveDirectory.",
+    "coverage": [
+      "source immutability",
+      "known live slot writes",
+      "empty slot writes",
+      "same-category native ID mapping",
+      "owner transfer",
+      "duplicate last-write row",
+      "unknown/malformed slot preservation",
+      "equip/unequip slot provenance",
+      "complete generated native equipment rows",
+      "JSON-string row encoding",
+      "new native ID linkage from a known living-person equipment slot",
+      "incomplete row skip",
+      "equipment face vector append",
+      "equipment face update across consistent duplicates",
+      "portrait encode/decode round-trip",
+      "malformed/orphan portrait skip"
+    ],
+    "checked_at": "2026-10-28T22:21:09+08:00"
+  },
+  "limitations": [
+    "The original app has not loaded the generated ZIP; native runtime acceptance and restart/save effects are unverified.",
+    "New locally generated equipment without an existing native equipment row is not created in the native tables.",
+    "This covers only mapped live equipment slots and owner writes; equipment attributes, other person fields, histories, relations, resources, and external backend behavior remain partial."
+  ],
+  "checked_at": "2026-10-28T22:02:41+08:00"
+}

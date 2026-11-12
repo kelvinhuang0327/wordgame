@@ -1,0 +1,96 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4"
+  },
+  "authority": "Hash-pinned native save codec evidence, the 2026-10-28 read-only installed-save export replay, and current-tree focused export/import/archive regressions. This establishes local archive generation, not original-app acceptance.",
+  "export": {
+    "endpoint": "POST /api/native-save/export",
+    "source_app_uuid": "Read from the installed app preferences at export time; used only in server memory and not recorded in the downloaded artifact metadata.",
+    "plaintext_tables": 18,
+    "encrypted_map_groups": 6,
+    "files": 30,
+    "file_composition": "18 plaintext .sa tables and 12 DES-CBC Base64 map key/value files.",
+    "archive": "ZIP with root-level native .sa filenames; payload tables preserve decoded table wrapper and record representation; encrypted map pairs use the current local app UUID.",
+    "source_validation": "Submitted table and map names must exactly match those in the current installed save snapshot.",
+    "writeback": false,
+    "ui": "After native import, ZIP export projects mapped person fields, known equipment slots and ownership, complete generated equipment rows, and mapped equipment portrait vectors."
+  },
+  "verification": {
+    "focused_tests": {
+      "command": "node --test --test-reporter=tap test/native-save-format.test.mjs test/native-archive-view.test.mjs test/native-archive-ui.test.mjs test/native-save-import.test.mjs",
+      "passed": 113,
+      "failed": 0,
+      "skipped": 0,
+      "checked_at": "2026-11-06T03:52:44+08:00",
+      "scope": "Current-tree codec/ZIP generation, archive projection, export UI endpoint, import/save persistence, and source-map invariants."
+    },
+    "full_suite": {
+      "command": "node --test --test-reporter=tap test/*.test.mjs",
+      "passed": 584,
+      "failed": 0,
+      "duration_ms": 7369.710042
+    },
+    "syntax_checks": [
+      "node --check scripts/native_save_export.mjs",
+      "node --check scripts/serve_game.mjs",
+      "node --check src/main.mjs",
+      "node --check src/native-archive-view.mjs",
+      "node --check src/native-save-import.mjs"
+    ],
+    "zip_structure": "Python zipfile testzip() returned null; all 30 entries were valid .sa files.",
+    "installed_save_replay": {
+      "http_status": 200,
+      "imported_tables": 18,
+      "encrypted_map_groups": 6,
+      "request_bytes": 46508482,
+      "zip_bytes": 5507270,
+      "zip_file_count": 30,
+      "verified_on": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4174/"
+      ],
+      "installed_save_writeback": false
+    },
+    "checked_at": "2026-10-28T22:21:09+08:00",
+    "current_increment": {
+      "full_suite": "NOT_RUN_AFTER_CURRENT_TREE_CHANGES",
+      "original_app_zip_acceptance": "UNVERIFIED",
+      "installed_save_writeback": false
+    }
+  },
+  "limitations": [
+    "The original app has not loaded or accepted this generated ZIP; no automatic installation or write-back was performed.",
+    "Unmapped source values remain intact. Generated equipment and face vectors are projected only when the field mapping and category source tables are complete; other local state domains remain partial.",
+    "Encrypted maps use the current machine app UUID; cross-device restore behavior is unverified.",
+    "Original-app restart, save/reload side effects, serializer runtime behavior, and all state changes beyond mapped projection fields remain unverified.",
+    "The native save-face queue’s later transport/flush semantics are unknown; the face-table projection is structurally based on observed saved rows and has not been accepted by the original app."
+  ],
+  "source_sha256": {
+    "scripts/native_save_export.mjs": "a1e06f0909af87a49ddccfde28c501967ab8aa23039d19e235aaaf8f9b0c4a8a",
+    "scripts/serve_game.mjs": "f9ef28fd9ffb0bf2f48edadafb6332594e8ae00264e82501dd5918b2235dfbc4",
+    "src/main.mjs": "157322c5a95e4d6c43fc9900b4efb1a3dc361b6759c175bc9f3fd05054bee7e2",
+    "test/native-save-format.test.mjs": "4b6893b054d82695ae395e2fbe98287d6810113bf91a57e00d105383383865b7",
+    "test/native-archive-ui.test.mjs": "9a36683d762f84b31f9eeb3c319d7d7e201d2df6d10ece15d77aac8328b9cc95",
+    "src/native-archive-view.mjs": "455798b3a264bd2cca9037d97a7a627a92bfa1754dbc2ae1e87a7086b7713a1a",
+    "src/game.mjs": "8a1f72be0ca430bd9b2e10a89937c358dc53f139d495917825e9d9e5ad792fa6",
+    "src/native-save-import.mjs": "48836f0cfe0f5027ba9665c46a8839f4f6c3104e7b9618f0cdeb0de131fbd8ff",
+    "test/native-archive-view.test.mjs": "ccdfa7cc39ead8be1355357f95109cc92da9ff2838b8450eff44878a5e496528",
+    "scripts/native_save_format.mjs": "8089885167457664af291cb190ac5a0d65e465754bd89bd8882c6e20610b23c9"
+  },
+  "checked_at": "2026-11-06T03:52:44+08:00",
+  "projection_evidence": "research/evidence/native-generated-equipment-archive-projection-analysis.json",
+  "source_sha256_20261028": {
+    "scripts/native_save_export.mjs": "a1e06f0909af87a49ddccfde28c501967ab8aa23039d19e235aaaf8f9b0c4a8a",
+    "scripts/serve_game.mjs": "f9ef28fd9ffb0bf2f48edadafb6332594e8ae00264e82501dd5918b2235dfbc4",
+    "src/main.mjs": "e318b440249f9d4481209afdf62fd51c37767e9414b901ee2b44e2bcbf418e3b",
+    "test/native-save-format.test.mjs": "8f5b409b8388cbfd416ed38b03284269e308530043d21bda49d6190f75813a48",
+    "test/native-archive-ui.test.mjs": "849eb1424579afc10a896cc874b2de5098d09bf544b621811d820fe80a9d44f2",
+    "src/native-archive-view.mjs": "67616933aaaf2c7aeced5e3a1423f79a6f5b36a803ab87bb7c82e988b9699ae9",
+    "src/game.mjs": "b45d4be47a32225487d819c9f498dfee68b5c5dbc7c7b16d59570d14401c7503",
+    "src/native-save-import.mjs": "1295922f2a83b9446af98c401429fd4d1491faf85832c030e03d76cde1137ae9",
+    "test/native-archive-view.test.mjs": "f70e86a0e1a4a599d06ee9dd6b35078f2a1c8e716047b9e0ca80c069c76b1db6"
+  }
+}

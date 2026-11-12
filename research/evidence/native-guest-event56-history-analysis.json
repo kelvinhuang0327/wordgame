@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT56_SECT_HISTORY_FORMATTER",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc"
+  },
+  "dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "event_value_source": "list[0]",
+    "table_base_va": "0x1a99f40",
+    "table_entry_va": "0x1a99fb0",
+    "table_halfword": "0x282",
+    "branch_base_va": "0xad1d1c",
+    "branch_target_va": "0xad2724"
+  },
+  "formatter": {
+    "payload_layout": [
+      56,
+      "victimPersonId",
+      "attackerFamilyCode",
+      "attackerPersonId"
+    ],
+    "payload_reads": {
+      "victimPersonId": "list[1] at 0x00AD27F4",
+      "attackerFamilyCode": "list[2] at 0x00AD2838",
+      "attackerPersonId": "list[3] at 0x00AD2934"
+    },
+    "ordered_output_segments": [
+      "event0 + root.ints['year'].ToString() + event1",
+      "name{list[1]} (victim person)",
+      "eventt560 + fami + fami{list[2]} + de",
+      "info{list[3]} (attacker person)",
+      "eventt561"
+    ],
+    "output_array_store_indexes": {
+      "0": {
+        "index_instruction_va": "0xad27dc",
+        "set_item_call_va": "0xad27e0"
+      },
+      "1": {
+        "index_instruction_va": "0xad2820",
+        "set_item_call_va": "0xad2824"
+      },
+      "2": {
+        "index_instruction_va": "0xad291c",
+        "set_item_call_va": "0xad2920"
+      },
+      "3": {
+        "index_instruction_va": "0xad2964",
+        "set_item_call_va": "0xad2968"
+      },
+      "4": {
+        "index_instruction_va": "0xada290",
+        "set_item_call_va": "0xada294"
+      }
+    },
+    "resource_bindings": {
+      "event0": {
+        "slot_va": "0x1e6af30",
+        "literal_index": 9620,
+        "role": "localized-text",
+        "localized_text": "第"
+      },
+      "event1": {
+        "slot_va": "0x1e6af40",
+        "literal_index": 9622,
+        "role": "localized-text",
+        "localized_text": "年 "
+      },
+      "name": {
+        "slot_va": "0x1e6e478",
+        "literal_index": 11325,
+        "role": "dynamic-reference-token-prefix"
+      },
+      "eventt560": {
+        "slot_va": "0x1e6b6c8",
+        "literal_index": 9863,
+        "role": "localized-text",
+        "localized_text": "被"
+      },
+      "fami": {
+        "slot_va": "0x1e6bd40",
+        "literal_index": 10070,
+        "role": "dynamic-reference-token-prefix"
+      },
+      "de": {
+        "slot_va": "0x1e6a4f0",
+        "literal_index": 9292,
+        "role": "dynamic-reference-token-prefix"
+      },
+      "info": {
+        "slot_va": "0x1e6cf80",
+        "literal_index": 10654,
+        "role": "dynamic-reference-token-prefix"
+      },
+      "eventt561": {
+        "slot_va": "0x1e6b6d0",
+        "literal_index": 9864,
+        "role": "localized-text",
+        "localized_text": "設計陷害，身受重傷"
+      }
+    },
+    "dynamic_tokens": {
+      "name": "root.showtextwithbt name lookup; missing person renders String.Empty; includes native censor/on-star behavior",
+      "info": "root.showtextwithbt info lookup; missing person renders String.Empty and omits the name-star suffix",
+      "fami": "dynamic family token prefix; family label is fami{attackerFamilyCode}"
+    }
+  },
+  "limitations": [
+    "The source root.addhistorya writer and event-time root.ints['year'] refresh order are outside this focused formatter slice.",
+    "Original-app event replay, chronicle wrapping, and click-through behavior remain unverified."
+  ],
+  "basis": "Pinned UnityFramework and metadata, primary history.re halfword dispatch, Cpp2IL method anchors, StringLiteral slots, five output-list indexes, and localized TextAsset strings."
+}

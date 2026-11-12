@@ -1,0 +1,61 @@
+建立门派 1.368 build 4 — root.levelp 清空與數值靈根抽選（雜湊固定指令）
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+root.txt SHA-256: 04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+root.cs SHA-256: 99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15
+List<T>.Clear disassembly SHA-256: 7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d
+Authority: raw ARM64 words cross-checked against the Cpp2IL instruction listings and field declaration.
+
+1. root.creatperson clears the existing root.levelp List<Int32> before rebuilding its candidates.
+The levelp object is loaded from root +0x130. The inlined clear sequence increments List._version at +0x1C,
+checks IsReferenceOrContainsReferences<T>(), and resets List._size at +0x18 on both branches.
+If occupied reference elements need clearing, the native path clears the backing array at +0x10.
+The corresponding List<T>.Clear implementation at 0x00D02884 has the same helper, size reset, and Array.Clear calls.
+
+root.creatperson clear sequence:
+  0x00B55C44  LDR X23, [X21 + 0x130]               0xF9409AB7
+  0x00B55C48  CBZ X23, 0xB561B0                    0xB4002B57
+  0x00B55C50  LDR W9, [X23 + 0x1C]                 0xB9401EE9
+  0x00B55C54  ADD W9, W9, 0x1                      0x11000529
+  0x00B55C58  STR W9, [X23 + 0x1C]                 0xB9001EE9
+  0x00B55C68  BL 0xA5564C                          0x97FBFE79
+  0x00B55C6C  CBZ W0, 0xB55C9C                     0x34000180
+  0x00B55C70  LDR W2, [X23 + 0x18]                 0xB9401AE2
+  0x00B55C74  STR W31, [X23 + 0x18]                0xB9001AFF
+  0x00B55C78  CMP W2, 0x1                          0x7100045F
+  0x00B55C84  B.LT 0xB55CA8                        0x5400012B
+  0x00B55C88  LDR X0, [X23 + 0x10]                 0xF9400AE0
+  0x00B55C8C  MOVZ W1, 0x0                         0x52800001
+  0x00B55C90  MOVZ X3, 0x0                         0xD2800003
+  0x00B55C94  BL 0xF854E4                          0x9410BE14
+  0x00B55C9C  STR W31, [X23 + 0x18]                0xB9001AFF
+  0x00B55CA8  LDR X0, [X21 + 0x130]                0xF9409AA0
+
+List<T>.Clear reference sequence:
+  0x00D02894  LDR W8, [X0 + 0x1C]                  0xB9401C08
+  0x00D02898  ADD W8, W8, 0x1                      0x11000508
+  0x00D0289C  STR W8, [X0 + 0x1C]                  0xB9001C08
+  0x00D028AC  BL 0xA5564C                          0x97F54B68
+  0x00D028B0  CBZ W0, 0xD028DC                     0x34000160
+  0x00D028B4  LDR W2, [X19 + 0x18]                 0xB9401A62
+  0x00D028B8  STR W31, [X19 + 0x18]                0xB9001A7F
+  0x00D028BC  CMP W2, 0x1                          0x7100045F
+  0x00D028C0  B.LT 0xD028E0                        0x5400010B
+  0x00D028C4  LDR X0, [X19 + 0x10]                 0xF9400A60
+  0x00D028C8  MOVZ W1, 0x0                         0x52800001
+  0x00D028CC  MOVZ X3, 0x0                         0xD2800003
+  0x00D028D8  B 0xF854E4                           0x140A0B03
+  0x00D028DC  STR W31, [X19 + 0x18]                0xB9001A7F
+  0x00D028E8  RET                                  0xD65F03C0
+
+2. After clear, root.creatperson appends the input level and valid neighbors in ascending distance,
+preferring level + distance before level - distance. The 15 direct List<Int32>.Add call sites are:
+  0x00B55CBC, 0x00B55CE0, 0x00B55D00, 0x00B55D40, 0x00B55DB4, 0x00B55DD0, 0x00B55DF4, 0x00B55E1C, 0x00B55E38, 0x00B55E5C, 0x00B55E7C, 0x00B55EA0, 0x00B55EC0, 0x00B55EE4, 0x00B55F04
+The weighted loop reads these freshly rebuilt entries through List<T>.get_Item at 0x00D0192C.
+This confirms the prototype's per-call candidate reconstruction; the root-level list does not accumulate stale entries.
+
+3. The selection uses weights [39,20,20,7,7,3,3,1], strict roll < cumulative boundaries, and a default scalar of 6.
+A Random.value of exactly 1 yields 100, matches no strict boundary, and leaves scalar 6.
+The helper matches this local selection contract. Earlier draws and Unity's shared RNG state remain unresolved.
+
+Analyzer: scripts/analyze_native_linggen_selection.py
+Evidence JSON: research/evidence/native-linggen-selection-analysis.json

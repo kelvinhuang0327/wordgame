@@ -1,0 +1,81 @@
+{
+  "status": "PASS_HASH_PINNED_MONEYSPEED_MARKER_SEMANTICS_NO_DIRECT_CALLER",
+  "checked_at": "2026-10-29T08:05:07+08:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64"
+  },
+  "authority": "shipped-artifact",
+  "confidence": "derived for method semantics and absence of direct BL; runtime UI binding remains unknown",
+  "sources": {
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    }
+  },
+  "method": {
+    "signature": "root.moneyspeeds()",
+    "entry": "0xb66248",
+    "input_key": "moneyspeed",
+    "marker_rule": {
+      "positive": "  ▲▲",
+      "negative": "  ▼▼",
+      "zero": ""
+    },
+    "literal_reference_sites": {
+      "moneyspeed": [
+        "0xb66270",
+        "0xb662a4"
+      ],
+      "  ▲▲": [
+        "0xb6627c",
+        "0xb662c4"
+      ],
+      "  ▼▼": [
+        "0xb66264",
+        "0xb662e0"
+      ],
+      "": [
+        "0xb66288",
+        "0xb662f8"
+      ]
+    },
+    "sign_branch": "Compare the retrieved float with zero; positive returns up markers, negative returns down markers, and zero returns an empty string."
+  },
+  "callers": {
+    "direct_bl_scan": {
+      "architecture": "arm64",
+      "executable_sections_scanned": 4,
+      "direct_bl_callers": [],
+      "scope": "all file-backed Mach-O sections marked as containing instructions"
+    },
+    "managed_isil_search": {
+      "text_files_scanned": 6500,
+      "matches": [
+        {
+          "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "line": 269296,
+          "text": "Method: System.String moneyspeeds()"
+        }
+      ],
+      "direct_call_site_found": false
+    },
+    "status": "NO_DIRECT_CALLER_FOUND"
+  },
+  "conclusion": "moneyspeeds marker semantics are pinned, but no direct caller is present in the scanned native code sections or managed ISIL text corpus. The screenshot's money markers cannot yet be bound to this method or moneyspeed at runtime.",
+  "limitations": [
+    "The direct BL scan does not find indirect calls, delegate construction, reflection, or calls from code outside the scanned UnityFramework.",
+    "The ISIL text search only covers the available Cpp2IL text dumps.",
+    "No controlled original-app capture pairs visible money markers with the saved moneyspeed value."
+  ]
+}

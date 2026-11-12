@@ -1,0 +1,52 @@
+{
+  "classification": "VALIDATION_READY_WITH_GAPS",
+  "components_discovered": 26,
+  "matrix_components_accounted": 26,
+  "pending_components": [],
+  "result_counts": {
+    "PASS": 23,
+    "ENVIRONMENT_BLOCKER": 2,
+    "PARTIAL": 1
+  },
+  "classification_counts": {
+    "PURE_UNIT": 18,
+    "UNIT_WITH_MOCK": 1,
+    "BROWSER_E2E": 2,
+    "COMPONENT": 2,
+    "HTTP_API": 1,
+    "INTEGRATION": 1,
+    "NOT_PRACTICAL": 1
+  },
+  "test_run": {
+    "tests": 331,
+    "passed": 331,
+    "failed": 0,
+    "skipped": 0
+  },
+  "measured_coverage": {
+    "lines_percent": 97.97,
+    "branches_percent": 87.48,
+    "functions_percent": 97.07,
+    "scope": "Node reports all covered files, including test modules and scripts/native_save_format.mjs; this is not an app-only aggregate."
+  },
+  "http_api_assertions": {
+    "passed": 10,
+    "total": 10
+  },
+  "png_assets": {
+    "checked": 285,
+    "valid_signature_and_dimensions": 285
+  },
+  "syntax": {
+    "node_modules": 24,
+    "python_scripts": 63
+  },
+  "native_analysis_commands_passed": [
+    "npm run analyze:legacy-creation",
+    "npm run analyze:itemtohome-callers"
+  ],
+  "browser_e2e_available": false,
+  "source_baseline_digest": "07e65deb27482a69a71c4a27f2fc6e88345bc06125ea65cdc0faa34a655f1759",
+  "product_source_changed_during_validation": false,
+  "product_defects_found": 0
+}

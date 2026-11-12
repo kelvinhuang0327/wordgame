@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unity_version": "2022.3.62f3",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "unity_asset_files": {
+      "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+      "resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+      "sharedassets0.assets": "26597fa3d95024b5c34678b6b82285058e95e60c7b5fd739533ddeeea281d916"
+    },
+    "cpp2il_dumps": {
+      "Image.txt": "76695d69c3f66c26519e2fa79f22c1d37209d56a080b6ccd038f8687d0fc2904",
+      "Graphic.txt": "8c938e6d7f0327a6a301aeb32b6cb6aabf1e90c31f205c3fd16d8f69b4df14de",
+      "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "FaceCacheBinding.txt": "9f4b1427de7cc7efec36855f093f40967d57c8bbfb4ccd3a59494dbfc089e2dd"
+    }
+  },
+  "analysis": {
+    "compiled_image_fallback": {
+      "method": "UnityEngine.UI.Image.OnPopulateMesh(UnityEngine.UI.VertexHelper)",
+      "native_address": "0x01791358",
+      "image_dump": ".research-cache/cpp2il-isil/IsilDump/UnityEngine.UI/UnityEngine/UI/Image.txt",
+      "null_active_sprite_path": "calls UnityEngine.UI.Graphic.OnPopulateMesh",
+      "base_graphic_method": "UnityEngine.UI.Graphic.OnPopulateMesh(UnityEngine.UI.VertexHelper)",
+      "base_graphic_native_address": "0x0178BC40",
+      "default_texture_initialization_method": {
+        "name": "UnityEngine.UI.Graphic.OnEnable",
+        "native_address": "0x0178A3C0",
+        "call": "Texture2D.get_whiteTexture"
+      },
+      "base_quad": {
+        "vertices": 4,
+        "triangles": 2,
+        "color_source": "Graphic.color"
+      },
+      "default_texture": "Texture2D.get_whiteTexture",
+      "verified_arm64_branches": {
+        "image_to_graphic_on_populate_mesh": {
+          "instruction_address": "0x017913F8",
+          "instruction_word": "0x17ffea12",
+          "target": "0x178bc40"
+        },
+        "graphic_vertex_add_calls": [
+          {
+            "instruction_address": "0x178bcd4",
+            "target": "0x1945370"
+          },
+          {
+            "instruction_address": "0x178bd00",
+            "target": "0x1945370"
+          },
+          {
+            "instruction_address": "0x178bd2c",
+            "target": "0x1945370"
+          },
+          {
+            "instruction_address": "0x178bd58",
+            "target": "0x1945370"
+          }
+        ],
+        "graphic_triangle_add_calls": [
+          {
+            "instruction_address": "0x178bd70",
+            "target": "0x19455b4"
+          },
+          {
+            "instruction_address": "0x178bd98",
+            "target": "0x19455b4"
+          }
+        ],
+        "graphic_white_texture_call": {
+          "instruction_address": "0x0178A54C",
+          "instruction_word": "0x97fd28ff",
+          "target": "0x16d4948"
+        }
+      },
+      "serialization": {
+        "fightbar_images": 7,
+        "all_sprite_pointers_null": true,
+        "all_tints_white": true
+      },
+      "conclusion": "A null active Sprite takes the compiled base-Graphic quad path, which uses the default white texture and the serialized white tint; no Sprite asset is required for the native white fightbar segment."
+    },
+    "sprite_assignment_audit": {
+      "assembly_csharp_direct_set_sprite_call_count": 5,
+      "call_sites_by_file": {
+        "FaceCacheBinding.txt": 3,
+        "root.txt": 2
+      },
+      "direct_call_sites": [
+        {
+          "file": "FaceCacheBinding.txt",
+          "method": "System.Void Bind(System.String cacheKey, UnityEngine.Sprite sprite)",
+          "line": 451
+        },
+        {
+          "file": "FaceCacheBinding.txt",
+          "method": "System.Void AssignBoundSprite(System.String cacheKey, UnityEngine.Sprite sprite)",
+          "line": 613
+        },
+        {
+          "file": "FaceCacheBinding.txt",
+          "method": "System.Void ResetForCacheClear()",
+          "line": 810
+        },
+        {
+          "file": "root.txt",
+          "method": "System.Void refreshdisplay()",
+          "line": 213068
+        },
+        {
+          "file": "root.txt",
+          "method": "System.Void refreshdisplay()",
+          "line": 213218
+        }
+      ],
+      "refreshdisplay": {
+        "native_method": "root.refreshdisplay",
+        "set_sprite_calls": 2,
+        "game_object_find_literal": "allbgImage",
+        "resources_load_literals": [
+          "bg1",
+          "bg"
+        ],
+        "meaning": "The two calls assign the global allbgImage background in the bg1/bg branches."
+      },
+      "other_direct_callers": {
+        "FaceCacheBinding": 3,
+        "meaning": "Portrait image cache binding."
+      },
+      "fightbar_targeted_direct_calls": 0,
+      "direct_override_sprite_setter_calls": 0,
+      "direct_image_color_setter_calls": 0,
+      "fightbar_image_components": [
+        {
+          "game_object_path_id": 142,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 406,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 923,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 1075,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 1174,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 1290,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        },
+        {
+          "game_object_path_id": 1470,
+          "types": [
+            "RectTransform",
+            "CanvasRenderer",
+            "MonoBehaviour"
+          ]
+        }
+      ],
+      "serialized_external_component_reference_count": 0,
+      "compiled_assembly_csharp_method": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "string_references": {
+        "display_flag": {
+          "literal": "display",
+          "metadata_string_literal_index": 9370,
+          "byte_length": 7,
+          "metadata_data_index": 288259,
+          "global_va": "0x1e6a760",
+          "reference_instruction_addresses": [
+            "0xb4e980",
+            "0xb4e984"
+          ]
+        },
+        "enabled_button": {
+          "literal": "bt1",
+          "metadata_string_literal_index": 8786,
+          "byte_length": 3,
+          "metadata_data_index": 280758,
+          "global_va": "0x1e69520",
+          "reference_instruction_addresses": [
+            "0xb4e988",
+            "0xb4e98c"
+          ]
+        },
+        "enabled_animation": {
+          "literal": "Normal",
+          "metadata_string_literal_index": 5096,
+          "byte_length": 6,
+          "metadata_data_index": 149937,
+          "global_va": "0x1e621e8",
+          "reference_instruction_addresses": [
+            "0xb4e998",
+            "0xb4e99c"
+          ]
+        },
+        "disabled_button": {
+          "literal": "bt0",
+          "metadata_string_literal_index": 8784,
+          "byte_length": 3,
+          "metadata_data_index": 280747,
+          "global_va": "0x1e69510",
+          "reference_instruction_addresses": [
+            "0xb4e9a0",
+            "0xb4e9a4"
+          ]
+        },
+        "disabled_animation": {
+          "literal": "Disabled",
+          "metadata_string_literal_index": 2921,
+          "byte_length": 8,
+          "metadata_data_index": 88631,
+          "global_va": "0x1e5ddf8",
+          "reference_instruction_addresses": [
+            "0xb4e9a8",
+            "0xb4e9ac"
+          ]
+        },
+        "background_game_object": {
+          "literal": "allbgImage",
+          "metadata_string_literal_index": 8449,
+          "byte_length": 10,
+          "metadata_data_index": 276972,
+          "global_va": "0x1e68a98",
+          "reference_instruction_addresses": [
+            "0xb4e9b0",
+            "0xb4e9b4"
+          ]
+        },
+        "background_sprite_enabled": {
+          "literal": "bg1",
+          "metadata_string_literal_index": 8628,
+          "byte_length": 3,
+          "metadata_data_index": 278948,
+          "global_va": "0x1e69030",
+          "reference_instruction_addresses": [
+            "0xb4eab8",
+            "0xb4eabc"
+          ]
+        },
+        "background_sprite_disabled": {
+          "literal": "bg",
+          "metadata_string_literal_index": 8626,
+          "byte_length": 2,
+          "metadata_data_index": 278941,
+          "global_va": "0x1e69020",
+          "reference_instruction_addresses": [
+            "0xb4ed2c",
+            "0xb4ed30"
+          ]
+        }
+      }
+    },
+    "animation_audit": {
+      "source_assets": [
+        "globalgamemanagers.assets",
+        "level0",
+        "resources.assets",
+        "sharedassets0.assets"
+      ],
+      "animation_clip_count": 37,
+      "sprite_reference_curve_count": 0,
+      "fightbar_bound_float_curve_count": 0,
+      "clips": [
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 42,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 43,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 44,
+          "name": "Pressed",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 45,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 46,
+          "name": "Pressed",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 47,
+          "name": "Pressed",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 48,
+          "name": "Selected",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 49,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 50,
+          "name": "Selected",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 51,
+          "name": "Pressed",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 52,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 53,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 54,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 55,
+          "name": "Pressed",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 56,
+          "name": "addtext",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 57,
+          "name": "event0fadein",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 58,
+          "name": "event0fadeout",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 59,
+          "name": "failtext",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 60,
+          "name": "lrecttext",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 61,
+          "name": "malebt",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 62,
+          "name": "malebt1",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 63,
+          "name": "mast",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 64,
+          "name": "tchangecolorb",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 65,
+          "name": "tchangecolorr",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 66,
+          "name": "waitico_n",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 67,
+          "name": "Highlighted",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 68,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 69,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 70,
+          "name": "Highlighted",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 71,
+          "name": "Normal",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 72,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 73,
+          "name": "Highlighted",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 74,
+          "name": "Selected",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 75,
+          "name": "Highlighted",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 76,
+          "name": "Disabled",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 77,
+          "name": "Selected",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        },
+        {
+          "asset_file": "sharedassets0.assets",
+          "path_id": 78,
+          "name": "Selected",
+          "sprite_reference_curve_count": 0,
+          "fightbar_float_curves": []
+        }
+      ]
+    },
+    "remaining_visual_limits": [
+      "original runtime Screen.width and its device-pixel mapping",
+      "controlled original-app screenshot and input/output parity"
+    ],
+    "scope": "Compiled Unity UI behavior, serialized fightbar Image state, all direct Assembly-CSharp Image.set_sprite call sites, and Sprite/float animation curves in the four shipped Unity asset files. Does not claim original-app screenshot parity or combat timing parity."
+  }
+}

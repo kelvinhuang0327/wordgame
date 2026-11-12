@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "operation": "rea_il2cpp_metadata_cli_recheck",
+  "checked_at": "2026-10-28",
+  "authority": "shipped-artifact",
+  "tool": {
+    "name": "REA",
+    "version": "6.8.0",
+    "node_version": "24.22.1"
+  },
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": "4",
+    "metadata_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_bytes": 6504164,
+    "metadata_version": 31,
+    "native_binary_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "native_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "native_binary_bytes": 34051040,
+    "architecture": "arm64"
+  },
+  "metadata_counts": {
+    "images": 66,
+    "types": 8146,
+    "methods": 52181,
+    "nested_types": 2509,
+    "fields": 33399,
+    "properties": 9042,
+    "events": 146,
+    "parameters": 57687,
+    "string_literals": 13853
+  },
+  "method_owner_query": {
+    "evidence_id": "ev_6c34b0c04a780dd9655826642687744bd19d88fa87b26855ca7ff24ccd0df966",
+    "root_type": {
+      "name": "root",
+      "index": 4275,
+      "evidence_id": "ev_b85b3665cc73e3896df31e7ff7fdd17a0bd25e98706c194f87a6c8562b7d1f07"
+    },
+    "methods": [
+      {
+        "name": "retarspeed",
+        "declaring_type": 4275,
+        "index": 31802
+      },
+      {
+        "name": "checkprot",
+        "declaring_type": 4275,
+        "index": 31898
+      },
+      {
+        "name": "cwtime",
+        "declaring_type": 4275,
+        "index": 31924
+      }
+    ],
+    "coverage": {
+      "status": "page",
+      "examined": 3,
+      "total": 3,
+      "next_offset": null,
+      "exhausted": true
+    }
+  },
+  "source_evidence": {
+    "metadata_bundle": "research/evidence/native-il2cpp-rea-metadata-evidence.json",
+    "metadata_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "method_query": "research/evidence/native-il2cpp-rea-root-method-query-evidence.json",
+    "type_query": "research/evidence/native-il2cpp-rea-root-type-query-evidence.json"
+  },
+  "binary_link_attempt": {
+    "status": "unsupported",
+    "operation": "inspect_il2cpp_metadata with binary_path",
+    "binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "reason": "unsupported-pointer-encoding: Mach-O chained fixups are not decoded",
+    "partial_evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd"
+  },
+  "limitations": [
+    "Metadata-only observations establish declaration names, ownership indices and table counts; they do not establish method bodies or runtime behavior.",
+    "REA 6.8.0 could not map metadata methods to addresses in this UnityFramework because its Mach-O chained fixups are unsupported by this linker path.",
+    "Existing Ghidra/Cpp2IL method evidence must be linked using hash-pinned function slices; full UnityFramework cold analysis previously exceeded four minutes without a procedure result.",
+    "Original-app controlled input/output and external backend parity remain unverified."
+  ],
+  "runtime_fix": {
+    "project_node_path": ".research-cache/rea-node-runtime/node_modules/node/bin/node",
+    "project_launcher": "scripts/rea",
+    "codex_mcp_path_entry": "/Users/kelvin/.codex/config.toml",
+    "codex_registration": "aligned",
+    "scoped_doctor": {
+      "status": "PASS",
+      "node": "24.22.1",
+      "target": "PASS",
+      "provider": "Ghidra 12.1.4 PASS"
+    },
+    "active_codex_mcp": "restart required to reload the updated PATH",
+    "mcp_smoke_test": {
+      "status": "PASS",
+      "command": "npm run check:rea",
+      "server_version": "6.8.0",
+      "protocol": "2025-03-26",
+      "tool_count": 229,
+      "calls": [
+        "open_binary",
+        "inspect_plist",
+        "inspect_il2cpp_metadata",
+        "close_binary"
+      ],
+      "metadata_summary": {
+        "version": 31,
+        "methods": 52181
+      },
+      "evidence_file": "research/evidence/rea-mcp.json",
+      "scope_limit": "Tests the configured project MCP launcher in a direct local client; it does not prove the current Codex chat has reloaded its global MCP environment."
+    }
+  }
+}

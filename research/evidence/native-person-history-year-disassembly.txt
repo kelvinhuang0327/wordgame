@@ -1,0 +1,91 @@
+person.addhistory payload and JSON-row construction
+==================================================
+
+Target
+------
+  /Applications/建立门派.app/Wrapper/ProductName.app
+  bundle com.hydrozoa.bac, version 1.368, build 4, ARM64
+  UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+  global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+
+Raw ARM64 path
+--------------
+  0x00B452C8–0x00B452CC               raw ADRP/ADD -> dns TypeInfo global
+  0x00B45360  LDR X0, [X22]             dns Il2CppClass*
+  0x00B45364  LDR X8, [X0, #0xB8]       Il2CppClass.static_fields
+  0x00B45368  LDR X8, [X8, #0x28]       dns.root0
+  0x00B45370  LDR X0, [X8, #0xA8]       root.ints
+  0x00B45378  ADRP X8, page(year handle)
+  0x00B4537C  ADD X8, X8, #0xD98
+  0x00B45380  LDR X1, [X8]
+  0x00B45384  BL 0x00B2B388             mydicint.get_Item
+  0x00B4539C  STR W0, [X19, #0x20]      history payload element 0
+  0x00B453A4  ADD W1, W8, #1            new row length = payload length + 1
+  0x00B453A8  BL 0x00A549C4             allocate new Int32[]
+  0x00B453BC  LDR W8, [X20, #0x28]      person.id
+  0x00B453C0  STR W8, [X21, #0x20]      new row element 0 = person.id
+  0x00B453C4  MOV X0, X19               source = mutated payload
+  0x00B453C8  MOV X1, X21               destination = new row
+  0x00B453CC  MOVZ W2, #1               copy starts at destination element 1
+  0x00B453D4  BL 0x00F85760             Array.CopyTo
+  0x00B453D8  LDR X0, [X20, #0x50]      person.history receiver
+  0x00B453EC  MOV X1, X19               mutated payload argument
+  0x00B453F0  BL 0x00B29F14             history collection helper
+  0x00B45414–0x00B45418               raw ADRP/ADD -> myarray<Int32> TypeInfo
+  0x00B45420  LDR X8, [X31, #0x8]       constructed row array
+  0x00B45424  STR X8, [X31]             prepare row argument
+  0x00B45428  LDR X0, [X9]              myarray<Int32> TypeInfo
+  0x00B4542C  ADD X1, X31, #0           row argument address
+  0x00B45430  BL 0x00A54A68             wrap row in myarray<Int32>{re: Int32[]}
+  0x00B45434  MOVZ X1, #0               JsonUtility.ToJson second argument
+  0x00B45438  BL 0x0173EC80             JsonUtility.ToJson helper return
+  0x00B45404–0x00B4541C               dns TypeInfo -> static_fields +0xB8 -> saveinfolog +0xB0 -> List<String> +0x10
+  0x00B45440  MOV X1, X0               serialized JSON becomes collection item
+  0x00B45444–0x00B45448               raw ADRP/ADD -> List<String>.Add MethodRef
+  0x00B45450  MOV X0, X19               dns.saveinfolog.re receiver
+  0x00B45454  BL 0x00B29F14             List<String>.Add
+  0x00B29F74–0x00B29F8C               version +0x1C; items +0x10; size +0x18; capacity check
+
+qsavegame persistence path
+--------------------------
+  0x00B547D4–0x00B547DC               dns TypeInfo -> static_fields -> dns.saveinfolog
+  0x00B547E4  BL 0x0173EC80             JsonUtility.ToJson(dns.saveinfolog)
+  0x00B547FC  BL 0x00E02704             String.Substring(7, length - 9)
+  0x00B54810–0x00B54814               literal "," appended between records
+  0x00B54840–0x00B54844               literal "/persons_log.sa"
+  0x00B54878  BL 0x00EA4974             StreamWriter(path, append: true)
+  0x00B548A0  BLR X9                    StreamWriter.Write(record sequence)
+
+The raw ADRP/ADD pair resolves to global VA 0x1e71d98, file offset
+0x1e71d98. Its 64-bit usage handle 0xa00066c3 is an
+IL2CPP StringLiteral (index 13153), decoded from global-metadata.dat
+as 'year'. Raw ADRP/ADD decoding resolves the singleton to the dns TypeInfo
+global, rather than using Cpp2IL's rendered ADRP page annotation. The method
+loads dns.root0, reads root.ints["year"], and stores that value in element 0 of
+the caller-supplied personal-history payload. It then creates a second array
+with person.id at element 0 and copies the full payload starting at element 1,
+yielding [person.id, year, event-code, tail...]. The selected-person
+person.history List<Int32[]> receives the payload.
+
+For the separate save row, the hash-pinned TypeInfo at 0x1e33bc8
+resolves to myarray<System.Int32>; its re field is Int32[]. JsonUtility.ToJson
+serializes that wrapper, and the hash-pinned MethodRef at
+0x1e43c80 resolves to List<System.String>.Add. Its receiver
+is dns.saveinfolog.re. In root.qsavegame, the same dns TypeInfo path loads
+dns.saveinfolog, serializes the wrapper, strips the surrounding {"re":[ and ]}
+using Substring(7, length - 9), appends a comma, and writes the row sequence to
+Application.persistentDataPath + '/persons_log.sa'.
+The native table parser accepts this bare comma-separated JSON sequence and
+parses each serialized string into an object with a numeric re array. This
+confirms the direct persons_log binding and matches the installed archive
+table's observed record shape.
+
+The separately hash-pinned root.redate analysis derives year =
+floor(time / 36) + 1. The startup call-path analysis establishes that the first
+processed event 12 reads year 1 for a fresh game, or floor(loaded_time / 36) +
+1 after loading. Later event-12 calls read the year left by the preceding
+redate. This confirms year-level precision and the serialized persons_log
+binding; it does not establish refresh order for other event paths, month/xun,
+trailing field meanings, or controlled on-screen output parity.
+
+Reproduce with: python3 scripts/decode_native_person_history_year.py

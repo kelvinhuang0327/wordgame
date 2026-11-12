@@ -1,0 +1,285 @@
+# Native social-pair callpath excerpts
+
+Target: `/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework`
+SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+Architecture: arm64; app version 1.368 build 4; executable image addresses are offsets in the UnityFramework image (`__TEXT` vmaddr 0).
+Disassembly: `/usr/bin/xcrun llvm-objdump --arch=arm64 --disassemble --start-address=… --stop-address=…`.
+Interpretations cross-check against `.research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt`, whose `Method: System.Void addday()` output contains these addresses, and Cpp2IL field offsets in `.research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs`. These are static observations; they do not establish Unity RNG sequence or runtime timing.
+
+## spawn gate and person initialization
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b200d4: b9406e68     	ldr	w8, [x19, #0x6c]
+  b200d8: 7100491f     	cmp	w8, #0x12
+  b200dc: 54f6950b     	b.lt	0xb0d37c <il2cpp+0x3c778>
+  b200e0: d2800000     	mov	x0, #0x0                ; =0
+  b200e4: 942f19d9     	bl	0x16e6848 <il2cpp+0xc15c44>
+  b200e8: 528a7388     	mov	w8, #0x539c             ; =21404
+  b200ec: 72a6c928     	movk	w8, #0x3649, lsl #16
+  b200f0: 1e270101     	fmov	s1, w8
+  b200f4: 1e212000     	fcmp	s0, s1
+  b200f8: 54f69425     	b.pl	0xb0d37c <il2cpp+0x3c778>
+  b200fc: d2800000     	mov	x0, #0x0                ; =0
+  b20100: 942f19d2     	bl	0x16e6848 <il2cpp+0xc15c44>
+  b20104: 1e2c1001     	fmov	s1, #0.50000000
+  b20108: 1e212000     	fcmp	s0, s1
+  b2010c: 52800068     	mov	w8, #0x3                ; =3
+  b20110: 52800089     	mov	w9, #0x4                ; =4
+  b20114: 1a884134     	csel	w20, w9, w8, mi
+  b20118: f9400320     	ldr	x0, [x25]
+  b2011c: b940e008     	ldr	w8, [x0, #0xe0]
+  b20120: 35000068     	cbnz	w8, 0xb2012c <il2cpp+0x4f528>
+  b20124: 97fcd24f     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b20128: f9400320     	ldr	x0, [x25]
+  b2012c: f9405c08     	ldr	x8, [x0, #0xb8]
+  b20130: f9401500     	ldr	x0, [x8, #0x28]
+  b20134: b4026de0     	cbz	x0, 0xb24ef0 <il2cpp+0x542ec>
+  b20138: aa1403e1     	mov	x1, x20
+  b2013c: 52800002     	mov	w2, #0x0                ; =0
+  b20140: d2800003     	mov	x3, #0x0                ; =0
+  b20144: 9400d63b     	bl	0xb55a30 <il2cpp+0x84e2c>
+  b20148: aa0003f4     	mov	x20, x0
+  b2014c: b4026d60     	cbz	x0, 0xb24ef8 <il2cpp+0x542f4>
+  b20150: aa1403e0     	mov	x0, x20
+  b20154: 52800021     	mov	w1, #0x1                ; =1
+  b20158: d2800002     	mov	x2, #0x0                ; =0
+  b2015c: 94008054     	bl	0xb402ac <il2cpp+0x6f6a8>
+  b20160: aa1403e0     	mov	x0, x20
+  b20164: 52800221     	mov	w1, #0x11               ; =17
+  b20168: d2800002     	mov	x2, #0x0                ; =0
+  b2016c: 94007cae     	bl	0xb3f424 <il2cpp+0x6e820>
+  b20170: 529ae148     	mov	w8, #0xd70a             ; =55050
+  b20174: 72a821e8     	movk	w8, #0x410f, lsl #16
+  b20178: 1e270101     	fmov	s1, w8
+  b2017c: 1e2703e0     	fmov	s0, wzr
+  b20180: d2800000     	mov	x0, #0x0                ; =0
+  b20184: 942f1968     	bl	0x16e6724 <il2cpp+0xc15b20>
+  b20188: 1e380008     	fcvtzs	w8, s0
+  b2018c: 52aff009     	mov	w9, #0x7f800000         ; =2139095040
+  b20190: 1e270121     	fmov	s1, w9
+  b20194: 1e212000     	fcmp	s0, s1
+  b20198: 52b00009     	mov	w9, #-0x80000000        ; =-2147483648
+  b2019c: 1a880128     	csel	w8, w9, w8, eq
+  b201a0: b9005a88     	str	w8, [x20, #0x58]
+  b201a4: aa1403e0     	mov	x0, x20
+  b201a8: 52800021     	mov	w1, #0x1                ; =1
+  b201ac: d2800002     	mov	x2, #0x0                ; =0
+  b201b0: 94008033     	bl	0xb4027c <il2cpp+0x6f678>
+  b201b4: aa1403e0     	mov	x0, x20
+  b201b8: 52800001     	mov	w1, #0x0                ; =0
+  b201bc: d2800002     	mov	x2, #0x0                ; =0
+  b201c0: 94007fe4     	bl	0xb40150 <il2cpp+0x6f54c>
+  b201c4: aa1403e0     	mov	x0, x20
+  b201c8: 52800001     	mov	w1, #0x0                ; =0
+  b201cc: d2800002     	mov	x2, #0x0                ; =0
+  b201d0: 94008010     	bl	0xb40210 <il2cpp+0x6f60c>
+  b201d4: f9400328     	ldr	x8, [x25]
+  b201d8: f9405d08     	ldr	x8, [x8, #0xb8]
+  b201dc: f9402100     	ldr	x0, [x8, #0x40]
+  b201e0: b4026900     	cbz	x0, 0xb24f00 <il2cpp+0x542fc>
+  b201e4: b9402a88     	ldr	w8, [x20, #0x28]
+  b201e8: f00098e9     	adrp	x9, 0x1e3f000 <_UnityPLCrashReportHostArchitecture+0x4411c>
+  b201ec: 91148129     	add	x9, x9, #0x520
+  b201f0: f9400123     	ldr	x3, [x9]
+  b201f4: b81743a8     	stur	w8, [x29, #-0x8c]
+  b201f8: d10233a1     	sub	x1, x29, #0x8c
+  b201fc: 910043e2     	add	x2, sp, #0x10
+  b20200: 9406801f     	bl	0xcc027c <il2cpp+0x1ef678>
+  b20204: f9400bf5     	ldr	x21, [sp, #0x10]
+```
+
+## type1 switch
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b20208: b9405a88     	ldr	w8, [x20, #0x58]
+  b2020c: 37f87e08     	tbnz	w8, #0x1f, 0xb211cc <il2cpp+0x505c8>
+  b20210: 7100091f     	cmp	w8, #0x2
+  b20214: 54001249     	b.ls	0xb2045c <il2cpp+0x4f858>
+  b20218: 7100151f     	cmp	w8, #0x5
+  b2021c: 54003229     	b.ls	0xb20860 <il2cpp+0x4fc5c>
+  b20220: 7100211f     	cmp	w8, #0x8
+  b20224: 54007c80     	b.eq	0xb211b4 <il2cpp+0x505b0>
+  b20228: 71001d1f     	cmp	w8, #0x7
+  b2022c: 54007b80     	b.eq	0xb2119c <il2cpp+0x50598>
+  b20230: 7100191f     	cmp	w8, #0x6
+  b20234: 54007cc1     	b.ne	0xb211cc <il2cpp+0x505c8>
+  b20238: b402fc95     	cbz	x21, 0xb261c8 <il2cpp+0x555c4>
+  b2023c: b9401aa8     	ldr	w8, [x21, #0x18]
+  b20240: 721e751f     	tst	w8, #0xfffffffc
+  b20244: 5402fc60     	b.eq	0xb261d0 <il2cpp+0x555cc>
+  b20248: 528000c8     	mov	w8, #0x6                ; =6
+  b2024c: 140003df     	b	0xb211c8 <il2cpp+0x505c4>
+```
+
+## par0 assignment and state fields
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b2119c: b40281f5     	cbz	x21, 0xb261d8 <il2cpp+0x555d4>
+  b211a0: b9401aa8     	ldr	w8, [x21, #0x18]
+  b211a4: 721e751f     	tst	w8, #0xfffffffc
+  b211a8: 540281c0     	b.eq	0xb261e0 <il2cpp+0x555dc>
+  b211ac: 528000e8     	mov	w8, #0x7                ; =7
+  b211b0: 14000006     	b	0xb211c8 <il2cpp+0x505c4>
+  b211b4: b40281b5     	cbz	x21, 0xb261e8 <il2cpp+0x555e4>
+  b211b8: b9401aa8     	ldr	w8, [x21, #0x18]
+  b211bc: 721e751f     	tst	w8, #0xfffffffc
+  b211c0: 54028180     	b.eq	0xb261f0 <il2cpp+0x555ec>
+  b211c4: 52800108     	mov	w8, #0x8                ; =8
+  b211c8: b9002ea8     	str	w8, [x21, #0x2c]
+  b211cc: f9400320     	ldr	x0, [x25]
+  b211d0: b940e008     	ldr	w8, [x0, #0xe0]
+  b211d4: 35000068     	cbnz	w8, 0xb211e0 <il2cpp+0x505dc>
+  b211d8: 97fcce22     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b211dc: f9400320     	ldr	x0, [x25]
+  b211e0: f9405c08     	ldr	x8, [x0, #0xb8]
+  b211e4: f9401500     	ldr	x0, [x8, #0x28]
+  b211e8: b401e900     	cbz	x0, 0xb24f08 <il2cpp+0x54304>
+  b211ec: aa1503e1     	mov	x1, x21
+  b211f0: d2800002     	mov	x2, #0x0                ; =0
+  b211f4: 940102c0     	bl	0xb61cf4 <il2cpp+0x910f0>
+  b211f8: b8428268     	ldur	w8, [x19, #0x28]
+  b211fc: b9005e88     	str	w8, [x20, #0x5c]
+  b21200: f9407280     	ldr	x0, [x20, #0xe0]
+  b21204: b401e860     	cbz	x0, 0xb24f10 <il2cpp+0x5430c>
+  b21208: d0009908     	adrp	x8, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>
+  b2120c: 91092108     	add	x8, x8, #0x248
+  b21210: f9400102     	ldr	x2, [x8]
+  b21214: 528003c8     	mov	w8, #0x1e               ; =30
+  b21218: b90013e8     	str	w8, [sp, #0x10]
+  b2121c: 910043e1     	add	x1, sp, #0x10
+  b21220: 9400233d     	bl	0xb29f14 <il2cpp+0x59310>
+  b21224: 52802d00     	mov	w0, #0x168              ; =360
+  b21228: 5281c201     	mov	w1, #0xe10              ; =3600
+  b2122c: d2800002     	mov	x2, #0x0                ; =0
+  b21230: 942f1554     	bl	0x16e6780 <il2cpp+0xc15b7c>
+  b21234: aa0003e1     	mov	x1, x0
+  b21238: aa1403e0     	mov	x0, x20
+  b2123c: d2800002     	mov	x2, #0x0                ; =0
+  b21240: 94007c21     	bl	0xb402c4 <il2cpp+0x6f6c0>
+  b21244: b9815e88     	ldrsw	x8, [x20, #0x15c]
+  b21248: 5291c729     	mov	w9, #0x8e39             ; =36409
+  b2124c: 72a71c69     	movk	w9, #0x38e3, lsl #16
+  b21250: 9b297d08     	smull	x8, w8, w9
+  b21254: d37ffd09     	lsr	x9, x8, #63
+  b21258: 9363fd08     	asr	x8, x8, #35
+  b2125c: 0b090108     	add	w8, w8, w9
+  b21260: 11000901     	add	w1, w8, #0x2
+  b21264: aa1403e0     	mov	x0, x20
+  b21268: d2800002     	mov	x2, #0x0                ; =0
+  b2126c: 94007846     	bl	0xb3f384 <il2cpp+0x6e780>
+  b21270: 528046e8     	mov	w8, #0x237              ; =567
+  b21274: b9016288     	str	w8, [x20, #0x160]
+  b21278: f0009896     	adrp	x22, 0x1e34000 <_UnityPLCrashReportHostArchitecture+0x3911c>
+  b2127c: 910022d6     	add	x22, x22, #0x8
+```
+
+## par0 lookup and reciprocal fallin
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b0f114: f9405c08     	ldr	x8, [x0, #0xb8]
+  b0f118: f9401500     	ldr	x0, [x8, #0x28]
+  b0f11c: b409a6e0     	cbz	x0, 0xb225f8 <il2cpp+0x519f4>
+  b0f120: b9405e61     	ldr	w1, [x19, #0x5c]
+  b0f124: d2800002     	mov	x2, #0x0                ; =0
+  b0f128: 94018da2     	bl	0xb727b0 <il2cpp+0xa1bac>
+  b0f12c: 36015d40     	tbz	w0, #0x0, 0xb11cd4 <il2cpp+0x410d0>
+  b0f130: f9400320     	ldr	x0, [x25]
+  b0f134: b940e008     	ldr	w8, [x0, #0xe0]
+  b0f138: 35000068     	cbnz	w8, 0xb0f144 <il2cpp+0x3e540>
+  b0f13c: 97fd1649     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b0f140: f9400320     	ldr	x0, [x25]
+  b0f144: f9405c08     	ldr	x8, [x0, #0xb8]
+  b0f148: f9401900     	ldr	x0, [x8, #0x30]
+  b0f14c: b409c1a0     	cbz	x0, 0xb22980 <il2cpp+0x51d7c>
+  b0f150: b9405e68     	ldr	w8, [x19, #0x5c]
+  b0f154: 90009989     	adrp	x9, 0x1e3f000 <_UnityPLCrashReportHostArchitecture+0x4411c>
+  b0f158: 91292129     	add	x9, x9, #0xa48
+  b0f15c: f9400123     	ldr	x3, [x9]
+  b0f160: b81683a8     	stur	w8, [x29, #-0x98]
+  b0f164: d10263a1     	sub	x1, x29, #0x98
+  b0f168: 910043e2     	add	x2, sp, #0x10
+  b0f16c: 9406c444     	bl	0xcc027c <il2cpp+0x1ef678>
+  b0f170: f9400bf4     	ldr	x20, [sp, #0x10]
+  b0f174: b409c0b4     	cbz	x20, 0xb22988 <il2cpp+0x51d84>
+  b0f178: aa1403e0     	mov	x0, x20
+  b0f17c: aa1303e1     	mov	x1, x19
+  b0f180: d2800002     	mov	x2, #0x0                ; =0
+  b0f184: 9400d7ec     	bl	0xb45134 <il2cpp+0x74530>
+  b0f188: aa1303e0     	mov	x0, x19
+  b0f18c: aa1403e1     	mov	x1, x20
+  b0f190: d2800002     	mov	x2, #0x0                ; =0
+  b0f194: 9400d7e8     	bl	0xb45134 <il2cpp+0x74530>
+```
+
+## second reciprocal fallin path
+
+```text
+
+/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000000ad0c04 <il2cpp>:
+  b13f10: b9405e62     	ldr	w2, [x19, #0x5c]
+  b13f14: b9402a61     	ldr	w1, [x19, #0x28]
+  b13f18: d2800003     	mov	x3, #0x0                ; =0
+  b13f1c: 940189c9     	bl	0xb76640 <il2cpp+0xa5a3c>
+  b13f20: aa0003f4     	mov	x20, x0
+  b13f24: b4000f60     	cbz	x0, 0xb14110 <il2cpp+0x4350c>
+  b13f28: b9405e61     	ldr	w1, [x19, #0x5c]
+  b13f2c: aa1403e0     	mov	x0, x20
+  b13f30: d2800002     	mov	x2, #0x0                ; =0
+  b13f34: 940080ea     	bl	0xb342dc <il2cpp+0x636d8>
+  b13f38: f9400320     	ldr	x0, [x25]
+  b13f3c: b940e008     	ldr	w8, [x0, #0xe0]
+  b13f40: 35000068     	cbnz	w8, 0xb13f4c <il2cpp+0x43348>
+  b13f44: 97fd02c7     	bl	0xa54a60 <_mono_class_get_checked+0x1280>
+  b13f48: f9400320     	ldr	x0, [x25]
+  b13f4c: f9405c08     	ldr	x8, [x0, #0xb8]
+  b13f50: f9401900     	ldr	x0, [x8, #0x30]
+  b13f54: b407ec20     	cbz	x0, 0xb23cd8 <il2cpp+0x530d4>
+  b13f58: b9405e68     	ldr	w8, [x19, #0x5c]
+  b13f5c: 90009969     	adrp	x9, 0x1e3f000 <_UnityPLCrashReportHostArchitecture+0x4411c>
+  b13f60: 91292129     	add	x9, x9, #0xa48
+  b13f64: f9400123     	ldr	x3, [x9]
+  b13f68: b81683a8     	stur	w8, [x29, #-0x98]
+  b13f6c: d10263a1     	sub	x1, x29, #0x98
+  b13f70: 910043e2     	add	x2, sp, #0x10
+  b13f74: 9406b0c2     	bl	0xcc027c <il2cpp+0x1ef678>
+  b13f78: f9400bf5     	ldr	x21, [sp, #0x10]
+  b13f7c: b407eb35     	cbz	x21, 0xb23ce0 <il2cpp+0x530dc>
+  b13f80: aa1503e0     	mov	x0, x21
+  b13f84: aa1303e1     	mov	x1, x19
+  b13f88: d2800002     	mov	x2, #0x0                ; =0
+  b13f8c: 9400c46a     	bl	0xb45134 <il2cpp+0x74530>
+  b13f90: aa1303e0     	mov	x0, x19
+  b13f94: aa1503e1     	mov	x1, x21
+  b13f98: d2800002     	mov	x2, #0x0                ; =0
+  b13f9c: 9400c466     	bl	0xb45134 <il2cpp+0x74530>
+```
+
+

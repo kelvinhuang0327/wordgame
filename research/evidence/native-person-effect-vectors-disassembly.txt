@@ -1,0 +1,306 @@
+建立門派 1.368 build 4 — person effect vector width and equipment tail accumulation
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Authority: Cpp2IL ARM64 instruction listing and generated IL2CPP person field layout.
+Addresses are target-relative virtual addresses. Static analysis only.
+
+1. person constructor allocates three 11-element Single arrays
+
+The generated field layout declares person._effect0 at +0xF8,
+person._effect1 at +0x100, and person._effect2 at +0x108, each as Single[].
+The native .ctor allocates each with length 0xB (11) and stores them at those
+three offsets:
+
+0x00B4CD08 LDR X0, [X24]
+0x00B4CD0C MOVZ W1, 0xB
+0x00B4CD10 BL 0xA549C4
+0x00B4CD14 MOV X1, X0
+0x00B4CD18 MOV X0, X19
+0x00B4CD1C STR X1, [X0 + 0xF8]!
+0x00B4CD20 BL 0xA548A8
+0x00B4CD24 LDR X0, [X24]
+0x00B4CD28 MOVZ W1, 0xB
+0x00B4CD2C BL 0xA549C4
+0x00B4CD30 MOV X1, X0
+0x00B4CD34 STR X0, [X19 + 0x100]
+0x00B4CD38 ADD X0, X19, 0x100
+0x00B4CD3C BL 0xA548A8
+0x00B4CD40 LDR X0, [X24]
+0x00B4CD44 MOVZ W1, 0xB
+0x00B4CD48 BL 0xA549C4
+0x00B4CD4C MOV X1, X0
+0x00B4CD50 STR X0, [X19 + 0x108]
+0x00B4CD54 ADD X0, X19, 0x108
+0x00B4CD58 BL 0xA548A8
+
+2. person.addequipeff accumulates equipment effect indices 8 through 10
+
+`dns.effectlength` is 11. At 0x00B3F750 the loop index starts at 8; the
+loop compares each index with effectlength, loads the matching element from
+person._effect1 and the equipment effect vector, applies the per-item factor,
+adds it to _effect1, and increments the index:
+
+0x00B3F750 MOVZ W27, 0x8
+0x00B3F764 SUB X9, X27, 0x8
+0x00B3F768 LDR X8, [X0 + 0xB8]
+0x00B3F76C LDRSW X8, [X8 + 0x380]
+0x00B3F770 CMP X9, X8
+0x00B3F774 B.GE 0xB3F620
+0x00B3F778 LDR X8, [X19 + 0x100]
+0x00B3F78C LDR X10, [X21 + 0x20]
+0x00B3F7A0 LDR V0, [X8, X27, LSL #2]
+0x00B3F7A4 LDR V1, [X10, X27, LSL #2]
+0x00B3F7A8 FMUL S1, S8, S1
+0x00B3F7AC FADD S0, S0, S1
+0x00B3F7B0 STR S0, [X8, X27, LSL #2]
+0x00B3F7B4 ADD X27, X27, 0x1
+
+With effectlength = 11, this covers indices 8, 9, and 10. The purpose and
+downstream gameplay consumers of IDs 9 and 10 are still under analysis.
+
+3. person.cday writes the planting, mining, alchemy, and forging rates
+
+Cpp2IL's generated field layout identifies the three 11-float effect arrays,
+the root effect vector, the guest flag, and `person._work` at +0x120. In the
+`person.cday` listing, array data begins at +0x20, so effect IDs 4–7 are read
+at byte offsets +0x30, +0x34, +0x38, and +0x3C. The corresponding writes to
+`_work[3]` through `_work[6]` are at +0x2C, +0x30, +0x34, and +0x38.
+
+The observed individual values are:
+
+- `_work[3]` = 100 + effect0[4] + effect1[4] + effect2[4] + (non-guest ?
+  rootEffect[4] : 0) + (tag 3 ? 10 : 0).
+- `_work[4]` = 100 + effect0[5] + effect1[5] + effect2[5] + (non-guest ?
+  rootEffect[5] : 0) + (tag 3 ? 10 : 0).
+- `_work[5]` = 100 + effect0[6] + effect1[6] + effect2[6] + (non-guest ?
+  rootEffect[6] : 0) + (tag 8 ? 100 : 0).
+- `_work[6]` = 100 + effect0[7] + effect1[7] + effect2[7] + (non-guest ?
+  rootEffect[7] : 0). No additional trait bonus is confirmed for this value.
+
+The instructions use Single-precision additions and store the result directly
+to the per-person work array. The method windows are `_work[3]` at
+0x00B41480–0x00B41538 / 0x00B4153C–0x00B415F4 / 0x00B41668–0x00B416C0,
+`_work[4]` at 0x00B415F8–0x00B41664, `_work[5]` at
+0x00B416C0–0x00B417DC / 0x00B417E0–0x00B41828, and `_work[6]` at
+0x00B41828–0x00B41A08. The second and third ranges include guest/non-guest
+branches or the tag lookup; they are listed together to preserve those
+separate paths.
+
+Selected exact operations show the role of the tag bonuses and final stores:
+
+```text
+0x00B414DC LDR S0, [X9 + 0x30]      ; effect0[4]
+0x00B414E0 LDR S1, [X10 + 0x30]     ; effect1[4]
+0x00B414E4 MOVZ W15, 0x42C80000     ; float32(100)
+0x00B414EC FADD S0, S0, S2
+0x00B414F0 FADD S0, S0, S1
+0x00B414F4 LDR S1, [X8 + 0x30]      ; effect2[4]
+0x00B414F8 FADD S0, S0, S1
+0x00B414FC STR S0, [X22 + 0x2C]     ; _work[3]
+...
+0x00B4169C LDR S1, [X8 + 0x2C]
+0x00B416A0 FMOV S0, 10
+0x00B416A4 FADD S1, S1, S0
+0x00B416A8 STR S1, [X8 + 0x2C]      ; tag 3: +10 to _work[3]
+...
+0x00B41814 LDR S0, [X8 + 0x34]
+0x00B41818 MOVZ W9, 0x42C80000
+0x00B41820 FADD S0, S0, S1
+0x00B41824 STR S0, [X8 + 0x34]      ; tag 8: +100 to _work[5]
+```
+
+Localization labels effect IDs 4–7 as planting, mining, alchemy, and forging
+efficiency. Tag 3 is 手腳麻利; tag 8 is 伴生異火. This method establishes
+individual percentage fields only. It does not establish how managers,
+assistants, or facilities aggregate those values into a production rate.
+
+4. person.cday consumes equipment effect 9 as part of the native danger rate
+
+`person._effect0/_effect1/_effect2` element 9 is read at byte offset `0x44`
+(array data begins at `0x20`). `person.cday` combines the indexed `dns.danger`
+value, `dns.fueffect * person._fu`, all three element-9 values, and for a
+non-guest the sect root effect at index 9. It stores the result in
+`person._lvupdrate` at +0x114. Tag 5 subtracts 10; negative results clamp to
+zero; family code 7 doubles the rate. The recovered `dns.danger` table is
+`[0,1,2,3,4,5,10,20,30,0]`.
+
+0x00B41F60 LDR X8, [X0 + 0xB8]       ; dns static fields
+0x00B41F64 LDR X9, [X8 + 0x220]      ; dns.danger
+0x00B41F6C LDRSW X10, [X19 + 0xD8]   ; person._level_l
+0x00B41F7C LDR X11, [X19 + 0xF8]    ; person._effect0
+0x00B41F88 CMP W12, 0x9             ; array length > index 9
+0x00B41F90 LDR X12, [X19 + 0x100]   ; person._effect1
+0x00B41FA0 CMP W13, 0x9
+0x00B41FA4 LDR X13, [X19 + 0x108]   ; person._effect2
+0x00B41FB4 CMP W14, 0x9
+0x00B41FB8 ADD X9, X9, X10, 0x2, LSL
+0x00B41FBC LDR W9, [X9 + 0x20]      ; dns.danger[person._level_l]
+0x00B41FC0 LDR W10, [X19 + 0x7C]   ; person._fu
+0x00B41FC4 LDR W8, [X8 + 0x174]    ; dns.fueffect
+0x00B41FC8 LDR S0, [X11 + 0x44]    ; person._effect0[9]
+0x00B41FCC LDR S1, [X12 + 0x44]    ; person._effect1[9]
+0x00B41FD0 LDR S2, [X13 + 0x44]    ; person._effect2[9]
+0x00B41FD8 MUL W8, W8, W10
+0x00B41FE0 FADD S3, S3, S4
+0x00B41FE4 FADD S0, S3, S0
+0x00B41FE8 FADD S0, S0, S1
+0x00B41FEC FADD S0, S0, S2
+
+The non-guest path additionally reads `dns.root0.rooteffect[9]` at
+`0x00B42058`–`0x00B4209C`; both paths store to `_lvupdrate` at
+`0x00B420B4`. `person.lvup` obtains a Unity random float before testing the
+post-progression realm/layer gates, multiplies it by 100, and compares it
+strictly below `_lvupdrate`. The mapped gates are: realm 8 skips this direct
+comparison; realms 0–1 compare at layer 8 or later; other realms compare above
+layer 1. Layer values above 9 are normalized to 9 before the comparison.
+
+0x00B43764 MOVZ X0, 0x0             ; Random.get_value
+0x00B43768 BL 0x16E6848
+0x00B4376C LDR W21, [X19 + 0xD8]   ; current post-lvup realm
+0x00B43770 CMP W21, 0x8
+0x00B43774 B.NE 0xB4379C
+0x00B43778 LDR W8, [X19 + 0xE8]    ; layer
+0x00B4378C MOVZ W21, 0x8
+0x00B43790 LDRB W8, [X19 + 0x158]  ; guest branch
+0x00B43798 B 0xB43818              ; realm 8 bypasses direct risk compare
+0x00B4379C LDR W8, [X19 + 0xE8]
+0x00B437A0 CMP W21, 0x2
+0x00B437A4 B.GE 0xB437E8
+0x00B437A8 CMP W8, 0x9
+0x00B437B0 CMP W8, 0x8
+0x00B437B4 B.LT 0xB43810           ; realms 0–1: layer < 8 skips risk
+0x00B437B8 B 0xB437F8
+0x00B437E8 CMP W8, 0x9
+0x00B437EC B.GT 0xB439F0
+0x00B437F0 CMP W8, 0x1
+0x00B437F4 B.LE 0xB43810           ; other realms: layer <= 1 skips risk
+0x00B437F8 MOVZ W8, 0x42C80000     ; float32(100)
+0x00B437FC FMOV S1, W8
+0x00B43800 FMUL S0, S0, S1
+0x00B43804 LDR S1, [X19 + 0x114]
+0x00B43808 FCMP S0, S1
+0x00B4380C B.MI 0xB43A10           ; Random.value * 100 < death rate
+0x00B439F0 MOVZ W8, 0x9
+0x00B439F4 STR W8, [X19 + 0xE8]     ; normalize layer above 9
+0x00B439F8 MOVZ W8, 0x42C80000
+0x00B439FC FMOV S1, W8
+0x00B43A00 FMUL S0, S0, S1
+0x00B43A04 LDR S1, [X19 + 0x114]
+0x00B43A08 FCMP S0, S1
+0x00B43A0C B.PL 0xB43810
+
+At `0x00B43A10`, `person.lvup` checks whether tag 12 exists. The absent-tag
+branch calls `person.set_live(false)` at `0x00B43CD0` and later calls
+`person.dead(-1)` at `0x00B43D88`; the tag-12 branch writes `_atk = 1` at
+`0x00B43A3C` and `_live = true` at `0x00B43A40`, then continues through
+relation/history logic. The prototype now models the death flag and tag-12
+survival/attack reset, but it does not implement `person.dead(-1)`'s complete
+loot/history cleanup or tag-12 friend rescue. Guest-specific follow-up is also
+not fully reproduced.
+
+0x00B43A24 MOVZ W8, 0xC              ; tag ID 12
+0x00B43A30 BL 0xD028EC               ; collection contains check
+0x00B43A34 CBZ W0, 0xB43CD0          ; absent: death path
+0x00B43A38 MOVZ W8, 0x1
+0x00B43A3C STR W8, [X19 + 0xEC]      ; _atk = 1
+0x00B43A40 STRB W8, [X19 + 0x10]    ; _live = true
+0x00B43CD0 MOV X0, X19
+0x00B43CD8 BL 0xB3F0C0               ; set_live(false)
+0x00B43D88 MOV X0, X19
+0x00B43D90 BL 0xB45484               ; dead(-1)
+
+5. person.cday consumes equipment effect 10 into person._work[2]
+
+For guest and non-guest paths, `person.cday` reads the three effect-vector
+index-10 values at byte offset `0x48`, adds 100, and stores a per-person work
+value at `_work[2]` (array data begins at `0x20`, so the store is +0x28). The
+non-guest path also adds `dns.root0.rooteffect[10]`. The localized equipment
+label for ID 10 is `探索速度增加`; the later consumers of `_work[2]` and its
+exact effect on exploration remain unverified.
+
+0x00B41828 LDRB W9, [X19 + 0x158]   ; person._guest
+0x00B4182C LDR X22, [X19 + 0x120]   ; person._work
+0x00B418BC LDR S0, [X8 + 0x48]      ; person._effect0[10]
+0x00B418C0 LDR S1, [X9 + 0x48]      ; person._effect1[10]
+0x00B418C4 LDR S2, [X11 + 0x48]     ; person._effect2[10]
+0x00B418C8 MOVZ W8, 0x42C80000      ; float32(100)
+0x00B418D0 FADD S0, S0, S3
+0x00B418D4 FADD S0, S0, S1
+0x00B418D8 FADD S0, S0, S2
+0x00B418DC B 0xB41A08
+0x00B419E0 LDR S0, [X10 + 0x48]     ; person._effect0[10]
+0x00B419E4 LDR S1, [X11 + 0x48]     ; person._effect1[10]
+0x00B419E8 LDR S2, [X12 + 0x48]     ; person._effect2[10]
+0x00B419F4 FADD S0, S0, S3         ; add float32(100)
+0x00B419F8 FADD S0, S0, S1
+0x00B419FC FADD S0, S0, S2
+0x00B41A00 LDR S1, [X8 + 0x48]     ; dns.root0.rooteffect[10]
+0x00B41A04 FADD S0, S0, S1
+0x00B41A08 STR S0, [X22 + 0x28]    ; person._work[2]
+
+6. root.rooteffect also has eleven Single entries
+
+The generated field layout declares `root.rooteffect` as `Single[]` at +0xA0.
+The native root constructor allocates it with length 0xB (11), matching
+`dns.effectlength` and the person effect arrays:
+
+0x00BE0500 LDR X0, [X8]
+0x00BE0504 MOVZ W1, 0xB
+0x00BE0508 BL 0xA549C4
+0x00BE050C MOV X1, X0
+0x00BE0510 MOV X0, X19
+0x00BE0514 STR X1, [X0 + 0xA0]!
+0x00BE0518 BL 0xA548A8
+
+The prototype root effect vector now uses the native 11-slot width. v1–v14
+prototype saves preserve the old nine values and append two zeroes during the
+v15 migration.
+
+6. work type 2 is consumed by the secret-realm speed path
+
+The localization sample names `jobt2` as `秘境探索`, `infot12` as `探索速度`,
+and `effect10` as `探索速度增加`. Native `root.respeed(num, p0n)` looks up a
+person, indexes `person._work` with `num`, converts the percentage offset for
+display, and returns text. `root.retarspeed(num, tar)` also indexes
+`person._work` with its `num` work-type argument while calculating target
+speed. The `showchoosejob` candidate callback reads `_work` at its captured
+work-type index and returns that value. Thus effect 10's `_work[2]` value is
+read by the native exploration selection/preview path; this excerpt does not
+establish the complete per-xun progression, target requirements, or reward
+application.
+
+0x00BAF92C Method: root.respeed(System.Int32 num, System.Int32 p0n)
+0x00BAF940 MOV X20, X2                  ; p0n lookup key
+0x00BAF944 MOV X19, X1                  ; num work-type index
+0x00BAF9E0 BL 0xCC027C                 ; dictionary lookup
+0x00BAF9EC LDR X8, [X8 + 0x120]        ; person._work
+0x00BAFA00 ADD X8, X8, W19, 0x2, SXTW  ; _work[num]
+0x00BAFA04 LDR S0, [X8 + 0x20]         ; selected percentage
+0x00BAFA08 FCVTZS W8, S0
+0x00BAFA0C SUB W8, W8, 0x64             ; percentage points above 100
+
+0x00BAFACC Method: root.retarspeed(System.Int32 num, System.Int32 tar)
+0x00BAFAF0 STP W2, W1, [X31 + 0x8]      ; retain target and work type
+0x00BAFC40 MOV X0, X20
+0x00BAFC44 BL 0xCC027C                 ; person lookup
+0x00BAFC50 LDR X8, [X8 + 0x120]        ; person._work
+0x00BAFC58 LDRSW X9, [X31 + 0xC]        ; num work-type index
+0x00BAFC68 ADD X8, X8, X9, 0x2, LSL
+0x00BAFC6C LDR S0, [X8 + 0x20]         ; selected work multiplier
+0x00BB0E78 BL 0xBAFACC                 ; target-speed call site in changeworktar
+
+0x00BF0BBC Method: root+<>c__DisplayClass224_0.<showchoosejob>b__0(KeyValuePair<Int32, person> o)
+0x00BF0C78 LDR X8, [X31 + 0x18]         ; candidate person value
+0x00BF0C80 LDR X8, [X8 + 0x120]        ; person._work
+0x00BF0C88 LDRSW X9, [X19 + 0x10]       ; captured work-type index
+0x00BF0C98 ADD X8, X8, X9, 0x2, LSL
+0x00BF0C9C LDR S0, [X8 + 0x20]         ; returns candidate's selected work rate
+
+Localization source: research/private/samples/resources.assets-40-af.json
+  jobt2 = 秘境探索
+  infot12 = 探索速度
+  effect10 = 探索速度增加
+
+The prototype now reproduces the mapped `_work[2]` formula, including
+float32 accumulation, per-item equipment scaling, and guest exclusion of the
+sect effect, and displays the result on the disciple detail card. Full
+exploration progression and rewards remain unimplemented.

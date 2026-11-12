@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "launch_config": {
+    "command": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/rea",
+    "args": [
+      "--mcp"
+    ],
+    "cwd": "/Users/kelvin/VibeCoding-WorkSpace/wordgame",
+    "startup_timeout_sec": 30,
+    "tool_timeout_sec": 300
+  },
+  "server": {
+    "name": "rea",
+    "version": "6.8.0"
+  },
+  "package_source": {
+    "name": "rea-agents",
+    "version": "6.8.0",
+    "repository": "git+https://github.com/morluto/rea.git",
+    "dependency_pin": "6.8.0"
+  },
+  "protocol": "2025-03-26",
+  "tool_count": 229,
+  "called_tools": [
+    "open_binary",
+    "inspect_plist",
+    "inspect_il2cpp_metadata",
+    "close_binary"
+  ],
+  "il2cpp_metadata": {
+    "version": 31,
+    "methods": 52181
+  },
+  "limitation": "This direct MCP client verifies the configured server command; it does not prove the current Codex chat loaded project configuration.",
+  "inspection": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_37c7aea9fbd9d1a98c2edc91f361d69d66da0dcc1b0d7f92a73f1c61528e0dab\",\"subject\":{\"name\":\"ProductName\",\"digest\":{\"sha256\":\"4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7\"},\"local_path\":\"/Applications/建立门派.app/Wrapper/ProductName.app/ProductName\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"native-macos\",\"name\":\"macOS native inspection utilities\",\"version\":null},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"inspect_plist\",\"parameters\":{\"path\":\"/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist\"},\"raw_result\":null,\"normalized_result\":{\"format\":\"xml\",\"value\":{\"CFBundleDevelopmentRegion\":\"en\",\"MinimumOSVersion\":\"18.0\",\"NSAppTransportSecurity\":{\"NSAllowsArbitraryLoads\":true},\"UIStatusBarStyle\":\"UIStatusBarStyleDefault\",\"CFBundleIdentifier\":\"com.hydrozoa.bac\",\"DTXcodeBuild\":\"17B55\",\"UIStatusBarHidden\":true,\"LSRequiresIPhoneOS\":true,\"CFBundleExecutable\":\"ProductName\",\"BuildMachineOSBuild\":\"24G325\",\"CFBundleIcons~ipad\":{\"CFBundlePrimaryIcon\":{\"CFBundleIconName\":\"AppIcon\",\"CFBundleIconFiles\":[\"AppIcon60x60\",\"AppIcon76x76\"]}},\"CFBundlePackageType\":\"APPL\",\"CADisableMinimumFrameDuration\":false,\"CADisableMinimumFrameDurationOnPhone\":false,\"UILaunchStoryboardName~ipad\":\"LaunchScreen-iPad\",\"UISupportedDevices\":[\"MacFamily20,1\",\"RealityFamily22,1\",\"iPad11,1\",\"iPad11,2\",\"iPad11,3\",\"iPad11,4\",\"iPad11,6\",\"iPad11,7\",\"iPad12,1\",\"iPad12,2\",\"iPad13,1\",\"iPad13,10\",\"iPad13,11\",\"iPad13,16\",\"iPad13,17\",\"iPad13,18\",\"iPad13,19\",\"iPad13,2\",\"iPad13,4\",\"iPad13,5\",\"iPad13,6\",\"iPad13,7\",\"iPad13,8\",\"iPad13,9\",\"iPad14,1\",\"iPad14,10\",\"iPad14,11\",\"iPad14,2\",\"iPad14,3-A\",\"iPad14,3-B\",\"iPad14,4-A\",\"iPad14,4-B\",\"iPad14,5-A\",\"iPad14,5-B\",\"iPad14,6-A\",\"iPad14,6-B\",\"iPad14,8\",\"iPad14,9\",\"iPad15,3\",\"iPad15,4\",\"iPad15,5\",\"iPad15,6\",\"iPad15,7\",\"iPad15,8\",\"iPad16,1\",\"iPad16,10\",\"iPad16,11\",\"iPad16,2\",\"iPad16,3-A\",\"iPad16,3-B\",\"iPad16,4-A\",\"iPad16,4-B\",\"iPad16,5-A\",\"iPad16,5-B\",\"iPad16,6-A\",\"iPad16,6-B\",\"iPad16,8\",\"iPad16,9\",\"iPad17,1-A\",\"iPad17,1-B\",\"iPad17,2-A\",\"iPad17,2-B\",\"iPad17,3-A\",\"iPad17,3-B\",\"iPad17,4-A\",\"iPad17,4-B\",\"iPad7,11\",\"iPad7,12\",\"iPad8,1\",\"iPad8,10\",\"iPad8,11\",\"iPad8,12\",\"iPad8,2\",\"iPad8,3\",\"iPad8,4\",\"iPad8,5\",\"iPad8,6\",\"iPad8,7\",\"iPad8,8\",\"iPad8,9\"],\"DTAppStoreToolsBuild\":\"17F106\",\"DTCompiler\":\"com.apple.compilers.llvm.clang.1_0\",\"CFBundleName\":\"ProductName\",\"CFBundleSupportedPlatforms\":[\"iPhoneOS\"],\"UIRequiredDeviceCapabilities\":[\"arm64\",\"metal\"],\"CFBundleLocalizations\":[\"Chinese (simplified)\",\"Chinese (traditional)\"],\"Unity_LoadingActivityIndicatorStyle\":-1,\"CFBundleDisplayName\":\"建立门派\",\"CFBundleAllowMixedLocalizations\":true,\"UIViewControllerBasedStatusBarAppearance\":true,\"UILaunchStoryboardName~ipod\":\"LaunchScreen-iPhone\",\"ITSDRMScheme\":\"v2\",\"DTPlatformBuild\":\"23B77\",\"UISupportedInterfaceOrientations\":[\"UIInterfaceOrientationLandscapeRight\",\"UIInterfaceOrientationLandscapeLeft\"],\"CFBundleInfoDictionaryVersion\":\"6.0\",\"DTSDKBuild\":\"23B77\",\"DTXcode\":\"2610\",\"UILaunchStoryboardName~iphone\":\"LaunchScreen-iPhone\",\"DTSDKName\":\"iphoneos26.1\",\"CFBundleVersion\":\"4\",\"UILaunchStoryboardName\":\"LaunchScreen-iPhone\",\"UIDeviceFamily\":[1,2],\"DTPlatformVersion\":\"26.1\",\"CFBundleShortVersionString\":\"1.368\",\"UIRequiresFullScreen\":true,\"CFBundleIcons\":{\"CFBundlePrimaryIcon\":{\"CFBundleIconName\":\"AppIcon\",\"CFBundleIconFiles\":[\"AppIcon60x60\"]}},\"DTPlatformName\":\"iphoneos\",\"UIRequiresPersistentWiFi\":false,\"UIPrerenderedIcon\":false},\"bundle\":{\"identifier\":\"com.hydrozoa.bac\",\"executable\":\"ProductName\",\"name\":\"ProductName\",\"version\":\"4\",\"short_version\":\"1.368\"},\"source_path\":\"/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist\",\"provenance\":[{\"tool\":\"file\",\"command\":[\"/usr/bin/file\",\"-b\",\"$PLIST\"],\"tool_version\":null,\"version_reason\":\"Tool exposes no uniform stable version flag; executable SHA-256 is a prelaunch file sample and does not prove atomic OS image binding.\",\"executable_sha256\":\"8014815e1028410f48966f1880f99c842a5678cf2fcaa010e8d7e9e498f651d0\",\"exit\":{\"code\":0,\"signal\":null},\"stdout_bytes\":48,\"stderr_bytes\":0},{\"tool\":\"plutil\",\"command\":[\"/usr/bin/plutil\",\"-lint\",\"--\",\"$PLIST\"],\"tool_version\":null,\"version_reason\":\"Tool exposes no uniform stable version flag; executable SHA-256 is a prelaunch file sample and does not prove atomic OS image binding.\",\"executable_sha256\":\"5ec63ed0506b7676b30fe69d00ae48c689daf1badc1e786a18166b01b615e8ac\",\"exit\":{\"code\":0,\"signal\":null},\"stdout_bytes\":70,\"stderr_bytes\":0}],\"limitations\":[]},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[],\"relationship_coverage\":null,\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist\"}],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_37c7aea9fbd9d1a98c2edc91f361d69d66da0dcc1b0d7f92a73f1c61528e0dab",
+      "subject": {
+        "name": "ProductName",
+        "digest": {
+          "sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+        },
+        "local_path": "/Applications/建立门派.app/Wrapper/ProductName.app/ProductName",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "native-macos",
+        "name": "macOS native inspection utilities",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis",
+      "operation": "inspect_plist",
+      "parameters": {
+        "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist"
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "format": "xml",
+        "value": {
+          "CFBundleDevelopmentRegion": "en",
+          "MinimumOSVersion": "18.0",
+          "NSAppTransportSecurity": {
+            "NSAllowsArbitraryLoads": true
+          },
+          "UIStatusBarStyle": "UIStatusBarStyleDefault",
+          "CFBundleIdentifier": "com.hydrozoa.bac",
+          "DTXcodeBuild": "17B55",
+          "UIStatusBarHidden": true,
+          "LSRequiresIPhoneOS": true,
+          "CFBundleExecutable": "ProductName",
+          "BuildMachineOSBuild": "24G325",
+          "CFBundleIcons~ipad": {
+            "CFBundlePrimaryIcon": {
+              "CFBundleIconName": "AppIcon",
+              "CFBundleIconFiles": [
+                "AppIcon60x60",
+                "AppIcon76x76"
+              ]
+            }
+          },
+          "CFBundlePackageType": "APPL",
+          "CADisableMinimumFrameDuration": false,
+          "CADisableMinimumFrameDurationOnPhone": false,
+          "UILaunchStoryboardName~ipad": "LaunchScreen-iPad",
+          "UISupportedDevices": [
+            "MacFamily20,1",
+            "RealityFamily22,1",
+            "iPad11,1",
+            "iPad11,2",
+            "iPad11,3",
+            "iPad11,4",
+            "iPad11,6",
+            "iPad11,7",
+            "iPad12,1",
+            "iPad12,2",
+            "iPad13,1",
+            "iPad13,10",
+            "iPad13,11",
+            "iPad13,16",
+            "iPad13,17",
+            "iPad13,18",
+            "iPad13,19",
+            "iPad13,2",
+            "iPad13,4",
+            "iPad13,5",
+            "iPad13,6",
+            "iPad13,7",
+            "iPad13,8",
+            "iPad13,9",
+            "iPad14,1",
+            "iPad14,10",
+            "iPad14,11",
+            "iPad14,2",
+            "iPad14,3-A",
+            "iPad14,3-B",
+            "iPad14,4-A",
+            "iPad14,4-B",
+            "iPad14,5-A",
+            "iPad14,5-B",
+            "iPad14,6-A",
+            "iPad14,6-B",
+            "iPad14,8",
+            "iPad14,9",
+            "iPad15,3",
+            "iPad15,4",
+            "iPad15,5",
+            "iPad15,6",
+            "iPad15,7",
+            "iPad15,8",
+            "iPad16,1",
+            "iPad16,10",
+            "iPad16,11",
+            "iPad16,2",
+            "iPad16,3-A",
+            "iPad16,3-B",
+            "iPad16,4-A",
+            "iPad16,4-B",
+            "iPad16,5-A",
+            "iPad16,5-B",
+            "iPad16,6-A",
+            "iPad16,6-B",
+            "iPad16,8",
+            "iPad16,9",
+            "iPad17,1-A",
+            "iPad17,1-B",
+            "iPad17,2-A",
+            "iPad17,2-B",
+            "iPad17,3-A",
+            "iPad17,3-B",
+            "iPad17,4-A",
+            "iPad17,4-B",
+            "iPad7,11",
+            "iPad7,12",
+            "iPad8,1",
+            "iPad8,10",
+            "iPad8,11",
+            "iPad8,12",
+            "iPad8,2",
+            "iPad8,3",
+            "iPad8,4",
+            "iPad8,5",
+            "iPad8,6",
+            "iPad8,7",
+            "iPad8,8",
+            "iPad8,9"
+          ],
+          "DTAppStoreToolsBuild": "17F106",
+          "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+          "CFBundleName": "ProductName",
+          "CFBundleSupportedPlatforms": [
+            "iPhoneOS"
+          ],
+          "UIRequiredDeviceCapabilities": [
+            "arm64",
+            "metal"
+          ],
+          "CFBundleLocalizations": [
+            "Chinese (simplified)",
+            "Chinese (traditional)"
+          ],
+          "Unity_LoadingActivityIndicatorStyle": -1,
+          "CFBundleDisplayName": "建立门派",
+          "CFBundleAllowMixedLocalizations": true,
+          "UIViewControllerBasedStatusBarAppearance": true,
+          "UILaunchStoryboardName~ipod": "LaunchScreen-iPhone",
+          "ITSDRMScheme": "v2",
+          "DTPlatformBuild": "23B77",
+          "UISupportedInterfaceOrientations": [
+            "UIInterfaceOrientationLandscapeRight",
+            "UIInterfaceOrientationLandscapeLeft"
+          ],
+          "CFBundleInfoDictionaryVersion": "6.0",
+          "DTSDKBuild": "23B77",
+          "DTXcode": "2610",
+          "UILaunchStoryboardName~iphone": "LaunchScreen-iPhone",
+          "DTSDKName": "iphoneos26.1",
+          "CFBundleVersion": "4",
+          "UILaunchStoryboardName": "LaunchScreen-iPhone",
+          "UIDeviceFamily": [
+            1,
+            2
+          ],
+          "DTPlatformVersion": "26.1",
+          "CFBundleShortVersionString": "1.368",
+          "UIRequiresFullScreen": true,
+          "CFBundleIcons": {
+            "CFBundlePrimaryIcon": {
+              "CFBundleIconName": "AppIcon",
+              "CFBundleIconFiles": [
+                "AppIcon60x60"
+              ]
+            }
+          },
+          "DTPlatformName": "iphoneos",
+          "UIRequiresPersistentWiFi": false,
+          "UIPrerenderedIcon": false
+        },
+        "bundle": {
+          "identifier": "com.hydrozoa.bac",
+          "executable": "ProductName",
+          "name": "ProductName",
+          "version": "4",
+          "short_version": "1.368"
+        },
+        "source_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist",
+        "provenance": [
+          {
+            "tool": "file",
+            "command": [
+              "/usr/bin/file",
+              "-b",
+              "$PLIST"
+            ],
+            "tool_version": null,
+            "version_reason": "Tool exposes no uniform stable version flag; executable SHA-256 is a prelaunch file sample and does not prove atomic OS image binding.",
+            "executable_sha256": "8014815e1028410f48966f1880f99c842a5678cf2fcaa010e8d7e9e498f651d0",
+            "exit": {
+              "code": 0,
+              "signal": null
+            },
+            "stdout_bytes": 48,
+            "stderr_bytes": 0
+          },
+          {
+            "tool": "plutil",
+            "command": [
+              "/usr/bin/plutil",
+              "-lint",
+              "--",
+              "$PLIST"
+            ],
+            "tool_version": null,
+            "version_reason": "Tool exposes no uniform stable version flag; executable SHA-256 is a prelaunch file sample and does not prove atomic OS image binding.",
+            "executable_sha256": "5ec63ed0506b7676b30fe69d00ae48c689daf1badc1e786a18166b01b615e8ac",
+            "exit": {
+              "code": 0,
+              "signal": null
+            },
+            "stdout_bytes": 70,
+            "stderr_bytes": 0
+          }
+        ],
+        "limitations": []
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Info.plist"
+        }
+      ],
+      "evidence_links": []
+    }
+  }
+}

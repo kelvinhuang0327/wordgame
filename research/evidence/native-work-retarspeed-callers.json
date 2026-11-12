@@ -1,0 +1,200 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "analysis": {
+    "method": "Static scan of every file-backed Mach-O section marked as containing instructions; decode AArch64 BL immediate targets.",
+    "architecture": "arm64",
+    "sections_scanned": [
+      {
+        "segment": "__TEXT",
+        "section": "__text",
+        "start": "0x4000",
+        "end_exclusive": "0xad0c04",
+        "flags": "0x80000400"
+      },
+      {
+        "segment": "__TEXT",
+        "section": "il2cpp",
+        "start": "0xad0c04",
+        "end_exclusive": "0x197d528",
+        "flags": "0x80000400"
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__stubs",
+        "start": "0x197d528",
+        "end_exclusive": "0x1980564",
+        "flags": "0x80000408"
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__objc_stubs",
+        "start": "0x1980580",
+        "end_exclusive": "0x19859a0",
+        "flags": "0x80000400"
+      }
+    ],
+    "script": "scripts/decode_native_retarspeed_xrefs.py",
+    "managed_method_mapping": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "tool": {
+        "name": "Cpp2IL",
+        "version": "2022.1.0-pre-release.21",
+        "executable_sha256": "6670ddb93f28d4e7f329251d2597d2abbc6ba23e46382f7ca7b5e437ec93606a"
+      },
+      "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "methods": {
+        "flashworknum": {
+          "signature": "System.Void flashworknum(System.Int32 num)",
+          "entry_address": "0xb9fd10",
+          "call_sites": [
+            "0xba089c"
+          ]
+        },
+        "showworktar": {
+          "signature": "System.Void showworktar(System.Int32 num, System.Int32 tar)",
+          "entry_address": "0xbad054",
+          "call_sites": [
+            "0xbadef0",
+            "0xbae014"
+          ]
+        },
+        "changeworktar": {
+          "signature": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+          "entry_address": "0xbb057c",
+          "call_sites": [
+            "0xbb0e78",
+            "0xbb27b4",
+            "0xbb3074"
+          ]
+        }
+      }
+    },
+    "limitations": [
+      "This scan observes direct BL instructions only; it does not resolve BLR, computed dispatch, or shared-data influence.",
+      "Managed names are assigned by a hash-pinned Cpp2IL ISIL listing; this is derived static evidence, not original source code.",
+      "Absence of a direct call from the listed work-update functions narrows, but does not prove away, indirect or shared-state effects on settlement.",
+      "No original app execution or controlled input/output observation was performed."
+    ]
+  },
+  "method_entries": {
+    "root.retarspeed": {
+      "address": "0xbafacc",
+      "rea_evidence_id": "ev_2b28319787809316de235636f2b4e8315743d023a2db7f4a5ef96d60b3412d65"
+    },
+    "work_update_path": [
+      "root.cw3speed",
+      "root.cw4speed",
+      "root.cw5speed",
+      "root.cw6speed",
+      "root.cwtime"
+    ]
+  },
+  "direct_call_sites": [
+    {
+      "address": "0xba089c",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "flashworknum"
+    },
+    {
+      "address": "0xbadef0",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "showworktar"
+    },
+    {
+      "address": "0xbae014",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "showworktar"
+    },
+    {
+      "address": "0xbb0e78",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "changeworktar"
+    },
+    {
+      "address": "0xbb27b4",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "changeworktar"
+    },
+    {
+      "address": "0xbb3074",
+      "instruction": "BL root.retarspeed",
+      "managed_method": "changeworktar"
+    }
+  ],
+  "managed_callers": {
+    "flashworknum": {
+      "signature": "System.Void flashworknum(System.Int32 num)",
+      "entry_address": "0xb9fd10",
+      "direct_call_sites": [
+        "0xba089c"
+      ]
+    },
+    "showworktar": {
+      "signature": "System.Void showworktar(System.Int32 num, System.Int32 tar)",
+      "entry_address": "0xbad054",
+      "direct_call_sites": [
+        "0xbadef0",
+        "0xbae014"
+      ]
+    },
+    "changeworktar": {
+      "signature": "System.Void changeworktar(System.Int32 num, System.Int32 tar)",
+      "entry_address": "0xbb057c",
+      "direct_call_sites": [
+        "0xbb0e78",
+        "0xbb27b4",
+        "0xbb3074"
+      ]
+    }
+  },
+  "work_update_body_checks": [
+    {
+      "method": "root.cw3speed",
+      "body_range": {
+        "start": "0xbd31d4",
+        "end_inclusive": "0xbd3553"
+      },
+      "rea_function_evidence_id": "ev_1776bb01dc051025be0afce03e77ae72771aad35d26548952c15b3f1d4ef536a",
+      "direct_retarspeed_call_sites": []
+    },
+    {
+      "method": "root.cw4speed",
+      "body_range": {
+        "start": "0xbd3554",
+        "end_inclusive": "0xbd38d3"
+      },
+      "rea_function_evidence_id": "ev_1940db17e9aaf641dea9ff05405024162ffe8921b02b54690a45fa7f0d49c07e",
+      "direct_retarspeed_call_sites": []
+    },
+    {
+      "method": "root.cw5speed",
+      "body_range": {
+        "start": "0xbd38d4",
+        "end_inclusive": "0xbd3dfb"
+      },
+      "rea_function_evidence_id": "ev_f184b0b920fb02fb4ce095210d5be81c8d5779673d50d9162098501840523aa0",
+      "direct_retarspeed_call_sites": []
+    },
+    {
+      "method": "root.cwtime",
+      "body_range": {
+        "start": "0xbdae18",
+        "end_inclusive": "0xbdc9af"
+      },
+      "rea_function_evidence_id": "ev_7236749af0f96704678f83de9817bb0b2f48ec7110fda8b35df2e694aab8c21d",
+      "direct_retarspeed_call_sites": []
+    }
+  ],
+  "conclusion": {
+    "direct_callers_found": 6,
+    "direct_calls_from_confirmed_work_update_bodies": 0,
+    "settlement_linkage": "no direct call edge in the covered work-update bodies; indirect/shared-state influence remains unresolved"
+  }
+}

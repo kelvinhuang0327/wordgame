@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": {
+    "evidence_mode": "static only",
+    "app_launched": false,
+    "user_saves_read": false,
+    "writes_performed_by_analyzer": [
+      "research/evidence/native-unity-rng-initialization-analysis.json"
+    ]
+  },
+  "confirmed": {
+    "macho_initialization_entry": {
+      "binary": "UnityFramework",
+      "section": "__TEXT,__init_offsets",
+      "section_va": "0x019859A0",
+      "section_file_offset": 26761632,
+      "section_size": 2292,
+      "entry_index": 92,
+      "entry_va": "0x01985B10",
+      "entry_function_va": "0x0017AE34",
+      "semantic_limit": "static table membership is observed; dyld execution time and ordering relative to other modules are not observed"
+    },
+    "native_call_graph": [
+      {
+        "from": "__init_offsets[92]",
+        "to": "0x0017AE34",
+        "evidence": "REA Mach-O section inventory plus raw 32-bit offset table word"
+      },
+      {
+        "from": "0x0017AE34",
+        "to": "0x002040EC",
+        "edge": "BL",
+        "arguments_observed": {
+          "x1": "0x0017AC24 constructor",
+          "x2": "0x0017ACB0 destructor",
+          "x3": "0",
+          "x4": "0"
+        },
+        "semantic_limit": "helper's exact constructor scheduling semantics are opaque in current static evidence"
+      },
+      {
+        "from": "initializer helper 0x2040EC",
+        "to": "constructor 0x0017AC24",
+        "edge": "constructor pointer passed in x1",
+        "direct_invocation": "UNCONFIRMED; helper body was not recovered"
+      },
+      {
+        "from": "constructor 0x0017AC24",
+        "to": "state helper 0x0017ACF8",
+        "edge": "BL at 0x0017AC64"
+      },
+      {
+        "from": "state helper 0x0017ACF8",
+        "to": "entropy helper 0x0021338C",
+        "edge": "BL at 0x0017AD24 after MOV W1,#16"
+      },
+      {
+        "from": "entropy helper 0x0021338C",
+        "to": "/dev/urandom then /dev/random",
+        "edge": "open wrapper 0x00197FBA4",
+        "branch_condition": "try /dev/random only when /dev/urandom open returns a negative value"
+      },
+      {
+        "from": "entropy helper 0x0021338C",
+        "to": "read wrapper 0x00197FDFC",
+        "branch_condition": "after an open succeeds; success flag is true only if read return equals 16"
+      },
+      {
+        "from": "UnityEngine.Random.get_value wrapper 0x016E6848",
+        "to": "resolver 0x00A548C4",
+        "edge": "BL at 0x016E6874; cache at 0x016E6878; indirect BR at 0x016E6884"
+      },
+      {
+        "from": "native internal-call registration",
+        "to": "get_value core 0x0006A35C and float Range core 0x0006A2C0",
+        "evidence": "hash-pinned boundary evidence; wrappers route by resolver names"
+      }
+    ],
+    "os_entropy_requested": {
+      "status": "CONFIRMED_IN_CONSTRUCTOR_CODE; CONSTRUCTOR_INVOCATION_BY_INITIALIZER_HELPER_UNCONFIRMED",
+      "requested_bytes": 16,
+      "devices": [
+        {
+          "path": "/dev/urandom",
+          "open_flags": 0,
+          "open_call": {
+            "va": "0x002133B0",
+            "word": "0x945DB1FD",
+            "role": "open wrapper call",
+            "decoded": "BL 0x0197FBA4"
+          }
+        },
+        {
+          "path": "/dev/random",
+          "open_flags": 4,
+          "open_call": {
+            "va": "0x002133C8",
+            "word": "0x945DB1F7",
+            "role": "open wrapper call",
+            "decoded": "BL 0x0197FBA4"
+          }
+        }
+      ],
+      "read_wrapper_va": "0x0197FDFC",
+      "close_wrapper_va": "0x0197F334",
+      "qualification": "the request and branch code are present in the constructor's helper path; static evidence does not resolve whether 0x2040EC invokes the passed constructor"
+    },
+    "seed_created": {
+      "status": "CONFIRMED_ONLY_IF_CONSTRUCTOR_PATH_RUNS_AND_READ_RETURNS_EXACTLY_16",
+      "condition": "read return value == 16",
+      "mechanism": "the four-word bootstrap buffer is overwritten by the OS bytes; helper returns a success flag",
+      "fallback": "the failure path and its time/clock/counter/PID inputs are pinned; exact seed mixing remains unresolved"
+    },
+    "fallback_seed_generation": {
+      "status": "PASS_HASH_PINNED_ENTROPY_FAILURE_FALLBACK_PARTIALLY_MAPPED",
+      "entry_condition": "The 16-byte OS entropy helper returns false; the branch at 0x17AD28 then falls through into the fallback block.",
+      "entropy_failure_conditions": [
+        "/dev/urandom and the fallback /dev/random open both fail.",
+        "An opened device returns a byte count other than the requested 16 bytes."
+      ],
+      "observed_inputs": [
+        "gettimeofday-derived time via helper 0x00208174",
+        "clock_gettime_nsec_np via helper 0x00812510 (clock selectors 8 and 4)",
+        "OSAtomicAdd32Barrier counter",
+        "getpid result",
+        "opaque helper output from 0x0069A270"
+      ],
+      "observed_transform": "The fallback calls helper 0x0059E540 on seed material, calls helper 0x00213628 twice (each loads two 64-bit words and XORs them), then calls 0x0059E540 with W1=0x30; the caller copies 16 output bytes into the state buffer at 0x0017AE00.",
+      "semantic_limit": "The exact 0x0059E540 transform and resulting four state words are not identified; this evidence does not claim an exact fallback-state implementation.",
+      "calls": [
+        {
+          "va": "0x0017AD2C",
+          "target_va": "0x00208174",
+          "role": "gettimeofday-derived time helper"
+        },
+        {
+          "va": "0x0017AD34",
+          "target_va": "0x00812510",
+          "role": "clock reading helper"
+        },
+        {
+          "va": "0x0017AD6C",
+          "target_va": "0x0059E540",
+          "role": "opaque seed-material helper"
+        },
+        {
+          "va": "0x0017AD7C",
+          "target_va": "0x00213628",
+          "role": "two-word XOR helper"
+        },
+        {
+          "va": "0x0017AD90",
+          "target_va": "0x0197E98C",
+          "role": "OSAtomicAdd32Barrier"
+        },
+        {
+          "va": "0x0017AD9C",
+          "target_va": "0x0197F6AC",
+          "role": "getpid"
+        },
+        {
+          "va": "0x0017ADA8",
+          "target_va": "0x0069A270",
+          "role": "opaque environment/string helper"
+        },
+        {
+          "va": "0x0017ADC8",
+          "target_va": "0x0059E540",
+          "role": "opaque seed-material helper"
+        },
+        {
+          "va": "0x0017ADDC",
+          "target_va": "0x00213628",
+          "role": "two-word XOR helper"
+        },
+        {
+          "va": "0x0017ADF8",
+          "target_va": "0x0059E540",
+          "role": "final opaque seed-material helper"
+        }
+      ]
+    },
+    "unity_random_state_write": {
+      "status": "CONFIRMED_IN_CONSTRUCTOR_SUCCESS_PATH; STARTUP_EXECUTION_UNCONFIRMED",
+      "mechanism": "state helper initializes a four-word buffer, constructor copies it to state object, then stores the object pointer at global slot 0x0204DB88",
+      "write_anchors": [
+        "0x0017AC6C",
+        "0x0017AC74"
+      ],
+      "state_setter_api": "no managed InitState/state accessor/setter reference in bounded managed corpus"
+    },
+    "first_random_consumption": {
+      "status": "UNCONFIRMED",
+      "candidate": {
+        "method": "Assembly-CSharp::root.startgame2()",
+        "managed_isil_file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "first_direct_call_in_method": {
+          "instruction_index": 150,
+          "api": "Range",
+          "file_line": 239715
+        },
+        "static_caller_method_file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass322_0.txt",
+        "static_caller_edge": "Call root.startgame2",
+        "runtime_first_draw": "UNCONFIRMED; call graph/lifecycle order across Unity callbacks and other direct callsites is not statically ordered here",
+        "root_Start_direct_random_call_count": 0
+      },
+      "limit": "static caller/order evidence does not order Unity lifecycle callbacks, scene callbacks, coroutines, or user-triggered events; no claim about the process's first RNG draw"
+    },
+    "raw_instruction_anchors": [
+      {
+        "va": "0x01985B10",
+        "word": "0x0017AE34",
+        "role": "__TEXT,__init_offsets table entry",
+        "decoded": "32-bit offset 0x0017AE34 -> function 0x0017AE34"
+      },
+      {
+        "va": "0x0017AEA4",
+        "word": "0x90000001",
+        "role": "initializer constructor target ADRP",
+        "decoded": "ADRP/ADD target 0x0017AC24"
+      },
+      {
+        "va": "0x0017AEA8",
+        "word": "0x91309021",
+        "role": "initializer constructor target ADD"
+      },
+      {
+        "va": "0x0017AEAC",
+        "word": "0x90000002",
+        "role": "initializer destructor target ADRP",
+        "decoded": "ADRP/ADD target 0x0017ACB0"
+      },
+      {
+        "va": "0x0017AEB0",
+        "word": "0x9132C042",
+        "role": "initializer destructor target ADD"
+      },
+      {
+        "va": "0x0017AEC0",
+        "word": "0x9402248B",
+        "role": "initializer helper call",
+        "decoded": "BL 0x002040EC; target is in __TEXT,__text per REA symbol inventory"
+      },
+      {
+        "va": "0x0017AC64",
+        "word": "0x94000025",
+        "role": "constructor to state/entropy helper",
+        "decoded": "BL 0x0017ACF8"
+      },
+      {
+        "va": "0x0017AC58",
+        "word": "0x3DC3C900",
+        "role": "load four-word bootstrap template"
+      },
+      {
+        "va": "0x0017AC5C",
+        "word": "0x3D8003E0",
+        "role": "place template in caller buffer"
+      },
+      {
+        "va": "0x0017AC6C",
+        "word": "0xA9002668",
+        "role": "copy four state words to allocated state object"
+      },
+      {
+        "va": "0x0017AC74",
+        "word": "0xF905C513",
+        "role": "publish state object through global pointer slot 0x0204DB88"
+      },
+      {
+        "va": "0x0017AD20",
+        "word": "0x52800201",
+        "role": "request length",
+        "decoded": "MOV W1, #16"
+      },
+      {
+        "va": "0x0017AD24",
+        "word": "0x9402619A",
+        "role": "request OS bytes",
+        "decoded": "BL 0x0021338C"
+      },
+      {
+        "va": "0x0017AD28",
+        "word": "0x370006E0",
+        "role": "initializer entropy-success branch",
+        "decoded": "TBNZ W0, #0 -> 0x0017AE04; nonzero helper success takes success path"
+      },
+      {
+        "va": "0x002133B8",
+        "word": "0x36F800E0",
+        "role": "first-open result branch",
+        "decoded": "TBZ X0, #31 -> 0x002133D4; nonnegative /dev/urandom open skips fallback; negative result falls through to /dev/random"
+      },
+      {
+        "va": "0x002133D0",
+        "word": "0x37F801C0",
+        "role": "fallback-open error branch",
+        "decoded": "TBNZ X0, #63 -> 0x00213408; negative open result takes failure path"
+      },
+      {
+        "va": "0x002133E0",
+        "word": "0x945DB287",
+        "role": "read call",
+        "decoded": "BL 0x0197FDFC"
+      },
+      {
+        "va": "0x002133E4",
+        "word": "0xEB13001F",
+        "role": "read length compare",
+        "decoded": "CMP X0, X19"
+      },
+      {
+        "va": "0x002133E8",
+        "word": "0x1A9F17F3",
+        "role": "exact-read success flag",
+        "decoded": "CSET W19, EQ"
+      },
+      {
+        "va": "0x002133F0",
+        "word": "0x945DAFD1",
+        "role": "close call",
+        "decoded": "BL 0x0197F334"
+      },
+      {
+        "va": "0x016E6874",
+        "word": "0x97CDB814",
+        "role": "Random.get_value internal-call resolver",
+        "decoded": "BL 0x00A548C4"
+      },
+      {
+        "va": "0x016E6878",
+        "word": "0xF9017660",
+        "role": "cache resolved internal-call function pointer"
+      },
+      {
+        "va": "0x016E6884",
+        "word": "0xD61F0000",
+        "role": "indirect dispatch",
+        "decoded": "BR X0"
+      },
+      {
+        "va": "0x0017AD28",
+        "word": "0x370006E0",
+        "role": "entropy-success skips fallback",
+        "decoded": "TBNZ W0, #0 -> 0x0017AE04; zero falls through to fallback"
+      },
+      {
+        "va": "0x0017AD2C",
+        "word": "0x94023512",
+        "role": "gettimeofday-derived time helper",
+        "decoded": "BL 0x00208174"
+      },
+      {
+        "va": "0x0017AD34",
+        "word": "0x941A5DF7",
+        "role": "clock reading helper",
+        "decoded": "BL 0x00812510"
+      },
+      {
+        "va": "0x0017AD6C",
+        "word": "0x94108DF5",
+        "role": "opaque seed-material helper",
+        "decoded": "BL 0x0059E540"
+      },
+      {
+        "va": "0x0017AD7C",
+        "word": "0x9402622B",
+        "role": "two-word XOR helper",
+        "decoded": "BL 0x00213628"
+      },
+      {
+        "va": "0x0017AD90",
+        "word": "0x94600EFF",
+        "role": "OSAtomicAdd32Barrier",
+        "decoded": "BL 0x0197E98C"
+      },
+      {
+        "va": "0x0017AD9C",
+        "word": "0x94601244",
+        "role": "getpid",
+        "decoded": "BL 0x0197F6AC"
+      },
+      {
+        "va": "0x0017ADA8",
+        "word": "0x94147D32",
+        "role": "opaque environment/string helper",
+        "decoded": "BL 0x0069A270"
+      },
+      {
+        "va": "0x0017ADC8",
+        "word": "0x94108DDE",
+        "role": "opaque seed-material helper",
+        "decoded": "BL 0x0059E540"
+      },
+      {
+        "va": "0x0017ADDC",
+        "word": "0x94026213",
+        "role": "two-word XOR helper",
+        "decoded": "BL 0x00213628"
+      },
+      {
+        "va": "0x0017ADF8",
+        "word": "0x94108DD2",
+        "role": "final opaque seed-material helper",
+        "decoded": "BL 0x0059E540"
+      },
+      {
+        "va": "0x00208188",
+        "word": "0x945DDD61",
+        "role": "fallback wall-clock source",
+        "decoded": "BL 0x0197F70C"
+      },
+      {
+        "va": "0x00812514",
+        "word": "0x1445B385",
+        "role": "fallback clock source, tail branch",
+        "decoded": "B 0x0197F328"
+      },
+      {
+        "va": "0x00812528",
+        "word": "0x9445B380",
+        "role": "fallback clock source, initialized branch",
+        "decoded": "BL 0x0197F328"
+      },
+      {
+        "va": "0x00213628",
+        "word": "0xA9402408",
+        "role": "XOR helper input pair load"
+      },
+      {
+        "va": "0x0021362C",
+        "word": "0xCA080120",
+        "role": "XOR helper combines two 64-bit words"
+      },
+      {
+        "va": "0x0017ADF4",
+        "word": "0x52800601",
+        "role": "final helper receives 0x30 in W1"
+      },
+      {
+        "va": "0x0017AE00",
+        "word": "0xA9002668",
+        "role": "final helper output copied as 16-byte state"
+      }
+    ],
+    "native_internal_call_resolver": {
+      "address": "0x00A548C4",
+      "managed_get_value_name": "UnityEngine.Random::get_value()",
+      "cache_slot": "[X19 + 0x2E8]",
+      "dispatch": "BR X0",
+      "core_entry_va": "0x0006A35C"
+    }
+  },
+  "unconfirmed": [
+    "whether helper 0x2040EC invokes the constructor pointer passed from initializer function 0x17AE34, and the initializer table entry's execution/order in a particular app process",
+    "the actual OS entropy bytes and concrete process-start Random state",
+    "the exact fallback transform and resulting four state words when either open fails or read is not exactly 16 bytes",
+    "the first runtime Random call across Unity lifecycle and user interaction paths",
+    "full gameplay sequence equivalence to the JavaScript prototype"
+  ],
+  "negative_search": {
+    "managed_rng_state_api": {
+      "pattern": "(?:UnityEngine\\s*\\.\\s*)?Random\\s*(?:\\.|::)\\s*(?:InitState|state|GetState|SetState|get_state|set_state)\\b",
+      "result": "no matches",
+      "files": [
+        {
+          "root": ".research-cache/cpp2il-isil/IsilDump",
+          "glob": "**/*.txt",
+          "file_count": 6500,
+          "sha256": "efb834fe861219e3410253ae849ac5b98c241e7fffb912bdd616939f79807bc7"
+        },
+        {
+          "root": ".research-cache/cpp2il-output/DiffableCs",
+          "glob": "**/*.cs",
+          "file_count": 5637,
+          "sha256": "0c0bfba52a4fd08335ddc59b47e9d845ebc24101d1d2959a45395d28d34baa58"
+        }
+      ]
+    },
+    "metadata_random_method_range": {
+      "source": "hash-pinned global-metadata.dat, metadata version 31",
+      "observed_methods": [
+        "UnityEngine.Random.Range(System.Single,System.Single)",
+        "UnityEngine.Random.Range(System.Int32,System.Int32)",
+        "UnityEngine.Random.RandomRangeInt(System.Int32,System.Int32)",
+        "UnityEngine.Random.get_value()"
+      ],
+      "range": "only methods declared on this metadata type; no state API method found",
+      "metadata_evidence_id": "ev_2e4b68126b29cf187804bc128ad19dcc7e5c10c13f891dba02200921a50bb811"
+    },
+    "native_module_boundary": {
+      "modules": [
+        {
+          "path": "Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+          "format": "Mach-O arm64 dylib",
+          "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+        },
+        {
+          "path": "Wrapper/ProductName.app/ProductName",
+          "format": "Mach-O arm64 executable",
+          "sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+        }
+      ],
+      "regular_file_count": 49,
+      "inventory": "reproducible regular-file scan under /Applications/建立门派.app, classifying Mach-O magic; exactly these two arm64 Mach-O files were observed (corroborated by `file`)",
+      "coverage_limit": "negative native search anchors only UnityFramework's static code/data mapped above; no claim of absence across OS frameworks or all Unity versions"
+    }
+  },
+  "tooling": {
+    "rea_evidence": [
+      {
+        "evidence_id": "ev_b1783c760bfe29bb057847a766fb43e58161e7158b0e60087c0a63d012396144",
+        "artifact": "UnityFramework Mach-O arm64",
+        "result": "REA native-macos inspect_macho; section and segment inventory"
+      },
+      {
+        "evidence_id": "ev_0ce789298f1d7a21ef3b742641a1d0560e9e78e937e8a08b6b0da56c03bd7d56",
+        "artifact": "UnityFramework",
+        "result": "REA GNU objdump symbol-scoped request rejected by installed Apple objdump (`--disassemble=0x17ac24` unsupported); nonzero exit, not used as evidence of absence"
+      },
+      {
+        "evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd",
+        "artifact": "UnityFramework + global-metadata.dat",
+        "result": "REA IL2CPP linker observed unsupported Mach-O chained pointer encoding; partial observation only"
+      }
+    ],
+    "deep_provider_availability": {
+      "ghidra": "unavailable: JDK ownership probe timed out",
+      "hopper": "unavailable: launcher missing",
+      "ida": "unavailable: not configured",
+      "kuna": "unavailable: not configured"
+    },
+    "raw_word_source": "hash-pinned UnityFramework bytes; VA=file offset for __TEXT because REA reports vmaddr=0/fileoff=0"
+  },
+  "source_tool_output_sha256": {
+    "sources": {
+      "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "/Applications/建立门派.app/Wrapper/ProductName.app/ProductName": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+      "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "research/evidence/native-unity-rng-boundary-analysis.json": "12dff49c992a53357e35d157229e23fdf0e6450c0c7f38dfa1b509e9c8474743",
+      "research/evidence/rea-unity-macho.json": "8105e07496f2bb63c56d1ed5f6a0cfe5adec63b22f9d50a258b7c6cbc133458f",
+      "src/native-unity-rng.mjs": "3913b8a01a489225f498e609cac0c5c2175d465510e437fea0c7363ea1dcbb10",
+      "scripts/analyze_native_unity_rng_boundary.py": "3b0cc7f670207a721d19bab57976f3e4ffec9703409bc771118462bd1632f6af",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass322_0.txt": "1fab4ff7a10bd7928604770b70e4674c602cac616fee7403347dd7e2814e52b8"
+    },
+    "tools": {
+      "/Library/Developer/CommandLineTools/usr/bin/python3": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "/usr/bin/file": "8014815e1028410f48966f1880f99c842a5678cf2fcaa010e8d7e9e498f651d0",
+      "/Library/Developer/CommandLineTools/usr/bin/llvm-otool": "bb522e392b7834c29ff579ba8c9259293229163e0fd28b7c64d323d7a858f9d4",
+      "/Library/Developer/CommandLineTools/usr/bin/llvm-nm": "06cf29c8e3d60ab11959e6d75618d43e2c43f618b79fc56abd3749c0a43ad587",
+      "/Library/Developer/CommandLineTools/usr/bin/llvm-objdump": "dfc9b8179ea5e3af99064ac2b062d5237d09b5b92482f724b5ba98ca0dec9f55"
+    },
+    "output_sha256_scope": "SHA-256 over canonical UTF-8 JSON serialization with this output_sha256 field omitted; sorted keys, compact separators, no trailing newline",
+    "analyzer_sha256": "713cb05241ef2ed993c76955140c4325f64b569cc007dadc67202e00e9b625e0",
+    "managed_corpus_sha256": {
+      ".research-cache/cpp2il-isil/IsilDump": "efb834fe861219e3410253ae849ac5b98c241e7fffb912bdd616939f79807bc7",
+      ".research-cache/cpp2il-output/DiffableCs": "0c0bfba52a4fd08335ddc59b47e9d845ebc24101d1d2959a45395d28d34baa58"
+    },
+    "output_sha256": "19eff925ba59c92f6eb167280036975d683b59033ec12fc71b5631672ca1a90f"
+  }
+}

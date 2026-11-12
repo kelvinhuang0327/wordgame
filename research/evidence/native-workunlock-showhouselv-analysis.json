@@ -1,0 +1,40 @@
+{
+  "status": "PASS_HASH_PINNED_SHOWHOUSELV_DIRECT_CALL_BOUNDARY",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_showhouselv_bytes": "5fb0a206c36876f22072a4dc0c5fe70017666e0c8e56a840bae636d7c9edacd1",
+    "rea_result": "3ab2205b6f8bc1d05a74e5dd2a81cc24ff76f8d49e1b455929ba0b0b2f2fbcd3"
+  },
+  "method": {
+    "signature": "System.Void showhouselv(System.Int32 num)",
+    "entry_va": "0x00BA24A8",
+    "end_exclusive_va": "0x00BA2D98",
+    "file_offset": "0xBA24A8",
+    "native_instruction_count": 571,
+    "direct_call_count": 95,
+    "direct_call_target_counts": {
+      "mydicint.get_Item": 10,
+      "mydicint.set_Item": 0,
+      "mydicfloat.set_Item": 0,
+      "mydicbool.set_Item": 0
+    },
+    "rea_evidence_id": "ev_cc8ed114b2dd71243753332d237ee2012b49d36db8e8b57d75732009cecb49e2"
+  },
+  "conclusion": {
+    "direct_int_map_reads": "The method calls mydicint.get_Item 10 times while refreshing the selected work page.",
+    "direct_root_map_setters": "No direct mydicint, mydicfloat, or mydicbool set_Item call appears in the complete Cpp2IL method body.",
+    "post_unlock_gameplay_effect": "not established by this refresh method; downstream consumers or indirect effects require separate analysis"
+  },
+  "limitations": [
+    "This is static ARM64/Cpp2IL and focused REA/Ghidra evidence, not a runtime observation.",
+    "Absence of direct dictionary setter calls does not exclude indirect calls, Unity callbacks, or other methods consuming workNbuild/workNlv.",
+    "The focused Ghidra pseudocode reports bad instruction data at its tail; complete method extent and direct calls are taken from the hash-pinned Cpp2IL listing.",
+    "This result does not establish disk persistence timing, facility identity, production effects, or original-app UI parity."
+  ]
+}

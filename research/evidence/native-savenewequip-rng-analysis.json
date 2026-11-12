@@ -1,0 +1,3794 @@
+{
+  "task_id": "WORDGAME_SAVENEWEQUIP_RNG_CLOSURE_R1",
+  "status": "PASS_STATIC_BOUNDED_ANALYSIS",
+  "scope": "Only savenewequip, JsonUtility.ToJson/ToJsonInternal wrappers and the 0xB29F14 collection-save helper plus directly reached bounded helpers. No get_name/initname, cttypes, initial RNG state, app launch, or save read.",
+  "sources": {
+    "unityframework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "expected_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "identity_check": "PASS"
+    },
+    "prior_indirect_analysis": {
+      "path": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-createquip-indirect-rng-analysis.json",
+      "sha256": "b41045f438148429c0e8d1022019ad6240103661e8af77b38a8eb3ceb567b515",
+      "expected_sha256": "b41045f438148429c0e8d1022019ad6240103661e8af77b38a8eb3ceb567b515",
+      "identity_check": "PASS"
+    },
+    "method_identity_source": ".research-cache/cpp2il-isil/IsilDump/UnityEngine.JSONSerializeModule/UnityEngine/JsonUtility.txt (same-build Cpp2IL ISIL); used only for managed method identities and overload association, not as raw instruction evidence",
+    "tool": {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/llvm-objdump",
+      "version": "Apple LLVM version 21.0.0",
+      "decoder": "LLVM ARM64 disassembler"
+    }
+  },
+  "functions": {
+    "root.savenewequip": {
+      "entry_address": "0x00B7765C",
+      "end_exclusive": "0x00B77728",
+      "range_basis": "direct caller method",
+      "decoded_instruction_count": 51,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 12023388,
+          "raw_word": "0xa9bd57f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #-0x30]!"
+        },
+        {
+          "address": 12023392,
+          "raw_word": "0xa9014ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 12023396,
+          "raw_word": "0xa9027bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 12023400,
+          "raw_word": "0x910083fd",
+          "llvm_decoded": "add\tx29, sp, #0x20"
+        },
+        {
+          "address": 12023404,
+          "raw_word": "0xaa0103f3",
+          "llvm_decoded": "mov\tx19, x1"
+        },
+        {
+          "address": 12023408,
+          "raw_word": "0x9000a654",
+          "llvm_decoded": "adrp\tx20, 0x203f000 <_write+0x203f000>"
+        },
+        {
+          "address": 12023412,
+          "raw_word": "0x3970ca88",
+          "llvm_decoded": "ldrb\tw8, [x20, #0xc32]"
+        },
+        {
+          "address": 12023416,
+          "raw_word": "0x37000128",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0xb7769c <il2cpp+0xa6a98>"
+        },
+        {
+          "address": 12023420,
+          "raw_word": "0x90009660",
+          "llvm_decoded": "adrp\tx0, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>"
+        },
+        {
+          "address": 12023424,
+          "raw_word": "0x91320000",
+          "llvm_decoded": "add\tx0, x0, #0xc80"
+        },
+        {
+          "address": 12023428,
+          "raw_word": "0x97fb74a2",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 12023432,
+          "raw_word": "0xf0009600",
+          "llvm_decoded": "adrp\tx0, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>"
+        },
+        {
+          "address": 12023436,
+          "raw_word": "0x9132c000",
+          "llvm_decoded": "add\tx0, x0, #0xcb0"
+        },
+        {
+          "address": 12023440,
+          "raw_word": "0x97fb749f",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 12023444,
+          "raw_word": "0x52800028",
+          "llvm_decoded": "mov\tw8, #0x1                ; =1"
+        },
+        {
+          "address": 12023448,
+          "raw_word": "0x3930ca88",
+          "llvm_decoded": "strb\tw8, [x20, #0xc32]"
+        },
+        {
+          "address": 12023452,
+          "raw_word": "0xb4000433",
+          "llvm_decoded": "cbz\tx19, 0xb77720 <il2cpp+0xa6b1c>"
+        },
+        {
+          "address": 12023456,
+          "raw_word": "0xf0009615",
+          "llvm_decoded": "adrp\tx21, 0x1e3a000 <_UnityPLCrashReportHostArchitecture+0x3f11c>"
+        },
+        {
+          "address": 12023460,
+          "raw_word": "0x9132c2b5",
+          "llvm_decoded": "add\tx21, x21, #0xcb0"
+        },
+        {
+          "address": 12023464,
+          "raw_word": "0x3900a27f",
+          "llvm_decoded": "strb\twzr, [x19, #0x28]"
+        },
+        {
+          "address": 12023468,
+          "raw_word": "0xaa1303e0",
+          "llvm_decoded": "mov\tx0, x19"
+        },
+        {
+          "address": 12023472,
+          "raw_word": "0xd2800001",
+          "llvm_decoded": "mov\tx1, #0x0                ; =0"
+        },
+        {
+          "address": 12023476,
+          "raw_word": "0x942f1d73",
+          "llvm_decoded": "bl\t0x173ec80 <il2cpp+0xc6e07c>"
+        },
+        {
+          "address": 12023480,
+          "raw_word": "0xaa0003f4",
+          "llvm_decoded": "mov\tx20, x0"
+        },
+        {
+          "address": 12023484,
+          "raw_word": "0xf94002a0",
+          "llvm_decoded": "ldr\tx0, [x21]"
+        },
+        {
+          "address": 12023488,
+          "raw_word": "0xb940e008",
+          "llvm_decoded": "ldr\tw8, [x0, #0xe0]"
+        },
+        {
+          "address": 12023492,
+          "raw_word": "0x35000068",
+          "llvm_decoded": "cbnz\tw8, 0xb776d0 <il2cpp+0xa6acc>"
+        },
+        {
+          "address": 12023496,
+          "raw_word": "0x97fb74e6",
+          "llvm_decoded": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>"
+        },
+        {
+          "address": 12023500,
+          "raw_word": "0xf94002a0",
+          "llvm_decoded": "ldr\tx0, [x21]"
+        },
+        {
+          "address": 12023504,
+          "raw_word": "0xf9405c08",
+          "llvm_decoded": "ldr\tx8, [x0, #0xb8]"
+        },
+        {
+          "address": 12023508,
+          "raw_word": "0xf9404d08",
+          "llvm_decoded": "ldr\tx8, [x8, #0x98]"
+        },
+        {
+          "address": 12023512,
+          "raw_word": "0xb4000248",
+          "llvm_decoded": "cbz\tx8, 0xb77720 <il2cpp+0xa6b1c>"
+        },
+        {
+          "address": 12023516,
+          "raw_word": "0xb9802e69",
+          "llvm_decoded": "ldrsw\tx9, [x19, #0x2c]"
+        },
+        {
+          "address": 12023520,
+          "raw_word": "0xb940190a",
+          "llvm_decoded": "ldr\tw10, [x8, #0x18]"
+        },
+        {
+          "address": 12023524,
+          "raw_word": "0x6b0a013f",
+          "llvm_decoded": "cmp\tw9, w10"
+        },
+        {
+          "address": 12023528,
+          "raw_word": "0x540001e2",
+          "llvm_decoded": "b.hs\t0xb77724 <il2cpp+0xa6b20>"
+        },
+        {
+          "address": 12023532,
+          "raw_word": "0x8b090d08",
+          "llvm_decoded": "add\tx8, x8, x9, lsl #3"
+        },
+        {
+          "address": 12023536,
+          "raw_word": "0xf9401108",
+          "llvm_decoded": "ldr\tx8, [x8, #0x20]"
+        },
+        {
+          "address": 12023540,
+          "raw_word": "0xb4000168",
+          "llvm_decoded": "cbz\tx8, 0xb77720 <il2cpp+0xa6b1c>"
+        },
+        {
+          "address": 12023544,
+          "raw_word": "0xf9400900",
+          "llvm_decoded": "ldr\tx0, [x8, #0x10]"
+        },
+        {
+          "address": 12023548,
+          "raw_word": "0xb4000120",
+          "llvm_decoded": "cbz\tx0, 0xb77720 <il2cpp+0xa6b1c>"
+        },
+        {
+          "address": 12023552,
+          "raw_word": "0x90009668",
+          "llvm_decoded": "adrp\tx8, 0x1e43000 <_UnityPLCrashReportHostArchitecture+0x4811c>"
+        },
+        {
+          "address": 12023556,
+          "raw_word": "0x91320108",
+          "llvm_decoded": "add\tx8, x8, #0xc80"
+        },
+        {
+          "address": 12023560,
+          "raw_word": "0xf9400102",
+          "llvm_decoded": "ldr\tx2, [x8]"
+        },
+        {
+          "address": 12023564,
+          "raw_word": "0xaa1403e1",
+          "llvm_decoded": "mov\tx1, x20"
+        },
+        {
+          "address": 12023568,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 12023572,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 12023576,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 12023580,
+          "raw_word": "0x17fec9fe",
+          "llvm_decoded": "b\t0xb29f14 <il2cpp+0x59310>"
+        },
+        {
+          "address": 12023584,
+          "raw_word": "0x97fb751e",
+          "llvm_decoded": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        },
+        {
+          "address": 12023588,
+          "raw_word": "0x97fb7520",
+          "llvm_decoded": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B77684",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fb74a2",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B77690",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fb749f",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B776B4",
+          "mnemonic": "BL",
+          "callee_address": "0x0173EC80",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x942f1d73",
+          "llvm_decoded_instruction": "bl\t0x173ec80 <il2cpp+0xc6e07c>",
+          "condition": "savenewequip's e1 object is non-null (CBZ at 0xB7769C skips the JSON/save body otherwise)",
+          "arguments": "X0=e1 equipment instance; X1=0 (prettyPrint=false)",
+          "status": "confirmed_raw_direct_edge"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B776C8",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54A60",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fb74e6",
+          "llvm_decoded_instruction": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B7771C",
+          "mnemonic": "B",
+          "callee_address": "0x00B29F14",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x17fec9fe",
+          "llvm_decoded_instruction": "b\t0xb29f14 <il2cpp+0x59310>",
+          "condition": "savenewequip's singleton, collection, and slot/index checks all pass; otherwise its failure branches exit",
+          "arguments": "X0/X1/X2 prepared by the save-list path; exact generic helper argument roles remain unresolved",
+          "status": "confirmed_raw_direct_edge"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B77720",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54B98",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fb751e",
+          "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "root.savenewequip",
+          "caller_function_address": "0x00B7765C",
+          "callsite": "0x00B77724",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54BA4",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fb7520",
+          "llvm_decoded_instruction": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "JsonUtility.ToJson(object)": {
+      "entry_address": "0x0173EC80",
+      "end_exclusive": "0x0173EC88",
+      "range_basis": "Cpp2IL ISIL method entry",
+      "decoded_instruction_count": 2,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 24374400,
+          "raw_word": "0x52800001",
+          "llvm_decoded": "mov\tw1, #0x0                ; =0"
+        },
+        {
+          "address": 24374404,
+          "raw_word": "0x14000001",
+          "llvm_decoded": "b\t0x173ec88 <il2cpp+0xc6e084>"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "JsonUtility.ToJson(object)",
+          "caller_function_address": "0x0173EC80",
+          "callsite": "0x0173EC84",
+          "mnemonic": "B",
+          "callee_address": "0x0173EC88",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x14000001",
+          "llvm_decoded_instruction": "b\t0x173ec88 <il2cpp+0xc6e084>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_direct_edge"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "JsonUtility.ToJson(object,bool)": {
+      "entry_address": "0x0173EC88",
+      "end_exclusive": "0x0173EDD8",
+      "range_basis": "Cpp2IL ISIL method; ends at cached delegate tail dispatch",
+      "decoded_instruction_count": 84,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 24374408,
+          "raw_word": "0xa9bd57f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #-0x30]!"
+        },
+        {
+          "address": 24374412,
+          "raw_word": "0xa9014ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374416,
+          "raw_word": "0xa9027bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374420,
+          "raw_word": "0x910083fd",
+          "llvm_decoded": "add\tx29, sp, #0x20"
+        },
+        {
+          "address": 24374424,
+          "raw_word": "0xaa0103f3",
+          "llvm_decoded": "mov\tx19, x1"
+        },
+        {
+          "address": 24374428,
+          "raw_word": "0xaa0003f4",
+          "llvm_decoded": "mov\tx20, x0"
+        },
+        {
+          "address": 24374432,
+          "raw_word": "0x90004855",
+          "llvm_decoded": "adrp\tx21, 0x2046000 <_write+0x2046000>"
+        },
+        {
+          "address": 24374436,
+          "raw_word": "0x394a62a8",
+          "llvm_decoded": "ldrb\tw8, [x21, #0x298]"
+        },
+        {
+          "address": 24374440,
+          "raw_word": "0x370001e8",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0x173ece4 <il2cpp+0xc6e0e0>"
+        },
+        {
+          "address": 24374444,
+          "raw_word": "0xb00037c0",
+          "llvm_decoded": "adrp\tx0, 0x1e37000 <_UnityPLCrashReportHostArchitecture+0x3c11c>"
+        },
+        {
+          "address": 24374448,
+          "raw_word": "0x912d8000",
+          "llvm_decoded": "add\tx0, x0, #0xb60"
+        },
+        {
+          "address": 24374452,
+          "raw_word": "0x97cc5716",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 24374456,
+          "raw_word": "0xd00037c0",
+          "llvm_decoded": "adrp\tx0, 0x1e38000 <_UnityPLCrashReportHostArchitecture+0x3d11c>"
+        },
+        {
+          "address": 24374460,
+          "raw_word": "0x91004000",
+          "llvm_decoded": "add\tx0, x0, #0x10"
+        },
+        {
+          "address": 24374464,
+          "raw_word": "0x97cc5713",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 24374468,
+          "raw_word": "0xd00037c0",
+          "llvm_decoded": "adrp\tx0, 0x1e38000 <_UnityPLCrashReportHostArchitecture+0x3d11c>"
+        },
+        {
+          "address": 24374472,
+          "raw_word": "0x9131e000",
+          "llvm_decoded": "add\tx0, x0, #0xc78"
+        },
+        {
+          "address": 24374476,
+          "raw_word": "0x97cc5710",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 24374480,
+          "raw_word": "0xd00038c0",
+          "llvm_decoded": "adrp\tx0, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>"
+        },
+        {
+          "address": 24374484,
+          "raw_word": "0x910ac000",
+          "llvm_decoded": "add\tx0, x0, #0x2b0"
+        },
+        {
+          "address": 24374488,
+          "raw_word": "0x97cc570d",
+          "llvm_decoded": "bl\t0xa5490c <_mono_class_get_checked+0x112c>"
+        },
+        {
+          "address": 24374492,
+          "raw_word": "0x52800028",
+          "llvm_decoded": "mov\tw8, #0x1                ; =1"
+        },
+        {
+          "address": 24374496,
+          "raw_word": "0x390a62a8",
+          "llvm_decoded": "strb\tw8, [x21, #0x298]"
+        },
+        {
+          "address": 24374500,
+          "raw_word": "0xb4000574",
+          "llvm_decoded": "cbz\tx20, 0x173ed90 <il2cpp+0xc6e18c>"
+        },
+        {
+          "address": 24374504,
+          "raw_word": "0xd00037c8",
+          "llvm_decoded": "adrp\tx8, 0x1e38000 <_UnityPLCrashReportHostArchitecture+0x3d11c>"
+        },
+        {
+          "address": 24374508,
+          "raw_word": "0x91004108",
+          "llvm_decoded": "add\tx8, x8, #0x10"
+        },
+        {
+          "address": 24374512,
+          "raw_word": "0xf940010a",
+          "llvm_decoded": "ldr\tx10, [x8]"
+        },
+        {
+          "address": 24374516,
+          "raw_word": "0xf9400289",
+          "llvm_decoded": "ldr\tx9, [x20]"
+        },
+        {
+          "address": 24374520,
+          "raw_word": "0x3944c128",
+          "llvm_decoded": "ldrb\tw8, [x9, #0x130]"
+        },
+        {
+          "address": 24374524,
+          "raw_word": "0x3944c14b",
+          "llvm_decoded": "ldrb\tw11, [x10, #0x130]"
+        },
+        {
+          "address": 24374528,
+          "raw_word": "0x6b0b011f",
+          "llvm_decoded": "cmp\tw8, w11"
+        },
+        {
+          "address": 24374532,
+          "raw_word": "0x54000343",
+          "llvm_decoded": "b.lo\t0x173ed6c <il2cpp+0xc6e168>"
+        },
+        {
+          "address": 24374536,
+          "raw_word": "0xf9406529",
+          "llvm_decoded": "ldr\tx9, [x9, #0xc8]"
+        },
+        {
+          "address": 24374540,
+          "raw_word": "0x8b0b0d2b",
+          "llvm_decoded": "add\tx11, x9, x11, lsl #3"
+        },
+        {
+          "address": 24374544,
+          "raw_word": "0xf85f816b",
+          "llvm_decoded": "ldur\tx11, [x11, #-0x8]"
+        },
+        {
+          "address": 24374548,
+          "raw_word": "0xeb0a017f",
+          "llvm_decoded": "cmp\tx11, x10"
+        },
+        {
+          "address": 24374552,
+          "raw_word": "0x540002a1",
+          "llvm_decoded": "b.ne\t0x173ed6c <il2cpp+0xc6e168>"
+        },
+        {
+          "address": 24374556,
+          "raw_word": "0xb00037ca",
+          "llvm_decoded": "adrp\tx10, 0x1e37000 <_UnityPLCrashReportHostArchitecture+0x3c11c>"
+        },
+        {
+          "address": 24374560,
+          "raw_word": "0x912d814a",
+          "llvm_decoded": "add\tx10, x10, #0xb60"
+        },
+        {
+          "address": 24374564,
+          "raw_word": "0xf940014a",
+          "llvm_decoded": "ldr\tx10, [x10]"
+        },
+        {
+          "address": 24374568,
+          "raw_word": "0x3944c14b",
+          "llvm_decoded": "ldrb\tw11, [x10, #0x130]"
+        },
+        {
+          "address": 24374572,
+          "raw_word": "0x6b0b011f",
+          "llvm_decoded": "cmp\tw8, w11"
+        },
+        {
+          "address": 24374576,
+          "raw_word": "0x540000a3",
+          "llvm_decoded": "b.lo\t0x173ed44 <il2cpp+0xc6e140>"
+        },
+        {
+          "address": 24374580,
+          "raw_word": "0x8b0b0d2b",
+          "llvm_decoded": "add\tx11, x9, x11, lsl #3"
+        },
+        {
+          "address": 24374584,
+          "raw_word": "0xf85f816b",
+          "llvm_decoded": "ldur\tx11, [x11, #-0x8]"
+        },
+        {
+          "address": 24374588,
+          "raw_word": "0xeb0a017f",
+          "llvm_decoded": "cmp\tx11, x10"
+        },
+        {
+          "address": 24374592,
+          "raw_word": "0x54000160",
+          "llvm_decoded": "b.eq\t0x173ed6c <il2cpp+0xc6e168>"
+        },
+        {
+          "address": 24374596,
+          "raw_word": "0xd00037ca",
+          "llvm_decoded": "adrp\tx10, 0x1e38000 <_UnityPLCrashReportHostArchitecture+0x3d11c>"
+        },
+        {
+          "address": 24374600,
+          "raw_word": "0x9131e14a",
+          "llvm_decoded": "add\tx10, x10, #0xc78"
+        },
+        {
+          "address": 24374604,
+          "raw_word": "0xf940014a",
+          "llvm_decoded": "ldr\tx10, [x10]"
+        },
+        {
+          "address": 24374608,
+          "raw_word": "0x3944c14b",
+          "llvm_decoded": "ldrb\tw11, [x10, #0x130]"
+        },
+        {
+          "address": 24374612,
+          "raw_word": "0x6b0b011f",
+          "llvm_decoded": "cmp\tw8, w11"
+        },
+        {
+          "address": 24374616,
+          "raw_word": "0x54000403",
+          "llvm_decoded": "b.lo\t0x173edd8 <il2cpp+0xc6e1d4>"
+        },
+        {
+          "address": 24374620,
+          "raw_word": "0x8b0b0d28",
+          "llvm_decoded": "add\tx8, x9, x11, lsl #3"
+        },
+        {
+          "address": 24374624,
+          "raw_word": "0xf85f8108",
+          "llvm_decoded": "ldur\tx8, [x8, #-0x8]"
+        },
+        {
+          "address": 24374628,
+          "raw_word": "0xeb0a011f",
+          "llvm_decoded": "cmp\tx8, x10"
+        },
+        {
+          "address": 24374632,
+          "raw_word": "0x54000381",
+          "llvm_decoded": "b.ne\t0x173edd8 <il2cpp+0xc6e1d4>"
+        },
+        {
+          "address": 24374636,
+          "raw_word": "0x90004855",
+          "llvm_decoded": "adrp\tx21, 0x2046000 <_write+0x2046000>"
+        },
+        {
+          "address": 24374640,
+          "raw_word": "0xf94152a2",
+          "llvm_decoded": "ldr\tx2, [x21, #0x2a0]"
+        },
+        {
+          "address": 24374644,
+          "raw_word": "0xb40001c2",
+          "llvm_decoded": "cbz\tx2, 0x173edac <il2cpp+0xc6e1a8>"
+        },
+        {
+          "address": 24374648,
+          "raw_word": "0xaa1403e0",
+          "llvm_decoded": "mov\tx0, x20"
+        },
+        {
+          "address": 24374652,
+          "raw_word": "0xaa1303e1",
+          "llvm_decoded": "mov\tx1, x19"
+        },
+        {
+          "address": 24374656,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374660,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374664,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 24374668,
+          "raw_word": "0xd61f0040",
+          "llvm_decoded": "br\tx2"
+        },
+        {
+          "address": 24374672,
+          "raw_word": "0xd00038c8",
+          "llvm_decoded": "adrp\tx8, 0x1e58000 <_UnityPLCrashReportHostArchitecture+0x5d11c>"
+        },
+        {
+          "address": 24374676,
+          "raw_word": "0x910ac108",
+          "llvm_decoded": "add\tx8, x8, #0x2b0"
+        },
+        {
+          "address": 24374680,
+          "raw_word": "0xf9400100",
+          "llvm_decoded": "ldr\tx0, [x8]"
+        },
+        {
+          "address": 24374684,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374688,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374692,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 24374696,
+          "raw_word": "0xd65f03c0",
+          "llvm_decoded": "ret"
+        },
+        {
+          "address": 24374700,
+          "raw_word": "0xf0002a20",
+          "llvm_decoded": "adrp\tx0, 0x1c85000 <_write+0x1c85000>"
+        },
+        {
+          "address": 24374704,
+          "raw_word": "0x913c4000",
+          "llvm_decoded": "add\tx0, x0, #0xf10"
+        },
+        {
+          "address": 24374708,
+          "raw_word": "0x97cc56c4",
+          "llvm_decoded": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>"
+        },
+        {
+          "address": 24374712,
+          "raw_word": "0xaa0003e2",
+          "llvm_decoded": "mov\tx2, x0"
+        },
+        {
+          "address": 24374716,
+          "raw_word": "0xf90152a0",
+          "llvm_decoded": "str\tx0, [x21, #0x2a0]"
+        },
+        {
+          "address": 24374720,
+          "raw_word": "0xaa1403e0",
+          "llvm_decoded": "mov\tx0, x20"
+        },
+        {
+          "address": 24374724,
+          "raw_word": "0xaa1303e1",
+          "llvm_decoded": "mov\tx1, x19"
+        },
+        {
+          "address": 24374728,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374732,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374736,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 24374740,
+          "raw_word": "0xd61f0040",
+          "llvm_decoded": "br\tx2"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173ECB4",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc5716",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "JsonUtility static initialization guard at 0x173ECA8 is clear",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173ECC0",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc5713",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "same static-initialization path; first metadata/class initialization call returned",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173ECCC",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc5710",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "same static-initialization path; earlier metadata/class initialization calls returned",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173ECD8",
+          "mnemonic": "BL",
+          "callee_address": "0x00A5490C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc570d",
+          "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+          "condition": "same static-initialization path; earlier metadata/class initialization calls returned",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173ED8C",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0040",
+          "llvm_decoded_instruction": "br\tx2",
+          "condition": "input object is non-null and runtime type matches a recognized serialization type; cached serializer pointer is non-null",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "unresolved_indirect_target"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173EDB4",
+          "mnemonic": "BL",
+          "callee_address": "0x00A548C4",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc56c4",
+          "llvm_decoded_instruction": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>",
+          "condition": "input object is non-null, recognized type guard passed, and serializer delegate cache is null",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJson(object,bool)",
+          "caller_function_address": "0x0173EC88",
+          "callsite": "0x0173EDD4",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0040",
+          "llvm_decoded_instruction": "br\tx2",
+          "condition": "same recognized-type path after resolving and caching the serializer delegate",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "unresolved_indirect_target"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "JsonUtility.ToJsonInternal(object,bool)": {
+      "entry_address": "0x0173EBB0",
+      "end_exclusive": "0x0173EC14",
+      "range_basis": "Cpp2IL ISIL method; ends at cached delegate tail dispatch",
+      "decoded_instruction_count": 25,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 24374192,
+          "raw_word": "0xa9bd57f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #-0x30]!"
+        },
+        {
+          "address": 24374196,
+          "raw_word": "0xa9014ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374200,
+          "raw_word": "0xa9027bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374204,
+          "raw_word": "0x910083fd",
+          "llvm_decoded": "add\tx29, sp, #0x20"
+        },
+        {
+          "address": 24374208,
+          "raw_word": "0x90004853",
+          "llvm_decoded": "adrp\tx19, 0x2046000 <_write+0x2046000>"
+        },
+        {
+          "address": 24374212,
+          "raw_word": "0xf9415262",
+          "llvm_decoded": "ldr\tx2, [x19, #0x2a0]"
+        },
+        {
+          "address": 24374216,
+          "raw_word": "0xb40000a2",
+          "llvm_decoded": "cbz\tx2, 0x173ebdc <il2cpp+0xc6dfd8>"
+        },
+        {
+          "address": 24374220,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374224,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374228,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 24374232,
+          "raw_word": "0xd61f0040",
+          "llvm_decoded": "br\tx2"
+        },
+        {
+          "address": 24374236,
+          "raw_word": "0xf0002a28",
+          "llvm_decoded": "adrp\tx8, 0x1c85000 <_write+0x1c85000>"
+        },
+        {
+          "address": 24374240,
+          "raw_word": "0x913c4108",
+          "llvm_decoded": "add\tx8, x8, #0xf10"
+        },
+        {
+          "address": 24374244,
+          "raw_word": "0xaa0003f4",
+          "llvm_decoded": "mov\tx20, x0"
+        },
+        {
+          "address": 24374248,
+          "raw_word": "0xaa0803e0",
+          "llvm_decoded": "mov\tx0, x8"
+        },
+        {
+          "address": 24374252,
+          "raw_word": "0xaa0103f5",
+          "llvm_decoded": "mov\tx21, x1"
+        },
+        {
+          "address": 24374256,
+          "raw_word": "0x97cc5735",
+          "llvm_decoded": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>"
+        },
+        {
+          "address": 24374260,
+          "raw_word": "0xaa1503e1",
+          "llvm_decoded": "mov\tx1, x21"
+        },
+        {
+          "address": 24374264,
+          "raw_word": "0xaa0003e2",
+          "llvm_decoded": "mov\tx2, x0"
+        },
+        {
+          "address": 24374268,
+          "raw_word": "0xaa1403e0",
+          "llvm_decoded": "mov\tx0, x20"
+        },
+        {
+          "address": 24374272,
+          "raw_word": "0xf9015262",
+          "llvm_decoded": "str\tx2, [x19, #0x2a0]"
+        },
+        {
+          "address": 24374276,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 24374280,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 24374284,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 24374288,
+          "raw_word": "0xd61f0040",
+          "llvm_decoded": "br\tx2"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+          "caller_function_address": "0x0173EBB0",
+          "callsite": "0x0173EBD8",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0040",
+          "llvm_decoded_instruction": "br\tx2",
+          "condition": "ToJsonInternal wrapper cache is non-null",
+          "arguments": "X0=object; X1=prettyPrint Boolean; X2=cached ToJsonInternal delegate address",
+          "status": "unresolved_indirect_target"
+        },
+        {
+          "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+          "caller_function_address": "0x0173EBB0",
+          "callsite": "0x0173EBF0",
+          "mnemonic": "BL",
+          "callee_address": "0x00A548C4",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97cc5735",
+          "llvm_decoded_instruction": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>",
+          "condition": "ToJsonInternal wrapper cache is null (0x173EBC8); resolves/caches delegate before tail dispatch",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+          "caller_function_address": "0x0173EBB0",
+          "callsite": "0x0173EC10",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0040",
+          "llvm_decoded_instruction": "br\tx2",
+          "condition": "ToJsonInternal wrapper cache-miss resolver returned a delegate",
+          "arguments": "X0=object; X1=prettyPrint Boolean; X2=resolved ToJsonInternal delegate address",
+          "status": "unresolved_indirect_target"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "generic collection helper": {
+      "entry_address": "0x00B29F14",
+      "end_exclusive": "0x00B2A0B0",
+      "range_basis": "raw function body through normal return and runtime failure exits",
+      "decoded_instruction_count": 103,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 11706132,
+          "raw_word": "0xa9bb67fa",
+          "llvm_decoded": "stp\tx26, x25, [sp, #-0x50]!"
+        },
+        {
+          "address": 11706136,
+          "raw_word": "0xa9015ff8",
+          "llvm_decoded": "stp\tx24, x23, [sp, #0x10]"
+        },
+        {
+          "address": 11706140,
+          "raw_word": "0xa90257f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #0x20]"
+        },
+        {
+          "address": 11706144,
+          "raw_word": "0xa9034ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x30]"
+        },
+        {
+          "address": 11706148,
+          "raw_word": "0xa9047bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x40]"
+        },
+        {
+          "address": 11706152,
+          "raw_word": "0x910103fd",
+          "llvm_decoded": "add\tx29, sp, #0x40"
+        },
+        {
+          "address": 11706156,
+          "raw_word": "0xd10043ff",
+          "llvm_decoded": "sub\tsp, sp, #0x10"
+        },
+        {
+          "address": 11706160,
+          "raw_word": "0xf0008e08",
+          "llvm_decoded": "adrp\tx8, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 11706164,
+          "raw_word": "0xf940b108",
+          "llvm_decoded": "ldr\tx8, [x8, #0x160]"
+        },
+        {
+          "address": 11706168,
+          "raw_word": "0xf9400108",
+          "llvm_decoded": "ldr\tx8, [x8]"
+        },
+        {
+          "address": 11706172,
+          "raw_word": "0xf81b83a8",
+          "llvm_decoded": "stur\tx8, [x29, #-0x48]"
+        },
+        {
+          "address": 11706176,
+          "raw_word": "0xf81b03a1",
+          "llvm_decoded": "stur\tx1, [x29, #-0x50]"
+        },
+        {
+          "address": 11706180,
+          "raw_word": "0xf9401048",
+          "llvm_decoded": "ldr\tx8, [x2, #0x20]"
+        },
+        {
+          "address": 11706184,
+          "raw_word": "0xf9406118",
+          "llvm_decoded": "ldr\tx24, [x8, #0xc0]"
+        },
+        {
+          "address": 11706188,
+          "raw_word": "0xf9402708",
+          "llvm_decoded": "ldr\tx8, [x24, #0x48]"
+        },
+        {
+          "address": 11706192,
+          "raw_word": "0xb940fd14",
+          "llvm_decoded": "ldr\tw20, [x8, #0xfc]"
+        },
+        {
+          "address": 11706196,
+          "raw_word": "0x910003e8",
+          "llvm_decoded": "mov\tx8, sp"
+        },
+        {
+          "address": 11706200,
+          "raw_word": "0x91003e89",
+          "llvm_decoded": "add\tx9, x20, #0xf"
+        },
+        {
+          "address": 11706204,
+          "raw_word": "0x927c7129",
+          "llvm_decoded": "and\tx9, x9, #0x1fffffff0"
+        },
+        {
+          "address": 11706208,
+          "raw_word": "0xcb090113",
+          "llvm_decoded": "sub\tx19, x8, x9"
+        },
+        {
+          "address": 11706212,
+          "raw_word": "0x9100027f",
+          "llvm_decoded": "mov\tsp, x19"
+        },
+        {
+          "address": 11706216,
+          "raw_word": "0x910003e8",
+          "llvm_decoded": "mov\tx8, sp"
+        },
+        {
+          "address": 11706220,
+          "raw_word": "0xcb090116",
+          "llvm_decoded": "sub\tx22, x8, x9"
+        },
+        {
+          "address": 11706224,
+          "raw_word": "0x910002df",
+          "llvm_decoded": "mov\tsp, x22"
+        },
+        {
+          "address": 11706228,
+          "raw_word": "0xb9401c08",
+          "llvm_decoded": "ldr\tw8, [x0, #0x1c]"
+        },
+        {
+          "address": 11706232,
+          "raw_word": "0x11000508",
+          "llvm_decoded": "add\tw8, w8, #0x1"
+        },
+        {
+          "address": 11706236,
+          "raw_word": "0xb9001c08",
+          "llvm_decoded": "str\tw8, [x0, #0x1c]"
+        },
+        {
+          "address": 11706240,
+          "raw_word": "0xf9400817",
+          "llvm_decoded": "ldr\tx23, [x0, #0x10]"
+        },
+        {
+          "address": 11706244,
+          "raw_word": "0xb4000957",
+          "llvm_decoded": "cbz\tx23, 0xb2a0ac <il2cpp+0x594a8>"
+        },
+        {
+          "address": 11706248,
+          "raw_word": "0xb9801819",
+          "llvm_decoded": "ldrsw\tx25, [x0, #0x18]"
+        },
+        {
+          "address": 11706252,
+          "raw_word": "0xb9401ae8",
+          "llvm_decoded": "ldr\tw8, [x23, #0x18]"
+        },
+        {
+          "address": 11706256,
+          "raw_word": "0x6b08033f",
+          "llvm_decoded": "cmp\tw25, w8"
+        },
+        {
+          "address": 11706260,
+          "raw_word": "0x54000482",
+          "llvm_decoded": "b.hs\t0xb2a024 <il2cpp+0x59420>"
+        },
+        {
+          "address": 11706264,
+          "raw_word": "0xaa0203f5",
+          "llvm_decoded": "mov\tx21, x2"
+        },
+        {
+          "address": 11706268,
+          "raw_word": "0x11000728",
+          "llvm_decoded": "add\tw8, w25, #0x1"
+        },
+        {
+          "address": 11706272,
+          "raw_word": "0xb9001808",
+          "llvm_decoded": "str\tw8, [x0, #0x18]"
+        },
+        {
+          "address": 11706276,
+          "raw_word": "0xf9402708",
+          "llvm_decoded": "ldr\tx8, [x24, #0x48]"
+        },
+        {
+          "address": 11706280,
+          "raw_word": "0xb9402908",
+          "llvm_decoded": "ldr\tw8, [x8, #0x28]"
+        },
+        {
+          "address": 11706284,
+          "raw_word": "0x7100011f",
+          "llvm_decoded": "cmp\tw8, #0x0"
+        },
+        {
+          "address": 11706288,
+          "raw_word": "0xd10143a8",
+          "llvm_decoded": "sub\tx8, x29, #0x50"
+        },
+        {
+          "address": 11706292,
+          "raw_word": "0x9a88b036",
+          "llvm_decoded": "csel\tx22, x1, x8, lt"
+        },
+        {
+          "address": 11706296,
+          "raw_word": "0xaa1303e0",
+          "llvm_decoded": "mov\tx0, x19"
+        },
+        {
+          "address": 11706300,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 11706304,
+          "raw_word": "0xaa1403e2",
+          "llvm_decoded": "mov\tx2, x20"
+        },
+        {
+          "address": 11706308,
+          "raw_word": "0x94395659",
+          "llvm_decoded": "bl\t0x197f928 <_write+0x197f928>"
+        },
+        {
+          "address": 11706312,
+          "raw_word": "0xaa1703f8",
+          "llvm_decoded": "mov\tx24, x23"
+        },
+        {
+          "address": 11706316,
+          "raw_word": "0xf8420708",
+          "llvm_decoded": "ldr\tx8, [x24], #0x20"
+        },
+        {
+          "address": 11706320,
+          "raw_word": "0xb9410508",
+          "llvm_decoded": "ldr\tw8, [x8, #0x104]"
+        },
+        {
+          "address": 11706324,
+          "raw_word": "0x9b196100",
+          "llvm_decoded": "madd\tx0, x8, x25, x24"
+        },
+        {
+          "address": 11706328,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 11706332,
+          "raw_word": "0xaa1403e2",
+          "llvm_decoded": "mov\tx2, x20"
+        },
+        {
+          "address": 11706336,
+          "raw_word": "0x94395655",
+          "llvm_decoded": "bl\t0x197f934 <_write+0x197f934>"
+        },
+        {
+          "address": 11706340,
+          "raw_word": "0xf94012a8",
+          "llvm_decoded": "ldr\tx8, [x21, #0x20]"
+        },
+        {
+          "address": 11706344,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 11706348,
+          "raw_word": "0xf9402500",
+          "llvm_decoded": "ldr\tx0, [x8, #0x48]"
+        },
+        {
+          "address": 11706352,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 11706356,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 11706360,
+          "raw_word": "0x37000048",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0xb2a000 <il2cpp+0x593fc>"
+        },
+        {
+          "address": 11706364,
+          "raw_word": "0x97fd6c1f",
+          "llvm_decoded": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>"
+        },
+        {
+          "address": 11706368,
+          "raw_word": "0xb9401ae8",
+          "llvm_decoded": "ldr\tw8, [x23, #0x18]"
+        },
+        {
+          "address": 11706372,
+          "raw_word": "0x6b08033f",
+          "llvm_decoded": "cmp\tw25, w8"
+        },
+        {
+          "address": 11706376,
+          "raw_word": "0x54000562",
+          "llvm_decoded": "b.hs\t0xb2a0b4 <il2cpp+0x594b0>"
+        },
+        {
+          "address": 11706380,
+          "raw_word": "0xf94002e8",
+          "llvm_decoded": "ldr\tx8, [x23]"
+        },
+        {
+          "address": 11706384,
+          "raw_word": "0xb9410508",
+          "llvm_decoded": "ldr\tw8, [x8, #0x104]"
+        },
+        {
+          "address": 11706388,
+          "raw_word": "0x9b196101",
+          "llvm_decoded": "madd\tx1, x8, x25, x24"
+        },
+        {
+          "address": 11706392,
+          "raw_word": "0xaa1303e2",
+          "llvm_decoded": "mov\tx2, x19"
+        },
+        {
+          "address": 11706396,
+          "raw_word": "0x97fcaa25",
+          "llvm_decoded": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>"
+        },
+        {
+          "address": 11706400,
+          "raw_word": "0x14000016",
+          "llvm_decoded": "b\t0xb2a078 <il2cpp+0x59474>"
+        },
+        {
+          "address": 11706404,
+          "raw_word": "0xaa0003f5",
+          "llvm_decoded": "mov\tx21, x0"
+        },
+        {
+          "address": 11706408,
+          "raw_word": "0xf9402708",
+          "llvm_decoded": "ldr\tx8, [x24, #0x48]"
+        },
+        {
+          "address": 11706412,
+          "raw_word": "0xb9402919",
+          "llvm_decoded": "ldr\tw25, [x8, #0x28]"
+        },
+        {
+          "address": 11706416,
+          "raw_word": "0x7100033f",
+          "llvm_decoded": "cmp\tw25, #0x0"
+        },
+        {
+          "address": 11706420,
+          "raw_word": "0xd10143a8",
+          "llvm_decoded": "sub\tx8, x29, #0x50"
+        },
+        {
+          "address": 11706424,
+          "raw_word": "0x9a88b037",
+          "llvm_decoded": "csel\tx23, x1, x8, lt"
+        },
+        {
+          "address": 11706428,
+          "raw_word": "0xaa1303e0",
+          "llvm_decoded": "mov\tx0, x19"
+        },
+        {
+          "address": 11706432,
+          "raw_word": "0xaa1703e1",
+          "llvm_decoded": "mov\tx1, x23"
+        },
+        {
+          "address": 11706436,
+          "raw_word": "0xaa1403e2",
+          "llvm_decoded": "mov\tx2, x20"
+        },
+        {
+          "address": 11706440,
+          "raw_word": "0x94395638",
+          "llvm_decoded": "bl\t0x197f928 <_write+0x197f928>"
+        },
+        {
+          "address": 11706444,
+          "raw_word": "0x37f80079",
+          "llvm_decoded": "tbnz\tw25, #0x1f, 0xb2a058 <il2cpp+0x59454>"
+        },
+        {
+          "address": 11706448,
+          "raw_word": "0xf9400276",
+          "llvm_decoded": "ldr\tx22, [x19]"
+        },
+        {
+          "address": 11706452,
+          "raw_word": "0x14000005",
+          "llvm_decoded": "b\t0xb2a068 <il2cpp+0x59464>"
+        },
+        {
+          "address": 11706456,
+          "raw_word": "0xaa1603e0",
+          "llvm_decoded": "mov\tx0, x22"
+        },
+        {
+          "address": 11706460,
+          "raw_word": "0xaa1703e1",
+          "llvm_decoded": "mov\tx1, x23"
+        },
+        {
+          "address": 11706464,
+          "raw_word": "0xaa1403e2",
+          "llvm_decoded": "mov\tx2, x20"
+        },
+        {
+          "address": 11706468,
+          "raw_word": "0x94395631",
+          "llvm_decoded": "bl\t0x197f928 <_write+0x197f928>"
+        },
+        {
+          "address": 11706472,
+          "raw_word": "0xf9403b02",
+          "llvm_decoded": "ldr\tx2, [x24, #0x70]"
+        },
+        {
+          "address": 11706476,
+          "raw_word": "0xaa1503e0",
+          "llvm_decoded": "mov\tx0, x21"
+        },
+        {
+          "address": 11706480,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 11706484,
+          "raw_word": "0x9407602a",
+          "llvm_decoded": "bl\t0xd0211c <il2cpp+0x231518>"
+        },
+        {
+          "address": 11706488,
+          "raw_word": "0xf85b83a8",
+          "llvm_decoded": "ldur\tx8, [x29, #-0x48]"
+        },
+        {
+          "address": 11706492,
+          "raw_word": "0xd0008e09",
+          "llvm_decoded": "adrp\tx9, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 11706496,
+          "raw_word": "0xf940b129",
+          "llvm_decoded": "ldr\tx9, [x9, #0x160]"
+        },
+        {
+          "address": 11706500,
+          "raw_word": "0xf9400129",
+          "llvm_decoded": "ldr\tx9, [x9]"
+        },
+        {
+          "address": 11706504,
+          "raw_word": "0xeb08013f",
+          "llvm_decoded": "cmp\tx9, x8"
+        },
+        {
+          "address": 11706508,
+          "raw_word": "0x54000121",
+          "llvm_decoded": "b.ne\t0xb2a0b0 <il2cpp+0x594ac>"
+        },
+        {
+          "address": 11706512,
+          "raw_word": "0xd10103bf",
+          "llvm_decoded": "sub\tsp, x29, #0x40"
+        },
+        {
+          "address": 11706516,
+          "raw_word": "0xa9447bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x40]"
+        },
+        {
+          "address": 11706520,
+          "raw_word": "0xa9434ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x30]"
+        },
+        {
+          "address": 11706524,
+          "raw_word": "0xa94257f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp, #0x20]"
+        },
+        {
+          "address": 11706528,
+          "raw_word": "0xa9415ff8",
+          "llvm_decoded": "ldp\tx24, x23, [sp, #0x10]"
+        },
+        {
+          "address": 11706532,
+          "raw_word": "0xa8c567fa",
+          "llvm_decoded": "ldp\tx26, x25, [sp], #0x50"
+        },
+        {
+          "address": 11706536,
+          "raw_word": "0xd65f03c0",
+          "llvm_decoded": "ret"
+        },
+        {
+          "address": 11706540,
+          "raw_word": "0x97fcaabb",
+          "llvm_decoded": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B29FC4",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F928",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x94395659",
+          "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+          "condition": "generic list receiver and item index are valid on the collection helper's capacity path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B29FE0",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F934",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x94395655",
+          "llvm_decoded_instruction": "bl\t0x197f934 <_write+0x197f934>",
+          "condition": "generic list receiver and item index are valid after the item-copy/slot setup",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B29FFC",
+          "mnemonic": "BL",
+          "callee_address": "0x00A85078",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fd6c1f",
+          "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B2A01C",
+          "mnemonic": "BL",
+          "callee_address": "0x00A548B0",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fcaa25",
+          "llvm_decoded_instruction": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>",
+          "condition": "index is in range after capacity and collection checks",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B2A048",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F928",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x94395638",
+          "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B2A064",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F928",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x94395631",
+          "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B2A074",
+          "mnemonic": "BL",
+          "callee_address": "0x00D0211C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x9407602a",
+          "llvm_decoded_instruction": "bl\t0xd0211c <il2cpp+0x231518>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_direct_edge"
+        },
+        {
+          "caller_function": "generic collection helper",
+          "caller_function_address": "0x00B29F14",
+          "callsite": "0x00B2A0AC",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54B98",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fcaabb",
+          "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+          "condition": "generic list backing array is null; runtime failure path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "collection growth helper": {
+      "entry_address": "0x00D0211C",
+      "end_exclusive": "0x00D022B0",
+      "range_basis": "raw function body through normal return and runtime failure exits",
+      "decoded_instruction_count": 101,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 13639964,
+          "raw_word": "0xa9bb67fa",
+          "llvm_decoded": "stp\tx26, x25, [sp, #-0x50]!"
+        },
+        {
+          "address": 13639968,
+          "raw_word": "0xa9015ff8",
+          "llvm_decoded": "stp\tx24, x23, [sp, #0x10]"
+        },
+        {
+          "address": 13639972,
+          "raw_word": "0xa90257f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #0x20]"
+        },
+        {
+          "address": 13639976,
+          "raw_word": "0xa9034ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x30]"
+        },
+        {
+          "address": 13639980,
+          "raw_word": "0xa9047bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x40]"
+        },
+        {
+          "address": 13639984,
+          "raw_word": "0x910103fd",
+          "llvm_decoded": "add\tx29, sp, #0x40"
+        },
+        {
+          "address": 13639988,
+          "raw_word": "0xd10043ff",
+          "llvm_decoded": "sub\tsp, sp, #0x10"
+        },
+        {
+          "address": 13639992,
+          "raw_word": "0xd0007f48",
+          "llvm_decoded": "adrp\tx8, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 13639996,
+          "raw_word": "0xf940b108",
+          "llvm_decoded": "ldr\tx8, [x8, #0x160]"
+        },
+        {
+          "address": 13640000,
+          "raw_word": "0xf9400108",
+          "llvm_decoded": "ldr\tx8, [x8]"
+        },
+        {
+          "address": 13640004,
+          "raw_word": "0xf81b83a8",
+          "llvm_decoded": "stur\tx8, [x29, #-0x48]"
+        },
+        {
+          "address": 13640008,
+          "raw_word": "0xf81b03a1",
+          "llvm_decoded": "stur\tx1, [x29, #-0x50]"
+        },
+        {
+          "address": 13640012,
+          "raw_word": "0xf9401048",
+          "llvm_decoded": "ldr\tx8, [x2, #0x20]"
+        },
+        {
+          "address": 13640016,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13640020,
+          "raw_word": "0xf9402509",
+          "llvm_decoded": "ldr\tx9, [x8, #0x48]"
+        },
+        {
+          "address": 13640024,
+          "raw_word": "0xb940fd35",
+          "llvm_decoded": "ldr\tw21, [x9, #0xfc]"
+        },
+        {
+          "address": 13640028,
+          "raw_word": "0x910003e9",
+          "llvm_decoded": "mov\tx9, sp"
+        },
+        {
+          "address": 13640032,
+          "raw_word": "0x91003eaa",
+          "llvm_decoded": "add\tx10, x21, #0xf"
+        },
+        {
+          "address": 13640036,
+          "raw_word": "0x927c714a",
+          "llvm_decoded": "and\tx10, x10, #0x1fffffff0"
+        },
+        {
+          "address": 13640040,
+          "raw_word": "0xcb0a0133",
+          "llvm_decoded": "sub\tx19, x9, x10"
+        },
+        {
+          "address": 13640044,
+          "raw_word": "0x9100027f",
+          "llvm_decoded": "mov\tsp, x19"
+        },
+        {
+          "address": 13640048,
+          "raw_word": "0xf9400819",
+          "llvm_decoded": "ldr\tx25, [x0, #0x10]"
+        },
+        {
+          "address": 13640052,
+          "raw_word": "0xb4000999",
+          "llvm_decoded": "cbz\tx25, 0xd022a4 <il2cpp+0x2316a0>"
+        },
+        {
+          "address": 13640056,
+          "raw_word": "0xaa0203f4",
+          "llvm_decoded": "mov\tx20, x2"
+        },
+        {
+          "address": 13640060,
+          "raw_word": "0xaa0103f6",
+          "llvm_decoded": "mov\tx22, x1"
+        },
+        {
+          "address": 13640064,
+          "raw_word": "0xaa0003f7",
+          "llvm_decoded": "mov\tx23, x0"
+        },
+        {
+          "address": 13640068,
+          "raw_word": "0xb9801818",
+          "llvm_decoded": "ldrsw\tx24, [x0, #0x18]"
+        },
+        {
+          "address": 13640072,
+          "raw_word": "0x1100071a",
+          "llvm_decoded": "add\tw26, w24, #0x1"
+        },
+        {
+          "address": 13640076,
+          "raw_word": "0xf9400f29",
+          "llvm_decoded": "ldr\tx9, [x25, #0x18]"
+        },
+        {
+          "address": 13640080,
+          "raw_word": "0x6b09035f",
+          "llvm_decoded": "cmp\tw26, w9"
+        },
+        {
+          "address": 13640084,
+          "raw_word": "0x5400026d",
+          "llvm_decoded": "b.le\t0xd021e0 <il2cpp+0x2315dc>"
+        },
+        {
+          "address": 13640088,
+          "raw_word": "0xf9403d08",
+          "llvm_decoded": "ldr\tx8, [x8, #0x78]"
+        },
+        {
+          "address": 13640092,
+          "raw_word": "0x531f792a",
+          "llvm_decoded": "lsl\tw10, w9, #1"
+        },
+        {
+          "address": 13640096,
+          "raw_word": "0x12b0020b",
+          "llvm_decoded": "mov\tw11, #0x7fefffff        ; =2146435071"
+        },
+        {
+          "address": 13640100,
+          "raw_word": "0x6b0b015f",
+          "llvm_decoded": "cmp\tw10, w11"
+        },
+        {
+          "address": 13640104,
+          "raw_word": "0x1a8b314a",
+          "llvm_decoded": "csel\tw10, w10, w11, lo"
+        },
+        {
+          "address": 13640108,
+          "raw_word": "0xf100013f",
+          "llvm_decoded": "cmp\tx9, #0x0"
+        },
+        {
+          "address": 13640112,
+          "raw_word": "0x52800089",
+          "llvm_decoded": "mov\tw9, #0x4                ; =4"
+        },
+        {
+          "address": 13640116,
+          "raw_word": "0x1a8a0129",
+          "llvm_decoded": "csel\tw9, w9, w10, eq"
+        },
+        {
+          "address": 13640120,
+          "raw_word": "0x6b1a013f",
+          "llvm_decoded": "cmp\tw9, w26"
+        },
+        {
+          "address": 13640124,
+          "raw_word": "0x1a9ac121",
+          "llvm_decoded": "csel\tw1, w9, w26, gt"
+        },
+        {
+          "address": 13640128,
+          "raw_word": "0xf9401108",
+          "llvm_decoded": "ldr\tx8, [x8, #0x20]"
+        },
+        {
+          "address": 13640132,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13640136,
+          "raw_word": "0xf9407502",
+          "llvm_decoded": "ldr\tx2, [x8, #0xe8]"
+        },
+        {
+          "address": 13640140,
+          "raw_word": "0xaa1703e0",
+          "llvm_decoded": "mov\tx0, x23"
+        },
+        {
+          "address": 13640144,
+          "raw_word": "0x97fffd5b",
+          "llvm_decoded": "bl\t0xd0173c <il2cpp+0x230b38>"
+        },
+        {
+          "address": 13640148,
+          "raw_word": "0xf9400af9",
+          "llvm_decoded": "ldr\tx25, [x23, #0x10]"
+        },
+        {
+          "address": 13640152,
+          "raw_word": "0xf9401288",
+          "llvm_decoded": "ldr\tx8, [x20, #0x20]"
+        },
+        {
+          "address": 13640156,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13640160,
+          "raw_word": "0xb9001afa",
+          "llvm_decoded": "str\tw26, [x23, #0x18]"
+        },
+        {
+          "address": 13640164,
+          "raw_word": "0xf9402508",
+          "llvm_decoded": "ldr\tx8, [x8, #0x48]"
+        },
+        {
+          "address": 13640168,
+          "raw_word": "0xb9402908",
+          "llvm_decoded": "ldr\tw8, [x8, #0x28]"
+        },
+        {
+          "address": 13640172,
+          "raw_word": "0x7100011f",
+          "llvm_decoded": "cmp\tw8, #0x0"
+        },
+        {
+          "address": 13640176,
+          "raw_word": "0xd10143a8",
+          "llvm_decoded": "sub\tx8, x29, #0x50"
+        },
+        {
+          "address": 13640180,
+          "raw_word": "0x9a88b2d6",
+          "llvm_decoded": "csel\tx22, x22, x8, lt"
+        },
+        {
+          "address": 13640184,
+          "raw_word": "0xaa1303e0",
+          "llvm_decoded": "mov\tx0, x19"
+        },
+        {
+          "address": 13640188,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 13640192,
+          "raw_word": "0xaa1503e2",
+          "llvm_decoded": "mov\tx2, x21"
+        },
+        {
+          "address": 13640196,
+          "raw_word": "0x9431f5c9",
+          "llvm_decoded": "bl\t0x197f928 <_write+0x197f928>"
+        },
+        {
+          "address": 13640200,
+          "raw_word": "0xb40004f9",
+          "llvm_decoded": "cbz\tx25, 0xd022a4 <il2cpp+0x2316a0>"
+        },
+        {
+          "address": 13640204,
+          "raw_word": "0xb9401b28",
+          "llvm_decoded": "ldr\tw8, [x25, #0x18]"
+        },
+        {
+          "address": 13640208,
+          "raw_word": "0x6b08031f",
+          "llvm_decoded": "cmp\tw24, w8"
+        },
+        {
+          "address": 13640212,
+          "raw_word": "0x540004a2",
+          "llvm_decoded": "b.hs\t0xd022a8 <il2cpp+0x2316a4>"
+        },
+        {
+          "address": 13640216,
+          "raw_word": "0xaa1903f7",
+          "llvm_decoded": "mov\tx23, x25"
+        },
+        {
+          "address": 13640220,
+          "raw_word": "0xf84206e8",
+          "llvm_decoded": "ldr\tx8, [x23], #0x20"
+        },
+        {
+          "address": 13640224,
+          "raw_word": "0xb9410508",
+          "llvm_decoded": "ldr\tw8, [x8, #0x104]"
+        },
+        {
+          "address": 13640228,
+          "raw_word": "0x9b185d00",
+          "llvm_decoded": "madd\tx0, x8, x24, x23"
+        },
+        {
+          "address": 13640232,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 13640236,
+          "raw_word": "0xaa1503e2",
+          "llvm_decoded": "mov\tx2, x21"
+        },
+        {
+          "address": 13640240,
+          "raw_word": "0x9431f5c1",
+          "llvm_decoded": "bl\t0x197f934 <_write+0x197f934>"
+        },
+        {
+          "address": 13640244,
+          "raw_word": "0xf9401288",
+          "llvm_decoded": "ldr\tx8, [x20, #0x20]"
+        },
+        {
+          "address": 13640248,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13640252,
+          "raw_word": "0xf9402500",
+          "llvm_decoded": "ldr\tx0, [x8, #0x48]"
+        },
+        {
+          "address": 13640256,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 13640260,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 13640264,
+          "raw_word": "0x37000048",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0xd02250 <il2cpp+0x23164c>"
+        },
+        {
+          "address": 13640268,
+          "raw_word": "0x97f60b8b",
+          "llvm_decoded": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>"
+        },
+        {
+          "address": 13640272,
+          "raw_word": "0xb9401b28",
+          "llvm_decoded": "ldr\tw8, [x25, #0x18]"
+        },
+        {
+          "address": 13640276,
+          "raw_word": "0x6b08031f",
+          "llvm_decoded": "cmp\tw24, w8"
+        },
+        {
+          "address": 13640280,
+          "raw_word": "0x54000282",
+          "llvm_decoded": "b.hs\t0xd022a8 <il2cpp+0x2316a4>"
+        },
+        {
+          "address": 13640284,
+          "raw_word": "0xf9400328",
+          "llvm_decoded": "ldr\tx8, [x25]"
+        },
+        {
+          "address": 13640288,
+          "raw_word": "0xb9410508",
+          "llvm_decoded": "ldr\tw8, [x8, #0x104]"
+        },
+        {
+          "address": 13640292,
+          "raw_word": "0x9b185d01",
+          "llvm_decoded": "madd\tx1, x8, x24, x23"
+        },
+        {
+          "address": 13640296,
+          "raw_word": "0xaa1303e2",
+          "llvm_decoded": "mov\tx2, x19"
+        },
+        {
+          "address": 13640300,
+          "raw_word": "0x97f54991",
+          "llvm_decoded": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>"
+        },
+        {
+          "address": 13640304,
+          "raw_word": "0xf85b83a8",
+          "llvm_decoded": "ldur\tx8, [x29, #-0x48]"
+        },
+        {
+          "address": 13640308,
+          "raw_word": "0xd0007f49",
+          "llvm_decoded": "adrp\tx9, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 13640312,
+          "raw_word": "0xf940b129",
+          "llvm_decoded": "ldr\tx9, [x9, #0x160]"
+        },
+        {
+          "address": 13640316,
+          "raw_word": "0xf9400129",
+          "llvm_decoded": "ldr\tx9, [x9]"
+        },
+        {
+          "address": 13640320,
+          "raw_word": "0xeb08013f",
+          "llvm_decoded": "cmp\tx9, x8"
+        },
+        {
+          "address": 13640324,
+          "raw_word": "0x54000141",
+          "llvm_decoded": "b.ne\t0xd022ac <il2cpp+0x2316a8>"
+        },
+        {
+          "address": 13640328,
+          "raw_word": "0xd10103bf",
+          "llvm_decoded": "sub\tsp, x29, #0x40"
+        },
+        {
+          "address": 13640332,
+          "raw_word": "0xa9447bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x40]"
+        },
+        {
+          "address": 13640336,
+          "raw_word": "0xa9434ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x30]"
+        },
+        {
+          "address": 13640340,
+          "raw_word": "0xa94257f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp, #0x20]"
+        },
+        {
+          "address": 13640344,
+          "raw_word": "0xa9415ff8",
+          "llvm_decoded": "ldp\tx24, x23, [sp, #0x10]"
+        },
+        {
+          "address": 13640348,
+          "raw_word": "0xa8c567fa",
+          "llvm_decoded": "ldp\tx26, x25, [sp], #0x50"
+        },
+        {
+          "address": 13640352,
+          "raw_word": "0xd65f03c0",
+          "llvm_decoded": "ret"
+        },
+        {
+          "address": 13640356,
+          "raw_word": "0x97f54a3d",
+          "llvm_decoded": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        },
+        {
+          "address": 13640360,
+          "raw_word": "0x97f54a3f",
+          "llvm_decoded": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>"
+        },
+        {
+          "address": 13640364,
+          "raw_word": "0x9431f3a4",
+          "llvm_decoded": "bl\t0x197f13c <_write+0x197f13c>"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D021D0",
+          "mnemonic": "BL",
+          "callee_address": "0x00D0173C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97fffd5b",
+          "llvm_decoded_instruction": "bl\t0xd0173c <il2cpp+0x230b38>",
+          "condition": "backing array capacity is insufficient for the new item",
+          "arguments": "X0=list receiver; X1=required capacity; X2=generic method metadata",
+          "status": "confirmed_raw_direct_edge"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D02204",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F928",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x9431f5c9",
+          "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D02230",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F934",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x9431f5c1",
+          "llvm_decoded_instruction": "bl\t0x197f934 <_write+0x197f934>",
+          "condition": "generic list item index is in range",
+          "arguments": "X0=backing-array item address; X1=item; X2=item type/size metadata",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D0224C",
+          "mnemonic": "BL",
+          "callee_address": "0x00A85078",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f60b8b",
+          "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+          "condition": "runtime type initialization flag is clear",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D0226C",
+          "mnemonic": "BL",
+          "callee_address": "0x00A548B0",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54991",
+          "llvm_decoded_instruction": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>",
+          "condition": "generic list item index remains in range after the write barrier setup",
+          "arguments": "X0=backing-array item address; X1=list receiver; X2=item metadata",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D022A4",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54B98",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54a3d",
+          "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+          "condition": "generic list backing array is null; runtime failure path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D022A8",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54BA4",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54a3f",
+          "llvm_decoded_instruction": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>",
+          "condition": "generic list index is out of range; runtime failure path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection growth helper",
+          "caller_function_address": "0x00D0211C",
+          "callsite": "0x00D022AC",
+          "mnemonic": "BL",
+          "callee_address": "0x0197F13C",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x9431f3a4",
+          "llvm_decoded_instruction": "bl\t0x197f13c <_write+0x197f13c>",
+          "condition": "stack-cookie check failed; runtime failure path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "collection capacity helper": {
+      "entry_address": "0x00D0173C",
+      "end_exclusive": "0x00D01884",
+      "range_basis": "raw function body through return and runtime failure exit",
+      "decoded_instruction_count": 82,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 13637436,
+          "raw_word": "0xa9bd57f6",
+          "llvm_decoded": "stp\tx22, x21, [sp, #-0x30]!"
+        },
+        {
+          "address": 13637440,
+          "raw_word": "0xa9014ff4",
+          "llvm_decoded": "stp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 13637444,
+          "raw_word": "0xa9027bfd",
+          "llvm_decoded": "stp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 13637448,
+          "raw_word": "0x910083fd",
+          "llvm_decoded": "add\tx29, sp, #0x20"
+        },
+        {
+          "address": 13637452,
+          "raw_word": "0xaa0203f4",
+          "llvm_decoded": "mov\tx20, x2"
+        },
+        {
+          "address": 13637456,
+          "raw_word": "0xaa0103f6",
+          "llvm_decoded": "mov\tx22, x1"
+        },
+        {
+          "address": 13637460,
+          "raw_word": "0xaa0003f5",
+          "llvm_decoded": "mov\tx21, x0"
+        },
+        {
+          "address": 13637464,
+          "raw_word": "0xb9401808",
+          "llvm_decoded": "ldr\tw8, [x0, #0x18]"
+        },
+        {
+          "address": 13637468,
+          "raw_word": "0x6b01011f",
+          "llvm_decoded": "cmp\tw8, w1"
+        },
+        {
+          "address": 13637472,
+          "raw_word": "0x540000ad",
+          "llvm_decoded": "b.le\t0xd01774 <il2cpp+0x230b70>"
+        },
+        {
+          "address": 13637476,
+          "raw_word": "0x528001e0",
+          "llvm_decoded": "mov\tw0, #0xf                ; =15"
+        },
+        {
+          "address": 13637480,
+          "raw_word": "0x528002a1",
+          "llvm_decoded": "mov\tw1, #0x15               ; =21"
+        },
+        {
+          "address": 13637484,
+          "raw_word": "0xd2800002",
+          "llvm_decoded": "mov\tx2, #0x0                ; =0"
+        },
+        {
+          "address": 13637488,
+          "raw_word": "0x940a082e",
+          "llvm_decoded": "bl\t0xf83828 <il2cpp+0x4b2c24>"
+        },
+        {
+          "address": 13637492,
+          "raw_word": "0xaa1503f3",
+          "llvm_decoded": "mov\tx19, x21"
+        },
+        {
+          "address": 13637496,
+          "raw_word": "0xf8410e68",
+          "llvm_decoded": "ldr\tx8, [x19, #0x10]!"
+        },
+        {
+          "address": 13637500,
+          "raw_word": "0xb40007e8",
+          "llvm_decoded": "cbz\tx8, 0xd01878 <il2cpp+0x230c74>"
+        },
+        {
+          "address": 13637504,
+          "raw_word": "0xb9401908",
+          "llvm_decoded": "ldr\tw8, [x8, #0x18]"
+        },
+        {
+          "address": 13637508,
+          "raw_word": "0x6b16011f",
+          "llvm_decoded": "cmp\tw8, w22"
+        },
+        {
+          "address": 13637512,
+          "raw_word": "0x540000a1",
+          "llvm_decoded": "b.ne\t0xd0179c <il2cpp+0x230b98>"
+        },
+        {
+          "address": 13637516,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 13637520,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 13637524,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 13637528,
+          "raw_word": "0xd65f03c0",
+          "llvm_decoded": "ret"
+        },
+        {
+          "address": 13637532,
+          "raw_word": "0xf9401288",
+          "llvm_decoded": "ldr\tx8, [x20, #0x20]"
+        },
+        {
+          "address": 13637536,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13637540,
+          "raw_word": "0x710006df",
+          "llvm_decoded": "cmp\tw22, #0x1"
+        },
+        {
+          "address": 13637544,
+          "raw_word": "0x5400026b",
+          "llvm_decoded": "b.lt\t0xd017f4 <il2cpp+0x230bf0>"
+        },
+        {
+          "address": 13637548,
+          "raw_word": "0xf9400d00",
+          "llvm_decoded": "ldr\tx0, [x8, #0x18]"
+        },
+        {
+          "address": 13637552,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 13637556,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 13637560,
+          "raw_word": "0x37000048",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0xd017c0 <il2cpp+0x230bbc>"
+        },
+        {
+          "address": 13637564,
+          "raw_word": "0x97f60e2f",
+          "llvm_decoded": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>"
+        },
+        {
+          "address": 13637568,
+          "raw_word": "0xaa1603e1",
+          "llvm_decoded": "mov\tx1, x22"
+        },
+        {
+          "address": 13637572,
+          "raw_word": "0x97f54c80",
+          "llvm_decoded": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>"
+        },
+        {
+          "address": 13637576,
+          "raw_word": "0xaa0003f4",
+          "llvm_decoded": "mov\tx20, x0"
+        },
+        {
+          "address": 13637580,
+          "raw_word": "0xb9401aa4",
+          "llvm_decoded": "ldr\tw4, [x21, #0x18]"
+        },
+        {
+          "address": 13637584,
+          "raw_word": "0x7100049f",
+          "llvm_decoded": "cmp\tw4, #0x1"
+        },
+        {
+          "address": 13637588,
+          "raw_word": "0x540002eb",
+          "llvm_decoded": "b.lt\t0xd01830 <il2cpp+0x230c2c>"
+        },
+        {
+          "address": 13637592,
+          "raw_word": "0xf9400260",
+          "llvm_decoded": "ldr\tx0, [x19]"
+        },
+        {
+          "address": 13637596,
+          "raw_word": "0x52800001",
+          "llvm_decoded": "mov\tw1, #0x0                ; =0"
+        },
+        {
+          "address": 13637600,
+          "raw_word": "0xaa1403e2",
+          "llvm_decoded": "mov\tx2, x20"
+        },
+        {
+          "address": 13637604,
+          "raw_word": "0x52800003",
+          "llvm_decoded": "mov\tw3, #0x0                ; =0"
+        },
+        {
+          "address": 13637608,
+          "raw_word": "0xd2800005",
+          "llvm_decoded": "mov\tx5, #0x0                ; =0"
+        },
+        {
+          "address": 13637612,
+          "raw_word": "0x940a101d",
+          "llvm_decoded": "bl\t0xf85860 <il2cpp+0x4b4c5c>"
+        },
+        {
+          "address": 13637616,
+          "raw_word": "0x14000010",
+          "llvm_decoded": "b\t0xd01830 <il2cpp+0x230c2c>"
+        },
+        {
+          "address": 13637620,
+          "raw_word": "0xf9400900",
+          "llvm_decoded": "ldr\tx0, [x8, #0x10]"
+        },
+        {
+          "address": 13637624,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 13637628,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 13637632,
+          "raw_word": "0x36000268",
+          "llvm_decoded": "tbz\tw8, #0x0, 0xd0184c <il2cpp+0x230c48>"
+        },
+        {
+          "address": 13637636,
+          "raw_word": "0xb940e008",
+          "llvm_decoded": "ldr\tw8, [x0, #0xe0]"
+        },
+        {
+          "address": 13637640,
+          "raw_word": "0x34000288",
+          "llvm_decoded": "cbz\tw8, 0xd01858 <il2cpp+0x230c54>"
+        },
+        {
+          "address": 13637644,
+          "raw_word": "0xf9401288",
+          "llvm_decoded": "ldr\tx8, [x20, #0x20]"
+        },
+        {
+          "address": 13637648,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13637652,
+          "raw_word": "0xf9400900",
+          "llvm_decoded": "ldr\tx0, [x8, #0x10]"
+        },
+        {
+          "address": 13637656,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 13637660,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 13637664,
+          "raw_word": "0x37000048",
+          "llvm_decoded": "tbnz\tw8, #0x0, 0xd01828 <il2cpp+0x230c24>"
+        },
+        {
+          "address": 13637668,
+          "raw_word": "0x97f60e15",
+          "llvm_decoded": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>"
+        },
+        {
+          "address": 13637672,
+          "raw_word": "0xf9405c08",
+          "llvm_decoded": "ldr\tx8, [x0, #0xb8]"
+        },
+        {
+          "address": 13637676,
+          "raw_word": "0xf9400114",
+          "llvm_decoded": "ldr\tx20, [x8]"
+        },
+        {
+          "address": 13637680,
+          "raw_word": "0xf9000274",
+          "llvm_decoded": "str\tx20, [x19]"
+        },
+        {
+          "address": 13637684,
+          "raw_word": "0xaa1303e0",
+          "llvm_decoded": "mov\tx0, x19"
+        },
+        {
+          "address": 13637688,
+          "raw_word": "0xaa1403e1",
+          "llvm_decoded": "mov\tx1, x20"
+        },
+        {
+          "address": 13637692,
+          "raw_word": "0xa9427bfd",
+          "llvm_decoded": "ldp\tx29, x30, [sp, #0x20]"
+        },
+        {
+          "address": 13637696,
+          "raw_word": "0xa9414ff4",
+          "llvm_decoded": "ldp\tx20, x19, [sp, #0x10]"
+        },
+        {
+          "address": 13637700,
+          "raw_word": "0xa8c357f6",
+          "llvm_decoded": "ldp\tx22, x21, [sp], #0x30"
+        },
+        {
+          "address": 13637704,
+          "raw_word": "0x17f54c18",
+          "llvm_decoded": "b\t0xa548a8 <_mono_class_get_checked+0x10c8>"
+        },
+        {
+          "address": 13637708,
+          "raw_word": "0x97f60e0b",
+          "llvm_decoded": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>"
+        },
+        {
+          "address": 13637712,
+          "raw_word": "0xb940e008",
+          "llvm_decoded": "ldr\tw8, [x0, #0xe0]"
+        },
+        {
+          "address": 13637716,
+          "raw_word": "0x35fffdc8",
+          "llvm_decoded": "cbnz\tw8, 0xd0180c <il2cpp+0x230c08>"
+        },
+        {
+          "address": 13637720,
+          "raw_word": "0x97f54c82",
+          "llvm_decoded": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>"
+        },
+        {
+          "address": 13637724,
+          "raw_word": "0xf9401288",
+          "llvm_decoded": "ldr\tx8, [x20, #0x20]"
+        },
+        {
+          "address": 13637728,
+          "raw_word": "0xf9406108",
+          "llvm_decoded": "ldr\tx8, [x8, #0xc0]"
+        },
+        {
+          "address": 13637732,
+          "raw_word": "0xf9400900",
+          "llvm_decoded": "ldr\tx0, [x8, #0x10]"
+        },
+        {
+          "address": 13637736,
+          "raw_word": "0x9104d408",
+          "llvm_decoded": "add\tx8, x0, #0x135"
+        },
+        {
+          "address": 13637740,
+          "raw_word": "0x79400108",
+          "llvm_decoded": "ldrh\tw8, [x8]"
+        },
+        {
+          "address": 13637744,
+          "raw_word": "0x3607fda8",
+          "llvm_decoded": "tbz\tw8, #0x0, 0xd01824 <il2cpp+0x230c20>"
+        },
+        {
+          "address": 13637748,
+          "raw_word": "0x17ffffed",
+          "llvm_decoded": "b\t0xd01828 <il2cpp+0x230c24>"
+        },
+        {
+          "address": 13637752,
+          "raw_word": "0x97f54cc8",
+          "llvm_decoded": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>"
+        },
+        {
+          "address": 13637756,
+          "raw_word": "0xb9401800",
+          "llvm_decoded": "ldr\tw0, [x0, #0x18]"
+        },
+        {
+          "address": 13637760,
+          "raw_word": "0xd65f03c0",
+          "llvm_decoded": "ret"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D01770",
+          "mnemonic": "BL",
+          "callee_address": "0x00F83828",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x940a082e",
+          "llvm_decoded_instruction": "bl\t0xf83828 <il2cpp+0x4b2c24>",
+          "condition": "capacity helper's computed index violates the required range; exception path",
+          "arguments": "W0=exception argument; W1=range/error code 21; X2=0 metadata",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D017BC",
+          "mnemonic": "BL",
+          "callee_address": "0x00A85078",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f60e2f",
+          "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+          "condition": "capacity helper requires type metadata initialization",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D017C4",
+          "mnemonic": "BL",
+          "callee_address": "0x00A549C4",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54c80",
+          "llvm_decoded_instruction": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D017EC",
+          "mnemonic": "BL",
+          "callee_address": "0x00F85860",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x940a101d",
+          "llvm_decoded_instruction": "bl\t0xf85860 <il2cpp+0x4b4c5c>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D01824",
+          "mnemonic": "BL",
+          "callee_address": "0x00A85078",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f60e15",
+          "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+          "condition": "capacity helper's shared metadata has not been initialized",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D01848",
+          "mnemonic": "B",
+          "callee_address": "0x00A548A8",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x17f54c18",
+          "llvm_decoded_instruction": "b\t0xa548a8 <_mono_class_get_checked+0x10c8>",
+          "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+          "arguments": "X0=slot address; X1=resolved item reference (tail branch to helper)",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D0184C",
+          "mnemonic": "BL",
+          "callee_address": "0x00A85078",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f60e0b",
+          "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+          "condition": "capacity helper's selected metadata has not been initialized",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D01858",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54A60",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54c82",
+          "llvm_decoded_instruction": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>",
+          "condition": "capacity helper sees uninitialized type metadata",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        },
+        {
+          "caller_function": "collection capacity helper",
+          "caller_function_address": "0x00D0173C",
+          "callsite": "0x00D01878",
+          "mnemonic": "BL",
+          "callee_address": "0x00A54B98",
+          "callee_api_overload": null,
+          "raw_instruction_word": "0x97f54cc8",
+          "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+          "condition": "capacity-helper item array is null; runtime failure path",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    },
+    "Mach-O GOT helper stubs": {
+      "entry_address": "0x0197F928",
+      "end_exclusive": "0x0197F940",
+      "range_basis": "two three-instruction stubs; target is loaded indirectly from GOT",
+      "decoded_instruction_count": 6,
+      "raw_instruction_words_and_llvm_decoding": [
+        {
+          "address": 26736936,
+          "raw_word": "0xb0001b70",
+          "llvm_decoded": "adrp\tx16, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 26736940,
+          "raw_word": "0xf9435210",
+          "llvm_decoded": "ldr\tx16, [x16, #0x6a0]"
+        },
+        {
+          "address": 26736944,
+          "raw_word": "0xd61f0200",
+          "llvm_decoded": "br\tx16"
+        },
+        {
+          "address": 26736948,
+          "raw_word": "0xb0001b70",
+          "llvm_decoded": "adrp\tx16, 0x1cec000 <_write+0x1cec000>"
+        },
+        {
+          "address": 26736952,
+          "raw_word": "0xf9435610",
+          "llvm_decoded": "ldr\tx16, [x16, #0x6a8]"
+        },
+        {
+          "address": 26736956,
+          "raw_word": "0xd61f0200",
+          "llvm_decoded": "br\tx16"
+        }
+      ],
+      "outgoing_call_or_tail_edges": [
+        {
+          "caller_function": "Mach-O GOT helper stubs",
+          "caller_function_address": "0x0197F928",
+          "callsite": "0x0197F930",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0200",
+          "llvm_decoded_instruction": "br\tx16",
+          "condition": "first GOT stub entered after a direct call; dispatches through the loaded function pointer",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "unresolved_indirect_target"
+        },
+        {
+          "caller_function": "Mach-O GOT helper stubs",
+          "caller_function_address": "0x0197F928",
+          "callsite": "0x0197F93C",
+          "mnemonic": "BR",
+          "callee_address": null,
+          "callee_api_overload": null,
+          "raw_instruction_word": "0xd61f0200",
+          "llvm_decoded_instruction": "br\tx16",
+          "condition": "second GOT stub entered after a direct call; dispatches through the loaded function pointer",
+          "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+          "status": "unresolved_indirect_target"
+        }
+      ],
+      "raw_range_status": "confirmed_from_hash-pinned_binary"
+    }
+  },
+  "call_edges": [
+    {
+      "caller_function": "root.createquip",
+      "caller_function_address": "0x00B76C?? (method entry not reanalyzed in this task)",
+      "callsite": "0x00B77618",
+      "mnemonic": "BL",
+      "callee_address": "0x00B7765C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x94000011",
+      "llvm_decoded_instruction": "bl\t0xb7765c <il2cpp+0xa6a58>",
+      "condition": "successful createquip finalization path after equip.get_name; one call at this site",
+      "arguments": "X0=cached/generated name; X1=equip instance",
+      "status": "confirmed_raw_edge_from_existing_hash-pinned_baseline"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B77684",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fb74a2",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B77690",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fb749f",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B776B4",
+      "mnemonic": "BL",
+      "callee_address": "0x0173EC80",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x942f1d73",
+      "llvm_decoded_instruction": "bl\t0x173ec80 <il2cpp+0xc6e07c>",
+      "condition": "savenewequip's e1 object is non-null (CBZ at 0xB7769C skips the JSON/save body otherwise)",
+      "arguments": "X0=e1 equipment instance; X1=0 (prettyPrint=false)",
+      "status": "confirmed_raw_direct_edge"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B776C8",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54A60",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fb74e6",
+      "llvm_decoded_instruction": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B7771C",
+      "mnemonic": "B",
+      "callee_address": "0x00B29F14",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x17fec9fe",
+      "llvm_decoded_instruction": "b\t0xb29f14 <il2cpp+0x59310>",
+      "condition": "savenewequip's singleton, collection, and slot/index checks all pass; otherwise its failure branches exit",
+      "arguments": "X0/X1/X2 prepared by the save-list path; exact generic helper argument roles remain unresolved",
+      "status": "confirmed_raw_direct_edge"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B77720",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54B98",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fb751e",
+      "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "root.savenewequip",
+      "caller_function_address": "0x00B7765C",
+      "callsite": "0x00B77724",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54BA4",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fb7520",
+      "llvm_decoded_instruction": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object)",
+      "caller_function_address": "0x0173EC80",
+      "callsite": "0x0173EC84",
+      "mnemonic": "B",
+      "callee_address": "0x0173EC88",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x14000001",
+      "llvm_decoded_instruction": "b\t0x173ec88 <il2cpp+0xc6e084>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_direct_edge"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173ECB4",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc5716",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "JsonUtility static initialization guard at 0x173ECA8 is clear",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173ECC0",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc5713",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "same static-initialization path; first metadata/class initialization call returned",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173ECCC",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc5710",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "same static-initialization path; earlier metadata/class initialization calls returned",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173ECD8",
+      "mnemonic": "BL",
+      "callee_address": "0x00A5490C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc570d",
+      "llvm_decoded_instruction": "bl\t0xa5490c <_mono_class_get_checked+0x112c>",
+      "condition": "same static-initialization path; earlier metadata/class initialization calls returned",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173ED8C",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0040",
+      "llvm_decoded_instruction": "br\tx2",
+      "condition": "input object is non-null and runtime type matches a recognized serialization type; cached serializer pointer is non-null",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "unresolved_indirect_target"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173EDB4",
+      "mnemonic": "BL",
+      "callee_address": "0x00A548C4",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc56c4",
+      "llvm_decoded_instruction": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>",
+      "condition": "input object is non-null, recognized type guard passed, and serializer delegate cache is null",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJson(object,bool)",
+      "caller_function_address": "0x0173EC88",
+      "callsite": "0x0173EDD4",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0040",
+      "llvm_decoded_instruction": "br\tx2",
+      "condition": "same recognized-type path after resolving and caching the serializer delegate",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "unresolved_indirect_target"
+    },
+    {
+      "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+      "caller_function_address": "0x0173EBB0",
+      "callsite": "0x0173EBD8",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0040",
+      "llvm_decoded_instruction": "br\tx2",
+      "condition": "ToJsonInternal wrapper cache is non-null",
+      "arguments": "X0=object; X1=prettyPrint Boolean; X2=cached ToJsonInternal delegate address",
+      "status": "unresolved_indirect_target"
+    },
+    {
+      "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+      "caller_function_address": "0x0173EBB0",
+      "callsite": "0x0173EBF0",
+      "mnemonic": "BL",
+      "callee_address": "0x00A548C4",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97cc5735",
+      "llvm_decoded_instruction": "bl\t0xa548c4 <_mono_class_get_checked+0x10e4>",
+      "condition": "ToJsonInternal wrapper cache is null (0x173EBC8); resolves/caches delegate before tail dispatch",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+      "caller_function_address": "0x0173EBB0",
+      "callsite": "0x0173EC10",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0040",
+      "llvm_decoded_instruction": "br\tx2",
+      "condition": "ToJsonInternal wrapper cache-miss resolver returned a delegate",
+      "arguments": "X0=object; X1=prettyPrint Boolean; X2=resolved ToJsonInternal delegate address",
+      "status": "unresolved_indirect_target"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B29FC4",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F928",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x94395659",
+      "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+      "condition": "generic list receiver and item index are valid on the collection helper's capacity path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B29FE0",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F934",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x94395655",
+      "llvm_decoded_instruction": "bl\t0x197f934 <_write+0x197f934>",
+      "condition": "generic list receiver and item index are valid after the item-copy/slot setup",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B29FFC",
+      "mnemonic": "BL",
+      "callee_address": "0x00A85078",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fd6c1f",
+      "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B2A01C",
+      "mnemonic": "BL",
+      "callee_address": "0x00A548B0",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fcaa25",
+      "llvm_decoded_instruction": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>",
+      "condition": "index is in range after capacity and collection checks",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B2A048",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F928",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x94395638",
+      "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B2A064",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F928",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x94395631",
+      "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B2A074",
+      "mnemonic": "BL",
+      "callee_address": "0x00D0211C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x9407602a",
+      "llvm_decoded_instruction": "bl\t0xd0211c <il2cpp+0x231518>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_direct_edge"
+    },
+    {
+      "caller_function": "generic collection helper",
+      "caller_function_address": "0x00B29F14",
+      "callsite": "0x00B2A0AC",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54B98",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fcaabb",
+      "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+      "condition": "generic list backing array is null; runtime failure path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D021D0",
+      "mnemonic": "BL",
+      "callee_address": "0x00D0173C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97fffd5b",
+      "llvm_decoded_instruction": "bl\t0xd0173c <il2cpp+0x230b38>",
+      "condition": "backing array capacity is insufficient for the new item",
+      "arguments": "X0=list receiver; X1=required capacity; X2=generic method metadata",
+      "status": "confirmed_raw_direct_edge"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D02204",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F928",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x9431f5c9",
+      "llvm_decoded_instruction": "bl\t0x197f928 <_write+0x197f928>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D02230",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F934",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x9431f5c1",
+      "llvm_decoded_instruction": "bl\t0x197f934 <_write+0x197f934>",
+      "condition": "generic list item index is in range",
+      "arguments": "X0=backing-array item address; X1=item; X2=item type/size metadata",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D0224C",
+      "mnemonic": "BL",
+      "callee_address": "0x00A85078",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f60b8b",
+      "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+      "condition": "runtime type initialization flag is clear",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D0226C",
+      "mnemonic": "BL",
+      "callee_address": "0x00A548B0",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54991",
+      "llvm_decoded_instruction": "bl\t0xa548b0 <_mono_class_get_checked+0x10d0>",
+      "condition": "generic list item index remains in range after the write barrier setup",
+      "arguments": "X0=backing-array item address; X1=list receiver; X2=item metadata",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D022A4",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54B98",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54a3d",
+      "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+      "condition": "generic list backing array is null; runtime failure path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D022A8",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54BA4",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54a3f",
+      "llvm_decoded_instruction": "bl\t0xa54ba4 <_mono_class_get_checked+0x13c4>",
+      "condition": "generic list index is out of range; runtime failure path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection growth helper",
+      "caller_function_address": "0x00D0211C",
+      "callsite": "0x00D022AC",
+      "mnemonic": "BL",
+      "callee_address": "0x0197F13C",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x9431f3a4",
+      "llvm_decoded_instruction": "bl\t0x197f13c <_write+0x197f13c>",
+      "condition": "stack-cookie check failed; runtime failure path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D01770",
+      "mnemonic": "BL",
+      "callee_address": "0x00F83828",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x940a082e",
+      "llvm_decoded_instruction": "bl\t0xf83828 <il2cpp+0x4b2c24>",
+      "condition": "capacity helper's computed index violates the required range; exception path",
+      "arguments": "W0=exception argument; W1=range/error code 21; X2=0 metadata",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D017BC",
+      "mnemonic": "BL",
+      "callee_address": "0x00A85078",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f60e2f",
+      "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+      "condition": "capacity helper requires type metadata initialization",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D017C4",
+      "mnemonic": "BL",
+      "callee_address": "0x00A549C4",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54c80",
+      "llvm_decoded_instruction": "bl\t0xa549c4 <_mono_class_get_checked+0x11e4>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D017EC",
+      "mnemonic": "BL",
+      "callee_address": "0x00F85860",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x940a101d",
+      "llvm_decoded_instruction": "bl\t0xf85860 <il2cpp+0x4b4c5c>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D01824",
+      "mnemonic": "BL",
+      "callee_address": "0x00A85078",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f60e15",
+      "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+      "condition": "capacity helper's shared metadata has not been initialized",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D01848",
+      "mnemonic": "B",
+      "callee_address": "0x00A548A8",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x17f54c18",
+      "llvm_decoded_instruction": "b\t0xa548a8 <_mono_class_get_checked+0x10c8>",
+      "condition": "Executes when control reaches this instruction; a narrower predicate is not independently established.",
+      "arguments": "X0=slot address; X1=resolved item reference (tail branch to helper)",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D0184C",
+      "mnemonic": "BL",
+      "callee_address": "0x00A85078",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f60e0b",
+      "llvm_decoded_instruction": "bl\t0xa85078 <_GlobalizationNative_GetTimeZoneDisplayName+0xb56c>",
+      "condition": "capacity helper's selected metadata has not been initialized",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D01858",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54A60",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54c82",
+      "llvm_decoded_instruction": "bl\t0xa54a60 <_mono_class_get_checked+0x1280>",
+      "condition": "capacity helper sees uninitialized type metadata",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "collection capacity helper",
+      "caller_function_address": "0x00D0173C",
+      "callsite": "0x00D01878",
+      "mnemonic": "BL",
+      "callee_address": "0x00A54B98",
+      "callee_api_overload": null,
+      "raw_instruction_word": "0x97f54cc8",
+      "llvm_decoded_instruction": "bl\t0xa54b98 <_mono_class_get_checked+0x13b8>",
+      "condition": "capacity-helper item array is null; runtime failure path",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "confirmed_raw_edge_semantics_or_runtime_target_unresolved"
+    },
+    {
+      "caller_function": "Mach-O GOT helper stubs",
+      "caller_function_address": "0x0197F928",
+      "callsite": "0x0197F930",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0200",
+      "llvm_decoded_instruction": "br\tx16",
+      "condition": "first GOT stub entered after a direct call; dispatches through the loaded function pointer",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "unresolved_indirect_target"
+    },
+    {
+      "caller_function": "Mach-O GOT helper stubs",
+      "caller_function_address": "0x0197F928",
+      "callsite": "0x0197F93C",
+      "mnemonic": "BR",
+      "callee_address": null,
+      "callee_api_overload": null,
+      "raw_instruction_word": "0xd61f0200",
+      "llvm_decoded_instruction": "br\tx16",
+      "condition": "second GOT stub entered after a direct call; dispatches through the loaded function pointer",
+      "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+      "status": "unresolved_indirect_target"
+    }
+  ],
+  "edge_accounting": {
+    "edge_count_including_entry_and_indirect": 46,
+    "confirmed_raw_direct_edge_count": 40,
+    "unresolved_indirect_edge_count": 6,
+    "confirmed_edges": 40,
+    "unconfirmed_edges": 6,
+    "unresolved_edges": [
+      {
+        "caller_function": "JsonUtility.ToJson(object,bool)",
+        "caller_function_address": "0x0173EC88",
+        "callsite": "0x0173ED8C",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0040",
+        "llvm_decoded_instruction": "br\tx2",
+        "condition": "input object is non-null and runtime type matches a recognized serialization type; cached serializer pointer is non-null",
+        "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+        "status": "unresolved_indirect_target"
+      },
+      {
+        "caller_function": "JsonUtility.ToJson(object,bool)",
+        "caller_function_address": "0x0173EC88",
+        "callsite": "0x0173EDD4",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0040",
+        "llvm_decoded_instruction": "br\tx2",
+        "condition": "same recognized-type path after resolving and caching the serializer delegate",
+        "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+        "status": "unresolved_indirect_target"
+      },
+      {
+        "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+        "caller_function_address": "0x0173EBB0",
+        "callsite": "0x0173EBD8",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0040",
+        "llvm_decoded_instruction": "br\tx2",
+        "condition": "ToJsonInternal wrapper cache is non-null",
+        "arguments": "X0=object; X1=prettyPrint Boolean; X2=cached ToJsonInternal delegate address",
+        "status": "unresolved_indirect_target"
+      },
+      {
+        "caller_function": "JsonUtility.ToJsonInternal(object,bool)",
+        "caller_function_address": "0x0173EBB0",
+        "callsite": "0x0173EC10",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0040",
+        "llvm_decoded_instruction": "br\tx2",
+        "condition": "ToJsonInternal wrapper cache-miss resolver returned a delegate",
+        "arguments": "X0=object; X1=prettyPrint Boolean; X2=resolved ToJsonInternal delegate address",
+        "status": "unresolved_indirect_target"
+      },
+      {
+        "caller_function": "Mach-O GOT helper stubs",
+        "caller_function_address": "0x0197F928",
+        "callsite": "0x0197F930",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0200",
+        "llvm_decoded_instruction": "br\tx16",
+        "condition": "first GOT stub entered after a direct call; dispatches through the loaded function pointer",
+        "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+        "status": "unresolved_indirect_target"
+      },
+      {
+        "caller_function": "Mach-O GOT helper stubs",
+        "caller_function_address": "0x0197F928",
+        "callsite": "0x0197F93C",
+        "mnemonic": "BR",
+        "callee_address": null,
+        "callee_api_overload": null,
+        "raw_instruction_word": "0xd61f0200",
+        "llvm_decoded_instruction": "br\tx16",
+        "condition": "second GOT stub entered after a direct call; dispatches through the loaded function pointer",
+        "arguments": "Argument registers are not fully recovered for this helper edge; see raw instruction slice and unresolved-target notes.",
+        "status": "unresolved_indirect_target"
+      }
+    ]
+  },
+  "unity_random_api_inventory": {
+    "overloads_checked": {
+      "0x016E6724": {
+        "overload": "UnityEngine.Random.Range(Single minInclusive, Single maxInclusive)",
+        "direct_edge_hits_in_bounded_functions": 0
+      },
+      "0x016E6780": {
+        "overload": "UnityEngine.Random.Range(Int32 minInclusive, Int32 maxExclusive)",
+        "direct_edge_hits_in_bounded_functions": 0
+      },
+      "0x016E6848": {
+        "overload": "UnityEngine.Random.get_value()",
+        "direct_edge_hits_in_bounded_functions": 0
+      }
+    },
+    "parameter_signatures": {
+      "0x016E6724": [
+        "Single minInclusive",
+        "Single maxInclusive"
+      ],
+      "0x016E6780": [
+        "Int32 minInclusive",
+        "Int32 maxExclusive"
+      ],
+      "0x016E6848": []
+    },
+    "argument_values": "No direct edge to any listed UnityEngine.Random API entry exists in the bounded slices; runtime argument values and call counts for the unresolved delegates/imports are unknown.",
+    "finding": "No direct BL/B target to a listed UnityEngine.Random API entry appears in the bounded serializer/list-helper code ranges. This is a bounded direct-edge observation only; dynamic delegate, function-pointer, imported-stub, and runtime helper targets remain unresolved and may call further code."
+  },
+  "path_accounting": {
+    "savenewequip_json_and_collection_path": {
+      "api_call_count_lower_bound": 0,
+      "api_call_count_upper_bound": null,
+      "api_call_count_bound_status": "unbounded_upper_bound",
+      "api_call_count_reason": "No direct Unity Random API edge is present in analyzed ranges, but JsonUtility's cached BR X2 delegate at 0x173ED8C/0x173EDD4 and ToJsonInternal's cached BR X2 delegate at 0x173EBD8/0x173EC10 have unresolved destinations; 0xB29F14 reaches imported GOT stubs 0x197F928/0x197F934, and its growth/write-barrier/runtime callees are not fully semantically resolved. Their transitive call trees may be recursive or unbounded in count.",
+      "underlying_rng_state_advance_lower_bound": 0,
+      "underlying_rng_state_advance_upper_bound": null,
+      "underlying_rng_state_advance_status": "unknown",
+      "underlying_rng_state_advance_reason": "Static callsite counts do not establish the implementation or state behavior behind the unresolved serializer delegate/runtime stubs. No state-advance claims are made."
+    },
+    "JsonUtility_ToJson_call": {
+      "invocations_per_reached_savenewequip_path": 1,
+      "condition": "savenewequip's equip argument e1 is non-null at 0xB7769C; raw BL at 0xB776B4 calls 0x173EC80 with X0=equip and X1=0",
+      "api_call_count_lower_bound": 0,
+      "api_call_count_upper_bound": null,
+      "underlying_rng_state_advance": null,
+      "state_advance_reason": "The target method dispatches to a cached function pointer; its body is outside the decoded raw target set."
+    },
+    "B29F14_collection_helper": {
+      "invocations_per_reached_savenewequip_path": "0_or_1_at_callsite",
+      "condition": "singleton, collection, and item slot/index checks in savenewequip pass; raw tail branch at 0xB7771C",
+      "api_call_count_lower_bound": 0,
+      "api_call_count_upper_bound": null,
+      "underlying_rng_state_advance_lower_bound": 0,
+      "underlying_rng_state_advance_upper_bound": null,
+      "reason": "The helper has no direct Random API target in the decoded range; downstream generic runtime/GOT calls are unresolved. No fixed upper bound is supported."
+    }
+  },
+  "unresolved_boundaries": [
+    {
+      "address": "0x0173ED8C",
+      "owner": "JsonUtility.ToJson(object,bool)",
+      "instruction": "BR X2",
+      "raw_word": "0xd61f0040",
+      "why_unresolved": "The target is a cached native function pointer loaded from global +0x2A0; raw bytes do not identify its pointee."
+    },
+    {
+      "address": "0x0173EDD4",
+      "owner": "JsonUtility.ToJson(object,bool)",
+      "instruction": "BR X2",
+      "raw_word": "0xd61f0040",
+      "why_unresolved": "Cache-miss resolver 0xA548C4 returns a delegate stored at global +0x2A0; no symbol or static relocation identifies its body."
+    },
+    {
+      "address": "0x0173EBD8",
+      "owner": "JsonUtility.ToJsonInternal(object,bool)",
+      "instruction": "BR X2",
+      "raw_word": "0xd61f0040",
+      "why_unresolved": "Cached serializer implementation delegate target is dynamically loaded from global +0x2A0."
+    },
+    {
+      "address": "0x0173EC10",
+      "owner": "JsonUtility.ToJsonInternal(object,bool)",
+      "instruction": "BR X2",
+      "raw_word": "0xd61f0040",
+      "why_unresolved": "Cache-miss helper 0xA548C4 returns a dynamically resolved implementation pointer."
+    },
+    {
+      "address": "0x0197F930",
+      "owner": "generic collection helper / growth helper",
+      "instruction": "BR X16",
+      "raw_word": "0xd61f0200",
+      "llvm_decoded_instruction": "br\tx16",
+      "why_unresolved": "Mach-O stub at 0x197F928 loads an indirect target from GOT slot +0x6A0; import resolution is outside the checked static target evidence."
+    },
+    {
+      "address": "0x0197F93C",
+      "owner": "generic collection helper / growth helper",
+      "instruction": "BR X16",
+      "raw_word": "0xd61f0200",
+      "llvm_decoded_instruction": "br\tx16",
+      "why_unresolved": "Mach-O stub at 0x197F934 loads an indirect target from GOT slot +0x6A8; import resolution is outside the checked static target evidence."
+    },
+    {
+      "address": "0x00A548C4",
+      "owner": "serializer delegate initialization",
+      "why_unresolved": "Runtime method/delegate resolver is not semantically decoded to its final target."
+    },
+    {
+      "address": "0x00F85860",
+      "owner": "collection capacity helper",
+      "why_unresolved": "Runtime array/copy helper target was not followed beyond its resolved direct edge; no Random API evidence is asserted from its truncated boundary."
+    },
+    {
+      "address": "0x00F83828",
+      "owner": "collection capacity helper",
+      "why_unresolved": "Runtime exception/helper target semantics are not recovered from the address alone."
+    }
+  ],
+  "limitations": [
+    "Absence of a direct Random API call in finite decoded ranges is not a claim that all serializer or runtime descendants are RNG-free.",
+    "The JsonUtility ToJson and ToJsonInternal managed identities come from same-build Cpp2IL ISIL; actual engine serializer implementation is dispatched through unresolved cached function pointers.",
+    "GOT-resolved imported helper targets and runtime exception, allocation, and array-copy behavior are not established by these static slices.",
+    "Unity Random API invocation counts are not equivalent to native RNG state advances; state advance remains unknown behind unresolved callees.",
+    "No Unity initial RNG state, app launch, save content, get_name/initname path, or root.cttypes state was inspected."
+  ],
+  "verification": {
+    "command": "python3 -B scripts/analyze_native_savenewequip_rng.py",
+    "result": "PASS",
+    "application_launched": false,
+    "save_read": false,
+    "write_paths": [
+      "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-savenewequip-rng-analysis.json",
+      "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/analyze_native_savenewequip_rng.py"
+    ]
+  },
+  "analyzer_sha256": "436005079060cb06cb714f7b892a965bfbb000659c23afc10778fe8b9a71f402"
+}

@@ -1,0 +1,145 @@
+{
+  "inspected_at": "2026-10-23T10:27:14.939988+08:00",
+  "requested_app": "/Applications/建立门派.app",
+  "resolved_bundle": "/Applications/建立门派.app/Wrapper/ProductName.app",
+  "plist": {
+    "CFBundleIdentifier": "com.hydrozoa.bac",
+    "CFBundleExecutable": "ProductName",
+    "CFBundleDisplayName": "建立门派",
+    "CFBundleShortVersionString": "1.368",
+    "CFBundleVersion": "4",
+    "MinimumOSVersion": "18.0",
+    "DTPlatformName": "iphoneos",
+    "DTSDKName": "iphoneos26.1",
+    "LSRequiresIPhoneOS": true,
+    "UIDeviceFamily": [
+      1,
+      2
+    ]
+  },
+  "file_count": 47,
+  "total_bytes": 97637697,
+  "suffix_counts": {
+    ".png": 5,
+    ".car": 1,
+    ".dat": 4,
+    ".config": 2,
+    ".json": 3,
+    "(none)": 9,
+    ".assets": 3,
+    ".ress": 3,
+    ".resource": 1,
+    ".plist": 5,
+    ".xcprivacy": 1,
+    ".nib": 4,
+    ".sinf": 1,
+    ".supf": 2,
+    ".supp": 2,
+    ".supx": 1
+  },
+  "binaries": [
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/ProductName",
+      "sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+      "size": 87392,
+      "cpu_type": 16777228,
+      "cpu_subtype": 0,
+      "file_type": 2,
+      "encryption_commands": [
+        {
+          "offset": 16384,
+          "size": 4096,
+          "cryptid": 1
+        }
+      ],
+      "dependencies": [
+        "/System/Library/Frameworks/StoreKit.framework/StoreKit",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+      ]
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "size": 34051040,
+      "cpu_type": 16777228,
+      "cpu_subtype": 0,
+      "file_type": 6,
+      "encryption_commands": [
+        {
+          "offset": 16384,
+          "size": 30310400,
+          "cryptid": 0
+        }
+      ],
+      "dependencies": [
+        "/System/Library/Frameworks/CoreMotion.framework/CoreMotion",
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "/System/Library/Frameworks/Security.framework/Security",
+        "/System/Library/Frameworks/MediaToolbox.framework/MediaToolbox",
+        "/System/Library/Frameworks/CoreText.framework/CoreText",
+        "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+        "/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
+        "/System/Library/Frameworks/AVKit.framework/AVKit",
+        "/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
+        "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+        "/System/Library/Frameworks/CoreMedia.framework/CoreMedia",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/OpenAL.framework/OpenAL",
+        "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+        "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration",
+        "/System/Library/Frameworks/UIKit.framework/UIKit",
+        "/usr/lib/libiconv.2.dylib",
+        "/System/Library/Frameworks/StoreKit.framework/StoreKit",
+        "/System/Library/Frameworks/GameController.framework/GameController",
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+        "/System/Library/Frameworks/AdSupport.framework/AdSupport",
+        "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/System/Library/Frameworks/CoreServices.framework/CoreServices",
+        "/System/Library/Frameworks/SafariServices.framework/SafariServices",
+        "/System/Library/Frameworks/WebKit.framework/WebKit",
+        "/usr/lib/swift/libswiftCore.dylib",
+        "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "/usr/lib/swift/libswiftCoreImage.dylib",
+        "/usr/lib/swift/libswiftDarwin.dylib",
+        "/usr/lib/swift/libswiftDispatch.dylib",
+        "/usr/lib/swift/libswiftMetal.dylib",
+        "/usr/lib/swift/libswiftOSLog.dylib",
+        "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "/usr/lib/swift/libswiftQuartzCore.dylib",
+        "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "/usr/lib/swift/libswiftXPC.dylib",
+        "/usr/lib/swift/libswift_Concurrency.dylib",
+        "/usr/lib/swift/libswiftos.dylib",
+        "/usr/lib/swift/libswiftFoundation.dylib",
+        "/usr/lib/swift/libswiftUIKit.dylib"
+      ]
+    }
+  ],
+  "metadata": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+    "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "version": 31,
+    "total_types": 8146,
+    "total_methods": 52181,
+    "total_fields": 33399,
+    "literal_count": 13853,
+    "game_type_count": 182,
+    "game_method_count": 1251,
+    "game_field_count": 1012,
+    "limitations": [
+      "Declarations only; no recovered native addresses or method bodies.",
+      "Generic and compiler-generated declarations are included in counts.",
+      "Names and literals do not establish runtime behavior."
+    ]
+  },
+  "execution": "NOT RUN: static analysis does not launch the target"
+}

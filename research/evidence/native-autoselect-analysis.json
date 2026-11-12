@@ -1,0 +1,107 @@
+{
+  "status": "PASS_HASH_PINNED_STATIC_ANALYSIS",
+  "checked_at": "2026-10-29T12:40:51+08:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "inputs": {
+    "unityframework": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "cpp2il_isil_sha256": {
+      "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "root_NestedType__autoselect_d__388.txt": "e5e63f084784ae29e2be4f3c59db41cc590771a128dca002d5a0315a0249e52e",
+      "dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+      "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "root_cs_sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "dns_cs_sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "localization_resource": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    }
+  },
+  "native_timer": {
+    "autoselecttime_virtual_address": "0x1a418c0",
+    "autoselecttime_file_offset": "0x1a418c0",
+    "autoselecttime_seconds": 60,
+    "adjacent_dns_field_value": -1,
+    "fueffect": {
+      "field": "dns.fueffect",
+      "field_offset": "0x174",
+      "static_value": -1,
+      "initializer": "dns.cctor 64-bit STR D0 at 0x00B2F6A0 writes autoselecttime=60 and adjacent fueffect=-1",
+      "person_cday_read": "0x00B41FC4 LDR W8, [X8 + 0x174]",
+      "runtime_mutation_observed": false
+    },
+    "localized_setting": "自動選擇",
+    "localized_help": "彈框選項一分鐘後自動選擇拒絕"
+  },
+  "mode_mapping": {
+    "native_map_field": "root.sf",
+    "native_map_field_type": "mydicint",
+    "native_map_field_offset": "0xB0",
+    "fresh_start_map_load_instruction": "0x00B57FD0",
+    "mode_zero": "Wait one second per iteration, update the visible countdown from 60 seconds, then invoke the supplied no callback on expiry.",
+    "mode_one": "Invoke the supplied no callback immediately when the coroutine starts.",
+    "fresh_game_default": 1,
+    "settings_callbacks": {
+      "showcrect4_b288_10": 0,
+      "showcrect4_b288_11": 1
+    }
+  },
+  "raw_arm64_instruction_words": {
+    "startgame.autoselect_root_sf_load": {
+      "va": "0xb57fd0",
+      "word_le": "0xf9405a60"
+    },
+    "callback_zero.root_sf_load": {
+      "va": "0xbe3fd4",
+      "word_le": "0xf9405a60"
+    },
+    "callback_one.root_sf_load": {
+      "va": "0xbe403c",
+      "word_le": "0xf9405a60"
+    },
+    "dns.cctor.autoselecttime_page": {
+      "va": "0xb2f698",
+      "word_le": "0xd0007889"
+    },
+    "dns.cctor.autoselecttime_load": {
+      "va": "0xb2f69c",
+      "word_le": "0xfd446120"
+    },
+    "dns.cctor.autoselecttime_store": {
+      "va": "0xb2f6a0",
+      "word_le": "0xfd00b900"
+    },
+    "autoselect.lookup_mode": {
+      "va": "0xbfa69c",
+      "word_le": "0x97fcc33b"
+    },
+    "autoselect.zero_selects_countdown": {
+      "va": "0xbfa6a0",
+      "word_le": "0xb40003e0"
+    },
+    "autoselect.countdown_decrement": {
+      "va": "0xbfa7c0",
+      "word_le": "0x51000508"
+    },
+    "showcrect4.callback_zero_value": {
+      "va": "0xbe3fe8",
+      "word_le": "0xd2800002"
+    },
+    "showcrect4.callback_one_value": {
+      "va": "0xbe4050",
+      "word_le": "0x52800022"
+    }
+  },
+  "limitations": [
+    "The original app was inspected read-only; the automatic choice was not triggered in the native runtime.",
+    "The app's help text describes a one-minute refusal but does not describe the immediate mode; the runtime branch mapping above follows the native instructions and the two setting callback writes.",
+    "Whether native countdown state survives app suspension or scene changes was not verified.",
+    "The prototype countdown state is in memory and restarts at 60 seconds after a browser reload.",
+    "dns.fueffect's static initializer is hash-pinned to -1; controlled runtime mutation was not observed and external writers were not exhaustively ruled out."
+  ]
+}

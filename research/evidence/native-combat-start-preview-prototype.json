@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "prototype_feature": "native-combat-start-frame-preview (historical implementation)",
+  "source_evidence": "research/evidence/native-combat-gofight-analysis.json",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "confirmed_native_state": {
+    "method": "root.gofight",
+    "fightbar_initialization": "fightbar = fighttime",
+    "progress_expression": "1 - fightbar / fighttime",
+    "initial_progress": 0,
+    "settlement_proven": false
+  },
+  "prototype_behavior": {
+    "entry_action": "native-fight-start",
+    "exit_action": "native-fight-close",
+    "shows_target_and_team": true,
+    "shows_initial_progress_only": true,
+    "advances_native_timer": false,
+    "settles_battle": false,
+    "writes_game_save": false,
+    "estimated_simulation_remains_separate": true
+  },
+  "validation": {
+    "ui_test": "node --test test/ui.test.mjs",
+    "ui_tests_passed": 24,
+    "full_suite": "npm test",
+    "full_suite_tests_passed": 300,
+    "localhost": "http://localhost:4174/ returned HTTP 200"
+  },
+  "unresolved": [
+    "native timer cadence and fightbar updates",
+    "completion trigger",
+    "victory or defeat calculation",
+    "damage, death, and reward settlement",
+    "controlled original-app interaction comparison"
+  ],
+  "status": "SUPERSEDED_BY_NATIVE_COMBAT_PAGE_CONTROLS",
+  "superseded_by": {
+    "change": "Removed the prototype-only preview button. The source-backed zero-width fightbar state now appears immediately after the actual 出發 action starts the pending six-xun battle.",
+    "new_main_page_control": "治癒全隊 calls the same selected-role heal action as the native combat page.",
+    "evidence": "research/evidence/native-combat-team-selection-analysis.json"
+  }
+}

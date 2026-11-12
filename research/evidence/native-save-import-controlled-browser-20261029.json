@@ -1,0 +1,104 @@
+{
+  "status": "PASS_CONTROLLED_NATIVE_SAVE_IMPORT_RELOAD_AND_ARCHIVE_READBACK",
+  "checked_at": "2026-10-29T09:36:32+08:00",
+  "native_target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "bundle_path": "/Applications/建立门派.app/Wrapper/ProductName.app"
+  },
+  "prototype": {
+    "endpoint": "http://localhost:4174/",
+    "summary_route": "GET /api/native-save/summary",
+    "import_route": "POST /api/native-save/import"
+  },
+  "rea": {
+    "evidence_id": "ev_830f9234e6cd0ebd2ad540d88bc6e8f9399b3bb9d817b3c82cad122c6d7be12f",
+    "authority": "controlled-replay",
+    "confidence": "observed",
+    "provider": "rea-playwright-browser-scenario",
+    "provider_version": "1",
+    "browser": "Chromium",
+    "browser_version": "156.0.8078.74",
+    "browser_mode": "launch",
+    "headless": true,
+    "profile": "empty REA-owned temporary Chrome profile",
+    "cleanup": "terminated-owned-process",
+    "scenario_completeness": "complete",
+    "action_count": 18,
+    "steps_total": 19,
+    "steps_completed": 19,
+    "steps_failed": 0,
+    "final_capture": [
+      "screenshot",
+      "accessibility",
+      "dom",
+      "url",
+      "storage"
+    ]
+  },
+  "observed": {
+    "flow": "fresh profile start form → settings → preview → confirmation dialog → import accept → reload → disciple roster → open archived dead-person records",
+    "success_notice_selector_matched": "#toast.toast--visible:has-text(\"已匯入\")",
+    "native_import_summary_http_status": 200,
+    "native_import_http_status": 200,
+    "people_imported_after_reload": 2741,
+    "decoded_archive_records": 260490,
+    "decoded_tables": 18,
+    "decoded_maps": 6,
+    "archive_readback_after_reload": {
+      "page": "原生封存查閱 / deadpersons_n_value",
+      "indexeddb_archive_loaded": true,
+      "dead_people_rows_available": 18481,
+      "history_rows_available": 168346,
+      "visible_dead_people_rows": 50,
+      "pagination": "第 1 / 370 頁・顯示 50 / 18,481 筆"
+    },
+    "browser_errors": {
+      "console_errors": 0,
+      "page_errors": 0
+    },
+    "final_url": "http://localhost:4174/",
+    "final_dom_sha256": "21e6bf5219c57e247893bc95a7f04130d6820501ce4f232fe07b438dde26f074",
+    "final_dom_bytes": 25888,
+    "final_accessibility_sha256": "fcbcb939f4bd53ff631b4e00f7a09145081f0978a6e0392a8e1e30b68bd8e084",
+    "final_screenshot_sha256": "8b6258ce94a583ef53a63838aca95fcae9b7c8ced9024db9c550e023c456d6e0",
+    "final_screenshot_bytes": 1012477,
+    "local_storage_observation": [
+      {
+        "name": "wordgame-sect-save-v26",
+        "value_state": "hashed",
+        "value_sha256": "bae54951317dedc2ea27caf15a021825d12895bfd28bf4a43aca41564abb1443"
+      }
+    ],
+    "source_hashes": {
+      "src/main.mjs": "1bc259d96ca0b8375ad03f2a61eb7c9c4d29f2897e7c2fadedff2d77895c343c",
+      "src/game.mjs": "4652905c32c7231e5fd5a1ee66bbdd3ac787700da134ce54975d282c8f1d75c3",
+      "scripts/serve_game.mjs": "f9ef28fd9ffb0bf2f48edadafb6332594e8ae00264e82501dd5918b2235dfbc4",
+      "test/ui.test.mjs": "7f9b2bc2da917020424dc0e463f34a20ca406a6a64b99d89ae8bdd785b85a1c6"
+    }
+  },
+  "native_app_writeback": "none; scenario used the prototype's read-only native-save endpoints and a temporary browser profile",
+  "limitations": [
+    "REA storage capture hashes local storage but does not expose IndexedDB values; successful post-reload archive UI readback is behavioral evidence that the stored archive can be loaded.",
+    "Original-app reload acceptance of exported native .sa data remains unverified.",
+    "Archived dead-person and history rows remain read-only data rather than equivalent playable records.",
+    "Original-app pixel parity, Unity RNG sequence parity, and complete gameplay equivalence remain unverified.",
+    "Network request/response bodies and browser host architecture were not captured."
+  ],
+  "matrix_integrity": {
+    "status": "PASS",
+    "rows": 20,
+    "columns": 7,
+    "evidence_references": 1036,
+    "unique_evidence_references": 481,
+    "missing_references": 0,
+    "missing_paths": [],
+    "evidence_json_files_parsed": 249,
+    "invalid_json": 0,
+    "invalid_json_paths": [],
+    "json_scope": "All *.json files under research/evidence, recursively",
+    "checked_at": "2026-10-29T09:36:32+08:00",
+    "matrix_sha256": "173105154c3b2d7929f79e7a064364762fadbeaa1defcba1a566c332cf98faa8"
+  }
+}

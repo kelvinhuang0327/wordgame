@@ -1,0 +1,15 @@
+
+> sect-recreation-research@0.1.0 analyze:native-censor
+> python3 -B scripts/analyze_native_censor.py
+
+{
+  "status": "PARTIAL_WITH_LIMITATIONS",
+  "term_count": 326,
+  "unique_term_count": 303,
+  "replacement": "***",
+  "list_add": "System.Collections.Generic.List`1.Add",
+  "old_value_contents_verified": false,
+  "returns_original_input": true,
+  "evidence": "research/evidence/native-censor-analysis.json",
+  "runtime_source": "src/native-censor-terms.mjs"
+}

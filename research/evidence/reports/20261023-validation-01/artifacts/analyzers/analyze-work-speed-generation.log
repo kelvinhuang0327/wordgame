@@ -1,0 +1,8 @@
+
+> sect-recreation-research@0.1.0 analyze:work-speed-generation
+> python3 scripts/analyze_native_work_speed_generation.py
+
+wrote /Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-work-speed-generation.json
+flashworknum rate key: work{num}tar{slot}speed
+cwtime input key: work{type}tar{slot}speed
+confidence: derived-static

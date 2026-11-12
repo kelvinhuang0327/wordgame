@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_NATIVE_POLL_LOOP_MODELED",
+  "scope": "Browser time-control scheduler only; does not claim all mainloop0 gameplay side effects are equivalent.",
+  "authority": "hash-pinned shipped ARM64/IL2CPP static analysis plus local implementation and focused tests",
+  "source_evidence": {
+    "path": "research/evidence/native-time-loop-analysis.json",
+    "sha256": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
+    "status": "PASS_STATIC_SPEED_AND_FIRST_CHECK_ORDER; RUNTIME_ACTIVATION_PHASE_UNVERIFIED",
+    "native_speed_options": [
+      {
+        "index": 0,
+        "key": "speed0",
+        "label": "快",
+        "wait_seconds": 0.5
+      },
+      {
+        "index": 1,
+        "key": "speed1",
+        "label": "普通",
+        "wait_seconds": 1.0
+      },
+      {
+        "index": 2,
+        "key": "speed2",
+        "label": "慢",
+        "wait_seconds": 2.0
+      },
+      {
+        "index": 3,
+        "key": "speed3",
+        "label": "很慢",
+        "wait_seconds": 4.0
+      }
+    ],
+    "mainloop_cycle_order": [
+      "check_flag_and_run_mainloop0",
+      "read gamespeed",
+      "index dns.waittime",
+      "yield WaitForSeconds",
+      "repeat"
+    ],
+    "tick_is_single_step": true,
+    "runtime_phase_limitation": "Hash-pinned MoveNext evidence shows mainloop0 executes before the first WaitForSeconds. Exact StartCoroutine activation relative to app rendering/input, scheduling jitter, and background-tab throttling remain runtime-unverified.",
+    "coroutine_first_move": {
+      "method": "root+<mainloop>d__332.MoveNext()",
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__mainloop_d__332.txt",
+      "sha256": "bf1a17efb60522b28a3dba104921d8acfc09473641523b04c10bb02188f177e9",
+      "binary_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "initial_state_order": [
+        "check and clear coroutine state",
+        "call root.mainloop0",
+        "read gamespeed and index dns.waittime",
+        "yield WaitForSeconds"
+      ],
+      "interpretation": "The first coroutine MoveNext checks before its first wait; this does not pin the runtime frame at which Unity starts the coroutine."
+    }
+  },
+  "prototype": {
+    "files": {
+      "src/native-time-loop.mjs": "072143008cabbb5332cf760e618af12e0e241aef66baf4d58ff091df5600a72c",
+      "src/main.mjs": "8db3e07b29123b3f0324c3d671f5377823e05a4888d813b8fa1eafa562294346",
+      "test/native-time-loop.test.mjs": "37687377fb774b957c41a54937079cd6623422f832a4961425511af905646885",
+      "test/ui.test.mjs": "01ac5c9fc4f3ce5a9a6f55e4a8d68b9a29008307a90277685e6a6b958fea3e93"
+    },
+    "behavior": "A browser session with an active game checks immediately, then waits for the selected native interval after each check. An idle check never advances time. A queued request advances one xun and is cleared; a second click before that check cancels it. Speed changes affect the next wait, not the wait already scheduled.",
+    "startup_phase": "The loop helper checks synchronously when start() is called, before scheduling its first delay, matching the hash-pinned MoveNext check-before-yield order. Unity StartCoroutine activation relative to app rendering/input is not established.",
+    "non_browser_test_harness": "UI tests without a browser window use the one-shot fallback; the shared scheduler helper is exercised separately with injected timers.",
+    "visible_calendar_projection": {
+      "behavior": "The visible date is captured from the current save time before advanceSeason mutates the logical time. It remains on that pre-increment date after the one-shot tick and refreshes from the now-advanced save time on the next request or on load/import.",
+      "save_effect": "No new calendar field is added to the save; seasonCount/year/month/xun remain the committed logical time.",
+      "scope": "Status-sidebar date and one-shot completion toast.",
+      "basis": "research/evidence/native-time-speed-disassembly.txt and research/evidence/native-time-loop-analysis.json",
+      "controlled_original_runtime": "UNVERIFIED"
+    }
+  },
+  "verification": {
+    "command": "node --test test/native-time-loop.test.mjs test/ui.test.mjs",
+    "result": "PASS",
+    "tests_passed": 70,
+    "tests_failed": 0,
+    "coverage": [
+      "immediate first check",
+      "idle does not advance",
+      "one pending xun per check",
+      "current wait survives a speed change",
+      "loop stop cancels the timer",
+      "invalid interval stops the loop",
+      "existing UI time queue and cancellation behavior"
+    ],
+    "latest_incremental_ui_check": {
+      "command": "node --test --test-reporter=tap --test-name-pattern='matches the six prototype primary tabs and keeps secondary routes reachable' test/ui.test.mjs",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped_by_name_filter": 116,
+      "assertions": "The six primary tabs and secondary routes remain reachable; queued one-shot time and rendered date assertions still pass.",
+      "checked_at": "2026-11-04T04:57:08+08:00"
+    },
+    "latest_full_suite": {
+      "status": "PASS",
+      "command": "npm test",
+      "runtime": "Node v20.19.5",
+      "passed": 571,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 7938.150833,
+      "checked_at": "2026-10-28T20:06:21+08:00"
+    },
+    "latest_time_loop_check": {
+      "commands": [
+        "node --check src/native-time-loop.mjs",
+        "node --check test/native-time-loop.test.mjs",
+        "node --test --test-reporter=dot test/native-time-loop.test.mjs"
+      ],
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "coverage": [
+        "synchronous first check",
+        "one queued xun per check",
+        "speed change applies after current wait",
+        "stop/cancel",
+        "invalid interval"
+      ],
+      "checked_at": "2026-11-04T04:57:08+08:00"
+    }
+  },
+  "remaining_unknowns": [
+    "Controlled original-app click-to-tick timing and exact Unity StartCoroutine activation relative to render/input.",
+    "Browser background-tab throttling and scheduling jitter relative to Unity WaitForSeconds.",
+    "Other root.mainloop0 gameplay formulas and side effects remain independently partial or unresolved."
+  ]
+}

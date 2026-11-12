@@ -1,0 +1,35 @@
+{
+  "evidence_version": 1,
+  "checked_at": "2026-11-01",
+  "feature": "Expulsion detail control visibility",
+  "native_source": {
+    "analysis": "research/evidence/native-exile-button-binding-analysis.json",
+    "finding": "STATIC_LISTENER_CHAIN_AND_HIDDEN_DETAIL_CONTROL_VERIFIED",
+    "button_path": "Canvas1/allc/info/rect/content/text0/bt",
+    "serialized_active_self": false,
+    "listener_add_call": "0x00B89308",
+    "detail_refresh_call": "0x00B8E6A4",
+    "refresh_method": "root.showinfo0(System.Int32 type = 0)",
+    "set_active_false_call": "0x00B86560",
+    "interpretation": "The shipped detail flow adds the Button callback, then calls showinfo0; showinfo0 resolves text0/bt and calls GameObject.SetActive(false). The prototype should keep the detail control hidden after refresh."
+  },
+  "prototype_change": {
+    "files": {
+      "src/main.mjs": "407db748104a8a4e71c8f6b5df33683035ec49cae43e5524f9160fa9d2ebb07f",
+      "src/styles.css": "353bd856da6cf14f1f6504243354e6dcbfbf8c27cdc040f44329782660f78e1b",
+      "test/ui.test.mjs": "596032a3008a1dfc954e1a034edb5041725e56151f7cafaf68ebda6b9af2fe3e"
+    },
+    "behavior": "The callback-bearing button node remains in the detail DOM with the hidden attribute; CSS enforces display:none. The underlying expulsion state transition and confirmation callback remain available to the modeled event path."
+  },
+  "verification": {
+    "static_analyzer_command": "uv run --with UnityPy==1.25.0 -- python -B scripts/analyze_native_exile_button_binding.py",
+    "static_analyzer": "PASS; all pinned source hashes and new ARM64 call targets match.",
+    "syntax": "node --check src/main.mjs && node --check test/ui.test.mjs: PASS",
+    "focused_ui": "node --test --test-reporter=spec test/ui.test.mjs: 108 passed, 0 failed",
+    "regression": "The selected disciple detail contains the expel node with hidden; departed disciple details omit the node."
+  },
+  "limitations": [
+    "No controlled click or runtime instrumentation was captured in the original app.",
+    "The static analysis proves the hidden state on the decoded detail-refresh path; it does not claim visibility behavior outside that path."
+  ]
+}

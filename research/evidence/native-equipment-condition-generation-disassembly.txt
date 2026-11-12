@@ -1,0 +1,57 @@
+建立門派 1.368 build 4 — 法器條件生成（精選指令）
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Authority: Cpp2IL-generated ARM64 listing and generated IL2CPP field layout.
+Addresses are target-relative virtual addresses. This is static evidence, not a
+controlled original-app crafting observation.
+
+Source listing hashes:
+  root.txt  04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+  cond.txt  94d58250adf1510dbf28ee381f44bdd6323d6060e6348cba9f8606849fa6e260
+  _PrivateImplementationDetails_.cs
+    95e25e267ec6667928ee92b9e5a7788f613d051fb61e363c7aec727e32302568
+
+1. cond.c1 is an eight-entry Int32 array
+
+Generated field layout: cond.c1 is Int32[] at +0x18. `cond..ctor`
+allocates an Int32[8], calls RuntimeHelpers.InitializeArray using the static
+pointer established at 0x00B33C94–0x00B33C98, and stores the array at +0x18 at
+0x00B33CDC. The recovered 32-byte static initializer at field offset 0x208
+decodes to eight little-endian Int32 values equal to 1. The field-to-RVA
+association is derived from the Cpp2IL-generated constructor and static-field
+dump; it has not been runtime-observed.
+
+2. Quality roll and level-four special conditions
+
+The condition path begins at 0x00B773B0 with Random.get_value, called at
+0x00B773B4. The forge level saved in W20 is compared with 4. For level >= 4,
+the roll selects exactly one special condition and exits the ordinary path:
+
+  0x00B773B8–0x00B773F4  roll < 0.05  -> c1[5] = 2
+  0x00B773F8–0x00B77434  roll < 0.10  -> c1[6] = 2
+  0x00B77438–0x00B77474  roll < 0.15  -> c1[7] = 2
+
+The thresholds are single-precision constants loaded at 0x00B773C0,
+0x00B77400, and 0x00B77440. The common store writes value 2 at 0x00B77600–
+0x00B77604 and then skips the ordinary condition path.
+
+3. Ordinary one-, two-, and three-condition paths
+
+  0x00B77478–0x00B774E0  roll < 0.30  -> one selected c1 entry = 2
+  0x00B774E4–0x00B77560  roll < 0.50  -> selected entry and next entry = 2
+  0x00B77564–0x00B77604  roll < 0.60  -> selected entry and next two = 2
+  0x00B77608              otherwise   -> no ordinary c1 write
+
+Each ordinary path calls Random.Range with float bounds 0 and 4.99 (the
+0x409FAE14f constant at 0x00B77498, 0x00B774F8, and 0x00B77578). The returned
+float is converted toward zero with FCVTZS. Consecutive indexes wrap from 4 to
+0, as shown by the CSINC sequences at 0x00B77520–0x00B7752C and
+0x00B775A8–0x00B775C0.
+
+The prototype reproduces these c1 value transitions and stores the generated
+Int32[8] on crafted gear. It does not reproduce Unity's global RNG state or
+sampling distribution. The companion scalar-selection analysis uses the
+confirmed [39,20,20,7,7,3,3,1] weights; the direct FieldInfo-to-FieldRVA mapping
+is documented in native-linggen-percent-initializer-analysis.json. Effect 9
+death handling remains partial. Effect 10 now reproduces and displays the
+`_work[2]` exploration percentage; native chooser/preview/target-speed reads
+are mapped, while full expedition progression and rewards remain unresolved.

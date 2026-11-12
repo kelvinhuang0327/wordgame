@@ -1,0 +1,24 @@
+Validation report file inventory (SHA256SUMS.txt hashes the listed files and this manifest):
+artifacts/http-api-smoke.log
+artifacts/http-api-smoke.mjs
+artifacts/isolated-server.stderr.log
+artifacts/isolated-server.stdout.log
+artifacts/itemtohome-analysis.log
+artifacts/legacy-analysis.log
+artifacts/live-localhost-smoke.log
+artifacts/node-test-coverage.log
+artifacts/npm-dependencies.log
+artifacts/npm-scripts.log
+artifacts/npm-test.log
+artifacts/syntax-check.log
+asset-integrity.json
+baseline-verification.json
+bugs.json
+combat-path-followup.md
+commands.md
+environment.json
+report.md
+source-baseline.json
+source-manifest.sha256
+test-matrix.csv
+validation-summary.json

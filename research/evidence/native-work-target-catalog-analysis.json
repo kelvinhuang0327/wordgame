@@ -1,0 +1,549 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "question": "Which localized labels can be attached to the native W3–W6 target-table indices?",
+  "evidence_inputs": {
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "localization_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "recovered_static_data_sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+    "target_handler_analysis_sha256": "78e86e7da7f1aae3524574581b9be93d7df567dd15c852e47c1bddc23c14bfdb",
+    "target_unlock_analysis_sha256": "0dce5d380457a7989b92d13d96a02e7459c50a2379b2448f2b424e1e2c90b0bc"
+  },
+  "native_changeworktar_literals": {
+    "g": [
+      {
+        "reference_instructions": [
+          "0xbb069c",
+          "0xbb06a0"
+        ],
+        "literal_index": 10212,
+        "storage_address": "0x1e6c1b0"
+      },
+      {
+        "reference_instructions": [
+          "0xbb0b9c",
+          "0xbb0ba0"
+        ],
+        "literal_index": 10212,
+        "storage_address": "0x1e6c1b0"
+      },
+      {
+        "reference_instructions": [
+          "0xbb2ca4",
+          "0xbb2ca8"
+        ],
+        "literal_index": 10212,
+        "storage_address": "0x1e6c1b0"
+      }
+    ],
+    "rock": [
+      {
+        "reference_instructions": [
+          "0xbb06c0",
+          "0xbb06c4"
+        ],
+        "literal_index": 11886,
+        "storage_address": "0x1e6f600"
+      },
+      {
+        "reference_instructions": [
+          "0xbb1140",
+          "0xbb1144"
+        ],
+        "literal_index": 11886,
+        "storage_address": "0x1e6f600"
+      },
+      {
+        "reference_instructions": [
+          "0xbb2318",
+          "0xbb231c"
+        ],
+        "literal_index": 11886,
+        "storage_address": "0x1e6f600"
+      }
+    ],
+    "grass": [
+      {
+        "reference_instructions": [
+          "0xbb072c",
+          "0xbb0730"
+        ],
+        "literal_index": 10320,
+        "storage_address": "0x1e6c510"
+      },
+      {
+        "reference_instructions": [
+          "0xbb10e8",
+          "0xbb10ec"
+        ],
+        "literal_index": 10320,
+        "storage_address": "0x1e6c510"
+      },
+      {
+        "reference_instructions": [
+          "0xbb2be0",
+          "0xbb2be4"
+        ],
+        "literal_index": 10320,
+        "storage_address": "0x1e6c510"
+      }
+    ],
+    "dan": [
+      {
+        "reference_instructions": [
+          "0xbb07a4",
+          "0xbb07a8"
+        ],
+        "literal_index": 9241,
+        "storage_address": "0x1e6a358"
+      },
+      {
+        "reference_instructions": [
+          "0xbb0c84",
+          "0xbb0c88"
+        ],
+        "literal_index": 9241,
+        "storage_address": "0x1e6a358"
+      },
+      {
+        "reference_instructions": [
+          "0xbb2014",
+          "0xbb2018"
+        ],
+        "literal_index": 9241,
+        "storage_address": "0x1e6a358"
+      }
+    ],
+    "r": [
+      {
+        "reference_instructions": [
+          "0xbb07b0",
+          "0xbb07b4"
+        ],
+        "literal_index": 11774,
+        "storage_address": "0x1e6f280"
+      },
+      {
+        "reference_instructions": [
+          "0xbb0c10",
+          "0xbb0c14"
+        ],
+        "literal_index": 11774,
+        "storage_address": "0x1e6f280"
+      },
+      {
+        "reference_instructions": [
+          "0xbb23dc",
+          "0xbb23e0"
+        ],
+        "literal_index": 11774,
+        "storage_address": "0x1e6f280"
+      }
+    ],
+    "mlevel": [
+      {
+        "reference_instructions": [
+          "0xbb07bc",
+          "0xbb07c0"
+        ],
+        "literal_index": 11267,
+        "storage_address": "0x1e6e2a8"
+      },
+      {
+        "reference_instructions": [
+          "0xbb0aa8",
+          "0xbb0aac"
+        ],
+        "literal_index": 11267,
+        "storage_address": "0x1e6e2a8"
+      }
+    ],
+    "equip": [
+      {
+        "reference_instructions": [
+          "0xbb0804",
+          "0xbb0808"
+        ],
+        "literal_index": 9547,
+        "storage_address": "0x1e6ace8"
+      },
+      {
+        "reference_instructions": [
+          "0xbb0af0",
+          "0xbb0af4"
+        ],
+        "literal_index": 9547,
+        "storage_address": "0x1e6ace8"
+      }
+    ]
+  },
+  "target_catalogs": {
+    "3": {
+      "name_prefix": "g",
+      "mapping_confidence": "derived",
+      "mapping_basis": [
+        "The shipped changeworktar category-3 branch selects the 'g' target-name prefix at a pinned native instruction site.",
+        "The localization contains 8 sequential gN labels, and the saved per-slot integer is read as the target-table index.",
+        "The recovered worklock[3] and worktime[3] tables both have 8 entries."
+      ],
+      "native_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "localized_options": [
+        {
+          "index": 0,
+          "localization_key": "g0",
+          "name": "月下草"
+        },
+        {
+          "index": 1,
+          "localization_key": "g1",
+          "name": "赤紅靈果"
+        },
+        {
+          "index": 2,
+          "localization_key": "g2",
+          "name": "凝露花"
+        },
+        {
+          "index": 3,
+          "localization_key": "g3",
+          "name": "混元根"
+        },
+        {
+          "index": 4,
+          "localization_key": "g4",
+          "name": "無根玄葉"
+        },
+        {
+          "index": 5,
+          "localization_key": "g5",
+          "name": "狐哭竹"
+        },
+        {
+          "index": 6,
+          "localization_key": "g6",
+          "name": "煙雲錦芝"
+        },
+        {
+          "index": 7,
+          "localization_key": "g7",
+          "name": "七寶靈枝"
+        }
+      ],
+      "table_lengths": {
+        "worklock[3]": 8,
+        "worktime[3]": 8
+      }
+    },
+    "4": {
+      "name_prefix": "r",
+      "mapping_confidence": "derived",
+      "mapping_basis": [
+        "The shipped changeworktar category-4 branch selects the 'r' target-name prefix at a pinned native instruction site.",
+        "The localization contains 8 sequential rN labels, and the saved per-slot integer is read as the target-table index.",
+        "The recovered worklock[4] and worktime[4] tables both have 8 entries."
+      ],
+      "native_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "localized_options": [
+        {
+          "index": 0,
+          "localization_key": "r0",
+          "name": "青玉"
+        },
+        {
+          "index": 1,
+          "localization_key": "r1",
+          "name": "銅晶"
+        },
+        {
+          "index": 2,
+          "localization_key": "r2",
+          "name": "玄鐵"
+        },
+        {
+          "index": 3,
+          "localization_key": "r3",
+          "name": "黑金"
+        },
+        {
+          "index": 4,
+          "localization_key": "r4",
+          "name": "曜紅金木"
+        },
+        {
+          "index": 5,
+          "localization_key": "r5",
+          "name": "凝靈軟石"
+        },
+        {
+          "index": 6,
+          "localization_key": "r6",
+          "name": "亂紋蒼玉"
+        },
+        {
+          "index": 7,
+          "localization_key": "r7",
+          "name": "九棱玄晶"
+        }
+      ],
+      "table_lengths": {
+        "worklock[4]": 8,
+        "worktime[4]": 8
+      }
+    },
+    "5": {
+      "name_prefix": "dan",
+      "mapping_confidence": "derived",
+      "mapping_basis": [
+        "The shipped changeworktar category-5 branch selects the 'dan' target-name prefix at a pinned native instruction site.",
+        "The localization contains 11 sequential danN labels, and the saved per-slot integer is read as the target-table index.",
+        "The recovered worklock[5] and worktime[5] tables both have 11 entries.",
+        "The matching dan cost table also has 11 entries."
+      ],
+      "native_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "localized_options": [
+        {
+          "index": 0,
+          "localization_key": "dan0",
+          "name": "還春丹"
+        },
+        {
+          "index": 1,
+          "localization_key": "dan1",
+          "name": "築基丹"
+        },
+        {
+          "index": 2,
+          "localization_key": "dan2",
+          "name": "結金散"
+        },
+        {
+          "index": 3,
+          "localization_key": "dan3",
+          "name": "成嬰丹"
+        },
+        {
+          "index": 4,
+          "localization_key": "dan4",
+          "name": "逍遙丹"
+        },
+        {
+          "index": 5,
+          "localization_key": "dan5",
+          "name": "再造丹"
+        },
+        {
+          "index": 6,
+          "localization_key": "dan6",
+          "name": "破魔丹"
+        },
+        {
+          "index": 7,
+          "localization_key": "dan7",
+          "name": "辟劫丹"
+        },
+        {
+          "index": 8,
+          "localization_key": "dan8",
+          "name": "合道丹"
+        },
+        {
+          "index": 9,
+          "localization_key": "dan9",
+          "name": "通天丹"
+        },
+        {
+          "index": 10,
+          "localization_key": "dan10",
+          "name": "洗髓丹"
+        }
+      ],
+      "table_lengths": {
+        "worklock[5]": 11,
+        "worktime[5]": 11,
+        "dancost": 11
+      }
+    },
+    "6": {
+      "name_prefix": "mlevel",
+      "mapping_confidence": "derived",
+      "mapping_basis": [
+        "The shipped changeworktar category-6 branch selects the 'mlevel' target-name prefix at a pinned native instruction site.",
+        "The localization contains 8 sequential mlevelN labels, and the saved per-slot integer is read as the target-table index.",
+        "The recovered worklock[6] and worktime[6] tables both have 8 entries.",
+        "The matching mlevel cost table also has 8 entries."
+      ],
+      "native_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "localized_options": [
+        {
+          "index": 0,
+          "localization_key": "mlevel0",
+          "name": "荒階"
+        },
+        {
+          "index": 1,
+          "localization_key": "mlevel1",
+          "name": "洪階"
+        },
+        {
+          "index": 2,
+          "localization_key": "mlevel2",
+          "name": "宙階"
+        },
+        {
+          "index": 3,
+          "localization_key": "mlevel3",
+          "name": "宇階"
+        },
+        {
+          "index": 4,
+          "localization_key": "mlevel4",
+          "name": "黃階"
+        },
+        {
+          "index": 5,
+          "localization_key": "mlevel5",
+          "name": "玄階"
+        },
+        {
+          "index": 6,
+          "localization_key": "mlevel6",
+          "name": "地階"
+        },
+        {
+          "index": 7,
+          "localization_key": "mlevel7",
+          "name": "天階"
+        }
+      ],
+      "table_lengths": {
+        "worklock[6]": 8,
+        "worktime[6]": 8,
+        "equipcost": 8
+      }
+    }
+  },
+  "w3_w4": {
+    "status": "derived",
+    "category_prefixes": {
+      "3": "g",
+      "4": "r"
+    },
+    "label_reference_sites": {
+      "3": [
+        "0xbb0b9c",
+        "0xbb0ba0"
+      ],
+      "4": [
+        "0xbb0c10",
+        "0xbb0c14"
+      ]
+    },
+    "raw_branch_targets": {
+      "0xbb0a24": {
+        "target": "0xbb0b24",
+        "condition_code": 13
+      },
+      "0xbb0a2c": {
+        "target": "0xbb0ba8",
+        "condition_code": 0
+      },
+      "0xbb0b28": {
+        "target": "0xbb0c90",
+        "condition_code": 0
+      },
+      "0xbb0b30": {
+        "target": "0xbb12b8",
+        "condition_code": 1
+      }
+    },
+    "worklock_lengths": {
+      "3": 8,
+      "4": 8
+    },
+    "worktime_lengths": {
+      "3": 8,
+      "4": 8
+    },
+    "localized_option_counts": {
+      "3": 8,
+      "4": 8
+    }
+  },
+  "prototype_behavior": {
+    "work3": "Per-slot values 0–7 display localized g0–g7 herb names.",
+    "work4": "Per-slot values 0–7 display localized r0–r7 ore names.",
+    "work5": "Per-slot values 0–10 display localized dan0–dan10 labels.",
+    "work6": "Per-slot values 0–7 display localized mlevel0–mlevel7 labels.",
+    "out_of_range_imports": "Preserved as legacy values and excluded from new selectable options."
+  },
+  "limitations": [
+    "W3/W4 names are derived from the pinned category branches, target-name prefixes, localization keys, and matching worklock/worktime table lengths; controlled original-app menu output is unavailable.",
+    "The W5/W6 name-to-index relationship is derived from target-index flow, native prefix use, matching localized key sequences, and matching native table lengths; controlled original-app menu output is unavailable.",
+    "Exact per-slot menu order/visibility and role-gate presentation remain unresolved. The normalized retarspeed-to-cwtime speed-key linkage is verified; reward/output behavior beyond the covered branches and original-runtime parity remain incomplete."
+  ],
+  "verification": {
+    "status": "PASS",
+    "analyzer": "npm run analyze:work-target-catalogs",
+    "hash_pins_verified": {
+      "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+      "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "static_data": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+      "target_unlock": "0dce5d380457a7989b92d13d96a02e7459c50a2379b2448f2b424e1e2c90b0bc"
+    },
+    "target_handler_report_sha256": "78e86e7da7f1aae3524574581b9be93d7df567dd15c852e47c1bddc23c14bfdb",
+    "changeworktar_instruction_count": 2883,
+    "localized_option_counts": {
+      "3": 8,
+      "4": 8,
+      "5": 11,
+      "6": 8
+    },
+    "checked_at": "2026-10-23T09:58:09+00:00"
+  }
+}

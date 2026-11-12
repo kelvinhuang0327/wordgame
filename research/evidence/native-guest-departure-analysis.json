@@ -1,0 +1,154 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "application": "/Applications/建立門派.app/Wrapper/ProductName.app",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned shipped ARM64 UnityFramework and Cpp2IL person method/field listings.",
+  "event_records": {
+    "event_63": {
+      "personal_record": "[native-time, 63, source-person-id, target-person-id]",
+      "root_payload": [
+        63,
+        "source-person-id",
+        "target-person-id"
+      ],
+      "history_order": "Target person.addhistory precedes root.addhistorya."
+    },
+    "event_64": {
+      "personal_record": "[native-time, 64, source-person-id, target-person-id]",
+      "root_payload": [
+        64,
+        "source-person-id",
+        "target-person-id"
+      ],
+      "history_order": "Target person.addhistory precedes root.addhistorya; person.leavec(-1) follows the root event record.",
+      "capture_setters": {
+        "live": false,
+        "leave": true,
+        "partner0": "source-person-id"
+      }
+    },
+    "personal_time": "person.addhistory obtains its first item from native helper 0x00B2B388; this decoder does not resolve its displayed time semantics."
+  },
+  "leavec_relationships": {
+    "temporary_dedup_list": "person.ac, private List<Int32> at +0x188; leavec clears it, seeds p0n (normally -1), checks Contains before relation processing, and records processed IDs.",
+    "visit_order": [
+      "partner",
+      "master",
+      "father",
+      "mother",
+      "children",
+      "apprentices",
+      "refriends"
+    ],
+    "relation_codes": {
+      "partner": 3,
+      "master": 4,
+      "father": 5,
+      "mother": 5,
+      "child_father_matches_source": 1,
+      "other_child": 2,
+      "apprentice": 0,
+      "refriend": -1
+    },
+    "master_probability": "master.apprentices.IndexOf(source.id); UnityEngine.Random.value < Single(1) / Single(index + 1), with a strict comparison and no draw when this master ID is already in ac."
+  },
+  "relaleave_effects": {
+    "eligibility": [
+      "related person exists",
+      "live is true",
+      "leave is false",
+      "guest is false",
+      "ispet is false"
+    ],
+    "feel": "related person._feel -= 10; person.onchange = true",
+    "personal_record": "[native-time, 68, relation-code, source-person-id]",
+    "root_payload": [
+      68,
+      "source-person-id",
+      "relation-code",
+      "related-person-id"
+    ]
+  },
+  "prototype_status": {
+    "modeled": [
+      "Events 63 and 64 now write both target-person and root histories with unknown native time preserved explicitly.",
+      "Event 64 models known-record leavec relationship order, relation-code payloads, eligibility, event-68 feel penalties, and duplicate suppression.",
+      "Event-64 Traditional Chinese log text uses eventt640/eventt641 wording from the extracted resource evidence."
+    ],
+    "unresolved": [
+      "root.checkprot type-1 patrol injury and secondary resource fallout before event 64.",
+      "Unity global random-stream parity, including any draws consumed by unresolved checkprot fallout.",
+      "Personal history time display and original-app runtime comparison."
+    ]
+  },
+  "checked_instruction_words": {
+    "0xb49268": "0x97fffdaa",
+    "0xb49284": "0x11000529",
+    "0xb49288": "0xb9001ea9",
+    "0xb492a4": "0xb9001abf",
+    "0xb492fc": "0x97ff8306",
+    "0xb49320": "0x9406e573",
+    "0xb4936c": "0x9400014d",
+    "0xb49414": "0x9406e895",
+    "0xb4942c": "0x942e7507",
+    "0xb49430": "0x1e282000",
+    "0xb49434": "0x54000185",
+    "0xb49444": "0x94000117",
+    "0xb49460": "0x97ff82ad",
+    "0xb4967c": "0x94000089",
+    "0xb49774": "0x9400004b",
+    "0xb4986c": "0x9400000d",
+    "0xb498f0": "0x39418268",
+    "0xb498fc": "0x3944da68",
+    "0xb49904": "0x39456268",
+    "0xb4990c": "0x3941e268",
+    "0xb4992c": "0x51002908",
+    "0xb49930": "0xb9013a68",
+    "0xb49938": "0x39004268",
+    "0xb49964": "0x52800889",
+    "0xb49974": "0xb9002834",
+    "0xb49980": "0xb9402aa8",
+    "0xb49988": "0xaa1303e0",
+    "0xb499d0": "0x52800889",
+    "0xb499d4": "0xb9002029",
+    "0xb499e0": "0xb9402aa9",
+    "0xb499f0": "0xb9002834",
+    "0xb499fc": "0xb9402a68",
+    "0xb49a20": "0x1400a454",
+    "0xb106f0": "0x528007e9",
+    "0xb1071c": "0x9400d2e2",
+    "0xb10758": "0x528007e9",
+    "0xb10788": "0x940188fa",
+    "0xb132a8": "0x52800809",
+    "0xb132d4": "0x9400c7f4",
+    "0xb13300": "0x52800809",
+    "0xb13330": "0x94017e10",
+    "0xb13340": "0x9400d7a1"
+  },
+  "checked_call_targets": {
+    "0xb49268": "0xb48910",
+    "0xb49320": "0xd028ec",
+    "0xb4936c": "0xb498a0",
+    "0xb49414": "0xd03668",
+    "0xb4942c": "0x16e6848",
+    "0xb49444": "0xb498a0",
+    "0xb1071c": "0xb452a4",
+    "0xb10788": "0xb72b70",
+    "0xb132d4": "0xb452a4",
+    "0xb13330": "0xb72b70",
+    "0xb13340": "0xb491c4"
+  },
+  "checked_branch_targets": {
+    "0xb49a20": "0xb72b70"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "cpp2il_person_dump": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_person_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  },
+  "disassembly_file": "research/evidence/native-guest-departure-disassembly.txt"
+}

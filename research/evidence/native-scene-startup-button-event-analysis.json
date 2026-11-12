@@ -1,0 +1,375 @@
+{
+  "date": "2026-10-22",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "unity_version": "2022.3.62f3"
+  },
+  "source_files": [
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+      "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+      "bytes": 1292904
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+      "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "bytes": 313312
+    }
+  ],
+  "scene_inventory": {
+    "game_object_count": 1744,
+    "mono_behaviour_count": 2251,
+    "button_component_count": 403,
+    "root_components": [
+      {
+        "mono_behaviour_path_id": 7029,
+        "game_object_path_id": 996,
+        "game_object_name": "root",
+        "script_path_id": 273,
+        "script": {
+          "class": "root",
+          "namespace": "",
+          "assembly": "Assembly-CSharp"
+        }
+      }
+    ],
+    "button_typetree_error_example": "ValueError: Expected to read 308 bytes, but only read 32 bytes",
+    "callback_name_scan": {
+      "scope": "raw serialized MonoBehaviour payloads in level0",
+      "encoding_checks": [
+        "UTF-8",
+        "UTF-16LE"
+      ],
+      "results": {
+        "startgame9": {
+          "utf8": 0,
+          "utf16le": 0
+        },
+        "newgame": {
+          "utf8": 0,
+          "utf16le": 0
+        }
+      }
+    },
+    "persistent_button_events": {
+      "scope": "all serialized UnityEngine.UI.Button components in level0; UnityEvent persistent-call records decoded from raw payloads",
+      "decoder_contract": {
+        "serialized_event_tail_offset": 308,
+        "tail_omitted_payload_bytes": 308,
+        "empty_call_array_payload_bytes": 312,
+        "one_persistent_call_payload_bytes": 408,
+        "call_record_fields": [
+          "target PPtr",
+          "target assembly type",
+          "method name",
+          "mode",
+          "argument PPtr",
+          "argument assembly type",
+          "int",
+          "float",
+          "string",
+          "bool",
+          "call state"
+        ]
+      },
+      "button_count": 403,
+      "payload_bytes_by_length": {
+        "308": 143,
+        "312": 247,
+        "408": 13
+      },
+      "persistent_call_count_profile": {
+        "event-tail-omitted": 143,
+        "0": 247,
+        "1": 13
+      },
+      "decoded_call_count": 13,
+      "decoded_calls": [
+        {
+          "button_path_id": 6384,
+          "button_game_object_name": "listsolo",
+          "target_file_id": 0,
+          "target_path_id": 6383,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listsolo"
+        },
+        {
+          "button_path_id": 6409,
+          "button_game_object_name": "info",
+          "target_file_id": 0,
+          "target_path_id": 6408,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "info"
+        },
+        {
+          "button_path_id": 6455,
+          "button_game_object_name": "listsolo",
+          "target_file_id": 0,
+          "target_path_id": 6454,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listsolo"
+        },
+        {
+          "button_path_id": 6523,
+          "button_game_object_name": "shopchoose",
+          "target_file_id": 0,
+          "target_path_id": 6522,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "shopchoose"
+        },
+        {
+          "button_path_id": 6633,
+          "button_game_object_name": "tempperson",
+          "target_file_id": 0,
+          "target_path_id": 6632,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "tempperson"
+        },
+        {
+          "button_path_id": 6650,
+          "button_game_object_name": "lanchoose",
+          "target_file_id": 0,
+          "target_path_id": 6649,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "lanchoose"
+        },
+        {
+          "button_path_id": 6830,
+          "button_game_object_name": "listread",
+          "target_file_id": 0,
+          "target_path_id": 6829,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listread"
+        },
+        {
+          "button_path_id": 6996,
+          "button_game_object_name": "helps",
+          "target_file_id": 0,
+          "target_path_id": 6995,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "helps"
+        },
+        {
+          "button_path_id": 7058,
+          "button_game_object_name": "helps",
+          "target_file_id": 0,
+          "target_path_id": 7057,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "helps"
+        },
+        {
+          "button_path_id": 7116,
+          "button_game_object_name": "petinfo",
+          "target_file_id": 0,
+          "target_path_id": 7115,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "petinfo"
+        },
+        {
+          "button_path_id": 7216,
+          "button_game_object_name": "listsolo",
+          "target_file_id": 0,
+          "target_path_id": 7215,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listsolo"
+        },
+        {
+          "button_path_id": 7425,
+          "button_game_object_name": "listsolo",
+          "target_file_id": 0,
+          "target_path_id": 7424,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listsolo"
+        },
+        {
+          "button_path_id": 7504,
+          "button_game_object_name": "listsolo0",
+          "target_file_id": 0,
+          "target_path_id": 7503,
+          "target_assembly_type_name": "",
+          "method_name": "dis",
+          "mode": 1,
+          "argument_file_id": 0,
+          "argument_path_id": 0,
+          "argument_assembly_type_name": "UnityEngine.Object, UnityEngine",
+          "int_argument": 0,
+          "float_argument": 0.0,
+          "string_argument": "",
+          "bool_argument": false,
+          "call_state": 2,
+          "target_component_type": "MonoBehaviour",
+          "target_component_class": "dishelp",
+          "target_game_object_name": "listsolo0"
+        }
+      ],
+      "new_game_button": {
+        "game_object_name": "gamebt",
+        "path_id": 7184,
+        "persistent_call_count": null,
+        "serialized_bytes": 308
+      },
+      "interpretation": "The 13 serialized persistent callbacks all target dishelp.dis. The gamebt Button has no serialized event tail; this does not exclude runtime-added listeners."
+    }
+  },
+  "managed_listing": {
+    "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "declared_void_method_counts": {
+      "startgame9": 1,
+      "newgame": 1
+    }
+  },
+  "finding": "SCENE_BINDING_UNRESOLVED",
+  "limitations": [
+    "No clear-text startgame9 or newgame name was found in the scanned level0 MonoBehaviour payloads; this does not prove the scene has no callback.",
+    "The persistent Button UnityEvent records were decoded from the observed raw serialized layout, but UnityPy still cannot provide a Button type tree.",
+    "All 13 serialized persistent callbacks target dishelp.dis; the gamebt component has no serialized event tail, but runtime-added listeners remain outside the scene data.",
+    "Runtime-added listeners, indirect delegates, other scenes, and other serialized assets are outside this audit.",
+    "The root.newgame versus root.startgame9 entry route remains unverified; do not use this negative string scan to select a route."
+  ]
+}

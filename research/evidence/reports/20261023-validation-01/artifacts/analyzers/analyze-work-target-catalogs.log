@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:work-target-catalogs
+> python3 scripts/analyze_native_work_target_catalogs.py
+
+{"status": "PASS", "analyzer": "npm run analyze:work-target-catalogs", "hash_pins_verified": {"unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a", "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e", "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4", "localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad", "static_data": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246", "target_unlock": "0dce5d380457a7989b92d13d96a02e7459c50a2379b2448f2b424e1e2c90b0bc"}, "target_handler_report_sha256": "78e86e7da7f1aae3524574581b9be93d7df567dd15c852e47c1bddc23c14bfdb", "changeworktar_instruction_count": 2883, "localized_option_counts": {"3": 8, "4": 8, "5": 11, "6": 8}, "checked_at": "2026-10-23T02:18:30+00:00"}

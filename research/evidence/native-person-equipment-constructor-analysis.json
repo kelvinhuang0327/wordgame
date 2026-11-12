@@ -1,0 +1,86 @@
+{
+  "status": "PASS_HASH_PINNED_PERSON_EQUIP_CONSTRUCTOR_FIELDRVA",
+  "target": {
+    "app_version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  },
+  "person_equip": {
+    "field": "person.equip",
+    "offset": "0xC8",
+    "element_type": "System.Int32",
+    "length": 5,
+    "constructor_values": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "initializer": "new Int32[5] followed by RuntimeHelpers.InitializeArray using the resolved FieldInfo/FieldRVA",
+    "field_info_va": "0x1e57268",
+    "field_rva": {
+      "encoded_usage": "0x800000ab",
+      "usage_kind": "FieldInfo",
+      "field_ref_index": 85,
+      "declaring_type": "<PrivateImplementationDetails>",
+      "local_field_index": 85,
+      "global_field_index": 19659,
+      "field_token": "0x40003c4",
+      "static_blob_field_name": "9A8DCD3F9FF7AA3114E141F03C12989D363EA81FD74C02EEA63C5F41489CB17A",
+      "value_type": "__StaticArrayInitTypeSize=20",
+      "metadata_offset": "0x390180",
+      "length_bytes": 20,
+      "sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a",
+      "field_name_matches_blob_sha256": true
+    },
+    "instruction_words": {
+      "0xb4cca0": "0x90009757",
+      "0xb4cca4": "0x910022f7",
+      "0xb4cca8": "0xf94002e0",
+      "0xb4ccac": "0x528000a1",
+      "0xb4ccb0": "0x97fc1f45",
+      "0xb4ccb4": "0xaa0003f4",
+      "0xb4ccb8": "0xf0009848",
+      "0xb4ccbc": "0x9109a108",
+      "0xb4ccc0": "0xf9400101",
+      "0xb4ccc4": "0xd2800002",
+      "0xb4ccc8": "0x940ce87a",
+      "0xb4cccc": "0xaa1303e0",
+      "0xb4ccd0": "0xf80c8c14",
+      "0xb4ccd4": "0xaa1403e1",
+      "0xb4ccd8": "0x97fc1ef4"
+    }
+  },
+  "sparse_repair_creator_route": {
+    "scope": "root.creatperson plus the identified creatname/set_linggen/addtag/addbookeff/addabookeff bodies",
+    "person_equip_field_accesses": {
+      "root.creatperson": [],
+      "root.creatname": [],
+      "person.set_linggen": [],
+      "person.addtag": [],
+      "person.addbookeff": [],
+      "person.addabookeff": []
+    },
+    "person_setequip_calls": {
+      "root.creatperson": [],
+      "root.creatname": [],
+      "person.set_linggen": [],
+      "person.addtag": [],
+      "person.addbookeff": [],
+      "person.addabookeff": []
+    },
+    "candidate_gate": "The prototype projects equip=[-1,-1,-1,-1,-1] only when all five local equipment slots are known empty.",
+    "confidence": "hash-pinned-derived-static"
+  },
+  "limitations": [
+    "The scan covers the pinned constructor and identified direct creator/helper bodies; indirect, reflective, or later gameplay mutations remain outside the sparse-repair constructor projection.",
+    "This mapping establishes the native row's empty-equipment constructor value only; it does not establish generated .sa acceptance or original-app reload behavior."
+  ]
+}

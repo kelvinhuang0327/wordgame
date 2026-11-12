@@ -1,0 +1,6 @@
+
+> sect-recreation-research@0.1.0 analyze:person-history-year
+> python3 scripts/decode_native_person_history_year.py
+
+PASS: person.addhistory constructs and serializes ID-prefixed history rows; persons_log table binding remains unresolved
+String literal index 13153, value 'year'; output: research/evidence/native-person-history-year-analysis.json

@@ -1,0 +1,87 @@
+建立門派 1.368 build 4 — 逐出師門清理路徑（精選指令）
+Target UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Authority: Cpp2IL-generated ARM64 listing; addresses are target-relative virtual addresses.
+This is a curated excerpt. Full generated listing hashes are recorded below.
+
+Source listing hashes:
+  person.txt  e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be
+  root.txt    04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4
+  equip.txt   10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75
+  person.cs   19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7
+
+1. root.exile(int num): flags are set before person cleanup
+
+0x00B8590C MOV X0, X21
+0x00B85910 MOVZ W1, 0x1
+0x00B85914 MOVZ X2, 0x0
+0x00B85918 BL 0xB402AC              ; person.set_guest(true)
+0x00B8591C MOV X0, X21
+0x00B85920 MOVZ W1, 0x1
+0x00B85924 MOVZ X2, 0x0
+0x00B85928 BL 0xB4027C              ; person.set_leave(true)
+0x00B8592C MOV X0, X21
+0x00B85930 MOVZ X1, 0x0
+0x00B85934 BL 0xB49A2C              ; person.exile()
+
+2. person.exile(): work/equipment cleanup is delegated to leavec0
+
+0x00B49AC8 MOV X0, X19
+0x00B49ACC BL 0xB48910              ; person.leavec0()
+
+3. person.leavec0(): five serialized equip slots are detached
+
+The method reads the equip array at person + 0xC8 and resolves five entries
+at array-data byte offsets +0x20, +0x24, +0x28, +0x2C, and +0x30. Each valid entry is
+passed to equip.set_owner(-2). The first and last call sites are shown here;
+the intervening three use the same setter and -2 argument.
+
+0x00B489DC LDR X8, [X19 + 0xC8]
+0x00B489E0 CBZ X8, 0xB491A0
+0x00B489E4 LDR W9, [X8 + 0x18]
+0x00B489FC LDR W9, [X8 + 0x20]
+...
+0x00B48A60 LDR X0, [X31 + 0x10]
+0x00B48A64 CBZ X0, 0xB491A0
+0x00B48A68 MOVN W1, 0x1             ; 32-bit ~1 = -2
+0x00B48A6C BL 0xB342DC              ; equip.set_owner(-2)
+...
+0x00B48C34 LDR W8, [X8 + 0x30]
+...
+0x00B48CA0 LDR X0, [X31 + 0x10]
+0x00B48CA4 CBZ X0, 0xB491A0
+0x00B48CA8 MOVN W1, 0x1             ; 32-bit ~1 = -2
+0x00B48CAC BL 0xB342DC              ; equip.set_owner(-2)
+
+equip.set_owner(int value) branches on the sign bit. For a negative value it
+skips the nonnegative-owner map path and stores the supplied value in
+equip._owner at +0x38:
+
+0x00B34340 ADRP X21, 0x1306000
+0x00B34344 ADD X21, X21, 0xCB0
+0x00B34348 TBNZ X20, 0x1F, 0xB343E0
+...
+0x00B343E0 STR W20, [X19 + 0x38]
+
+4. person.leavec0(): encoded roles >= 2 are removed from the root map
+
+0x00B48FFC LDR W8, [X19 + 0x90]     ; person._job
+0x00B49000 CMP W8, 0x2
+0x00B4900C B.LT 0xB490D4
+...
+0x00B490B4 LDR W1, [X19 + 0x90]     ; old encoded role
+0x00B490B8 MOVN W2, 0x0             ; p0n = -1 (remove mapping)
+0x00B490BC MOVZ X3, 0x0
+0x00B490C0 BL 0xB9E28C              ; root.setjob(oldRole, -1)
+0x00B490C4 STR W31, [X19 + 0x90]     ; _job = 0 (WZR)
+
+The generated field layout independently identifies person._job at +0x90,
+equip at +0xC8, leave at +0x136, guest at +0x158, equip._owner at +0x38,
+and the relationship references and collections used by person.exile().
+
+5. Remaining control flow
+
+After leavec0, person.exile() traverses partner, parent, child, apprentice,
+and reciprocal-friend structures. root.exile() then records history branches,
+chooses a family path, and calls root.guestevent(). This excerpt does not
+claim those effects are fully reconstructed; see
+native-exile-action-analysis.json for explicit limits.

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_HASH_PINNED_EVENT65_EXPIRY_AND_HISTORY",
+  "target": {
+    "application": "建立门派",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "infohistory_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "history_isil": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "resource_text_export": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "expiry_handler": {
+    "method": "person.adday",
+    "handler_va": "0x00B10790",
+    "known_prefix": {
+      "call_va": "0x00B10798",
+      "callee_va": "0x00B46B6C",
+      "meaning": "person.clearfriends(source)"
+    },
+    "primary_friend_route": {
+      "friend_list_offset": "0x140",
+      "candidate_check_range": "0x00B1079C-0x00B10820",
+      "random_call_va": "0x00B10828",
+      "fallback_condition": "Random.value < 0.5",
+      "accepted_primary_condition": "Random.value >= 0.5"
+    },
+    "persons0_fallback": {
+      "scan_range": "0x00B11504-0x00B1172C",
+      "gates_in_order": [
+        "candidate rejobt lookup",
+        "root.checklive(candidateId)",
+        "candidate native level <= source native level",
+        "candidate ID absent from source enemies",
+        "uint32(rejobt + 1) <= 3 and != 2",
+        "candidate tag 4 or tag 0 selects threshold 0.3; otherwise threshold 0.1",
+        "accept only when Random.value < threshold"
+      ],
+      "enumeration": "dns.persons0 dictionary order; prototype array order parity is unverified"
+    },
+    "equal_sex_terminal": {
+      "range": "0x00B11730-0x00B118C8",
+      "personal_payload": "[65, source.fami, source.id] appended to candidate",
+      "sect_payload": "[65, candidate.id, source.fami, source.id]",
+      "writer_order": ["person.addhistory(candidate)", "root.addhistorya(sectPayload)", "root.guestevent(source)"],
+      "guestevent_call_va": "0x00B118C4",
+      "guestevent_method_va": "0x00B85B28"
+    },
+    "sex_mismatch_routes": {
+      "source_fami_seven": {
+        "branch_range": "0x00B11AE8-0x00B12E7C",
+        "tag13_check_range": "0x00B11AF4-0x00B11B18",
+        "tag13_present": "call source.setfriends(candidate.id) at 0x00B11B28",
+        "tag13_absent": "inspect source.friends.Count and source.enemy0; call source.setfriends(candidate.id) only when the friend list is empty and enemy0 == -1",
+        "empty_list_enemy0_check_range": "0x00B12E50-0x00B12E78",
+        "continuation_va": "0x00B11798"
+      },
+      "source_other_fami": {
+        "branch_range": "0x00B12AEC-0x00B1321C",
+        "first_random_gate": "Random.value < float32(0.1), 0x00B12AEC-0x00B12B04",
+        "tag13_owner": "selected candidate tags at +0xC0, checked at 0x00B12B08-0x00B12B2C",
+        "tag13_present": "call candidate.setfriends(source.id) at 0x00B12B3C",
+        "tag13_absent": "inspect candidate.friends.Count and candidate.enemy0; if candidate.friends is empty and candidate.enemy0 == -1, call candidate.setfriends(source.id); otherwise use the setfriends0 route",
+        "setfriends0_gate": "Random.value < float32(0.01), 0x00B131F0-0x00B13208",
+        "setfriends0_call_va": "0x00B13218",
+        "setfriends0_method_va": "0x00B404C8",
+        "setfriends0_semantics": "read candidate.friends[0] when present, call candidate.defriends(friendId) once, then candidate.setfriends(source.id)",
+        "continuation_va": "0x00B11798"
+      },
+      "common_history_writer": "All observed sex-mismatch branches rejoin at 0x00B11798; history is written even when no relationship helper changes a list.",
+      "helpers": {
+        "setfriends": "0x00B402EC-0x00B404C0",
+        "setfriends0": "0x00B404C8-0x00B40564",
+        "defriends": "0x00B4056C-0x00B40664"
+      }
+    },
+    "unresolved": [
+      "native persons0 dictionary enumeration order versus prototype array order",
+      "global Unity RNG seed/state and cross-system draw order"
+    ]
+  },
+  "history_formatters": {
+    "personal": {
+      "jump_table_entry_va": "0x001A9A438",
+      "branch_target_va": "0x00AF78EC",
+      "event_payload": "[year, 65, source.fami, source.id]",
+      "resource_keys": ["event0", "event1", "eventt650", "fami{source.fami}", "de", "eventt651"],
+      "segments": [
+        "fami != -1: event0 + year + event1 + eventt650 + fami{fami} + de",
+        "info{source.id}",
+        "eventt651"
+      ],
+      "fami_minus_one_second_segment": "name{source.id}"
+    },
+    "sect": {
+      "jump_table_entry_va": "0x001A99FC2",
+      "branch_target_va": "0x00AD7AA8",
+      "payload": "[65, rescuedId, source.fami, source.id]",
+      "slots": [
+        "event0 + root year + event1",
+        "name{rescuedId}",
+        "eventt650 + (fami{source.fami} + de when fami != -1)",
+        "info{source.id} when fami != -1, otherwise name{source.id}",
+        "eventt651"
+      ]
+    },
+    "resource_text": {
+      "eventt650": "在遊歷時遇險，被",
+      "eventt651": "所救"
+    }
+  }
+}

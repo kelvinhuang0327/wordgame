@@ -1,0 +1,443 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_ADDAY_EVENT_91_92_PERSONAL_FORMATTERS",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "writer_evidence": {
+    "report": "research/evidence/native-person-adday-second-lvup-analysis.json",
+    "source_payload_order": [
+      "eventId",
+      "sourcePersonId",
+      "tagId",
+      "partnerPersonId"
+    ]
+  },
+  "person_field_evidence": {
+    "partner_field_offset": "0xA4",
+    "age_field_offset": "0x6C",
+    "age_accessor": "person.get_age loads [X0 + 0x6C]",
+    "source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs"
+  },
+  "events": {
+    "91": {
+      "event_id": 91,
+      "dispatch_table_entry_va": "0x1a9a46c",
+      "dispatch_halfword": "0x951",
+      "branch_target_va": "0xafaf28",
+      "formatter_input": [
+        "root.ints['year']",
+        91,
+        "sourcePersonId",
+        "tagId",
+        "partnerPersonId"
+      ],
+      "array_length": 5,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafaf94"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafb000"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xafb078"
+        },
+        {
+          "payload_index": 4,
+          "instruction_va": "0xafb110"
+        }
+      ],
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt910 + tag{list[3]} + eventt911",
+        "name{list[4]}",
+        "eventt912 + eventt913"
+      ],
+      "output_array_stores": [
+        {
+          "index": 0,
+          "call_site_va": "0xafaf20",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "call_site_va": "0xafb030",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "call_site_va": "0xafb100",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "call_site_va": "0xafb138",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "call_site_va": "0xafb1ac",
+          "call_target_va": "0x9465bc"
+        }
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "resolved_metadata_literal": "event0",
+          "call_site_va": "0xafaf84",
+          "call_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "resolved_metadata_literal": "event1",
+          "call_site_va": "0xafafc8",
+          "call_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "role": "dynamic-reference-token-prefix",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "resolved_metadata_literal": "name",
+          "call_site_va": "0xafb020",
+          "call_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt910",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b940",
+          "string_literal_handle": "0xa0004dad",
+          "metadata_string_literal_index": 9942,
+          "resolved_metadata_literal": "eventt910",
+          "call_site_va": "0xafb058",
+          "call_target_va": "0xcc027c",
+          "localized_text": "百年不得突破，心魔橫生，竟意圖"
+        },
+        {
+          "key": "tag",
+          "role": "dynamic-reference-token-prefix",
+          "global_string_literal_slot_va": "0x1e70608",
+          "string_literal_handle": "0xa00060df",
+          "metadata_string_literal_index": 12399,
+          "resolved_metadata_literal": "tag",
+          "call_site_va": "0xafb098",
+          "call_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt911",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b948",
+          "string_literal_handle": "0xa0004daf",
+          "metadata_string_literal_index": 9943,
+          "resolved_metadata_literal": "eventt911",
+          "call_site_va": "0xafb0dc",
+          "call_target_va": "0xcc027c",
+          "localized_text": "，在殺死了自己的道侶"
+        },
+        {
+          "key": "eventt912",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b950",
+          "string_literal_handle": "0xa0004db1",
+          "metadata_string_literal_index": 9944,
+          "resolved_metadata_literal": "eventt912",
+          "call_site_va": "0xafb160",
+          "call_target_va": "0xcc027c",
+          "localized_text": "後，"
+        },
+        {
+          "key": "eventt913",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b958",
+          "string_literal_handle": "0xa0004db3",
+          "metadata_string_literal_index": 9945,
+          "resolved_metadata_literal": "eventt913",
+          "call_site_va": "0xafb18c",
+          "call_target_va": "0xcc027c",
+          "localized_text": "強行突破了一個境界"
+        }
+      ]
+    },
+    "92": {
+      "event_id": 92,
+      "dispatch_table_entry_va": "0x1a9a46e",
+      "dispatch_halfword": "0x12aa",
+      "branch_target_va": "0xafd48c",
+      "formatter_input": [
+        "root.ints['year']",
+        92,
+        "sourcePersonId",
+        "tagId",
+        "partnerPersonId"
+      ],
+      "array_length": 5,
+      "payload_reads": [
+        {
+          "payload_index": 0,
+          "instruction_va": "0xafd4f8"
+        },
+        {
+          "payload_index": 2,
+          "instruction_va": "0xafd564"
+        },
+        {
+          "payload_index": 3,
+          "instruction_va": "0xafd5dc"
+        },
+        {
+          "payload_index": 4,
+          "instruction_va": "0xafd674"
+        }
+      ],
+      "ordered_output_segments": [
+        "event0 + list[0].ToString() + event1",
+        "name{list[2]}",
+        "eventt910 + tag{list[3]} + eventt911",
+        "name{list[4]}",
+        "eventt912 + eventt920"
+      ],
+      "output_array_stores": [
+        {
+          "index": 0,
+          "call_site_va": "0xafd554",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "call_site_va": "0xafd594",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "call_site_va": "0xafd664",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "call_site_va": "0xafd69c",
+          "call_target_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "call_site_va": "0xafd710",
+          "call_target_va": "0x9465bc"
+        }
+      ],
+      "resource_bindings": [
+        {
+          "key": "event0",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6af30",
+          "string_literal_handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "resolved_metadata_literal": "event0",
+          "call_site_va": "0xafd4e8",
+          "call_target_va": "0xcc027c",
+          "localized_text": "第"
+        },
+        {
+          "key": "event1",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6af40",
+          "string_literal_handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "resolved_metadata_literal": "event1",
+          "call_site_va": "0xafd52c",
+          "call_target_va": "0xcc027c",
+          "localized_text": "年 "
+        },
+        {
+          "key": "name",
+          "role": "dynamic-reference-token-prefix",
+          "global_string_literal_slot_va": "0x1e6e478",
+          "string_literal_handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "resolved_metadata_literal": "name",
+          "call_site_va": "0xafd584",
+          "call_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt910",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b940",
+          "string_literal_handle": "0xa0004dad",
+          "metadata_string_literal_index": 9942,
+          "resolved_metadata_literal": "eventt910",
+          "call_site_va": "0xafd5bc",
+          "call_target_va": "0xcc027c",
+          "localized_text": "百年不得突破，心魔橫生，竟意圖"
+        },
+        {
+          "key": "tag",
+          "role": "dynamic-reference-token-prefix",
+          "global_string_literal_slot_va": "0x1e70608",
+          "string_literal_handle": "0xa00060df",
+          "metadata_string_literal_index": 12399,
+          "resolved_metadata_literal": "tag",
+          "call_site_va": "0xafd5fc",
+          "call_target_va": "0xdf466c"
+        },
+        {
+          "key": "eventt911",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b948",
+          "string_literal_handle": "0xa0004daf",
+          "metadata_string_literal_index": 9943,
+          "resolved_metadata_literal": "eventt911",
+          "call_site_va": "0xafd640",
+          "call_target_va": "0xcc027c",
+          "localized_text": "，在殺死了自己的道侶"
+        },
+        {
+          "key": "eventt912",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b950",
+          "string_literal_handle": "0xa0004db1",
+          "metadata_string_literal_index": 9944,
+          "resolved_metadata_literal": "eventt912",
+          "call_site_va": "0xafd6c4",
+          "call_target_va": "0xcc027c",
+          "localized_text": "後，"
+        },
+        {
+          "key": "eventt920",
+          "role": "localized-resource-key",
+          "global_string_literal_slot_va": "0x1e6b960",
+          "string_literal_handle": "0xa0004db5",
+          "metadata_string_literal_index": 9946,
+          "resolved_metadata_literal": "eventt920",
+          "call_site_va": "0xafd6f0",
+          "call_target_va": "0xcc027c",
+          "localized_text": "神志漸回，舉目而望，萬念俱灰，自斷心脈而死"
+        }
+      ]
+    }
+  },
+  "resource_texts": {
+    "eventt910": "百年不得突破，心魔橫生，竟意圖",
+    "eventt911": "，在殺死了自己的道侶",
+    "eventt912": "後，",
+    "eventt913": "強行突破了一個境界",
+    "eventt920": "神志漸回，舉目而望，萬念俱灰，自斷心脈而死",
+    "tag17": "殺妻證道",
+    "tag18": "殺夫證道"
+  },
+  "limitations": [
+    "The branch writes String[5] in a verified order; exact native UI wrapping and controlled original-app parity remain unverified.",
+    "The root.ints['year'] refresh timing at the event call site remains unresolved; prototype displays its captured local event year."
+  ],
+  "evidence_sha256": {
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "raw_arm64_instruction_words": {
+    "0xafaf68": "0x90009b88",
+    "0xafaf6c": "0x913cc108",
+    "0xafaf70": "0xf9400101",
+    "0xafaf84": "0x940714be",
+    "0xafafb4": "0x90009b88",
+    "0xafafb8": "0x913d0108",
+    "0xafafbc": "0xf9400101",
+    "0xafafc8": "0x940714ad",
+    "0xafb010": "0xf0009b9a",
+    "0xafb014": "0x9111e35a",
+    "0xafb018": "0xf9400340",
+    "0xafb020": "0x940be593",
+    "0xafb044": "0x90009b88",
+    "0xafb048": "0x91250108",
+    "0xafb04c": "0xf9400101",
+    "0xafb058": "0x94071489",
+    "0xafb088": "0xb0009ba8",
+    "0xafb08c": "0x91182108",
+    "0xafb090": "0xf9400100",
+    "0xafb098": "0x940be575",
+    "0xafb0c8": "0x90009b88",
+    "0xafb0cc": "0x91252108",
+    "0xafb0d0": "0xf9400101",
+    "0xafb0dc": "0x94071468",
+    "0xafb14c": "0x90009b88",
+    "0xafb150": "0x91254108",
+    "0xafb154": "0xf9400101",
+    "0xafb160": "0x94071447",
+    "0xafb178": "0x90009b88",
+    "0xafb17c": "0x91256108",
+    "0xafb180": "0xf9400101",
+    "0xafb18c": "0x9407143c",
+    "0xafaf1c": "0xd2800001",
+    "0xafaf20": "0x97f92da7",
+    "0xafb02c": "0x52800021",
+    "0xafb030": "0x97f92d63",
+    "0xafb0fc": "0x52800041",
+    "0xafb100": "0x97f92d2f",
+    "0xafb134": "0x52800061",
+    "0xafb138": "0x97f92d21",
+    "0xafb1a8": "0x52800081",
+    "0xafb1ac": "0x97f92d04",
+    "0xafd4cc": "0xb0009b68",
+    "0xafd4d0": "0x913cc108",
+    "0xafd4d4": "0xf9400101",
+    "0xafd4e8": "0x94070b65",
+    "0xafd518": "0xb0009b68",
+    "0xafd51c": "0x913d0108",
+    "0xafd520": "0xf9400101",
+    "0xafd52c": "0x94070b54",
+    "0xafd574": "0xb0009b9a",
+    "0xafd578": "0x9111e35a",
+    "0xafd57c": "0xf9400340",
+    "0xafd584": "0x940bdc3a",
+    "0xafd5a8": "0xd0009b68",
+    "0xafd5ac": "0x91250108",
+    "0xafd5b0": "0xf9400101",
+    "0xafd5bc": "0x94070b30",
+    "0xafd5ec": "0xf0009b88",
+    "0xafd5f0": "0x91182108",
+    "0xafd5f4": "0xf9400100",
+    "0xafd5fc": "0x940bdc1c",
+    "0xafd62c": "0xd0009b68",
+    "0xafd630": "0x91252108",
+    "0xafd634": "0xf9400101",
+    "0xafd640": "0x94070b0f",
+    "0xafd6b0": "0xd0009b68",
+    "0xafd6b4": "0x91254108",
+    "0xafd6b8": "0xf9400101",
+    "0xafd6c4": "0x94070aee",
+    "0xafd6dc": "0xd0009b68",
+    "0xafd6e0": "0x91258108",
+    "0xafd6e4": "0xf9400101",
+    "0xafd6f0": "0x94070ae3",
+    "0xafd550": "0xd2800001",
+    "0xafd554": "0x97f9241a",
+    "0xafd590": "0x52800021",
+    "0xafd594": "0x97f9240a",
+    "0xafd660": "0x52800041",
+    "0xafd664": "0x97f923d6",
+    "0xafd698": "0x52800061",
+    "0xafd69c": "0x97f923c8",
+    "0xafd70c": "0x52800081",
+    "0xafd710": "0x97f923ab"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_HTTP_API",
+  "base": "http://127.0.0.1:4174",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 734
+    },
+    {
+      "path": "/src/main.mjs",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 163615
+    },
+    {
+      "path": "/src/styles.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 85030
+    },
+    {
+      "path": "/favicon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 290
+    },
+    {
+      "path": "/not-a-real-resource",
+      "status": 404
+    }
+  ],
+  "scope": "Local static serving only; native-save API endpoints not accessed."
+}

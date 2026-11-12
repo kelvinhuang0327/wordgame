@@ -1,0 +1,78 @@
+# Native guest event 57 expiry: shared root.guestevent tail
+
+Target: `/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework`
+Application: 建立门派 1.368 (build 4), ARM64 UnityFramework
+UnityFramework SHA-256: `4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a`
+global-metadata.dat SHA-256: `378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e`
+
+This is a static read of the shipped binary. LLDB only disassembled the named addresses; it did not launch the game or modify the app.
+
+## Event switch mapping
+
+The `person.addday` switch subtracts `0x22` from `eventNum` and loads a signed relative entry from the table at `0x001A9A570`; the dispatch base is `0x00B0D37C`. This table layout and base are cross-checked against event 63 in [native-defense-guest-event-disassembly.txt](native-defense-guest-event-disassembly.txt).
+
+For event 57, the table index is `57 - 34 = 23`. The halfword at file/VM offset `0x001A9A59E` is `0x0AD1`, giving `0x00B0D37C + (0x0AD1 << 2) = 0x00B0FEBC`.
+
+```text
+UnityFramework[0xb0febc] <+12564>: 0x14000bce   b 0xb12df4
+```
+
+Event 56 is the preceding table entry: index `56 - 34 = 22`, halfword `0x0A15` at `0x001A9A59C`, and handler `0x00B0FBD0`. Its pre-tail code chooses from the list at `person + 0x150`, resolves a selected record, then scans its list at `+0x148`. The selected loop branch checks family code 5 and uses a strict 0.2 random gate. It writes event ID 137 into both history-record construction paths before calling another helper and branching through `0x00B0FEBC` to the shared tail.
+
+```text
+UnityFramework[0xb0fbdc] <+11828>: 0xf940aa68   ldr    x8, [x19, #0x150]
+UnityFramework[0xb0fbe4] <+11836>: 0xb9401908   ldr    w8, [x8, #0x18]
+UnityFramework[0xb0fc08] <+11872>: 0xd2800000   mov    x0, #0x0
+UnityFramework[0xb0fc0c] <+11876>: 0x942f5ac6   bl     0x16e6724
+UnityFramework[0xb0fcd8] <+12080>: 0x529999bb   mov    w27, #0xcccd
+UnityFramework[0xb0fcdc] <+12084>: 0x72a7c99b   movk   w27, #0x3e4c, lsl #16
+UnityFramework[0xb0fd5c] <+12212>: 0xb9409508   ldr    w8, [x8, #0x94]
+UnityFramework[0xb0fd60] <+12216>: 0x7100151f   cmp    w8, #0x5
+UnityFramework[0xb0fd64] <+12220>: 0x54fffc01   b.ne   0xb0fce4
+UnityFramework[0xb0fd6c] <+12228>: 0x942f5ab7   bl     0x16e6848
+UnityFramework[0xb0fd70] <+12232>: 0x1e270361   fmov   s1, w27
+UnityFramework[0xb0fd74] <+12236>: 0x1e212000   fcmp   s0, s1
+UnityFramework[0xb0fd78] <+12240>: 0x54fffb65   b.pl   0xb0fce4
+UnityFramework[0xb0fde8] <+12352>: 0x52801129   mov    w9, #0x89                 ; 137
+UnityFramework[0xb0fdec] <+12356>: 0xb9002429   str    w9, [x1, #0x24]
+UnityFramework[0xb0fe6c] <+12484>: 0x52801129   mov    w9, #0x89                 ; 137
+UnityFramework[0xb0fe70] <+12488>: 0xb9002029   str    w9, [x1, #0x20]
+UnityFramework[0xb0feb8] <+12560>: 0x94018b2e   bl     0xb72b70
+UnityFramework[0xb0febc] <+12564>: 0x14000bce   b      0xb12df4
+```
+
+The snippet establishes why the event-56 expiry is not treated as the event-57 no-op: event 56 has additional selection, RNG, and event-137 history effects before entering the shared guest-event tail. The helper bodies and full relation effects have not been reconstructed.
+
+## Shared expiry tail
+
+```text
+UnityFramework[0xb12df4] <+24652>: 0xf9400320   ldr    x0, [x25]
+UnityFramework[0xb12df8] <+24656>: 0xb940e008   ldr    w8, [x0, #0xe0]
+UnityFramework[0xb12dfc] <+24660>: 0x35000068   cbnz   w8, 0xb12e08
+UnityFramework[0xb12e00] <+24664>: 0x97fd0718   bl     0xa54a60
+UnityFramework[0xb12e04] <+24668>: 0xf9400320   ldr    x0, [x25]
+UnityFramework[0xb12e08] <+24672>: 0xf9405c08   ldr    x8, [x0, #0xb8]
+UnityFramework[0xb12e0c] <+24676>: 0xf9401900   ldr    x0, [x8, #0x30]
+UnityFramework[0xb12e10] <+24680>: 0xb407c3c0   cbz    x0, 0xb22688
+UnityFramework[0xb12e14] <+24684>: 0xf9401514   ldr    x20, [x8, #0x28]
+UnityFramework[0xb12e18] <+24688>: 0xb8428268   ldur   w8, [x19, #0x28]
+UnityFramework[0xb12e1c] <+24692>: 0xb0009969   adrp   x9, 4909
+UnityFramework[0xb12e20] <+24696>: 0x91292129   add    x9, x9, #0xa48
+UnityFramework[0xb12e24] <+24700>: 0xf9400123   ldr    x3, [x9]
+UnityFramework[0xb12e28] <+24704>: 0xb81683a8   stur   w8, [x29, #-0x98]
+UnityFramework[0xb12e2c] <+24708>: 0xd10263a1   sub    x1, x29, #0x98
+UnityFramework[0xb12e30] <+24712>: 0x910043e2   add    x2, sp, #0x10
+UnityFramework[0xb12e34] <+24716>: 0x9406b512   bl     0xcc027c
+UnityFramework[0xb12e38] <+24720>: 0xb407c2d4   cbz    x20, 0xb22690
+UnityFramework[0xb12e3c] <+24724>: 0xf9400be1   ldr    x1, [sp, #0x10]
+UnityFramework[0xb12e40] <+24728>: 0xaa1403e0   mov    x0, x20
+UnityFramework[0xb12e44] <+24732>: 0xd2800002   mov    x2, #0x0
+UnityFramework[0xb12e48] <+24736>: 0x9401cb38   bl     0xb85b28
+UnityFramework[0xb12e4c] <+24740>: 0x17ffe94c   b      0xb0d37c
+```
+
+The block reads the current person's ID at `+0x28`, resolves that ID through the native person dictionary, and calls `root.guestevent` (`0x00B85B28`) with the resolved person. The call is followed by the common `person.addday` continuation. The family-7 gate, selector, and delay behavior of `root.guestevent` are covered by [native-defense-guest-event-disassembly.txt](native-defense-guest-event-disassembly.txt) and the existing `root.guestevent` selector tests.
+
+## Reconstruction boundary
+
+`advanceSeason` reproduces this event-57 tail: it re-enters the family-7 selector at expiry, reports a known no-op for a known non-7 family, and preserves an explicit unknown when required lookup/list inputs are incomplete. The separate [event-56 expiry analysis](native-guest-event56-expiry-analysis.json) and its static disassembly map enemy cleanup/selection, rescue event 137, the family-4-to-6 compensation gate, event 56/172 histories, injury, and setenemy effects before this shared tail. Unity RNG order/state, dictionary enumeration parity, and controlled original-app input/output remain unverified.

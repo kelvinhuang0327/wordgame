@@ -1,0 +1,586 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned ARM64 instructions and IL2CPP field declarations; static analysis only",
+  "source_layouts": {
+    "person": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+      "fields": {
+        "lgs": "0x88",
+        "books": "0xB8",
+        "_effect0": "0xF8"
+      }
+    },
+    "book": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/book.cs",
+      "sha256": "19908993326e5b1f0362ed46268bea57d934b4485e9f915075c5acb9f253bd7b",
+      "fields": {
+        "author": "0x28",
+        "_name": "0x30"
+      }
+    },
+    "myobj": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/myobj.cs",
+      "sha256": "d1b11d9e19aab7bbf03ba6cafbd7e8f497d34ba99425480ab85aaac02b8a2be7",
+      "fields": {
+        "cond": "0x18",
+        "effect": "0x20"
+      }
+    },
+    "cond": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/cond.cs",
+      "sha256": "2da1bdd706a3ed26491792b244bf40a5c511ace8a742de062da61b6a041e5d05",
+      "fields": {
+        "c0": "0x10",
+        "c1": "0x18",
+        "c2": "0x20",
+        "c3": "0x28",
+        "c4": "0x30"
+      }
+    },
+    "dns": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+      "fields": {
+        "books": "0x60",
+        "bookeffectbase": "0x360",
+        "bookeffectbasem": "0x368",
+        "effectlength": "0x380"
+      }
+    }
+  },
+  "caller_sources": {
+    "person.txt": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      "call_sites": [
+        {
+          "address": "0xb447fc",
+          "method": "System.Int32 lvup()"
+        },
+        {
+          "address": "0xb4879c",
+          "method": "System.Void itemtohome()"
+        },
+        {
+          "address": "0xb0e098",
+          "method": "System.Void addday()"
+        },
+        {
+          "address": "0xb0e47c",
+          "method": "System.Void addday()"
+        },
+        {
+          "address": "0xb0e764",
+          "method": "System.Void addday()"
+        }
+      ]
+    },
+    "root.txt": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "call_sites": [
+        {
+          "address": "0xb562cc",
+          "method": "person creatperson(System.Int32 type, System.Int32 level)"
+        },
+        {
+          "address": "0xb885d8",
+          "method": "System.Void showinfo(System.Int32 num, System.Int32 type = 0)"
+        },
+        {
+          "address": "0xbcafe0",
+          "method": "System.Void usedanlist(System.Int32 p0n, System.Int32 num)"
+        }
+      ]
+    },
+    "root_NestedType__loadgame_d__46.txt": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType__loadgame_d__46.txt",
+      "sha256": "be433f9d95d08dfc65192a27736a5d5523bf1171ea045fb4e8932cb93df67292",
+      "call_sites": [
+        {
+          "address": "0xc07744",
+          "method": "System.Boolean MoveNext()"
+        }
+      ]
+    }
+  },
+  "replica_integration": {
+    "native_save_load": "convertNativeSaveToGame applies the confirmed loadgame collection refresh after importing live people, native books, and equipment; it enumerates every imported dns.books record without filtering by person.books membership.",
+    "known_empty_collection": "The importer marks books_n_value as a complete native book collection even when it contains zero rows. A refresh then runs the native clear-first path and zeros all 11 _effect0 entries; an absent completeness flag still preserves effects because the collection may be unknown.",
+    "condition_inputs": "The fifth equipped slot uses its saved native ID. An explicit -1 is the confirmed no-item sentinel; an available category-4 item contributes nativeType1 as the inferred Int32 at offset +0x30. The product-level meaning remains unconfirmed.",
+    "unknown_policy": "When a constrained ccond input needs an item row that could not be resolved, that person's saved _effect0 is preserved; known inputs run the full clear-and-rebuild path over 11 slots.",
+    "remaining_runtime_work": "Breakthrough, fifth-slot equipment changes, marrow washing, the verified adday new-person creation route, and the showinfo-equivalent selected-person detail route refresh effects when source inputs are complete. The pinned root.exile -> person.exile -> person.leavec0 path and event-64 person.leavec(-1) path change equipment ownership to -2 while retaining slot references; neither path invokes itemtohome or rebuilds effects. The hash-pinned inventory identifies all 12 direct itemtohome calls in person.leaveevent, root.dischampion, and root.doevent. Prototype callbacks apply and focused tests cover the root.doevent event 35, 52, 71 (both source and child), 78, and 165 itemtohome ownership/effect-refresh paths. Native person.leaveevent and root.dischampion scenario conditions, other daily addday branches, non-wash pill paths, external native book-collection changes, and original-app callback timing remain incomplete.",
+    "itemtohome_call_inventory": "research/evidence/native-itemtohome-callers-analysis.json",
+    "tests": "Native-save tests cover global-book enumeration, c1 scaling, fifth-slot c4 match/mismatch, unresolved-item preservation, and import-preview disclosure. New adday people with complete native condition fields refresh at root.creatperson; selecting a disciple refreshes and persists known global-book effects for root.showinfo. Focused callback regressions cover itemtohome ownership/equipment-effect refresh for event 35, event 52, both event-71 participants, event 78, and event 165. Expulsion and event-64 regressions verify leavec0 ownership changes preserve equipment-slot references and effect vectors; npm run analyze:itemtohome-callers pins all 12 direct calls in the scanned ISIL files and their root.doevent branches."
+  },
+  "method": {
+    "name": "person.addabookeff(book)",
+    "entry": "0x00B40E84",
+    "arm64_words": {
+      "lvup_book_refresh_call": {
+        "address": "0xb447fc",
+        "word": "0x97fff0e8"
+      },
+      "itemtohome_book_refresh_call": {
+        "address": "0xb4879c",
+        "word": "0x97ffe100"
+      },
+      "addday_book_refresh_call_1": {
+        "address": "0xb0e098",
+        "word": "0x9400cac1"
+      },
+      "addday_book_refresh_call_2": {
+        "address": "0xb0e47c",
+        "word": "0x9400c9c8"
+      },
+      "addday_book_refresh_call_3": {
+        "address": "0xb0e764",
+        "word": "0x9400c90e"
+      },
+      "creatperson_book_refresh_call": {
+        "address": "0xb562cc",
+        "word": "0x97ffaa34"
+      },
+      "showinfo_book_refresh_call": {
+        "address": "0xb885d8",
+        "word": "0x97fee171"
+      },
+      "usedanlist_book_refresh_call": {
+        "address": "0xbcafe0",
+        "word": "0x97fdd6ef"
+      },
+      "loadgame_book_refresh_call": {
+        "address": "0xc07744",
+        "word": "0x97fce516"
+      },
+      "collection_effect0_pointer_load": {
+        "address": "0xb40c30",
+        "word": "0xf9407e68"
+      },
+      "collection_effect0_null_guard": {
+        "address": "0xb40c34",
+        "word": "0xb4000fa8"
+      },
+      "collection_effect0_length_load": {
+        "address": "0xb40c40",
+        "word": "0xf9400d09"
+      },
+      "collection_effect0_length_test": {
+        "address": "0xb40c44",
+        "word": "0x7100053f"
+      },
+      "collection_effect0_length_branch": {
+        "address": "0xb40c48",
+        "word": "0x5400008b"
+      },
+      "collection_effect0_clear_byte_count": {
+        "address": "0xb40c4c",
+        "word": "0xd37e7921"
+      },
+      "collection_effect0_clear_data_pointer": {
+        "address": "0xb40c50",
+        "word": "0x91008100"
+      },
+      "collection_effect0_clear_call": {
+        "address": "0xb40c54",
+        "word": "0x9438f99a"
+      },
+      "collection_dns_typeinfo_adrp": {
+        "address": "0xb40c38",
+        "word": "0xd00097d4"
+      },
+      "collection_dns_typeinfo_add": {
+        "address": "0xb40c3c",
+        "word": "0x9132c294"
+      },
+      "collection_dns_typeinfo_load": {
+        "address": "0xb40c58",
+        "word": "0xf9400280"
+      },
+      "collection_dns_init_state_read": {
+        "address": "0xb40c5c",
+        "word": "0xb940e008"
+      },
+      "collection_dns_init_state_branch": {
+        "address": "0xb40c60",
+        "word": "0x35000068"
+      },
+      "collection_dns_init_call": {
+        "address": "0xb40c64",
+        "word": "0x97fc4f7f"
+      },
+      "collection_dns_typeinfo_reload": {
+        "address": "0xb40c68",
+        "word": "0xf9400280"
+      },
+      "collection_dns_static_fields_load": {
+        "address": "0xb40c6c",
+        "word": "0xf9405c08"
+      },
+      "collection_dns_books_load": {
+        "address": "0xb40c70",
+        "word": "0xf9403100"
+      },
+      "collection_per_book_call": {
+        "address": "0xb40dfc",
+        "word": "0x94000022"
+      },
+      "collection_loop_backedge": {
+        "address": "0xb40e00",
+        "word": "0x17ffffbb"
+      },
+      "collection_to_book_helper_call": {
+        "address": "0xb40dfc",
+        "word": "0x94000022"
+      },
+      "method_entry": {
+        "address": "0xb40e84",
+        "word": "0x6dbc23e9"
+      },
+      "condition_call": {
+        "address": "0xb40ed4",
+        "word": "0x97fffb40"
+      },
+      "active_linggen_count_increment": {
+        "address": "0xb40f0c",
+        "word": "0x11000508"
+      },
+      "matching_c1_value_load": {
+        "address": "0xb40f14",
+        "word": "0xb94021ad"
+      },
+      "matching_c1_test": {
+        "address": "0xb40f18",
+        "word": "0x710009bf"
+      },
+      "matching_linggen_count_increment": {
+        "address": "0xb40f1c",
+        "word": "0x1a891529"
+      },
+      "factor_default_test": {
+        "address": "0xb40f58",
+        "word": "0x7100053f"
+      },
+      "active_count_to_float": {
+        "address": "0xb40f60",
+        "word": "0x1e220100"
+      },
+      "matched_count_to_float": {
+        "address": "0xb40f64",
+        "word": "0x1e230121"
+      },
+      "matched_fraction_divide": {
+        "address": "0xb40f68",
+        "word": "0x1e201828"
+      },
+      "per_book_dns_typeinfo_adrp": {
+        "address": "0xb40f6c",
+        "word": "0xd00097d5"
+      },
+      "per_book_dns_typeinfo_add": {
+        "address": "0xb40f70",
+        "word": "0x9132c2b5"
+      },
+      "per_book_dns_typeinfo_load": {
+        "address": "0xb40f74",
+        "word": "0xf94002a0"
+      },
+      "per_book_dns_init_state_read": {
+        "address": "0xb40f78",
+        "word": "0xb940e008"
+      },
+      "per_book_dns_uninitialized_branch": {
+        "address": "0xb40f7c",
+        "word": "0x34000408"
+      },
+      "dns_effectlength_load": {
+        "address": "0xb40f84",
+        "word": "0xb9438108"
+      },
+      "effect0_pointer_load": {
+        "address": "0xb40f90",
+        "word": "0xf9407e8b"
+      },
+      "book_effect_pointer_load": {
+        "address": "0xb40fac",
+        "word": "0xf940126c"
+      },
+      "effect_multiply_default_range": {
+        "address": "0xb40fd0",
+        "word": "0x1e210901"
+      },
+      "effect_add_default_range": {
+        "address": "0xb40fd4",
+        "word": "0x1e212800"
+      },
+      "effect_store_default_range": {
+        "address": "0xb40fd8",
+        "word": "0xbc2d6940"
+      },
+      "cold_range_start_index_eight": {
+        "address": "0xb40ffc",
+        "word": "0x52800116"
+      },
+      "cold_range_initialized_branch": {
+        "address": "0xb41000",
+        "word": "0x35000068"
+      },
+      "cold_range_dns_init_call": {
+        "address": "0xb41004",
+        "word": "0x97fc4e97"
+      },
+      "cold_range_dns_typeinfo_reload": {
+        "address": "0xb41008",
+        "word": "0xf94002a0"
+      },
+      "cold_range_index_minus_eight": {
+        "address": "0xb4100c",
+        "word": "0xd10022c9"
+      },
+      "cold_range_dns_static_fields_load": {
+        "address": "0xb41010",
+        "word": "0xf9405c08"
+      },
+      "cold_range_dns_effectlength_load": {
+        "address": "0xb41014",
+        "word": "0xb9838108"
+      },
+      "effect0_pointer_load_tail_range": {
+        "address": "0xb41020",
+        "word": "0xf9407e88"
+      },
+      "effect_multiply_tail_range": {
+        "address": "0xb41050",
+        "word": "0x1e210901"
+      },
+      "effect_add_tail_range": {
+        "address": "0xb41054",
+        "word": "0x1e212800"
+      },
+      "effect_store_tail_range": {
+        "address": "0xb41058",
+        "word": "0xbc367900"
+      },
+      "runtime_class_init_stub_branch": {
+        "address": "0xa54a60",
+        "word": "0x1401675e"
+      },
+      "runtime_class_init_state_read": {
+        "address": "0xaae7f4",
+        "word": "0xb84e0ea8"
+      },
+      "runtime_class_init_state_zero_branch": {
+        "address": "0xaae7f8",
+        "word": "0x340000e8"
+      },
+      "dns_effectlength_initializer": {
+        "address": "0xb33064",
+        "word": "0x52800169"
+      },
+      "dns_effectlength_store": {
+        "address": "0xb33068",
+        "word": "0xb9038109"
+      },
+      "creatbook_dns_typeinfo_adrp": {
+        "address": "0xbb7c68",
+        "word": "0xf0009417"
+      },
+      "creatbook_dns_typeinfo_add": {
+        "address": "0xbb7c6c",
+        "word": "0x9132c2f7"
+      },
+      "creatbook_dns_typeinfo_load": {
+        "address": "0xbb7d48",
+        "word": "0xf94002e0"
+      },
+      "creatbook_dns_init_state_read": {
+        "address": "0xbb7d4c",
+        "word": "0xb940e008"
+      },
+      "creatbook_dns_init_state_branch": {
+        "address": "0xbb7d50",
+        "word": "0x35000068"
+      },
+      "creatbook_dns_init_call": {
+        "address": "0xbb7d54",
+        "word": "0x97fa7343"
+      },
+      "creatbook_dns_typeinfo_reload": {
+        "address": "0xbb7d58",
+        "word": "0xf94002e0"
+      },
+      "creatbook_dns_static_fields_load": {
+        "address": "0xbb7d5c",
+        "word": "0xf9405c08"
+      },
+      "creatbook_dns_persons_load": {
+        "address": "0xbb7d60",
+        "word": "0xf9401900"
+      },
+      "creatbook_per_book_call": {
+        "address": "0xbb825c",
+        "word": "0x97fe230a"
+      }
+    },
+    "condition_gate": {
+      "call_site": "0xb40ed4",
+      "target": "0xb3fbd4",
+      "behavior": "person.ccond(book.cond); a false result skips book-effect accumulation"
+    },
+    "caller_chain": {
+      "person_lvup_call_site": "0xb447fc",
+      "person_lvup_target": "0xb40b9c",
+      "collection_helper_entry": "0xb40b9c",
+      "collection_per_book_call_site": "0xb40dfc",
+      "per_book_helper_target": "0xb40e84",
+      "direct_call_sites": [
+        {
+          "address": "0xb447fc",
+          "caller": "System.Int32 lvup()",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb4879c",
+          "caller": "System.Void itemtohome()",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb0e098",
+          "caller": "System.Void addday()",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb0e47c",
+          "caller": "System.Void addday()",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb0e764",
+          "caller": "System.Void addday()",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb562cc",
+          "caller": "person creatperson(System.Int32 type, System.Int32 level)",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xb885d8",
+          "caller": "System.Void showinfo(System.Int32 num, System.Int32 type = 0)",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xbcafe0",
+          "caller": "System.Void usedanlist(System.Int32 p0n, System.Int32 num)",
+          "target": "0xb40b9c"
+        },
+        {
+          "address": "0xc07744",
+          "caller": "System.Boolean MoveNext()",
+          "target": "0xb40b9c"
+        }
+      ],
+      "coverage": "nine direct calls in the pinned Cpp2IL ISIL inventory: lvup, itemtohome, three addday paths, creatperson, showinfo, usedanlist, and loadgame MoveNext; this is not a whole-binary call graph"
+    },
+    "per_book_callers": {
+      "direct_call_sites": [
+        {
+          "address": "0xb40dfc",
+          "caller": "System.Void addbookeff()",
+          "target": "0xb40e84",
+          "initialization": "dns TypeInfo class-initialization guard occurs earlier in this caller"
+        },
+        {
+          "address": "0xbb825c",
+          "caller": "System.Int32 creatbook(System.Int32 p0n)",
+          "target": "0xb40e84",
+          "initialization": "dns TypeInfo class-initialization guard occurs earlier in this caller"
+        }
+      ],
+      "root_creatbook_initialization": {
+        "typeinfo_state_read": "0xbb7d4c",
+        "state_branch": "0xbb7d50",
+        "class_init_call": "0xbb7d54",
+        "class_init_target": "0xa54a60",
+        "static_fields_load": "0xbb7d5c",
+        "persons_load": "0xbb7d60",
+        "per_book_call": "0xbb825c"
+      },
+      "coverage": "exact direct BL inventory in the hash-pinned Cpp2IL ISIL dump; indirect, reflective, or omitted methods are not ruled out"
+    },
+    "collection_refresh": {
+      "effect0_clear": {
+        "pointer_load": "0xb40c30",
+        "array_length_field_offset": "0x18",
+        "array_data_field_offset": "0x20",
+        "guard": "effect0 array is non-null and its length is at least one",
+        "byte_count": "array length multiplied by four",
+        "call_site": "0xb40c54",
+        "target": "0x197f2bc",
+        "callee": "_bzero",
+        "callee_evidence": "otool -Iv indirect symbol table",
+        "ordering": "the full _effect0 vector is cleared before the collection iteration"
+      },
+      "collection_iteration": {
+        "per_book_call_site": "0xb40dfc",
+        "per_book_target": "0xb40e84",
+        "loop_backedge": "0xb40e00",
+        "loop_backedge_target": "0xb40cec",
+        "dns_typeinfo_initialized_state_read": "0xb40c5c",
+        "dns_initialization_call_target": "0xa54a60",
+        "dns_static_fields_pointer_offset": "0xB8",
+        "dns_books_field_offset": "0x60",
+        "collection_resolution": "the method initializes dns TypeInfo before loading dns.books, checks its count, enumerates its dictionary entries, and passes each book value to addabookeff; no person.books membership lookup is present in this pinned body"
+      }
+    },
+    "static_initialization": {
+      "type": "dns",
+      "typeinfo_state_offset": "0xE0",
+      "runtime_helper_call_target": "0xa54a60",
+      "runtime_helper_stub_target": "0xaae7d8",
+      "runtime_helper_state_read": "0xaae7f4",
+      "runtime_helper_state_zero_branch_target": "0xaae814",
+      "effectlength_field_offset": "0x380",
+      "effectlength": 11,
+      "effectlength_initializer": {
+        "address": "0xb33064",
+        "raw_word": "0x52800169",
+        "store_address": "0xb33068",
+        "store_raw_word": "0xb9038109"
+      }
+    },
+    "linggen_factor": {
+      "person_lgs_field": "0x88",
+      "condition_c1_field": "0x18",
+      "numerator": "active person.lgs entries whose book.cond.c1 value equals 2",
+      "denominator": "all active person.lgs entries",
+      "factor": "matched/active when matched > 0; otherwise the initialized factor remains 1",
+      "float_operations": "float32 conversion and division before each float32 multiply/add"
+    },
+    "effect_accumulation": {
+      "destination": "person._effect0",
+      "destination_field_offset": "0xF8",
+      "source": "book.effect",
+      "source_field_offset": "0x20",
+      "operation": "float32(effect0[i] + float32(book.effect[i] * factor))",
+      "range_source": "dns.effectlength",
+      "range_source_field_offset": "0x380",
+      "range_count": 11,
+      "initialized_path": "when dns TypeInfo is initialized, accumulates indices 0 through dns.effectlength - 1 (0–10)",
+      "cold_initialization_path": "when dns TypeInfo is uninitialized, initializes the effect index to 8, then loops while (index - 8) < dns.effectlength; with effectlength 11 this addresses indices 8–18, beyond the known 11-slot person._effect0 vector, so the replica leaves this path unknown"
+    },
+    "limitations": [
+      "A standalone direct addabookeff call with cold dns TypeInfo follows an index range that exceeds the known person._effect0 vector length; both direct callers in the pinned Cpp2IL inventory initialize dns before calling it, while indirect or omitted callers remain unverified.",
+      "The native-save loadgame collection refresh and follow-up refresh after breakthrough, fifth-slot equipment changes, and marrow washing are implemented; standalone cold initialization and dynamic refresh in other addday branches remain incomplete.",
+      "The pinned root.exile/person.exile and event-64 leavec paths retain equipment slots after changing owners and do not call itemtohome. The pinned root.doevent itemtohome paths for events 35, 52, 71, 78, and 165 are integrated and covered by callback tests; event trigger/callback timing is still static-only. Native person.leaveevent/root.dischampion scenario conditions, native generated-book allocation, unresolved slot-4 equipment selectors, non-wash pill paths, external book-collection changes, and controlled original-app behavior remain unresolved."
+    ]
+  }
+}

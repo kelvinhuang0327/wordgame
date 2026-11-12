@@ -1,0 +1,117 @@
+{
+  "status": "PASS_HASH_PINNED_PERSON_FACE_CUSTOM_LIST_CONSTRUCTOR",
+  "target": {
+    "app_version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "List`1.txt": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "Object.txt": "25a1a04888d54d3830869f136b50e18e7ddd723b76d60c058f2f87a641001cf0",
+    "person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  },
+  "person_custom_lists": {
+    "facekey": {
+      "offset": "0x30",
+      "element_type": "System.String",
+      "constructor_initial_values": [],
+      "allocation_va": "0x00B4CB34",
+      "list_constructor_va": "0x00B4CB40",
+      "field_store_va": "0x00B4CB48",
+      "raw_words": {
+        "0xb4cb30": "0xf9400320",
+        "0xb4cb34": "0x97fc2014",
+        "0xb4cb40": "0x9406d1c5",
+        "0xb4cb48": "0xf8030c14"
+      },
+      "creator_helper_accesses": {
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      },
+      "creator_helper_stores": {
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      }
+    },
+    "facevalue": {
+      "offset": "0x38",
+      "element_type": "System.Int32",
+      "constructor_initial_values": [],
+      "allocation_va": "0x00B4CB58",
+      "list_constructor_va": "0x00B4CB64",
+      "field_store_va": "0x00B4CB6C",
+      "raw_words": {
+        "0xb4cb54": "0xf94002c0",
+        "0xb4cb58": "0x97fc200b",
+        "0xb4cb64": "0x9406d1bc",
+        "0xb4cb6c": "0xf8038c14"
+      },
+      "creator_helper_accesses": {
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      },
+      "creator_helper_stores": {
+        "root.creatperson": [],
+        "root.creatname": [],
+        "person.set_linggen": [],
+        "person.addtag": [],
+        "person.addbookeff": [],
+        "person.addabookeff": []
+      }
+    },
+    "list_empty_state": {
+      "count_offset": "0x18",
+      "getter_va": "0x00D0187C",
+      "parameterless_constructor_empty_items_store_va": "0x00D012B4",
+      "parameterless_constructor_count_stores": [],
+      "basis": "The pinned generic List<T> constructor installs empty _items and does not store _size; get_Count reads _size, whose fresh-object value is zero."
+    }
+  },
+  "sparse_repair_route_calls": {
+    "person_constructor": {
+      "va": "0xb55b30",
+      "instruction": "BL 0xB4CA48"
+    },
+    "creatname": {
+      "va": "0xb55c40",
+      "instruction": "BL 0xB557DC"
+    },
+    "set_linggen_first": {
+      "va": "0xb55f14",
+      "instruction": "BL 0xB3F3E4"
+    },
+    "set_linggen_second": {
+      "va": "0xb56064",
+      "instruction": "BL 0xB3F3E4"
+    },
+    "addtag": {
+      "va": "0xb5618c",
+      "instruction": "BL 0xB3F434"
+    },
+    "addbookeff": {
+      "va": "0xb562cc",
+      "instruction": "BL 0xB40B9C"
+    }
+  },
+  "projection_gate": "Project only for nativeCreationCoverage=partial-root-loadgame-creatperson-repair and nativePersonFaceListsKnown=true, with paired string/int arrays.",
+  "confidence": "hash-pinned-derived-static",
+  "limitations": [
+    "The access scan covers the pinned direct sparse-repair creator and identified helper bodies; reflective or unexpanded indirect writes remain outside scope.",
+    "This identifies person.facekey/facevalue as custom lists distinct from persons_face appearance vectors; their semantics beyond the empty constructor state are not inferred.",
+    "Generated .sa acceptance and controlled original-app reload remain unverified."
+  ]
+}

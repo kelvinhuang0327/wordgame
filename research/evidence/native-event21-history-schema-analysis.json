@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT21_EVENT22_EVENT23_PAYLOADS_AND_FORMATTERS; CONTROLLED_RUNTIME_COMPARISON_UNRESOLVED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "person_lvup_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_class_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "infohistory_re_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "root_relevel_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "persons_log_sample": "f27cd90e9c7d8fcee3edf2e19d1b095ca361a7e863589e42f863cc6ce60fcff3",
+    "localized_text_asset_sample": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "native_record_shape": [
+    "person_id",
+    "year",
+    "event_id",
+    "native_level",
+    "native_stage"
+  ],
+  "formatter_input_shape": [
+    "year",
+    "event_id",
+    "native_level",
+    "native_stage"
+  ],
+  "writer": {
+    "method": "person.lvup()",
+    "event_id": 21,
+    "event_id_store_va": "0x00B438DC",
+    "tail_stores": {
+      "native_level": "0x00B438F4 (native level result at X20 + 0x20)",
+      "native_stage": "0x00B4390C (native stage result at X20 + 0x24)"
+    },
+    "person_addhistory_call_va": "0x00B43914",
+    "person_addhistory_target_va": "0x00B452A4"
+  },
+  "formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_event_index": 1,
+    "dispatch_entry_va": "0x1a9a3e0",
+    "dispatch_halfword": "0xea4",
+    "branch_target_va": "0xaf51c4",
+    "tail_read": "list[2] and list[3] are passed as l and s to root.relevel(Int32 l, Int32 s) at 0x00B5CC0C",
+    "ordered_output_segments": [
+      "event0",
+      "list[0].ToString()",
+      "event1",
+      "eventt210",
+      "root.relevel(list[2], list[3])",
+      "eventt211"
+    ],
+    "localized_output": "第{year}年 衝擊{境界}{階段}失敗",
+    "note": "Output slots and helper arguments are pinned from infohistory.re; native text layout was not compared against a controlled original-app screen."
+  },
+  "event22": {
+    "native_record_shape": [
+      "person_id",
+      "year",
+      22,
+      "native_level",
+      "native_stage"
+    ],
+    "formatter_input_shape": [
+      "year",
+      22,
+      "native_level",
+      "native_stage"
+    ],
+    "writer": {
+      "method": "person.lvup()",
+      "event_id": 22,
+      "event_id_store_va": "0x00B424C8",
+      "tail_stores": {
+        "native_level": "0x00B424DC (person._level_l at +0xD8)",
+        "native_stage": "0x00B424FC (person._level_s at +0xE8, clamped at 9 for level <= 1)"
+      },
+      "person_addhistory_call_va": "0x00B42504",
+      "person_addhistory_target_va": "0x00B452A4"
+    },
+    "formatter": {
+      "method": "infohistory.re(System.Int32[] list)",
+      "dispatch_event_index": 1,
+      "dispatch_entry_va": "0x1a9a3e2",
+      "dispatch_halfword": "0x141f",
+      "branch_target_va": "0xaf67b0",
+      "tail_read": "list[2] and list[3] are passed as l and s to root.relevel(Int32 l, Int32 s) at 0x00B5CC0C",
+      "ordered_output_segments": [
+        "event0",
+        "list[0].ToString()",
+        "event1",
+        "eventt220",
+        "root.relevel(list[2], list[3])"
+      ],
+      "localized_output": "第{year}年 成功突破到{境界}{階段}",
+      "note": "Output slots and helper arguments are pinned from infohistory.re; native text layout was not compared against a controlled original-app screen."
+    }
+  },
+  "root_relevel": {
+    "method": "root.relevel(System.Int32 l, System.Int32 s)",
+    "entry_va": "0x00B5CC0C",
+    "native_level_argument": "l (X1/W19)",
+    "native_stage_argument": "s (X2/W20)",
+    "level_rule": "level_l{l}; level 9 returns level_l9 without a stage suffix",
+    "stage_rule": {
+      "level_l_at_most_1": "stage >= 10 is clamped to 9, then uses level_s0{stage}",
+      "level_l_above_1_and_below_9": "uses level_s1{stage}"
+    },
+    "metadata_string_literals": [
+      "level_l",
+      "level_l-1",
+      "level_l9",
+      "level_s0",
+      "level_s1"
+    ],
+    "localized_level_resources": {
+      "level_l-1": "隕落",
+      "level_l0": "練氣",
+      "level_l1": "築基",
+      "level_l2": "金丹",
+      "level_l3": "元嬰",
+      "level_l4": "出竅",
+      "level_l5": "分神",
+      "level_l6": "合體",
+      "level_l7": "渡劫",
+      "level_l8": "大乘",
+      "level_l9": "飛升",
+      "level_s00": "初階",
+      "level_s01": "二階",
+      "level_s02": "三階",
+      "level_s03": "四階",
+      "level_s04": "五階",
+      "level_s05": "六階",
+      "level_s06": "七階",
+      "level_s07": "八階",
+      "level_s08": "九階",
+      "level_s09": "大圓滿",
+      "level_s10": "前期",
+      "level_s11": "中期",
+      "level_s12": "後期",
+      "level_s13": "大圓滿"
+    },
+    "event21_and_event22_sample_pairs_resolved": {
+      "21": {
+        "rows_resolved": 19756,
+        "distinct_level_stage_pairs": 36,
+        "sample_pairs": [
+          {
+            "native_level": 0,
+            "native_stage": 2,
+            "level_key": "level_l0",
+            "stage_key": "level_s02"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 3,
+            "level_key": "level_l0",
+            "stage_key": "level_s03"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 4,
+            "level_key": "level_l0",
+            "stage_key": "level_s04"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 5,
+            "level_key": "level_l0",
+            "stage_key": "level_s05"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 6,
+            "level_key": "level_l0",
+            "stage_key": "level_s06"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 7,
+            "level_key": "level_l0",
+            "stage_key": "level_s07"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 8,
+            "level_key": "level_l0",
+            "stage_key": "level_s08"
+          },
+          {
+            "native_level": 1,
+            "native_stage": 0,
+            "level_key": "level_l1",
+            "stage_key": "level_s00"
+          }
+        ]
+      },
+      "22": {
+        "rows_resolved": 21751,
+        "distinct_level_stage_pairs": 38,
+        "sample_pairs": [
+          {
+            "native_level": 0,
+            "native_stage": 1,
+            "level_key": "level_l0",
+            "stage_key": "level_s01"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 2,
+            "level_key": "level_l0",
+            "stage_key": "level_s02"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 3,
+            "level_key": "level_l0",
+            "stage_key": "level_s03"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 4,
+            "level_key": "level_l0",
+            "stage_key": "level_s04"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 5,
+            "level_key": "level_l0",
+            "stage_key": "level_s05"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 6,
+            "level_key": "level_l0",
+            "stage_key": "level_s06"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 7,
+            "level_key": "level_l0",
+            "stage_key": "level_s07"
+          },
+          {
+            "native_level": 0,
+            "native_stage": 8,
+            "level_key": "level_l0",
+            "stage_key": "level_s08"
+          }
+        ]
+      }
+    },
+    "note": "The two root.relevel branches, their inputs, metadata prefixes, and localized resource keys are pinned; sample pair coverage does not define every runtime input."
+  },
+  "event23": {
+    "native_record_shape": [
+      "person_id",
+      "year",
+      23
+    ],
+    "formatter_input_shape": [
+      "year",
+      23
+    ],
+    "formatter": "infohistory.re(System.Int32[] list)",
+    "dispatch_event_index": 1,
+    "dispatch_entry_va": "0x1a9a3e4",
+    "dispatch_halfword": "0x134a",
+    "branch_target_va": "0xaf645c",
+    "output_array_index": 0,
+    "ordered_output_segments": [
+      "event0",
+      "list[0].ToString()",
+      "event1",
+      "eventt230"
+    ],
+    "localized_output": "第{year}年 成功飛升到了上界",
+    "localized_resource_slots": {
+      "event0": "0x01374F30",
+      "event1": "0x01374F40",
+      "eventt230": "0x01375538"
+    },
+    "note": "Static formatter and pinned TextAsset keys establish the assembled phrase; controlled original-app output comparison was not performed."
+  },
+  "event23_archived_sample": {
+    "event23_rows": 18,
+    "event23_rows_with_three_ints": 18,
+    "event23_record_length_counts": {
+      "3": 18
+    }
+  },
+  "archived_sample": {
+    "path": ".research-cache/original-app-sandbox-documents-20261021/persons_log.sa",
+    "row_count": 123433,
+    "event21_rows": 19756,
+    "event21_rows_with_five_ints": 19756,
+    "event21_distinct_level_stage_pairs": 36,
+    "event21_observed_level_stage_range": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "event21_record_length_counts": {
+      "5": 19756
+    },
+    "event22_rows": 21751,
+    "event22_rows_with_five_ints": 21751,
+    "event22_distinct_level_stage_pairs": 38,
+    "event22_observed_level_stage_range": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "event22_record_length_counts": {
+      "5": 21751
+    },
+    "event23_rows": 18,
+    "event23_record_length_counts": {
+      "3": 18
+    },
+    "note": "Historical sample coverage only; it does not establish the full runtime value domain."
+  },
+  "open_questions": [
+    "Controlled original-app screen comparison for event 21 and event 22 output formatting.",
+    "Whole-gameplay equivalence remains outside this formatter and archive sample."
+  ],
+  "limitations": [
+    "Event 21, 22, and 23 wording is statically reconstructed from the pinned formatter and localized TextAsset; controlled app output comparison was not performed.",
+    "Archived sample value ranges are evidence for that sample only, not the complete runtime domain."
+  ]
+}

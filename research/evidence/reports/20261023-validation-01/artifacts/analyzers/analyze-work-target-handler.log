@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:work-target-handler
+> python3 scripts/analyze_native_work_target_handler.py
+
+verified work2 localized option values 0-8 and conditional roster-slot route: showworktar(2, 8) -> changeworktar(2, 8); per-slot option-value semantics verified, category 2 uses worklock; option 8 reaches its bounds/error path because worklock[2] covers 0-7; runtime effect and Lock Tower mechanics remain unresolved

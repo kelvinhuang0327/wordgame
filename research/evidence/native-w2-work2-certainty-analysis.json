@@ -1,0 +1,51 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_W2_PERSON_RATE_CERTAINTY",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "evidence_inputs": [
+    {
+      "path": "research/evidence/native-person-effect-vectors-analysis.json",
+      "sha256": "dd7c10bc48c683e6954790ad539a38f0d82b2c27f3f001ce9effb0a9f1ee5417"
+    },
+    {
+      "path": "research/evidence/native-fresh-founder-work-rates-analysis.json",
+      "sha256": "3ac1b0f89c336e9aaad531f5b966fb246a8d8ff1745b2dad362243843e87f79a"
+    }
+  ],
+  "projection_source": {
+    "path": "src/game.mjs",
+    "sha256": "88044324c8d685fa0abc9afd79b138782bbb97c3808d256681596d1a8fcb9dac"
+  },
+  "native_formula": {
+    "method": "person.cday",
+    "destination": "person._work[2] @ +0x120, array element store +0x28",
+    "formula": "float32(100 + person._effect0[10] + person._effect1[10] + person._effect2[10] + (guest ? 0 : root.rooteffect[10]))",
+    "certainty_basis": "The native method reads its three cached person effect vectors and, for non-guests, root.rooteffect[10]."
+  },
+  "prototype_certainty": {
+    "person_vectors": "nativeEffectsRefreshComplete is true only after book, equipment, and legacy effect rebuilds all complete; it remains separate from nativeEffectsKnown, which controls the imported source snapshot and equipment de-duplication.",
+    "root_vector": "nativeRootEffectKnown is true only for the hash-pinned fresh-start zero-filled root vector; imported/demo zero fallbacks are not treated as native values.",
+    "guest_rule": "Guests exclude root.rooteffect[10], so they can have an exact rate when their person vectors are complete.",
+    "equipment_cache": "When the three vectors are known, equipment is already included in _effect1 and is not separately required as a live record for the cday formula.",
+    "saved_work_rate": "cday persists one estimated flag per work index, so an exact _work[2] calculation is not downgraded by unrelated partial cday outputs."
+  },
+  "scenarios": {
+    "clean_fresh_start_founder": {
+      "work2_percent": 100,
+      "estimated": false
+    },
+    "fully_refreshed_guest": "Exact when book, equipment, and legacy vectors are complete.",
+    "unknown_book_or_effect_source": "Estimated.",
+    "non_guest_without_proven_root_vector": "Estimated, even when a finite zero fallback exists."
+  },
+  "limitations": [
+    "The formula and field layout are hash-pinned shipped ARM64 evidence; certainty gating is source-derived and covered by regression tests, not a new original-app runtime observation.",
+    "Imported root.rooteffect reconstruction remains unresolved, so non-guest projections after cday stay estimated unless a native source is added.",
+    "Unity RNG, secret-realm settlement cadence, rewards, and original-app UI output are outside this per-person rate result."
+  ],
+  "original_app_runtime_comparison": "NOT RUN"
+}

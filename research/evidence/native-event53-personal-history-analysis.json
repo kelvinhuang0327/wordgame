@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT53_CALLER_PERSONAL_WRITER_AND_FIVE_SEGMENT_FORMATTER_AND_CURRENT_YEAR_CACHE_INTEGRATION",
+  "target": {
+    "application": "/Applications/建立門派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "research/evidence/native-event51-callback-analysis.json": "5f16b73bf1dd10f863534e91206f0b3402920ff615c929b12e78d7606593448f",
+    "research/evidence/native-event51-personal-history-analysis.json": "832fb5aa8da5ccf0fc2cbe65271e710fd009ad56ce304c8e2644f3667df42ff1",
+    "research/evidence/native-history-token-resolution-analysis.json": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
+    ".research-cache/rea-focus/event53-formatter-entry-af36a8.bin": "9968dafd6bdc18e1607af3bd697bb9e4b3d9b8409d51aa10d307401adbec2d27",
+    ".research-cache/rea-focus/infohistory-event53-corrected-evidence.json": "4897921958ad9aa55fde77724be5eb0351be9c79a3ba6f71d82def806d8b02a9"
+  },
+  "callback_writer": {
+    "callback_event_id": 53,
+    "callback_payload": [
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "sect_history_call_sites": [
+      "0x00BD89EC -> root.addhistorya",
+      "0x00BD9E38 -> root.addhistorya"
+    ],
+    "personal_writer_call_site_va": "0x00BD8AA8",
+    "personal_writer_target_va": "0x00B452A4",
+    "owner": "callerPersonId (person resolved from callback payload index 1)",
+    "input_payload_before_year_write": [
+      0,
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "payload_after_year_write": [
+      "root.ints[year]",
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "evidence_instruction_anchors": [
+      "0x00BD8A1C LDR W8, [X20 + 0x24]",
+      "0x00BD8A30 BL 0xCC027C",
+      "0x00BD8A34 LDR X21, [X31]",
+      "0x00BD8A60 MOVZ W9, 0x35",
+      "0x00BD8A7C LDR W10, [X20 + 0x24]",
+      "0x00BD8A94 LDR W8, [X20 + 0x28]",
+      "0x00BD8AA8 BL 0xB452A4"
+    ]
+  },
+  "formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_table": "first jump table",
+    "dispatch_table_va": "0x1a9a3ba",
+    "dispatch_entry_va": "0x1a9a420",
+    "dispatch_halfword": "0x7dd",
+    "branch_target_va": "0xaf36a8",
+    "rea_evidence_id": "ev_1e5db3873bda7ecd029468bbbb53659fb4e5f949efc176ea708ce930e38f5868",
+    "rea_evidence_bundle": ".research-cache/rea-focus/infohistory-event53-corrected-evidence.json",
+    "rea_evidence_bundle_sha256": "4897921958ad9aa55fde77724be5eb0351be9c79a3ba6f71d82def806d8b02a9",
+    "rea_slice": {
+      "path": ".research-cache/rea-focus/event53-formatter-entry-af36a8.bin",
+      "sha256": "9968dafd6bdc18e1607af3bd697bb9e4b3d9b8409d51aa10d307401adbec2d27",
+      "entry_address": "0xaf36a8",
+      "function_body_bytes": 496
+    },
+    "input_payload": [
+      "native year",
+      53,
+      "callerPersonId",
+      "createdPersonId"
+    ],
+    "input_fields_used": [
+      "list[0] year",
+      "list[2] caller ID",
+      "list[3] created-person ID"
+    ],
+    "output_segment_count": 5,
+    "output_segments": [
+      "event0 + list[0].ToString() + event1 + eventt510",
+      "info{list[3]}",
+      "eventt511",
+      "name{list[2]}",
+      "eventt530"
+    ],
+    "assembled_output": "第{year}年 名叫{createdPersonName}的年輕人聲稱自己曾受{callerName}的恩惠，希望拜入他的門下，掌門趕走了他",
+    "resource_bindings": {
+      "event0": {
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "localized_text": "第",
+        "key_load_instruction_va": "0xaf36e8",
+        "shared_helper_call_site_va": "0xaf3704"
+      },
+      "event1": {
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "localized_text": "年 ",
+        "key_load_instruction_va": "0xaf3734",
+        "shared_helper_call_site_va": "0xaf3748"
+      },
+      "eventt510": {
+        "global_string_literal_slot_va": "0x1e6b680",
+        "string_literal_handle": "0xa0004cfd",
+        "metadata_string_literal_index": 9854,
+        "localized_text": "名叫",
+        "key_load_instruction_va": "0xaf3760",
+        "shared_helper_call_site_va": "0xaf3774"
+      },
+      "info": {
+        "global_string_literal_slot_va": "0x1e6cf80",
+        "string_literal_handle": "0xa000533d",
+        "metadata_string_literal_index": 10654,
+        "localized_text": null,
+        "key_load_instruction_va": "0xaf37c0",
+        "shared_helper_call_site_va": "0xaf37d0"
+      },
+      "eventt511": {
+        "global_string_literal_slot_va": "0x1e6b688",
+        "string_literal_handle": "0xa0004cff",
+        "metadata_string_literal_index": 9855,
+        "localized_text": "的年輕人聲稱自己曾受",
+        "key_load_instruction_va": "0xaf37f4",
+        "shared_helper_call_site_va": "0xaf3808"
+      },
+      "name": {
+        "global_string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_string_literal_index": 11325,
+        "localized_text": "姓名 ",
+        "key_load_instruction_va": "0xaf3838",
+        "shared_helper_call_site_va": "0xaf3848"
+      },
+      "eventt530": {
+        "global_string_literal_slot_va": "0x1e6b6a0",
+        "string_literal_handle": "0xa0004d05",
+        "metadata_string_literal_index": 9858,
+        "localized_text": "的恩惠，希望拜入他的門下，掌門趕走了他",
+        "key_load_instruction_va": "0xaf386c",
+        "shared_helper_call_site_va": "0xaf3880"
+      }
+    },
+    "dynamic_token_semantics": {
+      "info": "created-person ID; native namel + namef without censor/star, missing ID resolves to String.Empty",
+      "name": "caller ID; native namel + namef with censor and native star suffix when present"
+    }
+  },
+  "callback_year_cache": {
+    "writer_source": "person.addhistory reads root.ints['year'] at callback time and overwrites input index 0",
+    "prototype_source": "captureNativeHistoryYear(game), which prefers nativeSaveMaps.ints.year over the display calendar",
+    "verified_order_evidence": {
+      "verified_call_order": [
+        "mainloop0_to_ctoday",
+        "mainloop0_to_showlrect0",
+        "showlrect0_to_redate",
+        "mainloop0_to_root_addday",
+        "mainloop0_to_dayevent"
+      ],
+      "callback_dispatch": "root.doevent(Int32[]) via showaskwhitname at 0x00B93D4C",
+      "writer_key": "root.ints['year']",
+      "prototype_payload_prefix": "captured nativeYear when known, otherwise native zero sentinel",
+      "timing_note": "root.redate runs in showlrect0 before root.addday and root.dayevent in mainloop0; the choice callback writes the value of the cache present at callback time"
+    },
+    "prototype_input_payload": "[captured nativeYear, 53, callerPersonId, createdPersonId] when known; zero sentinel otherwise"
+  },
+  "prototype_implementation": {
+    "writer": "src/game.mjs resolveNativeEvent51Proposal decline path",
+    "archive_adapter": "src/native-archive-view.mjs maps persons_log tail [callerPersonId, createdPersonId] and requires row owner == caller",
+    "display": "src/native-history-display.mjs",
+    "resource_generator": "scripts/analyze_native_history_text_resources.py",
+    "integration_verified": true,
+    "native_year_cache_refresh_at_callback": "event51/52/53 personal records now capture the current native year cache instead of deriving the callback year from the display calendar"
+  },
+  "limitations": [
+    "The original app was not controlled to observe the live root.ints['year'] value or compare the rendered event-53 row; source lookup and mainloop ordering are hash-pinned.",
+    "Unity RNG parity remains unverified."
+  ]
+}

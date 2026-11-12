@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_RELATIONSHIP_AUTOSELECT_ROUTES_34_78",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "autoselect_report": "bc9760964aac796dfdb31eb0de249991ae6d1ace0d2bf2553bffd339d381c34f"
+  },
+  "call_edges": {
+    "event34_and_78_callbacks_to_prompt": "root.dayevent callback-ID branches reach root.showaskwhitname at 0x00B93D4C",
+    "prompt_to_autoselect": "root.showaskwhitname at 0x00BD63D8 calls root.autoselect at 0x00BDCBEC",
+    "mode_source": "root.sf[\"autoselect\"]",
+    "countdown_seconds": 60,
+    "mode_zero": "Wait one second per iteration, update the visible countdown from 60 seconds, then invoke the supplied no callback on expiry.",
+    "mode_one": "Invoke the supplied no callback immediately when the coroutine starts."
+  },
+  "routes": {
+    "event34": {
+      "yes_no_callbacks": {
+        "35": {
+          "event_id_write": "0xb943cc",
+          "path_to_shared_prompt": [
+            "0xb943cc",
+            "0xb943d0",
+            "0xb943d4",
+            "0xb943d8",
+            "0xb943dc",
+            "0xb943e0",
+            "0xb943e4",
+            "0xb943e8",
+            "0xb943ec",
+            "0xb943f0",
+            "0xb943f4",
+            "0xb943f8",
+            "0xb943fc",
+            "0xb94400",
+            "0xb94404",
+            "0xb94408",
+            "0xb9440c",
+            "0xb94410",
+            "0xb94414",
+            "0xb94418",
+            "0xb9441c",
+            "0xb94420",
+            "0xb94424",
+            "0xb94428",
+            "0xb9442c",
+            "0xb94430",
+            "0xb94434",
+            "0xb93d2c",
+            "0xb93d30",
+            "0xb93d34",
+            "0xb93d38",
+            "0xb93d3c",
+            "0xb93d40",
+            "0xb93d44",
+            "0xb93d48",
+            "0xb93d4c"
+          ]
+        },
+        "36": {
+          "event_id_write": "0xb94410",
+          "path_to_shared_prompt": [
+            "0xb94410",
+            "0xb94414",
+            "0xb94418",
+            "0xb9441c",
+            "0xb94420",
+            "0xb94424",
+            "0xb94428",
+            "0xb9442c",
+            "0xb94430",
+            "0xb94434",
+            "0xb93d2c",
+            "0xb93d30",
+            "0xb93d34",
+            "0xb93d38",
+            "0xb93d3c",
+            "0xb93d40",
+            "0xb93d44",
+            "0xb93d48",
+            "0xb93d4c"
+          ]
+        }
+      },
+      "shared_prompt": "root.showaskwhitname at 0x00B93D4C",
+      "cfg_path_basis": "Reachability over the hash-pinned root.dayevent AArch64 listing, corroborated by raw ARM64 callback-ID and BL words."
+    },
+    "event78": {
+      "yes_no_callbacks": {
+        "78": {
+          "event_id_write": "0xb947f8",
+          "path_to_shared_prompt": [
+            "0xb947f8",
+            "0xb947fc",
+            "0xb94800",
+            "0xb94804",
+            "0xb94808",
+            "0xb9480c",
+            "0xb94810",
+            "0xb94814",
+            "0xb94818",
+            "0xb9481c",
+            "0xb94820",
+            "0xb94824",
+            "0xb94828",
+            "0xb9482c",
+            "0xb94830",
+            "0xb94834",
+            "0xb94838",
+            "0xb9483c",
+            "0xb94840",
+            "0xb94844",
+            "0xb94848",
+            "0xb9484c",
+            "0xb94850",
+            "0xb94854",
+            "0xb94858",
+            "0xb9485c",
+            "0xb94860",
+            "0xb94864",
+            "0xb94868",
+            "0xb9486c",
+            "0xb94870",
+            "0xb94874",
+            "0xb94878",
+            "0xb9487c",
+            "0xb94880",
+            "0xb94884",
+            "0xb93d30",
+            "0xb93d34",
+            "0xb93d38",
+            "0xb93d3c",
+            "0xb93d40",
+            "0xb93d44",
+            "0xb93d48",
+            "0xb93d4c"
+          ]
+        },
+        "79": {
+          "event_id_write": "0xb9484c",
+          "path_to_shared_prompt": [
+            "0xb9484c",
+            "0xb94850",
+            "0xb94854",
+            "0xb94858",
+            "0xb9485c",
+            "0xb94860",
+            "0xb94864",
+            "0xb94868",
+            "0xb9486c",
+            "0xb94870",
+            "0xb94874",
+            "0xb94878",
+            "0xb9487c",
+            "0xb94880",
+            "0xb94884",
+            "0xb93d30",
+            "0xb93d34",
+            "0xb93d38",
+            "0xb93d3c",
+            "0xb93d40",
+            "0xb93d44",
+            "0xb93d48",
+            "0xb93d4c"
+          ]
+        }
+      },
+      "shared_prompt": "root.showaskwhitname at 0x00B93D4C",
+      "cfg_path_basis": "Reachability over the hash-pinned root.dayevent AArch64 listing, corroborated by raw ARM64 callback-ID and BL words."
+    }
+  },
+  "raw_arm64_instruction_words": {
+    "0xb943cc": "0x52800469",
+    "0xb94410": "0x52800489",
+    "0xb947f8": "0x528009c9",
+    "0xb9484c": "0x528009e9",
+    "0xb93d4c": "0x94010824",
+    "0xbd63d8": "0x94001a05"
+  },
+  "runtime_limitations": [
+    "Static call routing does not observe a live original-app choice or timeout callback.",
+    "Timer behavior during suspension, scene changes, and Unity time-scale changes remains unobserved."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "native-person-relasetenemy-analysis-v1",
+  "status": "MAPPED_DIRECT_RELATIVE_ENEMY_CLEANUP",
+  "target": {
+    "bundle_id": "com.morluto.establishsect",
+    "version": "1.0.9",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "person_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_source_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+  },
+  "evidence": {
+    "authority": "shipped-artifact",
+    "method": {
+      "signature": "person.relasetenemy(System.Int32 p0n)",
+      "virtual_address": "0x00B4C36C",
+      "raw_instruction_range": [
+        "0x00B4C36C",
+        "0x00B4CA44"
+      ],
+      "raw_instruction_slice_sha256": "d5db949799887baddfebeb25ebbce291eec6da1cff1ef4a1277fc1de62d7fe44",
+      "raw_instruction_bytes": 1756,
+      "Cpp2IL_method_instruction_count": 439
+    },
+    "person_adday_call_site": {
+      "virtual_address": "0x00B21B1C",
+      "raw_word": "0x9400aa14",
+      "decoded_target": "0x00b4c36c",
+      "receiver": "X20 (partner person)",
+      "argument": "X19 + 0x28 (current person ID)"
+    },
+    "native_behavior": {
+      "candidate_order": [
+        "master",
+        "father",
+        "mother",
+        "partner",
+        "apprentices in list order",
+        "children in list order"
+      ],
+      "candidate_gate": "root.checklive(candidateId), then skip candidateId == p0n",
+      "mutation": "Resolve each live candidate from root.people; remove p0n once from candidate.enemy (List<int>.Remove); set candidate.onchange=true even when Remove finds no value.",
+      "field_offsets": {
+        "master": "+0x98",
+        "father": "+0x9C",
+        "mother": "+0xA0",
+        "partner": "+0xA4",
+        "children": "+0xA8",
+        "apprentices": "+0xB0",
+        "enemy": "+0x150",
+        "onchange": "+0x10"
+      }
+    }
+  },
+  "prototype_status": {
+    "status": "INTEGRATED_WITH_EXPLICIT_UNKNOWN_INPUTS",
+    "implementation": "advanceNativeAddayPartnerBreakthrough invokes a hash-pinned relasetenemy projection after partner.dead(currentPerson.id); it uses nativeCheckLive, preserves scalar/list traversal order, removes only the passed person ID from relatives' enemy arrays, marks each visited relative changed, and stops at the first live relative whose enemy list is unknown.",
+    "limitations": [
+      "The prototype can only apply this operation when the deceased person's relationship snapshot and each visited live relative's enemy list are explicitly known.",
+      "The surrounding native person.dead relation/event, legacy and equipment effects retain their separately tracked limitations.",
+      "Unity process-state parity and controlled original-app output comparison are not established by static analysis."
+    ]
+  }
+}

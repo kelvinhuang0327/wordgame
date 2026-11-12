@@ -1,0 +1,625 @@
+{
+  "source": "/Applications/建立门派.app/Wrapper/ProductName.app/Data",
+  "UnityPy_version": "1.25.0",
+  "files": [
+    {
+      "file": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/resources.assets",
+      "unity_version": "2022.3.62f3",
+      "object_count": 932
+    },
+    {
+      "file": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/sharedassets0.assets",
+      "unity_version": "2022.3.62f3",
+      "object_count": 252
+    },
+    {
+      "file": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers",
+      "unity_version": "2022.3.62f3",
+      "object_count": 19
+    },
+    {
+      "file": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+      "unity_version": "2022.3.62f3",
+      "object_count": 2068
+    },
+    {
+      "file": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+      "unity_version": "2022.3.62f3",
+      "object_count": 7606
+    }
+  ],
+  "object_count": 10877,
+  "type_counts": {
+    "Material": 17,
+    "Texture2D": 54,
+    "Shader": 5,
+    "TextAsset": 7,
+    "AudioClip": 5,
+    "Font": 2,
+    "Sprite": 442,
+    "GameObject": 1883,
+    "Transform": 61,
+    "Camera": 6,
+    "AudioListener": 2,
+    "Animator": 290,
+    "SpriteRenderer": 45,
+    "CanvasRenderer": 1633,
+    "RectTransform": 1822,
+    "CanvasGroup": 9,
+    "SpriteAtlas": 4,
+    "MonoBehaviour": 2427,
+    "PreloadData": 2,
+    "AnimationClip": 37,
+    "RenderTexture": 3,
+    "AnimatorController": 14,
+    "PlayerSettings": 1,
+    "InputManager": 1,
+    "TagManager": 1,
+    "AudioManager": 1,
+    "ScriptMapper": 1,
+    "MonoManager": 1,
+    "GraphicsSettings": 1,
+    "TimeManager": 1,
+    "DelayedCallManager": 1,
+    "PhysicsManager": 1,
+    "BuildSettings": 1,
+    "QualitySettings": 1,
+    "ResourceManager": 1,
+    "NavMeshProjectSettings": 1,
+    "Physics2DSettings": 1,
+    "RuntimeInitializeOnLoadManager": 1,
+    "UnityConnectSettings": 1,
+    "StreamingManager": 1,
+    "VFXManager": 1,
+    "MonoScript": 2064,
+    "AudioSource": 3,
+    "RenderSettings": 1,
+    "LightmapSettings": 1,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 5,
+    "ParticleSystemRenderer": 5,
+    "Canvas": 7,
+    "LightingSettings": 1
+  },
+  "text_assets": [
+    {
+      "file": "resources.assets",
+      "path_id": 35,
+      "type": "TextAsset",
+      "name": "lan",
+      "bytes": 51,
+      "sha256": "0a456f3784549a2c983e5689d691c3868062c5da92dda8ecbb898ca2db03a307",
+      "json_entries": 2,
+      "json_keys_sample": [
+        "lan0",
+        "lan1"
+      ]
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 36,
+      "type": "TextAsset",
+      "name": "BillingMode",
+      "bytes": 29,
+      "sha256": "7b15cfeef90aebae19207b130175fbc1726b66f7d42d105abc0426cee002ba92",
+      "json_entries": 1,
+      "json_keys_sample": [
+        "androidStore"
+      ]
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 37,
+      "type": "TextAsset",
+      "name": "af",
+      "bytes": 60412,
+      "sha256": "262068affe6550f5fa885142e581f7be0fa8667bb905f298927dc7dbd5383934",
+      "json_entries": 1194,
+      "json_keys_sample": [
+        "startgame_title",
+        "startgame_malebt0_Text",
+        "startgame_malebt1_Text",
+        "startgame_changefacebt_Text",
+        "face0",
+        "face1",
+        "face2",
+        "face3"
+      ],
+      "private_sample": "research/private/samples/resources.assets-37-af.json"
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 38,
+      "type": "TextAsset",
+      "name": "LineBreaking Leading Characters",
+      "bytes": 95,
+      "sha256": "62d3f4d5f64aaf885692d2d13a8313f6918e6e4c5aeb3990a43f614652bfd89c",
+      "json_entries": null
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 39,
+      "type": "TextAsset",
+      "name": "font_chars",
+      "bytes": 7981,
+      "sha256": "1b81743667fe34b955e9ccd759a51b9a153ca342aee0641588a9748269086927",
+      "json_entries": null
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 40,
+      "type": "TextAsset",
+      "name": "af",
+      "bytes": 60415,
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "json_entries": 1194,
+      "json_keys_sample": [
+        "startgame_title",
+        "startgame_malebt0_Text",
+        "startgame_malebt1_Text",
+        "startgame_changefacebt_Text",
+        "face0",
+        "face1",
+        "face2",
+        "face3"
+      ],
+      "private_sample": "research/private/samples/resources.assets-40-af.json"
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 41,
+      "type": "TextAsset",
+      "name": "LineBreaking Following Characters",
+      "bytes": 269,
+      "sha256": "3a73e5ffe2510756dd3c2e982fdc1218b4be82c6e21abde88070d6860e1bc8e6",
+      "json_entries": null
+    }
+  ],
+  "textures": [
+    {
+      "file": "resources.assets",
+      "path_id": 8,
+      "type": "Texture2D",
+      "name": "sactx-0-2048x1024-Uncompressed-c3-68d47663",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 9,
+      "type": "Texture2D",
+      "name": "sactx-0-512x512-Uncompressed-c1-b8d7ea6b",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 10,
+      "type": "Texture2D",
+      "name": "sactx-0-512x512-Uncompressed-c2-df7a6ca6",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 11,
+      "type": "Texture2D",
+      "name": "Background",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 12,
+      "type": "Texture2D",
+      "name": "Knob",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 13,
+      "type": "Texture2D",
+      "name": "ApplePayWhite",
+      "width": 121,
+      "height": 48
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 14,
+      "type": "Texture2D",
+      "name": "GooglePayWhite",
+      "width": 432,
+      "height": 172
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 15,
+      "type": "Texture2D",
+      "name": "GooglePlayWordmark",
+      "width": 424,
+      "height": 80
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 16,
+      "type": "Texture2D",
+      "name": "GooglePay",
+      "width": 432,
+      "height": 172
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 17,
+      "type": "Texture2D",
+      "name": "AppleInAppPurchase1lnWhite",
+      "width": 370,
+      "height": 44
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 18,
+      "type": "Texture2D",
+      "name": "list1",
+      "width": 56,
+      "height": 32
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 19,
+      "type": "Texture2D",
+      "name": "AppleInAppPurchase1ln",
+      "width": 370,
+      "height": 44
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 20,
+      "type": "Texture2D",
+      "name": "write",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 21,
+      "type": "Texture2D",
+      "name": "Coda",
+      "width": 150,
+      "height": 40
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 22,
+      "type": "Texture2D",
+      "name": "ApplePay",
+      "width": 121,
+      "height": 48
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 23,
+      "type": "Texture2D",
+      "name": "GooglePlayWordmarkWhite",
+      "width": 424,
+      "height": 80
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 24,
+      "type": "Texture2D",
+      "name": "WebshopWhite",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 25,
+      "type": "Texture2D",
+      "name": "uptotop",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 26,
+      "type": "Texture2D",
+      "name": "CodaWhite",
+      "width": 150,
+      "height": 40
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 27,
+      "type": "Texture2D",
+      "name": "StripeWhite",
+      "width": 94,
+      "height": 40
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 28,
+      "type": "Texture2D",
+      "name": "EmojiOne",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 29,
+      "type": "Texture2D",
+      "name": "Font Texture",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 30,
+      "type": "Texture2D",
+      "name": "bg1",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 31,
+      "type": "Texture2D",
+      "name": "Webshop",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 32,
+      "type": "Texture2D",
+      "name": "LiberationSans SDF Atlas",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "file": "resources.assets",
+      "path_id": 33,
+      "type": "Texture2D",
+      "name": "LiberationSans SDF Atlas",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 11,
+      "type": "Texture2D",
+      "name": "ali2 SDF Atlas",
+      "width": 2048,
+      "height": 4096
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 12,
+      "type": "Texture2D",
+      "name": "sactx-0-2048x1024-Uncompressed-c4-ffe147db",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 13,
+      "type": "Texture2D",
+      "name": "Default-Particle",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 14,
+      "type": "Texture2D",
+      "name": "UISprite",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 15,
+      "type": "Texture2D",
+      "name": "ui_blank",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 16,
+      "type": "Texture2D",
+      "name": "bg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 17,
+      "type": "Texture2D",
+      "name": "logo",
+      "width": 1558,
+      "height": 720
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 18,
+      "type": "Texture2D",
+      "name": "star01",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 19,
+      "type": "Texture2D",
+      "name": "circle",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 20,
+      "type": "Texture2D",
+      "name": "star",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 21,
+      "type": "Texture2D",
+      "name": "DL_star",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 22,
+      "type": "Texture2D",
+      "name": "bt",
+      "width": 56,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 23,
+      "type": "Texture2D",
+      "name": "arrowl",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 24,
+      "type": "Texture2D",
+      "name": "FireParticleFlareTexture",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 25,
+      "type": "Texture2D",
+      "name": "list",
+      "width": 56,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 26,
+      "type": "Texture2D",
+      "name": "tabbt1",
+      "width": 84,
+      "height": 60
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 27,
+      "type": "Texture2D",
+      "name": "Font Texture",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 28,
+      "type": "Texture2D",
+      "name": "arrowr",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 29,
+      "type": "Texture2D",
+      "name": "playbt1",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 30,
+      "type": "Texture2D",
+      "name": "drug",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 31,
+      "type": "Texture2D",
+      "name": "vline",
+      "width": 12,
+      "height": 20
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 32,
+      "type": "Texture2D",
+      "name": "tabbt0",
+      "width": 84,
+      "height": 60
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 33,
+      "type": "Texture2D",
+      "name": "playbt0",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 34,
+      "type": "Texture2D",
+      "name": "helpbt",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 35,
+      "type": "Texture2D",
+      "name": "ui_waitp",
+      "width": 59,
+      "height": 127
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 36,
+      "type": "Texture2D",
+      "name": "line",
+      "width": 52,
+      "height": 20
+    },
+    {
+      "file": "sharedassets0.assets",
+      "path_id": 37,
+      "type": "Texture2D",
+      "name": "ali2D SDF Atlas",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "file": "globalgamemanagers.assets",
+      "path_id": 3,
+      "type": "Texture2D",
+      "name": "Splash Screen Unity Logo",
+      "width": 2048,
+      "height": 1024
+    }
+  ],
+  "private_samples": [
+    "research/private/samples/resources.assets-37-af.json",
+    "research/private/samples/resources.assets-40-af.json",
+    "research/private/samples/sprite-111-c1_body0.png",
+    "research/private/samples/game-logo.png"
+  ],
+  "sprite_decode_passed": true,
+  "errors": [],
+  "limitations": [
+    "Inventoried five selected Unity serialized files; built-in engine resource files were not included.",
+    "Counts establish object presence; only selected object types and one sprite image were decoded.",
+    "MonoBehaviour custom serialization and runtime behavior were not reconstructed."
+  ]
+}

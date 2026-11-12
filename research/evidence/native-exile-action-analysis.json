@@ -1,0 +1,285 @@
+{
+  "evidence_version": 4,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unity_version": "2022.3.62f3",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "ui_entry": {
+    "asset_file": "Data/level0",
+    "asset_sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+    "unitypy_version": "1.25.0",
+    "hierarchy": [
+      {
+        "gameobject_path_id": 1211,
+        "name": "Text",
+        "component_path_id": 5935,
+        "component_type": "MonoBehaviour",
+        "script": "TMPro.TextMeshProUGUI",
+        "serialized_label": "逐出師門",
+        "label_byte_offset_in_component": 92
+      },
+      {
+        "gameobject_path_id": 799,
+        "name": "bt",
+        "active_in_scene": false,
+        "button_component_path_id": 6857,
+        "button_script": "UnityEngine.UI.Button"
+      },
+      {
+        "gameobject_path_id": 578,
+        "name": "text0"
+      },
+      {
+        "gameobject_path_id": 207,
+        "name": "content"
+      },
+      {
+        "gameobject_path_id": 1327,
+        "name": "rect"
+      },
+      {
+        "gameobject_path_id": 287,
+        "name": "info",
+        "active_in_scene": false
+      }
+    ],
+    "localization": {
+      "asset_file": "Data/resources.assets",
+      "asset_sha256": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+      "text_asset_path_id": 40,
+      "text_asset_name": "af",
+      "language": "Traditional Chinese",
+      "keys": {
+        "exile": "逐出師門",
+        "askexile": "確定要將此人逐出師門嗎？",
+        "eventt1050": "被掌門逐出師門。他痛哭流涕，一步三回頭的下了山",
+        "eventt1060": "被掌門逐出師門。他離去前一言不發，眼神中似有恨意",
+        "eventt1251": "被逐出師門，心境動搖，突破成功率-5%"
+      }
+    },
+    "binding_status": "STATIC_RUNTIME_LISTENER_CHAIN_VERIFIED: root.showinfo finds text0/bt, adds the <showinfo>b__3 UnityAction, and routes the localized confirmation to root.exile(int). The pre-refresh year-cache capture is derived from the shipped EventSystem and coroutine order plus Unity 2022.3 lifecycle documentation; no live boundary click was captured."
+  },
+  "handler": {
+    "method": "root.exile(System.Int32 num)",
+    "address_range": "0x00B857F0-0x00B85B20",
+    "binary_authority": "shipped ARM64 UnityFramework",
+    "confirmed_operations": [
+      "Looks up the requested person in the root-owned person collection; a missing collection entry exits before the later state changes.",
+      "Calls person.set_guest(true) at 0x00B85918 and person.set_leave(true) at 0x00B85928.",
+      "Calls person.exile() at 0x00B85934 before the later relationship/history and family branches.",
+      "person.exile() immediately calls person.leavec0() at 0x00B49ACC.",
+      "person.leavec0() traverses five equip array entries and calls equip.set_owner(-2) for each valid slot; equip._owner is at +0x38. The setter skips the nonnegative-owner map path for negative values and stores the supplied sentinel.",
+      "person.leavec0() checks person._job at +0x90; codes >= 2 call root.setjob(oldCode, -1), then write 0 to _job. The lower-code path skips this block.",
+      "At 0x00B85A80, UnityEngine.Random.value < 0.2 selects Random.Range(4.0f, 6.99f), truncates to an integer family value, and calls person.set_fami; otherwise it sets fami=7 and adds tag 15.",
+      "Both family branches call root.guestevent(person) at 0x00B85AFC.",
+      "After the history branch, root.exile compares UnityEngine.Random.value against the raw ARM64 double constant 0.2. Below the cutoff it draws Random.Range(4.0f, 6.99f), truncates to an integer, and calls person.set_fami; otherwise it sets fami=7 and calls person.addtag(15). Both paths call root.guestevent(person)."
+    ],
+    "direct_call_scan": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/*.txt",
+      "result": "No direct Call root.exile or BL 0x00B857F0 site was found in the generated ISIL files.",
+      "scope_limit": "This scan does not resolve delegate construction, Unity UI reflection, serialized callbacks, or other indirect entry paths; it is not proof that the method has no caller."
+    },
+    "partially_understood_behavior": [
+      "The method has relationship and history branches before family selection; localization includes event text keys eventt1050 and eventt1060, but their exact selection conditions and complete state effects have not been mapped.",
+      "person.exile() calls person.relaleave0() for partner, probabilistic master, father, mother, children, apprentices, and reciprocal friends. Relation codes, the helper live/leave/guest/pet gate, _feel reduction, event-125 array order, and pre-refresh year-cache capture are mapped and modeled for known prototype records; complete relation-list cleanup and native text layout remain unresolved.",
+      "The negative equip owner sentinel is directly observed as -2. Its original user-facing visibility and later recovery path have not been established; the prototype stores -2 and withholds the item from its accessible inventory without claiming that this matches the original UI.",
+      "The root.exile family-selection route reaches event 63 scheduling only through root.guestevent's separate fami==7 and 0.1 gate. The nominal 0.08 threshold product is conditional on reaching family selection and independent uniform random draws, not the whole-game event rate."
+    ],
+    "person_exile_cleanup_entry": {
+      "person_exile_address": "0x00B49A2C",
+      "first_cleanup_call": "person.leavec0() at 0x00B49ACC",
+      "cleanup_helper_address": "0x00B48910",
+      "equipment_slots": 5,
+      "equipment_owner_sentinel": -2,
+      "equipment_owner_field_offset": "equip._owner +0x38",
+      "role_field_offset": "person._job +0x90",
+      "role_clear_condition": "_job >= 2",
+      "role_map_remove_argument": -1,
+      "role_value_after_clear": 0,
+      "field_layout_source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "field_layout_source_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+      "interpretation_limit": "The source listing proves the setter calls and raw sentinels. The prototype models five category slots, known-record feel penalties, and event-125 history layouts; full native owner mapping, relation-list cache/cleanup, personal history time/rendering, event 105/106, and family/event behavior remain partial."
+    },
+    "relationship_feel_effect": {
+      "person_exile_method": "0x00B49A2C",
+      "helper_method": "person.relaleave0(person p9, int rela) at 0x00B4A0EC",
+      "relation_sources": {
+        "partner": "person.partner +0xA4",
+        "father": "person.father +0x9C",
+        "mother": "person.mother +0xA0",
+        "children": "person.children +0xA8",
+        "apprentices": "person.apprentices +0xB0",
+        "reciprocal_friends": "person.refriends +0x148"
+      },
+      "helper_eligibility": "p9 is live, not leave, not guest, and not ispet",
+      "confirmed_effect": "person._feel at +0x138 is decremented by 5 and onchange at +0x10 is set true",
+      "history_side_effects": "The personal writer input is [year, 125, relationCode, sourcePersonId] and person.addhistory stores [person.id, year, 125, relationCode, sourcePersonId]; root.addhistorya receives [125, sourcePersonId, relationCode, relatedPersonId]. The year comes from the current root.ints[\"year\"] cache.",
+      "localization_key": "eventt1251",
+      "localization_text": "被逐出師門，心境動搖，突破成功率-5%",
+      "prototype_gate": "Only applies when source relationship IDs are explicitly marked known and resolve to roster records; absent apprenticeship IDs in legacy v13 saves stay empty.",
+      "disassembly_file": "research/evidence/native-exile-relationship-effects-disassembly.txt",
+      "disassembly_sha256": "4bb08f706e388cbb7d93b61628971747cfb82728e4d4373e63d6bda56155da97",
+      "relation_codes": {
+        "partner": 3,
+        "master": 4,
+        "father": 5,
+        "mother": 5,
+        "child_when_source_is_father": 1,
+        "child_when_source_is_not_father": 2,
+        "apprentice": 0,
+        "reciprocal_friend": -1
+      },
+      "master_probability": "Single(1) / Single(master.apprentices.IndexOf(source.id) + 1); strict Unity Random.value < probability.",
+      "history_evidence": "research/evidence/native-exile-history-analysis.json",
+      "history_decoder": "scripts/decode_native_exile_history.py",
+      "year_cache_flow": {
+        "root_exile_calls_person_exile": "0x00B85934",
+        "direct_redate_calls_in_root_exile": 0,
+        "normal_update_path": "root.mainloop0 -> root.showlrect0 -> root.redate",
+        "refresh_call_sites": [
+          "0x00BCD28C",
+          "0x00B65404"
+        ],
+        "callback_phase": "The confirmation UnityEvent is dispatched by EventSystem.Update through the scene's active StandaloneInputModule.Process.",
+        "same_frame_order": "A WaitForSeconds coroutine continuation resumes after all Update functions for the frame. When it coincides with the confirmation click, root.exile/person.exile/person.addhistory reads the existing root.ints['year'] cache before mainloop0/showlrect0/redate refreshes that cache.",
+        "year_capture_status": "DERIVED_PRE_REFRESH_CACHE_CAPTURE",
+        "evidence": "research/evidence/native-exile-button-binding-analysis.json",
+        "engine_lifecycle_reference": "https://docs.unity3d.com/2022.3/Documentation/Manual/ExecutionOrder.html",
+        "remaining_unknown": "The ordering is statically derived, but the original app was not instrumented for a controlled year-boundary confirmation click; other year-writer paths are outside this analysis."
+      }
+    }
+  },
+  "prototype_status": {
+    "status": "PARTIALLY_MODELED",
+    "implemented": [
+      "Adds the localized expulsion confirmation and retains the person in a separate departed roster.",
+      "Sets guest=true and leave=true; excludes leavers from xun cultivation, work, manager selection, treatment, breakthrough, battle, and new assignments.",
+      "Applies native _feel -= 5 to known roster relations traversed by person.exile() when the related person passes the native live/leave/guest/pet gates; uses the native temporary `person.ac` cache to apply at most one event-125 effect per relation ID in native traversal order; child, apprentice, and reciprocal-friend paths also use the native `checklive` gate, and serialized relation links remain intact.",
+      "Changes each valid equipped item owner to -2 through leavec0 while retaining all five person slot references and effect vectors; this path does not invoke itemtohome. The item remains in save history but is not offered as accessible library stock. The native app's visible handling of owner -2 is unresolved.",
+      "Clears prototype work assignment and maps native role codes >=2 to 0, matching the decoded leavec0 condition.",
+      "Persists optional apprenticeship relation IDs additively; existing v13 saves without this field remain accepted.",
+      "Models the statically verified family branch: 20% cutoff, float32 4.0–6.99 range followed by truncation, or fami=7 with tag 15 appended; injected local RNG is explicitly an estimate, not Unity stream parity.",
+      "Applies decoded relation codes, deduplicates repeated IDs before any master chance draw, and evaluates the master-list index probability only for an unseen master; captures the derived pre-refresh root.ints['year'] value for personal event 125 and writes root history in the observed [125, source ID, relation code, related ID] order.",
+      "Models root.exile event 105/106 selection at the strict 0.5 boundary and tag-10 gate; captures the same current root.ints['year'] cache for personal history and records root payload [event ID, num].",
+      "Resolves event 106's root.ints[\"job1\"] lookup to the 掌門 role ID and models person.setenemy's independent source/reciprocal duplicate and friend checks.",
+      "Schedules event 63 only after the fami-7 root.guestevent gate succeeds; stores optional eventTime/eventNum and shows the remaining timer on the departed guest detail.",
+      "Advances a departed guest event timer and models event 63/64 partner outcomes, both target-person and root histories, and event-64 known-record leavec(-1) event-68 relation effects with deduplication.",
+      "Persists relationship-history action order and projects event-125 rows to persons_log only when the cached year, four-value writer payload, appendable table format, and JSON-string row encoding are known; rows without a known cached year are skipped."
+    ],
+    "not_implemented": [
+      "Native personal-history visual wrapping and full UI rendering for exile events 105/106; event 63/64 root payloads are stored, while full individual-history parity is not claimed.",
+      "Owner -2 original UI visibility/recovery and exact runtime slot comparison; the prototype stores the sentinel but keeps the item unavailable in its accessible library.",
+      "The original-app live click and runtime state outside the statically traced detail-refresh flow remain unobserved; the button is now hidden in the prototype to match the verified SetActive(false) refresh behavior.",
+      "The event-106 enemy side effects depend on pre-existing relationship lists, which can be incomplete; Unity RNG/timer cadence parity also remains open.",
+      "Event-64 patrol injury/resource fallout, relationships missing from incomplete local data, history text/layout parity, Unity RNG/timer cadence, and original runtime comparison."
+    ],
+    "reason": "The confirmation action, derived pre-refresh expulsion-year capture, known leave/equipment/job and relation effects, events 105/106 including the resolved job1 enemy target and setenemy list gates, family selection, conditional event-63 schedule, departed-guest countdown, event-63/64 target-person and root histories, and known-record event-64 leavec(-1) event-68 effects with deduplication are modeled, including the proven root.ints['def'] key and breach reset to zero. Event-106 list completeness, incomplete prior enemy/friend/relationship data, breach injury/resource fallout, history text/layout, Unity RNG/timing parity, and controlled original runtime comparison remain partial. Ordinary expulsion and event-64 capture retain equipment slot references and effect vectors after leavec0 changes valid item owners to -2; itemtohome is a separate native path.",
+    "checkprot_evidence": "research/evidence/native-checkprot-analysis.json",
+    "guest_departure_history_evidence": "research/evidence/native-guest-departure-analysis.json",
+    "guest_departure_decoder": "scripts/decode_native_guest_departure.py",
+    "guest_departure_disassembly": "research/evidence/native-guest-departure-disassembly.txt",
+    "unresolved": [
+      "Controlled original-app confirmation at a year boundary, visual wrapping/typography, and other history-writer year paths remain unverified. The expulsion event-125 cache is now modeled as the pre-refresh root.ints['year'] value derived from Unity 2022.3 lifecycle order."
+    ],
+    "ui_visibility": {
+      "status": "HIDDEN_AFTER_DETAIL_REFRESH",
+      "source": "Hash-pinned root.showinfo attaches the callback, then calls root.showinfo0; showinfo0 resolves text0/bt and calls GameObject.SetActive(false).",
+      "source_evidence": "research/evidence/native-exile-button-binding-analysis.json",
+      "prototype": "The detail DOM retains the callback-bearing button node with the hidden attribute; CSS forces hidden buttons to display:none.",
+      "user_input": "The hidden control is not available to ordinary pointer, keyboard, or accessibility navigation."
+    }
+  },
+  "limitations": [
+    "The hash-pinned listener chain and same-frame pre-refresh cache ordering are statically derived; no live original-app boundary click or runtime instrumentation was performed.",
+    "No app launch, runtime instrumentation, account data inspection, or save-data inspection was performed for this evidence."
+  ],
+  "disassembly_file": {
+    "path": "research/evidence/native-exile-action-disassembly.txt",
+    "sha256": "22f9d7127a9a786ba6c98ca45fe9e6ff7ba53e1b503a4e0508023bf92fde546d",
+    "source": "Cpp2IL-generated ARM64 listing from the exact shipped UnityFramework target"
+  },
+  "cleanup_disassembly_file": {
+    "path": "research/evidence/native-exile-cleanup-disassembly.txt",
+    "sha256": "13ab0d4c4b2bd78e040545d3000e1a60f1106985eb6ff5cb755476278ddb8d05",
+    "source": "Curated exact-address excerpts from hash-pinned Cpp2IL-generated ARM64 listings"
+  },
+  "relationship_effect_disassembly_file": {
+    "path": "research/evidence/native-exile-relationship-effects-disassembly.txt",
+    "sha256": "0a342b2db3c9b736c43fb476c5f90eda7e23920cf15dfafc5d3bf8c5325eb777",
+    "source": "Curated field-offset and helper call excerpts from hash-pinned Cpp2IL-generated ARM64 listings"
+  },
+  "family_branch_evidence": {
+    "analysis": "research/evidence/native-exile-family-analysis.json",
+    "reproduction_command": "python3 scripts/decode_native_exile_family.py",
+    "cutoff": 0.2,
+    "selected_family_range": [
+      4.0,
+      6.989999771118164
+    ],
+    "fallback": {
+      "fami": 7,
+      "appended_tag": 15
+    },
+    "scope_limit": "Unity RNG state/call order and event-63 scheduling and the partner outcome prefix are modeled; breach fallout and Unity timing remain unresolved."
+  },
+  "relationship_history_evidence": {
+    "path": "research/evidence/native-exile-history-analysis.json",
+    "decoder": "scripts/decode_native_exile_history.py",
+    "personal_record": [
+      "native-time-value",
+      125,
+      "relation-code",
+      "source-person-id"
+    ],
+    "root_payload": [
+      125,
+      "source-person-id",
+      "relation-code",
+      "related-person-id"
+    ],
+    "unknown": "Native personal history time value and UI rendering.",
+    "personal_writer_input": [
+      "year",
+      125,
+      "relation-code",
+      "source-person-id"
+    ],
+    "stored_personal_record": [
+      "person.id",
+      "year",
+      125,
+      "relation-code",
+      "source-person-id"
+    ],
+    "root_exile_year_refresh": "No direct root.redate call occurs in root.exile; the ordinary update loop reaches root.redate through showlrect0.",
+    "year_capture_limit": "The callback is derived to capture the existing root.ints['year'] value before a same-frame WaitForSeconds continuation refreshes it; no controlled original-app boundary click was captured.",
+    "checked_instruction_words": 57,
+    "checked_call_targets": 19,
+    "disassembly_sha256": "4bb08f706e388cbb7d93b61628971747cfb82728e4d4373e63d6bda56155da97"
+  },
+  "outcome_history_evidence": {
+    "path": "research/evidence/native-exile-outcome-analysis.json",
+    "decoder": "scripts/decode_native_exile_outcome.py",
+    "selection": "Random.value >= 0.5 selects 106; below 0.5 selects 106 when tag 10 is present, otherwise 105.",
+    "event_106_enemy_target": "root.ints[\"job1\"] resolves to the 掌門 role ID; person.setenemy applies independent enemy/friend duplicate checks to the expelled person and the resolved target. The prototype uses game.sectMasterId as its current 掌門 ID.",
+    "root_payloads": {
+      "event_105": [
+        105,
+        "root.exile num"
+      ],
+      "event_106": [
+        106,
+        "root.exile num"
+      ]
+    },
+    "personal_record": [
+      "native-time-value",
+      "event-id"
+    ],
+    "unresolved": "Completeness of pre-existing friend/enemy lists for event-106 setenemy checks; event-64 injury/resource fallout and effects for relationships missing from incomplete local records; personal-history visual layout and Unity RNG/timing."
+  },
+  "button_binding_evidence": "research/evidence/native-exile-button-binding-analysis.json"
+}

@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:native-save-format
+> node scripts/analyze_native_save_format.mjs
+
+{"status":"PASS_STATIC_SAVE_FORMAT","sourcesChecked":5,"nativePayload":"UTF-8 JSON encrypted by DES and emitted as Base64","uuidUse":"root._uuid at instance offset 0x88; dns EncryptDES/DecryptDES take the key as a method argument","mapEnvelope":"{\"re\":[...]}","loadPath":"root.loadgame calls dns.DecryptDES before restoring paired key/value maps","inMemoryWriter":"encryptNativeSavePayload and encodeNativeSaveMapPair generate aligned DES-CBC/PKCS7 Base64 map payloads without writing files","plaintextTableFormats":["re-envelope","JSON array","bare JSON sequence with trailing comma","JSON-string-wrapped records"],"scope":"format, in-memory payload encoding, and read-only directory parsing are implemented; a separate importer maps supported live records and all unique equipment IDs, while native directory write-back, original-app acceptance, cross-device UUID handling, dead-person/history semantics, and original-app parity remain unverified"}

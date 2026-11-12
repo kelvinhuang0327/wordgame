@@ -1,0 +1,172 @@
+{
+  "status": "PASS_HASH_PINNED_NO_DIRECT_MANAGED_CONSUMER_FOUND",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "field": {
+    "name": "dns.infopn",
+    "declared_type": "Int32",
+    "native_field_offset": "0xbc",
+    "initialized_value": 5,
+    "initializer_instructions": {
+      "movz_w9_5": {
+        "address": "0x00b2ea78",
+        "raw_word": "0x528000a9"
+      },
+      "store": {
+        "address": "0x00b2ea7c",
+        "raw_word": "0xb900bd09"
+      }
+    }
+  },
+  "managed_dump_scan": {
+    "authority": "shipped-artifact Cpp2IL output",
+    "diffable_cs": {
+      "file_count": 48,
+      "aggregate_sha256": "e091cafb610cbbfe314cfea4406e948e6f9a162f4864214467dbbdd2671d633f"
+    },
+    "isil": {
+      "file_count": 161,
+      "aggregate_sha256": "ae1f1e051e70227e9360c318875c96325dd0a6dd4f555d0a807364b7434ca4f4"
+    },
+    "name_occurrences": [
+      {
+        "file": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+        "line": 29,
+        "text": "public static int infopn; //Field offset: 0xBC"
+      }
+    ],
+    "direct_offset_operands": [
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+        "line": 5960,
+        "method": "System.Void .cctor()",
+        "address": "0x00b2ea7c",
+        "base_register": "X8",
+        "instruction": "STR W9, [X8 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 245183,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcdc90",
+        "base_register": "X31",
+        "instruction": "STR W31, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246350,
+        "method": "System.Void ctoday()",
+        "address": "0x00bceecc",
+        "base_register": "X31",
+        "instruction": "STR W31, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246356,
+        "method": "System.Void ctoday()",
+        "address": "0x00bceee4",
+        "base_register": "X31",
+        "instruction": "STR W9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246372,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcef24",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246384,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcef54",
+        "base_register": "X31",
+        "instruction": "LDR W9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246419,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcefe0",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246492,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf104",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246539,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf1c0",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246627,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf320",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246684,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf404",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246749,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf508",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246820,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf624",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246867,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf6e0",
+        "base_register": "X31",
+        "instruction": "LDRSW X9, [X31 + 0xBC]"
+      },
+      {
+        "file": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        "line": 246901,
+        "method": "System.Void ctoday()",
+        "address": "0x00bcf768",
+        "base_register": "X31",
+        "instruction": "LDR W9, [X31 + 0xBC]"
+      }
+    ],
+    "result": "The only source-name occurrence is the field declaration. The only non-stack [base + 0xBC] operand in the game-assembly ISIL dump is the dns..cctor initializer store; all other matches use X31 as the stack base."
+  },
+  "limitations": [
+    "This establishes no direct consumer in the hash-pinned Cpp2IL Assembly-CSharp outputs, not that the field is globally unused.",
+    "Aliased field addresses, computed offsets, reflection, code in other assemblies, or behavior outside the analyzed dump are not excluded.",
+    "No prototype behavior is assigned to infopn because no consumer semantics were recovered."
+  ]
+}

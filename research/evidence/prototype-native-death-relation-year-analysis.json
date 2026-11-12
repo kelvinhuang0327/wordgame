@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-28T11:49:42+08:00",
+  "status": "PASS_PERSONAL_AND_SECT_DEATH_RELATION_YEAR_CAPTURE; ORIGINAL_APP_RUNTIME_UNVERIFIED",
+  "scope": "Capture the native year cache used by the personal and sect history formatters for person.reladead events 47/48/49.",
+  "native_basis": {
+    "personal_writer": "person.addhistory(System.Int32[] list) reads root.ints[\"year\"] through mydicint.get_Item and overwrites payload element 0 before appending the row to person.history.",
+    "sect_writer": "person.reladead emits [eventId, relatedPersonId, relationCode, deceasedPersonId] to root.addhistorya; root.addhistorya synchronously calls history.re(list).",
+    "sect_formatter_year": "For events 47/48/49, history.re reads root.ints[\"year\"].ToString() into the first output segment at formatter call time.",
+    "stored_personal_row": "[person.id, year, event-code, tail...]",
+    "mainloop_order": "mainloop0 -> ctoday and person processing -> showlrect0 -> root.redate -> root.addday. The prototype reads the cache at the native event call and refreshes it at the modeled redate phase.",
+    "evidence": [
+      {
+        "path": "research/evidence/native-person-history-year-analysis.json",
+        "sha256": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029"
+      },
+      {
+        "path": "research/evidence/native-time-loop-analysis.json",
+        "sha256": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925"
+      },
+      {
+        "path": "research/evidence/native-person-death-analysis.json",
+        "sha256": "a97d1c4fb1e088561ceaef98853e88fdfa8557fb9e766f9f600f415920513c8b"
+      },
+      {
+        "path": "research/evidence/native-personal-death-history-analysis.json",
+        "sha256": "af9e5ba00419c65999417351c243acaf5579a8c9ebb28bbfff43f8a830430896"
+      },
+      {
+        "path": "research/evidence/native-history-text-resources-analysis.json",
+        "sha256": "bf5f06e6ae5b2d2c3596a560dec6acb662306f5643198d248c30e3df756a0071"
+      },
+      {
+        "path": "research/evidence/native-sect-history-lifecycle-analysis.json",
+        "sha256": "da79b053b85c40fc4d5f6c1ba3b8bbc9e2f460b848578fcfbedadd8f120f3bf0"
+      }
+    ]
+  },
+  "prototype_projection": {
+    "source_files": [
+      {
+        "path": "src/game.mjs",
+        "sha256": "001b2d26f13e0e51c52919d35a047e7f1c0ea722338a22655e29bc2c82e44419"
+      },
+      {
+        "path": "src/native-history-display.mjs",
+        "sha256": "9734c366248818c62d2728d0fe70ee1be209e4235c5a48aefc09f45bcaad8b37"
+      },
+      {
+        "path": "test/game.test.mjs",
+        "sha256": "83b734dc6e4f737ac79b80893527b235dda9fe98753e7478eb04c31a4d356e03"
+      },
+      {
+        "path": "test/native-history-display.test.mjs",
+        "sha256": "f1ab50fdff3b3d50d8a0fecce6e6359d56c786d5d37570b10a1cbcd880d48ecd"
+      },
+      {
+        "path": "scripts/analyze_native_sect_history_lifecycle.py",
+        "sha256": "54e0961f681ebe48d636238a0ff6e5920e5128613151f2b9f678eabb74e3a099"
+      }
+    ],
+    "event_ids": [
+      47,
+      48,
+      49
+    ],
+    "personal_record_fields": [
+      "nativeYear",
+      "nativeYearKnown",
+      "payloadOffset=1",
+      "nativeInputPayload=[year,eventId,relatedPersonId,relationCode,sourcePersonId]"
+    ],
+    "sect_record_fields": [
+      "nativeYear",
+      "nativeYearKnown"
+    ],
+    "capture_rule": "Capture root.ints[\"year\"] once when person.reladead produces the event; both history rows share that event-time year. Personal history stores it in the year-prefixed writer payload; sect display uses the synchronous history.re year token.",
+    "boundary_case": "With ints.year=10 and time=360, both relationship records keep year 10 while the later redate refreshes ints.year to 11.",
+    "save_validation": "Captured years must be signed Int32 values. The personal writer input must match its normalized record; sect history validates its optional captured year.",
+    "sect_persistence": "Native qsavegame has no direct reads of root history UI list fields; broader helper/archive persistence and original-app save/reload behavior remain unproven."
+  },
+  "verification": {
+    "focused_tests": {
+      "command": "node --test --test-name-pattern='person.dead mirrors reladead RNG|archive mode includes the saved year|reconstructs sect related-death events 47/48/49|rejects malformed sect related-death payloads' test/game.test.mjs test/native-history-display.test.mjs",
+      "passed": 4,
+      "failed": 0
+    },
+    "full_suite": {
+      "command": "npm test",
+      "passed": 562,
+      "failed": 0,
+      "skipped": 0,
+      "checked_at": "2026-10-28T11:49:13+08:00"
+    },
+    "analyzer": {
+      "command": "python3 scripts/analyze_native_sect_history_lifecycle.py",
+      "status": "PASS",
+      "checks": "47/48/49 history.re year token, root.addhistorya call, UI list fields, and separate person-history save route"
+    },
+    "syntax": {
+      "command": "node --check src/game.mjs && node --check src/native-history-display.mjs && node --check test/game.test.mjs && node --check test/native-history-display.test.mjs; Python ast.parse scripts/analyze_native_sect_history_lifecycle.py",
+      "status": "PASS"
+    },
+    "localhost": {
+      "endpoint": "http://localhost:4174/",
+      "method": "GET",
+      "http_status": 200
+    }
+  },
+  "limitations": [
+    "No controlled original-app death event was run to compare the exact displayed year and rendered output.",
+    "Sect-history save/reload behavior is inferred from direct qsavegame field reads; alternate helpers or reconstruction paths have not been excluded.",
+    "This closes the date projection for these three death-relation events only; full original gameplay equivalence remains unverified."
+  ]
+}

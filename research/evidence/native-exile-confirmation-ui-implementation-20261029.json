@@ -1,0 +1,50 @@
+{
+  "status": "PASS_NATIVE_SHOWASK_PROMPT_IN_APP_MODAL; PASS_CANCEL_WITHOUT_MUTATION; PASS_YES_DISPATCHES_EXPULSION; PASS_FOCUSED_UI_AND_GAME_CHECKS; PARTIAL_ORIGINAL_RUNTIME_UI",
+  "checked_at": "2026-10-29T16:55:50+08:00",
+  "native_evidence": {
+    "path": "research/evidence/native-exile-button-binding-analysis.json",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "finding": "root.showinfo installs the detail-button listener; the callback reads root.infonum, obtains localized askexile, calls root.showask with the exile confirmation callback, then dispatches root.SendMessage(\"exile\", root.infonum).",
+    "localized_prompt": "確定要將此人逐出師門嗎？"
+  },
+  "implementation": {
+    "files": [
+      "src/main.mjs",
+      "test/ui.test.mjs"
+    ],
+    "behavior": "The expel action opens a game-owned modal instead of the browser confirm dialog. The Yes action revalidates that the person is alive and has not left before calling expelDisciple; the No action only closes the modal. Pending UI state is cleared when the game is reloaded, replaced or removed.",
+    "label_and_layout_limit": "The exact askexile prompt is pinned. The shared root.showask panel and 是／否 controls are visually observed in a separate same-build relationship prompt and the prototype reuses that surface; exile-specific presentation and countdown were not directly triggered."
+  },
+  "verification": {
+    "focused_ui": {
+      "command": "node --test --test-reporter=spec test/ui.test.mjs",
+      "passed": 93,
+      "failed": 0
+    },
+    "focused_game": {
+      "command": "node --test --test-reporter=spec --test-name-pattern='expulsion applies|expulsion preserves|native expulsion applies' test/game.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 287
+    },
+    "syntax": "node --check src/main.mjs && node --check test/ui.test.mjs: PASS",
+    "localhost": "http://localhost:4174/ returned HTTP 200"
+  },
+  "invariants": [
+    "Opening or cancelling the prompt does not alter the save.",
+    "The expulsion callback runs only after an explicit Yes action.",
+    "The selected person is revalidated at confirmation time.",
+    "The combat team is updated only after successful expulsion."
+  ],
+  "limitations": [
+    "The installed app exile button active/interactable state and the exact askexile prompt instance remain unobserved.",
+    "A shared root.showask confirmation panel and 是／否 controls are visually observed via a different relationship prompt; exile-specific countdown and pixel-level prompt parity remain unverified.",
+    "Unity RNG and year-boundary live callback parity remain separate unresolved gaps."
+  ],
+  "shared_showask_visual_observation": {
+    "report": "research/evidence/native-exile-shared-showask-ui-observation-20261029.json",
+    "native_screenshot": "research/evidence/native-ui-observation-20261029.png",
+    "finding": "Shared confirmation panel and 是／否 captions visually observed; static exile callback chain reaches the same root.showask helper.",
+    "scope": "Component-level visual support only; no live exile action was performed."
+  }
+}

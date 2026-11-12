@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:rare-awakening
+> python3 -B scripts/analyze_native_rare_awakening.py
+
+{"status": "PASS", "output": "research/evidence/native-rare-awakening-analysis.json", "event_ids": [98, 99, 100]}

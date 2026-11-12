@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "validation_id": "local-production-ui-visual-20261023T124131+0800",
+  "target": {
+    "kind": "local-prototype",
+    "url": "http://127.0.0.1:4173/"
+  },
+  "authority": "controlled-replay",
+  "provider": {
+    "id": "rea-playwright-browser-scenario",
+    "product": "Chromium",
+    "version": "156.0.8078.48"
+  },
+  "source": {
+    "path": "src/styles.css",
+    "sha256": "0b6e7d0f0c40c20837b2f5eab7c6b1f0c91e014eefe45c161c1693efe58b05e3"
+  },
+  "scenario": {
+    "storage": "fresh isolated browser context; new prototype sect created only in that context",
+    "actions": [
+      "open local prototype",
+      "create a new local sect",
+      "open 五峰營運",
+      "wait for render"
+    ],
+    "locale": "zh-TW",
+    "timezone": "Asia/Taipei",
+    "service_workers": "blocked"
+  },
+  "observations": {
+    "page_heading": "五峰營運",
+    "native_workunlock_rows_rendered": 8,
+    "production_page_next_season_button_single_line": true,
+    "console_events": 0,
+    "page_errors": 0
+  },
+  "captures": [
+    {
+      "viewport": {
+        "width": 1200,
+        "height": 900,
+        "device_scale_factor": 1
+      },
+      "evidence_id": "ev_9eb0bcff251b012f18a028a0b667ca33c7fa6d882f72c422167e0d7f560a89f6",
+      "screenshot_sha256": "afd2219fef23d60c1bce9d8ca433aa088bbadf0879202107f0f981b026a0aab1",
+      "screenshot_bytes": 587504,
+      "capture_status": "complete"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      },
+      "evidence_id": "ev_7e65d9cf2673bab7006dacfc25ab8a66288943c168baea5a9521f4a32c168711",
+      "screenshot_sha256": "41635f21be2a4734b357519ae4327f9cac49ba712bf87d35d9f6cea38e5c5ec4",
+      "screenshot_bytes": 251962,
+      "capture_status": "complete"
+    }
+  ],
+  "verification": {
+    "command": "npm test",
+    "status": "PASS",
+    "passed": 300,
+    "failed": 0,
+    "duration_ms": 5977
+  },
+  "limitations": [
+    "This verifies local prototype rendering and interaction only; it does not establish pixel or input/output parity with the original application.",
+    "The original app was not launched and no native save was opened or changed.",
+    "The native workunlock row labels, affordability presentation, and downstream effects remain unresolved."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "status": "PASS_HASH_PINNED_NATIVE_EQUIPMENT_FACE_IMPORT",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4"
+  },
+  "source": {
+    "directory": ".research-cache/original-app-sandbox-documents-20261021",
+    "category_face_tables_present": [
+      4
+    ],
+    "face_table_sha256": "642a4e187af871a6893411d184f1229eb01cd9e211644fc3e1cd7f3ab916fe0c",
+    "category_four_equipment_table_sha256": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d"
+  },
+  "aggregate_counts": {
+    "face_rows": 5729,
+    "category_four_equipment_rows": 4186,
+    "category_four_equipment_unique_ids": 4032,
+    "unique_face_id_groups": 154,
+    "unique_face_ids_joined_by_category_and_native_id": 154,
+    "identical_duplicate_rows_collapsed": 5575,
+    "conflicting_id_groups_skipped": 0,
+    "orphan_face_rows_skipped": 0,
+    "invalid_face_vectors_skipped": 0,
+    "renderer_accepted_rows": 5729,
+    "renderer_rejected_rows": 0,
+    "prototype_importer_joined_face_ids": 154,
+    "prototype_importer_duplicate_rows_collapsed": 5575
+  },
+  "checks": {
+    "everyFaceVectorIsValid": true,
+    "everyFaceVectorRenders": true,
+    "everyUniqueFaceIdJoinsCategoryFourGear": true,
+    "noConflictingDuplicates": true,
+    "prototypeImporterJoinsEveryNativeFace": true
+  },
+  "interpretation": "Stored equipment portraits are imported by (equipment category, embedded native equipment ID). Their RGBMA slots are preserved as stored; fresh-generation constants are not imposed on older saved appearances. The final row for each category-local ID wins, matching root.loadgame dictionary assignment; invalid final vectors and orphan IDs are skipped.",
+  "privacy": "Only source hashes, table categories, validation results, and aggregate counts are emitted. No native IDs or face-vector values are written."
+}

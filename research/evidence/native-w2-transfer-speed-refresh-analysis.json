@@ -1,0 +1,65 @@
+{
+  "analysis_id": "native-w2-transfer-speed-refresh",
+  "date": "2026-10-28",
+  "question": "Does moving a disciple from a W3-W6 role into a W2 captain/deputy role refresh the vacated work-type speed key?",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a"
+  },
+  "static_control_flow": [
+    {
+      "source": "research/evidence/native-work-role-paths.json",
+      "claim": "root.dischoosejob releases the candidate previous role through root.setjob(previousPerson._job, -1), calls person.set_job(newRole), then writes the destination through root.setjob(newRole, personId).",
+      "addresses": {
+        "release_previous_role": "0xbb6354",
+        "set_person_job": "0xbb638c",
+        "write_destination_role": "0xbb639c"
+      }
+    },
+    {
+      "source": "research/evidence/native-work-speed-generation.json",
+      "claim": "root.flashworknum(System.Int32 num) at 0x00B9FD10 calls retarspeed for each role slot and writes float32(retarspeed/100) to work{type}tar{slot}speed; root.cwtime reads that exact key.",
+      "addresses": {
+        "flashworknum": "0x00B9FD10",
+        "retarspeed": "0x00BA089C",
+        "float_ledger_write": "0x00BA09F8",
+        "cwtime_speed_read": "0x00BDB1FC"
+      }
+    },
+    {
+      "source": "research/evidence/native-work-setjob-rea-evidence.json",
+      "evidence_id": "ev_7f8b9ea5ab8cb737b600e3f084a7dbf90ec5427d70d85f29dc01f9c73b81d34b",
+      "claim": "Hash-pinned REA/Ghidra procedure evidence for root.setjob; its destination role-key path calls showworktarboss and flashworknum after writing the role key."
+    }
+  ],
+  "implementation": {
+    "file": "src/game.mjs",
+    "function": "setNativeW2SlotRole",
+    "change": "Capture the selected person’s previous decoded role before clearing any mapped occupant. After transfer, refresh all speed slots for the previous non-W2 work type, then refresh W2 slots.",
+    "reason": "The native chooser invokes setjob once for the old role and again for the new role; the local W2 editor previously refreshed only W2."
+  },
+  "regression": {
+    "file": "test/game.test.mjs",
+    "test": "native W2 role editor follows dischoosejob clearing, reassignment, and append order",
+    "case": "A W3 manager with saved work[3]=125 moves to W2. The previous W3 role key is cleared and work3tar0speed is refreshed from 1.25 to 1 in both nativeSaveMaps.floats and nativeFloats."
+  },
+  "verification": [
+    {
+      "command": "node --test --test-name-pattern='native W2 role editor follows' test/game.test.mjs",
+      "result": "PASS; 1 matching test."
+    },
+    {
+      "command": "node --test --test-reporter=dot test/game.test.mjs",
+      "result": "PASS; process exit code 0."
+    }
+  ],
+  "confidence": "STATIC_FLOW_AND_LOCAL_REGRESSION_VERIFIED",
+  "limitations": [
+    "No controlled interaction/save-reload comparison was run against the original app in this increment.",
+    "This closes the explicit W3-W6-to-W2 transfer refresh path; it does not prove every other native assignment callback is represented."
+  ]
+}

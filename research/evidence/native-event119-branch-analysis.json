@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "authority": "shipped-artifact",
+  "evidence_type": "hash-pinned-static-disassembly",
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "inputs": {
+    "global_metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "person_adday_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "rea_metadata_evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd",
+    "rea_section_headers_evidence_id": "ev_8afe45f563da1054a3c0d97e48d9e9ce2b1b542eec9f14f583ce7cf348cb848a"
+  },
+  "branch": {
+    "selection": "W20 is the first selected apprentice ID; W21 is the second. X23 and X22 are their person objects, respectively.",
+    "tag_check": "0x00B1C750-0x00B1C76C checks whether the first apprentice has tag 19. TBZ at 0x00B1C76C branches to 0x00B2138C when tag 19 is absent. A present tag falls through to 0x00B1C770.",
+    "tag_19_absent_effect": [
+      "Subtract 100 from the first apprentice's attack at 0x00B2138C-0x00B213B8; clamp the result to 1 when it is non-positive.",
+      "Check whether the first apprentice already lists the second as a friend. If not, consume Random.value and call person.setenemy(first, secondId) only when the value is below float32 0.1; then call person.defriends(second, firstId).",
+      "Write personal history event 119 with payload [119, secondId, firstId] to both selected apprentices, then write the same event to sect history and return to 0x00B0D37C."
+    ],
+    "tag_19_present_effect": {
+      "address_mapping": {
+        "binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "text_segment_vmaddr": "0x0",
+        "text_segment_fileoff": "0x0",
+        "il2cpp_section_vmaddr": "0x00AD0C04",
+        "il2cpp_section_fileoff": "0x00AD0C04",
+        "il2cpp_section_size": "0x00EAC924",
+        "basis": "REA section-header Evidence plus local Mach-O load-command and byte inspection"
+      },
+      "loaded_thresholds": [
+        {
+          "instruction": "0x00B138C8 LDR D9, [X8 + 0x9C8]",
+          "target_va_and_file_offset": "0x00F299C8",
+          "bytes_le": "f657bda9f44f01a9",
+          "float64": -3.599374665690325e-111,
+          "uses": [
+            "0x00B1C77C",
+            "0x00B1CAE8",
+            "0x00B1CDFC"
+          ]
+        },
+        {
+          "instruction": "0x00B0DDE0 LDR D10, [X8 + 0x520]",
+          "target_va_and_file_offset": "0x00F8D520",
+          "bytes_le": "4b1deb9722008052",
+          "float64": 2.5463789748967127e+89,
+          "uses": [
+            "0x00B1CC14",
+            "0x00B1D3DC"
+          ]
+        },
+        {
+          "instruction": "0x00B1C008 LDR D12, [X8 + 0x548]",
+          "target_va_and_file_offset": "0x00F7E548",
+          "bytes_le": "c00240f908e040b9",
+          "float64": -6.500066304581272e-33,
+          "uses": [
+            "0x00B1CBE0"
+          ]
+        },
+        {
+          "instruction": "0x00B1CC6C LDR D1, [X8 + 0x550]",
+          "target_va_and_file_offset": "0x00F7E550",
+          "bytes_le": "480000354359eb97",
+          "float64": -1.8732217605666418e-193,
+          "uses": [
+            "0x00B1CC70"
+          ]
+        },
+        {
+          "target_va_and_file_offset": "0x00F8D528",
+          "bytes_le": "01000014f44fbea9",
+          "float64": -1.2906863307039834e-107,
+          "uses": [
+            "0x00B1EF20 FCMP D0, D11"
+          ]
+        },
+        {
+          "instruction": "0x00B1FBEC ADRP X8, 0xF7B000; 0x00B1FBF0 LDR D1, [X8 + 0x558]",
+          "target_va_and_file_offset": "0x00F7B558",
+          "bytes_le": "e10300aae00313aa",
+          "float64": -5.1818068253266e-106,
+          "uses": [
+            "0x00B1FBF4 FCMP D0, D1"
+          ]
+        }
+      ],
+      "decoded_route": [
+        "C770 consumes Random.value and B.PL reaches CADC because D9 is negative for every valid Unity Random.value.",
+        "CADC consumes another Random.value and B.PL reaches CBD4 for the same D9 comparison.",
+        "CBD4 consumes another Random.value and B.PL reaches CC08 because D12 is negative.",
+        "CC08 consumes Random.value. Since D10 is greater than 1, B.PL is not taken for valid Unity Random.value; execution checks source tags 11 and 12 at [X19 + 0xE0].",
+        "If source has tag 11 but lacks tag 12, E3F8 consumes Random.value and compares it with 0.5. A value below 0.5 writes personal and sect event 134 payload [134, sourceId] and returns. Otherwise addflag(12) runs, then personal and sect event 128 payload [128, sourceId] is written and the method returns.",
+        "If source lacks tag 11 or already has tag 12, CC5C consumes Random.value; negative D1 takes B.PL to CDF0. CDF0 consumes Random.value; negative D9 takes B.PL to D3D0.",
+        "D3D0 consumes Random.value and compares it with D10. For a valid Unity Random.value (0 through 1), it continues through D3D4. When source.refriends is empty, it reaches D860; otherwise it selects one refriend using Random.Range(0, count - 0.01f). If the selected person does not list source as a friend, it removes the stale refriend and returns without history.",
+        "If the selected refriend reciprocates and is alive with family 4, source gains 1 feel and event 135 is written to the source's personal history and sect history, unless the target is already an enemy. With family 6, a 10% draw can add 1 fu and write event 136 to those histories. Other outcomes continue at D860.",
+        "D860 consumes Random.value; negative D9 sends execution to EF14. EF14 consumes Random.value; negative D11 sends execution to F1C0. For valid Random.value, the present comparisons continue to F1C0.",
+        "F1C0 consumes Random.value and checks person.partner (+0xA4). A partnered source checks friends.Count at F1F1E0; an empty list joins F3D4. For a non-empty list, the prototype resolves only friends[0], checks the old partner's lifecycle flags, candidate identity and matching appearance index 5, root.checklive(candidate.id), and candidate.friends.Contains(source.id). A float32 draw below 0.1 or oldPartner.master == -1 selects event 143 for source sex 3, otherwise event 144; the former applies mapped guest/leave effects with the event-83 runtime name value still unknown. With a non-triggered draw and oldPartner.master != -1, candidate.partner == -1 sets both onevent flags and queues [145, candidate.id, source.id]; other known outcomes join F3D4. At F3D4, a source with tag 20 resolves its current partner and calls root.checklive(partner.id); failure rejoins F604, while success removes tag 20, defriends the partner, adds the source to partner.enemies, clears both partner fields, writes event 148 payload [148, sourceId, partnerId] to both people and the sect, then returns. The F604 loop body is behind a negative D9 comparison and is not reachable with valid Unity Random.value.",
+        "F604 and F958 each consume one Random.value and compare it with negative D9; valid Unity values take the fall-through to the next mapped branch. Their alternate table bodies remain statically visible but are unreachable through this gate under the documented Unity Random.value range.",
+        "FA2C consumes Random.value and compares it with the Single literal 3.0. Valid Unity Random.value reaches the tag-25 check. When tag 25 is present and enemy0 (+0x40) resolves to a live person, a 50% draw can subtract the enemy's attack divided by four (integer truncation, minimum source attack 1), then writes personal and sect event 170 payload [170, sourceId, enemy0].",
+        "On the other half of that draw, F1FAC0 continues at 20760: it subtracts source.atkmax divided by four from enemy0's attack, clamps the result to 1, and writes personal and sect event 171 payload [171, sourceId, enemy0]. The prototype uses the imported exact atkmax snapshot or derives the value from person.getatkmax only when current formula inputs are complete.",
+        "FBE0 consumes Random.value and compares it with the negative D14 literal at 0xF7B558; valid Unity Random.value proceeds to 200D4. Age below 18 returns without an effect. At age 18 or above, a draw compares with float32 0.000003; a miss returns without changing state. A hit consumes a 50% sex-selection draw, then reaches the shared B20144 guest creator. The prototype reuses its partial creator with the already-consumed gate and sex rolls; it maps eventTime 360..3599 to age 2 + floor(eventTime / 36), writes the type1-selected appearance value into vector index 3 before savenewface, and records personal/sect event 566 payload [566, sourceId, type1] plus guest personal event 568 payload [568, type1, sourceId]. Personal infohistory and sect history.re formatter arrays/resource keys are now mapped below; complete creator RNG parity, original visual comparison, and later guestevent effects remain unresolved."
+      ],
+      "personal_history_formatter": {
+        "evidence_type": "raw-arm64-stringliteral-slots plus matching global-metadata and resources.assets text",
+        "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "text_asset_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+        "renderer": "infohistory.re(System.Int32[] list) -> root.gethistoty1 -> root.showtextwithbt",
+        "string_literal_sites": [
+          {"key": "event0", "instructions": ["0x00B0638C", "0x00B06390"], "slot_va": "0x01E6AF30", "literal_index": 9620},
+          {"key": "event1", "instructions": ["0x00B063D8", "0x00B063DC"], "slot_va": "0x01E6AF40", "literal_index": 9622},
+          {"key": "name", "instructions": ["0x00B06434", "0x00B06438"], "slot_va": "0x01E6E478", "literal_index": 11325},
+          {"key": "eventt5630", "instructions": ["0x00B06468", "0x00B0646C"], "slot_va": "0x01E6B6D8", "literal_index": 9865},
+          {"key": "stype7", "instructions": ["0x00B064AC", "0x00B064B0"], "slot_va": "0x01E702F0", "literal_index": 12300},
+          {"key": "stype7", "instructions": ["0x00B0663C", "0x00B06640"], "slot_va": "0x01E702F0", "literal_index": 12300},
+          {"key": "eventt5650", "instructions": ["0x00B065EC", "0x00B065F0"], "slot_va": "0x01E6B6F0", "literal_index": 9868},
+          {"key": "eventt5651", "instructions": ["0x00B06688", "0x00B0668C"], "slot_va": "0x01E6B6F8", "literal_index": 9869},
+          {"key": "name", "instructions": ["0x00B066EC", "0x00B066F0"], "slot_va": "0x01E6E478", "literal_index": 11325},
+          {"key": "eventt5652", "instructions": ["0x00B06720", "0x00B06724"], "slot_va": "0x01E6B700", "literal_index": 9870}
+        ],
+        "type_resource_lookup": "Both branches append nativeType1 (0..8) to the StringLiteral prefix stype7, then localize the resulting stype70..stype78 resource.",
+        "events": {
+          "566": {
+            "branch_target": "0x00B0634C",
+            "input_payload": "[capturedYear, 566, sourceId, nativeType1]",
+            "output_array_length": 3,
+            "output_slots": ["event0 + capturedYear + event1", "name{sourceId}", "eventt5630 + stype7{nativeType1}"],
+            "resources": {"eventt5630": "在遊歷時救了一隻", "stype70": "小貓", "stype71": "小狗", "stype72": "小狐狸", "stype73": "小老虎", "stype74": "小熊", "stype75": "小豹子", "stype76": "小兔子", "stype77": "小蛇", "stype78": "小鹿"}
+          },
+          "568": {
+            "branch_target": "0x00B064FC",
+            "input_payload": "[capturedYear, 568, nativeType1, sourceId]",
+            "scratch_array_length": 6,
+            "output_array_length": 3,
+            "output_slots": ["event0 + capturedYear + event1 + eventt5650 + stype7{nativeType1} + eventt5651", "name{sourceId}", "eventt5652"],
+            "resources": {"eventt5650": "在尚是一隻", "eventt5651": "時為", "eventt5652": "所救"}
+          }
+        },
+        "token_resolution_evidence": "research/evidence/native-history-token-resolution-analysis.json confirms name{personId}; its root.gethistoty1 path forwards String[] slots unchanged.",
+        "remaining_unknowns": ["original-app visual wrapping and runtime comparison"]
+      },
+      "sect_history_formatter": {
+        "evidence_type": "hash-pinned history.re relative jump table, raw ARM64 StringLiteral slots, matching global-metadata, resources.assets TextAsset, and output array writes",
+        "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "text_asset_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+        "renderer": "root.addhistorya(System.Int32[]) -> history.re(System.Int32[]) -> root.gethistoty1 -> root.showtextwithbt",
+        "dispatch": {
+          "table_va": "0x1a9a050",
+          "relative_base_va": "0xada76c",
+          "index_expression": "eventId - 0x88",
+          "events": {
+            "566": {"index": 430, "entry_va": "0x1a9a3ac", "halfword": "0x33bc", "target": "0xae765c"},
+            "568": {"index": 432, "entry_va": "0x1a9a3b0", "halfword": "0x2049", "target": "0xae2890"}
+          }
+        },
+        "events": {
+          "566": {
+            "writer_payload": "[566, sourceId, nativeType1]",
+            "input_payload": "[566, sourceId, nativeType1]",
+            "output_array_length": 3,
+            "output_slots": ["event0 + root.ints['year'] + event1", "name{sourceId}", "eventt5630 + stype7{nativeType1}"],
+            "known_writer": "appendNativeAddayGuestCreationHistory writes sect event 566"
+          },
+          "568": {
+            "input_payload": "[568, nativeType1, sourceId]",
+            "scratch_array_length": 6,
+            "output_array_length": 3,
+            "output_slots": ["event0 + root.ints['year'] + event1 + eventt5650 + stype7{nativeType1} + eventt5651", "name{sourceId}", "eventt5652"],
+            "known_writer": "the recovered guest creator writes personal event 568; no sect writer is currently modeled"
+          }
+        },
+        "dynamic_species_lookup": {"prefix": "stype7", "suffix_range": [0, 8], "resources": {"stype70": "小貓", "stype71": "小狗", "stype72": "小狐狸", "stype73": "小老虎", "stype74": "小熊", "stype75": "小豹子", "stype76": "小兔子", "stype77": "小蛇", "stype78": "小鹿"}},
+        "implementation": "src/native-history-display.mjs nativeSectAddayGuestDisplay; src/main.mjs nativeOverviewSectHistoryDisplay event 566 dispatch",
+        "remaining_unknowns": ["root.ints['year'] runtime refresh timing", "original-app visual wrapping and runtime comparison"]
+      },
+      "runtime_status": "Derived from shipped-binary bytes and static control flow; no controlled runtime replay has confirmed the code-page values.",
+      "remaining_scope": "Event 171 remains unknown when the current source atkmax snapshot is absent and person.getatkmax inputs are incomplete; original-app visual comparison, complete root.creatperson draw parity, root.guestevent tail effects, and alternate branches requiring Random.value below negative loaded thresholds remain open. The F604/F958 table bodies are not reached by valid Unity Random.value because their pinned D9 threshold is negative; the prototype models the reachable fall-through. The prototype reuses the existing partial B20144 guest creator on the 0.000003 hit. The non-empty partnered-source route uses only friends[0]; its event-143 nested W22 value and original-runtime effects remain partial.",
+      "prototype_implementation": {
+        "status": "PARTIALLY_MODELED",
+        "source": "src/game.mjs",
+        "reuse": "createNativeAddayGuestFromRolls reuses the existing B20144 guest-creation projection without drawing the gate or sex roll twice.",
+        "confirmed_fields": [
+          "guest=true",
+          "fami=17",
+          "nativeType1 from Range(0, 8.99)",
+          "nativeType1 appearance mapping written to nativeAppearance[3] before savenewface",
+          "leave=true",
+          "level_l=0 and level_s=0",
+          "eventTime in [360, 3600), age = 2 + floor(eventTime / 36)",
+          "eventnum=567",
+          "source personal and sect history payload [566, sourceId, type1]",
+          "guest personal history payload [568, type1, sourceId]"
+        ],
+        "event171_max_attack_projection": {
+          "implementation": "src/game.mjs event119 event171 continuation uses the preserved atkmax snapshot when nativeMaxAttackExact is true; otherwise it calculates person.getatkmax only when effect refresh, relationship or constructor state, native level pair, linggen index, and (for non-guests) the root-effect cache are complete.",
+          "formula_evidence": "research/evidence/person-growth-analysis.json person.getatkmax: baseatk, lg_atkmax, effect vectors, tag terms, guest/root-effect split, tag-10 post-formula multiplier and truncation are pinned to ARM64 ISIL.",
+          "runtime_helper": "calculateNativeMaxAttack(person, game.rootEffect)",
+          "remaining": "If neither the imported exact snapshot nor all formula inputs are known, event 171 remains unresolved without changing attack state."
+        },
+        "remaining": [
+          "complete root.creatperson and upstream Unity RNG draw parity",
+          "event171 when the source atkmax snapshot is absent and current getatkmax inputs are incomplete",
+          "original-app visual comparison",
+          "root.guestevent follow-up behavior and other creator side effects",
+          "original-app runtime comparison"
+        ]
+      }
+    }
+  },
+  "instruction_anchors": [
+    "person.txt: 0x00B1C768 BL 0xD028EC; 0x00B1C76C TBZ X0, 0x0, 0xB2138C",
+    "person.txt: 0x00B2138C SUB attack by 0x64; conditional clamp to 1 through 0xB40234",
+    "person.txt: 0x00B213C4-0x00B21410 friend lookup, 0.1 comparison, calls 0xB4066C and 0xB4056C",
+    "person.txt: 0x00B2143C/0x00B21488 personal event ID 0x77 and [W21, W20], calls 0xB452A4",
+    "root.txt: 0x00B214EC sect event ID 0x77 and [W21, W20], call 0xB72B70; root.addhistorya is defined at 0x00B72B70",
+    "person.txt: person.setenemy is defined at 0x00B4066C; person.defriends is defined at 0x00B4056C",
+    "person.txt: 0x00B1C774-0x00B1CBF8 maps the C770/CADC/CBD4/CC08 tag-19-present gates and source flag checks",
+    "person.txt: 0x00B1E3F8-0x00B1E4FC writes event 134 payload [134, sourceId] to personal and sect history and returns",
+    "person.txt: 0x00B1EBF8-0x00B1ECB4 calls person.addflag(12), writes event 128 payload [128, sourceId] to personal and sect history and returns",
+    "person.txt: 0x00B1D3D0-0x00B1D864 maps the refriend candidate lookup, reciprocal-friend cleanup, and event 135/136 early-return side paths",
+    "person.txt: 0x00B1D860-0x00B1F1C0 maps D9/D11 continuation gates to F1C0",
+    "person.txt: 0x00B1F1C0-0x00B1F3D4 maps the partnered source's first-friend replacement-spouse checks, shared float32 0.1 gate, event-143/144 route, master check, event-145 onevent flags and prompt queue, and fallback continuation",
+    "person.txt: 0x00B1F3D4-0x00B1F600 maps the tag-20 partner checklive gate, event-148 partner separation mutations, paired personal/sect payload [148, sourceId, partnerId], and early return",
+    "native-person-wedding-family-tail-20261030.md: the hash-pinned event-143/144 helpers apply the mapped relationship, history and guest/leave effects; the event-83 runtime name word and nested native callbacks remain partial",
+    "person.txt: 0x00B1F1C0-0x00B200F8 maps unpartnered continuation gates, tag-25 event 170 attack/history effects, and the common no-effect return for the 0.000003 rare-creation miss",
+    "person.txt: 0x00B1FAD0 subtracts enemy0 attack / 4 from source attack, clamps source attack to 1, then writes event 170; 0x00B1FB38/0x00B1FB58 establish personal and sect payload order [170, sourceId, enemy0]",
+    "person.txt: 0x00B20760 subtracts source atkmax / 4 from enemy0 attack, clamps enemy0 attack to 1, then writes event 171; 0x00B207B8/0x00B20824 establish personal and sect payload order [171, sourceId, enemy0]",
+    "person.cs: person.enemy0 is +0x40, person._atk is +0xEC, person.partner is +0xA4, person._age is +0x6C, and person.tags is +0xC0",
+    "person.txt: person.clearrefriends uses the list at [person + 0x148], confirming the refriends field offset",
+    "person.txt: 0x00B20D8C writes event 135 after increasing feel; 0x00B1D530 writes event 136 after the family-6 10% draw",
+    "person.txt: person.addflag is defined at 0x00B40178; person.addhistory is defined at 0x00B452A4",
+    "person.txt: 0x00B20118-0x00B201D0 selects sex 3/4, calls root.creatperson(type, 0), sets guest=true, fami=17, draws nativeType1 from Range(0, 8.99), sets leave=true, level_l=0 and level_s=0; nativeType1 dispatch begins at 0x00B20208",
+    "person.txt: 0x00B211F4-0x00B21388 calls root.savenewface with the type1-mapped face vector, sets par0 and flag 30, draws eventTime in [360, 3600), computes age as 2 + floor(eventTime / 36), sets eventnum 567, and writes event 566 to source personal/sect history plus event 568 to guest personal history"
+  ],
+  "limitations": [
+    "REA 6.8.0 parsed the shipped global-metadata.dat, but linking it to this UnityFramework binary returned unsupported-pointer-encoding because Mach-O chained fixups are not decoded by that operation. The retained REA Evidence is metadata-source evidence only; branch behavior above comes from the hash-pinned ISIL disassembly.",
+    "Tag-19-present behavior is modeled through event 128 or 134 when source tag conditions match; other mapped paths can update refriends or write event 135/136/170/171 with confirmed attack changes. Event 171 uses either the imported exact atkmax snapshot or a guarded person.getatkmax calculation. The unpartnered no-effect path maps the 0.000003 rare-creation gate and reuses the partial B20144 creator, including the age formula, appearance vector slot 3, event 566/568 history payloads, and personal/sect formatter arrays; sect event 566 is connected to display. Complete creator RNG parity, root.guestevent tail behavior, event 171 when current atkmax inputs are incomplete, original-runtime visual comparison, and alternate branches requiring Random.value below negative loaded thresholds remain open. F604/F958 table bodies are unreachable for valid Unity Random.value under their pinned negative D9 threshold. Loaded thresholds are derived from shipped binary bytes; runtime memory has not been replayed.",
+    "The history text rendering for newly modeled personal events 128 and 134 has not been mapped or checked against the original UI.",
+    "Upstream Unity RNG stream parity remains unresolved."
+  ]
+}

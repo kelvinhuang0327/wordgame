@@ -1,0 +1,28 @@
+
+> sect-recreation-research@0.1.0 check:rea
+> node scripts/check_rea_mcp.mjs
+
+{
+  "status": "PASS",
+  "launch_config": {
+    "command": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/scripts/rea",
+    "args": [
+      "--mcp"
+    ],
+    "cwd": "/Users/kelvin/VibeCoding-WorkSpace/wordgame",
+    "startup_timeout_sec": 30,
+    "tool_timeout_sec": 300
+  },
+  "server": {
+    "name": "rea",
+    "version": "6.7.0"
+  },
+  "protocol": "2025-03-26",
+  "tool_count": 207,
+  "called_tools": [
+    "open_binary",
+    "inspect_plist",
+    "close_binary"
+  ],
+  "limitation": "This direct MCP client verifies the configured server command; it does not prove the current Codex chat loaded project configuration."
+}

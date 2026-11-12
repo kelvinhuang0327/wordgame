@@ -1,0 +1,220 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_PEOPLES_SIDEBAR_SHOWNUM_AND_INT64_XUN_UPDATE",
+  "subject": "Native protected-population cap, aggregate sidebar display format, fresh balance, and root.ctoday Int64 aggregate write",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "mydicint_isil_sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+    "mydicint_cs_sha256": "a4e634940a922d008af6be45808ab5335312e18289358de65d0b63607c6b03b7"
+  },
+  "table": {
+    "field": "dns.peoples",
+    "native_field_offset": "0x280",
+    "type": "Int32[]",
+    "field_rva_sha256": "4df9e539b66d9758b4fe74de64ce520365945bbb7c4355fb24dca4e9d8909d8e",
+    "values": [
+      100,
+      1000,
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      128000,
+      300000,
+      300000
+    ],
+    "index": "person._level_l at +0xD8",
+    "display_label_key": "peoples",
+    "display_label": "庇護人數上限 ",
+    "showinfo0_literal_reference": {
+      "name": "peoples",
+      "reference_instructions": [
+        "0xb86efc",
+        "0xb86f00"
+      ],
+      "storage_address": "0x1e6ef10",
+      "encoded_usage": "0xa0005b21",
+      "literal_index": 11664,
+      "value": "peoples"
+    }
+  },
+  "native_display_path": {
+    "method": "root.showinfo0(System.Int32 type = 0)",
+    "verified_instruction_sites": {
+      "0x00B86F1C": "LDR X8, [X8 + 0x280]",
+      "0x00B86F24": "LDRSW X9, [X20 + 0xD8]",
+      "0x00B86F2C": "CMP W9, W10",
+      "0x00B86F38": "ADD X8, X8, X9, 0x2, LSL",
+      "0x00B86F44": "BL 0xF5955C"
+    },
+    "semantics": "Bounds-checks person._level_l, reads dns.peoples[person._level_l], converts the value to text, and appends it after the peoples localization label."
+  },
+  "sidebar_aggregate_display_path": {
+    "method": "root.showlrect0()",
+    "native_integer_field": "root.ints at +0xA8",
+    "key": "peoples",
+    "label": "庇護人數上限 ",
+    "value_formatter": "root.shownum(Int64)",
+    "shownum_rule": {
+      "raw_arm64_words": {
+        "0xb66370": "0x5284e1e8",
+        "0xb66374": "0xeb08027f",
+        "0xb66378": "0x5400050d",
+        "0xb66390": "0xd2d10009",
+        "0xb66394": "0xf2e81869",
+        "0xb66398": "0x9e670121",
+        "0xb6639c": "0x1e611800"
+      },
+      "signed_integer_branch": "value <= 9,999 returns the Int64's integer text without grouping or a suffix",
+      "large_value_branch": "value > 9,999 converts to Double, divides by 10,000, formats with 0.00, and appends the localized wan suffix",
+      "divisor": 10000.0,
+      "format_literal": {
+        "name": "0.00",
+        "reference_instructions": [
+          "0xb6637c",
+          "0xb66380"
+        ],
+        "storage_address": "0x1e59f48",
+        "encoded_usage": "0xa0000727",
+        "literal_index": 915,
+        "value": "0.00"
+      },
+      "suffix_literal": {
+        "name": "wan",
+        "reference_instructions": [
+          "0xb663d8",
+          "0xb663dc"
+        ],
+        "storage_address": "0x1e718a0",
+        "encoded_usage": "0xa0006585",
+        "literal_index": 12994,
+        "value": "wan"
+      },
+      "suffix": "萬"
+    },
+    "verified_instruction_sites": {
+      "0x00B65DAC": "LDR X0, [X19 + 0xA8]",
+      "0x00B65DC0": "LDR X1, [X8]",
+      "0x00B65DC8": "BL 0xB2B388",
+      "0x00B65DD0": "BL 0xB66314",
+      "0x00B65DEC": "BLR X9"
+    },
+    "peoples_literal_reference": {
+      "name": "peoples",
+      "reference_instructions": [
+        "0xb65d40",
+        "0xb65d44"
+      ],
+      "storage_address": "0x1e6ef10",
+      "encoded_usage": "0xa0005b21",
+      "literal_index": 11664,
+      "value": "peoples"
+    },
+    "missing_key_behavior": "mydicint.get_Item returns Int64 zero; a fresh native integer map without peoples displays 0"
+  },
+  "native_aggregate_path": {
+    "method": "root.ctoday()",
+    "resource_literal_reference": {
+      "name": "peoples",
+      "reference_instructions": [
+        "0xbcf53c",
+        "0xbcf540"
+      ],
+      "storage_address": "0x1e6ef10",
+      "encoded_usage": "0xa0005b21",
+      "literal_index": 11664,
+      "value": "peoples"
+    },
+    "count_field": "root.ctl at +0x298 (Int32[14]), not root.workpeople at +0x290",
+    "counter_reset": "root.ctoday clears root.ctl and root.ctl1 before rebuilding the roster counts",
+    "person_filters": [
+      "_live is true",
+      "ispet is false",
+      "_guest is false",
+      "_fly is false",
+      "_leave is false"
+    ],
+    "ledger_type": "root.ints at +0xA8 is mydicint; mydicint.re at +0x10 is Dictionary<String, Int64> and set_Item accepts Int64.",
+    "product_and_sum": "Each cap × ctl product is an ARM64 W-register multiply (Int32 wrap), sign-extended and added to the existing Int64 balance.",
+    "semantics": "root.ctoday increments ctl[person._level_l] for each live, non-pet, non-guest, non-flying, non-leaving person. It then iterates dns.peoples, multiplies each cap by ctl[i], sign-extends each Int32 product into the current Int64 ints[peoples] value, and writes the Int64 result.",
+    "prototype_status": "The xun update is modeled when the native int map and all roster flags and eligible nativeLevelL values are known. A missing peoples key starts at the verified mydicint.get_Item default of zero; unsupported or unsafe Int64 values leave the map unchanged.",
+    "verified_instruction_sites": {
+      "0x00BCDCD4": "MOV X0, X19",
+      "0x00BCDD08": "LDR X9, [X19 + 0x298]",
+      "0x00BCDD58": "MOVI V0.16B, 0x0",
+      "0x00BCDD60": "STP V0, V0, [X14 - 0x10]",
+      "0x00BCDD64": "STP V0, V0, [X13 - 0x10]",
+      "0x00BCEBA0": "LDRB W8, [X21 + 0x78]",
+      "0x00BCEBA4": "TBNZ X8, 0x0, 0xBCEA74",
+      "0x00BCEBA8": "LDRB W8, [X21 + 0x158]",
+      "0x00BCEBAC": "TBZ X8, 0x0, 0xBCEBD8",
+      "0x00BCEBB0": "LDRB W8, [X21 + 0x60]",
+      "0x00BCEBB4": "CMP W8, 0x1",
+      "0x00BCEBB8": "B.NE 0xBCEA80",
+      "0x00BCEBD8": "LDRB W8, [X21 + 0x68]",
+      "0x00BCEBDC": "TBNZ X8, 0x0, 0xBCEA80",
+      "0x00BCEBE0": "LDRB W9, [X21 + 0x60]",
+      "0x00BCEBE4": "LDRB W8, [X21 + 0x136]",
+      "0x00BCEBE8": "TBZ X9, 0x0, 0xBCEC90",
+      "0x00BCEBEC": "TBNZ X8, 0x0, 0xBCEC94",
+      "0x00BCEBF8": "LDRSW X9, [X21 + 0xD8]",
+      "0x00BCEC10": "ADD W9, W9, 0x1",
+      "0x00BCF500": "LDR X8, [X8 + 0x280]",
+      "0x00BCF508": "LDRSW X9, [X31 + 0xBC]",
+      "0x00BCF518": "LDR X10, [X19 + 0x298]",
+      "0x00BCF52C": "ADD X8, X8, X9, 0x2, LSL",
+      "0x00BCF530": "LDR W8, [X8 + 0x20]",
+      "0x00BCF534": "ADD X9, X10, X9, 0x2, LSL",
+      "0x00BCF538": "LDR W9, [X9 + 0x20]",
+      "0x00BCF548": "MUL W8, W9, W8",
+      "0x00BCF558": "BL 0xB3C924"
+    }
+  },
+  "fresh_start_balance": {
+    "routes": [
+      "root.newgame",
+      "root.startgame9"
+    ],
+    "fresh_integer_dictionary": "root.ints +0xA8 is constructed empty by root.varinit",
+    "direct_startgame_peoples_writes": 0,
+    "startup_method_literal_scan": {
+      "root.newgame": {
+        "peoples_literal_references": 0
+      },
+      "root.startgame9": {
+        "peoples_literal_references": 0
+      },
+      "root.startgame": {
+        "peoples_literal_references": 0
+      },
+      "root.varinit": {
+        "peoples_literal_references": 0
+      }
+    },
+    "mydicint_missing_key_value": 0,
+    "effective_ints_peoples_before_first_ctoday": 0,
+    "first_update": "root.ctoday reads zero for the absent key, adds this xun's aggregate, and creates the key with set_Item"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "mydicint_cs": "a4e634940a922d008af6be45808ab5335312e18289358de65d0b63607c6b03b7",
+    "mydicint_isil": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+    "field_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "limitations": [
+    "The original main-sidebar display and number format are statically reconstructed; no controlled native-screen capture was available for pixel/layout comparison.",
+    "The ints.peoples aggregate is separate from the visible float resource; controlled original-app aggregate output and other native cday behaviors remain outside this evidence."
+  ]
+}

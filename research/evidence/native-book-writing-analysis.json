@@ -1,0 +1,365 @@
+{
+  "subject": "Native sect-wide technique writing",
+  "status": "PASS_HASH_PINNED_STATIC_RECOVERY",
+  "sources": [
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "derived_from_unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      "method": "root.ccrect1",
+      "instructions": {
+        "0x00bd23a0": "LDR W8, [X0 + 0xF0]",
+        "0x00bd23a4": "ADD W1, W8, 0x1",
+        "0x00bd23ac": "BL 0xB4024C",
+        "0x00bd23f4": "LDR W9, [X8 + 0xF0]",
+        "0x00bd2400": "LDR W10, [X8 + 0x270]",
+        "0x00bd2404": "CMP W9, W10",
+        "0x00bd2408": "B.LT 0xBD26B4",
+        "0x00bd245c": "MOVZ W1, 0x0",
+        "0x00bd2464": "BL 0xB4024C",
+        "0x00bd2480": "BL 0xBB7C2C",
+        "0x00bd26b4": "LDP X29, X30, [X31 + 0x50]",
+        "0x00bd26cc": "RET"
+      },
+      "threshold_comparison": {
+        "progress_load_va": "0x00BD23F4",
+        "threshold_load_va": "0x00BD2400",
+        "compare_va": "0x00BD2404",
+        "compare": "CMP W9, W10",
+        "branch_va": "0x00BD2408",
+        "branch_if_below": "B.LT 0xBD26B4",
+        "branch_target": "function epilogue; RET at 0x00BD26CC",
+        "meaning": "Return without completing when updated progress is below dns.writetime; equality completes.",
+        "completes_when": "updated_progress >= dns.writetime"
+      },
+      "completion_path": {
+        "reset_progress_va": "0x00BD245C",
+        "setter_call_va": "0x00BD2464",
+        "creatbook_call_va": "0x00BD2480",
+        "creatbook_entry_va": "0x00BB7C2C"
+      },
+      "selected_writer_eligibility": {
+        "method": "root.showchoosewriter",
+        "gate": "root.checklive",
+        "checklive_call_va": "0x00BB8CA4",
+        "skip_ineligible_va": "0x00BB8CA8",
+        "effect": "The writer picker skips candidates rejected by root.checklive, then retains only candidates whose person.books.Count is strictly below dns.book[person._level_l]. The direct checklive gate rejects -1/missing IDs, flying, pets, dead, leaving, event-bound, and guests, with no job filter.",
+        "instructions": {
+          "0x00BB8CA4": "BL 0xB727B0",
+          "0x00BB8CA8": "TBZ X0, 0x0, 0xBB8CFC"
+        }
+      },
+      "per_xun_boundary": {
+        "method": "root.ccrect1",
+        "direct_checklive_call_present": false,
+        "behavior": "The recovered tick method resolves the selected writer, increments their writenum, compares it to dns.writetime, resets on completion, and calls root.creatbook. No direct root.checklive call is present in the pinned method body."
+      }
+    },
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+      "field": "dns.writetime",
+      "value": 360,
+      "native_field_offset": "0x270",
+      "detail": "dns..cctor stores 360 in dns.writetime."
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+      "keys": [
+        "write",
+        "choosewriterbt0",
+        "helpwrite",
+        "helpw03"
+      ],
+      "detail": "Traditional Chinese localization states ten-year writing, sect-wide condition-based benefits, and retained progress after switching writers."
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+      "fields": {
+        "person.books": "List<Int32> @ +0xB8",
+        "person._level_l": "Int32 @ +0xD8",
+        "person._writenum": "Int32 @ +0xF0"
+      }
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt",
+      "sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    }
+  ],
+  "native_save_projection": {
+    "progress": "person._writenum is Int32 at +0xF0; its getter and setter access the same field used by ccrect1. The importer retains every ordinary 0..359 counter, including paused people's progress; an omitted primitive defaults to zero and is counted in the report. Unsupported present counters are rejected rather than reset.",
+    "selected_writer": "root.ints['writer'] is read through mydicint.get_Item (Int64). Full Int64 -1 pauses; otherwise the low signed Int32 selects the person dictionary key. A missing mydicint key returns zero. Existing resolvable selections are restored directly without reapplying showchoosewriter gates. Unresolved keys stay in nativeSaveMaps and are disclosed in the import report, without selecting another author.",
+    "tick_boundary": "For a still-resolvable selected author, ccrect1 increments the counter without a checklive call. New selection continues to use the picker gate. Whole death/leave caller paths and dictionary membership changes are not inferred from this method alone."
+  },
+  "completion_event": {
+    "event_id": 12,
+    "sect_method": "root.addhistorya(Int32[]) @ 0xB72B70",
+    "sect_input": [
+      12,
+      "writer person ID",
+      "new book ID"
+    ],
+    "personal_method": "person.addhistory(Int32[]) @ 0xB452A4",
+    "personal_input": [
+      0,
+      12,
+      "new book ID"
+    ],
+    "personal_stored_shape": [
+      "root.ints['year'] (ccrect1 reads the cache before the next redate refresh)",
+      12,
+      "new book ID"
+    ],
+    "order": [
+      "reset progress",
+      "creatbook",
+      "append ID to person.books",
+      "sect event 12",
+      "personal event 12",
+      "count-limit comparison and optional stop"
+    ],
+    "personal_time_boundary": "person.addhistory overwrites input element zero from root.ints['year']. In the mainloop0 -> ctoday -> ccrect1 path, event 12 runs before showlrect0 -> redate and before addday, so it reads the year left by the preceding refresh. The verified startup paths refresh the cache before the first processed event: fresh games read year 1 and loaded games read floor(time / 36) + 1. The prototype stores this as nativeYear; the persons_log.sa serialization binding is confirmed, while exact native-time and controlled display parity remain unverified.",
+    "native_tick_call_order": {
+      "mainloop0": [
+        {
+          "isil_instruction_index": 26,
+          "callee": "root.ctoday",
+          "instruction": "Call root.ctoday, X0"
+        },
+        {
+          "isil_instruction_index": 28,
+          "callee": "root.showlrect0",
+          "instruction": "Call root.showlrect0, X0"
+        },
+        {
+          "isil_instruction_index": 141,
+          "callee": "root.addday",
+          "instruction": "Call root.addday, X0"
+        },
+        {
+          "isil_instruction_index": 143,
+          "callee": "root.dayevent",
+          "instruction": "Call root.dayevent, X0"
+        }
+      ],
+      "ctoday": [
+        {
+          "isil_instruction_index": 162,
+          "callee": "root.ccrect0",
+          "instruction": "Call root.ccrect0, X0"
+        },
+        {
+          "isil_instruction_index": 164,
+          "callee": "root.ccrect1",
+          "instruction": "Call root.ccrect1, X0"
+        },
+        {
+          "isil_instruction_index": 792,
+          "callee": "root.checklive",
+          "instruction": "Call root.checklive, X0, X1"
+        },
+        {
+          "isil_instruction_index": 933,
+          "callee": "person.addage",
+          "instruction": "Call person.addage, X0"
+        },
+        {
+          "isil_instruction_index": 1038,
+          "callee": "person.cday",
+          "instruction": "Call person.cday, X0"
+        },
+        {
+          "isil_instruction_index": 1041,
+          "callee": "person.addday",
+          "instruction": "Call person.addday, X0"
+        }
+      ],
+      "prototype_phases": [
+        "advanceNativeCombatForXun (ccrect0 projection)",
+        "advanceSectBookWriting (ccrect1 projection)",
+        "native protection, cday, and person addday processing",
+        "refreshNativeYearCacheBeforeAdday (showlrect0/redate projection)",
+        "increment seasonCount and sync ints.time (root.addday projection)"
+      ],
+      "prototype_source": {
+        "path": "src/game.mjs",
+        "sha256": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda"
+      },
+      "interpretation": "root.ctoday calls ccrect1 before checklive and per-person cday/adday. The prototype now completes event 12 after ccrect0 settlement and before its per-person pass, then refreshes the year cache before incrementing the xun counter."
+    },
+    "history_year_literal_references": [
+      {
+        "name": "year",
+        "reference_instructions": [
+          "0xb4531c",
+          "0xb45320"
+        ],
+        "storage_address": "0x1e71d98",
+        "encoded_usage": "0xa00066c3",
+        "literal_index": 13153,
+        "value": "year"
+      },
+      {
+        "name": "year",
+        "reference_instructions": [
+          "0xb45378",
+          "0xb4537c"
+        ],
+        "storage_address": "0x1e71d98",
+        "encoded_usage": "0xa00066c3",
+        "literal_index": 13153,
+        "value": "year"
+      }
+    ],
+    "instructions": {
+      "0x00BD24F8": "MOVZ W1, 0x3",
+      "0x00BD24FC": "BL 0xA549C4",
+      "0x00BD2510": "MOVZ W8, 0xC",
+      "0x00BD2514": "STR W8, [X21 + 0x20]",
+      "0x00BD2538": "STR W0, [X21 + 0x24]",
+      "0x00BD2544": "STR W20, [X21 + 0x28]",
+      "0x00BD2550": "BL 0xB72B70",
+      "0x00BD2598": "MOVZ W1, 0x3",
+      "0x00BD259C": "BL 0xA549C4",
+      "0x00BD25B4": "MOVZ W9, 0xC",
+      "0x00BD25B8": "STR W9, [X1 + 0x24]",
+      "0x00BD25C4": "STR W20, [X1 + 0x28]",
+      "0x00BD25CC": "MOV X0, X21",
+      "0x00BD25D4": "BL 0xB452A4"
+    }
+  },
+  "author_book_limit": {
+    "values_by_native_level_l": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9
+    ],
+    "native_field": "dns.book @ +0x268",
+    "count_source": "person.books.Count (List<Int32> @ +0xB8, size @ +0x18)",
+    "selection": "showchoosewriter retains checklive-eligible candidates only when count < dns.book[_level_l]; equality or excess enters the candidate-removal path.",
+    "completion": "ccrect1 appends the root.creatbook return ID to person.books, then compares the UPDATED count with dns.book[_level_l]. Count >= limit writes -1 to root.ints['writer']; below limit leaves the selected writer dispatched.",
+    "writer_key_literals": [
+      {
+        "name": "writer",
+        "reference_instructions": [
+          "0xbd22f4",
+          "0xbd22f8"
+        ],
+        "storage_address": "0x1e71a18",
+        "encoded_usage": "0xa00065e3",
+        "literal_index": 13041,
+        "value": "writer"
+      },
+      {
+        "name": "writer",
+        "reference_instructions": [
+          "0xbd231c",
+          "0xbd2320"
+        ],
+        "storage_address": "0x1e71a18",
+        "encoded_usage": "0xa00065e3",
+        "literal_index": 13041,
+        "value": "writer"
+      }
+    ],
+    "picker_instructions": {
+      "0x00BB8CB0": "LDR X8, [X26 + 0xB8]",
+      "0x00BB8CB8": "LDR W21, [X8 + 0x18]",
+      "0x00BB8CD4": "LDR X8, [X8 + 0x268]",
+      "0x00BB8CDC": "LDRSW X9, [X26 + 0xD8]",
+      "0x00BB8CEC": "ADD X8, X8, X9, 0x2, LSL",
+      "0x00BB8CF0": "LDR W8, [X8 + 0x20]",
+      "0x00BB8CF4": "CMP W21, W8",
+      "0x00BB8CF8": "B.LT 0xBB8B20",
+      "0x00BB8D88": "BL 0xCC3B18",
+      "0x00BB8D8C": "B 0xBB8B20"
+    },
+    "completion_instructions": {
+      "0x00BD24CC": "LDR X0, [X8 + 0xB8]",
+      "0x00BD24E0": "STR W20, [X31]",
+      "0x00BD24E8": "BL 0xB29F14",
+      "0x00BD262C": "LDR W21, [X8 + 0x18]",
+      "0x00BD2638": "LDR X23, [X8 + 0x268]",
+      "0x00BD2674": "LDRSW X8, [X8 + 0xD8]",
+      "0x00BD2684": "ADD X8, X23, X8, 0x2, LSL",
+      "0x00BD2688": "LDR W8, [X8 + 0x20]",
+      "0x00BD268C": "CMP W21, W8",
+      "0x00BD2690": "B.LT 0xBD26B4",
+      "0x00BD269C": "LDR X1, [X22]",
+      "0x00BD26A0": "MOVN X2, 0x0",
+      "0x00BD26A8": "BL 0xB3C924"
+    }
+  },
+  "derived_facts": [
+    "The updated progress value is compared with dns.writetime using a signed less-than branch; the writer completes at progress >= 360.",
+    "360 xun equals ten years using the recovered 36-xun year calendar.",
+    "The native path resets writer progress before calling root.creatbook."
+  ],
+  "prototype": {
+    "cday_cache_refresh_order": {
+      "person_loop": 10161,
+      "cday_gate": 11439,
+      "success_rate_cache": 12790,
+      "death_rate_cache": 13002,
+      "experience_rate_cache": 13351,
+      "adday_experience_use": 39221
+    },
+    "progress_model": "One still-resolvable selected author gains one saved progress unit per xun; switching and pausing retain each person's progress. Native import preserves _writenum and the writer key; the UI displays a retained selection even when it no longer qualifies as a new candidate.",
+    "writer_selection_model": "The prototype applies root.checklive and, when nativeLevelL and nativeBookIds are known, the strict per-level book-count gate. Native import preserves an explicit empty person.books list as a known zero count and leaves an omitted books field unknown; it does not infer historical counts or native levels from prototype realms.",
+    "completion_model": "At 360 xun the counter resets, content is generated, the new ID is appended to a known nativeBookIds list, and sect/personal event-12 payloads are recorded before per-person cday/adday processing and before the calendar counter advances. The prototype records the completion xun before its calendar increment; reaching the per-level limit stops dispatch. Exact title/volume rules are covered by native-book-generation-analysis.json; Unity RNG and inferred effect scaling remain disclosed.",
+    "implementation_sources": [
+      {
+        "path": "src/native-save-import.mjs",
+        "sha256": "9255db18959b1a3bdb4350e8205a0e0170feb134cba46a6030b708a751129182"
+      },
+      {
+        "path": "src/game.mjs",
+        "sha256": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda"
+      },
+      {
+        "path": "src/main.mjs",
+        "sha256": "c5c0b640c6292f9bd5880b3a554a217ba10dd908b765a827802291f561acd671"
+      },
+      {
+        "path": "test/native-save-import.test.mjs",
+        "sha256": "b831b5e307aff3b1cb5b93b3ee132f58fd55520c22c0f8df09be63d5d44a7758"
+      },
+      {
+        "path": "test/game.test.mjs",
+        "sha256": "334a850fd34c7fed18739fee4ef634c12f738cda992e22dec064f036b9c8e505"
+      },
+      {
+        "path": "test/ui.test.mjs",
+        "sha256": "4a92ba8690cf591c74a1bb037cbbc10f9fc826254bea865de1819fa53454f7e4"
+      }
+    ]
+  },
+  "inferred": [],
+  "unknown": [
+    "Exact Unity random-call results and controlled original-app generated-book output; title/volume static recovery and existing-save comparison are documented separately.",
+    "The startup cache value is derived for the observed startgame1 and preloopgame paths. Event-12 formatter/variant text is pinned separately; exact native-time and controlled original-app display parity remain unverified.",
+    "Full death/leave/status-changing caller paths may remove an author reference or change dictionary membership before ccrect1; the recovered method itself advances any still-resolvable selected author without a direct checklive call."
+  ]
+}

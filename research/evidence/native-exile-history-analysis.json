@@ -1,0 +1,186 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Hash-pinned shipped ARM64 instructions and Cpp2IL-generated field/method listings",
+  "relation_effects": {
+    "method": "person.exile() at 0x00B49A2C",
+    "helper": "person.relaleave0(person p9, int rela) at 0x00B4A0EC",
+    "relation_codes": {
+      "partner": 3,
+      "master": 4,
+      "father": 5,
+      "mother": 5,
+      "child_when_source_is_father": 1,
+      "child_when_source_is_not_father": 2,
+      "apprentice": 0,
+      "reciprocal_friend": -1
+    },
+    "master_probability": "Single(1.0) / Single(IndexOf(source.id) + 1); apply only when UnityEngine.Random.value < probability",
+    "master_missing_index_edge": "IndexOf=-1 gives denominator zero; ARM64 floating-point 1/0 is +Infinity, so every finite Random.value passes.",
+    "ordinary_friends_list": "person.exile does not enumerate person.friends (+0x140) for relaleave0; it enumerates refriends (+0x148).",
+    "deduplication_cache": {
+      "field": "person.ac at +0x188 (private List<Int32>)",
+      "reset": "person.exile increments the list version, sets its count to zero, and clears the occupied backing-array range before relation traversal",
+      "visit_rule": "List<Int32>.Contains(id) gates the relation call; after relaleave0 the candidate ID is appended, even when the helper eligibility gate suppresses its effect",
+      "master_draw_gate": "The master ID is checked against ac before IndexOf and Random.value; a duplicate master consumes no chance draw, while a failed probability branch is not appended",
+      "traversal_order": [
+        "partner",
+        "master",
+        "father",
+        "mother",
+        "children",
+        "apprentices",
+        "refriends"
+      ],
+      "checklive_paths": [
+        "children",
+        "apprentices",
+        "refriends"
+      ],
+      "serialized_relationship_cleanup": "No stores to the relationship fields or relation-list removals occur in person.exile or its leavec0 cleanup helper; ac is a temporary deduplication cache."
+    },
+    "helper_gate": "related person exists, live=true, leave=false, guest=false, ispet=false",
+    "feel_change": "person._feel (+0x138) -= 5; onchange (+0x10) = true"
+  },
+  "personal_history": {
+    "storage_field": "person.history at +0x50",
+    "input_event_payload_shape": [
+      "root.ints['year']",
+      125,
+      "relation-code",
+      "source-person-id"
+    ],
+    "input_array_length": 4,
+    "record_shape": [
+      "person.id",
+      "root.ints['year']",
+      125,
+      "relation-code",
+      "source-person-id"
+    ],
+    "stored_array_length": 5,
+    "stored_record_layout": "person.addhistory overwrites input element 0 with root.ints['year'], allocates input length + 1, writes this.id to stored element 0, copies the input array at stored element 1, and adds the new array to person.history.",
+    "time_value": "The value is the integer returned by root.ints.get_Item('year') through mydicint.get_Item at 0x00B2B388; the exact cache value and refresh order at expulsion time remain unknown.",
+    "event_id": 125
+  },
+  "expulsion_year_cache_flow": {
+    "root_exile_entry": "0x00B857F0",
+    "person_exile_call": "root.exile calls person.exile at 0x00B85934 before the event-105/106 outcome path",
+    "direct_redate_calls_in_root_exile": 0,
+    "normal_update_refresh": "root.mainloop0 calls root.showlrect0 at 0x00BCD28C; root.showlrect0 calls root.redate at 0x00B65404",
+    "interpretation": "The writer reads the existing root.ints['year'] cache through person.addhistory; root.exile does not explicitly refresh it on this action path.",
+    "unresolved": "The native UI Button-to-root.exile callback binding and its event-system ordering relative to mainloop0/Update are unverified, so the exact year captured for a user-triggered expulsion cannot yet be proven."
+  },
+  "root_history": {
+    "storage_field": "root.hislist at +0x190",
+    "payload_shape": [
+      125,
+      "source-person-id",
+      "relation-code",
+      "related-person-id"
+    ],
+    "array_allocation_length": 4,
+    "append_call": "root.addhistorya(System.Int32[] list) at 0x00B72B70",
+    "field_order_basis": "relaleave0 writes source.id from X21 to element 1, rela from W20 to element 2, and p9.id from X19 to element 3."
+  },
+  "prototype_boundary": {
+    "modeled": "Relation codes, master index chance and draw order, unique-ID traversal through the temporary ac cache, checklive gates for children/apprentices/refriends, helper eligibility, feel -5, personal event-125 payload and recovered relation/name/fixed-tail text segments, and exact root payload ordering.",
+    "unresolved": [
+      "Exact root.ints['year'] cache value/refresh order at expulsion time, original visual wrapping/typography, and controlled original-app comparison.",
+      "root.guestevent downstream scheduling/state effects; root.exile event 105/106 selection is documented separately.",
+      "UnityEngine.Random global-state parity beyond the recovered master draw position."
+    ]
+  },
+  "instruction_words": {
+    "0xb49ad0": "0xf940c674",
+    "0xb49ae4": "0xb9401e89",
+    "0xb49ae8": "0x11000529",
+    "0xb49aec": "0xb9001e89",
+    "0xb49b04": "0xb9401a82",
+    "0xb49b08": "0xb9001a9f",
+    "0xb49b14": "0xf9400a80",
+    "0xb49b20": "0x9410ee71",
+    "0xb49b6c": "0x9406e360",
+    "0xb49bd4": "0x97ff80d0",
+    "0xb49bf8": "0x9406e33d",
+    "0xb49e88": "0x9400a24a",
+    "0xb49ea8": "0x9406e291",
+    "0xb49f8c": "0x9400a209",
+    "0xb49fac": "0x9406e250",
+    "0xb4a084": "0x9400a1cb",
+    "0xb4a0a4": "0x9406e212",
+    "0xb49bb4": "0x52800062",
+    "0xb49bb8": "0x9400014d",
+    "0xb49c64": "0x11000408",
+    "0xb49c68": "0x1e220100",
+    "0xb49c70": "0x1e201828",
+    "0xb49c78": "0x942e72f4",
+    "0xb49c7c": "0x1e282000",
+    "0xb49c80": "0x54000185",
+    "0xb49c8c": "0x52800082",
+    "0xb49c90": "0x94000117",
+    "0xb49d18": "0x528000a2",
+    "0xb49da4": "0x528000a2",
+    "0xb49ebc": "0x1a9b0762",
+    "0xb49ec8": "0x94000089",
+    "0xb49fbc": "0x52800002",
+    "0xb49fc0": "0x9400004b",
+    "0xb4a0b4": "0x12800002",
+    "0xb4a0b8": "0x9400000d",
+    "0xb4a178": "0x51001508",
+    "0xb4a17c": "0xb9013a68",
+    "0xb4a184": "0x39004268",
+    "0xb4a1b4": "0xb9002429",
+    "0xb4a1c0": "0xb9002834",
+    "0xb4a1d0": "0xb9002c28",
+    "0xb4a1d8": "0x97ffec33",
+    "0xb4a220": "0xb9002029",
+    "0xb4a22c": "0xb9402aa9",
+    "0xb4a23c": "0xb9002834",
+    "0xb4a248": "0xb9402a68",
+    "0xb4a26c": "0x1400a241",
+    "0xb45384": "0x97ff9801",
+    "0xb4539c": "0xb9002260",
+    "0xb453a4": "0x11000501",
+    "0xb453c0": "0xb90022a8",
+    "0xb453cc": "0x52800022",
+    "0xb453d4": "0x941100e3",
+    "0xb453d8": "0xf9402a80",
+    "0xb85934": "0x97ff103e",
+    "0xbcd28c": "0x97fe5e9f",
+    "0xb65404": "0x940002da"
+  },
+  "call_targets": {
+    "partner_id_duplicate_check": "0xd028ec",
+    "partner_id_cache_append": "0xb29f14",
+    "master_id_duplicate_check_before_random": "0xd028ec",
+    "child_root_checklive": "0xb727b0",
+    "apprentice_root_checklive": "0xb727b0",
+    "reciprocal_friend_root_checklive": "0xb727b0",
+    "partner_relaleave0": "0xb4a0ec",
+    "master_relaleave0": "0xb4a0ec",
+    "father_relaleave0": "0xb4a0ec",
+    "mother_relaleave0": "0xb4a0ec",
+    "child_relaleave0": "0xb4a0ec",
+    "apprentice_relaleave0": "0xb4a0ec",
+    "reciprocal_friend_relaleave0": "0xb4a0ec",
+    "personal_addhistory": "0xb452a4",
+    "root_addhistorya": "0xb72b70",
+    "personal_time_source": "0xb2b388",
+    "root_exile_person_exile": "0xb49a2c",
+    "mainloop0_showlrect0": "0xb64d08",
+    "showlrect0_redate": "0xb65f6c"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "cpp2il_person_dump": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_dump": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_person_fields": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "cpp2il_root_fields": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "person_history_year_analysis": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029"
+  }
+}

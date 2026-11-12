@@ -1,0 +1,245 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "method": {
+    "name": "equip createquip(System.Int32 lv, System.Int32 maker, System.Int32 type0 = -1)",
+    "start_va": "0x00B76BF0",
+    "end_va": "0x00B77658",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "confidence": "derived from Cpp2IL ARM64 disassembly and independently recovered static data; not a native runtime observation"
+  },
+  "native_behavior": {
+    "category_selection": {
+      "requested_category": "type0; the method selects a random category when the argument is -1",
+      "random_range_call_va": "0x00B76D0C",
+      "range": [
+        0,
+        4.99
+      ],
+      "conversion_va": "0x00B76D10",
+      "conversion": "float to signed Int32, truncating toward zero"
+    },
+    "effect_selection": {
+      "table": "dns.equipeffectrange[category][level]",
+      "table_shape": [
+        5,
+        8
+      ],
+      "count_read_va": "0x00B77140",
+      "count": "row[0] is the number of generated effect draws",
+      "candidate_values": "row[1..] are candidate effect IDs; one candidate is sampled per draw, so repeated IDs can accumulate",
+      "candidate_random_call_va": "0x00B771B8",
+      "candidate_index": "Random.Range(1, row.length + 0.01f), converted to Int32 before indexing the row",
+      "effect_id_read_va": "0x00B77228",
+      "effect_vector": "dns.effectlength is 11; root.createquip reads and updates the inherited myobj.effect Single[] at equip object offset +0x20. It does not update equip.facevalue, which is a separate List<Int32> at +0x68."
+    },
+    "field_layout_distinction": {
+      "source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/{myobj,equip,person}.cs",
+      "equipment_effect_vector": {
+        "field": "myobj.effect",
+        "type": "Single[]",
+        "offset": "0x20",
+        "root_createquip_read_va": "0x00B7721C",
+        "root_createquip_write_va": "0x00B7728C"
+      },
+      "equipment_custom_lists": {
+        "facekey": { "type": "List<String>", "offset": "0x60", "constructor_store_va": "0x00B2C96C" },
+        "facevalue": { "type": "List<Int32>", "offset": "0x68", "constructor_store_va": "0x00B2C990" },
+        "semantics": "The list roles are not established by this equipment-generation analysis."
+      },
+      "person_custom_lists": {
+        "facekey": { "type": "List<String>", "offset": "0x30", "constructor_store_va": "0x00B4CB48" },
+        "facevalue": { "type": "List<Int32>", "offset": "0x38", "constructor_store_va": "0x00B4CB6C" },
+        "semantics": "These are distinct fields on person and are not mapped to the separate persons_face appearance vectors."
+      }
+    },
+    "effect_value": {
+      "base_table": "dns.equipeffectbase",
+      "multiplier": "dns.equipeffectbasem",
+      "level_factor": "lv + 1",
+      "random_factor_call_va": "0x00B77278",
+      "random_factor_range": [
+        0.5,
+        1.5
+      ],
+      "formula": "effect[id] += equipeffectbase[id] * equipeffectbasem * (lv + 1) * random(0.5, 1.5)",
+      "formula_instructions": [
+        "0x00B77264",
+        "0x00B77268",
+        "0x00B77278",
+        "0x00B7727C",
+        "0x00B77280",
+        "0x00B77284",
+        "0x00B77288"
+      ],
+      "rounding": "multiply by 100, convert toward zero to Int32, then divide by 100 after each draw",
+      "rounding_instructions": [
+        "0x00B7730C",
+        "0x00B77310",
+        "0x00B77318",
+        "0x00B77338"
+      ]
+    }
+  },
+  "recovered_constants": {
+    "dns.equipeffectbase": [
+      3,
+      0,
+      3,
+      5,
+      3,
+      3,
+      3,
+      3,
+      0.5,
+      -0.05000000074505806,
+      3,
+      2,
+      2
+    ],
+    "dns.equipeffectbasem": 3,
+    "dns.effectlength": 11,
+    "equipeffectrange_evidence": "recovered-static-game-data.json: 5 groups × 8 rows, with 38 FieldRVA leaf rows"
+  },
+  "localized_labels": {
+    "categories": [
+      "髮冠",
+      "衣甲",
+      "鞋履",
+      "佩飾",
+      "武器"
+    ],
+    "subcategories": [
+      [
+        "冠",
+        "釵",
+        "笄",
+        "簪"
+      ],
+      [
+        "甲",
+        "裙",
+        "袍",
+        "衣"
+      ],
+      [
+        "靴",
+        "履",
+        "鞋",
+        "屐"
+      ],
+      [
+        "玉佩",
+        "瓔珞",
+        "戒指",
+        "手環"
+      ],
+      [
+        "劍",
+        "刀",
+        "槍",
+        "錘",
+        "絲帶",
+        "拂塵"
+      ]
+    ],
+    "tiers": [
+      "荒階",
+      "洪階",
+      "宙階",
+      "宇階",
+      "黃階",
+      "玄階",
+      "地階",
+      "天階"
+    ],
+    "effect_ids_0_to_10": [
+      "修煉效率加成",
+      "修煉絕對值加成",
+      "武力加成",
+      "武力絕對值加成",
+      "種植效率加成",
+      "採礦效率加成",
+      "煉丹效率加成",
+      "煉器效率加成",
+      "突破機率增加",
+      "死亡機率減少",
+      "探索速度增加"
+    ],
+    "source": "research/private/samples/resources.assets-40-af.json"
+  },
+  "prototype_implementation": {
+    "source_files": [
+      "src/data.mjs",
+      "src/game.mjs",
+      "src/main.mjs"
+    ],
+    "behavior": "Uses the native category table, localized labels, effect count and candidate IDs, the 11-slot myobj.effect vector, recovered base values, level multiplier, per-draw hundredth truncation, reconstructed eight-entry cond.c1 generation, and native breakthrough/cultivation/attack effect labels. Repair uses the native repaircost rows, verifies all resource balances before debit, clears the mar damage flag, and sets the native soulb flag after a successful repair.",
+    "deterministic_test": "test/game.test.mjs: native equipment categories and randomized effect values follow recovered tables"
+  },
+  "remaining_unknowns": [
+    "The meaning and non-generation read/write paths of equip.facekey/equip.facevalue remain unresolved; they are separate List<String>/List<Int32> fields and are not the myobj.effect vector generated here.",
+    "UnityEngine.Random state and exact float sampling distribution are not reproduced by the JavaScript prototype.",
+    "The exact native subtype-selection source and complete equip.initname output template have not been recovered; generated display names are labeled estimates.",
+    "Localized names support effect IDs, and person.cday write sites for effects 9 and 10 are mapped to _lvupdrate and _work[2]. The effect-10 multiplier is reproduced and displayed; native work-type 2 is localized as 秘境探索, and root selection/preview/target-speed methods read the indexed _work rate. The local v19 prototype has a playable team/progress/completion slice; exact native pacing and reward settlement remain unresolved. Consumers for effects 4–7 are not yet verified.",
+    "No controlled original-app crafting input/output comparison was available; Frida attach was denied and the selected REA decompiler providers are unavailable.",
+    "The native gameplay path that sets mar and the exact eligibility/display flow for repair have not been compared at runtime."
+  ],
+  "native_repair_behavior": {
+    "method": "System.Void repair(equip e1)",
+    "start_va": "0x00B9A434",
+    "end_va": "0x00B9A8A4",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "cost_table": {
+      "field": "dns.repaircost",
+      "native_field_offset": "0x330",
+      "item_level_load_va": "0x00B9A4F8",
+      "cost": "repaircost[item.level] stores resourceId/amount pairs",
+      "checks_before_debit": true,
+      "native_rows": [
+        [
+          0,
+          360
+        ],
+        [
+          1,
+          36
+        ],
+        [
+          2,
+          36
+        ],
+        [
+          3,
+          36
+        ],
+        [
+          4,
+          36
+        ],
+        [
+          5,
+          36
+        ],
+        [
+          6,
+          36
+        ],
+        [
+          7,
+          18
+        ]
+      ]
+    },
+    "state_writes": {
+      "mar_false_store_va": "0x00B9A6D0",
+      "soulb_true_store_va": "0x00B9A6D8",
+      "persistence_and_ui_refresh_follow": true
+    },
+    "confidence": "derived from native method disassembly and the recovered repaircost table; not a controlled runtime observation"
+  }
+}

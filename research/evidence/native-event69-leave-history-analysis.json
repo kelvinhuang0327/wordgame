@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT69_LEAVE_EXPIRY_EFFECTS_AND_PERSONAL_AND_SECT_HISTORY_FORMATTERS",
+  "target": {
+    "application": "/Applications/建立門派.app/Wrapper/ProductName.app",
+    "version": "1.368 build 4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "authority": "Shipped ARM64 instruction words, hash-pinned Cpp2IL ISIL and TextAsset resource export; static only",
+  "expiry_effects": {
+    "branch": "person.leaveevent eventNum == 69 at 0x00B476DC",
+    "set_live": {
+      "call_va": "0x00B476E8",
+      "target_va": "0x00B3F0C0",
+      "value": true
+    },
+    "leave_field": {
+      "offset": "0x136",
+      "value": false
+    },
+    "feel_field": {
+      "offset": "0x138",
+      "arithmetic": "signed Int32 subtract 50"
+    },
+    "onchange_field": {
+      "offset": "0x10",
+      "value": true
+    },
+    "itemtohome": {
+      "call_va": "0x00B47704",
+      "target_va": "0x00B485C4",
+      "method": "person.itemtohome()"
+    }
+  },
+  "history_writers": {
+    "personal": {
+      "call_va": "0x00B4773C",
+      "target_va": "0x00B452A4",
+      "method": "person.addhistory(System.Int32[] list)",
+      "input_array": [
+        0,
+        69
+      ],
+      "input_array_length": 2,
+      "stored_formatter_input": [
+        "root.ints['year']",
+        69
+      ],
+      "year_source": {
+        "method": "mydicint.get_Item(System.String i)",
+        "key": {
+          "slot_va": "0x1e71d98",
+          "handle": "0xa00066c3",
+          "metadata_string_literal_index": 13153,
+          "literal": "year"
+        },
+        "getter_call_va": "0x00B45384",
+        "write_va": "0x00B4539C",
+        "basis": "person.addhistory overwrites list[0] with root.ints['year'] before appending the same array to person.history"
+      }
+    },
+    "sect": {
+      "call_va": "0x00B4853C",
+      "target_va": "0x00B72B70",
+      "method": "root.addhistorya(System.Int32[] list)",
+      "input_array": [
+        69,
+        "person.id"
+      ],
+      "input_array_length": 2
+    }
+  },
+  "history_formatters": {
+    "personal": {
+      "table": {
+        "base_va": "0x1a9a3ba",
+        "branch_base_va": "0xaf1734",
+        "event_id": 69,
+        "table_index": 67,
+        "entry_va": "0x1a9a440",
+        "entry_halfword": "0x151",
+        "branch_target_va": "0xaf1c78"
+      },
+      "branch_target_va": "0xaf1c78",
+      "output_segment_count": 1,
+      "resource_keys": [
+        "event0",
+        "event1",
+        "eventt690"
+      ],
+      "output_text_components": [
+        "event0",
+        "list[0].ToString()",
+        "event1",
+        "eventt690"
+      ],
+      "output_string_concat": {
+        "method": "System.String Concat(System.String str0, System.String str1, System.String str2, System.String str3)",
+        "call_va": "0x00AF1D5C",
+        "arguments_in_order": [
+          "event0",
+          "list[0].ToString()",
+          "event1",
+          "eventt690"
+        ]
+      },
+      "literal_bindings": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "eventt690": {
+          "slot_va": "0x1e6b7f8",
+          "handle": "0xa0004d5b",
+          "metadata_string_literal_index": 9901,
+          "literal": "eventt690"
+        }
+      }
+    },
+    "sect": {
+      "table": {
+        "base_va": "0x1a99fc6",
+        "branch_base_va": "0xad9404",
+        "event_id": 69,
+        "table_index": 2,
+        "entry_va": "0x1a99fca",
+        "entry_halfword": "0xeaa",
+        "branch_target_va": "0xadceac"
+      },
+      "branch_target_va": "0xadceac",
+      "output_segment_count": 3,
+      "output_slots": [
+        [
+          "event0",
+          "year.ToString()",
+          "event1"
+        ],
+        [
+          "name{list[1]}"
+        ],
+        [
+          "eventt690"
+        ]
+      ],
+      "literal_bindings": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "name": {
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "literal": "name"
+        },
+        "eventt690": {
+          "slot_va": "0x1e6b7f8",
+          "handle": "0xa0004d5b",
+          "metadata_string_literal_index": 9901,
+          "literal": "eventt690"
+        }
+      }
+    }
+  },
+  "resource_text": {
+    "event0": "第",
+    "event1": "年 ",
+    "eventt690": "失蹤多年之後，突然又回到了宗門。無人知道其這些年經歷了什麼"
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "infohistory_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "history_isil": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "mydicint_isil": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+    "string_isil": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "int32_isil": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+    "person_history_formatter_report": "5f72880d63e511375835f3cea538f850af58799f4cf5097fd7700c83a2768ea2",
+    "itemtohome_report": "38c1574434b12d1aedf801602723be772a98ae1127b8b172ed1b611d34f318ea",
+    "resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "limitations": [
+    "The local itemtohome mirror applies only when all equipment slot and item records are known; unknown imported equipment remains unresolved.",
+    "Original-app event69 expiry replay, history persistence, Unity RNG parity and visual layout were not observed."
+  ]
+}

@@ -1,0 +1,45 @@
+Native game-speed selection and default
+=========================================
+
+The decoder pins the shipped ARM64 framework, metadata, Cpp2IL method dumps,
+static table extraction, and Traditional Chinese localization by SHA-256. It
+checks raw instruction words and branch destinations, then decodes the string
+literal handle from global-metadata.dat. Cpp2IL's annotated ADRP pages are not
+used to resolve globals.
+
+Speed key and default
+---------------------
+  root.startgame @ 0x00B566D0 writes 1 to the integer-dictionary key `gamespeed`
+  at 0x00B5800C. This is index 1, localized as 普通, and selects 1.0 seconds.
+  The speed-button callback <showcrect4>b__21 @ 0x00BF3C2C loads root.sf at
+  object offset +0xB0 (mydicint), then writes the clicked index under that key.
+  Native-save import restores this selector from sf.gamespeed, with a valid
+  ints.gamespeed fallback for older records. The mainloop iterator @ 0x00C0BC58 reads `gamespeed`,
+  indexes dns.waittime at field offset 0x1D0, and yields for that interval.
+
+  The literal `page0` at global 0x01E6EDD8 is a distinct key. preloopgame0 sets
+  page0 to zero; it is not the speed selector. The speed key is `gamespeed` at
+  global 0x01E6C240.
+
+Native speed table
+------------------
+  index 0: 快     0.5 seconds
+  index 1: 普通   1.0 seconds (fresh-game default)
+  index 2: 慢     2.0 seconds
+  index 3: 很慢   4.0 seconds
+
+Event-12 year cache ordering
+----------------------------
+  The hash-pinned root.txt call graph shows mainloop0 -> ctoday -> ccrect1,
+  where person.addhistory records book-completion event 12. mainloop0 then calls
+  showlrect0 -> root.redate (which refreshes root.ints['year']), followed by
+  root.addday. Event 12 therefore reads the year left by the preceding refresh.
+  The hash-pinned startup paths refresh year before the first processed xun:
+  fresh games use year 1, and loaded games use floor(time / 36) + 1. No other
+  direct root.redate call site appears in the pinned root method inventory.
+
+Runtime scheduling phase and controlled original-app input/output comparison
+remain unverified. The local prototype approximates the polling loop with a
+one-shot browser timer.
+
+Reproduce with: python3 scripts/decode_native_time_speed.py

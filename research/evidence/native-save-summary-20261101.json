@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_READ_ONLY_LIVE_SAVE_SUMMARY",
+  "observed_at": "2026-11-01T07:14:32+08:00",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "source_build": "1.368"
+  },
+  "observation": {
+    "endpoint": "http://127.0.0.1:4174/api/native-save/summary",
+    "method": "GET",
+    "http_status": 200,
+    "available": true,
+    "summary": {
+      "sourceBuild": "1.368",
+      "peopleImported": 3134,
+      "peopleRejected": 0,
+      "nativeAppearanceVectorsAvailable": 8563,
+      "nativeAppearanceVectorsImported": 3134,
+      "deadPeopleAvailable": 26707,
+      "deadPeopleImported": 0,
+      "deadPeopleArchived": 26707,
+      "booksImported": 261,
+      "legacyRecordsImported": 718,
+      "equipmentImported": 35117,
+      "equipmentAvailable": 35425,
+      "equipmentReferenced": 7459,
+      "equipmentUnimported": 0,
+      "equipmentDuplicateRowsCollapsed": 308,
+      "nativeEquipmentFaceTablesAvailable": 1,
+      "nativeEquipmentFacesAvailable": 5883,
+      "nativeEquipmentFacesImported": 308,
+      "nativeEquipmentFaceDuplicateRowsCollapsed": 5575,
+      "nativeEquipmentFaceConflictIdsSkipped": 0,
+      "nativeEquipmentFaceOrphanRowsSkipped": 0,
+      "nativeEquipmentFaceInvalidRowsSkipped": 0,
+      "historyRecordsAvailable": 195375,
+      "historyRecordsImported": 0,
+      "historyRecordsArchived": 195375,
+      "decodedTables": 18,
+      "decodedMaps": 6,
+      "totalEquipment": 35425,
+      "archiveRecordCount": 309713,
+      "archiveStored": false
+    }
+  },
+  "side_effects": {
+    "writes_to_installed_save": false,
+    "writes_to_browser_storage": false,
+    "raw_rows_or_personal_identifiers_recorded": false
+  },
+  "limitations": [
+    "The installed app may mutate its save while this one-time read scans files; snapshot consistency and source-file hashes were not checked.",
+    "This summary route decodes and converts the current installed save but does not run native-app reload validation.",
+    "The summary response does not store archive tables (archiveStored is false); archived records are not converted into interactive gameplay.",
+    "No claim is made about original-app runtime behavior or overall gameplay equivalence."
+  ]
+}

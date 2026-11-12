@@ -1,0 +1,157 @@
+{
+  "subject": "Native dns.lg_work6 allocation in person.cday",
+  "status": "PASS_HASH_PINNED_STATIC_RECOVERY_AND_MODEL_WIRING",
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "person_cday_lg_work_distribution": {
+    "field": "dns.lg_work6",
+    "declared_type": "Single",
+    "native_field_offset": "0x248",
+    "static_value": 30.0,
+    "static_initializer": {
+      "0x00B30C94": "ADD X9, X8, 0x238",
+      "0x00B30C98": "FMOV V0.4S, 0x0",
+      "0x00B30C9C": "STR V0, [X9]",
+      "0x00B30CA0": "MOVZ W9, 0x41F00000",
+      "0x00B30CA4": "STR W9, [X8 + 0x248]"
+    },
+    "consumer": "person.cday()",
+    "flag_gate": "person.lgs[0] == true",
+    "divisor": "count(person.lgs == true)",
+    "operation": "trunc(float32(float32(dns.lg_work6) / float32(active_lgs_count)))",
+    "target_vector": "person._lg_work",
+    "target_index": 6,
+    "target_data_offset": "0x38",
+    "constructor_vector_length": 8,
+    "constructor_vector_initial_value": 0,
+    "other_lg_work_bases": {
+      "dns.lg_work2_to_lg_work5": "zero-initialized by one 16-byte vector store at offsets 0x238-0x247",
+      "person.cday_write_indexes_when_matching_lgs_flags": {
+        "lgs[1]": "_lg_work[2]",
+        "lgs[2]": "_lg_work[3]",
+        "lgs[4]": "_lg_work[4]",
+        "lgs[3]": "_lg_work[5]",
+        "lgs[0]": "_lg_work[6]"
+      }
+    },
+    "verified_instructions": {
+      "0x00b41a0c": "LDR X8, [X19 + 0x88]",
+      "0x00b41b88": "LDRB W12, [X11], #0x1",
+      "0x00b41b8c": "ADD W13, W13, W12",
+      "0x00b41b98": "SCVTF S8, W13",
+      "0x00b41e90": "LDRB W8, [X8 + 0x20]",
+      "0x00b41e94": "CMP W8, 0x1",
+      "0x00b41e98": "B.NE 0xB41F38",
+      "0x00b41e9c": "LDR X22, [X19 + 0x128]",
+      "0x00b41ec8": "LDR S0, [X8 + 0x248]",
+      "0x00b41ecc": "FDIV S0, S0, S8",
+      "0x00b41ed0": "FCVTZS W8, S0",
+      "0x00b41ee8": "STR W8, [X22 + 0x38]"
+    },
+    "root_ctoday_call_gates": {
+      "pets": "root.ctoday checks ispet at +0x78; true calls person.addage at 0x00BCEA74 then returns to the iterator head, bypassing cday and addday",
+      "person_addage": {
+        "decrements_agecount": "person.addage decrements +0x74 and sets onchange +0x10",
+        "year_boundary": "when agecount <= 0, resets +0x74 to 36 and increments age +0x6C",
+        "live_gate": "the complete pinned method body has no read of the live field at +0x60",
+        "verified_instructions": {
+          "0x00b4a278": "LDR W8, [X0 + 0x74]",
+          "0x00b4a27c": "SUB W9, W8, 0x1",
+          "0x00b4a280": "STR W9, [X0 + 0x74]",
+          "0x00b4a284": "MOVZ W8, 0x1",
+          "0x00b4a288": "STRB W8, [X0 + 0x10]",
+          "0x00b4a28c": "CMP W9, 0x0",
+          "0x00b4a290": "B.LE 0xB4A298",
+          "0x00b4a294": "RET",
+          "0x00b4a298": "MOVZ W9, 0x24",
+          "0x00b4a29c": "STR W9, [X0 + 0x74]",
+          "0x00b4a2a0": "LDR W9, [X0 + 0x6C]",
+          "0x00b4a2a4": "ADD W9, W9, 0x1",
+          "0x00b4a2a8": "STR W9, [X0 + 0x6C]",
+          "0x00b4a2ac": "STRB W8, [X0 + 0x10]",
+          "0x00b4a2b0": "RET"
+        }
+      },
+      "iteration_order": "Each root.ctoday iterator item routes pets through addage only; eligible non-pets call cday immediately before addday, then return to the iterator head",
+      "guest_branch": "guest at +0x158; live at +0x60; then cday @ 0x00BCEBC4 before adday @ 0x00BCEBD0; this branch does not test fly or leave",
+      "non_guest_branch": "fly at +0x68 skips; alive at +0x60 and leave at +0x136 gate the path to cday @ 0x00BCEDE4 before adday @ 0x00BCEE24",
+      "prototype_gate": "person.isPet !== true && person.alive === true && (person.guest === true || (person.fly !== true && person.leave !== true))",
+      "verified_instructions": {
+        "0x00bceba0": "LDRB W8, [X21 + 0x78]",
+        "0x00bceba4": "TBNZ X8, 0x0, 0xBCEA74",
+        "0x00bceba8": "LDRB W8, [X21 + 0x158]",
+        "0x00bcebac": "TBZ X8, 0x0, 0xBCEBD8",
+        "0x00bcebb0": "LDRB W8, [X21 + 0x60]",
+        "0x00bcebb4": "CMP W8, 0x1",
+        "0x00bcebb8": "B.NE 0xBCEA80",
+        "0x00bcebc4": "BL 0xB41070",
+        "0x00bcebd0": "BL 0xB0CDA8",
+        "0x00bcebd8": "LDRB W8, [X21 + 0x68]",
+        "0x00bcebdc": "TBNZ X8, 0x0, 0xBCEA80",
+        "0x00bcebe0": "LDRB W9, [X21 + 0x60]",
+        "0x00bcebe4": "LDRB W8, [X21 + 0x136]",
+        "0x00bcebe8": "TBZ X9, 0x0, 0xBCEC90",
+        "0x00bcebec": "TBNZ X8, 0x0, 0xBCEC94",
+        "0x00bcede4": "BL 0xB41070",
+        "0x00bcee24": "BL 0xB0CDA8"
+      }
+    }
+  },
+  "prototype": {
+    "function": "refreshNativeLinggenWork",
+    "time_update_call": "advanceSeason processes the roster in native iterator order: pets receive age-only progress and continue; eligible non-pets refresh cday state immediately before their adday work",
+    "behavior": "Preserves saved nativeLinggenWork; writes only indexes gated by active nativeLinggenFlags; index 6 uses the recovered 30.0 divided by active-flag count and truncation rule."
+  },
+  "sources": [
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt",
+      "sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28"
+    },
+    {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    {
+      "path": "research/evidence/native-person-effect-vectors-analysis.json",
+      "sha256": "dd7c10bc48c683e6954790ad539a38f0d82b2c27f3f001ce9effb0a9f1ee5417"
+    },
+    {
+      "path": "src/game.mjs",
+      "sha256": "403338886f88d03e76eefb6aec35128ee3a093aa7568e9b6bc25a69abfa481b4"
+    },
+    {
+      "path": "src/data.mjs",
+      "sha256": "40c8114ec6804cdd6357ca4a0a392cecb934059591cec90272b63fbb09937ece"
+    }
+  ],
+  "known_limits": [
+    "The internal _lg_work[6] assignment is statically mapped; its downstream gameplay and UI consumers are not established by this analysis.",
+    "No controlled original-app runtime comparison was performed."
+  ]
+}

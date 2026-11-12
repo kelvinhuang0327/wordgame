@@ -1,0 +1,203 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_EVENT55_PERSONAL_HISTORY_FORMATTER",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "infohistory_isil_sha256": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "resources_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "runtime_replay_performed": false
+  },
+  "dispatch": {
+    "event_id": 55,
+    "table_va": "0x1a9a3ba",
+    "table_entry_va": "0x1a9a424",
+    "halfword_offset": "0x1504",
+    "branch_base": "0xaf1734",
+    "branch_target": "0xaf6b44"
+  },
+  "formatter": {
+    "input_layout": [
+      "year",
+      55,
+      "familyCodeOrMinusOne",
+      "infoPersonId",
+      "namePersonId",
+      "equipmentCategoryId",
+      "equipmentId"
+    ],
+    "payload_layout": [
+      55,
+      "familyCodeOrMinusOne",
+      "infoPersonId",
+      "namePersonId",
+      "equipmentCategoryId",
+      "equipmentId"
+    ],
+    "minimum_input_count": 7,
+    "family_code_minus_one_behavior": "segment 0 contains only event0 + year + event1",
+    "output_array_length": 6,
+    "conditional_family_intro_array_length": 5,
+    "ordered_output_segments": [
+      "event0 + year + event1 [+ fami{list[2]} + de when list[2] != -1]",
+      "info{list[3]}",
+      "eventt550",
+      "name{list[4]}",
+      "eventt551",
+      "equip{list[5]}_{list[6]}"
+    ],
+    "output_index_instruction_pcs": {
+      "family_or_date": "0xaf6cf4",
+      "info": "0xaf6d34",
+      "eventt550": "0xaf9494",
+      "name": "0xaf94d4",
+      "eventt551": "0xaf950c",
+      "equipment": "0xaf9578"
+    },
+    "payload_read_anchors": {
+      "family_code_list_2": "X19 + 0x28",
+      "info_person_id_list_3": "X19 + 0x2C",
+      "name_person_id_list_4": "X19 + 0x30",
+      "equipment_category_list_5": "X19 + 0x34",
+      "equipment_id_list_6": "X19 + 0x38"
+    },
+    "no_family_branch_target": "0xaf9350",
+    "resource_bindings": {
+      "event0": {
+        "encoded": 2684373801,
+        "index": 9620,
+        "text": "event0",
+        "slot_va": "0x1e6af30",
+        "resource_asset_entry_for_literal_key": "第",
+        "role": "localized-text",
+        "call_pc": "0xaf6bcc",
+        "call_target": "0xcc027c"
+      },
+      "event1": {
+        "encoded": 2684373805,
+        "index": 9622,
+        "text": "event1",
+        "slot_va": "0x1e6af40",
+        "resource_asset_entry_for_literal_key": "年 ",
+        "role": "localized-text",
+        "call_pc": "0xaf6c2c",
+        "call_target": "0xcc027c"
+      },
+      "fami": {
+        "encoded": 2684374701,
+        "index": 10070,
+        "text": "fami",
+        "slot_va": "0x1e6bd40",
+        "resource_asset_entry_for_literal_key": "出身 ",
+        "role": "dynamic-reference-token-prefix",
+        "format_call_pc": "0xaf6c78",
+        "format_call_target": "0xdf466c",
+        "lookup_call_pc": "0xaf6c90",
+        "lookup_call_target": "0xcc027c",
+        "rendered_as": "fami{list[2]}"
+      },
+      "de": {
+        "encoded": 2684373145,
+        "index": 9292,
+        "text": "de",
+        "slot_va": "0x1e6a4f0",
+        "resource_asset_entry_for_literal_key": "的",
+        "role": "localized-text",
+        "call_pc": "0xaf6cc8",
+        "call_target": "0xcc027c"
+      },
+      "info": {
+        "encoded": 2684375869,
+        "index": 10654,
+        "text": "info",
+        "slot_va": "0x1e6cf80",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf6d28",
+        "call_target": "0xdf466c",
+        "rendered_as": "info{list[3]}"
+      },
+      "eventt550": {
+        "encoded": 2684374283,
+        "index": 9861,
+        "text": "eventt550",
+        "slot_va": "0x1e6b6b8",
+        "resource_asset_entry_for_literal_key": "對",
+        "role": "localized-text",
+        "call_pc": "0xaf9488",
+        "call_target": "0xcc027c"
+      },
+      "name": {
+        "encoded": 2684377211,
+        "index": 11325,
+        "text": "name",
+        "slot_va": "0x1e6e478",
+        "resource_asset_entry_for_literal_key": "姓名 ",
+        "role": "dynamic-reference-token-prefix",
+        "call_pc": "0xaf94c8",
+        "call_target": "0xdf466c",
+        "rendered_as": "name{list[4]}"
+      },
+      "eventt551": {
+        "encoded": 2684374285,
+        "index": 9862,
+        "text": "eventt551",
+        "slot_va": "0x1e6b6c0",
+        "resource_asset_entry_for_literal_key": "心生好感，贈送了法寶",
+        "role": "localized-text",
+        "call_pc": "0xaf9500",
+        "call_target": "0xcc027c"
+      },
+      "equip": {
+        "encoded": 2684373655,
+        "index": 9547,
+        "text": "equip",
+        "slot_va": "0x1e6ace8",
+        "resource_asset_entry_for_literal_key": "法寶",
+        "role": "dynamic-equipment-token-prefix",
+        "format_call_pc": "0xaf956c",
+        "format_call_target": "0xe00dc8",
+        "rendered_as": "equip{list[5]}_{list[6]}"
+      },
+      "_": {
+        "encoded": 2684370893,
+        "index": 8166,
+        "text": "_",
+        "slot_va": "0x1e681c0",
+        "resource_asset_entry_for_literal_key": null,
+        "role": "dynamic-equipment-token-separator",
+        "format_call_pc": "0xaf956c",
+        "format_call_target": "0xe00dc8",
+        "rendered_as": "equip{list[5]}_{list[6]}"
+      }
+    },
+    "localized_family_values": {
+      "0": "異界",
+      "1": "鄉野農民",
+      "2": "修真世家",
+      "3": "皇室",
+      "4": "妙音門",
+      "5": "萬劍山",
+      "6": "星機閣",
+      "7": "魔域"
+    },
+    "minimum_input_count_guard_pcs": {
+      "family_code_list_2": "0xaf6b60",
+      "person_info_list_3": "0xaf6d00",
+      "recipient_name_list_4": "0xaf949c",
+      "equipment_category_list_5": "0xaf9518",
+      "equipment_id_list_6": "0xaf9530"
+    }
+  },
+  "instruction_words": {
+    "outer_array_length_6": "0x528000c1",
+    "family_intro_array_length_5": "0x528000a1",
+    "no_family_sentinel_branch": "0x54013ee0",
+    "output_family_or_date_index": "0xd2800001",
+    "output_info_index": "0x52800021",
+    "output_eventt550_index": "0x52800041",
+    "output_name_index": "0x52800061",
+    "output_eventt551_index": "0x52800081",
+    "output_equipment_index": "0x528000a1"
+  },
+  "method": "ARM64 Mach-O dispatch, input-index and output-array instruction decoding, literal-slot decoding, hash-pinned Cpp2IL ISIL, and localized resource extraction."
+}

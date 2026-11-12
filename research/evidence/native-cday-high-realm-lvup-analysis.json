@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "status": "MAPPED_NATIVE_CDAY_HIGH_REALM_ASCENSION_TIANTI_AND_DEADFLY_GATE; NON_GUEST_HISTORY_RELATION_TAIL_PARTIAL",
+  "target": {
+    "app_bundle": "/Applications/建立门派.app",
+    "inner_app_bundle": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "app_version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "unityframework_bytes": 34051040,
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_version": 31,
+    "bundle_inventory_sha256": "8b898930360bd4f8be6163f8f204e6637e3318effa8b3f40c92983846fb37c8f"
+  },
+  "rea_observations": {
+    "desktop_application_evidence_id": "ev_dee961ff01b388f8f757d12406affd84ff88263549ea4061bf452190dd22549b",
+    "desktop_application_parent_evidence_id": "ev_f6ad4955d3bdd354eedf6d8fab80ca9c9ee648fb3982a24a1448d912911e4554",
+    "metadata_evidence_id": "ev_2e4b68126b29cf187804bc128ad19dcc7e5c10c13f891dba02200921a50bb811",
+    "metadata_parent_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+    "metadata_observation": "REA decoded global-metadata.dat version 31: 66 images, 8,146 types, 52,181 methods, 33,399 fields and 9,042 properties.",
+    "linked_binary_observation": "REA metadata-to-binary linking was unavailable because this UnityFramework uses Mach-O chained fixups that the current decoder does not support. The metadata was decoded without a binary link.",
+    "linked_binary_partial_evidence_id": "ev_6f5210cc2d3fc6470df0d02d83ffdfeb49551092ac60c8e7b8abef4eb3ac792b",
+    "build_identity_check": "Direct SHA-256 and byte-count of the installed UnityFramework match the existing pinned 1.368 build 4 source evidence exactly."
+  },
+  "source_pins": {
+    "person_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "person_growth_analysis": "research/evidence/person-growth-analysis.json",
+    "root_call_order": "research/evidence/native-person-adday-second-lvup-analysis.json",
+    "native_person_death_analysis": {
+      "path": "research/evidence/native-person-death-analysis.json",
+      "sha256": "a97d1c4fb1e088561ceaef98853e88fdfa8557fb9e766f9f600f415920513c8b"
+    },
+    "native_high_realm_deadfly_gate_analysis": {
+      "path": "research/evidence/native-cday-high-realm-deadfly-gate-analysis.json",
+      "sha256": "618cc78acf04ed234fc1bef03dd3265f78e4726c8ec85add5dab7620e7b50654",
+      "analyzer": "scripts/analyze_native_high_realm_deadfly_gate.py",
+      "analyzer_sha256": "d4c314a51b3929ea5c6ea8efadc25622501c159be774331c6177d030e532b757"
+    }
+  },
+  "native_behavior": {
+    "root_ctoday_order": {
+      "call_sequence": [
+        "root.ctoday calls person.cday at 0x00B41070",
+        "root.ctoday immediately calls person.addday at 0x00B0CDA8 for the same person"
+      ],
+      "root_method": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "callsite_addresses": [
+        "0x00BCEBC4",
+        "0x00BCEBD0"
+      ]
+    },
+    "person_cday": {
+      "method_address": "0x00B41070",
+      "fly_gate": "At 0x00B410DC–0x00B410EC, fly=true branches into the ordinary cday body; otherwise nativeLevelL >= 8 enters the high-realm gate at 0x00B41A54.",
+      "high_realm_gate": "If nativeLevelS >= 10, cday branches to 0x00B4213C. Otherwise nativeLevelL != 8 returns early; nativeLevelL == 8 returns early when nativeLevelS >= 4, and continues through the ordinary cday body only below stage 4.",
+      "forced_writes": [
+        {
+          "address": "0x00B42140",
+          "effect": "stores Int32 9 to person._level_s at +0xE8"
+        },
+        {
+          "address": "0x00B42148",
+          "effect": "stores float32 100.0 to person._lvupsrate at +0x110"
+        }
+      ],
+      "lvup_call": "At 0x00B42174, cday tail-branches to person.lvup at 0x00B42180."
+    },
+    "person_addday_live_gate": "At 0x00B0D354–0x00B0D37C, addday returns before its later live-person processing when _live is false.",
+    "person_lvup_high_realm_ascension": {
+      "method_address": "0x00B42180",
+      "gate": "After the success gate, _level_s >= 10 is first normalized to 9. The ascension path is taken when _level_l != 8 or the normalized _level_s > 1; level 8 stages 0 and 1 continue through the other progression path.",
+      "random_draw": "After an accepted rate roll, the success prefix branches at 0x00B423C8 directly to 0x00B437BC, bypassing the rejection-only Random.value call at 0x00B43768. The accepted high-realm branch bypasses the ordinary death comparison at 0x00B4380C. Guests return at 0x00B43B30; non-guests reach the shared tail.",
+      "common_success_resets": {
+        "dan": "0x00B423A8 STR W31, [X19 + 0x130]",
+        "feel": "0x00B423AC STR W31, [X19 + 0x138]",
+        "exp": "0x00B43B58 STR W31, [X19 + 0xD4] is bypassed by both ascension branches; the failure-only reset is at 0x00B44804."
+      },
+      "ascension_stores": [
+        {
+          "address": "0x00B43784",
+          "effect": "when _level_s >= 10, store Int32 9 to _level_s before the high-realm branch"
+        },
+        {
+          "address": "0x00B43AF4",
+          "effect": "store Int32 9 to _level_s"
+        },
+        {
+          "address": "0x00B43AFC",
+          "effect": "store Int32 9 to _level_l"
+        },
+        {
+          "address": "0x00B43B08",
+          "effect": "set person onchange"
+        },
+        {
+          "address": "0x00B43B0C",
+          "effect": "clear person.lvuptime (+0x168), confirmed Int32 field"
+        },
+        {
+          "address": "0x00B43B10",
+          "effect": "call person.set_live(false)"
+        },
+        {
+          "address": "0x00B43B1C",
+          "effect": "set _fly=true"
+        },
+        {
+          "address": "0x00B43B20",
+          "effect": "set person onchange"
+        }
+      ],
+      "guest_return": "At 0x00B43B24–0x00B43B30, guests return directly after the level/fly stores, bypassing the shared death, history and tianti tail.",
+      "non_guest_tail": "Non-guests continue at 0x00B43B70 through the history/relationship tail. Random.Range(7,14) occurs at 0x00B43C34 and writes the tianti progress. The updated ints[\"tianti\"] is read at 0x00B43F68; values below 10 reach person.deadfly at 0x00B4411C, while values >= 10 branch around it. Other history/relationship effects remain partial.",
+      "experience": "The successful ascension paths bypass the only common success _exp clear at 0x00B43B58; native _exp is preserved.",
+      "non_guest_tianti": {
+        "draw": "Random.Range(7,14) at 0x00B43C34; integer range is 7..13.",
+        "prototype": "Non-guest high-realm ascension consumes one injected draw, maps it to 7..13, and applies the tianti ledger/milestone helper; guests skip this draw and helper."
+      },
+      "lvuptime_reset": {
+        "field": "person.lvuptime",
+        "offset": "0x168",
+        "type": "Int32",
+        "instruction": "0x00B43B0C STR W31, [X19 + 0x168]",
+        "value": 0,
+        "field_source": "research/evidence/native-cday-high-realm-deadfly-gate-analysis.json",
+        "prototype": "nativeLvupTime resets to 0 on ascension and projects to lvuptime in copied native archive rows"
+      }
+    },
+    "person_lvup_deadfly_gate": {
+      "analysis": "research/evidence/native-cday-high-realm-deadfly-gate-analysis.json",
+      "key": "tianti",
+      "updated_progress_condition": "< 10",
+      "compare_site": "0x00B43F6C",
+      "skip_branch_site": "0x00B43F70",
+      "skip_target": "0x00B44128",
+      "call_site": "0x00B4411C",
+      "call_target": "0x00B45BC0",
+      "scope": "The threshold is exact for initialized native map state; surrounding null guards can still exit the method."
+    }
+  },
+  "prototype_mapping": {
+    "source": "src/game.mjs",
+    "behavior": [
+      "advanceSeason evaluates the recovered high-realm gate at the per-person cday position before adday.",
+      "The forced cday branch stores nativeLevelS=9 and nativeLvupsrate=float32(100), then reuses attemptBreakthrough with a cday-specific forced-lvup option.",
+      "Successful native lvup at native level 8 above stage 1, above level 8, or at stage >= 10 now applies the pinned ascension stores: level/stage 9/9, lvuptime=0, not alive, fly=true, onchange, preserved exp, and queued native dead-person ID.",
+      "The accepted ascension path does not consume the rejection-only Random.value sample at 0x00B43768 and bypasses ordinary death comparison. Guests return before tianti; non-guests consume Random.Range(7,14), map the 7..13 gain, and apply the tianti ledger/milestone helper. When updated tianti is below 10, the prototype also applies known deadfly equipment/apprentice, legacy, job, and effect-vector writes; unknown source data and other history/relationship effects remain partial.",
+      "The mapped level-8 stages below 4 continue through ordinary cday cache refresh; recovered early-return paths skip linggen/rate refresh.",
+      "If cday lvup kills or ascends the person, the local loop skips the remaining same-person adday simulation and later age processing at the modeled boundary.",
+      "advanceSeason returns per-person cday path results plus forced-lvup and unresolved high-realm cases."
+    ],
+    "regression": "test/game.test.mjs: advanceSeason applies the native cday high-realm forced lvup and early-return gates"
+  },
+  "verification": {
+    "focused_cday_ascension_test": {
+      "status": "PASS",
+      "command": "node --test --test-reporter=spec --test-name-pattern=\"advanceSeason applies the native cday high-realm forced lvup and early-return gates\" test/game.test.mjs",
+      "matched_tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 287,
+      "duration_ms": 165.193875,
+      "checked_at": "2026-10-29T03:44:56+08:00"
+    },
+    "full_suite": {
+      "command": "npm test",
+      "runtime": "Node v20.19.5",
+      "passed": 599,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 7732.042916,
+      "checked_at": "2026-10-29T03:44:56+08:00"
+    },
+    "syntax": {
+      "status": "PASS",
+      "commands": [
+        "node --check src/game.mjs",
+        "node --check test/game.test.mjs",
+        "python3 -m py_compile scripts/analyze_native_high_realm_deadfly_gate.py"
+      ],
+      "checked_at": "2026-10-29T03:44:56+08:00"
+    },
+    "localhost": {
+      "url": "http://localhost:4174/",
+      "method": "GET",
+      "status": 200,
+      "checked_at": "2026-10-29T03:44:56+08:00"
+    },
+    "matrix_integrity": {
+      "rows": 20,
+      "columns": 7,
+      "references": 990,
+      "unique_references": 450,
+      "missing": 0,
+      "json_files": 236,
+      "invalid_json": 0,
+      "sha256": "65357805f9638a716c0c035c4a93b3307ef53a6834440cbbbec86a1c5d2d4029",
+      "checked_at": "2026-10-29T03:44:56+08:00"
+    },
+    "checked_at": "2026-10-29T03:44:56+08:00",
+    "deadfly_gate_analyzer": {
+      "status": "PASS",
+      "command": "python3 scripts/analyze_native_high_realm_deadfly_gate.py",
+      "condition": "updated ints[\"tianti\"] < 10",
+      "analysis": "research/evidence/native-cday-high-realm-deadfly-gate-analysis.json",
+      "checked_at": "2026-10-29T03:41:56+08:00"
+    },
+    "lvup_branch_history_correction": {
+      "status": "PASS_FOCUSED",
+      "checked_at": "2026-11-12",
+      "accepted_path": "0x00B423C8 branches directly to 0x00B437BC; it bypasses rejection-only Random.value at 0x00B43768 and the ordinary death gate.",
+      "rejected_path": "The rate failure branch reaches 0x00B43728 and then Random.value at 0x00B43768 before the death-rate comparison.",
+      "focused_game_tests": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 444
+      },
+      "focused_history_adapter_test": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 62
+      },
+      "limitation": "Focused prototype regressions do not establish controlled original-app replay, complete Unity RNG parity, or full ordered history/death effects."
+    }
+  },
+  "limitations": [
+    "Non-guest ascension history/relationship events remain partial. The deadfly gate is mapped, but incomplete apprentice, legacy, or equipment data can leave its effects partial.",
+    "REA decoded the installed metadata but could not link native registrations because the current decoder does not support this Mach-O chained fixup layout.",
+    "Controlled original-app gameplay comparison and regenerated .sa reload acceptance remain unverified; full gameplay equivalence is not established."
+  ],
+  "checked_at": "2026-10-29T03:51:42.000+08:00"
+}

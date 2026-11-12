@@ -1,0 +1,35 @@
+{
+  "status": "PASS_REAL_BROWSER_FUNCTIONAL",
+  "browser": "Google Chrome via playwright-core",
+  "route": "battle roster",
+  "desktop": {
+    "viewport": "1440x1000",
+    "assertions": [
+      "HTTP 200 entry",
+      "native -1 roster selection",
+      "team heal changes attack and inventory",
+      "modal remains open after treatment",
+      "treatment toast",
+      "confirm closes modal",
+      "no browser errors"
+    ]
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "metrics": {
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "panelWidth": 374,
+      "panelLeft": 8,
+      "rosterClientHeight": 613,
+      "rosterScrollHeight": 1391,
+      "rosterOverflowY": "auto"
+    },
+    "assertions": [
+      "no horizontal overflow",
+      "panel fits viewport",
+      "long roster scrolls inside modal"
+    ]
+  },
+  "browserErrors": []
+}

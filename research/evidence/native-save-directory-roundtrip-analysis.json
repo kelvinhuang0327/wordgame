@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4"
+  },
+  "checked_at": "2026-10-28T21:36:24+08:00",
+  "status": "PASS_READ_ONLY_NATIVE_SAVE_DIRECTORY_AND_IN_MEMORY_ROUNDTRIP",
+  "method": {
+    "command": "node scripts/analyze_native_save_directory.mjs --summary",
+    "implementation": "scripts/native_save_format.mjs",
+    "summary_mode": "Emits table names, outer formats, record counts, map entry counts, mismatch lists, and write boundary only; omits record values, UUID, and field names."
+  },
+  "installed_snapshot": {
+    "sa_files_read_including_ignored_backups": 90,
+    "recognized_files_rebuilt_in_memory": 30,
+    "plaintext_tables": 18,
+    "encrypted_maps": 6,
+    "plaintext_mismatches": [],
+    "encrypted_map_mismatches": [],
+    "writes_to_installed_save": false,
+    "tables": {
+      "books_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 239
+      },
+      "deadpersons_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 17633
+      },
+      "equips0_c": {
+        "format": "re-envelope",
+        "recordCount": 5432
+      },
+      "equips0_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 5711
+      },
+      "equips1_c": {
+        "format": "re-envelope",
+        "recordCount": 5484
+      },
+      "equips1_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 5747
+      },
+      "equips2_c": {
+        "format": "re-envelope",
+        "recordCount": 5404
+      },
+      "equips2_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 5689
+      },
+      "equips3_c": {
+        "format": "re-envelope",
+        "recordCount": 5349
+      },
+      "equips3_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 5595
+      },
+      "equips4_c": {
+        "format": "re-envelope",
+        "recordCount": 5455
+      },
+      "equips4_face": {
+        "format": "bare-json-sequence",
+        "recordCount": 5807
+      },
+      "equips4_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 5952
+      },
+      "legacys_n_value": {
+        "format": "bare-json-sequence",
+        "recordCount": 689
+      },
+      "livepersons_n_value": {
+        "format": "re-envelope",
+        "recordCount": 2712
+      },
+      "onstars": {
+        "format": "json-array",
+        "recordCount": 7
+      },
+      "persons_face": {
+        "format": "bare-json-sequence",
+        "recordCount": 7093
+      },
+      "persons_log": {
+        "format": "bare-json-sequence",
+        "recordCount": 165703
+      }
+    },
+    "maps": {
+      "flags": {
+        "entryCount": 108,
+        "valueTypes": [
+          "boolean"
+        ]
+      },
+      "floats0": {
+        "entryCount": 231,
+        "valueTypes": [
+          "boolean"
+        ]
+      },
+      "floats": {
+        "entryCount": 231,
+        "valueTypes": [
+          "number"
+        ]
+      },
+      "helps": {
+        "entryCount": 81,
+        "valueTypes": [
+          "string"
+        ]
+      },
+      "ints": {
+        "entryCount": 655,
+        "valueTypes": [
+          "number"
+        ]
+      },
+      "sf": {
+        "entryCount": 9,
+        "valueTypes": [
+          "number"
+        ]
+      }
+    }
+  },
+  "round_trip": {
+    "verified": "Decoded table records, table outer formats, json-string versus json-value record encodings, and encrypted map entries retain structural/value meaning after encoding and a second decode.",
+    "byte_identical_files": false,
+    "filesystem_writeback": false,
+    "original_app_reload_acceptance": "UNVERIFIED"
+  },
+  "limits": [
+    "Ignored backup .sa files are not rebuilt as independent tables.",
+    "The browser native archive export remains decoded JSON and does not include the six encrypted maps.",
+    "The in-memory directory serializer is not integrated into a downloadable native archive.",
+    "Restoring a generated archive in the original app has not been attempted.",
+    "Unmapped native save domains and Unity runtime state are not reconstructed from the playable browser save.",
+    "Historical note: the export-integration statements above describe the state at this report’s checked_at time; the later native-save-zip-export-analysis.json documents the subsequently added .sa ZIP endpoint. Neither report establishes original-app acceptance."
+  ],
+  "verification": {
+    "focused_tests": {
+      "command": "node --test test/native-save-format.test.mjs test/native-archive-view.test.mjs",
+      "passed": 31,
+      "failed": 0
+    },
+    "age_projection_tests": {
+      "command": "node --test test/native-archive-view.test.mjs test/native-archive-ui.test.mjs",
+      "passed": 26,
+      "failed": 0
+    },
+    "full_suite": {
+      "command": "npm test",
+      "passed": 577,
+      "failed": 0,
+      "duration_ms": 7906.82675
+    },
+    "syntax": "PASS",
+    "evidence_audit": {
+      "matrixRows": 20,
+      "matrixColumns": 7,
+      "references": 966,
+      "uniqueReferences": 436,
+      "missingReferences": 0,
+      "evidenceJsonParsed": 231
+    },
+    "localhost": {
+      "url": "http://localhost:4174/",
+      "httpStatus": 200
+    }
+  },
+  "later_native_zip_export": {
+    "supersedes": "The historical 2026-10-28 statement that the in-memory serializer was not integrated into a downloadable archive.",
+    "evidence": "research/evidence/native-save-zip-export-analysis.json",
+    "scope": "A local-origin .sa ZIP endpoint now exists; original-app archive acceptance remains unverified.",
+    "checked_at": "2026-11-06T03:52:44+08:00"
+  }
+}

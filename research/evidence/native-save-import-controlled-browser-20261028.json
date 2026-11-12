@@ -1,0 +1,75 @@
+{
+  "status": "PASS_CONTROLLED_NATIVE_SAVE_IMPORT_AND_ARCHIVE_PERSISTENCE",
+  "checked_at": "2026-10-28T07:22:54+08:00",
+  "native_target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "executable": "/Applications/建立门派.app/Wrapper/ProductName.app/ProductName",
+    "sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+  },
+  "prototype": {
+    "endpoint": "http://localhost:4174/",
+    "import_route": "POST /api/native-save/import"
+  },
+  "rea": {
+    "server_version": "6.7.0",
+    "provider": "rea-playwright-browser-scenario",
+    "provider_version": "1",
+    "evidence_id": "ev_cdf416e41c1b67c26f2337de6399c344ccd3a87d45e14e8f9e2befc1e9968940",
+    "authority": "controlled-replay",
+    "browser_mode": "launch",
+    "headless": true,
+    "storage": "empty REA-owned temporary Chrome profile",
+    "cleanup": "terminated-owned-process",
+    "scenario_completeness": "complete",
+    "steps_total": 15,
+    "steps_completed": 15,
+    "steps_failed": 0,
+    "final_capture_requested": [
+      "screenshot",
+      "accessibility",
+      "url"
+    ]
+  },
+  "observed": {
+    "imported_sect": "凌霄宗",
+    "people_imported": 2642,
+    "archive_records_persisted": 247837,
+    "archive_export_button_visible": true,
+    "success_notice": "已匯入 2,642 位人物；原生存檔未修改。",
+    "settings_status": "已匯入 2,642 位人物；另封存 247,837 筆原生資料。",
+    "original_app_import_writeback": "none; the import endpoint reads the native .sa files and returns a converted payload"
+  },
+  "focused_verification": {
+    "command": "node --test --test-name-pattern='previews a native save before replacing the browser save and then imports it' test/ui.test.mjs",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 74,
+    "syntax_checks": [
+      "node --check src/main.mjs",
+      "node --check test/ui.test.mjs"
+    ]
+  },
+  "source_hashes": {
+    "src/main.mjs": "c1d2f5b3a21b1108e950248561410c526408eefe0c34f76e90636bcfae14ebf2",
+    "src/styles.css": "a512c55a98f70fab959ebcbcffb0f6f9786756dd89785ddc7407ad1b7a92ecd4",
+    "test/ui.test.mjs": "1db6d5eba7053ce1c53e0765d7c8393a4e7779cafbba25097eac9a89991109aa"
+  },
+  "original_window_screenshot": {
+    "path": "research/evidence/original-app-window-20261028.png",
+    "sha256": "9246e6c317fb136a3e4750b690af4baa9d2f55ce07d101e3a828309534d59fe1",
+    "dimensions": [
+      2216,
+      1640
+    ],
+    "capture_method": "read-only macOS screencapture -x -l 1832",
+    "visible_state": "year 9502, relationship proposal confirmation modal; screenshot only, no game controls were used"
+  },
+  "limitations": [
+    "This validates one changing installed-save snapshot through local conversion, IndexedDB persistence and archive export availability; it does not establish complete field or gameplay equivalence.",
+    "Native save counts can change while the original app is running; the counts above are the exact values shown by this replay.",
+    "REA observe_native_ui could not compile its bundled Swift helper because captureAccessibilityValue was undefined; the original window image was captured with macOS screencapture instead.",
+    "Original-app write-back, opening converted prototype data in the original app, and converting archived dead-person/history rows into equivalent gameplay remain unverified."
+  ]
+}

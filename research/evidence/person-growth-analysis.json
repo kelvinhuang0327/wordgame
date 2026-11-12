@@ -1,0 +1,286 @@
+{
+  "target": {
+    "app_bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "unity_version": "2022.3.62f3",
+    "metadata_header_version": 31,
+    "effective_metadata_version": "31.1",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "unityframework_size": 34051040,
+    "method_mapping": {
+      "binary_registration_address": "0x1D1E460",
+      "metadata_registration_address": "0x1D57C58",
+      "assembly_csharp_methods_mapped": 1251,
+      "all_methods_mapped": 52181
+    }
+  },
+  "tools": {
+    "cpp2il_version": "2022.1.0-pre-release.21+58fc404ac503f4e512055cafc48c03088fc6e224",
+    "cpp2il_official_asset_sha256": "6670ddb93f28d4e7f329251d2597d2abbc6ba23e46382f7ca7b5e437ec93606a",
+    "cpp2il_output": "ISIL machine disassembly; its ARM64 handler reports some instructions as not implemented.",
+    "ghidra_version": "12.1.4",
+    "ghidra_import": "PASS: Mach-O imported as AARCH64:LE:64:AppleSilicon:swift; target methods disassembled.",
+    "ghidra_decompiler": "UNAVAILABLE: release did not include Ghidra/Features/Decompiler/os/mac_arm_64/decompile on this host."
+  },
+  "methods": {
+    "person.canlvup": {
+      "signature": "System.Boolean canlvup()",
+      "virtual_address": "0x00B44FE8",
+      "file_offset": "0x00B44FE8",
+      "instruction_count": 48
+    },
+    "person.lvupl": {
+      "signature": "System.Int32 lvupl()",
+      "virtual_address": "0x00B450A8",
+      "file_offset": "0x00B450A8",
+      "instruction_count": 35
+    },
+    "person.lvup": {
+      "signature": "System.Int32 lvup()",
+      "virtual_address": "0x00B42180",
+      "file_offset": "0x00B42180",
+      "instruction_count": 2487
+    },
+    "person.cday": {
+      "signature": "System.Void cday()",
+      "virtual_address": "0x00B41070",
+      "file_offset": "0x00B41070",
+      "instruction_count": 1092
+    },
+    "person.getlvupsrate": {
+      "signature": "System.Void getlvupsrate()",
+      "virtual_address": "0x00B44CA8",
+      "file_offset": "0x00B44CA8",
+      "instruction_count": 208
+    },
+    "person.getatkmax": {
+      "signature": "System.Void getatkmax()",
+      "virtual_address": "0x00B4485C",
+      "file_offset": "0x00B4485C",
+      "instruction_count": 275
+    }
+  },
+  "source_pins": {
+    "person_listing": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    }
+  },
+  "field_offsets": {
+    "person": {
+      "_exp": "0xD4",
+      "_level_l": "0xD8",
+      "_level_s": "0xE8",
+      "partner": "0xA4",
+      "_dan": "0x130",
+      "_feel": "0x138",
+      "_fu": "0x7C",
+      "lvuptime": "0x168",
+      "_guest": "0x158",
+      "_lvupsrate": "0x110",
+      "_atk": "0xEC",
+      "atkmax": "0x11C",
+      "born": "0x134",
+      "onchange": "0x10",
+      "_linggen": "0x80",
+      "tags": "0xC0",
+      "_effect0": "0xF8",
+      "_effect1": "0x100",
+      "_effect2": "0x108"
+    },
+    "dns": {
+      "lvup": "0x210",
+      "exp": "0x218",
+      "parbuff": "0x1C8",
+      "danbuff": "0x308",
+      "root0": "0x28",
+      "baseatk": "0x200",
+      "lg_atkmax": "0x228"
+    },
+    "root": {
+      "rooteffect": "0xA0"
+    }
+  },
+  "confirmed_behavior": {
+    "canlvup": "Returns true when person._exp >= dns.exp[person._level_l]. The threshold table is an int array converted to float for the comparison.",
+    "rate_base": "Read from dns.lvup[person._level_l][min(person._level_s, 9)].",
+    "rate_terms": [
+      "Add person._feel.",
+      "Add element 8 from each person._effect0, _effect1, and _effect2 array.",
+      "Add person._dan * dns.danbuff.",
+      "For non-guests, add root0.rooteffect[8].",
+      "If person.partner resolves to a living person, add dns.parbuff.",
+      "If tags contain 17 or 18, add 10; the Chinese localization independently labels both traits as permanently adding 10% breakthrough chance.",
+      "Clamp the final rate to at most 100; no lower clamp appears in this method."
+    ],
+    "cday_cache": {
+      "caller": "person.cday at 0x00B41F3C calls person.getlvupsrate at 0x00B44CA8",
+      "destination": "person._lvupsrate @ +0x110",
+      "write_instruction": "0x00B44F2C STR S8, [X19 + 0x110]",
+      "upper_clamp_write_instruction": "0x00B44FC8 STR W8, [X19 + 0x110]",
+      "formula": "min(100, float32(dns.lvup[nativeLevelL][min(nativeLevelS,9)] + feel + effect0[8] + effect1[8] + effect2[8] + (guest ? 0 : root.rooteffect[8]) + dan*dns.danbuff + ((tag17 || tag18) ? 10 : 0) + (livingPartner ? dns.parbuff : 0)))",
+      "native_float_accumulation_order": [
+        "base",
+        "feel",
+        "effect0[8]",
+        "effect1[8]",
+        "effect2[8]",
+        "non-guest root effect",
+        "dan product",
+        "tag bonus",
+        "living-partner bonus"
+      ],
+      "lower_clamp": "none",
+      "confidence": "person.cday caller and _lvupsrate writes are anchored in the pinned Cpp2IL ARM64 listing; operand order is cross-checked against the raw instruction sequence"
+    },
+    "attack_cache": {
+      "caller": "person.cday at 0x00B4145C calls person.getatkmax at 0x00B4485C",
+      "maximum_destination": "person.atkmax @ +0x11C",
+      "current_attack_destination": "person._atk @ +0xEC",
+      "formula": "max(1, trunc_float32((baseatk[_level_l][_level_s] * (lg_atkmax[_linggen] + effect0[2] + effect1[2] + effect2[2] + direct tag points + (guest ? 0 : root.rooteffect[2])) / 100) + effect0[3] + effect1[3] + effect2[3] + (guest ? 0 : root.rooteffect[3])))",
+      "direct_tag_terms": [
+        {
+          "tag": 1,
+          "percentage_points": 10
+        },
+        {
+          "tag": 6,
+          "percentage_points": 100
+        },
+        {
+          "tag": "20 or 21",
+          "percentage_points": 100,
+          "branch": "tag 20 suppresses a second bonus from tag 21"
+        }
+      ],
+      "post_formula_tag_branch": "If tags contain 10, convert the stored integer atkmax to float32, multiply by float32(0.9), truncate toward zero, and clamp to at least 1.",
+      "current_attack_clamp": "getatkmax lowers _atk to atkmax and sets onchange when current _atk exceeds the recomputed maximum.",
+      "cday_born_branch": {
+        "gate": "person.born @ +0x134 is true",
+        "writes": [
+          "clear born (+0x134)",
+          "copy atkmax (+0x11C) to _atk (+0xEC)",
+          "set onchange (+0x10)"
+        ],
+        "confidence": "All call and store anchors are pinned in person.txt; the formula and 0.9 branch are visible in getatkmax ARM64 ISIL."
+      },
+      "native_level_indices": "The source table lookup uses _level_l and _level_s, which can differ from the prototype display realm/layer fields for generated candidates."
+    },
+    "lvup_outcomes": {
+      "success": "The accepted rate path clears _dan (0x130), _feel (0x138), and _fu (0x7C), sets onchange (0x10), and clears lvuptime (0x168). The ordinary success return also clears _exp (0xD4); the high-realm ascension return preserves it.",
+      "failure": "A rejected rate roll draws the failure sample and checks the death gate. Nonlethal failure and tag-12 survival rejoin the common tail: _level_l > 1 with _level_s >= 2 normalizes _level_s to 3; _level_l <= 1 with _level_s >= 8 normalizes it to 9. The tail clears _exp (0xD4), _feel (0x138), and _fu (0x7C), then sets onchange (0x10). It does not clear _dan or lvuptime. A non-guest lethal return calls dead(-1) and bypasses this tail.",
+      "evidence_instructions": {
+        "success_dan_reset": "0x00B423A8 STR W31, [X19 + 0x130]",
+        "success_feel_reset": "0x00B423AC STR W31, [X19 + 0x138]",
+        "success_fu_reset": "0x00B423B0 STR W31, [X19 + 0x7C]",
+        "success_onchange": "0x00B423B8 STRB W8, [X19 + 0x10]",
+        "success_lvuptime_reset": "0x00B423CC STR W31, [X19 + 0x168]",
+        "ordinary_success_exp_reset": "0x00B44804 STR W31, [X19 + 0xD4]",
+        "failure_exp_reset": "0x00B43B58 STR W31, [X19 + 0xD4]",
+        "failure_feel_reset": "0x00B43B5C STR W31, [X19 + 0x138]",
+        "failure_fu_reset": "0x00B43B60 STR W31, [X19 + 0x7C]",
+        "failure_onchange": "0x00B43B68 STRB W8, [X19 + 0x10]"
+      }
+    },
+    "confirmed_scalar_coefficients": {
+      "dns.danbuff": 5,
+      "dns.parbuff": 5
+    }
+  },
+  "recovered_static_tables": {
+    "evidence": "recovered-static-game-data.json",
+    "exp": [
+      100,
+      218,
+      810,
+      1260,
+      2520,
+      6480,
+      10040,
+      43200,
+      144000,
+      144000
+    ],
+    "lvup": [
+      [
+        100,
+        95,
+        90,
+        85,
+        80,
+        75,
+        70,
+        65,
+        60,
+        65
+      ],
+      [
+        60,
+        58,
+        56,
+        54,
+        52,
+        50,
+        48,
+        46,
+        44,
+        50
+      ],
+      [
+        40,
+        35,
+        30,
+        35
+      ],
+      [
+        30,
+        25,
+        20,
+        25
+      ],
+      [
+        20,
+        16,
+        12,
+        17
+      ],
+      [
+        15,
+        13,
+        11,
+        16
+      ],
+      [
+        10,
+        9,
+        8,
+        13
+      ],
+      [
+        9,
+        8,
+        7,
+        12
+      ],
+      [
+        8,
+        7,
+        6,
+        11
+      ],
+      [
+        8,
+        7,
+        6,
+        11
+      ]
+    ],
+    "dns.danbuff": 5,
+    "dns.parbuff": 5
+  },
+  "not_yet_recovered": [
+    "No repeatable input/output observation from the original app is available because its window cannot be attached on this host.",
+    "The full level-transition, failure-cost, and combat-stat side effects of person.lvup are not fully mapped; those prototype effects remain reconstruction choices."
+  ]
+}

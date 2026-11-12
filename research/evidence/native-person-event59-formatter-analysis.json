@@ -1,0 +1,160 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT59_PERSONAL_FORMATTER",
+  "checked_at": "2026-10-26T04:02:31+00:00",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "dispatch": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "event_id_source": "list[1]",
+    "table_entry_va": "0x1a9a42c",
+    "table_halfword": "0x101d",
+    "branch_target_va": "0xaf57a8",
+    "first_output_array_length": 5,
+    "prefix_group_array_length": 5
+  },
+  "writer_input": "[year, 59, actor.fami, actor.id, selectedFriend.id, displayAmount, displayFlag]",
+  "output_slots": [
+    {
+      "slot": 0,
+      "shape": "event0 + list[0] + event1 + fami + fami{list[2]} + de",
+      "condition": "event-59 branch; family lookup requires a known localized fami{code}"
+    },
+    {
+      "slot": 1,
+      "shape": "info{list[3]}",
+      "condition": "input Int32[] length >= 4"
+    },
+    {
+      "slot": 2,
+      "shape": "eventt590",
+      "condition": "event-59 branch"
+    },
+    {
+      "slot": 3,
+      "shape": "name{list[4]}",
+      "condition": "input Int32[] length >= 5"
+    },
+    {
+      "slot": 4,
+      "shape": "eventt591 + fami + fami{list[2]} + eventt592 + list[5] + wan + money",
+      "condition": "input Int32[] length >= 7 and list[6] == 1"
+    }
+  ],
+  "resource_keys": [
+    {
+      "key": "event0",
+      "literal_index": 9620,
+      "slot_va": "0x1e6af30",
+      "string_literal_handle": "0xa0004b29",
+      "load_pc": "0xaf5800",
+      "consumer_pc": "0xaf5814",
+      "consumer": "lookup"
+    },
+    {
+      "key": "event1",
+      "literal_index": 9622,
+      "slot_va": "0x1e6af40",
+      "string_literal_handle": "0xa0004b2d",
+      "load_pc": "0xaf5868",
+      "consumer_pc": "0xaf5874",
+      "consumer": "lookup"
+    },
+    {
+      "key": "fami",
+      "literal_index": 10070,
+      "slot_va": "0x1e6bd40",
+      "string_literal_handle": "0xa0004ead",
+      "load_pc": "0xaf58b8",
+      "consumer_pc": "0xaf58c0",
+      "consumer": "concat-and-family-lookup"
+    },
+    {
+      "key": "de",
+      "literal_index": 9292,
+      "slot_va": "0x1e6a4f0",
+      "string_literal_handle": "0xa0004899",
+      "load_pc": "0xaf5904",
+      "consumer_pc": "0xaf5910",
+      "consumer": "lookup"
+    },
+    {
+      "key": "info",
+      "literal_index": 10654,
+      "slot_va": "0x1e6cf80",
+      "string_literal_handle": "0xa000533d",
+      "load_pc": "0xaf5968",
+      "consumer_pc": "0xaf5970",
+      "consumer": "concat-person-token"
+    },
+    {
+      "key": "eventt590",
+      "literal_index": 9882,
+      "slot_va": "0x1e6b760",
+      "string_literal_handle": "0xa0004d35",
+      "load_pc": "0xaf599c",
+      "consumer_pc": "0xaf59a8",
+      "consumer": "lookup"
+    },
+    {
+      "key": "name",
+      "literal_index": 11325,
+      "slot_va": "0x1e6e478",
+      "string_literal_handle": "0xa000587b",
+      "load_pc": "0xaf59e0",
+      "consumer_pc": "0xaf59e8",
+      "consumer": "concat-person-token"
+    },
+    {
+      "key": "eventt591",
+      "literal_index": 9883,
+      "slot_va": "0x1e6b768",
+      "string_literal_handle": "0xa0004d37",
+      "load_pc": "0xaf5a4c",
+      "consumer_pc": "0xaf5a58",
+      "consumer": "lookup"
+    },
+    {
+      "key": "eventt592",
+      "literal_index": 9884,
+      "slot_va": "0x1e6b770",
+      "string_literal_handle": "0xa0004d39",
+      "load_pc": "0xaf5ae4",
+      "consumer_pc": "0xaf5af0",
+      "consumer": "lookup"
+    },
+    {
+      "key": "wan",
+      "literal_index": 12994,
+      "slot_va": "0x1e718a0",
+      "string_literal_handle": "0xa0006585",
+      "load_pc": "0xaf5b44",
+      "consumer_pc": "0xaf5b50",
+      "consumer": "lookup"
+    },
+    {
+      "key": "money",
+      "literal_index": 11282,
+      "slot_va": "0x1e6e320",
+      "string_literal_handle": "0xa0005825",
+      "load_pc": "0xaf5b7c",
+      "consumer_pc": "0xaf5b88",
+      "consumer": "lookup"
+    }
+  ],
+  "source_hashes": {
+    "infohistory_isil": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "guest_event59_writer_report": "209b2498365a93fb3570b7be1d4adeeda9dd308c77a1760cb6bdab0a799fb364",
+    "history_text_report": "6f0a2ef60037fecc2ac732adb874547b62513ba6497b1669856ed4d6e9d7ead8"
+  },
+  "limitations": [
+    "The formatter reads root.ints['year']; event-time cache refresh parity is not established by this branch.",
+    "The local source-name token and target-name censor/star behavior are reconstructed from the verified info/name token paths; controlled original-app rendering remains unverified.",
+    "This branch analysis establishes display assembly, not Unity RNG state or global event call-order parity."
+  ]
+}

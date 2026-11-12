@@ -1,0 +1,35 @@
+Target: /Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework
+Build: 1.368
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+Method: bounded static LLDB disassembly; no process launch or Ghidra project import
+VA interval: [0x00B57FC0, 0x00B58040)
+Command: lldb --batch -o 'target create "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework"' -o 'disassemble --start-address 0x00B57FC0 --end-address 0x00B58040'
+
+0x00B57FC0  LDR X8, [X22]
+0x00B57FC4  CBZ X8, 0x00B58BDC
+0x00B57FC8  MOV W9, #1
+0x00B57FCC  STRB W9, [X8, #0x135]
+0x00B57FD0  LDR X0, [X19, #0xB0]        ; root.sf
+0x00B57FD4  CBZ X0, 0x00B58BDC
+0x00B57FD8  ADRP X8, 4881
+0x00B57FDC  ADD X8, X8, #0xEE0
+0x00B57FE0  LDR X1, [X8]                ; "autoselect"
+0x00B57FE4  MOV W2, #1
+0x00B57FE8  MOV X3, #0
+0x00B57FEC  BL 0x00B3C924               ; mydicint.Set_Item
+0x00B57FF0  LDR X0, [X19, #0xB0]        ; root.sf
+0x00B57FF4  CBZ X0, 0x00B58BDC
+0x00B57FF8  ADRP X8, 4885
+0x00B57FFC  ADD X8, X8, #0x240
+0x00B58000  LDR X1, [X8]                ; "gamespeed"
+0x00B58004  MOV W2, #1
+0x00B58008  MOV X3, #0
+0x00B5800C  BL 0x00B3C924               ; mydicint.Set_Item
+0x00B58010  LDR X0, [X19, #0xB0]        ; root.sf
+0x00B58014  CBZ X0, 0x00B58BDC
+0x00B58018  ADRP X8, 4887
+0x00B5801C  ADD X8, X8, #0x848
+0x00B58020  LDR X1, [X8]                ; "savetime"
+0x00B58024  MOV W2, #1
+0x00B58028  MOV X3, #0
+0x00B5802C  BL 0x00B3C924               ; mydicint.Set_Item

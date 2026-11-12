@@ -1,0 +1,222 @@
+{
+  "evidence_version": 1,
+  "subject": "原生主側欄材料趨勢箭頭與資源速度帳本",
+  "checked_at": "2026-10-29T08:05:03+08:00",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "main_executable_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7"
+  },
+  "authority": "Hash-pinned Cpp2IL ISIL and Unity level0 scene evidence from the same 1.368 build 4 arm64 app; the original main-screen capture is a direct visual observation. The money-arrow binding is an inference because no direct moneyspeeds caller was found.",
+  "confidence": "Grass/rock and people display calls are statically mapped. root.moneyspeeds() marker semantics are statically mapped and the paired money markers are observed; connecting that method to the money row remains an inference.",
+  "observations": {
+    "original_screen": {
+      "evidence": "research/evidence/native-ui-observation-20261029.json",
+      "screenshot": "research/evidence/native-ui-observation-20261029.png",
+      "screenshot_sha256": "fc159a8a60e6c750d072182bd2e3623f4f0a08a78241e10869e3ef578215190e",
+      "visible": "Captured main screen shows paired downward markers beside money and 月下草; the population row shows +32.40/旬.",
+      "limit": "The screenshot shows direction markers but not their backing float values or the update that caused them."
+    },
+    "static_display_calls": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "showlrect0_call_sites": [
+        {
+          "line": 40165,
+          "instruction": "Call root.peoplespeeds"
+        },
+        {
+          "line": 40715,
+          "instruction": "Call root.grassspeeds"
+        },
+        {
+          "line": 41114,
+          "instruction": "Call root.rockspeeds"
+        }
+      ],
+      "getter_methods": [
+        {
+          "method": "root.grassspeeds(System.Int32 t)",
+          "entry": "0x00B66E24",
+          "line": 268403,
+          "comparison": "Reads the indexed grass speed ledger and chooses marker strings by sign; zero returns an empty string."
+        },
+        {
+          "method": "root.rockspeeds(System.Int32 t)",
+          "entry": "0x00B66F84",
+          "line": 268589,
+          "comparison": "Reads the indexed rock speed ledger and chooses marker strings by sign; zero returns an empty string."
+        }
+      ],
+      "mapping_report": "research/evidence/native-work-resource-keys.json",
+      "mapping_report_sha256": "17374fa4964aa6b8f06cb9ff58fd39dbabaaa5f1f4dc6ea5d726fd4709a08065",
+      "mapping": {
+        "resource_ids_2_to_9": "grass0 through grass7 balances; indicator keys are grass0speed through grass7speed.",
+        "resource_ids_10_to_17": "rock0 through rock7 balances; indicator keys are rock0speed through rock7speed.",
+        "sign": {
+          "negative": "  ▼▼",
+          "positive": "  ▲▲",
+          "zero": ""
+        },
+        "missing_speed_key": "The native mydicfloat.get_Item path returns initialized zero when a key is missing, so the native indicator is blank."
+      },
+      "money_candidate": {
+        "method": "root.moneyspeeds()",
+        "entry": "0x00B66248",
+        "input_key": "moneyspeed",
+        "literal_references": [
+          {
+            "address": "0x00B66270/0x00B66274",
+            "value": "moneyspeed"
+          },
+          {
+            "address": "0x00B662A4/0x00B662A8",
+            "value": "moneyspeed"
+          },
+          {
+            "address": "0x00B662C4/0x00B662C8",
+            "value": "  ▲▲"
+          },
+          {
+            "address": "0x00B662E0/0x00B662E4",
+            "value": "  ▼▼"
+          },
+          {
+            "address": "0x00B662F8/0x00B662FC",
+            "value": ""
+          }
+        ],
+        "branch_rule": "FCMP with zero: positive returns ▲▲; negative returns ▼▼; zero returns empty.",
+        "call_site_search": "The method is the only moneyspeeds match in the 6,500 searched ISIL text files; no direct caller was found.",
+        "status": "HASH_PINNED_METHOD_AND_LITERAL_SEMANTICS; CALLER_UNRESOLVED",
+        "binary_call_scan": {
+          "analysis": "research/evidence/native-moneyspeeds-callsite-analysis.json",
+          "analysis_sha256": "6b2510ff9401155feab11b245018a65ed81db80dfbf8c9c5152c04896551b59e",
+          "direct_bl_callers": [],
+          "executable_sections_scanned": 4,
+          "managed_isil_files_scanned": 6500,
+          "managed_isil_match_count": 1,
+          "status": "NO_DIRECT_CALLER_FOUND_WITHIN_SCANNED_CODE_AND_ISIL_SCOPE"
+        }
+      }
+    },
+    "speed_ledger_writers": {
+      "source": "research/evidence/native-work-system-analysis.json",
+      "source_sha256": "bba62aaa49b660a30f9682a5948814cef93ff292cd63486ac5acfc02a3cb5e98",
+      "flows": [
+        "cw3speed adds the xun grass yield to both grass0 and grass0speed.",
+        "cw4speed adds the xun rock yield to both rock0 and rock0speed.",
+        "cw2speed updates money/moneyspeed and people/peoplespeed; other flows can also update these ledgers."
+      ]
+    },
+    "money_candidate": {
+      "method": "root.moneyspeeds()",
+      "entry": "0x00B66248",
+      "ledger_key": "moneyspeed",
+      "marker_rule": {
+        "negative": "  ▼▼",
+        "positive": "  ▲▲",
+        "zero": ""
+      },
+      "serialized_scene": {
+        "asset": "level0",
+        "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+        "money_label_path": "Canvas/root/lrect/content/text2",
+        "amount_component_path": "Canvas/root/lrect/content/text2/Text",
+        "amount_component": "showfloats",
+        "arrow_component": "No separate arrow component was identified on the amount Text object; the row also has a textbt button child.",
+        "interpretation": "Scene evidence supports a text-based or runtime-populated indicator, but does not serialize the moneyspeed binding.",
+        "label": {
+          "path": "Canvas/root/lrect/content/text2",
+          "text": "靈石"
+        },
+        "text_button_default": "+155.25/s",
+        "text_button_note": "The row has a separate textbt button child; its captured serialized default is a rate-like text. The runtime arrow-to-component binding is not established."
+      },
+      "evidence_status": "INFERRED_BINDING_CALLER_UNRESOLVED",
+      "exact_static_semantics": "The hash-pinned moneyspeeds body loads moneyspeed, compares the float with zero, and returns the three decoded string literals by sign."
+    }
+  },
+  "prototype_delta": {
+    "fixed": "Imported-save material row indicators now use the associated speed ledger sign, while the displayed quantity continues to use its balance ledger. The production ledger applies the same rule to all 16 indexed grass/rock entries.",
+    "zero_and_missing": "A zero or absent material speed key renders no arrows, matching the native missing-key zero behavior.",
+    "covered_ids": "Resource IDs 2–17 (grass0–7 and rock0–7).",
+    "inferred_money_arrow": "The imported-save sidebar displays paired markers from moneyspeed when present; zero or missing speed remains blank. This is an evidence-labeled UI inference from the exact root.moneyspeeds() output and captured paired markers, not a verified caller mapping."
+  },
+  "prototype_sources": {
+    "implementation": {
+      "path": "src/main.mjs",
+      "sha256": "1bc259d96ca0b8375ad03f2a61eb7c9c4d29f2897e7c2fadedff2d77895c343c"
+    },
+    "resource_id_mapping": {
+      "path": "src/data.mjs",
+      "sha256": "5ccada97b94247da295087eb069d86d9af247713660d6a6db39488fa100ac1d2"
+    },
+    "regression": {
+      "path": "test/ui.test.mjs",
+      "sha256": "7f9b2bc2da917020424dc0e463f34a20ca406a6a64b99d89ae8bdd785b85a1c6",
+      "cases": [
+        "positive moneyspeed displays paired up markers",
+        "negative moneyspeed displays paired down markers even with a positive balance",
+        "zero or missing moneyspeed renders no visible markers",
+        "zero or missing material speed values are blank",
+        "material arrows use the speed ledger independently from the balance"
+      ]
+    }
+  },
+  "unresolved": [
+    "The captured money-row markers are visible, and root.moneyspeeds() exists, but the inspected root ISIL dump has no direct Call root.moneyspeeds site; the visible money-row caller and exact value path remain unresolved.",
+    "The screenshot does not expose speed-ledger numbers, so it cannot verify the marker against a known native balance/rate pair.",
+    "Only the captured saved-game state and this main-screen region are covered; other scenes, responsive layouts, and interaction behavior remain outside this observation."
+  ],
+  "bounded_search": {
+    "artifact_directory": ".research-cache/cpp2il-isil/IsilDump",
+    "glob": "**/*.txt",
+    "text_files_searched": 6500,
+    "root_source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "root_source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "root_line_count": 312950,
+    "search": "rg -n moneyspeeds .research-cache/cpp2il-isil/IsilDump --glob *.txt",
+    "result": "Across the searched ISIL text dumps, the only match is the root.moneyspeeds() method definition at root.txt:269296; no call site was found. The root.showlrect0 direct getter calls for people, grass, and rock remain mapped."
+  },
+  "sources": {
+    "research/evidence/native-work-resource-keys.json": {
+      "sha256": "17374fa4964aa6b8f06cb9ff58fd39dbabaaa5f1f4dc6ea5d726fd4709a08065"
+    },
+    "research/evidence/native-work-system-analysis.json": {
+      "sha256": "bba62aaa49b660a30f9682a5948814cef93ff292cd63486ac5acfc02a3cb5e98"
+    },
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": {
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "research/evidence/native-ui-observation-20261029.png": {
+      "sha256": "fc159a8a60e6c750d072182bd2e3623f4f0a08a78241e10869e3ef578215190e"
+    },
+    "src/main.mjs": {
+      "sha256": "1bc259d96ca0b8375ad03f2a61eb7c9c4d29f2897e7c2fadedff2d77895c343c"
+    },
+    "src/data.mjs": {
+      "sha256": "5ccada97b94247da295087eb069d86d9af247713660d6a6db39488fa100ac1d2"
+    },
+    "test/ui.test.mjs": {
+      "sha256": "7f9b2bc2da917020424dc0e463f34a20ca406a6a64b99d89ae8bdd785b85a1c6"
+    },
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0": {
+      "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+    },
+    "research/evidence/native-moneyspeeds-callsite-analysis.json": {
+      "sha256": "6b2510ff9401155feab11b245018a65ed81db80dfbf8c9c5152c04896551b59e"
+    },
+    "scripts/analyze_native_moneyspeeds_callers.py": {
+      "sha256": "bb92eb1bfdf5138f0d55fa1d1bf71309ee46e46ddee76411d3ed8e3f4e017d10"
+    }
+  },
+  "related_analysis": {
+    "path": "research/evidence/native-money-display-clamp-analysis.json",
+    "sha256": "fe1c144db871a5bb179d47cebf39ad04330e2bd0dba4d6a451923a381e87583f",
+    "finding": "root.showlrect0 clamps a negative money balance to zero; this is separate from the unresolved moneyspeed arrow call path."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": 4,
+    "architecture": "arm64"
+  },
+  "observation": {
+    "authority": "controlled local runtime observation",
+    "observed_at": "2026-10-28",
+    "method": "Captured only the original app window; no game controls were activated.",
+    "screen": "resumed action page",
+    "main_navigation_labels_in_order": ["行動", "設施", "門徒", "道具", "設置"],
+    "main_navigation_count": 5,
+    "transient_state": "A 29-second relationship decision dialog was visible. The app was quit before its timer elapsed; no choice was made.",
+    "redacted_screenshot": "research/private/runtime/native-main-navigation-2026-10-28.png"
+  },
+  "prototype_change": {
+    "status": "implemented",
+    "main_navigation_count": 5,
+    "main_navigation_labels_in_order": ["行動", "設施", "門徒", "道具", "設置"],
+    "market_route": "Retained as a child route of the item tab and reachable from the action page and item page.",
+    "selected_tab_mapping": "Opening the market keeps 道具 selected in the primary navigation."
+  },
+  "verification": {
+    "test_command": "node --test test/ui.test.mjs",
+    "result": "70 passed, 0 failed",
+    "browser_observation": "localhost:4174 rendered five primary navigation buttons; 百寶閣 remained reachable and selected 道具 as its parent tab."
+  },
+  "limitations": [
+    "Only the original action page's main navigation was observed in this capture; other original pages and their transitions remain unverified.",
+    "The observation is a visual runtime baseline, not a complete screen or gameplay equivalence result."
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "analysis": "native-sect-master-death-and-revival-prompt",
+  "analysis_version": 2,
+  "status": "PASS_HASH_PINNED_STATIC_RECOVERY",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "architecture": "arm64"
+  },
+  "source_hashes": {
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "root_layout": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "person_layout": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "localization": "262068affe6550f5fa885142e581f7be0fa8667bb905f298927dc7dbd5383934",
+    "generic_list_isil": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "event_dispatch": {
+    "consumer": "root.dayevent()",
+    "queue_field": "root.events: List<String[]> at +0xD0",
+    "event_key": "job1dead",
+    "comparison": "root.dayevent compares the event record key with the decoded literal job1dead and calls root.job1dead on the matching branch.",
+    "comparison_call": "0x00B9354C",
+    "dispatch_call": "0x00B93558",
+    "dispatch_target": "0x00B9D844",
+    "queue_consumer": {
+      "head_read": "root.dayevent calls List<String[]>.get_Item(0) at 0x00B9351C before comparing String[][0].",
+      "dequeue": "After root.job1dead returns, root.dayevent calls List<String[]>.RemoveAt(0) at 0x00B93D60, then returns from the method.",
+      "semantics": "One head event is dispatched per root.dayevent call. The handled record is removed immediately; later queue records remain in FIFO order for a later call.",
+      "generic_list_source": {
+        "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/List`1.txt",
+        "sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+      }
+    }
+  },
+  "event_queue_producers": {
+    "queue_field": "root.events: List<String[]> at +0xD0",
+    "append_method": "root.addevent(System.String[] temp) at 0x00BD5900",
+    "job1dead_sentinel": {
+      "producer_method": "root.ctoday()",
+      "record": "A one-element String[] whose index 0 is the StringLiteral job1dead.",
+      "current_master_lookup": "root.ctoday reads root.ints['job1'] using the decoded job1 key, then resolves that integer in the live-person dictionary before checking the person flags.",
+      "conditions": [
+        "The person resolved from root.ints['job1'] has _live == false.",
+        "The person resolved from root.ints['job1'] has _guest == true.",
+        "The person resolved from root.ints['job1'] has _leave == true."
+      ],
+      "append_call": "0x00BCFFE0 -> List<String[]>.Add",
+      "dispatch_order": "root.mainloop0 calls root.ctoday at 0x00BCD284 and later calls root.dayevent at 0x00BCD44C in the same processed loop iteration.",
+      "string_reference": {
+        "name": "ctoday_job1dead_event_key",
+        "global_va": "0x1e6d6f0",
+        "file_offset": "0x1e6d6f0",
+        "encoded_usage": "0xa0005519",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 10892,
+        "metadata_data_index": 305871,
+        "byte_length": 8,
+        "literal": "job1dead",
+        "reference_instruction_addresses": [
+          "0xbcffb0",
+          "0xbcffb4"
+        ]
+      }
+    },
+    "assembly_isil_inventory": {
+      "scope": "Cpp2IL ISIL Assembly-CSharp text files",
+      "file_count": 161,
+      "sha256": "357e52cebc01bbacfecc893f65d38e68b7566a13335f76e10fc11378bff7a589"
+    },
+    "direct_arm64_call_sites": [
+      {
+        "address": "0x00B1586C",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B16B9C",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B1B398",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B1E1A0",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B20FCC",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B21698",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B21A34",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B22528",
+        "method": "System.Void addday()",
+        "file": "person.txt"
+      },
+      {
+        "address": "0x00B4763C",
+        "method": "System.Void leaveevent()",
+        "file": "person.txt"
+      }
+    ],
+    "direct_addevent_event_keys": [
+      {
+        "address": "0x00B1586C",
+        "array_index": 0,
+        "literal": "event51",
+        "literal_index": 9627,
+        "reference_va": "0x1e6af68",
+        "reference_instruction": "0X00B1580C"
+      },
+      {
+        "address": "0x00B16B9C",
+        "array_index": 0,
+        "literal": "event164",
+        "literal_index": 9625,
+        "reference_va": "0x1e6af58",
+        "reference_instruction": "0X00B16B20"
+      },
+      {
+        "address": "0x00B1B398",
+        "array_index": 0,
+        "literal": "event34",
+        "literal_index": 9626,
+        "reference_va": "0x1e6af60",
+        "reference_instruction": "0X00B1B338"
+      },
+      {
+        "address": "0x00B1E1A0",
+        "array_index": 0,
+        "literal": "event113",
+        "literal_index": 9623,
+        "reference_va": "0x1e6af48",
+        "reference_instruction": "0X00B1E138"
+      },
+      {
+        "address": "0x00B20FCC",
+        "array_index": 0,
+        "literal": "event34",
+        "literal_index": 9626,
+        "reference_va": "0x1e6af60",
+        "reference_instruction": "0X00B20F6C"
+      },
+      {
+        "address": "0x00B21698",
+        "array_index": 0,
+        "literal": "event78",
+        "literal_index": 9629,
+        "reference_va": "0x1e6af78",
+        "reference_instruction": "0X00B2161C"
+      },
+      {
+        "address": "0x00B21A34",
+        "array_index": 0,
+        "literal": "event81",
+        "literal_index": 9630,
+        "reference_va": "0x1e6af80",
+        "reference_instruction": "0X00B219D4"
+      },
+      {
+        "address": "0x00B22528",
+        "array_index": 0,
+        "literal": "event145",
+        "literal_index": 9624,
+        "reference_va": "0x1e6af50",
+        "reference_instruction": "0X00B224C8"
+      },
+      {
+        "address": "0x00B4763C",
+        "array_index": 0,
+        "literal": "event71",
+        "literal_index": 9628,
+        "reference_va": "0x1e6af70",
+        "reference_instruction": "0X00B475E0"
+      }
+    ],
+    "finding": "The nine recovered direct ARM64 calls to root.addevent append event51, event164, event34, event113, event34, event78, event81, event145, and event71. Separately, root.ctoday reads root.ints['job1'] and directly appends the one-element job1dead sentinel for that master under the recorded dead/guest/leave conditions. Indirect or serialized event injection is not established."
+  },
+  "death_handler": {
+    "method": "root.job1dead()",
+    "current_master_id": "root.ints['job1']",
+    "ordinary_revival_prompt_gate": "person._fly == false, person._leave == false, and person._guest == false reach the revival/game-over prompt branch; a true value for any of those fields bypasses it and enters replacement/game-over handling.",
+    "replacement_count_key": "root.ints['neimen']",
+    "replacement_branch": "When the observed neimen value is positive, the method calls root.showchoosejob1; when it is not positive, it takes a game-over/new-cycle path.",
+    "age_variant": {
+      "age_field": "person._age at +0x6C",
+      "maximum_age_method": "person.agemax() at 0x00B40AAC",
+      "rule": "The local suffix defaults to 0. The normal branch writes suffix 1 when age >= agemax; the fly/leave/guest bypass reaches replacement/game-over handling before that age comparison, so its game-over prompt keeps suffix 0.",
+      "suffix_0_localization": "是否使用九转还魂丹复活掌门？选否则需在宗门中选择新的掌门",
+      "suffix_1_localization": "是否使用仙灵延寿丹复活掌门？选否则需在宗门中选择新的掌门"
+    }
+  },
+  "prompt_callbacks": {
+    "with_positive_neimen": {
+      "localized_key": "job1dead{0|1}",
+      "yes_callback": "job1dead{0|1}",
+      "no_callback": "showchoosejob1"
+    },
+    "without_positive_neimen": {
+      "localized_key": "gameover{0|1}",
+      "yes_callback": "gameover{0|1}",
+      "no_callback": "newgame",
+      "gameover0": "宗门中一个人都没有了，是否使用九转还魂丹复活掌门？选否则进入新的轮回",
+      "gameover1": "宗门中一个人都没有了，是否使用仙灵延寿丹复活掌门？选否进入新的轮回"
+    },
+    "callback0": {
+      "method": "root.job1dead0()",
+      "person_id_argument": "root.ints['job1']",
+      "item_slot_argument": 0,
+      "tail_target": "root.useitemv(System.Int32 p0n, System.Int32 num) at 0x00B94E98"
+    },
+    "callback1": {
+      "method": "root.job1dead1()",
+      "person_id_argument": "root.ints['job1']",
+      "item_slot_argument": 1,
+      "tail_target": "root.useitemv(System.Int32 p0n, System.Int32 num) at 0x00B94E98"
+    }
+  },
+  "item_use": {
+    "inventory_field": "root.drugs: Int32[] at +0x78",
+    "selected_index": "root.useitemv uses its num argument as the root.drugs array index.",
+    "follow_up": "root.useitemv has a root.showask path after its inventory lookup; job1dead callbacks alone do not establish that the pill was consumed or the master revived.",
+    "limitations": [
+      "The successful useitemv branches, server response, and all revival side effects are not fully mapped by this analysis.",
+      "The exact item acquisition and backend transaction behavior are external and were not exercised."
+    ]
+  },
+  "runtime_observation": {
+    "evidence": "research/evidence/native-sect-master-death-prompt-ui-observation-20261029.json",
+    "observed": "The build-4 running copy, hash-identical to the installed app, displayed the job1dead0 Chinese revival prompt.",
+    "interaction": "No button was pressed because either response can change the save."
+  },
+  "prototype_status": {
+    "death_effects": "The existing model applies mapped person death effects and can assign a replacement sect master.",
+    "integration_checks": {
+      "state_derived_death_context": true,
+      "native_job1dead_queue_integrated": true,
+      "native_job1dead_fifo_persistence": true,
+      "revival_replacement_and_gameover_modal": true,
+      "local_longevity_revival_path": true,
+      "integer_age_15_picker_gate": true,
+      "special_death_keeps_default_pill_variant": true,
+      "job1dead_skips_relationship_auto_select": true,
+      "resurrection_pill_backend_boundary": true,
+      "ui_flow_regressions_present": true
+    },
+    "integration_evidence": [
+      "src/main.mjs",
+      "src/game.mjs",
+      "test/game.test.mjs",
+      "test/ui.test.mjs"
+    ],
+    "implemented_projection": "Each advanceSeason root.ctoday check appends a job1dead record to pendingNativeMasterDeaths with shared nativePromptOrder; saves retain repeated records, current saves seed a deduplicated check, and the UI arbitrates these records against the four modeled relationship prompts. The relationship auto-select timer pauses while job1dead is the active prompt.",
+    "replacement_picker_gate": "The local candidate list and handover callback require a known integer age of at least 15, matching root.show10job's _age >= 15 gate; missing or fractional ages are not promoted to adults.",
+    "longevity_pill": "The local confirmation consumes drug slot 1 and applies mapped revival, lifespan, history, and partial relationship effects; unresolved follow-ups remain explicit in the game result.",
+    "resurrection_pill": "The confirmation stops at backend-unresolved because useitemv.php behavior is external; the prototype sends no transaction and does not consume the pill or revive the master.",
+    "not_implemented": "The prototype preserves FIFO order and repeated job1dead records against the four modeled relationship prompts. It does not model every root.events event type, so global ordering against unmodeled dayevent records remains incomplete."
+  },
+  "raw_call_targets": {
+    "mainloop0_to_ctoday": {
+      "site": "0x00BCD284",
+      "target": "0x00BCD9CC"
+    },
+    "mainloop0_to_dayevent": {
+      "site": "0x00BCD44C",
+      "target": "0x00B93298"
+    },
+    "dayevent_get_head_item": {
+      "site": "0x00B9351C",
+      "target": "0x00D0192C"
+    },
+    "dayevent_remove_head_item": {
+      "site": "0x00B93D60",
+      "target": "0x00D04938"
+    },
+    "ctoday_ints_get_job1": {
+      "site": "0x00BCFDD4",
+      "target": "0x00B2B388"
+    },
+    "ctoday_person_lookup_job1": {
+      "site": "0x00BCFDF0",
+      "target": "0x00CC027C"
+    },
+    "ctoday_to_events_add": {
+      "site": "0x00BCFFE0",
+      "target": "0x00B29F14"
+    },
+    "dayevent_to_job1dead": {
+      "site": "0x00B93558",
+      "target": "0x00B9D844"
+    },
+    "job1dead_to_replacement_picker": {
+      "site": "0x00B9D9DC",
+      "target": "0x00B9DBF8"
+    },
+    "job1dead0_to_useitemv": {
+      "site": "0x00B9E21C",
+      "target": "0x00B94E98"
+    },
+    "job1dead1_to_useitemv": {
+      "site": "0x00B9E284",
+      "target": "0x00B94E98"
+    },
+    "useitemv_to_showask": {
+      "site": "0x00B95448",
+      "target": "0x00B92B70"
+    }
+  },
+  "decoded_string_references": {
+    "dayevent_job1dead_event_key": {
+      "name": "dayevent_job1dead_event_key",
+      "global_va": "0x1e6d6f0",
+      "file_offset": "0x1e6d6f0",
+      "encoded_usage": "0xa0005519",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10892,
+      "metadata_data_index": 305871,
+      "byte_length": 8,
+      "literal": "job1dead",
+      "reference_instruction_addresses": [
+        "0xb93530",
+        "0xb93534"
+      ]
+    },
+    "ctoday_job1_integer_key": {
+      "name": "ctoday_job1_integer_key",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xbcfd9c",
+        "0xbcfda0"
+      ]
+    },
+    "ctoday_job1dead_event_key": {
+      "name": "ctoday_job1dead_event_key",
+      "global_va": "0x1e6d6f0",
+      "file_offset": "0x1e6d6f0",
+      "encoded_usage": "0xa0005519",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10892,
+      "metadata_data_index": 305871,
+      "byte_length": 8,
+      "literal": "job1dead",
+      "reference_instruction_addresses": [
+        "0xbcffb0",
+        "0xbcffb4"
+      ]
+    },
+    "job1_integer_key": {
+      "name": "job1_integer_key",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xb9d928",
+        "0xb9d92c"
+      ]
+    },
+    "ondayevent_flag_key": {
+      "name": "ondayevent_flag_key",
+      "global_va": "0x1e6ea90",
+      "file_offset": "0x1e6ea90",
+      "encoded_usage": "0xa0005a01",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11520,
+      "metadata_data_index": 312551,
+      "byte_length": 10,
+      "literal": "ondayevent",
+      "reference_instruction_addresses": [
+        "0xb9d974",
+        "0xb9d978"
+      ]
+    },
+    "neimen_integer_key": {
+      "name": "neimen_integer_key",
+      "global_va": "0x1e6e548",
+      "file_offset": "0x1e6e548",
+      "encoded_usage": "0xa00058af",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11351,
+      "metadata_data_index": 310436,
+      "byte_length": 6,
+      "literal": "neimen",
+      "reference_instruction_addresses": [
+        "0xb9d9bc",
+        "0xb9d9c0"
+      ]
+    },
+    "revival_prompt_key_prefix": {
+      "name": "revival_prompt_key_prefix",
+      "global_va": "0x1e6d6f0",
+      "file_offset": "0x1e6d6f0",
+      "encoded_usage": "0xa0005519",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10892,
+      "metadata_data_index": 305871,
+      "byte_length": 8,
+      "literal": "job1dead",
+      "reference_instruction_addresses": [
+        "0xb9dad8",
+        "0xb9dadc"
+      ]
+    },
+    "replacement_callback": {
+      "name": "replacement_callback",
+      "global_va": "0x1e6fc20",
+      "file_offset": "0x1e6fc20",
+      "encoded_usage": "0xa0005e65",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 12082,
+      "metadata_data_index": 318318,
+      "byte_length": 14,
+      "literal": "showchoosejob1",
+      "reference_instruction_addresses": [
+        "0xb9db30",
+        "0xb9db34"
+      ]
+    },
+    "gameover_prompt_key_prefix": {
+      "name": "gameover_prompt_key_prefix",
+      "global_va": "0x1e6c230",
+      "file_offset": "0x1e6c230",
+      "encoded_usage": "0xa0004fe9",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10228,
+      "metadata_data_index": 296733,
+      "byte_length": 8,
+      "literal": "gameover",
+      "reference_instruction_addresses": [
+        "0xb9db60",
+        "0xb9db64"
+      ]
+    },
+    "newgame_callback": {
+      "name": "newgame_callback",
+      "global_va": "0x1e6e628",
+      "file_offset": "0x1e6e628",
+      "encoded_usage": "0xa00058e7",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 11379,
+      "metadata_data_index": 310718,
+      "byte_length": 7,
+      "literal": "newgame",
+      "reference_instruction_addresses": [
+        "0xb9dbc0",
+        "0xb9dbc4"
+      ]
+    },
+    "callback0_job1_integer_key": {
+      "name": "callback0_job1_integer_key",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xb9e1d8",
+        "0xb9e1dc"
+      ]
+    },
+    "callback1_job1_integer_key": {
+      "name": "callback1_job1_integer_key",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xb9e25c",
+        "0xb9e260"
+      ]
+    }
+  },
+  "limitations": [
+    "Static analysis establishes the client-side event and callback routing, not the server-side resurrection result.",
+    "The semantic definition and update timing of root.ints['neimen'] are not established here; only its observed branch comparison is recorded.",
+    "The successful root.useitemv continuations and exact revival state/history writes remain unresolved.",
+    "The prototype arbitrates job1dead with the four modeled relationship prompts but does not model global FIFO order across every root.events event type.",
+    "The installed-app prompt was observed read-only; button results, controlled state parity, and popup pixel parity were not tested.",
+    "This report does not establish complete original-gameplay equivalence."
+  ],
+  "generated_at": "2026-10-29T09:59:07+00:00"
+}

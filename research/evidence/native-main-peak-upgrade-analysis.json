@@ -1,0 +1,95 @@
+{
+  "status": "PASS_HASH_PINNED_FUNDED_MAIN_PEAK_UPGRADE_CALLBACK",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "cpp2il_root": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_callback_owner": "0445b69ebefbf57fd5abfe0452f931310e6dbe1f697989063f0a840ea3679876",
+    "native_callback_bytes": "93128bd577b59bb7d04774168707aff1931ec0adb9115f749a33f856371fc87a",
+    "native_cwaimen_bytes": "344b84318d0c0df036bcd9d1c8133032b1984b0924ffffadc5f8a990bc0aadc1",
+    "native_ctoday_bytes": "b009e4fe9f7e825a306772a757add8788008e9664504ee45db160d30f32bd8b7",
+    "rea_result": "95e754d9f66dc0da2490c6a5448d85ed9c0b99fe72a3f5489e7bf9ec61e4cc0e",
+    "rea_cwaimen_bundle": "745e3be97d3db4bf37d1286e66b4d0cf314cbe7eec3f979a247d6717117c97a2",
+    "rea_ctoday_bundle": "ce8f0060bd104ef879420e99668d0b21b3dd35aa03b0af874668e20c1f573b7a",
+    "native_capacity_derived_evidence": "f6af8577717c5929f286a6e27ea3e716aa457b5ec413b18b86cdaf166b13fffb",
+    "native_overview_help_analysis": "307f764829badedf0d3e6c075c61f2bc53e2a33364ddb7066a9c0884a5006077",
+    "native_home_page_dynamic_values_analysis": "e00fd353025773a2fdf1649e6864b8a8551584a621b592e0f3dc55babbdfe5f1",
+    "dns_housecost_bytes": "70cee1678cdbd97d5a2cbc60014f9f34a38e59cb01e2686d8d3074d9f83a31e4"
+  },
+  "callback": {
+    "signature": "System.Void <showcrect1>b__8()",
+    "entry_va": "0xbec9dc",
+    "end_exclusive_va": "0xbecb80",
+    "byte_length": 420,
+    "direct_call_count": 14,
+    "direct_call_target_counts": {
+      "mydicint.get_Item": 2,
+      "mydicint.set_Item": 1,
+      "root.get_money": 2,
+      "root.set_money": 1,
+      "dns.housecost": 2,
+      "Selectable.set_interactable": 1
+    },
+    "tail_branch_counts": {
+      "root.set_money": 1,
+      "root.showhouselv": 1
+    },
+    "ui_button_field": "a3 (Button at closure offset +0x30); callback sets its Selectable.interactable false before checking funds"
+  },
+  "transaction": {
+    "level_key": "work0lv",
+    "level_key_basis": "The callback increments its captured level key and tail-calls root.showhouselv(0); the page-0 level reader constructs work{num}lv, and page 0 is localized as 主峰.",
+    "balance_key": "money",
+    "price": "dns.housecost(current work0lv)",
+    "price_formula": "negative level returns 50; otherwise start at 50 and repeat double(value × 1.4) then truncate toward zero min(level, 100)+1 times",
+    "funding_guard": "root.get_money() >= double(housecost(work0lv))",
+    "normal_branch": "dns.housecost(10)=2000 > 299 for build 1.368.4; the normal branch subtracts the current price, writes money, writes work0lv+1, then refreshes showhouselv(0)",
+    "insufficient_funds": "The callback returns without writing money or work0lv.",
+    "refreshed_page": 0
+  },
+  "capacity_projection": {
+    "status": "PASS_HASH_PINNED_NATIVE_WAIMENMAX_CAP_FORMULA_AND_CTODAY_ORDER",
+    "source_method": "System.Void cwaimen()",
+    "source_key": "waimenmax",
+    "formula": "base 10 + 2 × work0lv × 30 + work2lv × 30 + work5lv × 30 + work6lv × 30",
+    "help_text_formula": "base 10 + work0lv × 30 + work2lv × 30 + work5lv × 30 + work6lv × 30",
+    "per_level": 30,
+    "actual_work0lv_capacity_per_level": 60,
+    "work0lv_cap_input_site": "0xbd46ac",
+    "work0lv_help_input_site": "0xbd48ac",
+    "prototype_display": "Show the actual saved cap contribution from work0lv; one funded upgrade changes that term by 60. Preserve the original tooltip's displayed 30 term and disclose the mismatch.",
+    "direct_callback_boundary": "The pinned upgrade callback writes money and work0lv only; it does not write the separate saved ints.waimenmax cap.",
+    "refresh_boundary": "root.ctoday contains a direct root.cwaimen call before both direct root.adday call sites; each adday site is dominated by cwaimen's block in REA's recovered CFG body.",
+    "runtime_cap_update": "STATICALLY ESTABLISHED; cwaimen writes ints.waimenmax on each ctoday path before adday. Runtime click replay and disk-save timing remain unobserved.",
+    "tooltip_vs_cap": "The original tooltip says +30 per work0lv level; the saved cap calculation uses +60 per work0lv level.",
+    "rea_evidence": "research/evidence/native-main-peak-capacity-rea-evidence.json",
+    "evidence": [
+      "research/evidence/native-overview-help-analysis.json",
+      "research/evidence/native-home-page-dynamic-values-analysis.json",
+      "research/evidence/native-main-peak-capacity-rea-evidence.json"
+    ]
+  },
+  "validation": {
+    "rea_evidence_id": "ev_6ffc0784c317a40f3ebc5b5d6bd190ea32c608638ef9eadb44c0d3067470994c",
+    "cwaimen_rea_evidence_id": "ev_b43c3d2ac2c3f58eafffb3dc71be564094bbebbe977da72b02ee210281c8c63e",
+    "ctoday_rea_evidence_id": "ev_f6939aa88744a943a35f40a344aa223d24498450b6c35eb81eae6292f0ffb776",
+    "ghidra_provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "housecost_10": 2000
+  },
+  "limitations": [
+    "This is static ARM64/Cpp2IL plus focused REA/Ghidra evidence; no original-app click replay was performed.",
+    "The callback changes the in-memory native maps; disk-save timing remains governed by the separately analyzed save loop and was not observed in this interaction.",
+    "The original waimenmax tooltip lists +30 per work0lv level, while the native cwaimen cap writer computes +60; the source discrepancy is preserved in the prototype UI.",
+    "REA/Ghidra's recovered ctoday CFG body is non-contiguous and omits some bytes from the Cpp2IL method span; the call-order dominance claim is scoped to the recovered body.",
+    "The low-price housecost(10) <= 299 alternate branch is not selected by this shipped build."
+  ]
+}

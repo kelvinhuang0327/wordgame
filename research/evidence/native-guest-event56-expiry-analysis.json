@@ -1,0 +1,113 @@
+{
+  "status": "PASS_HASH_PINNED_EVENT56_STATIC_EXPIRY_EFFECTS",
+  "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+  "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+  "dispatch": {
+    "evidence": "research/evidence/native-guest-event57-expiry-disassembly.txt",
+    "evidence_sha256": "00cdca59998fcb946d21cfeaa73b73491110b61e29edd73dd84004eef7dde290",
+    "switch_index": 22,
+    "event_num": 56,
+    "handler": "0x00B0FBD0",
+    "managed_method": {
+      "name": "person.addday",
+      "method_index": 31569,
+      "declaring_type": "person",
+      "declaring_type_index": 4158,
+      "rea_metadata_evidence_id": "ev_98dc0ae100ef68758a93287c7f38b2b10066d18f19e461ee4cb7eba3e2f3e192",
+      "rea_method_view_evidence_id": "ev_60f9fc82c1fd0ef64505457eb3efeec9755e6d6617a2755eed9b3da1ee5127c8"
+    }
+  },
+  "static_behavior": {
+    "clear_enemy": {
+      "method": "person.clearenemy",
+      "method_index": 31560,
+      "enemy_list_offset": "0x150",
+      "friend_list_offset": "0x140",
+      "candidate_is_live_field_offset": "0x60",
+      "remove_if": [
+        "candidate is not live",
+        "candidate id equals source id",
+        "candidate has tag 19",
+        "source friends contains candidate id"
+      ],
+      "iteration": "The loop increments the forward index after RemoveAt, so the element shifted into the removed slot is skipped for that pass."
+    },
+    "target_selection": {
+      "enemy_list_offset": "0x150",
+      "random_range": "[0, enemyCount - 0.01f]",
+      "index_conversion": "FCVTZS truncation toward zero",
+      "target_resolution": "root dictionary lookup, root.checklive, and target level <= source level + 1; failing a target gate enters the shared guest-event tail."
+    },
+    "rescue": {
+      "list": "selected target.refriends (+0x148)",
+      "candidate_gate": "candidate family code at +0x94 equals 5",
+      "draw": "UnityEngine.Random.value; strict value < 0.2",
+      "source_id": "A passing family-5 candidate equal to the expiring source is skipped after consuming its draw.",
+      "effects": "Writes event 137 history for the selected enemy and returns through the shared guest-event tail before attack or setenemy effects."
+    },
+    "no_rescuer": {
+      "compensation_family_codes": [
+        4,
+        5,
+        6
+      ],
+      "compensation_gate": "For family codes 4, 5, or 6 only, draw Random.value and award compensation on strict value < 0.1. Codes below 4 and codes 7 or higher skip the draw and use event 56.",
+      "amount": "trunc(Random.Range(0.8f, 1.2f) * trunc(lv_money[source.level] * 100))",
+      "history": "Writes event 172 with the selected target id, source family/id, and scaled amount/overflow flag when compensation is awarded; otherwise writes event 56 with target id and source family/id.",
+      "target_effect": "Sets the selected target atk field (+0xEC) to 1, then calls person.setenemy(source, targetId).",
+      "setenemy_method_index": 31543
+    },
+    "shared_tail": "The rescued and injured routes converge on the previously pinned root.guestevent expiry tail."
+  },
+  "prototype_correction": {
+    "file": "src/game.mjs",
+    "field": "advanceNativeGuestEvent56Expiry compensation family gate",
+    "before": "person.fami >= 4",
+    "after": "person.fami >= 4 && person.fami <= 6"
+  },
+  "disassembly": {
+    "file": "research/evidence/native-guest-event56-expiry-disassembly.txt",
+    "sha256": "bf008b282a2e91531a2c91dcf286ec64534eb1ff761a03710f4a6c80a39f01a9",
+    "ranges": [
+      {
+        "name": "event56-handler",
+        "start": "0x00b0fbd0",
+        "end_exclusive": "0x00b0febc"
+      },
+      {
+        "name": "family-compensation-and-event172",
+        "start": "0x00b12510",
+        "end_exclusive": "0x00b12758"
+      },
+      {
+        "name": "event56-history-and-shared-tail",
+        "start": "0x00b12cf0",
+        "end_exclusive": "0x00b12e50"
+      },
+      {
+        "name": "person-clearenemy",
+        "start": "0x00b46958",
+        "end_exclusive": "0x00b46b68"
+      },
+      {
+        "name": "person-setenemy",
+        "start": "0x00b4066c",
+        "end_exclusive": "0x00b407fc"
+      },
+      {
+        "name": "person-set-atk",
+        "start": "0x00b40234",
+        "end_exclusive": "0x00b40240"
+      }
+    ],
+    "lldb_version": "lldb-2103.0.34.407"
+  },
+  "binary_linking_limit": "REA IL2CPP metadata decoded the method table; linking method addresses through binary_path is unsupported for this Mach-O because its chained fixups are not decoded. LLDB static slices are used for native addresses.",
+  "runtime_replay_performed": false,
+  "remaining_unknowns": [
+    "Unity global RNG state and cross-system call-order parity",
+    "Per-save dictionary enumeration order versus the prototype array projection",
+    "Controlled original-app input/output and rendered-history parity"
+  ],
+  "checked_at": "2026-11-11T22:29:26+08:00"
+}

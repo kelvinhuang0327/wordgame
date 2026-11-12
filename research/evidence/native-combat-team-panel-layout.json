@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "target": {
+    "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "asset_files": {
+      "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+      "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+    }
+  },
+  "analysis": {
+    "source": "UnityPy serialized-object inspection of level0 and globalgamemanagers.assets",
+    "root_path": "Canvas1/allc/fightteam",
+    "root_path_id": 1614,
+    "nodes": [
+      {
+        "path": "Canvas1/allc/fightteam",
+        "size_delta": [
+          0.0,
+          0.0
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Button",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/Text",
+        "size_delta": [
+          572.330078125,
+          55.399993896484375
+        ],
+        "anchored_position": [
+          -0.719970703125,
+          86.0
+        ],
+        "anchor_min": [
+          0.5,
+          0.0
+        ],
+        "anchor_max": [
+          0.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "TextMeshProUGUI",
+              "namespace": "TMPro",
+              "assembly": "Unity.TextMeshPro"
+            }
+          }
+        ],
+        "serialized_visible_text": [
+          "*点击治疗按钮会消耗还春丹恢复武力值，还春丹尚有50000个"
+        ]
+      },
+      {
+        "path": "Canvas1/allc/fightteam/enterbt",
+        "size_delta": [
+          200.0,
+          50.0
+        ],
+        "anchored_position": [
+          144.0,
+          38.0
+        ],
+        "anchor_min": [
+          0.5,
+          0.0
+        ],
+        "anchor_max": [
+          0.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Button",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/enterbt/Text",
+        "size_delta": [
+          0.0,
+          0.0
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "TextMeshProUGUI",
+              "namespace": "TMPro",
+              "assembly": "Unity.TextMeshPro"
+            }
+          }
+        ],
+        "serialized_visible_text": [
+          "确定"
+        ]
+      },
+      {
+        "path": "Canvas1/allc/fightteam/healbt",
+        "size_delta": [
+          200.0,
+          50.0
+        ],
+        "anchored_position": [
+          -144.0,
+          38.0
+        ],
+        "anchor_min": [
+          0.5,
+          0.0
+        ],
+        "anchor_max": [
+          0.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Button",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/healbt/Text",
+        "size_delta": [
+          0.0,
+          0.0
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "TextMeshProUGUI",
+              "namespace": "TMPro",
+              "assembly": "Unity.TextMeshPro"
+            }
+          }
+        ],
+        "serialized_visible_text": [
+          "治疗全部"
+        ]
+      },
+      {
+        "path": "Canvas1/allc/fightteam/Image",
+        "size_delta": [
+          600.0,
+          102.88999938964844
+        ],
+        "anchored_position": [
+          -2.700000047683716,
+          62.251953125
+        ],
+        "anchor_min": [
+          0.5,
+          0.0
+        ],
+        "anchor_max": [
+          0.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/rect",
+        "size_delta": [
+          600.0,
+          -145.60000610351562
+        ],
+        "anchored_position": [
+          -2.700000047683716,
+          48.800048828125
+        ],
+        "anchor_min": [
+          0.5,
+          0.0
+        ],
+        "anchor_max": [
+          0.5,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "ScrollRect",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Mask",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/rect/Scrollbar",
+        "size_delta": [
+          11.100006103515625,
+          -86.0
+        ],
+        "anchored_position": [
+          -9.0,
+          0.0
+        ],
+        "anchor_min": [
+          1.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Scrollbar",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/rect/Scrollbar/Sliding Area",
+        "size_delta": [
+          -20.0,
+          -20.0
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/rect/Scrollbar/Sliding Area/Handle",
+        "size_delta": [
+          20.0,
+          20.0
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          0.3299824297428131
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      },
+      {
+        "path": "Canvas1/allc/fightteam/rect/content",
+        "size_delta": [
+          6.1034999816911295e-05,
+          857.4000244140625
+        ],
+        "anchored_position": [
+          0.0,
+          0.0
+        ],
+        "anchor_min": [
+          0.0,
+          1.0
+        ],
+        "anchor_max": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "components": [
+          {
+            "type": "RectTransform"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "VerticalLayoutGroup",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "CanvasRenderer"
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "Image",
+              "namespace": "UnityEngine.UI",
+              "assembly": "UnityEngine.UI"
+            }
+          },
+          {
+            "type": "MonoBehaviour",
+            "script": {
+              "class": "resizec6",
+              "namespace": "",
+              "assembly": "Assembly-CSharp"
+            }
+          }
+        ],
+        "serialized_visible_text": []
+      }
+    ],
+    "scope": "Static fightteam hierarchy, component classes, serialized UTF-8 labels, and RectTransform geometry only; runtime visibility, generated rows, sprite rendering, callback bindings, and live text values are not decoded."
+  }
+}

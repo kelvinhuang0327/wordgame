@@ -1,0 +1,192 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_STARTER_ROSTER_FOUNDER_ID_AND_DOJOB1",
+  "subject": "The person registry and sect-master identity populated by the native clean new-game startup path.",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "app_version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "startup_routes": {
+    "root.newgame": "calls root.startgame; root.startgame calls root.varinit before allocating the founder",
+    "root.startgame9": "calls root.varinit and then root.startgame; root.startgame performs its own fresh registry reset before founder allocation",
+    "post_start_click": "root.<startgame>b__7 calls root.disstartgame, which calls root.startgame1; this direct path has no additional person constructor or root.creatperson call",
+    "verified_edges": {
+      "newgame_calls_startgame": true,
+      "startgame9_calls_varinit_before_startgame": true,
+      "startgame_calls_varinit_before_founder_allocation": true,
+      "startgame_button_calls_disstartgame": true,
+      "disstartgame_calls_startgame1": true,
+      "startgame1_calls_showstartgame1": true
+    }
+  },
+  "native_registry": {
+    "field": "dns.persons",
+    "static_field_offset": "0x30",
+    "type": "Dictionary<Int32, person>",
+    "fresh_reset": {
+      "method": "root.varinit()",
+      "clears_persons_at": "0x00B4F080",
+      "clears_persons0_at": "0x00B4F098",
+      "dictionary_clear_target": "0x00CC0D74"
+    },
+    "starter_insert": {
+      "method": "root.startgame()",
+      "dictionary_add_site": "0x00B57250",
+      "dictionary_add_target": "0x00CC0444",
+      "value": "the fresh person pointer in X22, configured as the sect master before startgame returns",
+      "key": 0,
+      "key_basis": "W31 is stored as the Int32 dictionary key immediately before Dictionary.Add"
+    },
+    "result": "one sect-master record is inserted into the newly cleared dns.persons registry; no sample/seed-disciple insert occurs in this immediate startup path"
+  },
+  "founder": {
+    "native_id": 0,
+    "name_source": "root.startgame first creates a temporary person name shell and copies its namel/namef fields into the configured founder; the final source value and default name are UI/runtime-dependent and not pinned here",
+    "second_person_constructor_site": "0x00B5716C",
+    "person_setters": {
+      "linggen": 6,
+      "age": 15,
+      "fami": 0,
+      "level_l": 1,
+      "level_s": 0,
+      "job": 1
+    },
+    "dojob1": {
+      "field": "person.dojob1",
+      "field_offset": "0x135",
+      "value": true,
+      "method": "root.startgame()",
+      "store_site": "0x00B57FCC",
+      "raw_arm64_words": {
+        "0x00B57FC0": "0xF94002C8",
+        "0x00B57FC4": "0xB40060C8",
+        "0x00B57FC8": "0x52800029",
+        "0x00B57FCC": "0x3904D509"
+      },
+      "same_person_basis": "X22 still holds the configured founder reference: root.startgame passes the object loaded from [X22] to dns.persons.Add with key 0 at 0x00B57238–0x00B57250, and the later [X22] load is stored to person.dojob1 before startgame returns.",
+      "direct_field_access_inventory": "dojob1_field_access_scan"
+    },
+    "person_constructor_sites_in_startgame": [
+      "0x00b56f14",
+      "0x00b5716c"
+    ],
+    "temporary_name_shell_constructor_site": "0x00B56F14",
+    "temporary_name_shell_fields_copied": {
+      "namel": "0x00B56F68",
+      "namef": "0x00B56FA4"
+    }
+  },
+  "dojob1_field_access_scan": {
+    "field": "person.dojob1",
+    "field_offset": "0x135",
+    "scope": "Direct ARM64 memory operands in all Assembly-CSharp Cpp2IL ISIL files; helper-mediated or reflective writes are outside this scan.",
+    "assembly_isil_inventory": {
+      "file_count": 161,
+      "sha256": "357e52cebc01bbacfecc893f65d38e68b7566a13335f76e10fc11378bff7a589"
+    },
+    "direct_store_count": 3,
+    "direct_stores": [
+      {
+        "file": "root.txt",
+        "method": "System.Void startgame()",
+        "address": "0x00B57FCC",
+        "instruction": "STRB W9, [X8 + 0x135]"
+      },
+      {
+        "file": "root.txt",
+        "method": "System.Void dischoosejob1(System.Int32 n)",
+        "address": "0x00BA1E1C",
+        "instruction": "STRB W9, [X8 + 0x135]"
+      },
+      {
+        "file": "root.txt",
+        "method": "System.Void dischoosejob1(System.Int32 n)",
+        "address": "0x00BA1FB8",
+        "instruction": "STRB W9, [X8 + 0x135]"
+      }
+    ],
+    "direct_read_count": 2,
+    "direct_reads": [
+      {
+        "file": "root.txt",
+        "method": "System.Void showface(UnityEngine.Transform t0, System.Int32 p0n)",
+        "address": "0x00BBD9D0",
+        "instruction": "LDRB W24, [X22 + 0x135]"
+      },
+      {
+        "file": "root.txt",
+        "method": "System.Single[] showallface0(System.Int32 p0n, System.Single x, System.Single y)",
+        "address": "0x00BBEC64",
+        "instruction": "LDRB W27, [X8 + 0x135]"
+      }
+    ]
+  },
+  "dojob1_display": {
+    "method": "root.showface(UnityEngine.Transform t0, System.Int32 p0n)",
+    "field": "person.dojob1",
+    "field_offset": "0x135",
+    "read_site": "0x00BBD9D0",
+    "child_object_name": {
+      "name": "showface_dojob1_child_name",
+      "global_va": "0x1e6d6c0",
+      "file_offset": "0x1e6d6c0",
+      "encoded_usage": "0xa000550d",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 10886,
+      "metadata_data_index": 305842,
+      "byte_length": 4,
+      "literal": "job1",
+      "reference_instruction_addresses": [
+        "0xbbd9d4",
+        "0xbbd9d8"
+      ]
+    },
+    "find_transform_call": {
+      "site": "0x00BBD9E8",
+      "target": "UnityEngine.Transform.Find(System.String n) at 0x016F8F94"
+    },
+    "get_gameobject_call": {
+      "site": "0x00BBDA00",
+      "target": "UnityEngine.Component.get_gameObject() at 0x016E8B34"
+    },
+    "set_active_call": {
+      "site": "0x00BBDA24",
+      "target": "UnityEngine.GameObject.SetActive(System.Boolean value) at 0x016ECC84"
+    },
+    "behavior": "root.showface compares dojob1 with 1 and sets the child named job1 active for true, inactive for false.",
+    "raw_arm64_words": {
+      "0x00BBD9D0": "0x3944D6D8",
+      "0x00BBD9D4": "0x90009588",
+      "0x00BBD9D8": "0x911B0108",
+      "0x00BBD9E8": "0x942CED6B",
+      "0x00BBD9EC": "0x7100071F",
+      "0x00BBD9F0": "0x540000E1",
+      "0x00BBDA04": "0x52800021",
+      "0x00BBDA08": "0x14000006",
+      "0x00BBDA1C": "0x52800001",
+      "0x00BBDA24": "0x942CBC98"
+    },
+    "scene_asset_evidence": "research/evidence/native-dojob1-badge-analysis.json",
+    "visual_asset_status": "The level0 job1 child is mapped to a TextMeshProUGUI label 掌门 at anchored position [35.5,-25.0] and size [44.78,19.68]; runtime font appearance and pixel output remain unverified."
+  },
+  "source_hashes": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "person_layout": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "unity_gameobject_isil": "cf033fc2a46e497b8b8bbaccc762e17865b63c5f685de041cb4a8f35f2e250f8",
+    "unity_transform_isil": "81d9a4f3374450752309766a17fd60eb0fadffcccda76938afe338ddd9c29d35",
+    "unity_component_isil": "1914b874501c7bb04b2425e4aa9f0bd81065343d07980305b687bc8c6710936c",
+    "root_callbacks": "7c0dc55e48eb71ab033cf6e1a29c03dc4e19173b1cdf151d90958d556016a183"
+  },
+  "limitations": [
+    "This is a static trace of the app's clean-start registry path; no controlled new-game click sequence or resulting original save was observed.",
+    "The app's scene callback selecting root.newgame versus root.startgame9 remains unmapped, though both verified candidate routes converge on root.startgame and its own varinit reset.",
+    "The trace establishes the direct DNS person insertion and reviewed startup callbacks; it does not claim Unity RNG, final generated founder name, or unrelated helper-side effects outside the mapped call flow.",
+    "root.startgame2 is the later xun processing path and is outside the initial registry count after root.startgame completes."
+  ]
+}

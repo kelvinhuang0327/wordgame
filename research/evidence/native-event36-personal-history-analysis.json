@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_NATIVE_EVENT36_PERSONAL_HISTORY_FORMATTER",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "research/evidence/native-history-token-resolution-analysis.json": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
+    "research/evidence/native-itemtohome-callers-analysis.json": "38c1574434b12d1aedf801602723be772a98ae1127b8b172ed1b611d34f318ea"
+  },
+  "writer_binding": {
+    "event": 36,
+    "payload_before_person_addhistory": [
+      "root.ints['year']",
+      36,
+      "related source-person ID"
+    ],
+    "related_person_id_source": "temp[2]",
+    "writer_report": "research/evidence/native-itemtohome-callers-analysis.json",
+    "dispatch_table_entry_va": "0x1a9a3fe",
+    "dispatch_halfword": "0xba8",
+    "formatter_branch_target_va": "0xaf45d4"
+  },
+  "array_allocations": [
+    {
+      "length": 3,
+      "length_instruction_va": "0xaf45e0",
+      "allocation_call_va": "0xaf45e4"
+    },
+    {
+      "length": 6,
+      "length_instruction_va": "0xaf45f0",
+      "allocation_call_va": "0xaf45f4"
+    }
+  ],
+  "resource_and_token_sites": [
+    {
+      "key": "event0",
+      "text": "第",
+      "role": "localized-resource",
+      "global_string_literal_slot_va": "0x1e6af30",
+      "metadata_string_literal_index": 9620,
+      "key_load_instruction_va": "0xaf462c",
+      "helper_call_site_va": "0xaf4640",
+      "helper_target_va": "0xcc027c"
+    },
+    {
+      "key": "event1",
+      "text": "年 ",
+      "role": "localized-resource",
+      "global_string_literal_slot_va": "0x1e6af40",
+      "metadata_string_literal_index": 9622,
+      "key_load_instruction_va": "0xaf4694",
+      "helper_call_site_va": "0xaf46a0",
+      "helper_target_va": "0xcc027c"
+    },
+    {
+      "key": "eventt340",
+      "text": "在遊歷時和",
+      "role": "localized-resource",
+      "global_string_literal_slot_va": "0x1e6b5a8",
+      "metadata_string_literal_index": 9827,
+      "key_load_instruction_va": "0xaf46cc",
+      "helper_call_site_va": "0xaf46d8",
+      "helper_target_va": "0xcc027c"
+    },
+    {
+      "key": "fami",
+      "text": "出身 ",
+      "role": "dynamic-token-prefix",
+      "global_string_literal_slot_va": "0x1e6bd40",
+      "metadata_string_literal_index": 10070,
+      "key_load_instruction_va": "0xaf4754",
+      "helper_call_site_va": "0xaf475c",
+      "helper_target_va": "0xdf466c"
+    },
+    {
+      "key": "de",
+      "text": "的",
+      "role": "localized-resource",
+      "global_string_literal_slot_va": "0x1e6a4f0",
+      "metadata_string_literal_index": 9292,
+      "key_load_instruction_va": "0xaf47a0",
+      "helper_call_site_va": "0xaf47ac",
+      "helper_target_va": "0xcc027c"
+    },
+    {
+      "key": "info",
+      "text": null,
+      "role": "dynamic-token-prefix",
+      "global_string_literal_slot_va": "0x1e6cf80",
+      "metadata_string_literal_index": 10654,
+      "key_load_instruction_va": "0xaf4804",
+      "helper_call_site_va": "0xaf480c",
+      "helper_target_va": "0xdf466c"
+    },
+    {
+      "key": "eventt360",
+      "text": "互通心意，意欲結為道侶，卻因掌門的阻止黯然分離，胸中鬱壘，突破機率減少5%",
+      "role": "localized-resource",
+      "global_string_literal_slot_va": "0x1e6b5c0",
+      "metadata_string_literal_index": 9830,
+      "key_load_instruction_va": "0xaf4838",
+      "helper_call_site_va": "0xaf4844",
+      "helper_target_va": "0xcc027c"
+    }
+  ],
+  "input_shape": [
+    "root.ints['year']",
+    36,
+    "related source-person ID"
+  ],
+  "intermediate_array": {
+    "length": 6,
+    "ordered_components": [
+      "event0",
+      "list[0].ToString()",
+      "event1",
+      "eventt340",
+      "root.helps.re['fami' + person[list[2]].fami.ToString()]",
+      "de"
+    ],
+    "family_lookup": {
+      "related_person_id_read_va": "0xaf470c",
+      "person_fami_field_offset": "0x94",
+      "fami_marker_concat_va": "0xaf475c",
+      "fami_resource_lookup_va": "0xaf4774"
+    },
+    "composition_call_va": "0xaf47c8",
+    "composition_target_va": "0xe00eb4"
+  },
+  "returned_array": {
+    "length": 3,
+    "ordered_components": [
+      "String.Concat(intermediate_array[0..5])",
+      "info + list[2].ToString()",
+      "eventt360"
+    ],
+    "info_token": {
+      "token_format": "info{personId}",
+      "marker": {
+        "global_slot_va": "0x1e6cf80",
+        "handle": "0xa000533d",
+        "metadata_literal_index": 10654,
+        "literal": "info",
+        "utf8_byte_length": 4,
+        "metadata_data_index": 302921,
+        "instructions": {
+          "0xb78a94": "0x900097a8",
+          "0xb78a98": "0x913e0108",
+          "0xb78a9c": "0xf9400101"
+        }
+      },
+      "behavior": [
+        "Recognizes the info marker and looks up the parsed integer ID in the native person table.",
+        "Reads person.namel at +0x18 and person.namef at +0x20, then concatenates them in that order.",
+        "This resolver branch does not call root.censor or person.get_onstar before forwarding the resolved value.",
+        "A missing person ID branches to the shared String.Empty fallback."
+      ],
+      "call_sites": {
+        "marker_compare": "0xb78aa4",
+        "contains_key": "0xb78ae4",
+        "missing_key_branch": "0xb78ae8",
+        "indexer": [
+          "0xb78b28",
+          "0xb78b64"
+        ],
+        "namel_load": "0xb78b44",
+        "namef_load": "0xb78b70",
+        "concat": "0xb78b7c"
+      }
+    },
+    "renderer": "root.gethistoty1 resolves info{ID} to namel + namef without root.censor or person.get_onstar"
+  },
+  "output_stores": {
+    "intermediate": [
+      {
+        "index": 0,
+        "index_instruction_va": "0xaf4650",
+        "store_call_va": "0xaf4654"
+      },
+      {
+        "index": 1,
+        "index_instruction_va": "0xaf4674",
+        "store_call_va": "0xaf4678"
+      },
+      {
+        "index": 2,
+        "index_instruction_va": "0xaf46ac",
+        "store_call_va": "0xaf46b0"
+      },
+      {
+        "index": 3,
+        "index_instruction_va": "0xaf46e4",
+        "store_call_va": "0xaf46e8"
+      },
+      {
+        "index": 4,
+        "index_instruction_va": "0xaf4780",
+        "store_call_va": "0xaf4784"
+      },
+      {
+        "index": 5,
+        "index_instruction_va": "0xaf47b8",
+        "store_call_va": "0xaf47bc"
+      }
+    ],
+    "returned": [
+      {
+        "index": 0,
+        "index_instruction_va": "0xaf47d8",
+        "store_call_va": "0xaf47dc"
+      },
+      {
+        "index": 1,
+        "index_instruction_va": "0xaf4818",
+        "store_call_va": "0xaf481c"
+      },
+      {
+        "index": 2,
+        "index_instruction_va": "0xaf4850",
+        "store_call_va": "0xaf4854"
+      }
+    ]
+  },
+  "basis": "original UnityFramework raw ARM64 words, event-36 jump table, metadata StringLiteral handles, hash-pinned localized TextAsset, event writer payload, and the independently hash-pinned info token resolver",
+  "limitations": [
+    "This report pins the static event-36 output and input mapping; exact original on-screen line wrapping, clickable-name behavior, and controlled runtime parity remain unverified."
+  ]
+}

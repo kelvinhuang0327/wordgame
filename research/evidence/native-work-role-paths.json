@@ -1,0 +1,411 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "system_string_isil_sha256": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7"
+  },
+  "method": {
+    "managed_signature": "System.Void setjob(System.Int32 num, System.Int32 p0n)",
+    "entry_address": "0xb9e28c",
+    "range_dispatch": [
+      {
+        "range": "2-9",
+        "compare": "0xb9e3d4",
+        "limit": 9,
+        "branch": "0xb9e3d8",
+        "builder": "work{code}boss"
+      },
+      {
+        "range": "10-99",
+        "compare": "0xb9e3dc",
+        "limit": 99,
+        "branch": "0xb9e3e0",
+        "builder": "work{workType}tar{target}boss"
+      },
+      {
+        "range": "100-999",
+        "compare": "0xb9e3e4",
+        "limit": 999,
+        "branch": "0xb9e3e8",
+        "builder": "work{workType}tar{target}p{member}"
+      },
+      {
+        "range": "below 2 or above 999",
+        "result": "no work-role key builder is reached"
+      }
+    ],
+    "digit_interpretation": {
+      "10-99": "workType=floor(code/10), target=code%10",
+      "100-999": "workType=floor(code/100), target=floor(code/10)%10, member=code%10",
+      "arithmetic_evidence": "Pinned raw ARM64 multiply/shift and multiply-add sequences; each emitted decimal decomposition was exhaustively checked across its accepted integer range."
+    },
+    "key_construction": [
+      {
+        "pattern": "work{code}boss",
+        "components_in_order": [
+          "work",
+          "code.toString()",
+          "boss"
+        ],
+        "concat_instruction": "0xb9e5a4",
+        "concat_method": "System.String Concat(System.String str0, System.String str1, System.String str2)",
+        "dictionary_set_item_instruction": "0xb9e5bc"
+      },
+      {
+        "pattern": "work{workType}tar{target}boss",
+        "components_in_order": [
+          "work",
+          "workType.toString()",
+          "tar",
+          "target.toString()",
+          "boss"
+        ],
+        "array_length": 5,
+        "array_allocation_instruction": "0xb9e600",
+        "concat_instruction": "0xb9e6e0",
+        "concat_method": "System.String Concat(System.String[] values)",
+        "dictionary_set_item_instruction": "0xb9e6f8"
+      },
+      {
+        "pattern": "work{workType}tar{target}p{member}",
+        "components_in_order": [
+          "work",
+          "workType.toString()",
+          "tar",
+          "target.toString()",
+          "p",
+          "member.toString()"
+        ],
+        "array_length": 6,
+        "array_allocation_instruction": "0xb9e438",
+        "concat_instruction": "0xb9e544",
+        "concat_method": "System.String Concat(System.String[] values)",
+        "dictionary_set_item_instruction": "0xb9e55c"
+      }
+    ],
+    "decoded_examples": [
+      {
+        "code": 3,
+        "key": "work3boss"
+      },
+      {
+        "code": 35,
+        "key": "work3tar5boss"
+      },
+      {
+        "code": 357,
+        "key": "work3tar5p7"
+      }
+    ],
+    "resolved_static_literals": [
+      {
+        "value": "逐出师门1_",
+        "reference_instructions": [
+          "0xb9e2b4",
+          "0xb9e2b8"
+        ],
+        "storage_address": "0x1e73098",
+        "literal_index": 13761
+      },
+      {
+        "value": "_",
+        "reference_instructions": [
+          "0xb9e2bc",
+          "0xb9e2c0"
+        ],
+        "storage_address": "0x1e681c0",
+        "literal_index": 8166
+      },
+      {
+        "value": "p",
+        "reference_instructions": [
+          "0xb9e2e8",
+          "0xb9e2ec"
+        ],
+        "storage_address": "0x1e6ecd8",
+        "literal_index": 11593
+      },
+      {
+        "value": "work",
+        "reference_instructions": [
+          "0xb9e2f4",
+          "0xb9e2f8"
+        ],
+        "storage_address": "0x1e71980",
+        "literal_index": 13022
+      },
+      {
+        "value": "_",
+        "reference_instructions": [
+          "0xb9e300",
+          "0xb9e304"
+        ],
+        "storage_address": "0x1e681c0",
+        "literal_index": 8166
+      },
+      {
+        "value": "逐出师门1_",
+        "reference_instructions": [
+          "0xb9e30c",
+          "0xb9e310"
+        ],
+        "storage_address": "0x1e73098",
+        "literal_index": 13761
+      },
+      {
+        "value": "boss",
+        "reference_instructions": [
+          "0xb9e318",
+          "0xb9e31c"
+        ],
+        "storage_address": "0x1e693f0",
+        "literal_index": 8748
+      },
+      {
+        "value": "tar",
+        "reference_instructions": [
+          "0xb9e324",
+          "0xb9e328"
+        ],
+        "storage_address": "0x1e706c8",
+        "literal_index": 12423
+      },
+      {
+        "value": "work",
+        "reference_instructions": [
+          "0xb9e450",
+          "0xb9e454"
+        ],
+        "storage_address": "0x1e71980",
+        "literal_index": 13022
+      },
+      {
+        "value": "tar",
+        "reference_instructions": [
+          "0xb9e4a4",
+          "0xb9e4a8"
+        ],
+        "storage_address": "0x1e706c8",
+        "literal_index": 12423
+      },
+      {
+        "value": "p",
+        "reference_instructions": [
+          "0xb9e4f8",
+          "0xb9e4fc"
+        ],
+        "storage_address": "0x1e6ecd8",
+        "literal_index": 11593
+      },
+      {
+        "value": "work",
+        "reference_instructions": [
+          "0xb9e588",
+          "0xb9e58c"
+        ],
+        "storage_address": "0x1e71980",
+        "literal_index": 13022
+      },
+      {
+        "value": "boss",
+        "reference_instructions": [
+          "0xb9e594",
+          "0xb9e598"
+        ],
+        "storage_address": "0x1e693f0",
+        "literal_index": 8748
+      },
+      {
+        "value": "work",
+        "reference_instructions": [
+          "0xb9e618",
+          "0xb9e61c"
+        ],
+        "storage_address": "0x1e71980",
+        "literal_index": 13022
+      },
+      {
+        "value": "tar",
+        "reference_instructions": [
+          "0xb9e66c",
+          "0xb9e670"
+        ],
+        "storage_address": "0x1e706c8",
+        "literal_index": 12423
+      },
+      {
+        "value": "boss",
+        "reference_instructions": [
+          "0xb9e6c0",
+          "0xb9e6c4"
+        ],
+        "storage_address": "0x1e693f0",
+        "literal_index": 8748
+      }
+    ]
+  },
+  "base_boss_picker": {
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "callback_isil_sha256": "c775147bab7858cd6eadab0e213b1148a8f4a6398193a3f914c667b32fc3a5de",
+    "render_method": {
+      "managed_signature": "System.Void showwork(System.Int32 num)",
+      "entry_address": "0xba77dc",
+      "base_boss_render_call_instruction": "0xba7cac",
+      "callee": "root.showworkboss(num)"
+    },
+    "chooser_callback": {
+      "managed_signature": "System.Void <showwork>b__0()",
+      "entry_address": "0xbee688",
+      "role_code_capture_instruction": "0xbee6b0",
+      "sort_argument_instruction": "0xbee6b4",
+      "sort_argument": 0,
+      "chooser_call_instruction": "0xbee6c4",
+      "callee": "root.showchoosejob(num, 0)"
+    },
+    "shared_chooser": {
+      "managed_signature": "System.Void showchoosejob(System.Int32 num, System.Int32 sort = 0)",
+      "entry_address": "0xbb3770",
+      "candidate_gate": "successful non-null person lookup and person._job >= 1",
+      "candidate_gate_evidence": "research/evidence/native-w2-picker-eligibility-analysis.json"
+    },
+    "scope_limit": "Static callback routing does not establish runtime candidate-row visibility or refresh timing."
+  },
+  "code_1_generic_work_assignment": {
+    "evidence_inputs": {
+      "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      "chooser_callback_isil_sha256": "323de99e1a088ed114b6685227aebf7835edecd8c8949599f0e01415260a61fc",
+      "person_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "observed_path": [
+      "root.showwork base-boss callback opens root.showchoosejob with the encoded work role",
+      "root.<showchoosejob>b__10 passes the selected person ID into root.dischoosejob",
+      "root.dischoosejob calls root.setjob(previousPerson._job, -1), then person.set_job(newRole), then root.setjob(newRole, personId)"
+    ],
+    "instruction_addresses": {
+      "chooser_callback": "0xbf0de0",
+      "release_previous_role": "0xbb6354",
+      "set_selected_person_role": "0xbb638c",
+      "write_destination_role": "0xbb639c",
+      "setjob_code_floor_check": "0xb9e38c",
+      "setjob_code_floor_return": "0xb9e3d0",
+      "disjob_code_floor_check": "0xbb6458",
+      "disjob_code_floor_return": "0xbb645c",
+      "person_set_job_field_write": "0xb3f40c"
+    },
+    "code_1_effect": "During generic work assignment, dischoosejob passes the candidate's prior code 1 to setjob(code, -1); setjob returns before any generic role-key builder. person.set_job writes only person._job and the dirty flag, so the observed transaction does not clear the independent job1 mapping. Separately, disjob returns early when it is itself called with a code below 2.",
+    "confidence": "hash-pinned static control flow",
+    "scope_limit": "This covers assignment through the shared generic work chooser; the dedicated root.dischoosejob1 leadership-replacement path and unrelated indirect helpers remain outside this conclusion."
+  },
+  "retarspeed_slot_iteration": {
+    "managed_signature": "System.Int32 retarspeed(System.Int32 num, System.Int32 tar)",
+    "entry_address": "0xbafacc",
+    "native_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "count_key": "work{workType}tar{target}lv",
+    "member_key": "work{workType}tar{target}p{index}",
+    "observed_iteration": {
+      "index_initialization_instruction": "0xbb001c",
+      "count_lookup_instruction": "0xbb0124",
+      "bound_compare_instruction": "0xbb0128",
+      "loop_exit_branch_instruction": "0xbb012c",
+      "index_range": "zero-based index i while i < lv",
+      "member_key_build_instruction": "0xbb0250",
+      "member_lookup_instruction": "0xbb0264",
+      "unresolved_member_branch_instruction": "0xbb0288",
+      "unresolved_member_path": {
+        "sentinel_value": -1,
+        "sentinel_write_instruction": "0xbb0548",
+        "continue_branch_instruction": "0xbb054c"
+      },
+      "loop_increment_instruction": "0xbb0030",
+      "continue_target": "0xbb002c"
+    },
+    "conclusion": "retarspeed visits p0 through p(lv-1); an unresolved member slot is set to -1 and iteration advances without compacting later slot numbers in this path",
+    "scope_limits": [
+      "Hash-pinned showworktar add callbacks append at the captured lv index and increment lv; root.dischoosejob clears the old role mapping without a direct lv decrement or reindex.",
+      "Other indirect assignment helpers may still mutate roster state outside the covered callbacks.",
+      "This presentation path does not establish that displayed contributors alter seasonal settlement."
+    ]
+  },
+  "member_slot_lifecycle": {
+    "target": "Hash-pinned root.showworktar callbacks and root.dischoosejob",
+    "callback_isil_sha256": "e7e57bd90e62438c9fc160479c12a6df463a7edda50b3e82da261b55e0b38043",
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "slot_add_callbacks": [
+      {
+        "managed_signature": "System.Void <showworktar>b__4()",
+        "entry_address": "0xbefa80",
+        "observed_order": [
+          "write the current indexed p slot as -1",
+          "open the per-member chooser for that index",
+          "increment the captured lv count by one",
+          "write the incremented value under the target lv key"
+        ],
+        "p_placeholder_write_instruction": "0xbefddc",
+        "member_chooser_instruction": "0xbefdf4",
+        "lv_increment_instruction": "0xbefdfc",
+        "lv_set_item_instruction": "0xbefefc",
+        "slot_limit_check": {
+          "compare_instruction": "0xbf0254",
+          "maximum": 10,
+          "branch_instruction": "0xbf0258"
+        },
+        "verified_literals": [
+          "work",
+          "tar",
+          "p",
+          "lv"
+        ]
+      },
+      {
+        "managed_signature": "System.Void <showworktar>b__5()",
+        "entry_address": "0xbf02b4",
+        "observed_order": [
+          "write the current indexed p slot as -1",
+          "open the per-member chooser for that index",
+          "increment the captured lv count by one",
+          "write the incremented value under the target lv key"
+        ],
+        "p_placeholder_write_instruction": "0xbf05f8",
+        "member_chooser_instruction": "0xbf0610",
+        "lv_increment_instruction": "0xbf0618",
+        "lv_set_item_instruction": "0xbf0718",
+        "slot_limit_check": {
+          "compare_instruction": "0xbf0888",
+          "maximum": 10,
+          "branch_instruction": "0xbf088c"
+        },
+        "verified_literals": [
+          "work",
+          "tar",
+          "p",
+          "lv"
+        ]
+      }
+    ],
+    "slot_departure": {
+      "managed_signature": "System.Void dischoosejob(System.Int32 num, System.Int32 p0n)",
+      "entry_address": "0xbb6298",
+      "old_role_value_set_to": -1,
+      "old_role_set_item_instruction": "0xbb6354",
+      "new_role_set_item_instruction": "0xbb639c",
+      "direct_lv_literal_references": 0,
+      "conclusion": "the covered direct role-change path clears the old p{index} mapping to -1 without a direct lv decrement or slot reindex; unrelated indirect helper effects are not excluded"
+    },
+    "native_post_transition": "new target worker rows append at the current lv index and raise lv; retarspeed later visits every index below lv, preserving holes rather than compacting within those covered paths",
+    "scope_limits": [
+      "The visible target label to native target digit mapping remains unresolved.",
+      "Whether additional indirect helpers mutate roster state outside the covered callbacks remains unresolved.",
+      "Presentation-rate contributors are not yet proven to affect seasonal settlement."
+    ]
+  },
+  "scope_limits": [
+    "The decimal target digit is recovered, but its mapping to visible products, pills, or equipment is not established by setjob alone.",
+    "The covered member-add callbacks append at lv and increment the counter; the covered role-change method clears old slots without direct decrement or reindex, but indirect helpers are not excluded.",
+    "This static method evidence does not establish whether retarspeed contributes to seasonal settlement or reproduce runtime parity."
+  ]
+}

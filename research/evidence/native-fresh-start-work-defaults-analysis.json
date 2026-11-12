@@ -1,0 +1,465 @@
+{
+  "status": "VERIFIED_STARTGAME_WORK_BOSS_COUNTS_AND_W2_TARGET_DEPUTY_PROGRESS_DEFAULTS",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "source_sha256": {
+    "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "int32_isil": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+    "string_isil": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "mydicint_isil": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989",
+    "mydicfloat_isil": "f3a98d77741970620da5bcd547fdafd1a08b1925b5b04494dc9ae9f8203c03cd"
+  },
+  "startup": {
+    "method": "root.startgame",
+    "entry_address": "0x00B566D0",
+    "varinit_call_instruction": "0x00B5700C",
+    "varinit_call_target": "0x00B4EE50",
+    "dictionary_field_offset": "0xA8"
+  },
+  "work_boss_defaults": {
+    "key_pattern": "work{index}boss",
+    "components": [
+      "work",
+      "Int32.ToString(index)",
+      "boss"
+    ],
+    "initial_index": 2,
+    "exclusive_end": 7,
+    "loop_increment_instruction": "0x00B57084",
+    "compare_instruction": "0x00B5708C",
+    "branch_instruction": "0x00B57090",
+    "defaults": [
+      {
+        "key": "work2boss",
+        "value": -1
+      },
+      {
+        "key": "work3boss",
+        "value": -1
+      },
+      {
+        "key": "work4boss",
+        "value": -1
+      },
+      {
+        "key": "work5boss",
+        "value": -1
+      },
+      {
+        "key": "work6boss",
+        "value": -1
+      }
+    ],
+    "value_instruction": "0x00B57074",
+    "value": -1,
+    "set_item_instruction": "0x00B5707C",
+    "fresh_w2_interpretation": "work2boss=-1 means no base boss is assigned; the pinned root.retarspeed formula uses base 100 when work2boss is unassigned.",
+    "retarspeed_evidence": "research/evidence/native-secret-realm-team-aggregate-analysis.json"
+  },
+  "fresh_w2_count_default": {
+    "key": "w2",
+    "fresh_routes": [
+      "root.newgame",
+      "root.startgame9"
+    ],
+    "shared_startup": "root.startgame -> root.varinit creates a new mydicint at root+0xA8",
+    "explicit_startgame_key_write": false,
+    "direct_w_or_w2_key_literal_present": false,
+    "missing_getter": {
+      "method": "mydicint.get_Item(System.String)",
+      "entry_address": "0x00B2B388",
+      "lookup_call_instruction": "0x00B2B3E8",
+      "missing_key_branch_instruction": "0x00B2B3EC",
+      "zero_default_instruction": "0x00B2B428",
+      "return_instruction": "0x00B2B43C",
+      "missing_key_value": 0,
+      "mydicint_isil_sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    "effective_native_value": 0,
+    "interpretation": "Both fresh entry routes reach root.startgame. The fresh integer dictionary has no explicit w2 key before the first read, and mydicint.get_Item returns zero when the key is absent."
+  },
+  "fresh_w2_w6_count_defaults": {
+    "fresh_routes": [
+      "root.newgame",
+      "root.startgame9"
+    ],
+    "shared_startup": "root.startgame calls root.varinit, which creates a fresh mydicint before its direct integer-key writes.",
+    "startgame_direct_integer_setter_instructions": [
+      "0xb57038",
+      "0xb5707c",
+      "0xb570d0",
+      "0xb572e8",
+      "0xb57fbc",
+      "0xb57fec",
+      "0xb5800c",
+      "0xb5802c"
+    ],
+    "startgame_direct_integer_setter_keys": [
+      "writer",
+      "work{2..6}boss",
+      "championtime",
+      "fighttar",
+      "gongde",
+      "autoselect",
+      "gamespeed",
+      "savetime"
+    ],
+    "other_literal_keys": {
+      "championtime": {
+        "storage_address": "0x1e697b8",
+        "encoded_usage": "0xa000454b",
+        "usage_kind": "StringLiteral",
+        "literal_index": 8869,
+        "literal_length_bytes": 12,
+        "value": "championtime"
+      },
+      "fighttar": {
+        "storage_address": "0x1e6be38",
+        "encoded_usage": "0xa0004eeb",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10101,
+        "literal_length_bytes": 8,
+        "value": "fighttar"
+      },
+      "gongde": {
+        "storage_address": "0x1e6c4c0",
+        "encoded_usage": "0xa000508d",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10310,
+        "literal_length_bytes": 6,
+        "value": "gongde"
+      },
+      "autoselect": {
+        "storage_address": "0x1e68ee0",
+        "encoded_usage": "0xa0004315",
+        "usage_kind": "StringLiteral",
+        "literal_index": 8586,
+        "literal_length_bytes": 10,
+        "value": "autoselect"
+      },
+      "gamespeed": {
+        "storage_address": "0x1e6c240",
+        "encoded_usage": "0xa0004fed",
+        "usage_kind": "StringLiteral",
+        "literal_index": 10230,
+        "literal_length_bytes": 9,
+        "value": "gamespeed"
+      },
+      "savetime": {
+        "storage_address": "0x1e6f848",
+        "encoded_usage": "0xa0005d6f",
+        "usage_kind": "StringLiteral",
+        "literal_index": 11959,
+        "literal_length_bytes": 8,
+        "value": "savetime"
+      }
+    },
+    "direct_w2_w6_key_writes": [],
+    "direct_w2_w6_literals_in_fresh_routes": false,
+    "missing_getter": {
+      "method": "mydicint.get_Item(System.String)",
+      "zero_default_instruction": "0x00B2B428",
+      "missing_key_value": 0,
+      "mydicint_isil_sha256": "3a97c23fcd1ca5dafdd810d7c9b1f05f82332924c66bce5f4b2261ad1c028989"
+    },
+    "effective_native_values_after_direct_startgame_writes": {
+      "w2": 0,
+      "w3": 0,
+      "w4": 0,
+      "w5": 0,
+      "w6": 0
+    },
+    "scope": "The hash-pinned startup method creates a fresh integer dictionary and the complete direct setter inventory excludes w2-w6; mydicint.get_Item therefore gives each key its verified initial missing-key value of zero. Later game callbacks and count-to-disciple mapping are outside this default audit."
+  },
+  "fresh_w2_target_deputy_progress_defaults": {
+    "fresh_routes": [
+      "root.newgame",
+      "root.startgame9"
+    ],
+    "shared_startup": "Both fresh routes reach root.startgame; root.startgame calls root.varinit before its direct integer initialization.",
+    "fresh_dictionary_fields": {
+      "ints": {
+        "field_offset": "0xA8",
+        "constructor_call_instruction": "0x00B4F508",
+        "constructor_target": "mydicint..ctor at 0x00B3CEE0",
+        "field_store_instruction": "0x00B4F510",
+        "empty_on_construction": true
+      },
+      "floats": {
+        "field_offset": "0xC8",
+        "constructor_call_instruction": "0x00B4F5BC",
+        "constructor_target": "mydicfloat..ctor at 0x00B3C7F4",
+        "field_store_instruction": "0x00B4F5C4",
+        "empty_on_construction": true
+      }
+    },
+    "direct_startgame_setup": {
+      "complete_integer_setter_instructions": [
+        "0xb57038",
+        "0xb5707c",
+        "0xb570d0",
+        "0xb572e8",
+        "0xb57fbc",
+        "0xb57fec",
+        "0xb5800c",
+        "0xb5802c"
+      ],
+      "integer_keys": [
+        "writer",
+        "work{2..6}boss",
+        "championtime",
+        "fighttar",
+        "gongde",
+        "autoselect",
+        "gamespeed",
+        "savetime"
+      ],
+      "direct_target_setup_key_literals": [],
+      "direct_w2_float_setter_instructions": [],
+      "meaning": "No direct root.startgame write initializes W2 target slots, target selections, deputy-slot counts, per-slot speed or progress keys."
+    },
+    "missing_key_read_defaults": {
+      "integer_getter": "mydicint.get_Item(System.String)",
+      "integer_value": 0,
+      "float_getter": "mydicfloat.get_Item(System.String)",
+      "float_zero_instruction": "0x00B3C1F0",
+      "float_missing_branch_instruction": "0x00B3C1F4",
+      "float_value": 0,
+      "effective_defaults": {
+        "work21lv": 0,
+        "work2tar{slot}": 0,
+        "work2tar{slot}lv": 0,
+        "work2tar{slot}speed": 0,
+        "work2tar{slot}time{target}": 0
+      }
+    },
+    "runtime_interpretation": "At the direct dictionary-initialization boundary, work21lv=0 means no W2 target-roster rows are active; therefore no deputy slots or target-progress rows are iterated. If a target selection, deputy count, speed, or progress key is queried while absent, its typed dictionary getter returns zero.",
+    "prototype_mapping": "Imported native maps use the verified missing-key zero semantics for work21lv, selected target, deputy count, speed, and progress. The ordinary new-game prototype retains its separate estimated fixture state rather than claiming complete native fresh-game parity.",
+    "limitations": [
+      "This pins root.varinit construction and root.startgame direct dictionary writes; indirect callbacks or UI constructors that mutate these maps are outside this direct-write inventory.",
+      "No controlled original-app fresh-game interaction was performed."
+    ]
+  },
+  "championtime_default": {
+    "source_field": "dns.championtime",
+    "source_field_offset": "0x1b0",
+    "value": 360,
+    "value_source_evidence": "research/evidence/native-static-data-candidates.json",
+    "load_instruction": "0xb570b8",
+    "dictionary_key": "championtime",
+    "literal_adrp_instruction": "0xb570bc",
+    "literal_add_instruction": "0xb570c0",
+    "set_item_instruction": "0xb570d0",
+    "semantics": "root.startgame copies the initialized dns.championtime scalar into the fresh root.ints dictionary under the championtime key."
+  },
+  "fresh_gongde_base_default": {
+    "map": "root.sf",
+    "map_field_offset": "0xB0",
+    "key": "gongde",
+    "value": 3,
+    "value_instruction": "0x00B57FB4",
+    "map_load_instruction": "0x00B57FA0",
+    "set_item_instruction": "0x00B57FBC",
+    "set_item_target": "0x00B3C924",
+    "fresh_routes": [
+      "root.newgame",
+      "root.startgame9"
+    ],
+    "limitations": [
+      "root.cgongde also adds dns.lg_gd[person._linggen]; the founder's fresh _linggen index remains unresolved."
+    ]
+  },
+  "fresh_root_sf_selector_defaults": {
+    "map": "root.sf",
+    "map_field_offset": "0xB0",
+    "method": "root.startgame",
+    "values": {
+      "autoselect": {
+        "value": 1,
+        "map_load_instruction": "0x00B57FD0",
+        "set_item_instruction": "0x00B57FEC"
+      },
+      "gamespeed": {
+        "value": 1,
+        "map_load_instruction": "0x00B57FF0",
+        "set_item_instruction": "0x00B5800C"
+      },
+      "savetime": {
+        "value": 1,
+        "map_load_instruction": "0x00B58010",
+        "set_item_instruction": "0x00B5802C"
+      }
+    },
+    "instruction_evidence": "research/evidence/native-fresh-start-selector-defaults-disassembly.txt",
+    "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "method": "Bounded static LLDB disassembly of the exact installed ARM64 UnityFramework; root.sf loads use X19+0xB0 and each setter stores the literal index 1.",
+    "limitations": [
+      "This confirms these three direct selector defaults only; indirect UI-constructor mutations and post-start callback side effects remain separate questions."
+    ]
+  },
+  "other_direct_default": {
+    "key": "writer",
+    "value": -1,
+    "set_item_instruction": "0x00B57038"
+  },
+  "resolved_literals": [
+    {
+      "storage_address": "0x1e71980",
+      "encoded_usage": "0xa00065bd",
+      "usage_kind": "StringLiteral",
+      "literal_index": 13022,
+      "literal_length_bytes": 4,
+      "value": "work"
+    },
+    {
+      "storage_address": "0x1e693f0",
+      "encoded_usage": "0xa0004459",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8748,
+      "literal_length_bytes": 4,
+      "value": "boss"
+    },
+    {
+      "storage_address": "0x1e71a18",
+      "encoded_usage": "0xa00065e3",
+      "usage_kind": "StringLiteral",
+      "literal_index": 13041,
+      "literal_length_bytes": 6,
+      "value": "writer"
+    }
+  ],
+  "raw_arm64_instruction_words": [
+    {
+      "address": "0xb3c1f0",
+      "word": "0x9e6703e0"
+    },
+    {
+      "address": "0xb3c1f4",
+      "word": "0x34000140"
+    },
+    {
+      "address": "0xb3c21c",
+      "word": "0xa9437bfd"
+    },
+    {
+      "address": "0xb3c22c",
+      "word": "0xd65f03c0"
+    },
+    {
+      "address": "0xb4f508",
+      "word": "0x97ffb676"
+    },
+    {
+      "address": "0xb4f510",
+      "word": "0xf80a8c14"
+    },
+    {
+      "address": "0xb4f5bc",
+      "word": "0x97ffb48e"
+    },
+    {
+      "address": "0xb4f5c4",
+      "word": "0xf80c8eb4"
+    },
+    {
+      "address": "0xb5700c",
+      "word": "0x97ffdf91"
+    },
+    {
+      "address": "0xb57030",
+      "word": "0x92800002"
+    },
+    {
+      "address": "0xb57038",
+      "word": "0x97ff963b"
+    },
+    {
+      "address": "0xb5703c",
+      "word": "0x52800048"
+    },
+    {
+      "address": "0xb57050",
+      "word": "0x94100943"
+    },
+    {
+      "address": "0xb57064",
+      "word": "0x940aa6b7"
+    },
+    {
+      "address": "0xb57074",
+      "word": "0x92800002"
+    },
+    {
+      "address": "0xb5707c",
+      "word": "0x97ff962a"
+    },
+    {
+      "address": "0xb57084",
+      "word": "0x11000508"
+    },
+    {
+      "address": "0xb5708c",
+      "word": "0x71001d1f"
+    },
+    {
+      "address": "0xb57090",
+      "word": "0x54fffdab"
+    },
+    {
+      "address": "0xb570b8",
+      "word": "0xb981b102"
+    },
+    {
+      "address": "0xb570bc",
+      "word": "0xd0009888"
+    },
+    {
+      "address": "0xb570c0",
+      "word": "0x911ee108"
+    },
+    {
+      "address": "0xb570d0",
+      "word": "0x97ff9615"
+    },
+    {
+      "address": "0xb572e8",
+      "word": "0x97ff958f"
+    },
+    {
+      "address": "0xb57fa0",
+      "word": "0xf9405a60"
+    },
+    {
+      "address": "0xb57fb4",
+      "word": "0x52800062"
+    },
+    {
+      "address": "0xb57fbc",
+      "word": "0x97ff925a"
+    },
+    {
+      "address": "0xb57fec",
+      "word": "0x97ff924e"
+    },
+    {
+      "address": "0xb5800c",
+      "word": "0x97ff9246"
+    },
+    {
+      "address": "0xb5802c",
+      "word": "0x97ff923e"
+    }
+  ],
+  "limitations": [
+    "The visible W2 person picker to native boss/p role mapping remains unresolved.",
+    "This does not establish indirect startup callback/UI mutations, the fresh W2 person-rate fallback, or full economy defaults.",
+    "The zero w2-w6 counters do not establish their per-person roster mapping or estimated production parity.",
+    "No controlled original-app input/output comparison was performed."
+  ]
+}

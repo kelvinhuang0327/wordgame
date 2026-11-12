@@ -1,0 +1,29 @@
+{
+  "methods": {
+    "person.canlvup": {
+      "signature": "System.Boolean canlvup()",
+      "virtual_address": "0x00B44FE8",
+      "file_offset": "0x00B44FE8",
+      "instruction_count": 48
+    },
+    "person.lvupl": {
+      "signature": "System.Int32 lvupl()",
+      "virtual_address": "0x00B450A8",
+      "file_offset": "0x00B450A8",
+      "instruction_count": 35
+    },
+    "person.lvup": {
+      "signature": "System.Int32 lvup()",
+      "virtual_address": "0x00B42180",
+      "file_offset": "0x00B42180",
+      "instruction_count": 2487
+    },
+    "person.getlvupsrate": {
+      "signature": "System.Void getlvupsrate()",
+      "virtual_address": "0x00B44CA8",
+      "file_offset": "0x00B44CA8",
+      "instruction_count": 208
+    }
+  },
+  "evidence": "/Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence"
+}

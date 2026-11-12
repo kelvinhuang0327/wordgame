@@ -1,0 +1,30 @@
+
+> sect-recreation-research@0.1.0 analyze:person-tags
+> python3 scripts/analyze_native_person_tag_generation.py
+
+{
+  "status": "PASS_STATIC_PERSON_TAG_FIELDRVA_DRAW_FLOW_AND_REMOVE_FALLBACKS",
+  "candidate_count": 15,
+  "draw_count_range": [
+    1,
+    15
+  ],
+  "candidate_tag_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    19
+  ],
+  "evidence": "research/evidence/native-person-tag-generation-analysis.json"
+}

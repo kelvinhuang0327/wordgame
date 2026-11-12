@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_DOJOB1_SCENE_LABEL_AND_LAYOUT",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_version": "2022.3.62f3"
+  },
+  "source_hashes": {
+    "resources.assets": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+    "sharedassets0.assets": "26597fa3d95024b5c34678b6b82285058e95e60c7b5fd739533ddeeea281d916",
+    "globalgamemanagers": "940fbcc85b0a6b4b5896c76c18eec23dd589986c109c1b6dba714c0ce80d29a2",
+    "globalgamemanagers.assets": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269",
+    "level0": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+    "TMP_Text.cs": "226224069bdb5abd33bf38a8ebebf3cccfa562d6cc4a86e6870c0bbd6cdcfbd5",
+    "TextMeshProUGUI.cs": "a3582e628bd73518607baae0f00d7314eb98e0bd1456637f02b81d16c5efc84d"
+  },
+  "unitypy_version": "1.25.0",
+  "managed_text_basis": "The component resolves to TextMeshProUGUI, which derives from TMP_Text where m_text is declared; its serialized payload contains one length-prefixed UTF-8 literal 掌门. This associates the literal with the label, while UnityPy does not decode the remaining custom MonoBehaviour fields.",
+  "scene_instances": [
+    {
+      "asset_file": "resources.assets",
+      "game_object_path_id": 400,
+      "name": "job1",
+      "serialized_active_default": false,
+      "parent_game_object": {
+        "name": "facebt1",
+        "path_id": 401
+      },
+      "rect_transform": {
+        "anchored_position": [
+          35.5,
+          -19.6
+        ],
+        "size_delta": [
+          44.78,
+          19.68
+        ],
+        "anchor_min": [
+          0.5,
+          0.5
+        ],
+        "anchor_max": [
+          0.5,
+          0.5
+        ]
+      },
+      "label_text": {
+        "literal": "掌门",
+        "utf8_byte_length": 6,
+        "payload_offset": 92
+      },
+      "components": [
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "Outline",
+            "class": "Outline",
+            "assembly": "UnityEngine.UI",
+            "namespace": "UnityEngine.UI"
+          },
+          "external_file_id": 1,
+          "component_path_id": 836,
+          "serialized_size": 60
+        },
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "TextMeshProUGUI",
+            "class": "TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro",
+            "namespace": "TMPro"
+          },
+          "external_file_id": 1,
+          "component_path_id": 787,
+          "serialized_size": 508
+        }
+      ]
+    },
+    {
+      "asset_file": "resources.assets",
+      "game_object_path_id": 425,
+      "name": "job1",
+      "serialized_active_default": true,
+      "parent_game_object": {
+        "name": "facebt0",
+        "path_id": 429
+      },
+      "rect_transform": {
+        "anchored_position": [
+          35.5,
+          -25.0
+        ],
+        "size_delta": [
+          44.78,
+          19.68
+        ],
+        "anchor_min": [
+          0.5,
+          0.5
+        ],
+        "anchor_max": [
+          0.5,
+          0.5
+        ]
+      },
+      "label_text": {
+        "literal": "掌门",
+        "utf8_byte_length": 6,
+        "payload_offset": 92
+      },
+      "components": [
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "Outline",
+            "class": "Outline",
+            "assembly": "UnityEngine.UI",
+            "namespace": "UnityEngine.UI"
+          },
+          "external_file_id": 1,
+          "component_path_id": 872,
+          "serialized_size": 60
+        },
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "TextMeshProUGUI",
+            "class": "TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro",
+            "namespace": "TMPro"
+          },
+          "external_file_id": 1,
+          "component_path_id": 892,
+          "serialized_size": 508
+        }
+      ]
+    },
+    {
+      "asset_file": "level0",
+      "game_object_path_id": 730,
+      "name": "job1",
+      "serialized_active_default": true,
+      "parent_game_object": {
+        "name": "facebt0",
+        "path_id": 205
+      },
+      "rect_transform": {
+        "anchored_position": [
+          35.5,
+          -25.0
+        ],
+        "size_delta": [
+          44.78,
+          19.68
+        ],
+        "anchor_min": [
+          0.5,
+          0.5
+        ],
+        "anchor_max": [
+          0.5,
+          0.5
+        ]
+      },
+      "label_text": {
+        "literal": "掌门",
+        "utf8_byte_length": 6,
+        "payload_offset": 92
+      },
+      "components": [
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "Outline",
+            "class": "Outline",
+            "assembly": "UnityEngine.UI",
+            "namespace": "UnityEngine.UI"
+          },
+          "external_file_id": 1,
+          "component_path_id": 6800,
+          "serialized_size": 60
+        },
+        {
+          "script": {
+            "file": "globalgamemanagers.assets",
+            "name": "TextMeshProUGUI",
+            "class": "TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro",
+            "namespace": "TMPro"
+          },
+          "external_file_id": 1,
+          "component_path_id": 6155,
+          "serialized_size": 508
+        }
+      ]
+    }
+  ],
+  "visual_interpretation": {
+    "fact": "Each observed job1 GameObject has a TextMeshProUGUI literal 掌门 and a RectTransform. The live level0 instance is a child of facebt0 at anchored position [35.5,-25.0] with size [44.78,19.68].",
+    "inference": "The facebt0/facebt1 parent names indicate a founder face-choice button; the exact rendered pixels, colors, and font appearance are not established by this serialized-object inspection.",
+    "native_toggle": "The hash-pinned root.showface trace in native-starting-roster-analysis.json activates this job1 child when person.dojob1 is true and deactivates it when false."
+  },
+  "limitations": [
+    "Serialized defaults do not establish the final runtime state after root.showface runs.",
+    "This static scene inspection does not establish screenshot pixel parity or any later portrait behavior outside this scene path."
+  ]
+}

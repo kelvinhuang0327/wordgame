@@ -1,0 +1,69 @@
+{
+  "status": "PASS_READ_ONLY_NATIVE_DEAD_SNAPSHOT_DELTA",
+  "evidence_scope": "Aggregate comparison of local plaintext save snapshots; no person IDs, names, or field values are emitted.",
+  "snapshots": [
+    {
+      "label": "earlier_backup",
+      "live_file": "livepersons_n_value_backup.sa",
+      "live_sha256": "0e20e679a6c0bff1131c96aaf59d0225afe21dcb8927da3213cae3fe7c47543a",
+      "live_record_count": 1967,
+      "live_unique_id_count": 1967,
+      "dead_file": "deadpersons_n_value_backup.sa",
+      "dead_sha256": "39cc95d318a92f8dce4d93e3da90eaac3d2331e512a14198c6dc679175d690f0",
+      "dead_record_count": 9237,
+      "dead_unique_id_count": 3242
+    },
+    {
+      "label": "later_snapshot",
+      "live_file": "livepersons_n_value.sa",
+      "live_sha256": "3a1981c30ca706a19871a3df1b19e46c94bdc788940bdb281c6f9ac5655b5bd6",
+      "live_record_count": 1972,
+      "live_unique_id_count": 1972,
+      "dead_file": "deadpersons_n_value.sa",
+      "dead_sha256": "86e671a4e9be7e71f5fc8f60210ff607d6058859dd89399c59faa114e7a09523",
+      "dead_record_count": 9272,
+      "dead_unique_id_count": 3246
+    },
+    {
+      "label": "later_backup_copy",
+      "live_file": "livepersons_n_value_backup1.sa",
+      "live_sha256": "3a1981c30ca706a19871a3df1b19e46c94bdc788940bdb281c6f9ac5655b5bd6",
+      "live_record_count": 1972,
+      "live_unique_id_count": 1972,
+      "dead_file": "deadpersons_n_value_backup1.sa",
+      "dead_sha256": "86e671a4e9be7e71f5fc8f60210ff607d6058859dd89399c59faa114e7a09523",
+      "dead_record_count": 9272,
+      "dead_unique_id_count": 3246
+    }
+  ],
+  "earlier_to_later": {
+    "newly_archived_unique_ids": 4,
+    "newly_archived_ids_present_in_earlier_live_roster": 4,
+    "those_ids_absent_from_later_live_roster": 4,
+    "added_dead_rows_by_per_id_row_multiset": 35,
+    "added_dead_rows_for_ids_already_archived": 31
+  },
+  "live_person_row_order": {
+    "earlier_to_later": {
+      "shared_unique_id_count": 1963,
+      "shared_relative_order_preserved": true,
+      "new_unique_id_count": 9,
+      "new_ids_follow_all_shared_rows": true,
+      "current_rows_nondecreasing_by_id": false
+    },
+    "later_to_backup_copy": {
+      "shared_unique_id_count": 1972,
+      "shared_relative_order_preserved": true,
+      "new_unique_id_count": 0,
+      "new_ids_follow_all_shared_rows": true,
+      "current_rows_nondecreasing_by_id": false
+    }
+  },
+  "later_snapshot_matches_later_backup_copy": true,
+  "interpretation": "The compared snapshot pair is consistent with appending dead-person snapshots and removing newly archived IDs from the live roster. In the live-person table, all 1,963 shared unique IDs retain their relative order and all 9 newly present unique IDs follow the shared rows; the identical later backup copy preserves the same sequence. This supports input-order preservation for this captured save sequence, but does not prove that live-person serialization is identical to dns.persons0 Dictionary enumeration or capture all in-session slot mutation history.",
+  "limitations": [
+    "The capture does not prove exact original qsavegame table-merge implementation; hash-pinned ARM64 and metadata separately prove the transient deadperson queue is deduplicated, resolved through dns.persons, serialized, and written to deadpersons_n_value.sa.",
+    "The observed live-person row order is limited to these local snapshots. The exact writer source, correspondence to dns.persons0 enumeration, and behavior after in-session dictionary mutations remain unresolved.",
+    "This comparison does not establish Unity JsonUtility field parity or local gameplay behavior."
+  ]
+}

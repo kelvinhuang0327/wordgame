@@ -1,0 +1,168 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_layout": {
+    "person.equip": {
+      "type": "System.Int32[]",
+      "offset": "0xC8"
+    },
+    "equip.type": {
+      "type": "System.Int32",
+      "offset": "0x2C"
+    },
+    "slot_count": 5,
+    "slot_indexing": "person.setequip(type,id0) bounds-checks type against the equip array length and stores id0 at equip[type].",
+    "evidence_confidence": "STATIC_METHOD_AND_FIELD_MAPPING"
+  },
+  "methods": {
+    "person.setequip": {
+      "address_range": "0x00B3F4B0-0x00B3F4F4",
+      "verified_effect": "writes the supplied equipment ID to the native equip array at the supplied type index"
+    },
+    "person.addequipeff": {
+      "address_range": "0x00B3F500-0x00B3F868",
+      "verified_effects": [
+        "iterates native equipment slots 0 through 4",
+        "skips empty slot IDs",
+        "skips damaged equipment on the observed effect path",
+        "computes a per-item factor as active person.lgs entries with equipped myobj.cond.c1[i] == 2 divided by the active linggen count when at least one match exists; otherwise retains the initial factor 1",
+        "accumulates myobj.effect indices 8 through dns.effectlength - 1 into person._effect1 using float32(effect * per-item factor)"
+      ],
+      "unresolved": "root.creatperson's weighted scalar selection and post-selection lgs composition are modeled; the eight weights are directly confirmed by tracing the root..ctor FieldInfo through IL2CPP FieldRef, FieldDef, and FieldRVA to [39,20,20,7,7,3,3,1]. Verified scalar values for seeded prototype records remain unknown. person.cday write paths for equipment effect IDs 9–10 are mapped; complete gameplay outcomes and original UI serialization remain unverified. Crafted records carry statically reconstructed cond.c1 values; exact Unity RNG parity is not reproduced."
+    },
+    "person.leavec0": {
+      "address_range": "0x00B48910-0x00B491A0",
+      "verified_effect": "visits the same five equipment array entries and calls equip.set_owner(-2) for each valid item"
+    }
+  },
+  "category_mapping": {
+    "prototype_mapping": [
+      {
+        "slot": 0,
+        "category_id": 0,
+        "localized_key": "equip0",
+        "name": "髮冠"
+      },
+      {
+        "slot": 1,
+        "category_id": 1,
+        "localized_key": "equip1",
+        "name": "衣甲"
+      },
+      {
+        "slot": 2,
+        "category_id": 2,
+        "localized_key": "equip2",
+        "name": "鞋履"
+      },
+      {
+        "slot": 3,
+        "category_id": 3,
+        "localized_key": "equip3",
+        "name": "佩飾"
+      },
+      {
+        "slot": 4,
+        "category_id": 4,
+        "localized_key": "equip4",
+        "name": "武器"
+      }
+    ],
+    "basis": "The numeric equip.type-to-person.equip slot mapping is statically confirmed on both mapped root.adday auto-recruitment branches: each loads equip.type at +0x2C into person.setequip argument type, and person.setequip bounds-checks and writes the equipment ID at that same array index. The association between numeric types 0–4 and localized UI labels follows the recovered category groups; the original serialized UI callback and displayed labels have not been confirmed through controlled original-app interaction.",
+    "native_type_slot_evidence": {
+      "status": "PASS_HASH_PINNED_STATIC_CALLSITE_AND_SETTER",
+      "routes": [
+        {
+          "equip_type_load": "0x00B139A4",
+          "equipment_id_load": "0x00B139A8",
+          "person_setequip_call": "0x00B139B4"
+        },
+        {
+          "equip_type_load": "0x00B15748",
+          "equipment_id_load": "0x00B1574C",
+          "person_setequip_call": "0x00B15758"
+        }
+      ],
+      "equip_type_offset": "0x2C",
+      "myobj_id_offset": "0x10",
+      "person_equip_offset": "0xC8",
+      "setter_range_check_and_store": [
+        "0x00B3F4C4",
+        "0x00B3F4C8",
+        "0x00B3F4CC",
+        "0x00B3F4D0",
+        "0x00B3F4D4"
+      ],
+      "conclusion": "For these native auto-recruitment routes, numeric equipment type is passed unchanged as the native equipment-slot index.",
+      "remaining": "Runtime UI callback and localized category-label interaction are unverified."
+    }
+  },
+  "prototype_status": {
+    "status": "PARTIALLY_MODELED",
+    "implemented": [
+      "Stores five independent equipment IDs per disciple and equips by the recovered five-category order.",
+      "Replacing an item returns the previous item to owner -1; equipping a different item into another category preserves the other slots.",
+      "Unequipping may clear one selected slot or all slots.",
+      "Per-item native linggen scaling for the effect tail (indices 8–10) is applied when exact person nativeLinggenFlags and item nativeConditionC1 arrays are present; missing arrays preserve the prior unscaled prototype estimate and expose an incomplete flag.",
+      "Newly crafted gear stores nativeConditionC1 generated from the recovered equip.createquip level gates, quality bands, and index-wrap path.",
+      "generateNativeLinggenFlags reproduces root.creatperson's post-selection Boolean[8] composition when supplied an already-selected scalar linggen and an RNG callback.",
+      "generateNativeLinggenId models the statically confirmed weights [39,20,20,7,7,3,3,1] and root.creatperson's dynamically built levelp priority list; seeded scalar values and Unity RNG parity remain unverified. See native-linggen-percent-initializer-analysis.json for the direct FieldRVA mapping.",
+      "Expulsion clears all five prototype slots and writes native owner sentinel -2 to each retained item record.",
+      "Version 12 single-item saves migrate the item into its localized category slot; version 13 person effect arrays expand from 9 to 11 entries when migrating to current save format version 14."
+    ],
+    "not_implemented": [
+      "Independently resolve the root.percent FieldRVA handle and verified scalar linggen values for saved/seeded people; finish mapping gameplay consumers for all 11 equipment effect IDs, especially presently unresolved IDs 9–10.",
+      "Original serialized equipment UI callback and controlled runtime verification of localized label-to-slot interaction.",
+      "Damaged-state generation and gear behavior outside the observed addequipeff path; ownership-map synchronization; native saved-array migration beyond the prototype's modeled records."
+    ],
+    "save_format_version": 17,
+    "save_migrations": "v12 single-item equipment migration to five localized category slots; v13 person vectors and v1-v14 rootEffect vectors preserve old values and append zeroes to reach native 11-slot width in v15; v1-v15 prototype saves migrate to v16 with empty secret-realm team/progress state; v16 duplicate assistant-family job codes migrate to unused family slots in v17."
+  },
+  "validation": {
+    "unit_test": "test/game.test.mjs: native five equipment categories have independent slots, ownership, replacement, and effects",
+    "migration_test": "test/game.test.mjs: v12 single-equipment saves migrate into the native five-category slots",
+    "ui_test": "test/ui.test.mjs: exposes five category selectors, retains the item link through expulsion confirmation, and excludes owner -2 gear from stock",
+    "browser_visual": {
+      "status": "PASS_DESKTOP_AND_MOBILE",
+      "viewport_checks": {
+        "desktop": "1440x1000",
+        "mobile": "390x844"
+      },
+      "desktop_slots": 5,
+      "selected_slot_counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single_slot_unequip_and_reequip": "PASS: changing category slot 2 preserved the other four slot IDs",
+      "horizontal_overflow": false,
+      "page_errors": 0,
+      "screenshots": [
+        {
+          "path": "research/evidence/native-equipment-slots-ui-desktop.png",
+          "sha256": "e0f9028e57176f642baedeed9550ea2dcdc00011aeebe2cc7bca9aed5067b0d4"
+        },
+        {
+          "path": "research/evidence/native-equipment-slots-ui-mobile.png",
+          "sha256": "4cee9d0166983d77f010f32c69b96e0e739cd136e77f26f4ace2302163dff28d"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Static analysis does not prove the original UI's serialized Button callbacks or rendered slot ordering.",
+    "No controlled original-app input/output test was performed."
+  ],
+  "disassembly_file": {
+    "path": "research/evidence/native-equipment-slots-disassembly.txt",
+    "sha256": "b1d442894945b5178b990d8a0268c8320f9e657c9b9160c7014f91d1aabc258f",
+    "source": "Curated exact-address excerpts from hash-pinned Cpp2IL-generated ARM64 listings"
+  }
+}

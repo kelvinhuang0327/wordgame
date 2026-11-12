@@ -1,0 +1,67 @@
+Source: faceCamera+<creatface>d__46::MoveNext, hash-pinned Cpp2IL ISIL.
+UnityFramework SHA-256: 4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a
+global-metadata.dat SHA-256: 378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e
+ISIL SHA-256: 041c7b38b213f924e75afe7128a16667443407b5d0ce267691a545599014e47a
+Cpp2IL field source SHA-256: 9182873d388f79a954b9ef2094ed4bfa983db4493a22cf8a554e7a7aaf759867
+Native appearance save join: persons_face record.re is Int32[22]; slot 0 is person.id; runtime lookup is dns.personsface Dictionary<Int32, Int32[]> at +0x40.
+The face renderer keeps shader material values from the saved vector and uses the observed fixed ear0 sprite route.
+Verified face sprite geometry: 261 sprites use 192x192 source frames, pivot (0.5, 0.5), and 100 pixels per unit; export manifest matches the Unity objects.
+Tattoo route: coroutine age +0x30 gates out age <= 14; adult fami +0x34 selects fami=7 -> tattooRenderer (+0xA0), literal tattoo0 and prefab child tattoo z=8.5, or fami=6 -> tattooBackRenderer (+0xA8), literal tattoo5 and prefab child tattoo0 z=0.5. Both renderers are disabled before these branches.
+
+Raw ARM64 ADRP/ADD references resolved through IL2CPP metadata string-literal handles:
+  0xb39bd8 -> 0x1e692e0 = 'body/c'
+  0xb39ebc -> 0x1e69668 = 'c'
+  0xb39ec8 -> 0x1e681c0 = '_'
+  0xb39c70 -> 0x1e692d8 = 'body'
+  0xb39ce8 -> 0x1e6a8d0 = 'ear'
+  0xb3a674 -> 0x1e694b0 = 'brow'
+  0xb3a76c -> 0x1e6e360 = 'mou'
+  0xb3a87c -> 0x1e6ba68 = 'eye'
+  0xb3a96c -> 0x1e6ba78 = 'eyeb'
+  0xb3aaa4 -> 0x1e6bd78 = 'fhair'
+  0xb3ac7c -> 0x1e69048 = 'bhair'
+  0xb3af2c -> 0x1e699c0 = 'cloth'
+  0xb3adb8 -> 0x1e70768 = 'tattoo0'
+  0xb3ade8 -> 0x1e70770 = 'tattoo5'
+
+Verified faceCamera renderer fields (Cpp2IL offsets):
+  bodym: 0x20
+  eyem: 0x28
+  hairm: 0x30
+  clothm: 0x38
+  normalm: 0x40
+  bodyRenderer: 0x50
+  earRenderer: 0x58
+  earBackRenderer: 0x60
+  backHairRenderer: 0x68
+  frontHairRenderer: 0x70
+  browRenderer: 0x78
+  mouthRenderer: 0x80
+  eyeRenderer: 0x88
+  eyeBaseRenderer: 0x90
+  clothRenderer: 0x98
+  tattooRenderer: 0xa0
+  tattooBackRenderer: 0xa8
+
+Verified faceCamera prefab child transforms, renderer depths, and defaults:
+  body: position=[0.0, 0.0, 9.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_body3, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  tattoo: position=[0.0, 0.0, 8.5], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_tattoo0, material=Sprites-Default, rgbma=None
+  bhair: position=[0.0, 0.0, 8.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_bhair4, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  ear: position=[0.0, 0.0, 7.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_ear0, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  ear_1: position=[0.0, 0.0, 6.57], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_ear0, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  cloth: position=[0.0, 0.0, 6.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_cloth8, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  brow: position=[0.0, 0.0, 5.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_brow1, material=Sprites-Default, rgbma=None
+  eye: position=[0.0, 0.0, 4.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_eye1, material=Sprites-Default, rgbma=None
+  eyeb: position=[0.0, 0.0, 3.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_eyeb1, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  mou: position=[0.0, 0.0, 2.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_mou7, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  fhair: position=[0.0, 0.0, 1.0], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_fhair3, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+  tattoo0: position=[0.0, 0.0, 0.5], rotation=[0.0, 0.0, 0.0, 1.0], scale=[1.0, 1.0, 1.0], sortingOrder=0, enabled=True, sprite=c4_fhair3, material=rgbma, rgbma={'_Hue': 0.0, '_Sat': 1.0, '_Val': 1.0}
+
+Verified tattoo branch literals and full-frame exports:
+  fami=7 -> tattoo0 (tattoo z=8.5); assets=c3_tattoo0,c4_tattoo0
+  fami=6 -> tattoo5 (tattoo0 z=0.5); assets=c3_tattoo5,c4_tattoo5
+
+Verified native person portrait callers pass person._fami (field +0x94):
+  root.showface: Move W4, [X22+148] -> faceCamera.addface(Int32[], age, Image, fami)
+  root.showinfo: Move W4, [X8+148] -> faceCamera.addface(Int32[], age, Image, fami)
+  root.showtempperson: Move W4, [X20+148] -> faceCamera.addface(Int32[], age, Image, fami)

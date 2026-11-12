@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:work-material-unlock
+> python3 scripts/analyze_native_work_material_unlock.py
+
+verified native W3/W4 material unlock route; wrote research/evidence/native-work-material-unlock-analysis.json

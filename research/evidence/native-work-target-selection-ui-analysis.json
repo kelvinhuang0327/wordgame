@@ -1,0 +1,115 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_basis": {
+    "target_key_pattern": "work{type}tar{slot}",
+    "slot_and_value_are_distinct": true,
+    "basis": "Hash-pinned root.showworktar/root.changeworktar analysis establishes that slot selects the key and its stored integer is separately used as a target-table index.",
+    "category_entry_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "worklock_lengths": {
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 11,
+      "6": 8
+    },
+    "w2_options": {
+      "localized_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "index_8_label": "鎖妖塔",
+      "index_8_worklock_entry": false
+    },
+    "missing_integer_key_value": 0
+  },
+  "prototype_behavior": {
+    "work2": "Per-slot target values use previous/next controls backed by the hash-pinned native callbacks. W2 steps through 0–7; localized work2tar8 is not selectable.",
+    "work5": "Per-slot previous/next controls display dan0–dan10 and clamp at the eleven-entry table bounds.",
+    "work6": "Per-slot previous/next controls display mlevel0–mlevel7 and clamp at the eight-entry table bounds.",
+    "invalid_imported_selection": "Preserved with an out-of-range label; previous/next actions can return it to the native range.",
+    "save_key": "Writes the selected value to work{type}tar{slot} in the imported native integer map.",
+    "work3": "Per-slot previous/next controls display g0–g7 herb names.",
+    "work4": "Per-slot previous/next controls display r0–r7 ore names.",
+    "target_control": "The native target decrement and increment callbacks are mirrored as per-slot previous/next controls; their static bounds are W2/W3/W4/W6 0–7 and W5 0–10."
+  },
+  "evidence": [
+    {
+      "path": "research/evidence/recovered-static-game-data.json",
+      "sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246"
+    },
+    {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    {
+      "path": "research/evidence/native-work-target-unlock-analysis.json",
+      "sha256": "0dce5d380457a7989b92d13d96a02e7459c50a2379b2448f2b424e1e2c90b0bc"
+    },
+    {
+      "path": "src/data.mjs",
+      "sha256": "58eed167607ec1fa8b7ad9496cfe81fdaf6e31b705e091e16566c71c14f7bdf9"
+    },
+    {
+      "path": "src/game.mjs",
+      "sha256": "f58d7cb6e371639e563446056ee036f78e48fd2bf762e2b460d882c11e193920"
+    },
+    {
+      "path": "src/main.mjs",
+      "sha256": "1be67b6ff34a136a96bf7aa2217010cc3ca4d39e0cf1019b572f3f0d3b566a9b"
+    },
+    {
+      "path": "test/game.test.mjs",
+      "sha256": "d5553ce17e5b966c4052c83b75bf28213ff08a8044b8ad15c343ab7ce53e3a27"
+    },
+    {
+      "path": "test/ui.test.mjs",
+      "sha256": "560e1e4fc6a3663ad72bce831f0734e0bc39341ee0ce940013f2581e15cda5fe"
+    },
+    {
+      "path": "scripts/analyze_native_work_target_handler.py",
+      "sha256": "54a87ef7c64dcfd384607e481001cc7db0fd040f5d6c9a5776e6afbe3def069a"
+    },
+    {
+      "path": "scripts/analyze_native_work_target_catalogs.py",
+      "sha256": "8e6aa1b1952183a277e8d3f72b2f678dfba5173d120bb7e33f3a56dd3f395825"
+    },
+    {
+      "path": "research/evidence/native-work-target-handler-analysis.json",
+      "sha256": "bb9fa3923293c9388ec974b8ea1323fcf22eb8dfaf8e9b69d992c014593a52d0"
+    }
+  ],
+  "limitations": [
+    "W3/W4 names are derived from category-specific g/r prefixes in the pinned changeworktar branches, matching localized keys, the saved target-index flow, and matching worklock/worktime lengths; original menu order and display remain unobserved.",
+    "W5/W6 names are derived from category-specific dan/mlevel prefixes, matching localized keys, the saved target-index flow, and matching native table lengths; controlled original-app menu output is unavailable.",
+    "Exact menu order/visibility, role-gate presentation, and unlock behavior are not established by the recovered evidence.",
+    "Editing the local stored target value does not reproduce downstream native assignment, target-specific speed, settlement, or controlled original-app behavior.",
+    "The native W2 selector is clamped to 0–7. An imported value 8 follows the statically traced worklock bounds path; its player-visible handling and Lock Tower gameplay remain unobserved."
+  ],
+  "verification": {
+    "status": "PARTIAL",
+    "analyzer": "PASS: hash-pinned native callback analyzer establishes the previous/next bounds; no source analyzer rerun was needed for the UI wiring.",
+    "catalog_analysis": "The catalog analyzer pins native binary, metadata, ISIL, localization and static tables; validates category-3 g and category-4 r branch flow; and verifies 8/8/11/8 localized W3-W6 options.",
+    "unit_tests": "NOT RUN after the previous/next target-control implementation.",
+    "syntax": "PASS: node --check src/game.mjs src/main.mjs test/game.test.mjs test/ui.test.mjs.",
+    "http": "Not rechecked after the target-control change.",
+    "browser": "Not rechecked after the target-control change."
+  }
+}

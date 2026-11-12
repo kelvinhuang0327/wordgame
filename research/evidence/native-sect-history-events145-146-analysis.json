@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT145_146_SECT_HISTORY_FORMATTERS",
+  "target": {
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "architecture": "arm64"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "writers": {
+    "payload_shape": "[eventId, firstParticipantId, secondParticipantId]",
+    "payload_length": 3,
+    "event145": {
+      "branch_compare": "0x00BD8DFC",
+      "branch_target": "0x00BD9424",
+      "history_call": "0x00BD9410",
+      "passed_row": "original temp Int32[] in X20"
+    },
+    "event146": {
+      "branch_compare": "0x00BD8E04",
+      "branch_target": "fallthrough to event146 handler; 0x00BD9CBC is the non-146 branch",
+      "history_call": "0x00BD8F4C",
+      "passed_row": "original temp Int32[] in X20"
+    },
+    "forwarder": {
+      "method": "root.addhistorya(System.Int32[] list)",
+      "history_re_call_va": "0x00B72D1C"
+    }
+  },
+  "dispatch": {
+    "second_table_va": "0x1a9a050",
+    "second_table_index_expression": "eventId - 0x88",
+    "second_table_branch_base_va": "0xada76c",
+    "events": {
+      "145": {
+        "table_index": 9,
+        "entry_va": "0x1a9a062",
+        "entry_halfword": "0x30ae",
+        "branch_target_va": "0xae6a24",
+        "basis": "hash-pinned raw ARM64 ADRP/ADD/ADR/LDRH/ADD/BR table decode"
+      },
+      "146": {
+        "table_index": 10,
+        "entry_va": "0x1a9a064",
+        "entry_halfword": "0x2359",
+        "branch_target_va": "0xae34d0",
+        "basis": "hash-pinned raw ARM64 ADRP/ADD/ADR/LDRH/ADD/BR table decode"
+      }
+    }
+  },
+  "formatters": {
+    "output_segment_count": 5,
+    "output_slots": {
+      "145": [
+        [
+          "event0",
+          "year.ToString()",
+          "event1"
+        ],
+        [
+          "name{list[1]}"
+        ],
+        [
+          "eventt1450"
+        ],
+        [
+          "name{list[2]}"
+        ],
+        [
+          "eventt1451",
+          "eventt1453",
+          "System.String.Concat"
+        ]
+      ],
+      "146": [
+        [
+          "event0",
+          "year.ToString()",
+          "event1"
+        ],
+        [
+          "name{list[1]}"
+        ],
+        [
+          "eventt1450"
+        ],
+        [
+          "name{list[2]}"
+        ],
+        [
+          "eventt1451",
+          "eventt1460",
+          "System.String.Concat"
+        ]
+      ]
+    },
+    "output_store_slots": {
+      "145": [
+        {
+          "index": 0,
+          "index_instruction_va": "0xae6ad8",
+          "store_call_va": "0xae6adc",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "index_instruction_va": "0xae6b1c",
+          "store_call_va": "0xae6b20",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "index_instruction_va": "0xae6b54",
+          "store_call_va": "0xae6b58",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "index_instruction_va": "0xae6b90",
+          "store_call_va": "0xae6b94",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "index_instruction_va": "0xae6c04",
+          "store_call_va": "0xae6c08",
+          "store_helper_va": "0x9465bc"
+        }
+      ],
+      "146": [
+        {
+          "index": 0,
+          "index_instruction_va": "0xae3584",
+          "store_call_va": "0xae3588",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 1,
+          "index_instruction_va": "0xae35c8",
+          "store_call_va": "0xae35cc",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 2,
+          "index_instruction_va": "0xae3600",
+          "store_call_va": "0xae3604",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 3,
+          "index_instruction_va": "0xae363c",
+          "store_call_va": "0xae3640",
+          "store_helper_va": "0x9465bc"
+        },
+        {
+          "index": 4,
+          "index_instruction_va": "0xae36b0",
+          "store_call_va": "0xae36b4",
+          "store_helper_va": "0x9465bc"
+        }
+      ]
+    },
+    "literal_bindings": {
+      "145": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "name": {
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "literal": "name"
+        },
+        "eventt1450": {
+          "slot_va": "0x1e6b278",
+          "handle": "0xa0004bfb",
+          "metadata_string_literal_index": 9725,
+          "literal": "eventt1450"
+        },
+        "eventt1451": {
+          "slot_va": "0x1e6b280",
+          "handle": "0xa0004bfd",
+          "metadata_string_literal_index": 9726,
+          "literal": "eventt1451"
+        },
+        "eventt1453": {
+          "slot_va": "0x1e6b290",
+          "handle": "0xa0004c01",
+          "metadata_string_literal_index": 9728,
+          "literal": "eventt1453"
+        }
+      },
+      "146": {
+        "event0": {
+          "slot_va": "0x1e6af30",
+          "handle": "0xa0004b29",
+          "metadata_string_literal_index": 9620,
+          "literal": "event0"
+        },
+        "event1": {
+          "slot_va": "0x1e6af40",
+          "handle": "0xa0004b2d",
+          "metadata_string_literal_index": 9622,
+          "literal": "event1"
+        },
+        "name": {
+          "slot_va": "0x1e6e478",
+          "handle": "0xa000587b",
+          "metadata_string_literal_index": 11325,
+          "literal": "name"
+        },
+        "eventt1450": {
+          "slot_va": "0x1e6b278",
+          "handle": "0xa0004bfb",
+          "metadata_string_literal_index": 9725,
+          "literal": "eventt1450"
+        },
+        "eventt1451": {
+          "slot_va": "0x1e6b280",
+          "handle": "0xa0004bfd",
+          "metadata_string_literal_index": 9726,
+          "literal": "eventt1451"
+        },
+        "eventt1460": {
+          "slot_va": "0x1e6b298",
+          "handle": "0xa0004c03",
+          "metadata_string_literal_index": 9729,
+          "literal": "eventt1460"
+        }
+      }
+    },
+    "resource_text": {
+      "eventt1450": "被",
+      "eventt1451": "的溫柔所打動，心中升起了與之一生一世的想法。",
+      "eventt1453": "於是兩人結為了道侶。他們心中歡悅，突破機率增加10%",
+      "eventt1460": "掌門阻止了他們結為道侶的請求，兩人心中鬱壘，突破機率減少5%"
+    },
+    "tail_concat_method": "System.String.Concat(System.String str0, System.String str1) at 0x00DF466C",
+    "year_source": "root.ints['year']; formatter constructs event0 + year.ToString() + event1"
+  },
+  "limitations": [
+    "The writer forwards the callback's two participant IDs in its input order; exact UI role labels are represented as first/second participant rather than inferred gender roles.",
+    "The analyzer pins dispatch, stores, StringLiteral handles and text but does not execute the original app or compare native rendered layout.",
+    "Prototype year fallback uses the local event season because callback-time root.ints['year'] refresh behavior is not observed for these records.",
+    "Unity RNG parity, original-app selection interaction and overall gameplay equivalence remain unresolved."
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "status": "PERSON_HISTORY_AND_PERSONS_LOG_SERIALIZATION_BINDING_CONFIRMED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unity_framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "method": {
+    "name": "person.addhistory(System.Int32[] list)",
+    "entry_va": "0xb452a4",
+    "dictionary_field": "root.ints",
+    "dictionary_field_offset": "0xA8",
+    "root_instance_resolution": {
+      "global_typeinfo_va": "0x1e3acb0",
+      "typeinfo": {
+        "usage_global": "0x1e3acb0",
+        "encoded_usage": "0x20008b6d",
+        "usage_kind": "TypeInfo",
+        "metadata_usage_index": 17846,
+        "type_pointer": "0x1ea3bc8",
+        "il2cpp_type": 18,
+        "class_metadata_index": 4126,
+        "class_name": "dns"
+      },
+      "path": "dns TypeInfo -> Il2CppClass.static_fields (+0xB8) -> dns.root0 (+0x28) -> root.ints (+0xA8)"
+    },
+    "lookup_helper": "mydicint.get_Item(System.String)",
+    "lookup_helper_entry_va": "0xb2b388",
+    "lookup_key": "year",
+    "key_string_global_va": "0x1e71d98",
+    "key_string_file_offset": "0x1e71d98",
+    "key_usage_handle": "0xa00066c3",
+    "key_usage_kind": "StringLiteral",
+    "key_metadata_literal_index": 13153,
+    "key_metadata_data_index": 332469,
+    "key_utf8_byte_length": 4,
+    "writes_lookup_result_to": "the caller-supplied history payload array element 0 (data offset +0x20)",
+    "personal_history_field": "person.history",
+    "personal_history_field_offset": "0x50",
+    "personal_history_payload": "The mutated caller array is passed to helper 0xB29F14 with person.history as its receiver; the selected-person formatter independently enumerates this field and dispatches on payload element 1.",
+    "constructed_json_row": {
+      "input_condition": "nonempty caller-supplied Int32[] payload",
+      "allocation": "new Int32[payload.Length + 1]",
+      "element_0": "person.id from field offset 0x28",
+      "payload_copy": "Array.CopyTo copies the complete mutated payload to output element 1",
+      "derived_shape": "[person.id, root.ints['year'], payload[1], payload[2], ...]",
+      "json_wrapper_type": {
+        "usage_global": "0x1e33bc8",
+        "encoded_usage": "0x2000babb",
+        "usage_kind": "TypeInfo",
+        "metadata_usage_index": 23901,
+        "type_pointer": "0x1d78078",
+        "il2cpp_type": 21,
+        "generic_class_pointer": "0x1eda9b8",
+        "base_class_metadata_index": 4135,
+        "base_class": "myarray`1",
+        "class_inst_pointer": "0x1d3a0e0",
+        "method_inst_pointer": "0x0",
+        "arguments": [
+          "System.Int32"
+        ],
+        "constructed_type": "myarray`1<System.Int32>"
+      },
+      "json_wrapper_field": "myarray<T>.re is T[]; the Int32[] is wrapped as myarray<System.Int32>",
+      "serialized_record_shape": "{\"re\":[person.id, year, event-code, tail...]} (derived from the resolved myarray<Int32> type and JsonUtility.ToJson call)",
+      "serialization": "The constructed Int32[] is passed through helper 0xA54A68 with TypeInfo myarray<System.Int32>; its JSON string is passed to List<String>.Add on dns.saveinfolog.",
+      "collection_table_identity": "confirmed: root.qsavegame serializes dns.saveinfolog into persons_log.sa as a comma-separated JSON record sequence"
+    },
+    "serialized_json_sink": {
+      "json_tojson_call_va": "0xb45438",
+      "collection_append_call_va": "0xb45454",
+      "collection_helper_entry_va": "0xb29f14",
+      "json_item_register_flow": "JsonUtility.ToJson returns in X0; 0xB45440 moves that value to X1 for the collection helper",
+      "collection_receiver_register_flow": "dns TypeInfo -> Il2CppClass.static_fields (+0xB8) -> dns.saveinfolog (+0xB0) -> mylist<String>.re List<String> (+0x10); receiver is X19, moved to X0",
+      "collection_type": {
+        "owner_field": "dns.saveinfolog",
+        "owner_field_type": "mylist<String>",
+        "list_add_method": {
+          "usage_global": "0x1e43c80",
+          "encoded_usage": "0xc000686b",
+          "usage_kind": "MethodRef",
+          "method_spec_index": 13365,
+          "method_definition_index": 10236,
+          "method_token": "0x60027fd",
+          "declaring_type": "System.Collections.Generic.List`1",
+          "method_name": "Add",
+          "generic_class_inst_index": 113,
+          "generic_method_inst_index": -1
+        },
+        "list_generic_instantiation": {
+          "generic_inst_index": 113,
+          "arguments": [
+            "IL2CPP_TYPE_0E:0x63"
+          ]
+        },
+        "element_type": "System.String"
+      },
+      "helper_layout_observed": {
+        "version_offset": "0x1C (load, increment, store)",
+        "items_offset": "0x10",
+        "size_offset": "0x18",
+        "capacity_read_from_items_array_offset": "0x18",
+        "interpretation": "List<String>.Add; the JSON string is appended to dns.saveinfolog.re"
+      },
+      "persons_log_table_identity": "confirmed by the matching root.qsavegame writer path"
+    },
+    "confidence": "derived from hash-pinned raw ARM64, IL2CPP metadata, and Cpp2IL method identity"
+  },
+  "save_serialization_binding": {
+    "status": "CONFIRMED",
+    "writer_method": "root.qsavegame()",
+    "writer_entry_va": "0xB528A8",
+    "dns_typeinfo_global_va": "0x1e3acb0",
+    "static_field_source": "dns.saveinfolog at static field offset +0xB0",
+    "json_call_va": "0xb547e4",
+    "envelope_removal": {
+      "call_va": "0xb547fc",
+      "start_index": 7,
+      "length": "JsonUtility.ToJson result length - 9",
+      "effect": "removes the surrounding {\"re\":[ and ]} wrapper from mylist<String>"
+    },
+    "row_separator": {
+      "global_va": "0x1e595f0",
+      "encoded_usage": "0xa00004d1",
+      "usage_kind": "StringLiteral",
+      "literal_index": 616,
+      "literal": ",",
+      "utf8_byte_length": 1,
+      "metadata_data_index": 15805
+    },
+    "output_path_suffix": {
+      "global_va": "0x1e59e58",
+      "encoded_usage": "0xa00006eb",
+      "usage_kind": "StringLiteral",
+      "literal_index": 885,
+      "literal": "/persons_log.sa",
+      "utf8_byte_length": 15,
+      "metadata_data_index": 23378
+    },
+    "output_file": "persons_log.sa",
+    "writer": "StreamWriter constructed for Application.persistentDataPath + /persons_log.sa; the comma-separated record sequence is written through StreamWriter.Write",
+    "native_parser_match": {
+      "source_hash": "684af66d34770ef75879eae09124c40fdec3dde84e6b02d0a3953b010a6a2ac2",
+      "table_reader": "decodeNativeSaveTable accepts a bare JSON sequence, including the trailing comma",
+      "record_reader": "decodeSerializedRecord parses each JSON string into its object form",
+      "decoded_row_shape": "object with re: number[]",
+      "observed_installed_table_shape": "persons_log records have field re with numeric arrays",
+      "binding": "The addhistory JSON record is appended to dns.saveinfolog, qsavegame writes that list as persons_log.sa, and the local parser decodes each string into the observed persons_log.re record shape."
+    },
+    "authority": "Hash-pinned shipped ARM64, IL2CPP TypeInfo/MethodRef tables, Cpp2IL method identity, and the hash-pinned native save parser"
+  },
+  "calendar_semantics": {
+    "time_counter_key": "time",
+    "year_key": "year",
+    "year_formula": "floor(time / 36) + 1",
+    "history_header_precision": "year value only; the decoded header does not encode month or xun",
+    "evidence": "research/evidence/native-calendar-analysis.json",
+    "event12_call_order": "mainloop0 -> ctoday -> ccrect1 -> person.addhistory, then mainloop0 -> showlrect0 -> root.redate, then root.addday; see native-time-loop-analysis.json",
+    "event12_cache_interpretation": "The ccrect1 event-12 path reads the year cache left by the preceding redate call. Verified startup handlers refresh it before the first processed xun: fresh games read 1; loaded games read floor(loaded_time / 36) + 1.",
+    "confidence": "derived from shipped ARM64 and hash-pinned calendar evidence"
+  },
+  "persons_log_binding": {
+    "status": "confirmed",
+    "note": "person.addhistory serializes myarray<System.Int32> records into dns.saveinfolog.re (List<String>); root.qsavegame strips the list envelope, appends comma-separated rows, and writes /persons_log.sa. The native parser unwraps each JSON string into the observed persons_log.re numeric-array row."
+  },
+  "source_hashes": {
+    "unity_framework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "cpp2il_person_isil": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "diffable_root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
+    "diffable_person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "diffable_dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
+    "diffable_mylist_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5",
+    "diffable_myarray_cs": "6bc724250d7ec61d10c08ae53a56aeddf6988e8b82eadcf2f31b4c96dfe04769",
+    "il2cpp_game_type_inventory": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
+    "native_save_format_parser": "684af66d34770ef75879eae09124c40fdec3dde84e6b02d0a3953b010a6a2ac2",
+    "native_calendar_analysis": "46cfddd888deb81b988b88d60dd4b58a633c94faad9e1e926b8c3e436654d0e5"
+  },
+  "raw_arm64_instruction_words": {
+    "0xb45370": "0xf9405500",
+    "0xb45378": "0x90009968",
+    "0xb4537c": "0x91366108",
+    "0xb45380": "0xf9400101",
+    "0xb45384": "0x97ff9801",
+    "0xb4539c": "0xb9002260",
+    "0xb453a4": "0x11000501",
+    "0xb453a8": "0x97fc3d87",
+    "0xb453bc": "0xb9402a88",
+    "0xb453c0": "0xb90022a8",
+    "0xb453c4": "0xaa1303e0",
+    "0xb453c8": "0xaa1503e1",
+    "0xb453cc": "0x52800022",
+    "0xb453d0": "0xd2800003",
+    "0xb453d4": "0x941100e3",
+    "0xb453d8": "0xf9402a80",
+    "0xb45430": "0x97fc3d8e",
+    "0xb45434": "0xd2800001",
+    "0xb452c8": "0xb00097b6",
+    "0xb452cc": "0x9132c2d6",
+    "0xb45414": "0xd0009769",
+    "0xb45418": "0x912f2129",
+    "0xb45428": "0xf9400120",
+    "0xb45444": "0xd00097e8",
+    "0xb45448": "0x91320108",
+    "0xb45404": "0xf94002c8",
+    "0xb45408": "0xf9405d08",
+    "0xb4540c": "0xf9405908",
+    "0xb4541c": "0xf9400913",
+    "0xb45438": "0x942fe612",
+    "0xb45440": "0xaa0003e1",
+    "0xb45450": "0xaa1303e0",
+    "0xb45454": "0x97ff92b0",
+    "0xb29f74": "0xb9401c08",
+    "0xb29f78": "0x11000508",
+    "0xb29f7c": "0xb9001c08",
+    "0xb29f80": "0xf9400817",
+    "0xb29f88": "0xb9801819",
+    "0xb29f8c": "0xb9401ae8",
+    "0xb528d4": "0x90009758",
+    "0xb528d8": "0x9132c318",
+    "0xb547d8": "0xf9405c08",
+    "0xb547dc": "0xf9405900",
+    "0xb547e4": "0x942fa927",
+    "0xb547fc": "0x940ab7c2",
+    "0xb54810": "0xb0009828",
+    "0xb54814": "0x9117c108",
+    "0xb54820": "0x940a7f93",
+    "0xb54840": "0xb0009828",
+    "0xb54844": "0x91396108",
+    "0xb54850": "0x940a7f87",
+    "0xb54878": "0x940d403f"
+  },
+  "resolved_global_addresses": {
+    "dns_typeinfo": "0x1e3acb0",
+    "qsavegame_dns_typeinfo": "0x1e3acb0",
+    "json_row_typeinfo": "0x1e33bc8",
+    "list_add_methodref": "0x1e43c80",
+    "qsavegame_comma_literal": "0x1e595f0",
+    "qsavegame_persons_log_path_literal": "0x1e59e58"
+  },
+  "decoder": {
+    "method": "Verify exact target hashes; decode raw ARM64 ADRP/ADD globals and BL targets; resolve TypeInfo and MethodRef usages through v31 registration tables; then verify the JSON list writer, separator, filename literal, and parser behavior.",
+    "Cpp2IL_caveat": "Cpp2IL's rendered ADRP page annotations for these sites are not used for address resolution; several do not match the raw ARM64 page target. The script derives addresses from instruction words."
+  },
+  "limitations": [
+    "The ccrect1 event-12 path reads root.ints['year'] before the next redate refresh; the first value is derived for the observed startgame1 and preloopgame paths, while other event paths remain unverified.",
+    "The person.history input payload is [year, event-code, ...] at the formatter boundary; the separate JSON row constructed by person.addhistory is [person.id, year, event-code, ...]. Month/xun and trailing-field meanings remain unresolved.",
+    "The persons_log persistence binding is statically confirmed, but controlled original-app output comparison and exact UI parity have not been performed."
+  ]
+}

@@ -1,0 +1,2111 @@
+{
+  "schema_version": 1,
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": 4,
+    "architecture": "arm64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "sources": {
+    "UnityFramework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "Cpp2IL_ISIL_sha256": "041c7b38b213f924e75afe7128a16667443407b5d0ce267691a545599014e47a",
+    "Cpp2IL_faceCamera_fields_sha256": "9182873d388f79a954b9ef2094ed4bfa983db4493a22cf8a554e7a7aaf759867",
+    "Cpp2IL_root_ISIL_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "Cpp2IL_person_fields_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "resources_assets_sha256": "7f1a7d0ca5c7cece4df9bd116ca9ebe7668a031f88049bfb3efb98299d29e47f",
+    "sharedassets0_assets_sha256": "26597fa3d95024b5c34678b6b82285058e95e60c7b5fd739533ddeeea281d916",
+    "appearance_generation_analysis": "research/evidence/native-person-face-generation-analysis.json",
+    "native_person_palette_analysis": "research/evidence/native-person-palette-analysis.json",
+    "native_save_format_analysis": "research/evidence/native-save-format-analysis.json",
+    "export_manifest": "research/evidence/recreation-assets.json"
+  },
+  "native_face_camera_fields": {
+    "bodym": "0x20",
+    "eyem": "0x28",
+    "hairm": "0x30",
+    "clothm": "0x38",
+    "normalm": "0x40",
+    "bodyRenderer": "0x50",
+    "earRenderer": "0x58",
+    "earBackRenderer": "0x60",
+    "backHairRenderer": "0x68",
+    "frontHairRenderer": "0x70",
+    "browRenderer": "0x78",
+    "mouthRenderer": "0x80",
+    "eyeRenderer": "0x88",
+    "eyeBaseRenderer": "0x90",
+    "clothRenderer": "0x98",
+    "tattooRenderer": "0xa0",
+    "tattooBackRenderer": "0xa8"
+  },
+  "native_face_camera_coroutine_fields": {
+    "elm": "0x28",
+    "age": "0x30",
+    "fami": "0x34"
+  },
+  "native_person_portrait_fami_routes": {
+    "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_fields_sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    "verified_routes": [
+      {
+        "method": "root.showface",
+        "fami_source_field": "person._fami",
+        "person_field_offset": "0x94",
+        "il_instruction": "Move W4, [X22+148]",
+        "callee": "faceCamera.addface(Int32[], age, Image, fami)"
+      },
+      {
+        "method": "root.showinfo",
+        "fami_source_field": "person._fami",
+        "person_field_offset": "0x94",
+        "il_instruction": "Move W4, [X8+148]",
+        "callee": "faceCamera.addface(Int32[], age, Image, fami)"
+      },
+      {
+        "method": "root.showtempperson",
+        "fami_source_field": "person._fami",
+        "person_field_offset": "0x94",
+        "il_instruction": "Move W4, [X20+148]",
+        "callee": "faceCamera.addface(Int32[], age, Image, fami)"
+      }
+    ],
+    "interpretation": "Native roster (showface), selected-person detail (showinfo), and temporary-person (showtempperson) renderers pass the saved person._fami field into faceCamera.addface; the browser must forward fami on equivalent person portraits."
+  },
+  "raw_string_literal_references": [
+    {
+      "name": "atlas_prefix",
+      "adrp_va": "0xb39bd8",
+      "storage_va": "0x1e692e0",
+      "storage_address": "0x1e692e0",
+      "encoded_usage": "0xa0004415",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8714,
+      "literal_length_bytes": 6,
+      "value": "body/c"
+    },
+    {
+      "name": "child_family_prefix",
+      "adrp_va": "0xb39ebc",
+      "storage_va": "0x1e69668",
+      "storage_address": "0x1e69668",
+      "encoded_usage": "0xa00044f7",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8827,
+      "literal_length_bytes": 1,
+      "value": "c"
+    },
+    {
+      "name": "separator",
+      "adrp_va": "0xb39ec8",
+      "storage_va": "0x1e681c0",
+      "storage_address": "0x1e681c0",
+      "encoded_usage": "0xa0003fcd",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8166,
+      "literal_length_bytes": 1,
+      "value": "_"
+    },
+    {
+      "name": "body",
+      "adrp_va": "0xb39c70",
+      "storage_va": "0x1e692d8",
+      "storage_address": "0x1e692d8",
+      "encoded_usage": "0xa0004413",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8713,
+      "literal_length_bytes": 4,
+      "value": "body"
+    },
+    {
+      "name": "ear",
+      "adrp_va": "0xb39ce8",
+      "storage_va": "0x1e6a8d0",
+      "storage_address": "0x1e6a8d0",
+      "encoded_usage": "0xa0004991",
+      "usage_kind": "StringLiteral",
+      "literal_index": 9416,
+      "literal_length_bytes": 3,
+      "value": "ear"
+    },
+    {
+      "name": "brow",
+      "adrp_va": "0xb3a674",
+      "storage_va": "0x1e694b0",
+      "storage_address": "0x1e694b0",
+      "encoded_usage": "0xa0004489",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8772,
+      "literal_length_bytes": 4,
+      "value": "brow"
+    },
+    {
+      "name": "mouth",
+      "adrp_va": "0xb3a76c",
+      "storage_va": "0x1e6e360",
+      "storage_address": "0x1e6e360",
+      "encoded_usage": "0xa0005835",
+      "usage_kind": "StringLiteral",
+      "literal_index": 11290,
+      "literal_length_bytes": 3,
+      "value": "mou"
+    },
+    {
+      "name": "eye",
+      "adrp_va": "0xb3a87c",
+      "storage_va": "0x1e6ba68",
+      "storage_address": "0x1e6ba68",
+      "encoded_usage": "0xa0004df7",
+      "usage_kind": "StringLiteral",
+      "literal_index": 9979,
+      "literal_length_bytes": 3,
+      "value": "eye"
+    },
+    {
+      "name": "eye_detail",
+      "adrp_va": "0xb3a96c",
+      "storage_va": "0x1e6ba78",
+      "storage_address": "0x1e6ba78",
+      "encoded_usage": "0xa0004dfb",
+      "usage_kind": "StringLiteral",
+      "literal_index": 9981,
+      "literal_length_bytes": 4,
+      "value": "eyeb"
+    },
+    {
+      "name": "front_hair",
+      "adrp_va": "0xb3aaa4",
+      "storage_va": "0x1e6bd78",
+      "storage_address": "0x1e6bd78",
+      "encoded_usage": "0xa0004ebb",
+      "usage_kind": "StringLiteral",
+      "literal_index": 10077,
+      "literal_length_bytes": 5,
+      "value": "fhair"
+    },
+    {
+      "name": "back_hair",
+      "adrp_va": "0xb3ac7c",
+      "storage_va": "0x1e69048",
+      "storage_address": "0x1e69048",
+      "encoded_usage": "0xa000436f",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8631,
+      "literal_length_bytes": 5,
+      "value": "bhair"
+    },
+    {
+      "name": "cloth",
+      "adrp_va": "0xb3af2c",
+      "storage_va": "0x1e699c0",
+      "storage_address": "0x1e699c0",
+      "encoded_usage": "0xa00045cd",
+      "usage_kind": "StringLiteral",
+      "literal_index": 8934,
+      "literal_length_bytes": 5,
+      "value": "cloth"
+    },
+    {
+      "name": "tattoo0",
+      "adrp_va": "0xb3adb8",
+      "storage_va": "0x1e70768",
+      "storage_address": "0x1e70768",
+      "encoded_usage": "0xa0006137",
+      "usage_kind": "StringLiteral",
+      "literal_index": 12443,
+      "literal_length_bytes": 7,
+      "value": "tattoo0"
+    },
+    {
+      "name": "tattoo5",
+      "adrp_va": "0xb3ade8",
+      "storage_va": "0x1e70770",
+      "storage_address": "0x1e70770",
+      "encoded_usage": "0xa0006139",
+      "usage_kind": "StringLiteral",
+      "literal_index": 12444,
+      "literal_length_bytes": 7,
+      "value": "tattoo5"
+    }
+  ],
+  "selector_index_limits_by_family": {
+    "c1": {
+      "body": 0,
+      "ear": 0,
+      "brow": 0,
+      "eye": 0,
+      "eyeb": 0,
+      "mou": 0,
+      "bhair": 0,
+      "fhair": 0,
+      "cloth": 0
+    },
+    "c2": {
+      "body": 0,
+      "ear": 0,
+      "brow": 0,
+      "eye": 0,
+      "eyeb": 0,
+      "mou": 0,
+      "bhair": 0,
+      "fhair": 0,
+      "cloth": 0
+    },
+    "c3": {
+      "body": 9,
+      "ear": 0,
+      "brow": 9,
+      "eye": 20,
+      "eyeb": 20,
+      "mou": 20,
+      "bhair": 20,
+      "fhair": 21,
+      "cloth": 3
+    },
+    "c4": {
+      "body": 3,
+      "ear": 0,
+      "brow": 7,
+      "eye": 12,
+      "eyeb": 12,
+      "mou": 14,
+      "bhair": 18,
+      "fhair": 24,
+      "cloth": 9
+    }
+  },
+  "sprite_assets": {
+    "expected_count": 257,
+    "exported_count": 257,
+    "missing": [],
+    "frame_size": [
+      192,
+      192
+    ],
+    "source_frame_dimensions": {
+      "c1_bhair0": [
+        192,
+        192
+      ],
+      "c1_body0": [
+        192,
+        192
+      ],
+      "c1_brow0": [
+        192,
+        192
+      ],
+      "c1_cloth0": [
+        192,
+        192
+      ],
+      "c1_ear0": [
+        192,
+        192
+      ],
+      "c1_eye0": [
+        192,
+        192
+      ],
+      "c1_eyeb0": [
+        192,
+        192
+      ],
+      "c1_fhair0": [
+        192,
+        192
+      ],
+      "c1_mou0": [
+        192,
+        192
+      ],
+      "c2_bhair0": [
+        192,
+        192
+      ],
+      "c2_body0": [
+        192,
+        192
+      ],
+      "c2_brow0": [
+        192,
+        192
+      ],
+      "c2_cloth0": [
+        192,
+        192
+      ],
+      "c2_ear0": [
+        192,
+        192
+      ],
+      "c2_eye0": [
+        192,
+        192
+      ],
+      "c2_eyeb0": [
+        192,
+        192
+      ],
+      "c2_fhair0": [
+        192,
+        192
+      ],
+      "c2_mou0": [
+        192,
+        192
+      ],
+      "c3_bhair0": [
+        192,
+        192
+      ],
+      "c3_bhair1": [
+        192,
+        192
+      ],
+      "c3_bhair10": [
+        192,
+        192
+      ],
+      "c3_bhair11": [
+        192,
+        192
+      ],
+      "c3_bhair12": [
+        192,
+        192
+      ],
+      "c3_bhair13": [
+        192,
+        192
+      ],
+      "c3_bhair14": [
+        192,
+        192
+      ],
+      "c3_bhair15": [
+        192,
+        192
+      ],
+      "c3_bhair16": [
+        192,
+        192
+      ],
+      "c3_bhair17": [
+        192,
+        192
+      ],
+      "c3_bhair18": [
+        192,
+        192
+      ],
+      "c3_bhair19": [
+        192,
+        192
+      ],
+      "c3_bhair2": [
+        192,
+        192
+      ],
+      "c3_bhair20": [
+        192,
+        192
+      ],
+      "c3_bhair3": [
+        192,
+        192
+      ],
+      "c3_bhair4": [
+        192,
+        192
+      ],
+      "c3_bhair5": [
+        192,
+        192
+      ],
+      "c3_bhair6": [
+        192,
+        192
+      ],
+      "c3_bhair7": [
+        192,
+        192
+      ],
+      "c3_bhair8": [
+        192,
+        192
+      ],
+      "c3_bhair9": [
+        192,
+        192
+      ],
+      "c3_body0": [
+        192,
+        192
+      ],
+      "c3_body1": [
+        192,
+        192
+      ],
+      "c3_body2": [
+        192,
+        192
+      ],
+      "c3_body3": [
+        192,
+        192
+      ],
+      "c3_body4": [
+        192,
+        192
+      ],
+      "c3_body5": [
+        192,
+        192
+      ],
+      "c3_body6": [
+        192,
+        192
+      ],
+      "c3_body7": [
+        192,
+        192
+      ],
+      "c3_body8": [
+        192,
+        192
+      ],
+      "c3_body9": [
+        192,
+        192
+      ],
+      "c3_brow0": [
+        192,
+        192
+      ],
+      "c3_brow1": [
+        192,
+        192
+      ],
+      "c3_brow2": [
+        192,
+        192
+      ],
+      "c3_brow3": [
+        192,
+        192
+      ],
+      "c3_brow4": [
+        192,
+        192
+      ],
+      "c3_brow5": [
+        192,
+        192
+      ],
+      "c3_brow6": [
+        192,
+        192
+      ],
+      "c3_brow7": [
+        192,
+        192
+      ],
+      "c3_brow8": [
+        192,
+        192
+      ],
+      "c3_brow9": [
+        192,
+        192
+      ],
+      "c3_cloth0": [
+        192,
+        192
+      ],
+      "c3_cloth1": [
+        192,
+        192
+      ],
+      "c3_cloth2": [
+        192,
+        192
+      ],
+      "c3_cloth3": [
+        192,
+        192
+      ],
+      "c3_ear0": [
+        192,
+        192
+      ],
+      "c3_eye0": [
+        192,
+        192
+      ],
+      "c3_eye1": [
+        192,
+        192
+      ],
+      "c3_eye10": [
+        192,
+        192
+      ],
+      "c3_eye11": [
+        192,
+        192
+      ],
+      "c3_eye12": [
+        192,
+        192
+      ],
+      "c3_eye13": [
+        192,
+        192
+      ],
+      "c3_eye14": [
+        192,
+        192
+      ],
+      "c3_eye15": [
+        192,
+        192
+      ],
+      "c3_eye16": [
+        192,
+        192
+      ],
+      "c3_eye17": [
+        192,
+        192
+      ],
+      "c3_eye18": [
+        192,
+        192
+      ],
+      "c3_eye19": [
+        192,
+        192
+      ],
+      "c3_eye2": [
+        192,
+        192
+      ],
+      "c3_eye20": [
+        192,
+        192
+      ],
+      "c3_eye3": [
+        192,
+        192
+      ],
+      "c3_eye4": [
+        192,
+        192
+      ],
+      "c3_eye5": [
+        192,
+        192
+      ],
+      "c3_eye6": [
+        192,
+        192
+      ],
+      "c3_eye7": [
+        192,
+        192
+      ],
+      "c3_eye8": [
+        192,
+        192
+      ],
+      "c3_eye9": [
+        192,
+        192
+      ],
+      "c3_eyeb0": [
+        192,
+        192
+      ],
+      "c3_eyeb1": [
+        192,
+        192
+      ],
+      "c3_eyeb10": [
+        192,
+        192
+      ],
+      "c3_eyeb11": [
+        192,
+        192
+      ],
+      "c3_eyeb12": [
+        192,
+        192
+      ],
+      "c3_eyeb13": [
+        192,
+        192
+      ],
+      "c3_eyeb14": [
+        192,
+        192
+      ],
+      "c3_eyeb15": [
+        192,
+        192
+      ],
+      "c3_eyeb16": [
+        192,
+        192
+      ],
+      "c3_eyeb17": [
+        192,
+        192
+      ],
+      "c3_eyeb18": [
+        192,
+        192
+      ],
+      "c3_eyeb19": [
+        192,
+        192
+      ],
+      "c3_eyeb2": [
+        192,
+        192
+      ],
+      "c3_eyeb20": [
+        192,
+        192
+      ],
+      "c3_eyeb3": [
+        192,
+        192
+      ],
+      "c3_eyeb4": [
+        192,
+        192
+      ],
+      "c3_eyeb5": [
+        192,
+        192
+      ],
+      "c3_eyeb6": [
+        192,
+        192
+      ],
+      "c3_eyeb7": [
+        192,
+        192
+      ],
+      "c3_eyeb8": [
+        192,
+        192
+      ],
+      "c3_eyeb9": [
+        192,
+        192
+      ],
+      "c3_fhair0": [
+        192,
+        192
+      ],
+      "c3_fhair1": [
+        192,
+        192
+      ],
+      "c3_fhair10": [
+        192,
+        192
+      ],
+      "c3_fhair11": [
+        192,
+        192
+      ],
+      "c3_fhair12": [
+        192,
+        192
+      ],
+      "c3_fhair13": [
+        192,
+        192
+      ],
+      "c3_fhair14": [
+        192,
+        192
+      ],
+      "c3_fhair15": [
+        192,
+        192
+      ],
+      "c3_fhair16": [
+        192,
+        192
+      ],
+      "c3_fhair17": [
+        192,
+        192
+      ],
+      "c3_fhair18": [
+        192,
+        192
+      ],
+      "c3_fhair19": [
+        192,
+        192
+      ],
+      "c3_fhair2": [
+        192,
+        192
+      ],
+      "c3_fhair20": [
+        192,
+        192
+      ],
+      "c3_fhair21": [
+        192,
+        192
+      ],
+      "c3_fhair3": [
+        192,
+        192
+      ],
+      "c3_fhair4": [
+        192,
+        192
+      ],
+      "c3_fhair5": [
+        192,
+        192
+      ],
+      "c3_fhair6": [
+        192,
+        192
+      ],
+      "c3_fhair7": [
+        192,
+        192
+      ],
+      "c3_fhair8": [
+        192,
+        192
+      ],
+      "c3_fhair9": [
+        192,
+        192
+      ],
+      "c3_mou0": [
+        192,
+        192
+      ],
+      "c3_mou1": [
+        192,
+        192
+      ],
+      "c3_mou10": [
+        192,
+        192
+      ],
+      "c3_mou11": [
+        192,
+        192
+      ],
+      "c3_mou12": [
+        192,
+        192
+      ],
+      "c3_mou13": [
+        192,
+        192
+      ],
+      "c3_mou14": [
+        192,
+        192
+      ],
+      "c3_mou15": [
+        192,
+        192
+      ],
+      "c3_mou16": [
+        192,
+        192
+      ],
+      "c3_mou17": [
+        192,
+        192
+      ],
+      "c3_mou18": [
+        192,
+        192
+      ],
+      "c3_mou19": [
+        192,
+        192
+      ],
+      "c3_mou2": [
+        192,
+        192
+      ],
+      "c3_mou20": [
+        192,
+        192
+      ],
+      "c3_mou3": [
+        192,
+        192
+      ],
+      "c3_mou4": [
+        192,
+        192
+      ],
+      "c3_mou5": [
+        192,
+        192
+      ],
+      "c3_mou6": [
+        192,
+        192
+      ],
+      "c3_mou7": [
+        192,
+        192
+      ],
+      "c3_mou8": [
+        192,
+        192
+      ],
+      "c3_mou9": [
+        192,
+        192
+      ],
+      "c4_bhair0": [
+        192,
+        192
+      ],
+      "c4_bhair1": [
+        192,
+        192
+      ],
+      "c4_bhair10": [
+        192,
+        192
+      ],
+      "c4_bhair11": [
+        192,
+        192
+      ],
+      "c4_bhair12": [
+        192,
+        192
+      ],
+      "c4_bhair13": [
+        192,
+        192
+      ],
+      "c4_bhair14": [
+        192,
+        192
+      ],
+      "c4_bhair15": [
+        192,
+        192
+      ],
+      "c4_bhair16": [
+        192,
+        192
+      ],
+      "c4_bhair17": [
+        192,
+        192
+      ],
+      "c4_bhair18": [
+        192,
+        192
+      ],
+      "c4_bhair2": [
+        192,
+        192
+      ],
+      "c4_bhair3": [
+        192,
+        192
+      ],
+      "c4_bhair4": [
+        192,
+        192
+      ],
+      "c4_bhair5": [
+        192,
+        192
+      ],
+      "c4_bhair6": [
+        192,
+        192
+      ],
+      "c4_bhair7": [
+        192,
+        192
+      ],
+      "c4_bhair8": [
+        192,
+        192
+      ],
+      "c4_bhair9": [
+        192,
+        192
+      ],
+      "c4_body0": [
+        192,
+        192
+      ],
+      "c4_body1": [
+        192,
+        192
+      ],
+      "c4_body2": [
+        192,
+        192
+      ],
+      "c4_body3": [
+        192,
+        192
+      ],
+      "c4_brow0": [
+        192,
+        192
+      ],
+      "c4_brow1": [
+        192,
+        192
+      ],
+      "c4_brow2": [
+        192,
+        192
+      ],
+      "c4_brow3": [
+        192,
+        192
+      ],
+      "c4_brow4": [
+        192,
+        192
+      ],
+      "c4_brow5": [
+        192,
+        192
+      ],
+      "c4_brow6": [
+        192,
+        192
+      ],
+      "c4_brow7": [
+        192,
+        192
+      ],
+      "c4_cloth0": [
+        192,
+        192
+      ],
+      "c4_cloth1": [
+        192,
+        192
+      ],
+      "c4_cloth2": [
+        192,
+        192
+      ],
+      "c4_cloth3": [
+        192,
+        192
+      ],
+      "c4_cloth4": [
+        192,
+        192
+      ],
+      "c4_cloth5": [
+        192,
+        192
+      ],
+      "c4_cloth6": [
+        192,
+        192
+      ],
+      "c4_cloth7": [
+        192,
+        192
+      ],
+      "c4_cloth8": [
+        192,
+        192
+      ],
+      "c4_cloth9": [
+        192,
+        192
+      ],
+      "c4_ear0": [
+        192,
+        192
+      ],
+      "c4_eye0": [
+        192,
+        192
+      ],
+      "c4_eye1": [
+        192,
+        192
+      ],
+      "c4_eye10": [
+        192,
+        192
+      ],
+      "c4_eye11": [
+        192,
+        192
+      ],
+      "c4_eye12": [
+        192,
+        192
+      ],
+      "c4_eye2": [
+        192,
+        192
+      ],
+      "c4_eye3": [
+        192,
+        192
+      ],
+      "c4_eye4": [
+        192,
+        192
+      ],
+      "c4_eye5": [
+        192,
+        192
+      ],
+      "c4_eye6": [
+        192,
+        192
+      ],
+      "c4_eye7": [
+        192,
+        192
+      ],
+      "c4_eye8": [
+        192,
+        192
+      ],
+      "c4_eye9": [
+        192,
+        192
+      ],
+      "c4_eyeb0": [
+        192,
+        192
+      ],
+      "c4_eyeb1": [
+        192,
+        192
+      ],
+      "c4_eyeb10": [
+        192,
+        192
+      ],
+      "c4_eyeb11": [
+        192,
+        192
+      ],
+      "c4_eyeb12": [
+        192,
+        192
+      ],
+      "c4_eyeb2": [
+        192,
+        192
+      ],
+      "c4_eyeb3": [
+        192,
+        192
+      ],
+      "c4_eyeb4": [
+        192,
+        192
+      ],
+      "c4_eyeb5": [
+        192,
+        192
+      ],
+      "c4_eyeb6": [
+        192,
+        192
+      ],
+      "c4_eyeb7": [
+        192,
+        192
+      ],
+      "c4_eyeb8": [
+        192,
+        192
+      ],
+      "c4_eyeb9": [
+        192,
+        192
+      ],
+      "c4_fhair0": [
+        192,
+        192
+      ],
+      "c4_fhair1": [
+        192,
+        192
+      ],
+      "c4_fhair10": [
+        192,
+        192
+      ],
+      "c4_fhair11": [
+        192,
+        192
+      ],
+      "c4_fhair12": [
+        192,
+        192
+      ],
+      "c4_fhair13": [
+        192,
+        192
+      ],
+      "c4_fhair14": [
+        192,
+        192
+      ],
+      "c4_fhair15": [
+        192,
+        192
+      ],
+      "c4_fhair16": [
+        192,
+        192
+      ],
+      "c4_fhair17": [
+        192,
+        192
+      ],
+      "c4_fhair18": [
+        192,
+        192
+      ],
+      "c4_fhair19": [
+        192,
+        192
+      ],
+      "c4_fhair2": [
+        192,
+        192
+      ],
+      "c4_fhair20": [
+        192,
+        192
+      ],
+      "c4_fhair21": [
+        192,
+        192
+      ],
+      "c4_fhair22": [
+        192,
+        192
+      ],
+      "c4_fhair23": [
+        192,
+        192
+      ],
+      "c4_fhair24": [
+        192,
+        192
+      ],
+      "c4_fhair3": [
+        192,
+        192
+      ],
+      "c4_fhair4": [
+        192,
+        192
+      ],
+      "c4_fhair5": [
+        192,
+        192
+      ],
+      "c4_fhair6": [
+        192,
+        192
+      ],
+      "c4_fhair7": [
+        192,
+        192
+      ],
+      "c4_fhair8": [
+        192,
+        192
+      ],
+      "c4_fhair9": [
+        192,
+        192
+      ],
+      "c4_mou0": [
+        192,
+        192
+      ],
+      "c4_mou1": [
+        192,
+        192
+      ],
+      "c4_mou10": [
+        192,
+        192
+      ],
+      "c4_mou11": [
+        192,
+        192
+      ],
+      "c4_mou12": [
+        192,
+        192
+      ],
+      "c4_mou13": [
+        192,
+        192
+      ],
+      "c4_mou14": [
+        192,
+        192
+      ],
+      "c4_mou2": [
+        192,
+        192
+      ],
+      "c4_mou3": [
+        192,
+        192
+      ],
+      "c4_mou4": [
+        192,
+        192
+      ],
+      "c4_mou5": [
+        192,
+        192
+      ],
+      "c4_mou6": [
+        192,
+        192
+      ],
+      "c4_mou7": [
+        192,
+        192
+      ],
+      "c4_mou8": [
+        192,
+        192
+      ],
+      "c4_mou9": [
+        192,
+        192
+      ]
+    },
+    "export_sha256": {
+      "c1_body0": "b8caa9aa1fd58aa3106f99b2ce68222a79ed62fc3f495b9354ec6f79caad14b8",
+      "c1_ear0": "f344e395c77e7e97643bde7c27e3674217eb983b2b8bc90f1c426abd99948bec",
+      "c1_brow0": "b9ef91f4b07a74af83a6da85350f57775c786f5242701992d9864c04ca32d24a",
+      "c1_eye0": "6002e2cfdadcef76e94d9682821d3d92e87d21f864378109db9f4259ec7db01f",
+      "c1_eyeb0": "10c57a57333a292d211dbec477c7714c93767e1623af6a1096fee567050887b8",
+      "c1_mou0": "f8b32f999a1491ea6d368f92cda05e5c419103b204e109879f067234d8b99c79",
+      "c1_bhair0": "67c99f3345f7631b2b8297da55f57bc742eb038c4694350046a8ae7974e3aebe",
+      "c1_fhair0": "a309f093bd25e755cbc43caa930ef3685da9d469d9810ee3340cc373b93b36f9",
+      "c1_cloth0": "57b86b0e605fdd2c4076584be87c97c56678f3ef4de9f4a2cc0e5d768061b047",
+      "c2_body0": "b8caa9aa1fd58aa3106f99b2ce68222a79ed62fc3f495b9354ec6f79caad14b8",
+      "c2_ear0": "f344e395c77e7e97643bde7c27e3674217eb983b2b8bc90f1c426abd99948bec",
+      "c2_brow0": "cc926f033a32b424068ff3203f60e6a6ccbb7bc9d51b193a5965be3886b2a95a",
+      "c2_eye0": "b546455fc8b3a1496223e429283c746885af2aeaec16d3281c8d4e930825a892",
+      "c2_eyeb0": "08f305a110e8643b0e9f8913abb1766ccf3581cf18c858c0bf4463d647306a8f",
+      "c2_mou0": "39ac6d3bdc215c3d080b755bd7e129ff20ea774a6aae9cb0d84a10b187e17532",
+      "c2_bhair0": "1f6abcada9e3ce0bdc8373928896f8ffc55d233f9cd3475b63d2d25648f80748",
+      "c2_fhair0": "63febb930c5223e73f6893ace547ba48a2438e0b61a2761355692cded1ebec95",
+      "c2_cloth0": "9776c6d1332b2f2a94484063e35095b6df86ef81ef6fca70e53f5a860eda6b70",
+      "c3_body0": "b6a3c2603f91c08a3c66c6dc2765b4a1cfe96a2bcbcc38fd9774227fe95264a3",
+      "c3_body1": "217d541c6bd36cb487782d54a73300ae500b299a46aa015bf9fad77189a21e78",
+      "c3_body2": "894171e904ad986161d138293396a1e669d3cca24f519cf4f3a9f29cbfae1973",
+      "c3_body3": "176883e874af14722e06dbfeb8c0dd110c1a5b5bba948f02bf51816d149e62d4",
+      "c3_body4": "ce3f69fc24871d95e61b27d25761c49993370caadf30c50894e039098e2618b5",
+      "c3_body5": "66db032e4d23f27cde981039762eb3255ef5fea5a6dccd23cd8ab45c9ea63716",
+      "c3_body6": "5f9158db33d75bee44fd097454c3a8e5baa5b9a44203367d8d151dd3d975c772",
+      "c3_body7": "522caaecf1f6ef5c8753d47c5caed30ac093ba6c1977e95ad1808d185d3decd7",
+      "c3_body8": "69cecfc4734d135e32ff23adedd2d0189eebe07c491e7145875341cc7814df9c",
+      "c3_body9": "e971bb9a5ec47482d550ccf30468ad31dd3c13f0f180c7608952f61af0a20c60",
+      "c3_ear0": "31849a9d50d5a138cd7cd41c104cd18f0b245adbcce829290e33a36475771cf6",
+      "c3_brow0": "e402e8f2c84f6d30d569d9bd0fb4ee491ef2689a09db4a7bc18065ad2e5c64f8",
+      "c3_brow1": "50591af89d9d6e48d93867832c60acc5c5677703211510a4f7904edc5bf98ba6",
+      "c3_brow2": "a18380397e75ceb9de1d1ef22549a4bb3a7da4e63eaa98d8e6e6f99801cefd52",
+      "c3_brow3": "3c46e74948c6f8c8214f92619673f5be53f7c4c7f3d7b849379c54e574f7868c",
+      "c3_brow4": "a43e7e03fdb543d71d10c1ad06f96e5091bcb34ab5a852c1821f12f4fce909f9",
+      "c3_brow5": "538ec5266ffb51143f70f5f85a8f8963af6042fb6d4d32ba7861936cdb3468be",
+      "c3_brow6": "f313e5389e11dd5b455f17fc015c7b4efe5b6773d9aa8d44bc053c48aa986050",
+      "c3_brow7": "3c46e74948c6f8c8214f92619673f5be53f7c4c7f3d7b849379c54e574f7868c",
+      "c3_brow8": "0f064d202f996ebb3b769e83e822f3f54f2048dbc28a3912174ad6b12886e831",
+      "c3_brow9": "eca00fb24ad304eb1ad2c35c80ae45bbdf9ff8f8ae6bfd99257b327df9b1774d",
+      "c3_eye0": "85c66e001e249aeb29be3b9c5f21e6ce4a3ea9fc2ea46446f2bfc288b21190f4",
+      "c3_eye1": "4ba0e9d9d8badcc89f84453657da3c62bc9923d41f2c406ac726d248c8bb00cd",
+      "c3_eye2": "ab476df85cb3e1931b6ec6eb631087755ae06fe6b8eb49ba000dae9a635db7de",
+      "c3_eye3": "2f1311f92dfccaad41babeb8b9915d509aa2fd72226bb5f76363869b309eb2eb",
+      "c3_eye4": "870a10921cbae3fb6264e7a69a0b5b02830e4b6f310c8aa5d601ec6fa9099f6f",
+      "c3_eye5": "2e33c8bc1daf83224e734500ec71e8697bcc87b988f9542ad84aa362d9ee053e",
+      "c3_eye6": "bc7529488c0bc1f2be3a767c9d2a37bc8e8daeed16f196a2a7434606571f40a1",
+      "c3_eye7": "e5b99f0b5cf00d2b2383167b53f7f9eea5a112897b7795c35c24616fb8e5a93e",
+      "c3_eye8": "244170e6dac6026cddee2b19cd77fa5d31fc36d9ec29eef8035c28f211ae2f33",
+      "c3_eye9": "99167c253c8707d7bc689eee8fcf4fa03b0ff74d587bb3d4369a188ddf2ee1ee",
+      "c3_eye10": "45f37505d2c8f74d6deb3926899ec5475696fd591dc4f3b92b5ad5835c36517d",
+      "c3_eye11": "64e0cd47ffffcd4197212f430ed20e6559d5d6d2b05ec6596f35f421a13ada4e",
+      "c3_eye12": "c84222f7902f38d3bf1ef59b3a3e8862b813170bcaa1e51bd8cc0a6d2fede6ae",
+      "c3_eye13": "f68967eee710da6d4b0079f03e9c1cf9e4c5fd143e639545c38a1a139ff121d1",
+      "c3_eye14": "57363cae3cf13323cbcb6d6cfe364d3e417b6f96b82763e676dccfdc5b3b7568",
+      "c3_eye15": "ad75592c00396c578ecc0dc1daa5052d8a4fbd49310bf92886eba782fb195c92",
+      "c3_eye16": "6975442f8e95be59d68a885747f2ef552847751b67d7614db66fa7f64fd823a8",
+      "c3_eye17": "7ab54216e95ce424610eff1ecd0852470ade4bec3f37d39691a05bb1cc34975b",
+      "c3_eye18": "434efea4027afbee021b1480f3760ad5adced2c17d171614b679dd6f6ed7bcd1",
+      "c3_eye19": "0f40d7df1578a03a27e96593b067512aab7b76604b621444360be45181a6edb3",
+      "c3_eye20": "a56560a0ac936b73ee5ea0a58fd77b5738707327ecd063cbef90885b282f8590",
+      "c3_eyeb0": "53a01ef66fd91c617063e359500ac85da3657d44afb2a0f8541b73bd238f88de",
+      "c3_eyeb1": "cf7327b7293570ace09fbaca8b4d5324799acb2d1b3dd4c4479d086458ff9f39",
+      "c3_eyeb2": "553f04cda7dfc90c8b9f57e965b1d73d18d779ffdbeebf06601f419f6bcc3f06",
+      "c3_eyeb3": "a3f9aa19b8ebde0f887d5a79da9747410932820116def8b0f13f576822ec029f",
+      "c3_eyeb4": "f7cc6a6e2dc847278d1d2211243e043c43c2953c1d9c1b339e8e912cddae7867",
+      "c3_eyeb5": "017c5130a7afcdd2f3f3935619ef68c4744697e6acc73b8a7a84252071feb175",
+      "c3_eyeb6": "74fec2bab3d252201b282b9a1798f799fb1850710f84c82ad107e0564179ede1",
+      "c3_eyeb7": "82baf61c214048f6f847ee74835eab488814e64385b77fc731ef8c842d71218b",
+      "c3_eyeb8": "fcaab46baf11b5402c35d1a3980e564443e46853caf14e09248e8986fb0defb2",
+      "c3_eyeb9": "d458d008f154832166d9ca7588b0977b15271c503f04643d5b9c9e8fecbc769d",
+      "c3_eyeb10": "f6b161c0b31502d77a5f78c10d04724be4ed6af3b438f07054de645007bab71c",
+      "c3_eyeb11": "524903199e089334e7b57c83d4e8818b3703df9b005532ccd4bf6dfb9236008a",
+      "c3_eyeb12": "9398b30c05f18d701a086352f19fdab774050f407c6571593bf45f9f82b2f77b",
+      "c3_eyeb13": "7f365772ed6f8738a897156a3c242a53578ca2247cdbaba05bfc20aa690eaeed",
+      "c3_eyeb14": "3c1a5edbbff4205e3e7681fa3081af15cc943ef8654bd159b0cafaf994d483fc",
+      "c3_eyeb15": "9f2a5bdbd8987c59b4c07b8d779f23e20d7ae87ffa15e69d41fbce8e66c91040",
+      "c3_eyeb16": "b35fea6d6745968aff5427c4ead42a0c381595a44584d67f4df6473201445f14",
+      "c3_eyeb17": "56b8151595e2f72529cd14ffd2728030c1857f59718cd2556decd9cd95b17356",
+      "c3_eyeb18": "456ccc045bf14e1ec7d312cd1cdcf64fe513dc8e149b2d606dad3c3bbc5fe549",
+      "c3_eyeb19": "f1741eea5d876f15c34b19b9d2ffd264fa2afe31e0fa8547ea1adf1166627234",
+      "c3_eyeb20": "95b2702c898a1feca06271c14983cb9079e97bdc8ecb5d948716e0329e6fd172",
+      "c3_mou0": "3e383973491bbec40da4325de2501c687157ace7f30709aad1aa7fbb64d85708",
+      "c3_mou1": "8968344e8c5a13b6bdb3d9976e4fc7aeca7c281ad880759af9afb906ff9e66df",
+      "c3_mou2": "7ce6bc8e8c9980025b093edeb53c25b3f87763bb5aca39f2b4ac7aada6cc0c29",
+      "c3_mou3": "6dd71f17675e8490b238212ab5e73f0fdd1e323809eca2d4f6d37a7f4f219437",
+      "c3_mou4": "425ae71f3734e6484c1199129ee933c37a064e0eb10b112df6948277f59b57ab",
+      "c3_mou5": "c6f23485f41bd9b30cbf25c6ea8e7d93cf50ad32a1e5e240f42c50d0f95b6c2b",
+      "c3_mou6": "24aad16f142c5f78dbf05a80122b884f0a3230786f027fbcedb3f727beef754e",
+      "c3_mou7": "40d5219a19031d573867ee387b8c400a44ad16b21790ce4646ed00c2345f1a12",
+      "c3_mou8": "7dbe4e79e460cc11dd77752d505d0704e29932e7c93f99e089fe6d1b49cc7e72",
+      "c3_mou9": "288f243af1a7480b6f750422705d9699ea17bd43f1b10c53fa9942d1d5cea613",
+      "c3_mou10": "5b30e062b2204ea0de10c9171fae5934e6e17bb1c8080a9447fa2b4b09a50aa1",
+      "c3_mou11": "2517fbeee8793067cbdc8a08590f3b97e74f91996f51cd60de8f3f39d2a9198b",
+      "c3_mou12": "5e81929137f546f35f055a19fa6d37f67e638e1260bfd28cef0786e7166e5bc3",
+      "c3_mou13": "f00c0795a2c6de9482e3cbb2cbc503a3df5ee46b7190616d790213fddcd18eb2",
+      "c3_mou14": "1c125a03cfb99e68cedaafc921bbec71229eeea6111e38a5cb11f95182a816e7",
+      "c3_mou15": "a1fc014934d3228222f8e21e6f97b3444425347ececc679b30e35313a664f57b",
+      "c3_mou16": "6919f0ce5a8eab96b0c1b4583ddda1ab2de127afc19113bd3104b970fec666cf",
+      "c3_mou17": "1e991194257b38be1a0e3693670b3b3a662d3f4ee4b631b446fb531e4ee2e4d4",
+      "c3_mou18": "16cd67df003bad477c1eea5ac3e751cfb1fa7334bc3142fe6f859723efdf5f7f",
+      "c3_mou19": "874a3af63682d6ab27f5642205a4683d125c5c5392983835cc3e9d9c15a99763",
+      "c3_mou20": "be175fbfe1ad915e334c354550e37ea15f6835b20383c4a034b7b0c682a1ae76",
+      "c3_bhair0": "34fe7fd54084ac4a24c34bffd85f1404111ebdf7716d2691d7c6af4f67b95623",
+      "c3_bhair1": "baa53b65600d1bd2f7777593faa4392742b4bc09adcbfe8f3bd30f2abfca796c",
+      "c3_bhair2": "7ccab5f1b0a3599c16cae00ef5cdbecc7a2d78dc3cc3bbd6513687988448ddf1",
+      "c3_bhair3": "d2534fd7852c64cf5465be8642b44ae54b9723a1b3383fa088fd6e736b617c97",
+      "c3_bhair4": "43970ef54b3c2d8cb51e800280326de91fa67dbbbc61858b565c5f03bfebe65a",
+      "c3_bhair5": "0f1169184c4b557812590a52e64c2222b2555e87bec4440903eb54dc44a399e4",
+      "c3_bhair6": "9888f62d2ac48c58ea55fe529422cf813514a23100a054d22f9d49cb4e2f4c6f",
+      "c3_bhair7": "35c12ef1232e65be0ef03a4911e07cb0c9ebee37993c29ff9f294ce173ed46b5",
+      "c3_bhair8": "8bf5e0fe1406f44702b15918ad40b20bb3f3bbeb1cfb4b79de0ac2ad76be52fd",
+      "c3_bhair9": "224718a9e30aae10fc457194dceeb1bbaa7ac2084d5a0a601673cbbabe8d29c4",
+      "c3_bhair10": "e4a2b9262299e66fb775db12e08b8278a45785306888001928b5e541cc21f261",
+      "c3_bhair11": "217ae3d540b0dd285ba9e672e9ecef21bf6b201730f05c3d680babb25c486971",
+      "c3_bhair12": "f694ba476a83d6aca7e5e22575b2aceed121d7ad34102fabbe94dd702b79d544",
+      "c3_bhair13": "dca061e85fd346ce0cb218309d680be547083b390d5d45829570568fdecacfd6",
+      "c3_bhair14": "20e97a7d9742b1db70861ea4f0b9aabcc9feda0e154c324e2bec8fe25d6144fc",
+      "c3_bhair15": "4cec22c61d04daa992daeafa5cc6040287a2ddc2fb8ef639fc68562bedaa4f3b",
+      "c3_bhair16": "65122bfbbe64dff0934e2ce33dc9d3f13e523149190e05f8e992343e2bd669d0",
+      "c3_bhair17": "7d8c710e8fe5210ce9e20bfe5114acb68a2e1ff97f534ee106871265f066d581",
+      "c3_bhair18": "4a3b0341c4fed8dee7f4e2d0214e201a4638c95d9304a2d3d8f69f7c02a2d78b",
+      "c3_bhair19": "fd96e2593ce766ebb7f3180257ad8de82e0bd9fe9a42350dc2cbf328c0164e64",
+      "c3_bhair20": "25d4f1637de9bb21173e8770dbc5bdda10669297fda63b89456112d4304ed227",
+      "c3_fhair0": "97279d7cc3ed6b5b8753ec9472e3f2b5038c983534ee2458cf68b41971b9595b",
+      "c3_fhair1": "3161c87d9e1fe5e66acab62149c13f2cbb094b6bcd62f962a01ec4bdbf1ce6fb",
+      "c3_fhair2": "ca7c683592933839de31d6220d1a4b51c62edd2d1c1614cba4464d38d833c85f",
+      "c3_fhair3": "aeda5c4c94c34fc3b50893b0bdca15236a67640fd7f10ae73cf9f5a9445e6c76",
+      "c3_fhair4": "dd3b671c160b8947633c90bf417cdd6b49ec5ad66659c296983b79d6c65833b1",
+      "c3_fhair5": "a734343474240c8ffdced83c72e2fe01a811b76ff5fc4fd16273b2def3c7f91b",
+      "c3_fhair6": "091e17d4959f248e2578f802b5494e959c994c63ea453036a063598e17fcb31b",
+      "c3_fhair7": "173732260429d7351f62c77e6904e1666a9b3b0b7a5e446cc594ec0470bfb506",
+      "c3_fhair8": "ee66499efe8d137a706fffd714e30ee0415daa88777bc502c9b6f26580414b4e",
+      "c3_fhair9": "437906b913e43089dda6ad92224315faebef2a5663d60fc8ba6e39e04e33e404",
+      "c3_fhair10": "a716820062c1b6f595f1d3479b4b5faa9ff787cc2a6803902bb6a8ddc5ebda15",
+      "c3_fhair11": "620b2746ef269ba9a28059ef6c51058690737b1e3696c97dbc210dae026e079f",
+      "c3_fhair12": "7ff80353388a2ef06d854d0d65f5401d8e2ee39e10ed2944e522ed234e3a16f6",
+      "c3_fhair13": "0c9a1440401a3fb87adebd41f17d04203208d316cb449c4c1b15f57c8ebb9f73",
+      "c3_fhair14": "6d7c6b36d6733fae2c738bc3c9da798e5e567af8f99803e97bba0d8d982f59fd",
+      "c3_fhair15": "8facba10c5f159beb8b75cc15134bbdbb8d9675ab24107b34b81807d184ff66e",
+      "c3_fhair16": "38327248d12d1468720fab2cc9770579cd2ea25c7ddcab8eea2ad94e13fca02b",
+      "c3_fhair17": "f70a635c0e0cf1673cce66d30bcf60657089cb2d822526eea03437364ec4f52d",
+      "c3_fhair18": "15cdd440a82551eb693e1531e3f2feb21e2289a86ea38eadcf18c36ef28ed0de",
+      "c3_fhair19": "a07cbf89ec486b4ded129d2a45d2327c6d1861ad673cc937f9596fe229ea4c75",
+      "c3_fhair20": "7c419927e4fc4d035146a9be537ea2d5ca06d3c4251a599e4c2ac1e366ce3979",
+      "c3_fhair21": "b5abc42f7ef6d708d4f3dd5f0aebcc31d11ef2424b747e0315f035ae000b908d",
+      "c3_cloth0": "62b57f70998a4bfa8cc614a7777495bfffc843c0624e84a910f2269d35b5bc91",
+      "c3_cloth1": "29e34b667826369eebbbb03cf31a90804b3787c4abd050fdb1204976bf2af929",
+      "c3_cloth2": "25478754c81e7e63cb320ae1be8279b824c7e10423cf4994cef3bea422bc0952",
+      "c3_cloth3": "9cf3ee78083f4b86814ddb7434340efc44959d19c8bf9eba9d4c49f1be010c37",
+      "c4_body0": "cc38349bf58c4891fbeea8e43a1d6a4022ee358a6df2a04e3ae9be83b5ae9a57",
+      "c4_body1": "98f867d52e3d5c73713571a580d021cfa320871b4104f12c8b779453ed9c4e71",
+      "c4_body2": "deb983bd864f44461cde15aeab4eef2c85b8955b03fdee6c66dea9b4c28f180f",
+      "c4_body3": "e209d7f805174995cad46c1f1ab7cc4bfb97f77b643c089e9324971bc7d45753",
+      "c4_ear0": "775da9013b8a432211e5f8cbfb5704f29ac036d25bab25f23a23dc244fdd6df3",
+      "c4_brow0": "a97ba28cdd9239a50d04384345963b600e6243653dad90fcab7c4f4578d89acf",
+      "c4_brow1": "34b941927d2b031a00f66d3e57fa80592868ec7f356e4b54d6e3a623d38a347b",
+      "c4_brow2": "19ec0bce1f55b8366b2f4122ece88d07b4c904e51d059789ee43d4abd638df0d",
+      "c4_brow3": "3c20f43fdcc50b5dbc1f6dbbb1a6be31acd1f6759ab8b11863dede997932d1de",
+      "c4_brow4": "afc292c99b74febc881ce00dfa950b42f915651b7951a89f3bd1b51f154f6008",
+      "c4_brow5": "7ceb0769b84f80dafd84ac865492b1327b476e608eaca34ccca28a05d44af004",
+      "c4_brow6": "d8ccce4647581d425fe06da43f6d79ecafe31a4bbfb33e32c7e2364567e605ee",
+      "c4_brow7": "ea622896573c0f5d3330f1dc02eb142bcd47395fcbf5c8945c778a8f6ba80183",
+      "c4_eye0": "fe26bacf5a9122de4599a3afd3347da6e6da3af1d0b30a73f1dd87e9511dbdb4",
+      "c4_eye1": "684092169024f5d9624869467748eeda52fae21c7fb1cf67b5bdb3242ded8c6a",
+      "c4_eye2": "a0de40da39dd0c6e38e068d54733a244ad270e65d6abba2baf07fd56abf8f255",
+      "c4_eye3": "697dcb80b160af4c5cb483032230ec4ce5d60429fde0eca479979b02975976e2",
+      "c4_eye4": "009e78da4fc20888357eed71da1726ef559e1899b52a6e3abad14d8680d85705",
+      "c4_eye5": "e863a4eedf9dbf225a6d8df416fe0585ca0365e1b5576931e2ef44f6dd009531",
+      "c4_eye6": "d0043948f43509657f21818368b181ec0a12dcc735dbca890b51b47b979681fd",
+      "c4_eye7": "34727a9974bde23722764f92782a665c9e7746618fa848b71bba234bc78c34d0",
+      "c4_eye8": "2c5a95b78bec60dece9548135374cdfd1b19f019a6bf930a4592a9dadb53627e",
+      "c4_eye9": "65a8dcf4791b5f12e3f2f2b6a5376fd71ff1f3f9e93d393b61277e36cc7a4fc7",
+      "c4_eye10": "30ecffe3f16aa7103d1afd6c87fab3dfaf516ca1806bef3a745e8887c7042795",
+      "c4_eye11": "15ac79e08414547e88a3bf2f954ab5905e75d52f033d63e896c9fff587b71ab1",
+      "c4_eye12": "1fcb2365a6e1bafaebcbde10b769bbec23020b557dd93d1b3083b5689d60fd0a",
+      "c4_eyeb0": "3bb39896cd6587187865f2660672fd0e65d600fedefb2a346aeb397c56229921",
+      "c4_eyeb1": "11beea27b5ca00f75f01365b13aba0b367eee241cc9fd50d8e25064164d9a671",
+      "c4_eyeb2": "a3ced3afcd4cf06db3b4c80f1d951cccdd9ea5e69b46c0e1e274a9c6a306296a",
+      "c4_eyeb3": "8d37ddf9132c80b40339b8c0d4d3db7c626f1b055e30814c6cd3dff107c181d1",
+      "c4_eyeb4": "28e3eb27ad5b04c09b017fc4165459324838142d270f9873ab62df202a602813",
+      "c4_eyeb5": "8e20c81416646760815cbb0528fa7f7b7c1ac92a10dc2b153e08b7d2563db3b1",
+      "c4_eyeb6": "7d6dc4e6dadc60ff1c38bc031de8e5d687792424a2a3f364c524aa559dff5cb7",
+      "c4_eyeb7": "56f3d4d4dc4016a502025cbfb7438e6805a50289018c43c46e56ac8d69d2c351",
+      "c4_eyeb8": "9df2bd69a6cfb427194c926083a5ae68a03f101f90b3a224db617a7dc30683b5",
+      "c4_eyeb9": "98a13d400dc5d5b8628d480f89a1943c27415c41caf6081106f269455d2f9cc7",
+      "c4_eyeb10": "f454403b5be9f8eb3ad6eb04cf989958fb0c9f0976b4a1d0532484942aa0c9ba",
+      "c4_eyeb11": "ced416eef2bb25210276c681814682c724e9df6d886d92de8acf148c1c8f1049",
+      "c4_eyeb12": "0c220d3a9977042232b204879d9978d846efa5301c2114237c6d5191bc5598cd",
+      "c4_mou0": "88c6c3e46f9aa68ce7fbb518b03ab483e61968bd4400fc5efd13d33d354bd327",
+      "c4_mou1": "a5fd80f37d57869c8cf4395f887f806ab925fa3baa86faf413d5abf4e584da4e",
+      "c4_mou2": "aa1ea9c3d4c032fa48999b62d54f4773eede3824403647add0667b9a99f53ee8",
+      "c4_mou3": "3854622774c8699b59f98ebc5e2443f83b2c79561ae8ed0bef0391185a960fc2",
+      "c4_mou4": "43c3d880026ff2bc987caccd3dc9904c41aab695521a845e5572cfdaaa640baf",
+      "c4_mou5": "391bab6d0858dbc06e6f7c10056455d8219eae5d574bac0c434147339e209536",
+      "c4_mou6": "2005db1b5adfb8e4006e2bd8c6f07265969126f26a9b76e15e29ba48a24acde2",
+      "c4_mou7": "d0ade79725ea5803abe88a2ae66da3ada03b66367458a2dd00fb7b5728dc13ec",
+      "c4_mou8": "1d4b7a7faf7690b01327666b4864e2f7053127e6cb853942e1ceedcc2f009d67",
+      "c4_mou9": "9b1d327b6ef855e001e4a501cf3b74087138ce9c72afdc4d2b283ccd0d6e9adb",
+      "c4_mou10": "80df41cfcdbe3937be56a0ab07bbc95253be9052628fbf77cd3a29585e4c7ccc",
+      "c4_mou11": "ea9c94d0a9d779ed97e46fd80b800fe2501bd550ddbee68a39696aac74a5c873",
+      "c4_mou12": "3586be8fea0eaf9380cb000ac9df15ee97f10dc56033c28110c2e8e7ed8ea5ce",
+      "c4_mou13": "4d9a83aae54ea123defb380bb680d7a545b98c7d83b06b7d7c88cb18c82c9e88",
+      "c4_mou14": "9751e78860c23e4044e17ffa5656dbeea0f2bf09864f2e01adea7ce283afed6c",
+      "c4_bhair0": "85f83aaa9f1852681f607c882e351ac32cba823b88f8af45723f75b0535a23a0",
+      "c4_bhair1": "6f5b270b25f9a21e90d86081744b469c09c96b7f55fe4e9a83ccdd9ccb08803c",
+      "c4_bhair2": "db2054172abffb0cdf969468a4c9c6494476695e14311179b947594a1212f5e7",
+      "c4_bhair3": "936979737b0a7273910d6ddf10c65e12921ea802a38907ce15e977619fb66001",
+      "c4_bhair4": "42453950a6ebf226b6e01f3fd937165c9a9327da98fb18e08fb592ffc52aaf1c",
+      "c4_bhair5": "3468b2598efb4b2cb673e553beae6aa7ffb26747157f6ec31dfddc20f6f281d4",
+      "c4_bhair6": "30fe42eeb89280c37251f0c362e327ff9b9e903fc2737b883bbdfecef4bd8b40",
+      "c4_bhair7": "6826b793b2b0b599aaee90865bb2ed4e19ce3018e1934c8403c62726921ef90d",
+      "c4_bhair8": "ca385eeb3444a29290f541de739a1a4b9a8edc587eba951b7498425b9a2b968c",
+      "c4_bhair9": "e74efc41c812eee5633b83d3d7397c8ea8d43da47d5ae04996f131f890846511",
+      "c4_bhair10": "ad320031aed08f309e5a379cba0e93558180892fab71fa2c6f090760d8461ad2",
+      "c4_bhair11": "ac545d640cc3831d643bff7350b2a6d25e62546a3cfb54f0a26bf848398ffec9",
+      "c4_bhair12": "ea5ff0894d7bec68282d0fd0222342e76fd1bbdd88799af4f0cb989258d11fde",
+      "c4_bhair13": "97a411f1df98eeb403d77682b611bc422c5852bd9e68356e2cc0aff9a9a59087",
+      "c4_bhair14": "54fe5ff871006168a8786e6f1687292fdaab2ade42fbac524080a84dca8695a7",
+      "c4_bhair15": "c887f41db9d77b8f95e7c1c30859ab67de586575e4eb5615ef0c5dd6fc6a11eb",
+      "c4_bhair16": "fb81eb8acb3c6b54304d6cc78a23909aa4498f14da145865817ccbe570f7b67d",
+      "c4_bhair17": "798084ec4fee1b07851c2bbf7490f813931fe9da5c8d2e1eb06208e446991035",
+      "c4_bhair18": "f993147cadf2971d2c928130268ef51ff01acb2530c46d17d06ac22b1590a792",
+      "c4_fhair0": "75deb0dbedff34faa81855983a6312352fe359aabef4d78087473ea9ae604386",
+      "c4_fhair1": "7bf908de463a33ad9cd1d5e589b4c9cda2e7690fe9b8de18fadeaf777dd700c1",
+      "c4_fhair2": "692aaa835c949c848782a8892d921ed85ccb6b95394c6e6383ce5f605a281267",
+      "c4_fhair3": "895b005eab42eeb636d4f68d893b4a77b15733855f6acfe67767be6cb9570fa3",
+      "c4_fhair4": "088d6903225d3ca54d7e17c5e58d3465d2a33ef5eff05a2976e5d859b6b78f14",
+      "c4_fhair5": "148cc30a4340bfd06c0cd13bf3ba0f52bb3d2f72f17c6029b3622c9e6238079b",
+      "c4_fhair6": "0fad1111b425b73e33c42f2e2633292ae2cec69ea4a62e822f24d0f055d2f53b",
+      "c4_fhair7": "3041dcff77fb818c1251ef80cb22cc041c4b45757c1bab4a4550ad395b7695c1",
+      "c4_fhair8": "7192948e80dba1527fd50134360f9d898ac11c53f07034521d2f72e8729a0dd8",
+      "c4_fhair9": "4ab1b3a55b5f6bd4963469f49184f69afd3b413a9fe7ff7bf1d0645df07642e3",
+      "c4_fhair10": "fac9dc8ed8749e5fb86ec9cbfac5f48ff05acac2d78f22664b1222193e1fe609",
+      "c4_fhair11": "a8be42125e8018b86915d42100d8f2d4c2842d2c04ea4c8fdf52b0f88ab6509a",
+      "c4_fhair12": "b2927868b91268f056aa3b383235eae5be1adbd938ef592f663e0f10e83597f2",
+      "c4_fhair13": "9724956f7d00c5275e798fb4f94b5959ef866663115876fa00017c6503e1b5a8",
+      "c4_fhair14": "f580bec5e5ae6f2638f0a0d16274f38a0047b6a42e7bf0c3f1178c4ed4be772d",
+      "c4_fhair15": "906a60e57022b7d3eb8fdbf8c78c7f1f4819777b574b8feaf2693300926dfa4f",
+      "c4_fhair16": "56c0e6420df2ff183a77d128ab466e6aebf228433d9e09f2a3ebf0e0389afc0e",
+      "c4_fhair17": "3944ac0976687e90a2046f6e9456c15d1bef5ef7954842531f7957782b81ee0e",
+      "c4_fhair18": "04a0e2105c11053d63282f2e6ab7325312327498d20e3f96d7d0e10cae34dc19",
+      "c4_fhair19": "b68ec8a7b2a603e057453c2f4bcd597f56e8a6452d592e475266fb30a4a6f0d6",
+      "c4_fhair20": "6f4f172e159283ddbf6f6599d3a11975dfd084a914a1ada11033b28dacaaf093",
+      "c4_fhair21": "79d8cb67ca643cf31e720e2cb519bc40d56ad4a81751608da8194649bd7a8842",
+      "c4_fhair22": "01dd3d86d26edd2ad28f79c94ddf8873e3a4daf044fd9b4f8370d09645ab8e0e",
+      "c4_fhair23": "bc2730649345fb5991c1e9f7e64890e206bbd5d4321d0299afbc2c6ed3dfc8e0",
+      "c4_fhair24": "ed8f4b3073622cac6fa1eed74345950155b8513bccaaf889cab9ad8bd53b1745",
+      "c4_cloth0": "327836f36fd0ea1042b95f1fee38974ca52b35bce44256b7f0dfc5d3231a04ad",
+      "c4_cloth1": "0de56b2abefd04dee2a5af9bcc9b5be9eecd5cfe8aac274c9c08d9860539e4c4",
+      "c4_cloth2": "8637615211944c125dbbcdccdd639ed168de86c769297a1b9b031c7f938e00a1",
+      "c4_cloth3": "28a8de7e956b692e8a7580c3529fee9182824f9a108046e74b5c87e06d9a6f95",
+      "c4_cloth4": "dd7bd924750318865a1899f3e7ca2b4f765bf5576538f37c982b0e53e6c52264",
+      "c4_cloth5": "ba9aa354d25823b2438b81505a9b2e2a8a6a389a865321f323adb4d9564b99c7",
+      "c4_cloth6": "69591b2357abc207f906b2bc6826d97b626038f5a4e04db72e093d076e12cfdc",
+      "c4_cloth7": "fef1cb3791d3db73b413f4cb2a97a8cce1f3055b7b9c01a7d233a2a81e5f2268",
+      "c4_cloth8": "8778b010b33a4cffe1e3d2b61f40c276253ead8748286e92744296d7fec1f245",
+      "c4_cloth9": "599524b3d36d599d6c44b1536eb8714b79e6d33c425260d22f145eedf6bd6172"
+    }
+  },
+  "face_sprite_geometry": {
+    "sprite_count": 261,
+    "source_frame": [
+      192,
+      192
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "pixels_per_unit": 100.0,
+    "export_manifest_matches_source": true
+  },
+  "face_camera_prefab_layers": [
+    {
+      "game_object": "body",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 9.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_body3",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "tattoo",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        8.5
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 8.5,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_tattoo0",
+      "default_materials": [
+        "Sprites-Default"
+      ],
+      "default_rgbma_parameters": null
+    },
+    {
+      "game_object": "bhair",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 8.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_bhair4",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "ear",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 7.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_ear0",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "ear_1",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        6.57
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 6.57,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_ear0",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "cloth",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 6.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_cloth8",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "brow",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 5.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_brow1",
+      "default_materials": [
+        "Sprites-Default"
+      ],
+      "default_rgbma_parameters": null
+    },
+    {
+      "game_object": "eye",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 4.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_eye1",
+      "default_materials": [
+        "Sprites-Default"
+      ],
+      "default_rgbma_parameters": null
+    },
+    {
+      "game_object": "eyeb",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 3.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_eyeb1",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "mou",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 2.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_mou7",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "fhair",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 1.0,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_fhair3",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    },
+    {
+      "game_object": "tattoo0",
+      "local_position_xyz": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "local_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position_z": 0.5,
+      "sorting_order": 0,
+      "sorting_layer_id": 0,
+      "renderer_enabled": true,
+      "default_sprite": "c4_fhair3",
+      "default_materials": [
+        "rgbma"
+      ],
+      "default_rgbma_parameters": {
+        "_Hue": 0.0,
+        "_Sat": 1.0,
+        "_Val": 1.0
+      }
+    }
+  ],
+  "native_tattoo_route": {
+    "age_field_offset": "0x30",
+    "fami_field_offset": "0x34",
+    "adult_gate": "age > 14; ages 0..14 branch before the selector-driven adult sprite route",
+    "renderer_fields": {
+      "fami_7": "tattooRenderer@0xa0",
+      "fami_6": "tattooBackRenderer@0xa8"
+    },
+    "routes": [
+      {
+        "fami": 7,
+        "appearance_vector_slot": 1,
+        "sprite_suffix": "tattoo0",
+        "game_object": "tattoo",
+        "position_z": 8.5,
+        "material": "Sprites-Default"
+      },
+      {
+        "fami": 6,
+        "appearance_vector_slot": 1,
+        "sprite_suffix": "tattoo5",
+        "game_object": "tattoo0",
+        "position_z": 0.5,
+        "material": "rgbma",
+        "rgbma_parameters": {
+          "_Hue": 0.0,
+          "_Sat": 1.0,
+          "_Val": 1.0
+        }
+      }
+    ],
+    "other_fami_values": "Both tattoo renderers are disabled before the family selector; values other than 6 and 7 do not enable a tattoo in this block.",
+    "sprite_frames": [
+      192,
+      192
+    ]
+  },
+  "tattoo_sprite_assets": {
+    "expected_count": 4,
+    "exported_count": 4,
+    "missing": [],
+    "frame_size": [
+      192,
+      192
+    ],
+    "source_frame_dimensions": {
+      "c3_tattoo0": [
+        192,
+        192
+      ],
+      "c3_tattoo5": [
+        192,
+        192
+      ],
+      "c4_tattoo0": [
+        192,
+        192
+      ],
+      "c4_tattoo5": [
+        192,
+        192
+      ]
+    },
+    "export_sha256": {
+      "c3_tattoo0": "2003019dfe67e1c078b624e8c2af3743aa968b20ce5030893e755f27523e6588",
+      "c3_tattoo5": "9601a45185cc4ff7eb8ede5d9d0858a1ea46c29bdbb3cff4d64d18540a03f6b0",
+      "c4_tattoo0": "1c72eaaefd406b3b751fc995f2856871865fe5e7c44640af66ba64756367c2ca",
+      "c4_tattoo5": "09f7ec06afbb4777bc97ae0485820aca34dbc91948629c5c90dcf6f89900a1f9"
+    }
+  },
+  "face_camera_prefab_cloth_default": {
+    "game_object": "cloth",
+    "renderer_enabled": true,
+    "sprite": "c4_cloth8",
+    "material": "rgbma",
+    "rgbma_parameters": {
+      "_Hue": 0.0,
+      "_Sat": 1.0,
+      "_Val": 1.0
+    },
+    "interpretation": "The shipped prefab begins with an enabled cloth renderer, c4_cloth8, and neutral RGBMA parameters. The slot-9 sentinel branch does not clear or disable this renderer; earlier/runtime overrides and final rendered pixels still require comparison."
+  },
+  "browser_model": {
+    "layer_stack_back_to_front": [
+      "body",
+      "fami-7 tattoo",
+      "back-hair",
+      "ear",
+      "ear-back",
+      "cloth",
+      "brow",
+      "eye",
+      "eye-detail",
+      "mouth",
+      "front-hair",
+      "fami-6 tattoo"
+    ],
+    "child_route": "c1/c2 families with selector index 0 at age <= 14",
+    "adult_route": "c3/c4 family and native vector indices at age >= 15",
+    "color_inputs": "four HSV triplets from native vector slots are bound to the exact native _Hue/_Sat/_Val Material.SetFloat string properties; raw ARM64 and IL2CPP StringLiteral analysis verifies all 12 callsites and their integer scaling, while the color transform is algebraically derived from the bundled Metal fragment shader",
+    "rgbma_shader_analysis": "research/evidence/native-person-rgbma-shader-analysis.json",
+    "palette_selector_vector_mapping": {
+      "analysis": "research/evidence/native-person-palette-analysis.json",
+      "body_and_eye": {
+        "bodycolor": {
+          "appearance_vector_slots": [
+            10,
+            11,
+            12
+          ],
+          "selector_count": 8,
+          "writer_callbacks": [
+            "root+<>c__DisplayClass80_0.<showcreatface>b__2()",
+            "root+<>c__DisplayClass80_0.<showcreatface>b__3()"
+          ]
+        },
+        "eyecolor": {
+          "appearance_vector_slots": [
+            13,
+            14,
+            15
+          ],
+          "selector_count": 9,
+          "writer_callbacks": [
+            "root+<>c__DisplayClass80_0.<showcreatface>b__6()",
+            "root+<>c__DisplayClass80_0.<showcreatface>b__7()"
+          ]
+        }
+      },
+      "preview_behavior": "The creator palette page applies selected native body/eye selector rows to a copied 22-slot vector for preview; it does not persist the edited vector to a disciple."
+    },
+    "saved_person_appearance_import": {
+      "native_save_table": "persons_face",
+      "record_payload_field": "re",
+      "vector_type": "Int32[22]",
+      "person_id_vector_slot": 0,
+      "runtime_lookup_dictionary": "dns.personsface",
+      "runtime_lookup_field_offset": "0x40",
+      "join_rule": "Match the saved vector's slot 0 to person.id; skip malformed or ambiguous vectors."
+    },
+    "limitations": [
+      "The matrix preserves the recovered shader algebra but not intermediate GPU half-float rounding; Unity color-space transfer and original-app rendered pixels are not compared.",
+      "The exact native _Hue/_Sat/_Val parameters, vector slots, scaling, and string-overload call targets are statically verified; controlled original-app pixel parity is not available.",
+      "person.facekey/facevalue list semantics remain unmapped; the 22-slot appearance vector is stored separately in persons_face and joined by its slot-0 person ID. Palette preview edits are temporary copies and do not persist to a disciple.",
+      "Tattoo selection, sprite layers, and prefab child x/y, rotation, and scale are statically mapped; portrait-cache behavior and controlled original-app screenshots remain unverified."
+    ]
+  }
+}

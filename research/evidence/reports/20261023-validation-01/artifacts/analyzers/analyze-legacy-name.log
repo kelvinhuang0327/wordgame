@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:legacy-name
+> .venv/bin/python scripts/analyze_native_legacy_name.py
+
+Verified lazy legacy name getter/generator, all 16 Traditional Chinese lookup keys, and installed source hashes; wrote research/evidence/native-legacy-name-analysis.json

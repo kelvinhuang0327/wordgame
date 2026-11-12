@@ -1,0 +1,56 @@
+{
+  "status": "PASS_SOURCE_MATCHED_NATIVE_SIDEBAR_SCREENSHOT_TOOLTIP_REPLAY_BLOCKED",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "executable_sha256": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
+    "sha256_matches_installed_main_executable": true
+  },
+  "capture": {
+    "evidence_id": "ev_73d5eac775d16cacc16c5c8b083b10b62f8f552313ec3a5155575432fa6335fc",
+    "authority": "shipped-artifact",
+    "confidence": "observed",
+    "pid": 73079,
+    "window_id": 4091,
+    "window_title": "建立门派",
+    "method": "REA capture_native_ui_scenario",
+    "actions": [
+      {
+        "kind": "wait",
+        "milliseconds": 50
+      }
+    ],
+    "screenshot": {
+      "sha256": "f7a460aa48ecdd321d354f299311a32180c45b3324f21d612595d5ea14e985ea",
+      "width": 1065,
+      "height": 776
+    },
+    "evidence_snapshot": "research/evidence/native-overview-help-rea-session.json",
+    "evidence_snapshot_bytes": 6775477,
+    "session_evidence_ids": [
+      "ev_73d5eac775d16cacc16c5c8b083b10b62f8f552313ec3a5155575432fa6335fc",
+      "ev_d942024480540b5a7ed8e17c9bf173a35c5acd434fa1c6b53be3a5c79c3d7398"
+    ]
+  },
+  "visible_sidebar_text": [
+    "內門弟子 546/3387",
+    "外門弟子 8080/8080",
+    "閒置弟子 580+0/年",
+    "庇護民眾 456.52萬+32.40/旬",
+    "庇護人數上限 3474.47萬",
+    "飛升人數 24",
+    "天梯修復進度 100/100"
+  ],
+  "blocking_modal": "是否使用九轉還魂丹復活掌門？選否則需在宗門中選擇新的掌門。",
+  "tooltip_replay": {
+    "status": "NOT_PERFORMED",
+    "reason": "The modal asks for a save-changing choice; no button was pressed to preserve the original app state."
+  },
+  "limitations": [
+    "This is one screenshot-only observation; no tooltip was opened.",
+    "Popup layout and pixel parity remain unmeasured.",
+    "The native capture reports that app state is left as-is and does not attempt restoration."
+  ],
+  "checked_at": "2026-10-26T06:38:57+08:00"
+}

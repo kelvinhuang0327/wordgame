@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "PASS_READ_ONLY_CURRENT_INSTALLED_SAVE_CONVERSION_AND_LOOPBACK_IMPORT",
+  "checked_at": "2026-10-29T08:31:52+08:00",
+  "target": {
+    "application": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source": {
+    "table_files_read": 90,
+    "live_person_rows": 2741,
+    "live_person_table_sha256": "adc0efea9bfb21bf35b997dc8b743cb05ba8f91f618a314adc033cd3d669e045",
+    "live_person_table_hash_stable": true
+  },
+  "conversion": {
+    "game_save_valid": true,
+    "people_imported": 2741,
+    "people_rejected": 0,
+    "people_with_finite_imported_expspeed": 2741,
+    "dead_people_archived": 18481,
+    "history_records_archived": 168346,
+    "books_imported": 239,
+    "legacy_records_imported": 690,
+    "equipment_imported": 29034,
+    "equipment_available": 29272,
+    "decoded_tables": 18,
+    "decoded_maps": 6,
+    "archive_record_count": 260490,
+    "archive_stored": false
+  },
+  "side_effects": {
+    "writes_to_installed_save": false,
+    "writes_to_browser_storage": false,
+    "uuid_or_person_values_emitted": false
+  },
+  "limitations": [
+    "This verifies one installed snapshot through in-memory conversion and local save validation; it does not verify original-app reload acceptance or gameplay equivalence.",
+    "The original loader behavior for omitted or malformed _expspeed remains unverified."
+  ],
+  "loopback_verification": {
+    "status": "PASS",
+    "command": "npm run verify:native-save-current-import",
+    "verifier": "scripts/verify_native_save_current_import.mjs",
+    "endpoint": "http://127.0.0.1:4174/api/native-save/import",
+    "http_status": 200,
+    "game_save_valid": true,
+    "people_imported": 2741,
+    "people_rejected": 0,
+    "finite_expspeed_imported": 2741,
+    "decoded_tables": 18,
+    "decoded_maps": 6,
+    "archive_record_count": 260490,
+    "archive_stored": false,
+    "writes_to_installed_save": false,
+    "writes_to_browser_storage": false,
+    "checked_at": "2026-10-29T08:31:52+08:00"
+  },
+  "full_suite": {
+    "status": "PASS",
+    "command": "npm test",
+    "runtime": "Node v20.19.5",
+    "passed": 616,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 7597,
+    "checked_at": "2026-10-29T08:31:52+08:00"
+  }
+}

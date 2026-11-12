@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:person-book-effects
+> python3 scripts/analyze_native_person_book_effects.py
+
+{"output": "research/evidence/native-person-book-effects-analysis.json", "status": "PASS"}

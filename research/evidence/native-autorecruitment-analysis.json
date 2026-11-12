@@ -1,0 +1,4200 @@
+{
+  "status": "PASS_HASH_PINNED_PARTIAL_AUTORECRUITMENT_ROUTE",
+  "target": {
+    "app": "/Applications/建立门派.app",
+    "framework_path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "cpp2il_person_txt_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "cpp2il_root_txt_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "cpp2il_equip_txt_sha256": "10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75",
+    "cpp2il_equip_fields_cs_sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530",
+    "cpp2il_dns_txt_sha256": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
+    "cpp2il_loadoldsave_txt_sha256": "c0d6166bd5f8557cfd421a0f74c0449c64cd275b05a31f42ac567e602afd9e01",
+    "cpp2il_dictionary_txt_sha256": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
+    "cpp2il_keyvaluepair_txt_sha256": "a771bfc54d812cfea4ea02b5b0f302183bed13904aedd20dd319d7f525748ff4",
+    "cpp2il_int32_txt_sha256": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+    "cpp2il_transform_txt_sha256": "81d9a4f3374450752309766a17fd60eb0fadffcccda76938afe338ddd9c29d35",
+    "cpp2il_component_txt_sha256": "1914b874501c7bb04b2425e4aa9f0bd81065343d07980305b687bc8c6710936c",
+    "cpp2il_random_txt_sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
+    "cpp2il_generic_list_txt_sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "resource_export_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "method": "person.addday()",
+  "route": {
+    "entry": "0x00B13710",
+    "creation_call": "0x00B13844",
+    "fallback_exit": "0x00B139DC",
+    "one_in_7200_gate": {
+      "random_value_call": "0x00B13714",
+      "threshold_float32": 0.00013888889225199819,
+      "threshold_bits": "0x3911A2B4",
+      "continues_when": "Random.value < float32(1/7200); equality and larger values branch to 0x00B139DC"
+    },
+    "population_gate": {
+      "random_value_call": "0x00B13730",
+      "count_call": "0x00B13764",
+      "threshold": "10.0f / Dictionary.Count",
+      "continues_when": "saved Random.value < threshold; equality and larger values branch to 0x00B139DC",
+      "count_receiver_identity": "dns.persons0: Dictionary<Int32, person>, static field +0x38",
+      "count_receiver_address": "0x00B13750 loads [dns.static_fields + 0x38] after resolving the dns TypeInfo global at 0x1E3ACB0",
+      "count_receiver_type_info": {
+        "usage_global": "0x1e3acb0",
+        "encoded_usage": "0x20008b6d",
+        "usage_kind": "TypeInfo",
+        "metadata_usage_index": 17846,
+        "type_pointer": "0x1ea3bc8",
+        "il2cpp_type": 18,
+        "class_metadata_index": 4126,
+        "class_name": "dns"
+      },
+      "count_receiver_field_declaration": "public static Dictionary<Int32, person> persons0; //Field offset: 0x38",
+      "count_semantics": "Dictionary live-entry Count after root.ctoday rebuilds persons0 from persons entries whose IDs pass root.checklive",
+      "registry_lifecycle": {
+        "status": "CHECKLIVE_FILTERED_PERSONS_REBUILT_EACH_MAINLOOP",
+        "declarations": {
+          "persons": "public static Dictionary<Int32, person> persons; //Field offset: 0x30",
+          "persons0": "public static Dictionary<Int32, person> persons0; //Field offset: 0x38"
+        },
+        "type_info_resolution": {
+          "root.creatperson": {
+            "usage_global": "0x1e3acb0",
+            "encoded_usage": "0x20008b6d",
+            "usage_kind": "TypeInfo",
+            "metadata_usage_index": 17846,
+            "type_pointer": "0x1ea3bc8",
+            "il2cpp_type": 18,
+            "class_metadata_index": 4126,
+            "class_name": "dns"
+          },
+          "dns..cctor": {
+            "usage_global": "0x1e3acb0",
+            "encoded_usage": "0x20008b6d",
+            "usage_kind": "TypeInfo",
+            "metadata_usage_index": 17846,
+            "type_pointer": "0x1ea3bc8",
+            "il2cpp_type": 18,
+            "class_metadata_index": 4126,
+            "class_name": "dns"
+          },
+          "root.varinit": {
+            "usage_global": "0x1e3acb0",
+            "encoded_usage": "0x20008b6d",
+            "usage_kind": "TypeInfo",
+            "metadata_usage_index": 17846,
+            "type_pointer": "0x1ea3bc8",
+            "il2cpp_type": 18,
+            "class_metadata_index": 4126,
+            "class_name": "dns"
+          },
+          "root.loadoldsave": {
+            "usage_global": "0x1e3acb0",
+            "encoded_usage": "0x20008b6d",
+            "usage_kind": "TypeInfo",
+            "metadata_usage_index": 17846,
+            "type_pointer": "0x1ea3bc8",
+            "il2cpp_type": 18,
+            "class_metadata_index": 4126,
+            "class_name": "dns"
+          },
+          "root.ctoday": {
+            "usage_global": "0x1e3acb0",
+            "encoded_usage": "0x20008b6d",
+            "usage_kind": "TypeInfo",
+            "metadata_usage_index": 17846,
+            "type_pointer": "0x1ea3bc8",
+            "il2cpp_type": 18,
+            "class_metadata_index": 4126,
+            "class_name": "dns"
+          }
+        },
+        "initializer": {
+          "method": "dns..cctor()",
+          "persons_dictionary_constructor": "0x00B2DDA8 -> Dictionary<Int32, person>..ctor() at 0x00CBF3DC",
+          "persons_field_store": "0x00B2DDB4 -> dns static field +0x30",
+          "persons0_dictionary_constructor": "0x00B2DDD0 -> separate Dictionary<Int32, person>..ctor() at 0x00CBF3DC",
+          "persons0_field_store": "0x00B2DDDC -> dns static field +0x38",
+          "interpretation": "dns.persons and dns.persons0 are separately allocated dictionary instances"
+        },
+        "mapped_creator_insert": {
+          "method": "root.creatperson(System.Int32 type, System.Int32 level)",
+          "receiver": "dns.persons at static field +0x30",
+          "key": "the generated person ID retained in W20",
+          "value": "the generated person instance retained in X19",
+          "dictionary_set_item": "0x00B56308 -> Dictionary.set_Item at 0x00CC0444",
+          "scope": "This pinned insertion site targets persons; it does not establish that persons0 has the same members."
+        },
+        "independent_clear_paths": {
+          "root.varinit": {
+            "persons_clear": "0x00B4F080 -> Dictionary.Clear at 0x00CC0D74",
+            "persons0_clear": "0x00B4F098 -> Dictionary.Clear at 0x00CC0D74"
+          },
+          "root.loadoldsave.MoveNext": {
+            "persons_clear": "0x00C09418 -> Dictionary.Clear at 0x00CC0D74",
+            "persons0_clear": "0x00C09430 -> Dictionary.Clear at 0x00CC0D74"
+          }
+        },
+        "repopulation": {
+          "caller": "root.mainloop0() calls root.ctoday() at 0x00BCD284 before root.addday() at 0x00BCD444",
+          "method": "root.ctoday()",
+          "steps": [
+            "Clear dns.persons0 (+0x38) at 0x00BCE718.",
+            "Enumerate dns.persons (+0x30) from 0x00BCE764; loop with MoveNext at 0x00BCE788.",
+            "Pass each enumerated person ID key to root.checklive at 0x00BCE890.",
+            "Skip the entry when checklive returns false; the false branch at 0x00BCE894 returns to the enumerator loop.",
+            "When checklive returns true, add that enumerated key/value pair to dns.persons0 at 0x00BCE9CC."
+          ],
+          "membership": "dns.persons0 is exactly the set of dns.persons entries whose key passes root.checklive during this rebuild.",
+          "checklive_eligibility": {
+            "rejected": [
+              "ID -1",
+              "missing persons key",
+              "ispet",
+              "not live",
+              "leave",
+              "onevent",
+              "guest"
+            ],
+            "flying_side_effect": "A flying person is set live=false before the remaining eligibility checks; if it no longer passes, it is omitted from persons0.",
+            "field_offsets": {
+              "fly": "0x68",
+              "ispet": "0x78",
+              "live": "0x60",
+              "leave": "0x136",
+              "onevent": "0x13C",
+              "guest": "0x158"
+            },
+            "method_evidence": {
+              "0x00B72800": {
+                "raw_arm64_word": "0x540006C0",
+                "isil": "B.EQ 0xB728D8",
+                "method": "root.checklive"
+              },
+              "0x00B72844": {
+                "raw_arm64_word": "0x340004C0",
+                "isil": "CBZ W0, 0xB728DC",
+                "method": "root.checklive"
+              },
+              "0x00B7288C": {
+                "raw_arm64_word": "0x3941A268",
+                "isil": "LDRB W8, [X19 + 0x68]",
+                "method": "root.checklive"
+              },
+              "0x00B728A4": {
+                "raw_arm64_word": "0x97FF3207",
+                "isil": "BL 0xB3F0C0",
+                "method": "root.checklive"
+              },
+              "0x00B728A8": {
+                "raw_arm64_word": "0x3941E268",
+                "isil": "LDRB W8, [X19 + 0x78]",
+                "method": "root.checklive"
+              },
+              "0x00B728B0": {
+                "raw_arm64_word": "0x39418268",
+                "isil": "LDRB W8, [X19 + 0x60]",
+                "method": "root.checklive"
+              },
+              "0x00B728BC": {
+                "raw_arm64_word": "0x3944DA68",
+                "isil": "LDRB W8, [X19 + 0x136]",
+                "method": "root.checklive"
+              },
+              "0x00B728C4": {
+                "raw_arm64_word": "0x3944F268",
+                "isil": "LDRB W8, [X19 + 0x13C]",
+                "method": "root.checklive"
+              },
+              "0x00B728CC": {
+                "raw_arm64_word": "0x39456268",
+                "isil": "LDRB W8, [X19 + 0x158]",
+                "method": "root.checklive"
+              },
+              "0x00B728D4": {
+                "raw_arm64_word": "0x540000C1",
+                "isil": "B.NE 0xB728EC",
+                "method": "root.checklive"
+              }
+            }
+          },
+          "mainloop_call_evidence": {
+            "0x00BCD284": {
+              "raw_arm64_word": "0x940001D2",
+              "isil": "BL 0xBCD9CC",
+              "call_target": "0x00BCD9CC"
+            }
+          },
+          "scope": "The browser models the resolved checklive filter and flying-person live=false side effect over its xun-start roster snapshot; exact parity for native entries absent from imported saves remains open."
+        },
+        "pinned_instructions": {
+          "0x00B2DD54": {
+            "raw_arm64_word": "0xB0009874",
+            "isil": "ADRP X20, 0x130D000",
+            "method": "dns..cctor"
+          },
+          "0x00B2DD58": {
+            "raw_arm64_word": "0x9132C294",
+            "isil": "ADD X20, X20, 0xCB0",
+            "method": "dns..cctor"
+          },
+          "0x00B2DDA8": {
+            "raw_arm64_word": "0x9406458D",
+            "isil": "BL 0xCBF3DC",
+            "method": "dns..cctor"
+          },
+          "0x00B2DDB4": {
+            "raw_arm64_word": "0xF8030C13",
+            "isil": "STR X19, [X0 + 0x30]!",
+            "method": "dns..cctor"
+          },
+          "0x00B2DDC4": {
+            "raw_arm64_word": "0x97FC9B70",
+            "isil": "BL 0xA54B84",
+            "method": "dns..cctor"
+          },
+          "0x00B2DDD0": {
+            "raw_arm64_word": "0x94064583",
+            "isil": "BL 0xCBF3DC",
+            "method": "dns..cctor"
+          },
+          "0x00B2DDDC": {
+            "raw_arm64_word": "0xF8038C13",
+            "isil": "STR X19, [X0 + 0x38]!",
+            "method": "dns..cctor"
+          },
+          "0x00BCDC6C": {
+            "raw_arm64_word": "0xB0009378",
+            "isil": "ADRP X24, 0x126D000",
+            "method": "root.ctoday"
+          },
+          "0x00BCDC70": {
+            "raw_arm64_word": "0x9132C318",
+            "isil": "ADD X24, X24, 0xCB0",
+            "method": "root.ctoday"
+          },
+          "0x00BCE704": {
+            "raw_arm64_word": "0xF9401D00",
+            "isil": "LDR X0, [X8 + 0x38]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE718": {
+            "raw_arm64_word": "0x9403C997",
+            "isil": "BL 0xCC0D74",
+            "method": "root.ctoday"
+          },
+          "0x00BCE724": {
+            "raw_arm64_word": "0xF9401900",
+            "isil": "LDR X0, [X8 + 0x30]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE764": {
+            "raw_arm64_word": "0x9403CBF0",
+            "isil": "BL 0xCC1724",
+            "method": "root.ctoday"
+          },
+          "0x00BCE788": {
+            "raw_arm64_word": "0x94041F8A",
+            "isil": "BL 0xCD65B0",
+            "method": "root.ctoday"
+          },
+          "0x00BCE88C": {
+            "raw_arm64_word": "0xB94033E1",
+            "isil": "LDR W1, [X31 + 0x30]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE890": {
+            "raw_arm64_word": "0x97FE8FC8",
+            "isil": "BL 0xB727B0",
+            "method": "root.ctoday"
+          },
+          "0x00BCE894": {
+            "raw_arm64_word": "0x3607F760",
+            "isil": "TBZ X0, 0x0, 0xBCE780",
+            "method": "root.ctoday"
+          },
+          "0x00BCE8B0": {
+            "raw_arm64_word": "0xF9401D14",
+            "isil": "LDR X20, [X8 + 0x38]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE928": {
+            "raw_arm64_word": "0xB94033FB",
+            "isil": "LDR W27, [X31 + 0x30]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE9B0": {
+            "raw_arm64_word": "0xF9401BE2",
+            "isil": "LDR X2, [X31 + 0x30]",
+            "method": "root.ctoday"
+          },
+          "0x00BCE9CC": {
+            "raw_arm64_word": "0x9403C6F6",
+            "isil": "BL 0xCC05A4",
+            "method": "root.ctoday"
+          },
+          "0x00BCE9D0": {
+            "raw_arm64_word": "0x17FFFF6C",
+            "isil": "B 0xBCE780",
+            "method": "root.ctoday"
+          },
+          "0x00B72800": {
+            "raw_arm64_word": "0x540006C0",
+            "isil": "B.EQ 0xB728D8",
+            "method": "root.checklive"
+          },
+          "0x00B72844": {
+            "raw_arm64_word": "0x340004C0",
+            "isil": "CBZ W0, 0xB728DC",
+            "method": "root.checklive"
+          },
+          "0x00B7288C": {
+            "raw_arm64_word": "0x3941A268",
+            "isil": "LDRB W8, [X19 + 0x68]",
+            "method": "root.checklive"
+          },
+          "0x00B728A4": {
+            "raw_arm64_word": "0x97FF3207",
+            "isil": "BL 0xB3F0C0",
+            "method": "root.checklive"
+          },
+          "0x00B728A8": {
+            "raw_arm64_word": "0x3941E268",
+            "isil": "LDRB W8, [X19 + 0x78]",
+            "method": "root.checklive"
+          },
+          "0x00B728B0": {
+            "raw_arm64_word": "0x39418268",
+            "isil": "LDRB W8, [X19 + 0x60]",
+            "method": "root.checklive"
+          },
+          "0x00B728BC": {
+            "raw_arm64_word": "0x3944DA68",
+            "isil": "LDRB W8, [X19 + 0x136]",
+            "method": "root.checklive"
+          },
+          "0x00B728C4": {
+            "raw_arm64_word": "0x3944F268",
+            "isil": "LDRB W8, [X19 + 0x13C]",
+            "method": "root.checklive"
+          },
+          "0x00B728CC": {
+            "raw_arm64_word": "0x39456268",
+            "isil": "LDRB W8, [X19 + 0x158]",
+            "method": "root.checklive"
+          },
+          "0x00B728D4": {
+            "raw_arm64_word": "0x540000C1",
+            "isil": "B.NE 0xB728EC",
+            "method": "root.checklive"
+          },
+          "0x00B55B38": {
+            "raw_arm64_word": "0xB000973A",
+            "isil": "ADRP X26, 0x12E5000",
+            "method": "root.creatperson"
+          },
+          "0x00B55B3C": {
+            "raw_arm64_word": "0x9132C35A",
+            "isil": "ADD X26, X26, 0xCB0",
+            "method": "root.creatperson"
+          },
+          "0x00B562E4": {
+            "raw_arm64_word": "0xF9405C08",
+            "isil": "LDR X8, [X0 + 0xB8]",
+            "method": "root.creatperson"
+          },
+          "0x00B562E8": {
+            "raw_arm64_word": "0xF9401900",
+            "isil": "LDR X0, [X8 + 0x30]",
+            "method": "root.creatperson"
+          },
+          "0x00B562FC": {
+            "raw_arm64_word": "0xB90003F4",
+            "isil": "STR W20, [X31]",
+            "method": "root.creatperson"
+          },
+          "0x00B56304": {
+            "raw_arm64_word": "0xAA1303E2",
+            "isil": "MOV X2, X19",
+            "method": "root.creatperson"
+          },
+          "0x00B56308": {
+            "raw_arm64_word": "0x9405A84F",
+            "isil": "BL 0xCC0444",
+            "method": "root.creatperson"
+          },
+          "0x00B4EFE8": {
+            "raw_arm64_word": "0x90009776",
+            "isil": "ADRP X22, 0x12EC000",
+            "method": "root.varinit"
+          },
+          "0x00B4EFEC": {
+            "raw_arm64_word": "0x9132C2D6",
+            "isil": "ADD X22, X22, 0xCB0",
+            "method": "root.varinit"
+          },
+          "0x00B4F044": {
+            "raw_arm64_word": "0xF9401900",
+            "isil": "LDR X0, [X8 + 0x30]",
+            "method": "root.varinit"
+          },
+          "0x00B4F080": {
+            "raw_arm64_word": "0x9405C73D",
+            "isil": "BL 0xCC0D74",
+            "method": "root.varinit"
+          },
+          "0x00B4F088": {
+            "raw_arm64_word": "0xF9405D08",
+            "isil": "LDR X8, [X8 + 0xB8]",
+            "method": "root.varinit"
+          },
+          "0x00B4F08C": {
+            "raw_arm64_word": "0xF9401D00",
+            "isil": "LDR X0, [X8 + 0x38]",
+            "method": "root.varinit"
+          },
+          "0x00B4F098": {
+            "raw_arm64_word": "0x9405C737",
+            "isil": "BL 0xCC0D74",
+            "method": "root.varinit"
+          },
+          "0x00C093E4": {
+            "raw_arm64_word": "0xB000919C",
+            "isil": "ADRP X28, 0x1231000",
+            "method": "root.loadoldsave"
+          },
+          "0x00C093E8": {
+            "raw_arm64_word": "0x9132C39C",
+            "isil": "ADD X28, X28, 0xCB0",
+            "method": "root.loadoldsave"
+          },
+          "0x00C09404": {
+            "raw_arm64_word": "0xF9401900",
+            "isil": "LDR X0, [X8 + 0x30]",
+            "method": "root.loadoldsave"
+          },
+          "0x00C09418": {
+            "raw_arm64_word": "0x9402DE57",
+            "isil": "BL 0xCC0D74",
+            "method": "root.loadoldsave"
+          },
+          "0x00C09424": {
+            "raw_arm64_word": "0xF9401D00",
+            "isil": "LDR X0, [X8 + 0x38]",
+            "method": "root.loadoldsave"
+          },
+          "0x00C09430": {
+            "raw_arm64_word": "0x9402DE51",
+            "isil": "BL 0xCC0D74",
+            "method": "root.loadoldsave",
+            "call_target": "0x00CC0D74"
+          }
+        },
+        "dictionary_method_entries": {
+          "constructor": "0x00CBF3DC",
+          "set_Item": "0x00CC0444",
+          "Add": "0x00CC05A4",
+          "Clear": "0x00CC0D74"
+        },
+        "remaining_unknown": "Native membership is resolved and modeled over the browser xun-start roster; parity for native persons absent from imported saves remains unverified."
+      }
+    },
+    "live_apprentice_limit": {
+      "count_method": "person.apprenticescount() at 0x00B409B0",
+      "count_semantics": "counts apprentice IDs accepted by root.checklive",
+      "limit_index": "caller._level_l at +0xD8",
+      "continues_when": "live apprentice count < dns.apprentice[caller._level_l]",
+      "failure": "branches to 0x00B139DC",
+      "native_limit_table": {
+        "field": "dns.apprentice",
+        "declared_type": "Int32[]",
+        "values_by_level_l": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          9
+        ],
+        "native_array_length": 11,
+        "native_field_offset": "0x278",
+        "initializer_call_va": "0xb30da8",
+        "native_field_store_va": "0xb30db4",
+        "field_rva_sha256": "75be9a630f6d4877a7882aaa5de079889f43d9ae4174910ff6120c81f31d2e47",
+        "source_evidence": "research/evidence/recovered-static-game-data.json",
+        "source_evidence_sha256": "e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246",
+        "semantic_link": "0x00B137A4 loads dns.apprentice and 0x00B137C0 indexes it by caller._level_l before comparing the live apprentice count"
+      },
+      "raw_semantic_evidence": {
+        "0x00B40A04": {
+          "raw_arm64_word": "0xF9405A60",
+          "isil": "LDR X0, [X19 + 0xB0]"
+        },
+        "0x00B40A24": {
+          "raw_arm64_word": "0xB9401808",
+          "isil": "LDR W8, [X0 + 0x18]"
+        },
+        "0x00B40A58": {
+          "raw_arm64_word": "0xF9400303",
+          "isil": "LDR X3, [X24]"
+        },
+        "0x00B40A60": {
+          "raw_arm64_word": "0xAA1503E1",
+          "isil": "MOV X1, X21"
+        },
+        "0x00B40A64": {
+          "raw_arm64_word": "0x940703B2",
+          "isil": "BL 0xD0192C",
+          "call_target": "0x00D0192C"
+        },
+        "0x00B40A74": {
+          "raw_arm64_word": "0xD2800002",
+          "isil": "MOVZ X2, 0x0"
+        },
+        "0x00B40A78": {
+          "raw_arm64_word": "0x9400C74E",
+          "isil": "BL 0xB727B0",
+          "call_target": "0x00B727B0"
+        },
+        "0x00B40A7C": {
+          "raw_arm64_word": "0x0B000294",
+          "isil": "ADD W20, W20, W0"
+        },
+        "0x00B40A80": {
+          "raw_arm64_word": "0x110006B5",
+          "isil": "ADD W21, W21, 0x1"
+        }
+      }
+    },
+    "creator_arguments": {
+      "type": "Random.value < 0.5 selects 4; otherwise 3",
+      "level": "truncate toward zero of Random.Range(0.0f, 4.99f), yielding 0 through 4",
+      "third_argument": 0,
+      "creator": "root.creatperson(type, level, 0)"
+    },
+    "separate_creator_branch": {
+      "entry_branch": "0x00B150B8",
+      "target": "0x00B159A0",
+      "random_source": "UnityEngine.Random.value at 0x00B150A0",
+      "comparison": "Random.value >= 0.7",
+      "threshold_float64_bits": "0x3FE6666666666666",
+      "direct_incoming_edges_to_creator_block": [
+        "0x00B150B8"
+      ],
+      "relation_to_high_half_scan": "separate direct branch; the 0.5 branch at 0x00B157D8 enters 0x00B15874 and does not directly enter this creator block"
+    }
+  },
+  "post_creation_when_nonnull": {
+    "appearance": "root.savenewface is called with the generated face vector",
+    "age": "Random.Range(15, 30) through the integer overload, then person.set_age",
+    "family_and_equipment": {
+      "family3_transient_gate": "first post-creation Random.value <= 0.1 calls person.set_fami(3); a later family branch may overwrite it",
+      "tag5_and_first_equipment_gate": "only when that same first value is <= 0.1 and a second Random.value < 0.1; add tag 5 only if absent, then create and equip one item with level truncate(Random.Range(4.0f, 6.99f))",
+      "family2_branch": "first post-creation Random.value <= 0.4 sets family 2 and creates/equips an item with level truncate(Random.Range(0.0f, 5.99f))",
+      "family1_branch": "first post-creation Random.value > 0.4 sets family 1",
+      "equipment_owner": -1,
+      "equipment_type_and_id": "read from the created equip and passed to person.setequip"
+    },
+    "common_tail_before_next_unresolved_branch": {
+      "level_l": 0,
+      "level_s": "truncate(Random.Range(0.0f, 7.99f)), yielding 0 through 7",
+      "person_byte_offset_0x13C": 1,
+      "live": false,
+      "next_gate": "Random.value < 0.5 enters the branch at 0x00B157DC; the >= 0.5 branch goes to 0x00B15874",
+      "low_half_event_path": {
+        "payload": "three strings: StringLiteral 'event51', caller person.id.ToString(), and created person.id.ToString()",
+        "receiver": "root.addevent(String[]) at 0x00BD5900",
+        "effect": "root.addevent appends the array to the root.events list at +0xD0",
+        "continuation": "unconditional branch to shared person.adday epilogue 0x00B0D37C",
+        "event_evidence": {
+          "0x00B157DC": {
+            "raw_arm64_word": "0x35000068",
+            "isil": "CBNZ W8, 0xB157E8"
+          },
+          "0x00B157EC": {
+            "raw_arm64_word": "0xF9401515",
+            "isil": "LDR X21, [X8 + 0x28]"
+          },
+          "0x00B157FC": {
+            "raw_arm64_word": "0x52800061",
+            "isil": "MOVZ W1, 0x3"
+          },
+          "0x00B15800": {
+            "raw_arm64_word": "0x97FCFC71",
+            "isil": "BL 0xA549C4"
+          },
+          "0x00B1580C": {
+            "raw_arm64_word": "0xB0009AA8",
+            "isil": "ADRP X8, 0x1355000"
+          },
+          "0x00B15810": {
+            "raw_arm64_word": "0x913DA108",
+            "isil": "ADD X8, X8, 0xF68"
+          },
+          "0x00B15814": {
+            "raw_arm64_word": "0xF9400102",
+            "isil": "LDR X2, [X8]"
+          },
+          "0x00B15818": {
+            "raw_arm64_word": "0xAA1603E0",
+            "isil": "MOV X0, X22"
+          },
+          "0x00B1581C": {
+            "raw_arm64_word": "0xD2800001",
+            "isil": "MOVZ X1, 0x0"
+          },
+          "0x00B15820": {
+            "raw_arm64_word": "0x97F8C367",
+            "isil": "BL 0x9465BC"
+          },
+          "0x00B15824": {
+            "raw_arm64_word": "0x9100A260",
+            "isil": "ADD X0, X19, 0x28"
+          },
+          "0x00B15828": {
+            "raw_arm64_word": "0xD2800001",
+            "isil": "MOVZ X1, 0x0"
+          },
+          "0x00B1582C": {
+            "raw_arm64_word": "0x94110F4C",
+            "isil": "BL 0xF5955C"
+          },
+          "0x00B15834": {
+            "raw_arm64_word": "0xAA1603E0",
+            "isil": "MOV X0, X22"
+          },
+          "0x00B15838": {
+            "raw_arm64_word": "0x52800021",
+            "isil": "MOVZ W1, 0x1"
+          },
+          "0x00B1583C": {
+            "raw_arm64_word": "0x97F8C360",
+            "isil": "BL 0x9465BC"
+          },
+          "0x00B15840": {
+            "raw_arm64_word": "0x9100A280",
+            "isil": "ADD X0, X20, 0x28"
+          },
+          "0x00B15844": {
+            "raw_arm64_word": "0xD2800001",
+            "isil": "MOVZ X1, 0x0"
+          },
+          "0x00B15848": {
+            "raw_arm64_word": "0x94110F45",
+            "isil": "BL 0xF5955C"
+          },
+          "0x00B15850": {
+            "raw_arm64_word": "0xAA1603E0",
+            "isil": "MOV X0, X22"
+          },
+          "0x00B15854": {
+            "raw_arm64_word": "0x52800041",
+            "isil": "MOVZ W1, 0x2"
+          },
+          "0x00B15858": {
+            "raw_arm64_word": "0x97F8C359",
+            "isil": "BL 0x9465BC"
+          },
+          "0x00B1585C": {
+            "raw_arm64_word": "0xB406F2B5",
+            "isil": "CBZ X21, 0xB236B0"
+          },
+          "0x00B15860": {
+            "raw_arm64_word": "0xAA1503E0",
+            "isil": "MOV X0, X21"
+          },
+          "0x00B15864": {
+            "raw_arm64_word": "0xAA1603E1",
+            "isil": "MOV X1, X22"
+          },
+          "0x00B15868": {
+            "raw_arm64_word": "0xD2800002",
+            "isil": "MOVZ X2, 0x0"
+          },
+          "0x00B1586C": {
+            "raw_arm64_word": "0x94030025",
+            "isil": "BL 0xBD5900"
+          },
+          "0x00B15870": {
+            "raw_arm64_word": "0x17FFDEC3",
+            "isil": "B 0xB0D37C"
+          },
+          "array_value_conversions": {
+            "caller_id": "person.id at +0x28 -> System.Int32.ToString() at 0x00F5955C -> array[1]",
+            "created_person_id": "new person.id at +0x28 -> System.Int32.ToString() at 0x00F5955C -> array[2]",
+            "fixed_array_value": "resolved IL2CPP StringLiteral -> array[0]"
+          },
+          "fixed_string_literal": {
+            "global_slot_va": "0x01E6AF68",
+            "encoded_usage": "0xA0004B37",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 9627,
+            "metadata_data_index": 291046,
+            "utf8_byte_length": 7,
+            "text": "event51",
+            "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+            "reference_instructions": [
+              "0x00B1580C",
+              "0x00B15814"
+            ],
+            "consumer": "root.dayevent() compares root.events[0] with event51 at 0x00B9381C-0x00B93830, builds the eventt510/eventt511/eventt512 prompt, and supplies event52/event53 callbacks; event71/event72 are a separate event71 key branch"
+          },
+          "separate_ui_path_literal": {
+            "global_slot_va": "0x01E6A000",
+            "encoded_usage": "0xA000475D",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 9134,
+            "metadata_data_index": 285402,
+            "utf8_byte_length": 21,
+            "text": "crect0/content/block0",
+            "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+            "consumers": [
+              "root.showcrect00",
+              "root.showjob1"
+            ],
+            "relationship_to_event51": "separate string slot, separate metadata literal, and separate native uses"
+          },
+          "shared_ui_path_uses": {
+            "root.showcrect00": {
+              "method": "System.Void showcrect00()",
+              "global_string_slot_va": "0x01E6A000",
+              "string_literal_index": 9134,
+              "transform_find_call": "0x00B6ED60",
+              "transform_find_target_signature": "UnityEngine.Transform Find(System.String n)",
+              "component_get_transform_call": "0x00B6ED40",
+              "component_get_transform_target_signature": "UnityEngine.Transform get_transform()",
+              "operation": "passes the shared StringLiteral as Transform.Find's path after obtaining a Component transform",
+              "raw_evidence": {
+                "0x00B6ED48": {
+                  "raw_arm64_word": "0x900097E8",
+                  "isil": "ADRP X8, 0x12FC000"
+                },
+                "0x00B6ED4C": {
+                  "raw_arm64_word": "0x91000108",
+                  "isil": "ADD X8, X8, 0x0"
+                },
+                "0x00B6ED58": {
+                  "raw_arm64_word": "0xF9400101",
+                  "isil": "LDR X1, [X8]"
+                },
+                "0x00B6ED40": {
+                  "raw_arm64_word": "0x942DE769",
+                  "isil": "BL 0x16E8AE4",
+                  "call_target": "0x016E8AE4"
+                },
+                "0x00B6ED60": {
+                  "raw_arm64_word": "0x942E288D",
+                  "isil": "BL 0x16F8F94",
+                  "call_target": "0x016F8F94"
+                }
+              }
+            },
+            "root.showjob1": {
+              "method": "System.Void showjob1()",
+              "global_string_slot_va": "0x01E6A000",
+              "string_literal_index": 9134,
+              "transform_find_call": "0x00B6C828",
+              "transform_find_target_signature": "UnityEngine.Transform Find(System.String n)",
+              "component_get_transform_call": "0x00B6C808",
+              "component_get_transform_target_signature": "UnityEngine.Transform get_transform()",
+              "operation": "passes the shared StringLiteral as Transform.Find's path after obtaining a Component transform",
+              "raw_evidence": {
+                "0x00B6C810": {
+                  "raw_arm64_word": "0xD00097E8",
+                  "isil": "ADRP X8, 0x12FE000"
+                },
+                "0x00B6C814": {
+                  "raw_arm64_word": "0x91000108",
+                  "isil": "ADD X8, X8, 0x0"
+                },
+                "0x00B6C820": {
+                  "raw_arm64_word": "0xF9400101",
+                  "isil": "LDR X1, [X8]"
+                },
+                "0x00B6C808": {
+                  "raw_arm64_word": "0x942DF0B7",
+                  "isil": "BL 0x16E8AE4",
+                  "call_target": "0x016E8AE4"
+                },
+                "0x00B6C828": {
+                  "raw_arm64_word": "0x942E31DB",
+                  "isil": "BL 0x16F8F94",
+                  "call_target": "0x016F8F94"
+                }
+              }
+            }
+          },
+          "event_ui_flow_boundary": {
+            "events_consumer_method": "root.dayevent()",
+            "events_consumer_entry": "0x00B93298",
+            "root_events_read": {
+              "address": "0x00B934F8",
+              "raw_arm64_word": "0xF9406A60",
+              "isil": "LDR X0, [X19 + 0xD0]"
+            },
+            "direct_transform_find_call_sites": [],
+            "interpretation": "root.dayevent reads root.events and consumes the event51 key through its prompt branch; crect0/content/block0 is a separate Transform.Find path literal used by showcrect00/showjob1",
+            "root_dump_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          }
+        },
+        "root_addevent_evidence": {
+          "0x00BD593C": {
+            "raw_arm64_word": "0xF9406A60",
+            "isil": "LDR X0, [X19 + 0xD0]"
+          },
+          "0x00BD5940": {
+            "raw_arm64_word": "0xB4000100",
+            "isil": "CBZ X0, 0xBD5960"
+          },
+          "0x00BD594C": {
+            "raw_arm64_word": "0xF9400102",
+            "isil": "LDR X2, [X8]"
+          },
+          "0x00BD595C": {
+            "raw_arm64_word": "0x17FD516E",
+            "isil": "B 0xB29F14",
+            "branch_target": "0x00B29F14"
+          }
+        }
+      },
+      "high_half_path": {
+        "entry_branch": {
+          "address": "0x00B157D8",
+          "condition": "Random.value >= 0.5",
+          "target": "0x00B15874"
+        },
+        "collection_field_path": "root +0xB8, then +0x30",
+        "candidate_predicates": {
+          "person.get_fami": "== 7 (getter field +0x94)",
+          "person.get_live": "true (getter field +0x60)",
+          "UnityEngine.Random.value": "< 0.10000000149011612 (float32 threshold bits 0x3DCCCCCD)",
+          "person.get_level_l": ">= 2 (getter field +0xD8)"
+        },
+        "selection": "each passing current item overwrites X23; after the loop X23 is the last passing item in runtime enumeration order, or null when none pass",
+        "selected_item_followup": {
+          "guard": "X23 == null branches to the common adday epilogue",
+          "new_person_identity": "root.creatperson returns X0 at 0x00B13844; 0x00B13848 moves it into X20",
+          "tag_call": "person.addtag(25) on newly-created person X20 at 0x00B16ADC",
+          "field_write": "selected X23.id is stored at [newPerson X20+0x40] at 0x00B16AE4",
+          "selected_item_role": "the event164 text places X23 after eventt1641 as the revenge target"
+        },
+        "event_when_candidate_exists": {
+          "array_length": 4,
+          "array_values": [
+            "StringLiteral 'event164'",
+            "original adday caller person.id.ToString() (X19)",
+            "newly-created person.id.ToString() (X20, root.creatperson return)",
+            "selected revenge-target person.id.ToString() (X23)"
+          ],
+          "receiver": "root.addevent(String[]) at 0x00BD5900",
+          "effect": "root.addevent appends the array to root.events at +0xD0",
+          "continuation": "common person.adday epilogue at 0x00B0D37C",
+          "evidence_instructions": [
+            "0x00B157D8",
+            "0x00B15874",
+            "0x00B15880",
+            "0x00B15884",
+            "0x00B1589C",
+            "0x00B15920",
+            "0x00B1592C",
+            "0x00B15940",
+            "0x00B1594C",
+            "0x00B15954",
+            "0x00B15964",
+            "0x00B15978",
+            "0x00B15988",
+            "0x00B1599C",
+            "0x00B16AA8",
+            "0x00B16ADC",
+            "0x00B16AE0",
+            "0x00B16AE4",
+            "0x00B16B14",
+            "0x00B16B20",
+            "0x00B16B24",
+            "0x00B16B28",
+            "0x00B16B34",
+            "0x00B16B40",
+            "0x00B16B50",
+            "0x00B16B5C",
+            "0x00B16B6C",
+            "0x00B16B78",
+            "0x00B16B88",
+            "0x00B16B9C",
+            "0x00B16BA0"
+          ]
+        },
+        "unity_random_dump_sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b"
+      }
+    }
+  },
+  "event164_interaction": {
+    "status": "STATICALLY_MAPPED_AND_PARTIALLY_PROTOTYPE_INTEGRATED",
+    "consumer": {
+      "method": "root.dayevent()",
+      "event_list": "root.events at +0xD0; examines entry 0",
+      "event_key": "event164",
+      "prompt_call": "root.showaskwhitname(System.String[], doevent, yesPayload, doevent, noPayload, 0)",
+      "payload_roles": [
+        "slot 0: event164",
+        "slot 1: initiating caller person ID (X19)",
+        "slot 2: new person ID returned by root.creatperson into X20",
+        "slot 3: selected revenge target ID retained in X23 and stored at [newPerson+0x40]"
+      ],
+      "prompt_resource_order": [
+        "eventt1640",
+        "name of the new person in payload slot 2",
+        "eventt1641",
+        "name of the selected target in payload slot 3",
+        "eventt1642"
+      ],
+      "callbacks": {
+        "yes": {
+          "method": "root.doevent",
+          "payload": [
+            165,
+            "newPersonId",
+            "callerId"
+          ]
+        },
+        "no": {
+          "method": "root.doevent",
+          "payload": [
+            166,
+            "newPersonId",
+            "callerId"
+          ]
+        }
+      },
+      "queue_lifecycle": {
+        "prompt_call": "root.showaskwhitname at 0x00B93D4C",
+        "after_prompt_call": "root.dayevent reloads root.events at 0x00B93D50",
+        "dequeue_call": "List<String[]>.RemoveAt(0) at 0x00B93D60",
+        "semantics": "the event queue head is removed immediately after the prompt is opened; callback payloads are passed separately to the UI handler",
+        "cpp2il_generic_list_txt_sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+      },
+      "scheduling": {
+        "method": "root.mainloop0()",
+        "addday_call": "root.addday at 0x00BCD444",
+        "dayevent_call": "root.dayevent at 0x00BCD44C, immediately after root.addday",
+        "event_availability": "event164 is enqueued during person.adday called from root.addday before this root.dayevent invocation; earlier queued records can precede it",
+        "instruction_evidence": {
+          "0x00BCD444": {
+            "raw_arm64_word": "0x94000D44",
+            "isil": "BL 0xBD0954",
+            "call_target": "0x00BD0954"
+          },
+          "0x00BCD44C": {
+            "raw_arm64_word": "0x97FF1793",
+            "isil": "BL 0xB93298",
+            "call_target": "0x00B93298"
+          }
+        },
+        "root_dump_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+      },
+      "dispatcher_callsite_census": {
+        "method_entry": "0x00B93298",
+        "scan_scope": "all direct B/BL references in sorted Assembly-CSharp ISIL *.txt files; non-.txt artifacts and __pycache__ are excluded",
+        "files_scanned": 161,
+        "source_manifest_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe",
+        "direct_caller_count": 8,
+        "direct_callers": [
+          {
+            "file": "root.txt",
+            "method": "System.Void dischoosejob1(System.Int32 n)",
+            "address": "0x00BA2068",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FFC48C",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void doevent(System.Int32[] temp)",
+            "address": "0x00BD9CC0",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FEE576",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void mainloop0()",
+            "address": "0x00BCD44C",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FF1793",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void ondayevent()",
+            "address": "0x00B93284",
+            "opcode": "B",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x14000005",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void useitem2(System.String text)",
+            "address": "0x00B95E08",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FFF524",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void useitemv(System.Int32 p0n, System.Int32 num)",
+            "address": "0x00B953A4",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FFF7BD",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root_NestedType___c__DisplayClass431_0.txt",
+            "method": "System.Void <gameend>b__0()",
+            "address": "0x00BF4DB0",
+            "opcode": "B",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x17FE793A",
+            "file_sha256": "01fde6e38d9b8a5b5bc36cdf4b00b3d7168caff173b46cf07bb0076ec92ed5e0"
+          },
+          {
+            "file": "root_NestedType__loadsceen_d__326.txt",
+            "method": "System.Boolean MoveNext()",
+            "address": "0x00C0BB64",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FE1DCD",
+            "file_sha256": "0db9d56ae0e21d8d80c7496eea2694592711974bcdc61f2a4790fdcebdc0b1e8"
+          }
+        ],
+        "internal_reentry_count": 1,
+        "internal_reentries": [
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B937F0",
+            "opcode": "BL",
+            "call_target": "0x00B93298",
+            "raw_arm64_word": "0x97FFFEAA",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          }
+        ]
+      },
+      "dispatcher_key_census": {
+        "method_entry": "0x00B93298",
+        "scan_scope": "all direct BL 0xE004E4 string-comparison calls in the hash-pinned root.dayevent method; each X1 StringLiteral slot and metadata index is decoded from UnityFramework and global-metadata.dat",
+        "direct_string_comparison_count": 10,
+        "keys": [
+          {
+            "comparison_call": "0x00B9354C",
+            "string_literal_slot_va": "0x01E6D6F0",
+            "metadata_string_literal_index": 10892,
+            "key": "job1dead",
+            "reference_instruction_addresses": [
+              "0x00B93530",
+              "0x00B93534"
+            ]
+          },
+          {
+            "comparison_call": "0x00B935EC",
+            "string_literal_slot_va": "0x01E6C208",
+            "metadata_string_literal_index": 10223,
+            "key": "gameend",
+            "reference_instruction_addresses": [
+              "0x00B935DC",
+              "0x00B935E0"
+            ]
+          },
+          {
+            "comparison_call": "0x00B9363C",
+            "string_literal_slot_va": "0x01E6AF60",
+            "metadata_string_literal_index": 9626,
+            "key": "event34",
+            "reference_instruction_addresses": [
+              "0x00B9362C",
+              "0x00B93630"
+            ]
+          },
+          {
+            "comparison_call": "0x00B93830",
+            "string_literal_slot_va": "0x01E6AF68",
+            "metadata_string_literal_index": 9627,
+            "key": "event51",
+            "reference_instruction_addresses": [
+              "0x00B93820",
+              "0x00B93824"
+            ]
+          },
+          {
+            "comparison_call": "0x00B93B08",
+            "string_literal_slot_va": "0x01E6AF70",
+            "metadata_string_literal_index": 9628,
+            "key": "event71",
+            "reference_instruction_addresses": [
+              "0x00B93AF8",
+              "0x00B93AFC"
+            ]
+          },
+          {
+            "comparison_call": "0x00B93DBC",
+            "string_literal_slot_va": "0x01E6AF78",
+            "metadata_string_literal_index": 9629,
+            "key": "event78",
+            "reference_instruction_addresses": [
+              "0x00B93DAC",
+              "0x00B93DB0"
+            ]
+          },
+          {
+            "comparison_call": "0x00B93FC4",
+            "string_literal_slot_va": "0x01E6AF80",
+            "metadata_string_literal_index": 9630,
+            "key": "event81",
+            "reference_instruction_addresses": [
+              "0x00B93FB4",
+              "0x00B93FB8"
+            ]
+          },
+          {
+            "comparison_call": "0x00B94470",
+            "string_literal_slot_va": "0x01E6AF48",
+            "metadata_string_literal_index": 9623,
+            "key": "event113",
+            "reference_instruction_addresses": [
+              "0x00B94460",
+              "0x00B94464"
+            ]
+          },
+          {
+            "comparison_call": "0x00B948C0",
+            "string_literal_slot_va": "0x01E6AF50",
+            "metadata_string_literal_index": 9624,
+            "key": "event145",
+            "reference_instruction_addresses": [
+              "0x00B948B0",
+              "0x00B948B4"
+            ]
+          },
+          {
+            "comparison_call": "0x00B94BCC",
+            "string_literal_slot_va": "0x01E6AF58",
+            "metadata_string_literal_index": 9625,
+            "key": "event164",
+            "reference_instruction_addresses": [
+              "0x00B94BBC",
+              "0x00B94BC0"
+            ]
+          }
+        ]
+      },
+      "queue_producer_callsite_census": {
+        "method_entry": "0x00BD5900",
+        "scan_scope": "all direct B/BL references in sorted Assembly-CSharp ISIL *.txt files; only verified BL calls to root.addevent are retained",
+        "files_scanned": 161,
+        "source_manifest_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe",
+        "direct_call_count": 9,
+        "callsites": [
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B1586C",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x94030025",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B16B9C",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402FB59",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B1B398",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402E95A",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B1E1A0",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402DDD8",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B20FCC",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402D24D",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B21698",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402D09A",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B21A34",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402CFB3",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void addday()",
+            "address": "0x00B22528",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x9402CCF6",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "person.txt",
+            "method": "System.Void leaveevent()",
+            "address": "0x00B4763C",
+            "opcode": "BL",
+            "call_target": "0x00BD5900",
+            "raw_arm64_word": "0x940238B1",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          }
+        ]
+      },
+      "generic_list_add_field_offset_census": {
+        "generic_list_add_entry": "0x00B29F14",
+        "scan_scope": "all direct B/BL references to the shared generic List<T>.Add implementation in the hash-pinned 161-file Assembly-CSharp ISIL corpus; field-offset +0xD0 candidate flows are bounded to the preceding 24 instructions",
+        "files_scanned": 161,
+        "source_manifest_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe",
+        "direct_add_call_count": 477,
+        "field_offset_d0_load_count": 32,
+        "field_offset_d0_load_sites": [
+          {
+            "file": "person.txt",
+            "method": "System.Int32 lvup()",
+            "address": "0x00B44034",
+            "instruction": "LDR X20, [X8 + 0xD0]",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void varinit()",
+            "address": "0x00B4F5EC",
+            "instruction": "LDR X20, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void ValidateLoadedJobs()",
+            "address": "0x00B50650",
+            "instruction": "LDR X21, [X9 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void ValidateLoadedJobs()",
+            "address": "0x00B50704",
+            "instruction": "LDR X21, [X8 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void startgame9()",
+            "address": "0x00B59528",
+            "instruction": "LDR X20, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void showequiplist0(System.Collections.Generic.Dictionary`2<System.Int32, equip> l0, System.Collections.Generic.Dictionary`2<System.Int32, equip> l1, System.Int32 sort, System.Int32 p0n, System.Int32 type)",
+            "address": "0x00B984E0",
+            "instruction": "LDR X19, [X8 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void showequiplist0(System.Collections.Generic.Dictionary`2<System.Int32, equip> l0, System.Collections.Generic.Dictionary`2<System.Int32, equip> l1, System.Int32 sort, System.Int32 p0n, System.Int32 type)",
+            "address": "0x00B98570",
+            "instruction": "LDR X19, [X8 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void ctoday()",
+            "address": "0x00BCFF88",
+            "instruction": "LDR X20, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void addevent(System.String[] temp)",
+            "address": "0x00BD593C",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B934F8",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B935B0",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93600",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93644",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93684",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B937D8",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93838",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93878",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93B10",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93B50",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93D50",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93DC4",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93E04",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93E40",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B93FCC",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B9400C",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B94478",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B944BC",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B948C8",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B9490C",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B94BD4",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B94C10",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void dayevent()",
+            "address": "0x00B94C4C",
+            "instruction": "LDR X0, [X19 + 0xD0]",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          }
+        ],
+        "nearby_field_loads_passed_as_add_list_receiver": [
+          {
+            "file": "person.txt",
+            "method": "System.Int32 lvup()",
+            "field_load": "0x00B44034",
+            "field_base_register": "X8",
+            "list_register": "X20",
+            "add_call": "0x00B44078",
+            "opcode": "BL",
+            "file_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void ctoday()",
+            "field_load": "0x00BCFF88",
+            "field_base_register": "X19",
+            "list_register": "X20",
+            "add_call": "0x00BCFFE0",
+            "opcode": "BL",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void addevent(System.String[] temp)",
+            "field_load": "0x00BD593C",
+            "field_base_register": "X19",
+            "list_register": "X0",
+            "add_call": "0x00BD595C",
+            "opcode": "B",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          }
+        ],
+        "root_events_direct_append_paths": [
+          {
+            "file": "root.txt",
+            "method": "System.Void ctoday()",
+            "field_load": "0x00BCFF88",
+            "field_base_register": "X19",
+            "list_register": "X20",
+            "add_call": "0x00BCFFE0",
+            "opcode": "BL",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          },
+          {
+            "file": "root.txt",
+            "method": "System.Void addevent(System.String[] temp)",
+            "field_load": "0x00BD593C",
+            "field_base_register": "X19",
+            "list_register": "X0",
+            "add_call": "0x00BD595C",
+            "opcode": "B",
+            "file_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+          }
+        ],
+        "scope_note": "The corpus scan found two root.events +0xD0 values passed directly as the List<T>.Add receiver: root.addevent and root.ctoday. Other +0xD0 references belong to distinct object bases or reads; this bounded register-flow inventory does not exclude indirect, reflective, or serialized queue mutation."
+      },
+      "direct_queue_writer_evidence": {
+        "source_report": "research/evidence/native-sect-master-death-analysis.json",
+        "source_report_sha256": "0a8f85ebb5b297a9058757f012698ea8b515700cec1f66388cfd69cc56265223",
+        "queue_field": "root.events: List<String[]> at +0xD0",
+        "producer_method": "root.ctoday()",
+        "record": "A one-element String[] whose index 0 is the StringLiteral job1dead.",
+        "append_call": "0x00BCFFE0 -> List<String[]>.Add",
+        "conditions": [
+          "The person resolved from root.ints['job1'] has _live == false.",
+          "The person resolved from root.ints['job1'] has _guest == true.",
+          "The person resolved from root.ints['job1'] has _leave == true."
+        ],
+        "string_literal": "job1dead",
+        "scope_note": "This verified root.ctoday List<String[]>.Add path bypasses root.addevent. The complete pinned ISIL corpus also records 477 direct calls to the shared List<T>.Add body and only two nearby root.events +0xD0 receiver flows (ctoday and addevent); indirect, reflective, or serialized mutation remains outside that census."
+      },
+      "queue_producer_key_map": {
+        "direct_root_addevent_key_count": 9,
+        "direct_root_addevent_keys": [
+          {
+            "callsite": "0x00B1586C",
+            "key": "event51",
+            "metadata_string_literal_index": 9627
+          },
+          {
+            "callsite": "0x00B16B9C",
+            "key": "event164",
+            "metadata_string_literal_index": 9625
+          },
+          {
+            "callsite": "0x00B1B398",
+            "key": "event34",
+            "metadata_string_literal_index": 9626
+          },
+          {
+            "callsite": "0x00B1E1A0",
+            "key": "event113",
+            "metadata_string_literal_index": 9623
+          },
+          {
+            "callsite": "0x00B20FCC",
+            "key": "event34",
+            "metadata_string_literal_index": 9626
+          },
+          {
+            "callsite": "0x00B21698",
+            "key": "event78",
+            "metadata_string_literal_index": 9629
+          },
+          {
+            "callsite": "0x00B21A34",
+            "key": "event81",
+            "metadata_string_literal_index": 9630
+          },
+          {
+            "callsite": "0x00B22528",
+            "key": "event145",
+            "metadata_string_literal_index": 9624
+          },
+          {
+            "callsite": "0x00B4763C",
+            "key": "event71",
+            "metadata_string_literal_index": 9628
+          }
+        ],
+        "direct_root_ctoday_writer": {
+          "method": "root.ctoday()",
+          "key": "job1dead",
+          "append_call": "0x00BCFFE0 -> List<String[]>.Add"
+        },
+        "dispatch_keys_without_identified_writer": [
+          "gameend"
+        ],
+        "scope_note": "Producer keys above cover the nine direct root.addevent calls and root.ctoday. The 161-file hash-pinned direct List<T>.Add corpus census found only these two root.events +0xD0 receiver flows; gameend has no producer in the identified paths. Indirect, reflective, or serialized mutation remains outside the direct-call census."
+      },
+      "additional_direct_producer_payloads": {
+        "event113": {
+          "producer_method": "person.addday()",
+          "append_call": "0x00B1E1A0",
+          "array_type": "System.String[] (root.addevent parameter)",
+          "array_length": 3,
+          "elements": [
+            {
+              "index": 0,
+              "value": "event113",
+              "evidence": "literal at the direct root.addevent callsite, cross-bound to root.dayevent dispatcher"
+            },
+            {
+              "index": 1,
+              "value": "person.id.ToString()",
+              "field_offset": "0x28",
+              "evidence": "Int32.ToString at 0x00F5955C"
+            },
+            {
+              "index": 2,
+              "value": "person._pet.ToString()",
+              "field_offset": "0xDC",
+              "evidence": "Int32.ToString at 0x00F5955C"
+            }
+          ],
+          "field_layout_source": {
+            "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+            "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+            "person_id": "public int id; //Field offset: 0x28",
+            "person_live": "public bool _live; //Field offset: 0x60",
+            "person_age": "public int _age; //Field offset: 0x6C",
+            "person_linggen": "public int _linggen; //Field offset: 0x80",
+            "person_job": "public int _job; //Field offset: 0x90",
+            "person_father": "public int father; //Field offset: 0x9C",
+            "person_mother": "public int mother; //Field offset: 0xA0",
+            "person_partner": "public int partner; //Field offset: 0xA4",
+            "person_tags": "public List<Int32> tags; //Field offset: 0xC0",
+            "person_level_l": "public int _level_l; //Field offset: 0xD8",
+            "person_leave": "public bool _leave; //Field offset: 0x136",
+            "person_onevent": "public bool onevent; //Field offset: 0x13C",
+            "person_friends": "public List<Int32> friends; //Field offset: 0x140",
+            "person_enemy": "public List<Int32> enemy; //Field offset: 0x150",
+            "person_guest": "public bool _guest; //Field offset: 0x158",
+            "person_pet": "public int _pet; //Field offset: 0xDC"
+          },
+          "int32_tostring_source": {
+            "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Int32.txt",
+            "sha256": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+            "method_entry": "0x00F5955C"
+          },
+          "instruction_evidence": {
+            "0x00B1E128": {
+              "instruction": "MOVZ W1, 0x3",
+              "raw_arm64_word": "0x52800061"
+            },
+            "0x00B1E12C": {
+              "instruction": "BL 0xA549C4",
+              "raw_arm64_word": "0x97FCDA26"
+            },
+            "0x00B1E14C": {
+              "instruction": "BL 0x9465BC",
+              "raw_arm64_word": "0x97F8A11C"
+            },
+            "0x00B1E150": {
+              "instruction": "ADD X0, X19, 0x28",
+              "raw_arm64_word": "0x9100A260"
+            },
+            "0x00B1E158": {
+              "instruction": "BL 0xF5955C",
+              "raw_arm64_word": "0x9410ED01"
+            },
+            "0x00B1E16C": {
+              "instruction": "LDR W8, [X19 + 0xDC]",
+              "raw_arm64_word": "0xB940DE68"
+            },
+            "0x00B1E17C": {
+              "instruction": "BL 0xF5955C",
+              "raw_arm64_word": "0x9410ECF8"
+            },
+            "0x00B1E18C": {
+              "instruction": "BL 0x9465BC",
+              "raw_arm64_word": "0x97F8A10C"
+            },
+            "0x00B1E1A0": {
+              "instruction": "BL 0xBD5900",
+              "raw_arm64_word": "0x9402DDD8"
+            }
+          },
+          "unresolved": []
+        },
+        "event81": {
+          "producer_method": "person.addday()",
+          "append_call": "0x00B21A34",
+          "array_type": "System.String[] (root.addevent parameter)",
+          "array_length": 3,
+          "elements": [
+            {
+              "index": 0,
+              "value": "event81",
+              "evidence": "literal at the direct root.addevent callsite, cross-bound to root.dayevent dispatcher"
+            },
+            {
+              "index": 1,
+              "value": "person.id.ToString()",
+              "field_offset": "0x28",
+              "evidence": "Int32.ToString at 0x00F5955C"
+            },
+            {
+              "index": 2,
+              "value": "current Int32 local at [SP+0x64].ToString()",
+              "evidence": "Int32.ToString at 0x00F5955C",
+              "value_origin": "three stack-local definitions, the selector, and append gates are mapped: initial -1 sentinel; first qualifying dns.persons0 key when Random.value < 0.7; or generated root.creatperson result when Random.value >= 0.7 and dns.rejobt(source._job) maps to 0 or 2",
+              "value_origin_candidates": [
+                {
+                  "store_address": "0x00B185AC",
+                  "value": "-1",
+                  "semantic_value": "initial no-candidate sentinel",
+                  "evidence": "initialized before the persons0 enumerator scan"
+                },
+                {
+                  "store_address": "0x00B188C8",
+                  "value": "W0 returned by call 0x00946724",
+                  "semantic_value": "first qualifying enumerated KeyValuePair<Int32, person>.Key (person ID) from dns.persons0",
+                  "evidence": "person.addday spills enumerator Current, filters its value, calls the key accessor, stores the key, and exits the scan"
+                },
+                {
+                  "store_address": "0x00B1BA6C",
+                  "value": "person.id",
+                  "semantic_value": "id of a person returned by root.creatperson",
+                  "field_offset": "0x28",
+                  "evidence": "root.creatperson returns X0 at 0x00B18938; X20 retains that person before its id is stored here"
+                }
+              ]
+            }
+          ],
+          "field_layout_source": {
+            "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+            "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+            "person_id": "public int id; //Field offset: 0x28",
+            "person_live": "public bool _live; //Field offset: 0x60",
+            "person_age": "public int _age; //Field offset: 0x6C",
+            "person_linggen": "public int _linggen; //Field offset: 0x80",
+            "person_job": "public int _job; //Field offset: 0x90",
+            "person_father": "public int father; //Field offset: 0x9C",
+            "person_mother": "public int mother; //Field offset: 0xA0",
+            "person_partner": "public int partner; //Field offset: 0xA4",
+            "person_tags": "public List<Int32> tags; //Field offset: 0xC0",
+            "person_level_l": "public int _level_l; //Field offset: 0xD8",
+            "person_leave": "public bool _leave; //Field offset: 0x136",
+            "person_onevent": "public bool onevent; //Field offset: 0x13C",
+            "person_friends": "public List<Int32> friends; //Field offset: 0x140",
+            "person_enemy": "public List<Int32> enemy; //Field offset: 0x150",
+            "person_guest": "public bool _guest; //Field offset: 0x158",
+            "person_pet": "public int _pet; //Field offset: 0xDC"
+          },
+          "int32_tostring_source": {
+            "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Int32.txt",
+            "sha256": "127b9d75f2ffb3dcfdc59993988e58547866502c77156e652333cafe840c5b4f",
+            "method_entry": "0x00F5955C"
+          },
+          "instruction_evidence": {
+            "0x00B219C4": {
+              "instruction": "MOVZ W1, 0x3",
+              "raw_arm64_word": "0x52800061"
+            },
+            "0x00B219C8": {
+              "instruction": "BL 0xA549C4",
+              "raw_arm64_word": "0x97FCCBFF"
+            },
+            "0x00B219E8": {
+              "instruction": "BL 0x9465BC",
+              "raw_arm64_word": "0x97F892F5"
+            },
+            "0x00B219EC": {
+              "instruction": "ADD X0, X19, 0x28",
+              "raw_arm64_word": "0x9100A260"
+            },
+            "0x00B219F4": {
+              "instruction": "BL 0xF5955C",
+              "raw_arm64_word": "0x9410DEDA"
+            },
+            "0x00B21A08": {
+              "instruction": "ADD X0, X31, 0x64",
+              "raw_arm64_word": "0x910193E0"
+            },
+            "0x00B21A10": {
+              "instruction": "BL 0xF5955C",
+              "raw_arm64_word": "0x9410DED3"
+            },
+            "0x00B21A20": {
+              "instruction": "BL 0x9465BC",
+              "raw_arm64_word": "0x97F892E7"
+            },
+            "0x00B21A34": {
+              "instruction": "BL 0xBD5900",
+              "raw_arm64_word": "0x9402CFB3"
+            }
+          },
+          "unresolved": [
+            "Unity RNG state/order, event81 producer integration in the prototype, and missing-record/null exception behavior remain open.",
+            "Full event81/82 and event113/114 wedding/history parity remains unresolved."
+          ],
+          "stack_local_reaching_definition_census": {
+            "use_address": "0x00B21A08",
+            "stack_offset": "0x64",
+            "cfg_block_count": 10027,
+            "predecessor_blocks_visited": 124,
+            "direct_store_reaching_definition_candidates": [
+              {
+                "address": "0x00B185AC",
+                "instruction": "STR W8, [X31 + 0x64]"
+              },
+              {
+                "address": "0x00B188C8",
+                "instruction": "STR W0, [X31 + 0x64]"
+              },
+              {
+                "address": "0x00B1BA6C",
+                "instruction": "STR W8, [X31 + 0x64]"
+              }
+            ],
+            "scope_note": "Computed from direct conditional/unconditional branches and direct STR/STUR Wn to [SP+offset] in the hash-pinned method body. Register aliases, pointer-based stores, indirect branches, and semantic path conditions are not resolved."
+          },
+          "key_getter_call_context": {
+            "enumerator_current": "BL 0x9465E4",
+            "current_pair_spill": "STP X0, X1, [X31 + 0x50]",
+            "key_getter_call": "BL 0x946724",
+            "paired_value_getter_call": "BL 0x946684",
+            "cpp2il_key_accessor": "TKey get_Key()",
+            "cpp2il_value_accessor": "TValue get_Value()",
+            "key_accessor_signature_entry": "0x00CF9A54",
+            "value_accessor_signature_entry": "0x00CF9AEC",
+            "interpretation": "In this addday dictionary-enumerator context, helper 0x00946724 returns the enumerated KeyValuePair key, an Int32 person ID."
+          },
+          "candidate_search": {
+            "pool": "dns.persons0 (Dictionary<Int32, person>, field offset 0x38)",
+            "adday_entry_gates": {
+              "required": [
+                "source.age >= 15",
+                "source.onevent == false",
+                "source._leave == false"
+              ],
+              "pre_selector_side_effects": [
+                "dns.rejobt(source._job) is computed and retained before candidate selection",
+                "source.clearenemy()",
+                "source.clearrefriends()",
+                "source.clearfriends()"
+              ],
+              "conditional_prelude": "A _live/partner maintenance path runs before the event81 selector when source._live is true. The joined pre-selector region contains 135 static UnityEngine.Random callsites; branch and state conditions make the exact executed draw sequence unresolved.",
+              "preselector_random_callsite_census": {
+                "authority": "hash-pinned person.adday ISIL instructions cross-checked against direct ARM64 BL targets",
+                "instruction_window": [
+                  "0x00B0DDA4",
+                  "0x00B184D0"
+                ],
+                "static_callsite_count": 135,
+                "callsite_counts": {
+                  "get_value": 98,
+                  "Range(System.Single,System.Single)": 35,
+                  "Range(System.Int32,System.Int32)": 2
+                },
+                "callsite_addresses": {
+                  "get_value": [
+                    "0x00B0DDD0",
+                    "0x00B0DEB4",
+                    "0x00B0DF04",
+                    "0x00B0E194",
+                    "0x00B0E2E8",
+                    "0x00B0EC04",
+                    "0x00B0EDDC",
+                    "0x00B0EE58",
+                    "0x00B0F0D4",
+                    "0x00B0F1A0",
+                    "0x00B0F83C",
+                    "0x00B0FBB0",
+                    "0x00B0FD6C",
+                    "0x00B1005C",
+                    "0x00B10828",
+                    "0x00B10BF0",
+                    "0x00B10D2C",
+                    "0x00B10D64",
+                    "0x00B10D8C",
+                    "0x00B10DAC",
+                    "0x00B11040",
+                    "0x00B110B4",
+                    "0x00B113D0",
+                    "0x00B116CC",
+                    "0x00B119F8",
+                    "0x00B11D34",
+                    "0x00B11D68",
+                    "0x00B1220C",
+                    "0x00B12524",
+                    "0x00B12AF0",
+                    "0x00B12EA0",
+                    "0x00B131F4",
+                    "0x00B13714",
+                    "0x00B13730",
+                    "0x00B137D0",
+                    "0x00B138BC",
+                    "0x00B138E8",
+                    "0x00B13A00",
+                    "0x00B13A44",
+                    "0x00B13AA4",
+                    "0x00B13BC0",
+                    "0x00B13C38",
+                    "0x00B13E50",
+                    "0x00B13ED8",
+                    "0x00B14114",
+                    "0x00B142A4",
+                    "0x00B14300",
+                    "0x00B1445C",
+                    "0x00B144D0",
+                    "0x00B14544",
+                    "0x00B145B8",
+                    "0x00B1462C",
+                    "0x00B14AC4",
+                    "0x00B14BE8",
+                    "0x00B14C08",
+                    "0x00B14D74",
+                    "0x00B14DE8",
+                    "0x00B14E5C",
+                    "0x00B14ED0",
+                    "0x00B14F44",
+                    "0x00B150A0",
+                    "0x00B151E0",
+                    "0x00B153A8",
+                    "0x00B15648",
+                    "0x00B157C4",
+                    "0x00B15954",
+                    "0x00B159A4",
+                    "0x00B15B48",
+                    "0x00B15BBC",
+                    "0x00B15C30",
+                    "0x00B15CA4",
+                    "0x00B15D18",
+                    "0x00B15E70",
+                    "0x00B15F8C",
+                    "0x00B16138",
+                    "0x00B1624C",
+                    "0x00B163D4",
+                    "0x00B166E0",
+                    "0x00B16CA0",
+                    "0x00B16D14",
+                    "0x00B16D88",
+                    "0x00B16DFC",
+                    "0x00B16E70",
+                    "0x00B16F18",
+                    "0x00B17478",
+                    "0x00B178CC",
+                    "0x00B17A48",
+                    "0x00B17B40",
+                    "0x00B17CB0",
+                    "0x00B17CD8",
+                    "0x00B17E60",
+                    "0x00B17ED4",
+                    "0x00B17F48",
+                    "0x00B17FBC",
+                    "0x00B18030",
+                    "0x00B181F4",
+                    "0x00B18414",
+                    "0x00B18468"
+                  ],
+                  "Range(System.Single,System.Single)": [
+                    "0x00B0DFA8",
+                    "0x00B0E38C",
+                    "0x00B0E684",
+                    "0x00B0F4F4",
+                    "0x00B0F600",
+                    "0x00B0F964",
+                    "0x00B0FC0C",
+                    "0x00B0FEFC",
+                    "0x00B10388",
+                    "0x00B10C20",
+                    "0x00B12318",
+                    "0x00B12590",
+                    "0x00B128EC",
+                    "0x00B13548",
+                    "0x00B137FC",
+                    "0x00B1393C",
+                    "0x00B1416C",
+                    "0x00B142E0",
+                    "0x00B14414",
+                    "0x00B14B24",
+                    "0x00B14D2C",
+                    "0x00B156E0",
+                    "0x00B15780",
+                    "0x00B15A50",
+                    "0x00B15B00",
+                    "0x00B16070",
+                    "0x00B162F0",
+                    "0x00B1646C",
+                    "0x00B16BB8",
+                    "0x00B16C58",
+                    "0x00B176F4",
+                    "0x00B17934",
+                    "0x00B17A90",
+                    "0x00B17D84",
+                    "0x00B17E18"
+                  ],
+                  "Range(System.Int32,System.Int32)": [
+                    "0x00B10684",
+                    "0x00B138A4"
+                  ]
+                },
+                "limitation": "Static callsite inventory only; it does not assert dynamic execution, branch-path order, loop count, Unity RNG state, or draws inside indirect native calls."
+              },
+              "selector_source_gates": [
+                "source.partner == -1",
+                "source.tags excludes 14",
+                "source._level_l >= 2",
+                "source.friends is non-null and empty after clearfriends()",
+                "source.age >= 15"
+              ],
+              "instruction_range": [
+                "0x00B0DB30",
+                "0x00B185A4"
+              ]
+            },
+            "scan_gate": "Random.value < 0.7; a value >= 0.7 branches past the persons0 scan",
+            "scan_threshold": {
+              "value": 0.7,
+              "ieee754_bits": "0x3FE6666666666666"
+            },
+            "enumeration_selection": "The first enumerated key whose candidate passes all checks below is stored; failed candidates continue the enumerator and exhaustion leaves the -1 sentinel unchanged.",
+            "candidate_checks": [
+              "root.checklive(candidateId) must return true",
+              "candidate._level_l == source._level_l",
+              "source.enemy must not contain candidateId",
+              "root.checkrela(sourceId, candidateId, 2) must return false; type 2 checks direct master links, candidate.partner == sourceId, and shared non--1 father/mother ancestor IDs from root.getpe",
+              "candidate.master != source.id and source.master != candidateId",
+              "candidate.friends is non-null and empty",
+              "candidate.tags contains neither 10 nor 14",
+              "candidate.sexCode != source.sexCode",
+              "candidate.partner == -1",
+              "candidate.age >= 15"
+            ],
+            "alternate_candidate_source": "A separate branch calls root.creatperson at 0x00B18938; the returned person's id is written to the same stack local at 0x00B1BA6C.",
+            "generated_person_branch": {
+              "source_field": "person._job (+0x90)",
+              "mapper": "dns.rejobt(System.Int32 n)",
+              "mapper_result": "signed n < 10 returns n; 10 <= n <= 99 returns 0; n >= 100 returns floor((n & 0xFF) / 10)",
+              "factory_gate": "(dns.rejobt(source._job) | 2) == 2, so the mapped result must be 0 or 2",
+              "factory_gate_effect": "A mapped value other than 0 or 2 leaves the initialized -1 candidate ID unchanged.",
+              "scan_branch_effect": "The Random.value < 0.7 path scans persons0 only; after scan disposal it joins the common continuation and does not fall through to root.creatperson.",
+              "factory_arguments": {
+                "type": "the opposite sex selected from person.get_sex(): getter result 3 maps to 4, every other result maps to 3",
+                "level": "source._linggen (person field +0x80) passed as root.creatperson's second integer argument"
+              },
+              "mapper_instructions": {
+                "compare_99": "CMP W0, 0x63",
+                "divide_by_100_magic_low": "MOVZ W8, 0x851F",
+                "divide_by_100_magic_high": "MOVK W8, 0x51EB0000",
+                "divide_by_100_product": "UMADDL X8, X0, X8, X31",
+                "divide_by_100_shift": "UBFM X8, X8, 0x25, 0x3F",
+                "low_byte_for_divide_by_10": "AND W9, W0, 0xFF",
+                "divide_by_10_magic": "MOVZ W10, 0xCD",
+                "divide_by_10_product": "MUL W9, W9, W10",
+                "divide_by_10_shift": "UBFM W9, W9, 0xB, 0x1F",
+                "select_large_job_bucket": "CSEL W8, W8, W9, HI",
+                "compare_10": "CMP W0, 0xA",
+                "preserve_small_job_value": "CSEL W0, W0, W8, LT",
+                "return_mapped_job": "RET"
+              }
+            },
+            "event81_append_gate": {
+              "required_before_append": [
+                "selected candidate ID is not -1",
+                "if source.father != -1 and candidate.father == source.father, Random.value must be >= 0.8 to retain the candidate",
+                "if source.mother != -1 and candidate.mother == source.mother, Random.value must be >= 0.8 to retain the candidate",
+                "candidate.get_sex() != source.get_sex(); same-sex candidates reset the stack-local candidate ID to -1",
+                "candidate.partner == -1",
+                "candidate._guest == false; guest candidates branch to a different handler path"
+              ],
+              "pre_append_side_effects": [
+                "person.setfriends0(candidateId) on the source",
+                "person.setfriends0(sourceId) on the candidate",
+                "candidate.onevent = true",
+                "source.onevent = true"
+              ],
+              "parent_match_probability": {
+                "reject_when": "Random.value < 0.8",
+                "float32_bits": "0x3F4CCCCD"
+              },
+              "payload": [
+                "event81",
+                "source.id.ToString()",
+                "selected candidate ID.ToString()"
+              ],
+              "pinned_instructions": {
+                "candidate_id_required": "B.EQ 0xB1BC30",
+                "source_father_field": "LDR W8, [X19 + 0x9C]",
+                "father_match_compare": "CMP W8, W9",
+                "father_mismatch_skips_probability": "B.NE 0xB1BB28",
+                "father_probability_draw": "BL 0x16E6848",
+                "father_reject_threshold_low": "MOVZ W8, 0xCCCD",
+                "father_reject_threshold_high": "MOVK W8, 0x3F4C0000",
+                "father_shared_rejects_below_threshold": "B.MI 0xB1BC28",
+                "source_mother_field": "LDR W8, [X19 + 0xA0]",
+                "mother_match_compare": "CMP W8, W9",
+                "mother_mismatch_skips_probability": "B.NE 0xB1BBB4",
+                "mother_probability_draw": "BL 0x16E6848",
+                "mother_reject_threshold_low": "MOVZ W8, 0xCCCD",
+                "mother_reject_threshold_high": "MOVK W8, 0x3F4C0000",
+                "mother_shared_rejects_below_threshold": "B.MI 0xB1BC28",
+                "candidate_sex_getter": "BL 0xB3EF28",
+                "source_sex_getter": "BL 0xB3EF28",
+                "candidate_sex_compare": "CMP W20, W0",
+                "opposite_sex_required": "B.NE 0xB20E68",
+                "same_sex_clears_candidate_id": "MOVN W8, 0x0",
+                "same_sex_sentinel_store": "STR W8, [X31 + 0x64]",
+                "candidate_id_rechecked": "B.EQ 0xB1BC30",
+                "candidate_partner_field": "LDR W8, [X8 + 0xA4]",
+                "candidate_partner_minus_one_check": "ADDS W31, W8, 0x1",
+                "partnered_candidate_skips_event81_append": "B.NE 0xB1BC30",
+                "source_setfriends0_call": "BL 0xB404C8",
+                "candidate_setfriends0_call": "BL 0xB404C8",
+                "candidate_onevent_set_true": "STRB W8, [X20 + 0x13C]",
+                "source_onevent_set_true": "STRB W8, [X19 + 0x13C]",
+                "candidate_guest_field": "LDRB W9, [X20 + 0x158]",
+                "guest_candidate_skips_event81_append": "TBZ X9, 0x0, 0xB219A4",
+                "event81_array_length": "MOVZ W1, 0x3",
+                "event81_source_id_to_string": "ADD X0, X19, 0x28",
+                "event81_selected_id_to_string": "ADD X0, X31, 0x64",
+                "event81_root_addevent_append": "BL 0xBD5900"
+              }
+            },
+            "payload_use": "The stack local is converted to String for event81 payload[2] at 0x00B21A08.",
+            "relationship_predicate": {
+              "mode": 2,
+              "predicate": "For type 2, returns true for identical IDs, a direct master link in either direction, candidate.partner == sourceId, or a shared non--1 father/mother ancestor ID in the two root.getpe(id) lists.",
+              "event81_effect": "The candidate is skipped when this predicate is true, so event81 requires the type-2 predicate to be false.",
+              "getpe_membership_semantics": {
+                "input_minus_one": "Returns null for input id -1.",
+                "direct_members": "Creates List<Int32> and adds the person's stored father (+0x9C) and mother (+0xA0) IDs directly, including stored -1 sentinels.",
+                "recursive_members": "For each nonnegative parent ID, resolves the parent record and recursively appends that parent's getpe list only when parent age (+0x6C) is strictly greater than the child's age; a missing parent record reaches the native exception path.",
+                "ancestry_result": "The result is the recorded parent/ancestor ID list; no self ID is added. root.checkrela ignores -1 when comparing the two lists.",
+                "field_layout_source": {
+                  "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+                  "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+                  "father": "public int father; //Field offset: 0x9C",
+                  "mother": "public int mother; //Field offset: 0xA0",
+                  "age": "public int _age; //Field offset: 0x6C"
+                },
+                "root_isil_source": {
+                  "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+                  "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+                  "method": "System.Collections.Generic.List`1<System.Int32> getpe(System.Int32 p0n)"
+                },
+                "pinned_instructions": {
+                  "minus_one_input_check": "ADDS W31, W20, 0x1",
+                  "minus_one_returns_null": "B.EQ 0xBDA234",
+                  "direct_father_field": "LDR W8, [X8 + 0x9C]",
+                  "direct_father_list_add": "BL 0xB29F14",
+                  "direct_mother_field": "LDR W8, [X8 + 0xA0]",
+                  "direct_mother_list_add": "BL 0xB29F14",
+                  "paternal_recursion_skips_negative_id": "TBNZ X8, 0x1F, 0xBDA0E8",
+                  "paternal_parent_record_required": "CBZ X8, 0xBDA254",
+                  "paternal_age_compare": "CMP W22, W8",
+                  "paternal_recursion_skips_parent_not_older": "B.LE 0xBDA0E8",
+                  "paternal_recursive_call": "BL 0xBD9E54",
+                  "paternal_lineage_add_range": "BL 0xD02494",
+                  "maternal_recursion_skips_negative_id": "TBNZ X8, 0x1F, 0xBDA238",
+                  "maternal_parent_record_required": "CBZ X8, 0xBDA254",
+                  "maternal_age_compare": "CMP W22, W8",
+                  "maternal_recursion_skips_parent_not_older": "B.LE 0xBDA238",
+                  "maternal_recursive_call": "BL 0xBD9E54",
+                  "maternal_lineage_add_range": "BL 0xD02494",
+                  "null_result": "MOVZ X21, 0x0",
+                  "missing_record_exception_path": "BL 0xA54B98"
+                }
+              },
+              "other_native_consumer": {
+                "method": "person.fallin(person p0)",
+                "checkrela_mode": 0,
+                "semantics": "person.fallin calls root.checkrela(sourceId,candidateId,0) and returns before its probability gate when the predicate is true.",
+                "source": {
+                  "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+                  "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+                },
+                "pinned_instructions": {
+                  "type_zero_argument": "MOVZ W3, 0x0",
+                  "checkrela_call": "BL 0xB72904",
+                  "related_pair_returns_before_rng": "TBNZ X0, 0x0, 0xB45288",
+                  "rng_call_after_relation_gate": "BL 0x16E6848"
+                }
+              },
+              "pinned_instructions": {
+                "same_id_compare": "CMP W22, W19",
+                "same_id_true_branch": "B.EQ 0xB72B34",
+                "master_check_minimum_type": "CMP W21, 0x1",
+                "master_check_skipped_below_type_one": "B.LT 0xB72A30",
+                "candidate_master_field": "LDR W9, [X8 + 0x98]",
+                "candidate_master_source_compare": "CMP W9, W22",
+                "candidate_master_source_true_branch": "B.EQ 0xB72B34",
+                "source_master_field": "LDR W9, [X23 + 0x98]",
+                "source_master_candidate_compare": "CMP W9, W19",
+                "source_master_candidate_true_branch": "B.EQ 0xB72B34",
+                "type_one_boundary": "CMP W21, 0x1",
+                "type_one_skips_partner_check": "B.EQ 0xB72A30",
+                "partner_field": "LDR W8, [X8 + 0xA4]",
+                "candidate_partner_source_compare": "CMP W8, W22",
+                "candidate_partner_source_true_branch": "B.EQ 0xB72B34",
+                "first_getpe_call": "BL 0xBD9E54",
+                "second_getpe_call": "BL 0xBD9E54",
+                "first_getpe_count": "LDR W9, [X21 + 0x18]",
+                "second_getpe_count": "LDR W8, [X20 + 0x18]",
+                "first_list_item": "BL 0xD0192C",
+                "second_list_item": "BL 0xD0192C",
+                "list_item_compare": "CMP W24, W8",
+                "ignore_minus_one_member": "ADDS W31, W8, 0x1",
+                "shared_member_true_return": "MOVZ W0, 0x1",
+                "no_shared_member_false_return": "MOVZ W0, 0x0"
+              },
+              "getpe_entry": "SUB X31, X31, 0x50"
+            },
+            "pinned_instructions": {
+              "adday_age_field": "LDR W8, [X19 + 0x6C]",
+              "adday_minimum_age_compare": "CMP W8, 0xF",
+              "adday_underage_returns": "B.LT 0xB0D37C",
+              "adday_onevent_field": "LDRB W8, [X19 + 0x13C]",
+              "adday_onevent_returns": "TBNZ X8, 0x0, 0xB0D37C",
+              "adday_leave_field": "LDRB W8, [X19 + 0x136]",
+              "adday_leave_returns": "TBNZ X8, 0x0, 0xB0D37C",
+              "sentinel_default": "MOVN W8, 0x0",
+              "random_value_call": "BL 0x16E6848",
+              "scan_threshold_high_word": "MOVK X8, 0x3FE60000",
+              "scan_threshold_immediate": "ORR X8, X31, 0x6666666666666666",
+              "scan_threshold_to_fp": "FMOV D1, X8",
+              "scan_threshold_compare": "FCMP D0, D1",
+              "skip_scan_at_or_above_threshold": "B.PL 0xB188E4",
+              "source_job_field": "LDR W21, [X19 + 0x90]",
+              "source_job_mapper_call": "BL 0xB2C9C8",
+              "mapped_source_job_local": "STUR W0, [X29 - 0xD8]",
+              "clear_source_enemy": "BL 0xB46958",
+              "clear_source_refriends": "BL 0xB46DA0",
+              "clear_source_friends": "BL 0xB46B6C",
+              "conditional_live_partner_prelude": "TBZ X8, 0x0, 0xB0DDA4",
+              "candidate_scan_source_partner_gate": "B.NE 0xB1BC30",
+              "candidate_scan_source_tag_14_gate": "TBNZ X0, 0x0, 0xB1BC30",
+              "candidate_scan_source_level_gate": "B.LT 0xB1BC30",
+              "candidate_scan_source_friends_count": "LDR W8, [X8 + 0x18]",
+              "candidate_scan_source_friends_empty": "CBNZ W8, 0xB1BC30",
+              "candidate_scan_source_minimum_age": "B.LT 0xB1BC30",
+              "candidate_pool": "LDR X0, [X8 + 0x38]",
+              "enumerator_move_next": "BL 0xCD65B0",
+              "enumerator_exhausted_path": "TBZ X0, 0x0, 0xB188CC",
+              "key_lookup_in_dns_persons": "BL 0xCC027C",
+              "candidate_level": "LDR W8, [X0 + 0xD8]",
+              "source_level": "LDR W9, [X19 + 0xD8]",
+              "level_compare": "CMP W8, W9",
+              "level_mismatch_skips": "B.NE 0xB1863C",
+              "live_candidate_check": "BL 0xB727B0",
+              "live_candidate_required": "TBZ X0, 0x0, 0xB1863C",
+              "source_enemy_membership_check": "BL 0xD028EC",
+              "enemy_candidate_skips": "TBNZ X0, 0x0, 0xB1863C",
+              "relationship_predicate_type": "MOVZ W3, 0x2",
+              "relationship_predicate_call": "BL 0xB72904",
+              "related_candidate_skips": "TBNZ X0, 0x0, 0xB1863C",
+              "candidate_master_field": "LDR W8, [X0 + 0x98]",
+              "candidate_master_source_skips": "B.EQ 0xB1863C",
+              "source_master_candidate_skips": "B.EQ 0xB1863C",
+              "candidate_friends_field": "LDR X8, [X0 + 0x140]",
+              "candidate_friends_count": "LDR W8, [X8 + 0x18]",
+              "candidate_friends_nonempty_skips": "CBNZ W8, 0xB1863C",
+              "candidate_tag_10_contains": "BL 0xD028EC",
+              "candidate_tag_10_skips": "TBNZ X0, 0x0, 0xB1863C",
+              "candidate_tag_14_contains": "BL 0xD028EC",
+              "candidate_tag_14_skips": "TBNZ X0, 0x0, 0xB1863C",
+              "candidate_sex_compare": "CMP W20, W0",
+              "same_sex_candidate_skips": "B.EQ 0xB1863C",
+              "candidate_partner_field": "LDR W8, [X0 + 0xA4]",
+              "partnered_candidate_skips": "B.NE 0xB1863C",
+              "candidate_age_field": "LDR W8, [X0 + 0x6C]",
+              "underage_candidate_skips": "B.LT 0xB1863C",
+              "store_selected_key": "STR W0, [X31 + 0x64]",
+              "scan_disposal_marker": "MOVZ W20, 0x181",
+              "scan_disposal_compare": "CMP W20, 0x181",
+              "scan_result_joins_without_factory_fallback": "B.EQ 0xB1BA9C",
+              "generated_branch_job_local_load": "LDUR W8, [X29 - 0xD8]",
+              "generated_branch_job_or_2": "ORR W8, W8, 0x2",
+              "generated_branch_job_compare_2": "CMP W8, 0x2",
+              "generated_branch_rejects_other_job_classes": "B.NE 0xB1BA9C",
+              "source_sex_getter": "BL 0xB3EF28",
+              "source_sex_compare": "CMP W0, 0x3",
+              "opposite_sex_selection": "CINC W20, W8, EQ",
+              "factory_first_argument_opposite_sex": "MOV X1, X20",
+              "factory_second_argument_source_linggen": "LDR W2, [X19 + 0x80]",
+              "created_person_factory": "BL 0xB55A30",
+              "created_person_receiver": "MOV X20, X0",
+              "created_person_id_read": "LDR W8, [X20 + 0x28]",
+              "store_created_person_id": "STR W8, [X31 + 0x64]"
+            }
+          }
+        }
+      },
+      "modeled_browser_prompt_arbitration": {
+        "collections": [
+          "pendingNativeMasterDeaths",
+          "pendingNativeAutoRecruitments",
+          "pendingNativeBirths",
+          "pendingNativeGuestRelationshipProposals",
+          "pendingNativeRelationshipProposals"
+        ],
+        "ordering": "enqueueNativePrompt assigns one monotonic nativePromptOrder across these five modeled collections; the UI sorts their current heads and renders one prompt at a time",
+        "unmodeled_native_queue_behavior": "all nine direct root.addevent callsites are mapped to their index-zero keys, plus the root.ctoday job1dead List.Add writer; the hash-pinned corpus scan found only these two nearby root.events +0xD0 List.Add receiver flows, while gameend has no producer among the identified paths. Indirect/reflective/serialized mutation, full payload-to-handler coverage, and effects beyond the five modeled browser collections remain unestablished"
+      },
+      "resources": {
+        "eventt1640": "帶回了一名叫做",
+        "eventt1641": "的年輕人，其全家都為魔修",
+        "eventt1642": "所殺，他欲拜入宗門，學習功法，報仇雪恨，是否同意？",
+        "eventt1650": "拜入",
+        "eventt1651": "門下",
+        "eventt1660": "欲拜入",
+        "eventt1661": "門下，被掌門趕走了",
+        "eventt1670": "歲，全家為魔修",
+        "eventt1671": "所殺，為學藝報仇拜入",
+        "eventt1672": "門下"
+      },
+      "resource_export_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "outcomes": {
+      "accept": {
+        "dispatch_code": 165,
+        "new_person": [
+          "person.set_live(true)",
+          "person.setmaster(callerId)",
+          "person.itemtohome()"
+        ],
+        "global_history": "root.addhistorya receives the event payload",
+        "personal_history": [
+          {
+            "person": "caller",
+            "payload": [
+              165,
+              "newPersonId",
+              "callerId"
+            ],
+            "text_keys": [
+              "eventt1650",
+              "eventt1651"
+            ]
+          },
+          {
+            "person": "newPerson",
+            "payload": [
+              167,
+              "age",
+              "revengeTargetId",
+              "callerId"
+            ],
+            "text_keys": [
+              "eventt1670",
+              "eventt1671",
+              "eventt1672"
+            ]
+          }
+        ]
+      },
+      "decline": {
+        "dispatch_code": 166,
+        "new_person": [
+          "person.setfriends(callerId)",
+          "person.set_live(true)",
+          "person.set_guest(true)",
+          "person.set_fami(truncate(Random.Range(4.0f, 6.99f)))",
+          "root.guestevent(newPerson)"
+        ],
+        "global_history": "root.addhistorya receives the event payload",
+        "personal_history": [
+          {
+            "person": "caller",
+            "payload": [
+              166,
+              "newPersonId",
+              "callerId"
+            ],
+            "text_keys": [
+              "eventt1660",
+              "eventt1661"
+            ]
+          }
+        ]
+      }
+    },
+    "instructions": {
+      "0x00B13848": {
+        "raw_arm64_word": "0xAA0003F4",
+        "isil": "MOV X20, X0"
+      },
+      "0x00B16ADC": {
+        "raw_arm64_word": "0x9400A256",
+        "isil": "BL 0xB3F434"
+      },
+      "0x00B16AE4": {
+        "raw_arm64_word": "0xB9004288",
+        "isil": "STR W8, [X20 + 0x40]"
+      },
+      "0x00B16B38": {
+        "raw_arm64_word": "0x9100A260",
+        "isil": "ADD X0, X19, 0x28"
+      },
+      "0x00B16B54": {
+        "raw_arm64_word": "0x9100A280",
+        "isil": "ADD X0, X20, 0x28"
+      },
+      "0x00B16B70": {
+        "raw_arm64_word": "0x9100A2E0",
+        "isil": "ADD X0, X23, 0x28"
+      },
+      "0x00B94BBC": {
+        "raw_arm64_word": "0xD00096A8",
+        "isil": "ADRP X8, 0x12D6000"
+      },
+      "0x00B94BC0": {
+        "raw_arm64_word": "0x913D6108",
+        "isil": "ADD X8, X8, 0xF58"
+      },
+      "0x00B94BC4": {
+        "raw_arm64_word": "0xF9400101",
+        "isil": "LDR X1, [X8]"
+      },
+      "0x00B94BCC": {
+        "raw_arm64_word": "0x9409AE46",
+        "isil": "BL 0xE004E4",
+        "call_target": "0x00E004E4"
+      },
+      "0x00B94BD0": {
+        "raw_arm64_word": "0x34FF8C00",
+        "isil": "CBZ W0, 0xB93D50"
+      },
+      "0x00B94C00": {
+        "raw_arm64_word": "0xF9401500",
+        "isil": "LDR X0, [X8 + 0x28]"
+      },
+      "0x00B94C08": {
+        "raw_arm64_word": "0x940F1340",
+        "isil": "BL 0xF59908",
+        "call_target": "0x00F59908"
+      },
+      "0x00B94C0C": {
+        "raw_arm64_word": "0xB90013E0",
+        "isil": "STR W0, [X31 + 0x10]"
+      },
+      "0x00B94C3C": {
+        "raw_arm64_word": "0xF9401900",
+        "isil": "LDR X0, [X8 + 0x30]"
+      },
+      "0x00B94C44": {
+        "raw_arm64_word": "0x940F1331",
+        "isil": "BL 0xF59908",
+        "call_target": "0x00F59908"
+      },
+      "0x00B94C48": {
+        "raw_arm64_word": "0xB9000FE0",
+        "isil": "STR W0, [X31 + 0xC]"
+      },
+      "0x00B94C78": {
+        "raw_arm64_word": "0xF9401D00",
+        "isil": "LDR X0, [X8 + 0x38]"
+      },
+      "0x00B94C80": {
+        "raw_arm64_word": "0x940F1322",
+        "isil": "BL 0xF59908",
+        "call_target": "0x00F59908"
+      },
+      "0x00B94C84": {
+        "raw_arm64_word": "0xB9000BE0",
+        "isil": "STR W0, [X31 + 0x8]"
+      },
+      "0x00B93D4C": {
+        "raw_arm64_word": "0x94010824",
+        "isil": "BL 0xBD5DDC",
+        "call_target": "0x00BD5DDC"
+      },
+      "0x00B94E24": {
+        "raw_arm64_word": "0x528014A9",
+        "isil": "MOVZ W9, 0xA5"
+      },
+      "0x00B94E34": {
+        "raw_arm64_word": "0xB9400FE9",
+        "isil": "LDR W9, [X31 + 0xC]"
+      },
+      "0x00B94E38": {
+        "raw_arm64_word": "0xB90026A9",
+        "isil": "STR W9, [X21 + 0x24]"
+      },
+      "0x00B94E44": {
+        "raw_arm64_word": "0xB94013E8",
+        "isil": "LDR W8, [X31 + 0x10]"
+      },
+      "0x00B94E68": {
+        "raw_arm64_word": "0x528014C9",
+        "isil": "MOVZ W9, 0xA6"
+      },
+      "0x00B94E78": {
+        "raw_arm64_word": "0xB9400FE9",
+        "isil": "LDR W9, [X31 + 0xC]"
+      },
+      "0x00B94E7C": {
+        "raw_arm64_word": "0xB90024A9",
+        "isil": "STR W9, [X5 + 0x24]"
+      },
+      "0x00B94E88": {
+        "raw_arm64_word": "0xB94013E8",
+        "isil": "LDR W8, [X31 + 0x10]"
+      },
+      "0x00B93D50": {
+        "raw_arm64_word": "0xF9406A60",
+        "isil": "LDR X0, [X19 + 0xD0]"
+      },
+      "0x00B93D58": {
+        "raw_arm64_word": "0xF9400302",
+        "isil": "LDR X2, [X24]"
+      },
+      "0x00B93D5C": {
+        "raw_arm64_word": "0x52800001",
+        "isil": "MOVZ W1, 0x0"
+      },
+      "0x00B93D60": {
+        "raw_arm64_word": "0x9405C2F6",
+        "isil": "BL 0xD04938",
+        "call_target": "0x00D04938",
+        "target_signature": "System.Void List<String[]>.RemoveAt(System.Int32 index)"
+      },
+      "0x00BD9098": {
+        "raw_arm64_word": "0x7102953F",
+        "isil": "CMP W9, 0xA5"
+      },
+      "0x00BD909C": {
+        "raw_arm64_word": "0x54003AE0",
+        "isil": "B.EQ 0xBD97F8",
+        "branch_target": "0x00BD97F8"
+      },
+      "0x00BD90A0": {
+        "raw_arm64_word": "0x7102993F",
+        "isil": "CMP W9, 0xA6"
+      },
+      "0x00BD90A4": {
+        "raw_arm64_word": "0x540060C1",
+        "isil": "B.NE 0xBD9CBC",
+        "branch_target": "0x00BD9CBC"
+      },
+      "0x00BD9300": {
+        "raw_arm64_word": "0x52800021",
+        "isil": "MOVZ W1, 0x1"
+      },
+      "0x00BD9348": {
+        "raw_arm64_word": "0x52800021",
+        "isil": "MOVZ W1, 0x1"
+      },
+      "0x00BD938C": {
+        "raw_arm64_word": "0x5295C288",
+        "isil": "MOVZ W8, 0xAE14"
+      },
+      "0x00BD9390": {
+        "raw_arm64_word": "0x72A81BE8",
+        "isil": "MOVK W8, 0x40DF0000"
+      },
+      "0x00BD9398": {
+        "raw_arm64_word": "0x1E221000",
+        "isil": "FMOV S0, 4"
+      },
+      "0x00BD93A8": {
+        "raw_arm64_word": "0x1E380008",
+        "isil": "FCVTZS W8, S0"
+      },
+      "0x00BD9420": {
+        "raw_arm64_word": "0x140001FB",
+        "isil": "B 0xBD9C0C",
+        "branch_target": "0x00BD9C0C"
+      },
+      "0x00BD98D4": {
+        "raw_arm64_word": "0x52800021",
+        "isil": "MOVZ W1, 0x1"
+      },
+      "0x00BD9928": {
+        "raw_arm64_word": "0xB9402A81",
+        "isil": "LDR W1, [X20 + 0x28]"
+      },
+      "0x00BD99E4": {
+        "raw_arm64_word": "0x528014A9",
+        "isil": "MOVZ W9, 0xA5"
+      },
+      "0x00BD9A00": {
+        "raw_arm64_word": "0xB940268A",
+        "isil": "LDR W10, [X20 + 0x24]"
+      },
+      "0x00BD9A18": {
+        "raw_arm64_word": "0xB9402A88",
+        "isil": "LDR W8, [X20 + 0x28]"
+      },
+      "0x00BD9A88": {
+        "raw_arm64_word": "0x528014E8",
+        "isil": "MOVZ W8, 0xA7"
+      },
+      "0x00BD9AD8": {
+        "raw_arm64_word": "0xB9406D08",
+        "isil": "LDR W8, [X8 + 0x6C]"
+      },
+      "0x00BD9B28": {
+        "raw_arm64_word": "0xB9404129",
+        "isil": "LDR W9, [X9 + 0x40]"
+      },
+      "0x00BD9B44": {
+        "raw_arm64_word": "0xB9402A88",
+        "isil": "LDR W8, [X20 + 0x28]"
+      },
+      "0x00BD9B58": {
+        "raw_arm64_word": "0x14000057",
+        "isil": "B 0xBD9CB4",
+        "branch_target": "0x00BD9CB4"
+      },
+      "0x00BD9C70": {
+        "raw_arm64_word": "0x528014C9",
+        "isil": "MOVZ W9, 0xA6"
+      },
+      "0x00BD9C8C": {
+        "raw_arm64_word": "0xB940268A",
+        "isil": "LDR W10, [X20 + 0x24]"
+      },
+      "0x00BD9CA4": {
+        "raw_arm64_word": "0xB9402A88",
+        "isil": "LDR W8, [X20 + 0x28]"
+      },
+      "0x00BD925C": {
+        "raw_arm64_word": "0x97FD9C24",
+        "isil": "BL 0xB402EC",
+        "call_target": "0x00B402EC"
+      },
+      "0x00BD9308": {
+        "raw_arm64_word": "0x97FD976E",
+        "isil": "BL 0xB3F0C0",
+        "call_target": "0x00B3F0C0"
+      },
+      "0x00BD9350": {
+        "raw_arm64_word": "0x97FD9BD7",
+        "isil": "BL 0xB402AC",
+        "call_target": "0x00B402AC"
+      },
+      "0x00BD93A0": {
+        "raw_arm64_word": "0x942C34E1",
+        "isil": "BL 0x16E6724",
+        "call_target": "0x016E6724"
+      },
+      "0x00BD93C8": {
+        "raw_arm64_word": "0x97FD9817",
+        "isil": "BL 0xB3F424",
+        "call_target": "0x00B3F424"
+      },
+      "0x00BD9404": {
+        "raw_arm64_word": "0x97FEB1C9",
+        "isil": "BL 0xB85B28",
+        "call_target": "0x00B85B28"
+      },
+      "0x00BD9410": {
+        "raw_arm64_word": "0x97FE65D8",
+        "isil": "BL 0xB72B70",
+        "call_target": "0x00B72B70"
+      },
+      "0x00BD98DC": {
+        "raw_arm64_word": "0x97FD95F9",
+        "isil": "BL 0xB3F0C0",
+        "call_target": "0x00B3F0C0"
+      },
+      "0x00BD9930": {
+        "raw_arm64_word": "0x97FDC966",
+        "isil": "BL 0xB4BEC8",
+        "call_target": "0x00B4BEC8"
+      },
+      "0x00BD9974": {
+        "raw_arm64_word": "0x97FDBB14",
+        "isil": "BL 0xB485C4",
+        "call_target": "0x00B485C4"
+      },
+      "0x00BD9980": {
+        "raw_arm64_word": "0x97FE647C",
+        "isil": "BL 0xB72B70",
+        "call_target": "0x00B72B70"
+      },
+      "0x00BD9A2C": {
+        "raw_arm64_word": "0x97FDAE1E",
+        "isil": "BL 0xB452A4",
+        "call_target": "0x00B452A4"
+      },
+      "0x00BD9CB8": {
+        "raw_arm64_word": "0x97FDAD7B",
+        "isil": "BL 0xB452A4",
+        "call_target": "0x00B452A4"
+      },
+      "family_random_range": {
+        "lower_bound_float32": 4.0,
+        "upper_bound_bits": "0x40DFAE14",
+        "upper_bound_float32": 6.989999771118164,
+        "integer_result": "FCVTZS truncates toward zero, yielding family 4 through 6"
+      }
+    },
+    "limitations": [
+      "This route is statically mapped from hash-pinned ARM64 and Cpp2IL listings; the original UI was not replayed interactively in this increment.",
+      "The complete direct root.dayevent callsite inventory is pinned over the 161-file Assembly-CSharp ISIL .txt corpus; no original-runtime interaction was replayed to verify how each caller presents a queued prompt.",
+      "Ten direct root.dayevent StringLiteral comparison keys, all nine direct root.addevent callsites and their index-zero keys, and the separate root.ctoday direct List<String[]>.Add writer for job1dead are pinned. A 161-file hash-pinned scan of 477 direct calls to the shared List<T>.Add body found only the root.addevent and root.ctoday root.events receiver flows; the identified paths do not produce gameend. Indirect/reflective/serialized mutation, remaining array payload fields and handler parity, native queue persistence across save/reload, Unity RNG, complete equipment generation, and original-runtime UI parity remain unresolved."
+    ]
+  },
+  "prototype_integration": {
+    "status": "PARTIAL_AUTO_RECRUITMENT_AND_EVENT164_INTEGRATED",
+    "checks": {
+      "checklive_filtered_persons0_snapshot": true,
+      "strict_probability_and_capacity_gates": true,
+      "b13844_creator_and_event51_event164_branches": true,
+      "native_event81_selector_and_append_gate": true,
+      "root_createquip_generation_and_setequip_slots": true,
+      "equip_initname_suffix_draw_order_and_name_construction": true,
+      "native_equipment_empty_face_metadata": true,
+      "native_equipment_field_defaults": true,
+      "native_equipment_condition_defaults": true,
+      "event164_persisted_callback_queue": true,
+      "shared_fifo_prompt_arbitration": true,
+      "native_dayevent_queue_keys": true,
+      "native_root_addevent_producer_census": true,
+      "native_root_events_ctoday_direct_writer": true,
+      "native_root_addevent_producer_key_map": true,
+      "native_root_events_direct_add_writer_census": true,
+      "native_event81_event113_payload_field_slices": true,
+      "event165_itemtohome_ownership_and_effect_refresh": true,
+      "localized_decision_modal": true,
+      "engine_and_ui_regressions": true
+    },
+    "scope": "The browser prototype integrates the mapped B13710 to root.creatperson call at 0x00B13844 for known fields and side effects, including the low-half event51 path and high-half event164 revenge-target scan and pending callback. It uses a checklive-filtered xun-start persons0 snapshot, models the strict 1/7200 and 10/count gates and known apprentice capacity, creates recovered root.createquip category/effect/condition/native-ID records at their mapped draw positions, and writes each returned ID into the native slot selected by the created equip.type. Generated equipment carries the exact cond..ctor c0-c4 defaults and recovered c1 array, so accepting event164 follows the mapped event165 person.itemtohome callback through known ownership transfer and equipment effect-vector rebuilding. The browser also assigns a shared monotonic nativePromptOrder across its five modeled callback collections and renders only the earliest modeled head. Ten direct root.dayevent keys, all nine direct root.addevent callsites with their index-zero keys, and the separate root.ctoday job1dead direct List.Add writer are hash-pinned. The 161-file direct List<T>.Add census found only these two root.events receiver flows; the identified paths do not produce gameend. Indirect/reflective/serialized mutation, remaining payload fields and handler parity, native queue persistence, complete generated-person parity, Unity RNG state, and original-runtime UI behavior remain open.",
+    "equipment_generation": {
+      "status": "PARTIAL_ROOT_CREATEQUIP_PATH_INTEGRATED",
+      "implemented": [
+        "Native category selection and category-scoped level × 10000 equipment ID allocation with duplicate avoidance.",
+        "Eleven effect slots, recovered effect values, exact cond..ctor defaults for c0-c4, and the generated native condition c1 vector.",
+        "Persistent item records and person.setequip category-slot writes; repeated same-category calls replace only the later slot reference.",
+        "The recovered native name prefix order (tier then localized subtype), plus both equip.initname suffix draws.",
+        "Generation occurs before the native level_s and subsequent event-branch random draws."
+      ],
+      "name_generation": {
+        "status": "PASS_HASH_PINNED_PREFIX_SEPARATOR_AND_SUFFIX_POOL_INTEGRATED",
+        "method_chain": [
+          "root.createquip",
+          "equip.get_name",
+          "equip.initname",
+          "root.savenewequip"
+        ],
+        "verified_name_sequence": "mlevel{equip.level} + equip{equip.type}{equip.type1} + · + two soulname entries",
+        "decoded_string_literals": {
+          "tier_prefix": {
+            "name": "tier_prefix",
+            "global_va": "0x1e6e2a8",
+            "file_offset": "0x1e6e2a8",
+            "encoded_usage": "0xa0005807",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 11267,
+            "metadata_data_index": 309656,
+            "byte_length": 6,
+            "literal": "mlevel",
+            "reference_instruction_addresses": [
+              "0xb344d0",
+              "0xb344d4"
+            ]
+          },
+          "subtype_prefix": {
+            "name": "subtype_prefix",
+            "global_va": "0x1e6ace8",
+            "file_offset": "0x1e6ace8",
+            "encoded_usage": "0xa0004a97",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 9547,
+            "metadata_data_index": 290433,
+            "byte_length": 5,
+            "literal": "equip",
+            "reference_instruction_addresses": [
+              "0xb34520",
+              "0xb34524"
+            ]
+          },
+          "suffix_pool_key": {
+            "name": "suffix_pool_key",
+            "global_va": "0x1e6ff28",
+            "file_offset": "0x1e6ff28",
+            "encoded_usage": "0xa0005f27",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 12179,
+            "metadata_data_index": 319215,
+            "byte_length": 8,
+            "literal": "soulname",
+            "reference_instruction_addresses": [
+              "0xb345b4",
+              "0xb345b8"
+            ]
+          },
+          "separator": {
+            "name": "separator",
+            "global_va": "0x1e72320",
+            "file_offset": "0x1e72320",
+            "encoded_usage": "0xa0006825",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 13330,
+            "metadata_data_index": 336617,
+            "byte_length": 2,
+            "literal": "·",
+            "reference_instruction_addresses": [
+              "0xb34650",
+              "0xb34654"
+            ]
+          },
+          "split_delimiter": {
+            "name": "split_delimiter",
+            "global_va": "0x1e595f0",
+            "file_offset": "0x1e595f0",
+            "encoded_usage": "0xa00004d1",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 616,
+            "metadata_data_index": 15805,
+            "byte_length": 1,
+            "literal": ",",
+            "reference_instruction_addresses": [
+              "0xb345c4",
+              "0xb345c8"
+            ]
+          }
+        },
+        "suffix_random_draws": 2,
+        "suffix_draw_evidence": {
+          "0x00B34620": {
+            "raw_arm64_word": "0x942EC858",
+            "isil": "BL 0x16E6780"
+          },
+          "0x00B34640": {
+            "raw_arm64_word": "0x942EC850",
+            "isil": "BL 0x16E6780"
+          }
+        },
+        "suffix_pool": {
+          "localization_key": "soulname",
+          "delimiter": ",",
+          "entries": 93,
+          "unique_entries": 91,
+          "duplicate_index_weights": {
+            "小": 2,
+            "清": 2
+          },
+          "preserve_duplicate_indices": true,
+          "resource_export_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+        },
+        "saved_native_name_sample_corroboration": {
+          "status": "PASS_AGGREGATE_NAME_PATTERN_MATCH",
+          "source_files": [
+            {
+              "path": ".research-cache/original-app-sandbox-documents-20261021/equips0_n_value.sa",
+              "sha256": "cd69cc9afaba686397c0aa6b9848ac6182f05cfef3f1c8e994a5b3e3042bb6c8",
+              "bytes": 1835756
+            },
+            {
+              "path": ".research-cache/original-app-sandbox-documents-20261021/equips1_n_value.sa",
+              "sha256": "0fc37193671688922a39485f19b7a7bf8d2ed4bd11924c46142e3f6f5a9f64dc",
+              "bytes": 1843118
+            },
+            {
+              "path": ".research-cache/original-app-sandbox-documents-20261021/equips2_n_value.sa",
+              "sha256": "cb76463bde34b6210f1552542b6b2d3d957202ade092b36123a08d5cee67e2d5",
+              "bytes": 1815313
+            },
+            {
+              "path": ".research-cache/original-app-sandbox-documents-20261021/equips3_n_value.sa",
+              "sha256": "37b4fb500297f71aa4e7f0ebdba1da79b16c7b0f3a551cf0c3361af9b676ab7c",
+              "bytes": 1778173
+            },
+            {
+              "path": ".research-cache/original-app-sandbox-documents-20261021/equips4_n_value.sa",
+              "sha256": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d",
+              "bytes": 1885520
+            }
+          ],
+          "equipment_records": 20315,
+          "named_records": 20315,
+          "middle_dot_names": 20306,
+          "two_character_suffix_names": 20306,
+          "suffixes_composed_from_soulname_pool": 20306,
+          "privacy": "Only aggregate counts and file digests are retained; no saved item names or IDs are emitted."
+        },
+        "cpp2il_equip_txt_sha256": "10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75",
+        "remaining": "Unity global RNG state parity remains unverified; the key, localized pool, delimiter, separator, name order, and two integer-draw positions are mapped."
+      },
+      "face_metadata": {
+        "status": "PASS_HASH_PINNED_EMPTY_FACE_METADATA",
+        "fields": {
+          "facekey": {
+            "type": "List<String>",
+            "native_offset": "0x60",
+            "created_content": []
+          },
+          "facevalue": {
+            "type": "List<Int32>",
+            "native_offset": "0x68",
+            "created_content": []
+          }
+        },
+        "equip_constructor": {
+          "method": "equip..ctor()",
+          "constructor_calls": {
+            "facekey_list_constructor": {
+              "address": "0x00B2C964",
+              "raw_arm64_word": "0x9407523C",
+              "call_target": "0x00D01254",
+              "isil": "BL 0xD01254"
+            },
+            "facevalue_list_constructor": {
+              "address": "0x00B2C988",
+              "raw_arm64_word": "0x94075233",
+              "call_target": "0x00D01254",
+              "isil": "BL 0xD01254"
+            }
+          },
+          "field_stores": {
+            "facekey": {
+              "address": "0x00B2C96C",
+              "raw_arm64_word": "0xF8060C14",
+              "field_offset": "0x60",
+              "isil": "STR X20, [X0 + 0x60]!"
+            },
+            "facevalue": {
+              "address": "0x00B2C990",
+              "raw_arm64_word": "0xF8068C14",
+              "field_offset": "0x68",
+              "isil": "STR X20, [X0 + 0x68]!"
+            }
+          },
+          "generic_list_default_constructor": {
+            "target": "0x00D01254",
+            "empty_backing_array_installed": "Move [X19+16], X1",
+            "count_and_version_fields_written": false,
+            "interpretation": "Each newly allocated List<T> uses the empty backing array and keeps its zero-initialized count at zero.",
+            "cpp2il_generic_list_sha256": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+          },
+          "cpp2il_equip_fields_sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+        },
+        "creation_path": {
+          "root_createquip_constructor_call": {
+            "address": "0x00B76E0C",
+            "raw_arm64_word": "0x97FED6A3",
+            "call_target": "0x00B2C898",
+            "isil": "BL 0xB2C898"
+          },
+          "root_createquip_direct_face_field_references": [],
+          "root_savenewequip_direct_face_field_references": [],
+          "save_mutation": "root.savenewequip writes onchange at +0x28, then calls JsonUtility.ToJson; it does not write facekey or facevalue.",
+          "scope": "This proves the auto-created root.createquip item keeps both constructor-created lists empty before serialization; it does not resolve other root.creatperson fields or Unity RNG state.",
+          "cpp2il_root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+        }
+      },
+      "native_field_projection": {
+        "status": "PASS_HASH_PINNED_AUTORECRUIT_EQUIPMENT_NATIVE_FIELD_PROJECTION",
+        "prototype_mapping": {
+          "onchange": {
+            "prototype_field": "onchange",
+            "native_offset": "0x28",
+            "value": false,
+            "source": "root.savenewequip clears the flag immediately before serialization"
+          },
+          "soulb": {
+            "prototype_field": "soulb",
+            "native_offset": "0x29",
+            "value": false,
+            "source": "zero-initialized equip object; root.createquip does not write it"
+          },
+          "type": {
+            "prototype_field": "categoryId",
+            "native_offset": "0x2C",
+            "value": "selectedCategory.id"
+          },
+          "type1": {
+            "prototype_field": "nativeType1",
+            "native_offset": "0x30",
+            "value": "selectedCategory.subtypeId"
+          },
+          "tempcan": {
+            "prototype_field": "tempcan",
+            "native_offset": "0x34",
+            "value": false,
+            "source": "zero-initialized equip object; root.createquip does not write it"
+          },
+          "_owner": {
+            "prototype_field": "nativeOwner",
+            "native_offset": "0x38",
+            "value": -1
+          },
+          "maker": {
+            "prototype_field": "maker",
+            "native_offset": "0x3C",
+            "value": -1
+          },
+          "mar": {
+            "prototype_field": "mar",
+            "native_offset": "0x40",
+            "value": false,
+            "source": "zero-initialized equip object; root.createquip does not write it"
+          },
+          "_name": {
+            "prototype_field": "name",
+            "native_offset": "0x48",
+            "value": "root.createquip -> equip.get_name -> equip.initname"
+          },
+          "level": {
+            "prototype_field": "level",
+            "native_offset": "0x50",
+            "value": "generated level"
+          },
+          "soul": {
+            "prototype_field": "soul",
+            "native_offset": "0x54",
+            "value": 0,
+            "source": "zero-initialized equip object; root.createquip does not write it"
+          },
+          "soulname": {
+            "prototype_field": "soulname",
+            "native_offset": "0x58",
+            "value": "",
+            "source": "equip..ctor stores the decoded empty string"
+          },
+          "facekey": {
+            "prototype_field": "facekey",
+            "native_offset": "0x60",
+            "value": []
+          },
+          "facevalue": {
+            "prototype_field": "facevalue",
+            "native_offset": "0x68",
+            "value": []
+          }
+        },
+        "empty_string": {
+          "decoded_literal": {
+            "name": "equip_constructor_empty_string",
+            "global_va": "0x1e582b0",
+            "file_offset": "0x1e582b0",
+            "encoded_usage": "0xa0000001",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 0,
+            "metadata_data_index": 0,
+            "byte_length": 0,
+            "literal": "",
+            "reference_instruction_addresses": [
+              "0xb2c8bc",
+              "0xb2c8c0"
+            ]
+          },
+          "constructor_field_stores": {
+            "_name": {
+              "address": "0x00B2C93C",
+              "raw_arm64_word": "0xF8048C01",
+              "field_offset": "0x48",
+              "isil": "STR X1, [X0 + 0x48]!"
+            },
+            "soulname": {
+              "address": "0x00B2C94C",
+              "raw_arm64_word": "0xF8058C01",
+              "field_offset": "0x58",
+              "isil": "STR X1, [X0 + 0x58]!"
+            }
+          }
+        },
+        "onchange_store": {
+          "address": "0x00B776A8",
+          "raw_arm64_word": "0x3900A27F",
+          "isil": "STRB W31, [X19 + 0x28]",
+          "meaning": "W31 is the zero register; this writes false to equip.onchange at +0x28 before JsonUtility.ToJson."
+        },
+        "zero_initialized_fields_not_written_by_constructor_or_root_createquip": {
+          "soulb": [],
+          "tempcan": [],
+          "mar": [],
+          "soul": []
+        },
+        "cpp2il_equip_fields_sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530",
+        "cpp2il_root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        "scope": "The browser's auto-created item now projects all public equip fields: dynamic values are mapped to the existing model fields, and constructor/save-time defaults are explicit. Other root.creatperson fields and Unity RNG parity remain outside this equipment projection."
+      },
+      "native_condition_constructor_defaults": {
+        "status": "PASS_HASH_PINNED_COND_CTOR_C0_C4_DEFAULTS",
+        "method": "cond..ctor()",
+        "entry": "0x00B33C04",
+        "values": {
+          "c0": [
+            1,
+            1
+          ],
+          "c1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "c2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "c3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "c4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "source_report": "research/evidence/native-legacy-creation-analysis.json",
+        "source_report_sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b"
+      },
+      "type_to_native_slot_mapping": {
+        "status": "PASS_HASH_PINNED_TYPE_TO_NATIVE_SLOT_DATAFLOW",
+        "coverage": "Both mapped root.adday auto-recruit equipment branches.",
+        "field_sources": {
+          "equip.type": {
+            "offset": "0x2C",
+            "source": "hash-pinned equip.cs"
+          },
+          "myobj.id": {
+            "offset": "0x10",
+            "source": "hash-pinned myobj.cs; equip inherits myobj"
+          },
+          "person.equip": {
+            "offset": "0xC8",
+            "length": 5,
+            "source": "native-equipment-slots-analysis.json"
+          }
+        },
+        "callsite_dataflow": [
+          {
+            "type_load": "0x00B139A4",
+            "item_id_load": "0x00B139A8",
+            "setter_call": "0x00B139B4",
+            "setter_target": "0x00B3F4B0"
+          },
+          {
+            "type_load": "0x00B15748",
+            "item_id_load": "0x00B1574C",
+            "setter_call": "0x00B15758",
+            "setter_target": "0x00B3F4B0"
+          }
+        ],
+        "setter_effect": "person.setequip compares argument type with person.equip[].Count and branches on an out-of-range index; for an in-range index it stores argument id0 at the backing-array element selected by type.",
+        "conclusion": "For both auto-recruitment branches, the created equip.type value is passed unchanged as the person.equip[] index; numeric equipment category ID therefore equals native slot index on this route.",
+        "limitations": "This static call/dataflow proof does not verify the original serialized equipment UI callback, displayed localized label mapping, or controlled in-app equipping behavior.",
+        "pinned_instructions": {
+          "0x00B139A4": {
+            "raw_arm64_word": "0xB9402EA1",
+            "isil": "LDR W1, [X21 + 0x2C]"
+          },
+          "0x00B139A8": {
+            "raw_arm64_word": "0xB94012A2",
+            "isil": "LDR W2, [X21 + 0x10]"
+          },
+          "0x00B15748": {
+            "raw_arm64_word": "0xB9402EA1",
+            "isil": "LDR W1, [X21 + 0x2C]"
+          },
+          "0x00B1574C": {
+            "raw_arm64_word": "0xB94012A2",
+            "isil": "LDR W2, [X21 + 0x10]"
+          },
+          "0x00B3F4BC": {
+            "raw_arm64_word": "0xF9406408",
+            "isil": "LDR X8, [X0 + 0xC8]"
+          },
+          "0x00B3F4C4": {
+            "raw_arm64_word": "0xB9401909",
+            "isil": "LDR W9, [X8 + 0x18]"
+          },
+          "0x00B3F4C8": {
+            "raw_arm64_word": "0x6B01013F",
+            "isil": "CMP W9, W1"
+          },
+          "0x00B3F4CC": {
+            "raw_arm64_word": "0x54000189",
+            "isil": "B.LS 0xB3F4FC"
+          },
+          "0x00B3F4D0": {
+            "raw_arm64_word": "0x8B21C908",
+            "isil": "ADD X8, X8, W1, 0x2, SXTW"
+          },
+          "0x00B3F4D4": {
+            "raw_arm64_word": "0xB9002102",
+            "isil": "STR W2, [X8 + 0x20]"
+          }
+        },
+        "pinned_setter_calls": {
+          "0x00B139B4": {
+            "target": "0x00B3F4B0",
+            "isil": "BL 0xB3F4B0"
+          },
+          "0x00B15758": {
+            "target": "0x00B3F4B0",
+            "isil": "BL 0xB3F4B0"
+          }
+        },
+        "cpp2il_equip_fields_sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530",
+        "cpp2il_myobj_fields_sha256": "d1b11d9e19aab7bbf03ba6cafbd7e8f497d34ba99425480ab85aaac02b8a2be7",
+        "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "cpp2il_person_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+        "native_slot_analysis_sha256": "a09cc87c8b444ac49278202eb22d11eeb77869dc3b84d31aabdd8d85aed69f67"
+      },
+      "saved_native_equipment_field_corroboration": {
+        "status": "PASS_AGGREGATE_EQUIPMENT_FIELD_SHAPE",
+        "source_files": [
+          {
+            "path": ".research-cache/original-app-sandbox-documents-20261021/equips0_n_value.sa",
+            "sha256": "cd69cc9afaba686397c0aa6b9848ac6182f05cfef3f1c8e994a5b3e3042bb6c8",
+            "bytes": 1835756
+          },
+          {
+            "path": ".research-cache/original-app-sandbox-documents-20261021/equips1_n_value.sa",
+            "sha256": "0fc37193671688922a39485f19b7a7bf8d2ed4bd11924c46142e3f6f5a9f64dc",
+            "bytes": 1843118
+          },
+          {
+            "path": ".research-cache/original-app-sandbox-documents-20261021/equips2_n_value.sa",
+            "sha256": "cb76463bde34b6210f1552542b6b2d3d957202ade092b36123a08d5cee67e2d5",
+            "bytes": 1815313
+          },
+          {
+            "path": ".research-cache/original-app-sandbox-documents-20261021/equips3_n_value.sa",
+            "sha256": "37b4fb500297f71aa4e7f0ebdba1da79b16c7b0f3a551cf0c3361af9b676ab7c",
+            "bytes": 1778173
+          },
+          {
+            "path": ".research-cache/original-app-sandbox-documents-20261021/equips4_n_value.sa",
+            "sha256": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d",
+            "bytes": 1885520
+          }
+        ],
+        "equipment_records": 20315,
+        "field_presence_counts": {
+          "onchange": 20315,
+          "soulb": 20315,
+          "type": 20315,
+          "type1": 20315,
+          "tempcan": 20315,
+          "_owner": 20315,
+          "maker": 20315,
+          "mar": 20315,
+          "_name": 20315,
+          "level": 20315,
+          "soul": 20315,
+          "soulname": 20315,
+          "facekey": 20315,
+          "facevalue": 20315
+        },
+        "aggregate_states": {
+          "onchange": {
+            "false": 20306,
+            "true": 9,
+            "other_type": 0
+          },
+          "soulb": {
+            "false": 20161,
+            "true": 154,
+            "other_type": 0
+          },
+          "tempcan": {
+            "false": 20309,
+            "true": 6,
+            "other_type": 0
+          },
+          "mar": {
+            "false": 20315,
+            "true": 0,
+            "other_type": 0
+          },
+          "soulname": {
+            "empty_string": 14011,
+            "nonempty_string": 6304,
+            "other_type": 0
+          },
+          "facekey": {
+            "empty_list": 20315,
+            "nonempty_list": 0,
+            "other_type": 0
+          },
+          "facevalue": {
+            "empty_list": 20315,
+            "nonempty_list": 0,
+            "other_type": 0
+          }
+        },
+        "privacy": "Only aggregate field-presence/state counts and source digests are retained; no saved item values, names, or IDs are emitted."
+      },
+      "evidence_reports": [
+        {
+          "path": "research/evidence/equipment-generation-analysis.json",
+          "sha256": "636dabcf2e592123783740a144b1abfe40ad277f701edc34a56eb7fb6227f42d"
+        },
+        {
+          "path": "research/evidence/native-equipment-condition-generation-analysis.json",
+          "sha256": "80759a5018dc03afc4e766c75eee938a6090fb775ef0231d2bc0649e6872868a"
+        },
+        {
+          "path": "research/evidence/native-equipment-slots-analysis.json",
+          "sha256": "a09cc87c8b444ac49278202eb22d11eeb77869dc3b84d31aabdd8d85aed69f67"
+        },
+        {
+          "path": "research/evidence/native-legacy-creation-analysis.json",
+          "sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b"
+        }
+      ],
+      "remaining": [
+        "Unity Random stream parity and remaining root.creatperson fields are unresolved.",
+        "The original serialized equipment UI callback, displayed category labels, and controlled original-app equip interaction remain unverified."
+      ]
+    },
+    "remaining": [
+      "The event51 prompt and event52/event53 callback state transitions are integrated in the browser prototype; exact dynamic info<id>/name<id> resource lookup and the callback personal-history tail remain partial.",
+      "Unity RNG state and remaining root.creatperson field parity are not reproduced.",
+      "Ten direct root.dayevent comparison keys, the index-zero key for each of nine direct root.addevent callsites, and the separate root.ctoday job1dead direct List.Add writer are evidenced. The 161-file direct List<T>.Add census found only the root.addevent and root.ctoday root.events receiver flows; neither identified path produces gameend. Indirect/reflective/serialized mutation, remaining payload fields and handler parity, native save/reload persistence, and full caller-context behavior remain unresolved.",
+      "Native roster entries omitted by the browser import mapping and controlled original-app behavior remain unverified."
+    ]
+  },
+  "evidence": {
+    "0x00B0CDE0": {
+      "raw_arm64_word": "0xD0009979",
+      "isil": "ADRP X25, 0x132E000"
+    },
+    "0x00B0CDE4": {
+      "raw_arm64_word": "0x9132C339",
+      "isil": "ADD X25, X25, 0xCB0"
+    },
+    "0x00B13714": {
+      "raw_arm64_word": "0x942F4C4D",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B13718": {
+      "raw_arm64_word": "0x52945688",
+      "isil": "MOVZ W8, 0xA2B4"
+    },
+    "0x00B1371C": {
+      "raw_arm64_word": "0x72A72228",
+      "isil": "MOVK W8, 0x39110000"
+    },
+    "0x00B13724": {
+      "raw_arm64_word": "0x1E212000",
+      "isil": "FCMP S0, S1"
+    },
+    "0x00B13728": {
+      "raw_arm64_word": "0x540015A5",
+      "isil": "B.PL 0xB139DC"
+    },
+    "0x00B13730": {
+      "raw_arm64_word": "0x942F4C46",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B13734": {
+      "raw_arm64_word": "0x1E204008",
+      "isil": "FMOV S8, S0"
+    },
+    "0x00B13750": {
+      "raw_arm64_word": "0xF9401D00",
+      "isil": "LDR X0, [X8 + 0x38]"
+    },
+    "0x00B13754": {
+      "raw_arm64_word": "0xB407A4E0",
+      "isil": "CBZ X0, 0xB22BF0"
+    },
+    "0x00B13764": {
+      "raw_arm64_word": "0x9406B1EA",
+      "isil": "BL 0xCBFF0C",
+      "call_target": "0x00CBFF0C"
+    },
+    "0x00B13768": {
+      "raw_arm64_word": "0x1E220000",
+      "isil": "SCVTF S0, W0"
+    },
+    "0x00B1376C": {
+      "raw_arm64_word": "0x1E249001",
+      "isil": "FMOV S1, 10"
+    },
+    "0x00B13770": {
+      "raw_arm64_word": "0x1E201820",
+      "isil": "FDIV S0, S1, S0"
+    },
+    "0x00B13774": {
+      "raw_arm64_word": "0x1E202100",
+      "isil": "FCMP S8, S0"
+    },
+    "0x00B13778": {
+      "raw_arm64_word": "0x54001325",
+      "isil": "B.PL 0xB139DC"
+    },
+    "0x00B1377C": {
+      "raw_arm64_word": "0xAA1303E0",
+      "isil": "MOV X0, X19"
+    },
+    "0x00B13784": {
+      "raw_arm64_word": "0x9400B48B",
+      "isil": "BL 0xB409B0",
+      "call_target": "0x00B409B0"
+    },
+    "0x00B137A4": {
+      "raw_arm64_word": "0xF9413D08",
+      "isil": "LDR X8, [X8 + 0x278]"
+    },
+    "0x00B137B4": {
+      "raw_arm64_word": "0x6B0A013F",
+      "isil": "CMP W9, W10"
+    },
+    "0x00B137B8": {
+      "raw_arm64_word": "0x5407B7C2",
+      "isil": "B.CS 0xB22EB0"
+    },
+    "0x00B137C0": {
+      "raw_arm64_word": "0xB9402108",
+      "isil": "LDR W8, [X8 + 0x20]"
+    },
+    "0x00B137C4": {
+      "raw_arm64_word": "0x6B0802BF",
+      "isil": "CMP W21, W8"
+    },
+    "0x00B137C8": {
+      "raw_arm64_word": "0x540010AA",
+      "isil": "B.GE 0xB139DC"
+    },
+    "0x00B137D0": {
+      "raw_arm64_word": "0x942F4C1E",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B137D8": {
+      "raw_arm64_word": "0x1E212000",
+      "isil": "FCMP S0, S1"
+    },
+    "0x00B137E4": {
+      "raw_arm64_word": "0x1A884134",
+      "isil": "CSEL W20, W9, W8, MI"
+    },
+    "0x00B137E8": {
+      "raw_arm64_word": "0x5295C288",
+      "isil": "MOVZ W8, 0xAE14"
+    },
+    "0x00B137EC": {
+      "raw_arm64_word": "0x72A813E8",
+      "isil": "MOVK W8, 0x409F0000"
+    },
+    "0x00B137FC": {
+      "raw_arm64_word": "0x942F4BCA",
+      "isil": "BL 0x16E6724",
+      "call_target": "0x016E6724"
+    },
+    "0x00B13800": {
+      "raw_arm64_word": "0x1E380008",
+      "isil": "FCVTZS W8, S0"
+    },
+    "0x00B13840": {
+      "raw_arm64_word": "0xD2800003",
+      "isil": "MOVZ X3, 0x0"
+    },
+    "0x00B13844": {
+      "raw_arm64_word": "0x9401087B",
+      "isil": "BL 0xB55A30",
+      "call_target": "0x00B55A30"
+    },
+    "0x00B13894": {
+      "raw_arm64_word": "0x94013918",
+      "isil": "BL 0xB61CF4",
+      "call_target": "0x00B61CF4"
+    },
+    "0x00B13898": {
+      "raw_arm64_word": "0x528001E0",
+      "isil": "MOVZ W0, 0xF"
+    },
+    "0x00B1389C": {
+      "raw_arm64_word": "0x528003C1",
+      "isil": "MOVZ W1, 0x1E"
+    },
+    "0x00B138A4": {
+      "raw_arm64_word": "0x942F4BB7",
+      "isil": "BL 0x16E6780",
+      "call_target": "0x016E6780"
+    },
+    "0x00B138B4": {
+      "raw_arm64_word": "0x9400AEB4",
+      "isil": "BL 0xB3F384",
+      "call_target": "0x00B3F384"
+    },
+    "0x00B138BC": {
+      "raw_arm64_word": "0x942F4BE3",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B138C0": {
+      "raw_arm64_word": "0x1E22C008",
+      "isil": "FCVT S8, S0"
+    },
+    "0x00B138C4": {
+      "raw_arm64_word": "0xB0007948",
+      "isil": "ADRP X8, 0xF29000"
+    },
+    "0x00B138C8": {
+      "raw_arm64_word": "0xFD44E509",
+      "isil": "LDR D9, [X8 + 0x9C8]"
+    },
+    "0x00B138CC": {
+      "raw_arm64_word": "0x1E692100",
+      "isil": "FCMP D8, D9"
+    },
+    "0x00B138D0": {
+      "raw_arm64_word": "0x54000748",
+      "isil": "B.HI 0xB139B8"
+    },
+    "0x00B138D8": {
+      "raw_arm64_word": "0x52800061",
+      "isil": "MOVZ W1, 0x3"
+    },
+    "0x00B138E0": {
+      "raw_arm64_word": "0x9400AED1",
+      "isil": "BL 0xB3F424",
+      "call_target": "0x00B3F424"
+    },
+    "0x00B138E8": {
+      "raw_arm64_word": "0x942F4BD8",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B138EC": {
+      "raw_arm64_word": "0x1E22C000",
+      "isil": "FCVT S0, S0"
+    },
+    "0x00B138F0": {
+      "raw_arm64_word": "0x1E692000",
+      "isil": "FCMP D0, D9"
+    },
+    "0x00B138F4": {
+      "raw_arm64_word": "0x54000625",
+      "isil": "B.PL 0xB139B8"
+    },
+    "0x00B13910": {
+      "raw_arm64_word": "0x9407BBF7",
+      "isil": "BL 0xD028EC",
+      "call_target": "0x00D028EC"
+    },
+    "0x00B13914": {
+      "raw_arm64_word": "0x370000A0",
+      "isil": "TBNZ X0, 0x0, 0xB13928"
+    },
+    "0x00B13920": {
+      "raw_arm64_word": "0xD2800002",
+      "isil": "MOVZ X2, 0x0"
+    },
+    "0x00B13924": {
+      "raw_arm64_word": "0x9400AEC4",
+      "isil": "BL 0xB3F434",
+      "call_target": "0x00B3F434"
+    },
+    "0x00B13928": {
+      "raw_arm64_word": "0x5295C288",
+      "isil": "MOVZ W8, 0xAE14"
+    },
+    "0x00B1392C": {
+      "raw_arm64_word": "0x72A81BE8",
+      "isil": "MOVK W8, 0x40DF0000"
+    },
+    "0x00B13934": {
+      "raw_arm64_word": "0x1E221000",
+      "isil": "FMOV S0, 4"
+    },
+    "0x00B13938": {
+      "raw_arm64_word": "0xD2800000",
+      "isil": "MOVZ X0, 0x0"
+    },
+    "0x00B1393C": {
+      "raw_arm64_word": "0x942F4B7A",
+      "isil": "BL 0x16E6724",
+      "call_target": "0x016E6724"
+    },
+    "0x00B13940": {
+      "raw_arm64_word": "0x1E380008",
+      "isil": "FCVTZS W8, S0"
+    },
+    "0x00B13988": {
+      "raw_arm64_word": "0x94018C9A",
+      "isil": "BL 0xB76BF0",
+      "call_target": "0x00B76BF0"
+    },
+    "0x00B13998": {
+      "raw_arm64_word": "0x12800021",
+      "isil": "MOVN W1, 0x1"
+    },
+    "0x00B139A0": {
+      "raw_arm64_word": "0x9400824F",
+      "isil": "BL 0xB342DC",
+      "call_target": "0x00B342DC"
+    },
+    "0x00B139B4": {
+      "raw_arm64_word": "0x9400AEBF",
+      "isil": "BL 0xB3F4B0",
+      "call_target": "0x00B3F4B0"
+    },
+    "0x00B139B8": {
+      "raw_arm64_word": "0xF00079C8",
+      "isil": "ADRP X8, 0xF3B000"
+    },
+    "0x00B139BC": {
+      "raw_arm64_word": "0xFD461100",
+      "isil": "LDR D0, [X8 + 0xC20]"
+    },
+    "0x00B139C0": {
+      "raw_arm64_word": "0x1E602100",
+      "isil": "FCMP D8, D0"
+    },
+    "0x00B139C4": {
+      "raw_arm64_word": "0x5400E7C9",
+      "isil": "B.LS 0xB156BC"
+    },
+    "0x00B139CC": {
+      "raw_arm64_word": "0x52800021",
+      "isil": "MOVZ W1, 0x1"
+    },
+    "0x00B139D4": {
+      "raw_arm64_word": "0x9400AE94",
+      "isil": "BL 0xB3F424",
+      "call_target": "0x00B3F424"
+    },
+    "0x00B139D8": {
+      "raw_arm64_word": "0x14000761",
+      "isil": "B 0xB1575C"
+    },
+    "0x00B156C0": {
+      "raw_arm64_word": "0x52800041",
+      "isil": "MOVZ W1, 0x2"
+    },
+    "0x00B156C8": {
+      "raw_arm64_word": "0x9400A757",
+      "isil": "BL 0xB3F424",
+      "call_target": "0x00B3F424"
+    },
+    "0x00B156CC": {
+      "raw_arm64_word": "0x5295C288",
+      "isil": "MOVZ W8, 0xAE14"
+    },
+    "0x00B156D0": {
+      "raw_arm64_word": "0x72A817E8",
+      "isil": "MOVK W8, 0x40BF0000"
+    },
+    "0x00B156D4": {
+      "raw_arm64_word": "0x1E270101",
+      "isil": "FMOV S1, W8"
+    },
+    "0x00B156D8": {
+      "raw_arm64_word": "0x1E2703E0",
+      "isil": "FMOV S0, W31"
+    },
+    "0x00B156E0": {
+      "raw_arm64_word": "0x942F4411",
+      "isil": "BL 0x16E6724",
+      "call_target": "0x016E6724"
+    },
+    "0x00B1572C": {
+      "raw_arm64_word": "0x94018531",
+      "isil": "BL 0xB76BF0",
+      "call_target": "0x00B76BF0"
+    },
+    "0x00B15744": {
+      "raw_arm64_word": "0x94007AE6",
+      "isil": "BL 0xB342DC",
+      "call_target": "0x00B342DC"
+    },
+    "0x00B15758": {
+      "raw_arm64_word": "0x9400A756",
+      "isil": "BL 0xB3F4B0",
+      "call_target": "0x00B3F4B0"
+    },
+    "0x00B1575C": {
+      "raw_arm64_word": "0xAA1403E0",
+      "isil": "MOV X0, X20"
+    },
+    "0x00B1576C": {
+      "raw_arm64_word": "0x5295C288",
+      "isil": "MOVZ W8, 0xAE14"
+    },
+    "0x00B15770": {
+      "raw_arm64_word": "0x72A81FE8",
+      "isil": "MOVK W8, 0x40FF0000"
+    },
+    "0x00B15778": {
+      "raw_arm64_word": "0x1E2703E0",
+      "isil": "FMOV S0, W31"
+    },
+    "0x00B1577C": {
+      "raw_arm64_word": "0xD2800000",
+      "isil": "MOVZ X0, 0x0"
+    },
+    "0x00B15768": {
+      "raw_arm64_word": "0x9400AA7A",
+      "isil": "BL 0xB40150",
+      "call_target": "0x00B40150"
+    },
+    "0x00B15780": {
+      "raw_arm64_word": "0x942F43E9",
+      "isil": "BL 0x16E6724",
+      "call_target": "0x016E6724"
+    },
+    "0x00B157A4": {
+      "raw_arm64_word": "0x9400AA9B",
+      "isil": "BL 0xB40210",
+      "call_target": "0x00B40210"
+    },
+    "0x00B157A8": {
+      "raw_arm64_word": "0x52800028",
+      "isil": "MOVZ W8, 0x1"
+    },
+    "0x00B157AC": {
+      "raw_arm64_word": "0x3904F288",
+      "isil": "STRB W8, [X20 + 0x13C]"
+    },
+    "0x00B157BC": {
+      "raw_arm64_word": "0x9400A641",
+      "isil": "BL 0xB3F0C0",
+      "call_target": "0x00B3F0C0"
+    },
+    "0x00B157C4": {
+      "raw_arm64_word": "0x942F4421",
+      "isil": "BL 0x16E6848"
+    },
+    "0x00B157D4": {
+      "raw_arm64_word": "0x1E212000",
+      "isil": "FCMP S0, S1"
+    },
+    "0x00B157D8": {
+      "raw_arm64_word": "0x540004E5",
+      "isil": "B.PL 0xB15874"
+    },
+    "0x00B15800": {
+      "raw_arm64_word": "0x97FCFC71",
+      "isil": "BL 0xA549C4",
+      "call_target": "0x00A549C4"
+    },
+    "0x00B1582C": {
+      "raw_arm64_word": "0x94110F4C",
+      "isil": "BL 0xF5955C",
+      "call_target": "0x00F5955C"
+    },
+    "0x00B15848": {
+      "raw_arm64_word": "0x94110F45",
+      "isil": "BL 0xF5955C",
+      "call_target": "0x00F5955C"
+    },
+    "0x00B1586C": {
+      "raw_arm64_word": "0x94030025",
+      "isil": "BL 0xBD5900",
+      "call_target": "0x00BD5900"
+    },
+    "high_half_route": {
+      "0x00B150A0": {
+        "raw_arm64_word": "0x942F45EA",
+        "isil": "BL 0x16E6848"
+      },
+      "0x00B150A4": {
+        "raw_arm64_word": "0x1E22C000",
+        "isil": "FCVT S0, S0"
+      },
+      "0x00B150A8": {
+        "raw_arm64_word": "0xB203E7E8",
+        "isil": "ORR X8, X31, 0x6666666666666666"
+      },
+      "0x00B150AC": {
+        "raw_arm64_word": "0xF2E7FCC8",
+        "isil": "MOVK X8, 0x3FE60000"
+      },
+      "0x00B150B0": {
+        "raw_arm64_word": "0x9E670101",
+        "isil": "FMOV D1, X8"
+      },
+      "0x00B150B4": {
+        "raw_arm64_word": "0x1E612000",
+        "isil": "FCMP D0, D1"
+      },
+      "0x00B150B8": {
+        "raw_arm64_word": "0x54004745",
+        "isil": "B.PL 0xB159A0"
+      },
+      "0x00B157D8": {
+        "raw_arm64_word": "0x540004E5",
+        "isil": "B.PL 0xB15874"
+      },
+      "0x00B15874": {
+        "raw_arm64_word": "0x35000068",
+        "isil": "CBNZ W8, 0xB15880"
+      },
+      "0x00B15880": {
+        "raw_arm64_word": "0xF9405C08",
+        "isil": "LDR X8, [X0 + 0xB8]"
+      },
+      "0x00B15884": {
+        "raw_arm64_word": "0xF9401900",
+        "isil": "LDR X0, [X8 + 0x30]"
+      },
+      "0x00B1589C": {
+        "raw_arm64_word": "0x9406AFA2",
+        "isil": "BL 0xCC1724"
+      },
+      "0x00B158FC": {
+        "raw_arm64_word": "0x36008CA0",
+        "isil": "TBZ X0, 0x0, 0xB16A90"
+      },
+      "0x00B158E0": {
+        "raw_arm64_word": "0xAA0003F7",
+        "isil": "MOV X23, X0"
+      },
+      "0x00B15918": {
+        "raw_arm64_word": "0x97F8C35B",
+        "isil": "BL 0x946684",
+        "call_target": "0x00946684"
+      },
+      "0x00B15920": {
+        "raw_arm64_word": "0xB9409408",
+        "isil": "LDR W8, [X0 + 0x94]"
+      },
+      "0x00B15924": {
+        "raw_arm64_word": "0x71001D1F",
+        "isil": "CMP W8, 0x7"
+      },
+      "0x00B15928": {
+        "raw_arm64_word": "0x1A9803FC",
+        "isil": "CSEL W28, W31, W24, EQ"
+      },
+      "0x00B1592C": {
+        "raw_arm64_word": "0x35FFFDFC",
+        "isil": "CBNZ W28, 0xB158E8"
+      },
+      "0x00B15940": {
+        "raw_arm64_word": "0x39418008",
+        "isil": "LDRB W8, [X0 + 0x60]"
+      },
+      "0x00B15944": {
+        "raw_arm64_word": "0x7100011F",
+        "isil": "CMP W8, 0x0"
+      },
+      "0x00B15948": {
+        "raw_arm64_word": "0x1A9813FC",
+        "isil": "CSEL W28, W31, W24, NE"
+      },
+      "0x00B1594C": {
+        "raw_arm64_word": "0x35FFFCFC",
+        "isil": "CBNZ W28, 0xB158E8"
+      },
+      "0x00B15954": {
+        "raw_arm64_word": "0x942F43BD",
+        "isil": "BL 0x16E6848"
+      },
+      "0x00B15958": {
+        "raw_arm64_word": "0x1E270341",
+        "isil": "FMOV S1, W26"
+      },
+      "0x00B1595C": {
+        "raw_arm64_word": "0x1E212000",
+        "isil": "FCMP S0, S1"
+      },
+      "0x00B15960": {
+        "raw_arm64_word": "0x1A9843FC",
+        "isil": "CSEL W28, W31, W24, MI"
+      },
+      "0x00B15964": {
+        "raw_arm64_word": "0x35FFFC3C",
+        "isil": "CBNZ W28, 0xB158E8"
+      },
+      "0x00B15978": {
+        "raw_arm64_word": "0xB940D808",
+        "isil": "LDR W8, [X0 + 0xD8]"
+      },
+      "0x00B1597C": {
+        "raw_arm64_word": "0x7100091F",
+        "isil": "CMP W8, 0x2"
+      },
+      "0x00B15980": {
+        "raw_arm64_word": "0x1A9FB31C",
+        "isil": "CSEL W28, W24, W31, LT"
+      },
+      "0x00B15984": {
+        "raw_arm64_word": "0x7103379F",
+        "isil": "CMP W28, 0xCD"
+      },
+      "0x00B15988": {
+        "raw_arm64_word": "0x54FFFB40",
+        "isil": "B.EQ 0xB158F0"
+      },
+      "0x00B1598C": {
+        "raw_arm64_word": "0x3500885C",
+        "isil": "CBNZ W28, 0xB16A94"
+      },
+      "0x00B15990": {
+        "raw_arm64_word": "0xF9400361",
+        "isil": "LDR X1, [X27]"
+      },
+      "0x00B1599C": {
+        "raw_arm64_word": "0x17FFFFD1",
+        "isil": "B 0xB158E0"
+      },
+      "0x00B159E8": {
+        "raw_arm64_word": "0x94010012",
+        "isil": "BL 0xB55A30",
+        "call_target": "0x00B55A30"
+      },
+      "0x00B16AA8": {
+        "raw_arm64_word": "0xB4FB46B7",
+        "isil": "CBZ X23, 0xB0D37C"
+      },
+      "0x00B16AD4": {
+        "raw_arm64_word": "0x52800321",
+        "isil": "MOVZ W1, 0x19"
+      },
+      "0x00B16ADC": {
+        "raw_arm64_word": "0x9400A256",
+        "isil": "BL 0xB3F434",
+        "call_target": "0x00B3F434"
+      },
+      "0x00B16AE0": {
+        "raw_arm64_word": "0xB84282E8",
+        "isil": "LDUR W8, [X23 + 0x28]"
+      },
+      "0x00B16AE4": {
+        "raw_arm64_word": "0xB9004288",
+        "isil": "STR W8, [X20 + 0x40]"
+      },
+      "0x00B16B0C": {
+        "raw_arm64_word": "0xF9400100",
+        "isil": "LDR X0, [X8]"
+      },
+      "0x00B16B10": {
+        "raw_arm64_word": "0x52800081",
+        "isil": "MOVZ W1, 0x4"
+      },
+      "0x00B16B14": {
+        "raw_arm64_word": "0x97FCF7AC",
+        "isil": "BL 0xA549C4",
+        "call_target": "0x00A549C4"
+      },
+      "0x00B16B20": {
+        "raw_arm64_word": "0x90009AA8",
+        "isil": "ADRP X8, 0x1354000"
+      },
+      "0x00B16B24": {
+        "raw_arm64_word": "0x913D6108",
+        "isil": "ADD X8, X8, 0xF58"
+      },
+      "0x00B16B28": {
+        "raw_arm64_word": "0xF9400102",
+        "isil": "LDR X2, [X8]"
+      },
+      "0x00B16B30": {
+        "raw_arm64_word": "0xD2800001",
+        "isil": "MOVZ X1, 0x0"
+      },
+      "0x00B16B34": {
+        "raw_arm64_word": "0x97F8BEA2",
+        "isil": "BL 0x9465BC",
+        "call_target": "0x009465BC"
+      },
+      "0x00B16B38": {
+        "raw_arm64_word": "0x9100A260",
+        "isil": "ADD X0, X19, 0x28"
+      },
+      "0x00B16B40": {
+        "raw_arm64_word": "0x94110A87",
+        "isil": "BL 0xF5955C",
+        "call_target": "0x00F5955C"
+      },
+      "0x00B16B48": {
+        "raw_arm64_word": "0xAA1603E0",
+        "isil": "MOV X0, X22"
+      },
+      "0x00B16B4C": {
+        "raw_arm64_word": "0x52800021",
+        "isil": "MOVZ W1, 0x1"
+      },
+      "0x00B16B50": {
+        "raw_arm64_word": "0x97F8BE9B",
+        "isil": "BL 0x9465BC",
+        "call_target": "0x009465BC"
+      },
+      "0x00B16B54": {
+        "raw_arm64_word": "0x9100A280",
+        "isil": "ADD X0, X20, 0x28"
+      },
+      "0x00B16B5C": {
+        "raw_arm64_word": "0x94110A80",
+        "isil": "BL 0xF5955C",
+        "call_target": "0x00F5955C"
+      },
+      "0x00B16B68": {
+        "raw_arm64_word": "0x52800041",
+        "isil": "MOVZ W1, 0x2"
+      },
+      "0x00B16B6C": {
+        "raw_arm64_word": "0x97F8BE94",
+        "isil": "BL 0x9465BC",
+        "call_target": "0x009465BC"
+      },
+      "0x00B16B70": {
+        "raw_arm64_word": "0x9100A2E0",
+        "isil": "ADD X0, X23, 0x28"
+      },
+      "0x00B16B78": {
+        "raw_arm64_word": "0x94110A79",
+        "isil": "BL 0xF5955C",
+        "call_target": "0x00F5955C"
+      },
+      "0x00B16B80": {
+        "raw_arm64_word": "0xAA1603E0",
+        "isil": "MOV X0, X22"
+      },
+      "0x00B16B84": {
+        "raw_arm64_word": "0x52800061",
+        "isil": "MOVZ W1, 0x3"
+      },
+      "0x00B16B88": {
+        "raw_arm64_word": "0x97F8BE8D",
+        "isil": "BL 0x9465BC",
+        "call_target": "0x009465BC"
+      },
+      "0x00B16B9C": {
+        "raw_arm64_word": "0x9402FB59",
+        "isil": "BL 0xBD5900",
+        "call_target": "0x00BD5900"
+      },
+      "0x00B16BA0": {
+        "raw_arm64_word": "0x17FFD9F7",
+        "isil": "B 0xB0D37C"
+      },
+      "event164_string_literal": {
+        "global_slot_va": "0x01E6AF58",
+        "encoded_usage": "0xA0004B33",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 9625,
+        "metadata_data_index": 291031,
+        "utf8_byte_length": 8,
+        "text": "event164",
+        "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+        "reference_instructions": [
+          "0x00B16B20",
+          "0x00B16B24",
+          "0x00B16B28"
+        ]
+      },
+      "separate_creator_gate": {
+        "entry_branch": "0x00B150B8",
+        "target": "0x00B159A0",
+        "random_source": "UnityEngine.Random.value at 0x00B150A0",
+        "comparison": "Random.value >= 0.7",
+        "threshold_float64_bits": "0x3FE6666666666666",
+        "direct_incoming_edges_to_creator_block": [
+          "0x00B150B8"
+        ],
+        "relation_to_high_half_scan": "separate direct branch; the 0.5 branch at 0x00B157D8 enters 0x00B15874 and does not directly enter this creator block"
+      },
+      "candidate_collection_scan": {
+        "entry_branch": {
+          "address": "0x00B157D8",
+          "condition": "Random.value >= 0.5",
+          "target": "0x00B15874"
+        },
+        "collection_field_path": "root +0xB8, then +0x30",
+        "candidate_predicates": {
+          "person.get_fami": "== 7 (getter field +0x94)",
+          "person.get_live": "true (getter field +0x60)",
+          "UnityEngine.Random.value": "< 0.10000000149011612 (float32 threshold bits 0x3DCCCCCD)",
+          "person.get_level_l": ">= 2 (getter field +0xD8)"
+        },
+        "selection": "each passing current item overwrites X23; after the loop X23 is the last passing item in runtime enumeration order, or null when none pass",
+        "selected_item_followup": {
+          "guard": "X23 == null branches to the common adday epilogue",
+          "new_person_identity": "root.creatperson returns X0 at 0x00B13844; 0x00B13848 moves it into X20",
+          "tag_call": "person.addtag(25) on newly-created person X20 at 0x00B16ADC",
+          "field_write": "selected X23.id is stored at [newPerson X20+0x40] at 0x00B16AE4",
+          "selected_item_role": "the event164 text places X23 after eventt1641 as the revenge target"
+        },
+        "event_when_candidate_exists": {
+          "array_length": 4,
+          "array_values": [
+            "StringLiteral 'event164'",
+            "original adday caller person.id.ToString() (X19)",
+            "newly-created person.id.ToString() (X20, root.creatperson return)",
+            "selected revenge-target person.id.ToString() (X23)"
+          ],
+          "receiver": "root.addevent(String[]) at 0x00BD5900",
+          "effect": "root.addevent appends the array to root.events at +0xD0",
+          "continuation": "common person.adday epilogue at 0x00B0D37C",
+          "evidence_instructions": [
+            "0x00B157D8",
+            "0x00B15874",
+            "0x00B15880",
+            "0x00B15884",
+            "0x00B1589C",
+            "0x00B15920",
+            "0x00B1592C",
+            "0x00B15940",
+            "0x00B1594C",
+            "0x00B15954",
+            "0x00B15964",
+            "0x00B15978",
+            "0x00B15988",
+            "0x00B1599C",
+            "0x00B16AA8",
+            "0x00B16ADC",
+            "0x00B16AE0",
+            "0x00B16AE4",
+            "0x00B16B14",
+            "0x00B16B20",
+            "0x00B16B24",
+            "0x00B16B28",
+            "0x00B16B34",
+            "0x00B16B40",
+            "0x00B16B50",
+            "0x00B16B5C",
+            "0x00B16B6C",
+            "0x00B16B78",
+            "0x00B16B88",
+            "0x00B16B9C",
+            "0x00B16BA0"
+          ]
+        },
+        "unity_random_dump_sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b"
+      }
+    }
+  },
+  "remaining_unknowns": [
+    "The browser now derives a checklive-filtered xun-start persons0 snapshot and applies the flying-person live=false side effect. Exact parity for native persons missing from browser imports remains unverified.",
+    "The native root.dayevent entrypoint has eight direct external callsites plus one self-reentry; its ten direct comparison keys, all nine direct root.addevent callsites with index-zero keys, and a separate root.ctoday job1dead List.Add writer are pinned. The 161-file direct List<T>.Add census found only the root.addevent and root.ctoday root.events receiver flows; neither identified path produces gameend. Indirect/reflective/serialized mutation, remaining payload/handler parity, and native save/reload persistence remain unresolved. The browser preserves FIFO among five modeled callback collections.",
+    "The prototype integrates mapped auto-recruitment gates, event164 accept/decline flow, the recovered root.createquip category/effect/condition/ID/slot slice with hash-pinned equip.type-to-slot dataflow for both recovered branches, and hash-pinned equip.initname tier/subtype/dot/soulname generation; face metadata, other root.creatperson fields, Unity RNG parity, and candidate ordering outside the recovered scan remain incomplete.",
+    "Unity Random stream parity, all root.creatperson-generated field parity, and controlled original-app comparisons remain unverified.",
+    "The other eight direct person.addday creation callsites retain partial route or contextual analyses and are not gameplay-integrated."
+  ],
+  "prototype_integrated": true,
+  "complete_original_gameplay_equivalence": "NOT VERIFIED"
+}

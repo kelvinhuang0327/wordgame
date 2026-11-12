@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT93_PERSONAL_FORMATTER_BRANCH",
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "research/evidence/native-person-history-year-analysis.json": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+    "research/evidence/native-lifespan-pill-analysis.json": "c66eb026b5c6f4c1ca3895604f8bce2bd189b6881791fb80dfa0ea3841c8aa96"
+  },
+  "event_id": 93,
+  "dispatch": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "table_va": "0x1a9a452",
+    "entry_va": "0x1a9a470",
+    "halfword": "0x134d",
+    "branch_base_va": "0x00AF89E4",
+    "branch_target_va": "0xafd718"
+  },
+  "writer_input": {
+    "personal_writer": "root.useitem2(System.String) -> person.addhistory(System.Int32[])",
+    "saved_persons_log_row": "[person.id, root.ints['year'], 93]",
+    "formatter_input": [
+      "root.ints['year']",
+      93
+    ]
+  },
+  "formatter": {
+    "output_array_length": 1,
+    "output_array_slot": 0,
+    "ordered_output": [
+      "event0 + list[0].ToString() + event1 + eventt930"
+    ],
+    "branch_call_sites": {
+      "0xafd724": "MOVZ W1, 0x1",
+      "0xafd728": "BL 0xA549C4",
+      "0xafd758": "ADRP X8, 0x136D000",
+      "0xafd75c": "ADD X8, X8, 0xF30",
+      "0xafd774": "BL 0xCC027C",
+      "0xafd784": "ADD X0, X19, 0x20",
+      "0xafd78c": "BL 0xF5955C",
+      "0xafd7a4": "ADRP X8, 0x136D000",
+      "0xafd7a8": "ADD X8, X8, 0xF40",
+      "0xafd7b8": "BL 0xCC027C",
+      "0xafd7d0": "ADRP X8, 0x136E000",
+      "0xafd7d4": "ADD X8, X8, 0x968",
+      "0xafd7e4": "BL 0xCC027C",
+      "0xafd7f8": "MOVZ X4, 0x0",
+      "0xafd7fc": "BL 0xE00DC8",
+      "0xafd80c": "MOVZ X1, 0x0",
+      "0xafd810": "BL 0x9465BC"
+    },
+    "event_text": {
+      "key": "eventt930",
+      "text": "使用仙靈延寿丹增加壽元，解除了休眠",
+      "mapping_confidence": "derived-from-event-93-branch-and-same-build-resource-candidate"
+    }
+  },
+  "limitations": [
+    "The branch's static resource lookup slot is pinned; eventt930 is selected from the same-build event-93 resource candidate rather than an independent live localization lookup trace.",
+    "Original-app personal-history line wrapping and controlled rendering remain unobserved."
+  ]
+}

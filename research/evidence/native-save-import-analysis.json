@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-29",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "version": "1.368",
+    "build": "4"
+  },
+  "implementation": {
+    "module": "src/native-save-import.mjs",
+    "server": "scripts/serve_game.mjs",
+    "browser_storage": "IndexedDB stores the playable save and all decoded plaintext table records separately; large JSON game saves avoid localStorage payload limits.",
+    "safety": "Native Documents and preferences are read-only. Import requires local same-origin POST and explicit preview confirmation. UUID and individual native values are not emitted or stored in this evidence file.",
+    "user_flow": "Open Settings and Saves at http://localhost:4174/, choose Preview Native Save, review the mapped/archive counts, then confirm to replace the current browser save. After import, browse dead people from the disciple roster or native history from the chronicle; both read directly from the IndexedDB archive. The raw table archive can also be exported as JSON.",
+    "equipment_semantics": "All valid category/id records are imported. Duplicate serialized IDs collapse by last-write-wins, matching root.loadgame assignment into the equipment category dictionary. Local equipment inventory renders 50 entries per page. Existing equipsN_face rows are imported by category and embedded native equipment ID; stored RGBMA values are preserved and the final vector for a repeated ID wins. Orphan IDs and invalid final vectors are skipped.",
+    "relationship_list_completeness": {
+      "known_when": "A valid native sex code, all seven serialized relationship scalar IDs (>= -1), and all five serialized relationship collections with nonnegative integer IDs are present.",
+      "collections": [
+        "children",
+        "friends",
+        "refriends",
+        "enemy",
+        "apprentices"
+      ],
+      "missing_or_malformed": "The bounded projection may filter or default a field, but nativeRelationshipsKnown remains false.",
+      "required_scalar_fields": [
+        "par0",
+        "_partner0",
+        "master",
+        "father",
+        "mother",
+        "partner",
+        "enemy0"
+      ]
+    }
+  },
+  "verified_counts": {
+    "live_people_available_and_imported": 2004,
+    "live_people_rejected": 0,
+    "dead_people_available_and_archived_only": 9494,
+    "dead_people_imported_as_gameplay": 0,
+    "books_imported_as_unapplied_native_records": 207,
+    "legacy_records_imported": 619,
+    "equipment_total": 20604,
+    "equipment_imported_to_playable_inventory": 20446,
+    "equipment_referenced_by_person_slots": 4814,
+    "equipment_remaining_in_archive_only": 0,
+    "history_records_archived_only": 124802,
+    "history_records_imported_as_gameplay": 0,
+    "encrypted_maps_imported": 6,
+    "plaintext_tables_archived": 18,
+    "archive_record_count": 187981,
+    "archive_json_bytes": 27350265,
+    "equipment_available_serialized_rows": 20604,
+    "equipment_imported_unique_ids": 20446,
+    "equipment_person_slot_references": 4814,
+    "equipment_duplicate_rows_collapsed_last_write_wins": 158,
+    "equipment_records_unimported": 0,
+    "equipment_ownerless_effective_records": 20288,
+    "equipment_nonnegative_owner_effective_records": 158,
+    "equipment_minus_two_owner_effective_records": 0,
+    "playable_game_json_bytes": 15189729,
+    "source_table_archive_json_bytes": 27350265,
+    "combined_game_and_table_json_bytes": 42539994,
+    "equipment_face_serialized_rows": 5729,
+    "equipment_face_unique_ids_imported": 154,
+    "equipment_face_duplicate_rows_collapsed": 5575,
+    "equipment_face_conflicting_ids_skipped": 0,
+    "equipment_face_orphan_rows_skipped": 0,
+    "equipment_face_invalid_rows_skipped": 0
+  },
+  "mapped_fields": [
+    "live person identity, name parts, realm/layer, cultivation and attack values, relationships, jobs, tags, status flags, 11-slot effect vectors, equipment slot references, face vectors, and native IDs",
+    "owned or person-referenced equipment, exact effect and condition vectors, owner references, durability flags, and IDs",
+    "book condition/effect data retained as non-applied imported records",
+    "legacy conditions/effects and person native legacy IDs",
+    "all six native dictionaries retained as raw maps; native time, speed, sect name, guard snapshot, selected resources, production counts, and fight-target flags are projected where mapping is known",
+    "person._lvupsrate Float32 imports to nativeLvupsrate when finite and remains unknown if missing or malformed.",
+    "person._expspeed imports as nativeExpSpeed only when finite; absent/malformed values are omitted to preserve save validity."
+  ],
+  "known_projection_gaps": [
+    "All 18 decoded plaintext tables are available in the archive. Dead people and native history have a searchable, paginated read-only browser with full raw-field detail, but they are not converted into active gameplay roster/history records. Hash-pinned person.addhistory evidence confirms it appends [year, event-code, tail...] to person.history and separately serializes [person.id, year, event-code, tail...] into dns.saveinfolog; root.qsavegame writes those rows to persons_log.sa, whose parser yields the observed re numeric arrays. The archive row header is confirmed as person.id/year/event-code. root.redate derives year = floor(time / 36) + 1. Death causes, unknown tail fields, unimplemented event prose, per-event year refresh order, and complete localized rendering remain unresolved.",
+    "Some display fields, missing linggen flags, resource-to-visible-inventory mappings, and native progression effects remain unresolved. root.rooteffect now uses the resolved root.sf[\"gd\" + index] mapping for indices 0–10 after each processed xun; the constructor-zero load cache remains exact, while incomplete maps and unsafe Int64 values stay unknown.",
+    "Imported book conditions/effect vectors are now applied through the hash-pinned loadgame addbookeff collection refresh when inputs are known. Refresh after successful breakthrough, fifth-slot equip/unequip, and marrow washing is now integrated. Re-refresh in addday branches, new-person creation, showinfo, other pill paths, and generated-book collection changes remains incomplete.",
+    "Native save writing, cross-device UUID transfer, original-app import acceptance, and controlled gameplay input/output equivalence are unverified.",
+    "Presence/omission of empty relationship arrays or scalar IDs in an original installed save was not inspected; the importer and current-save migration preserve missing fields as unknown.",
+    "person._expspeed absent/malformed cache behavior in the original app loader remains unverified; the prototype omits the cache rather than coercing it to NaN."
+  ],
+  "verification": {
+    "npm_test": "PASS: 184/184 tests",
+    "syntax_checks": "PASS: node --check for src/main.mjs, src/game.mjs, src/native-save-import.mjs, src/native-archive-view.mjs, scripts/analyze_native_save_directory.mjs, and scripts/serve_game.mjs",
+    "localhost": "PASS: GET / and GET /api/native-save/summary return HTTP 200; same-origin import and rejected no-Origin request were verified in the live API smoke test.",
+    "browser_viewport": "NOT RUN: local CUA browser use is unavailable in Work settings.",
+    "live_import": "PASS: 20,446 unique native equipment IDs imported; 4,814 person equipment references resolve; 158 duplicate rows collapse; no valid gear rows are omitted.",
+    "indexeddb_storage_test": "PASS: a single fake IndexedDB transaction stores and reloads a 16,000,000-character game payload and a 27,350,000-character raw archive payload.",
+    "relationship_completeness_guard": "PASS: 245/245 focused engine/import/recruitment tests. Complete relationships require valid sex, seven scalar IDs, and five unique valid lists; incomplete true claims are rejected or downgraded during current-version load, and omitted fields stay omitted.",
+    "history_serialization_binding_update": {
+      "status": "CONFIRMED_STATIC",
+      "evidence": "research/evidence/native-person-history-year-analysis.json",
+      "description": "Raw ARM64/IL2CPP resolves person.addhistory -> dns.saveinfolog -> root.qsavegame -> persons_log.sa; native parser returns the installed persons_log.re numeric-array shape.",
+      "tests_run": false,
+      "browser_rerun": false
+    },
+    "native_equipment_soul_face_import": {
+      "status": "PASS",
+      "analyzer": "research/evidence/native-equipment-soul-face-import-analysis.json",
+      "native_save_import_tests": "30/30 PASS",
+      "focused_ui_import_and_preview_tests": "2/2 PASS",
+      "full_suite": "571/571 PASS",
+      "checked_at": "2026-10-28T16:00:13+08:00"
+    },
+    "latest_live_equipment_face_summary": {
+      "status": "PASS",
+      "evidence": "research/evidence/native-equipment-soul-face-live-summary.json",
+      "summary_http_status": 200,
+      "unique_face_vectors_imported": 227,
+      "checked_at": "2026-10-28T16:04:45+08:00"
+    },
+    "native_linggen_field_integrity": {
+      "status": "PASS",
+      "focused_engine_import_tests": "317/317",
+      "full_suite": "595/595",
+      "checked_at": "2026-10-29T02:35:05+08:00",
+      "focused_duration_ms": 639.566167,
+      "full_suite_duration_ms": 7845.359125
+    },
+    "native_expspeed_installed_snapshot_coverage": {
+      "status": "PASS_READ_ONLY",
+      "evidence": "research/evidence/native-expspeed-save-field-coverage-20261029.json",
+      "live_person_records": 2741,
+      "expspeed_present": 2741,
+      "finite_numeric": 2741,
+      "missing": 0,
+      "malformed": 0,
+      "nonfinite": 0,
+      "checked_at": "2026-10-29T08:27:00+08:00",
+      "writes_to_installed_save": false
+    },
+    "latest_book_writing_analyzer": {
+      "status": "PASS",
+      "command": "npm run analyze:book-writing",
+      "analysis": "research/evidence/native-book-writing-analysis.json",
+      "analysis_sha256": "1d4fb7d4655ad8736224a427c00bc4bf4f205c2f3a88ebc22f659615766ad9b4",
+      "checked_at": "2026-10-29T08:32:48+08:00"
+    }
+  },
+  "native_archive_browser": {
+    "views": [
+      "deadpersons_n_value: all 9,494 rows, search by name/ID and mapped summary fields, 50-row pagination, full native field detail",
+      "persons_log: all 124,802 rows, search by confirmed person ID, unique roster name, or raw numeric payload, 50-row pagination, confirmed header and full raw payload detail"
+    ],
+    "history_semantics": "Hash-pinned person.addhistory evidence confirms two related shapes: person.history receives [year, event-code, tail...], and the same event payload is serialized with person.id prefixed as [person.id, year, event-code, tail...]. The row is wrapped as myarray<System.Int32>, added to dns.saveinfolog, and root.qsavegame writes the comma-separated records to persons_log.sa; the native parser decodes each as persons_log.re with a numeric re array. The year key and root.redate formula floor(time / 36) + 1 are confirmed. The installed-save join finds 64,068 of 124,802 row IDs in archived-dead records and none in the live table; other IDs remain unmatched in these two roster tables. Seventeen statically known event IDs occur 2,019 times at index 2, versus 404 at index 0 and 3 at index 1, corroborating the static row layout. The browser now displays the confirmed header and the corresponding [year, event-code, tail...] person.history formatter input with event index 1, preserves raw rows, and leaves unknown tails and unimplemented prose unresolved.",
+    "verification_evidence": "Hash-pinned ARM64/Cpp2IL/IL2CPP analysis confirms the person.addhistory writer, dns.saveinfolog receiver, root.qsavegame persons_log.sa path, and matching native parser row shape. The installed-save analyzer previously emitted aggregate record shapes, event-position counts, and roster-ID joins without individual values or UUID. The current archive UI labels the header as confirmed; tests and browser viewport were not run in this update."
+  },
+  "completion_assessment": "Native save parsing, partial playable import, live-person appearance vector joins, layered portrait rendering, and read-only archive browsing are operational. Imported rootEffect starts as the constructor-proven zero-filled Single[11]; after each processed xun it is rebuilt from sf[\"gd0\"] through sf[\"gd10\"] with native Single precision. Incomplete sf maps, unsafe Int64 values, and the unmapped prototype breakthrough-merit override remain explicitly unknown. This increment adds hash-pinned formula/timing evidence and regression coverage; original-app gameplay parity remains unverified. This is not 100% gameplay equivalence: archived people/history are not converted into interactive gameplay, person.facekey/facevalue semantics and other mappings remain open, and original-runtime parity is unverified. Native equipment face vectors already present in the pinned save snapshot now import by category/native ID; this does not establish original-app pixel parity or behavior for other save builds. Latest import validation also tracks exact lgs certainty: malformed source flags are not coerced to wash-eligible data; this safety improvement does not change the unverified original-app parity assessment. 本輪另接上 `_lvupsrate` Float32 快取匯入、事件 91 的 100 覆寫與原生表投影；本機 codec 往返及 597/597 完整測試通過，原 App 載入接受性與整體玩法等價仍未驗證。 2026-10-29: finite-only _expspeed cache projection prevents missing/malformed source values from injecting NaN; native import tests pass 36/36 and full npm test passes 616/616. Original loader behavior for omitted/malformed _expspeed and overall gameplay equivalence remain unverified. The current installed save was checked read-only: all 2,741 live-person records contain finite numeric _expspeed, with a stable source-table SHA-256; this supports the current snapshot only and does not resolve original-loader behavior for omitted fields. Current installed snapshot conversion now confirms 2,741 live people import with zero rejected records and the resulting local game save validates; this remains one snapshot and does not prove original-app reload or full gameplay parity.",
+  "equipment_duplicate_semantics": {
+    "serialized_rows": 20604,
+    "unique_category_id_records": 20446,
+    "duplicate_rows_collapsed": 158,
+    "load_path": "Hash-pinned Cpp2IL ISIL for root.<loadgame>d__46 reconstructs equipment records, reads their saved IDs, and assigns them into the category collection through the generic dictionary indexer call. The same generic setter target is used by mydicint.set_Item.",
+    "resolution": "The importer applies last-write-wins with Map.set, matching .NET Dictionary indexer behavior. Raw duplicate rows remain in the separate source-table archive.",
+    "confidence": "Strong static inference from the pinned load path and dictionary setter; no controlled original-app save reload was available."
+  },
+  "native_book_effect_refresh": {
+    "status": "IMPLEMENTED_ON_NATIVE_SAVE_IMPORT",
+    "semantics": "Rebuilds each imported live person effect0 from every imported native book record, matching the confirmed dns.books enumeration; it does not use the person.books list as a filter.",
+    "slot4_selector": "Uses -1 for a confirmed unequipped fifth slot, or category-4 item type1 for the +0x30 selector mapping inferred by native-person-ccond-analysis.json.",
+    "unknown_handling": "If a required equipment record is missing, that person keeps their original saved effect0 vector.",
+    "evidence": "research/evidence/native-person-book-effects-analysis.json",
+    "runtime_transitions": {
+      "implemented": [
+        "successful breakthrough (native realm selector)",
+        "fifth-slot equipment equip/unequip (c4 selector)",
+        "marrow washing (active linggen c1 selector)"
+      ],
+      "remaining": [
+        "daily addday branches",
+        "new-person creation",
+        "showinfo refresh",
+        "other pill paths",
+        "external native book-collection changes"
+      ]
+    }
+  },
+  "native_person_appearance_import": {
+    "source_table": "persons_face",
+    "record_payload_field": "re",
+    "vector_length": 22,
+    "id_source": "vector slot 0 stores person.id",
+    "runtime_field": "dns.personsface Dictionary<Int32, Int32[]> at field offset 0x40",
+    "prototype": "Uses the final persons_face vector for each slot-0 ID, attaches it as person.nativeAppearance only when the final vector is a complete Int32[22] with sex code 3/4, and records duplicate and invalid row counts.",
+    "renderer": "Uses the exact native HSV values from stored vectors, the recovered body/eye selector tuples, adult/child face families and the fixed ear0 sprite route.",
+    "local_probe": {
+      "date": "2026-10-24",
+      "appearance_rows": 5545,
+      "valid_unique_appearance_ids": 5545,
+      "live_people": 2155,
+      "live_people_with_appearance": 2155,
+      "vectors_accepted_by_adult_renderer": 5545,
+      "personal_values_emitted": false
+    },
+    "regression": "38 focused import/face/palette/UI tests and full npm test 370/370 pass; localhost API summary reports 2,155/2,155 live people with imported appearance vectors.",
+    "limitations": "Current probe is an aggregate of the installed save at the verification time and may change with the save; it contains no saved vector contents or individual IDs. Original-app pixel parity and edited-vector native write-back remain unverified."
+  },
+  "latest_incremental_validation": {
+    "change": "Missing or malformed native person._expspeed no longer becomes NaN in the prototype save; finite values import as a cache and unavailable values remain omitted.",
+    "focused_native_save_import_tests": "36/36",
+    "full_suite": "616/616",
+    "checked_at": "2026-10-29T08:32:48+08:00",
+    "detail": "The importer omits nativeExpSpeed unless source._expspeed is finite. Original-app loader semantics for absent or malformed _expspeed remain unverified. Read-only examination of the installed snapshot found finite numeric _expspeed in 2,741/2,741 live-person records; source table hash remained stable. A read-only full conversion of the current installed snapshot imported all 2,741 live people with zero rejected records; the output passes local save validation. 18 tables, six maps, and 260,490 archived rows were retained in memory. The repeatable same-origin loopback import endpoint also returns HTTP 200 and the same 2,741-person, zero-rejection valid projection; the verifier does not persist browser storage.",
+    "browser": "http://localhost:4174/ HTTP 200",
+    "installed_save_evidence": "research/evidence/native-expspeed-save-field-coverage-20261029.json",
+    "installed_save_conversion_evidence": "research/evidence/native-save-import-current-snapshot-20261029.json",
+    "verifier": "scripts/verify_native_save_current_import.mjs",
+    "verification_command": "npm run verify:native-save-current-import",
+    "analyzer": {
+      "status": "PASS",
+      "command": "npm run analyze:book-writing",
+      "analysis": "research/evidence/native-book-writing-analysis.json",
+      "analysis_sha256": "1d4fb7d4655ad8736224a427c00bc4bf4f205c2f3a88ebc22f659615766ad9b4",
+      "checked_at": "2026-10-29T08:32:48+08:00"
+    }
+  },
+  "native_root_effect_import": {
+    "status": "EXACT_ZERO_AT_IMPORT_AND_GD0_TO_GD10_REFRESH_PER_PROCESSED_XUN",
+    "semantics": "root.ctoday computes root.rooteffect[i] = float32(dns.gongdeeffect[i] * float32(root.sf[\"gd\" + i.ToString()])) for i 0 through 10. The literal prefix is exactly gd. Missing mydicint keys return zero. gd11 is outside the cache loop and remains an independent root.sale input.",
+    "import_rule": "Every converted native save begins with the exact zero-filled Single[11] created by root..ctor; loadgame restores sf without calling root.ctoday before the first processed xun. After each xun, rebuild from gd0..gd10 only when the complete decoded sf map and all relevant integers are representable exactly. Otherwise mark the cache unknown. The prototype breakthrough-merit action sets an explicit override because its native sf writer is not mapped.",
+    "installed_save_probe": {
+      "sf_key_count": 9,
+      "numeric_suffix_key_count": 0,
+      "keys_and_values_emitted": false
+    },
+    "evidence": "research/evidence/native-root-effect-import-certainty-analysis.json",
+    "verification": {
+      "constructor_zero_cache": "PASS: hash-pinned root..ctor allocates Single[11] at +0xA0; loadgame reaches preloopgame/showlrect without a pre-xun ctoday call.",
+      "indexed_refresh": "PASS: focused native-save-import tests verify gd0..gd10 coefficients, Single multiplication, missing-key zero, gd11 exclusion, and unrelated suffix keys.",
+      "unsafe_int64": "PASS: unsafe numeric input leaves the vector unchanged and marks it unknown.",
+      "merit_override": "PASS: local merit-board override remains visible and blocks an unsupported native-formula refresh.",
+      "persistence": "PASS: refreshed vector survives prototype save/reload; input completeness and override state are validated.",
+      "analyzer": "PASS: npm run analyze:root-effect verifies hash-pinned ARM64/Cpp2IL/metadata inputs and regenerates the root-effect evidence.",
+      "focused_suite": "PASS 38/38 test/native-save-import.test.mjs; combined native-save-import and native-market suites pass 48/48.",
+      "full_suite": "PASS: npm test 639/639 on 2026-10-29.",
+      "original_runtime_comparison": "NOT RUN"
+    },
+    "upgrade_path": {
+      "status": "PASS_HASH_PINNED_SHARED_SHOWCRECT1_GD_INDEX_WRITER",
+      "callback": "root+<>c__DisplayClass197_2.<showcrect1>b__16",
+      "ledger": "sf is a string-to-Int64 map; callback writes sf[\"gd\" + n.ToString()] = current + 1 after debiting gongde",
+      "cost_conversion": "Current Int64 level is passed to dns.gongdecost(Int32) through W0; its low 32 bits select the float32 repeated-multiplication cost, while ADD X2 increments and stores the 64-bit level.",
+      "visible_facilities": "gd0, gd2, and gd4..gd11; gd1/gd3 have blank Traditional Chinese name/description entries.",
+      "effect_refresh": "gd0..gd10 populate root.rooteffect on the next processed root.ctoday; gd11 directly affects the next root.sale quote.",
+      "evidence": "research/evidence/native-material-market-analysis.json"
+    }
+  },
+  "native_equipment_soul_face_import": {
+    "status": "PASS_HASH_PINNED_NATIVE_EQUIPMENT_FACE_IMPORT",
+    "evidence": "research/evidence/native-equipment-soul-face-import-analysis.json",
+    "aggregate_counts": {
+      "face_rows": 5729,
+      "category_four_equipment_rows": 4186,
+      "category_four_equipment_unique_ids": 4032,
+      "unique_face_id_groups": 154,
+      "unique_face_ids_joined_by_category_and_native_id": 154,
+      "identical_duplicate_rows_collapsed": 5575,
+      "conflicting_id_groups_skipped": 0,
+      "orphan_face_rows_skipped": 0,
+      "invalid_face_vectors_skipped": 0,
+      "renderer_accepted_rows": 5729,
+      "renderer_rejected_rows": 0,
+      "prototype_importer_joined_face_ids": 154,
+      "prototype_importer_duplicate_rows_collapsed": 5575
+    },
+    "source_sha256": {
+      "equips4_face.sa": "642a4e187af871a6893411d184f1229eb01cd9e211644fc3e1cd7f3ab916fe0c",
+      "equips4_n_value.sa": "5a75dff5e92bd2c6f1706ee9d03b764c9e3393f412d698f1f70886397e38c35d"
+    },
+    "persistence": "Imported category-indexed vectors remain in the playable save map and pass local save/load validation.",
+    "visual_limit": "Every saved vector passes the local adult renderer; original-app pixel and layout parity remains unverified.",
+    "privacy": "Only source hashes, table categories, validation results, and aggregate counts are emitted. No native IDs or face-vector values are written."
+  },
+  "latest_live_equipment_face_summary": {
+    "status": "PASS_LIVE_LOCAL_NATIVE_EQUIPMENT_FACE_SUMMARY",
+    "evidence": "research/evidence/native-equipment-soul-face-live-summary.json",
+    "checked_at": "2026-10-28T08:04:18.606Z",
+    "aggregate_counts": {
+      "nativeEquipmentFaceTablesAvailable": 1,
+      "nativeEquipmentFacesAvailable": 5802,
+      "nativeEquipmentFacesImported": 227,
+      "nativeEquipmentFaceDuplicateRowsCollapsed": 5575,
+      "nativeEquipmentFaceConflictIdsSkipped": 0,
+      "nativeEquipmentFaceOrphanRowsSkipped": 0,
+      "nativeEquipmentFaceInvalidRowsSkipped": 0
+    },
+    "privacy": "Only aggregate import counts are retained; no save identifiers, person records, equipment IDs, or face-vector values are emitted.",
+    "limits": [
+      "This verifies the current local save through the summary route, not the browser import-confirm action.",
+      "Original-app portrait pixel parity, remote queue delivery, and Unity RNG parity remain unverified."
+    ]
+  },
+  "native_linggen_field_integrity": {
+    "local_properties": [
+      "nativeLinggenDataKnown",
+      "nativeLinggenFlags"
+    ],
+    "known_when": "Imported _linggen is an in-range Int32 and source lgs is exactly eight Boolean values.",
+    "malformed_source_behavior": "Malformed/missing lgs is not Boolean-coerced into an apparently valid root composition; valid Boolean entries are retained, invalid slots map to false, the certainty marker remains false, and wash marrow is rejected without inventory change.",
+    "subsequent_local_washes": "The original raw source row is checked for shape, not equality with current local grade/flags, so valid imported characters may wash repeatedly before export.",
+    "implementation": "src/native-save-import.mjs and src/game.mjs: hasExactNativeWashLinggen",
+    "regression": "test/native-save-import.test.mjs: native import does not enable wash marrow from malformed lgs values coerced to booleans"
+  },
+  "latest_live_save_conversion": {
+    "status": "PASS_READ_ONLY_CURRENT_INSTALLED_SAVE_CONVERSION",
+    "evidence": "research/evidence/native-save-import-current-snapshot-20261029.json",
+    "checked_at": "2026-10-29T08:29:00+08:00",
+    "live_people": 2741,
+    "people_imported": 2741,
+    "people_rejected": 0,
+    "dead_people_archived": 18481,
+    "history_records_archived": 168346,
+    "books_imported": 239,
+    "legacy_records_imported": 690,
+    "equipment_imported": 29034,
+    "equipment_available": 29272,
+    "decoded_tables": 18,
+    "decoded_maps": 6,
+    "archive_record_count": 260490,
+    "game_save_valid": true,
+    "finite_expspeed_imported": 2741,
+    "installed_save_writes": false,
+    "browser_storage_writes": false,
+    "loopback_endpoint": {
+      "status": "PASS",
+      "command": "npm run verify:native-save-current-import",
+      "evidence": "research/evidence/native-save-import-current-snapshot-20261029.json",
+      "http_status": 200,
+      "people_imported": 2741,
+      "people_rejected": 0,
+      "game_save_valid": true,
+      "checked_at": "2026-10-29T08:31:52+08:00"
+    }
+  },
+  "latest_root_effect_validation": {
+    "change": "Imported native rootEffect models constructor-zero and gd0..gd10 refresh; production UI exposes all twelve callback indices, including ten named facilities and blank-label zero-coefficient gd1/gd3.",
+    "focused_native_save_import_tests": "38/38",
+    "focused_native_market_tests": "13/13",
+    "focused_native_import_and_market_tests": "51/51",
+    "full_suite": "643/643",
+    "checked_at": "2026-10-29",
+    "analyzers": [
+      "npm run analyze:root-effect",
+      "npm run analyze:material-market"
+    ],
+    "analyzer_status": "PASS_HASH_PINNED_ROOT_CTODAY_GD_PREFIX_AND_CACHE_TIMING; PASS_HASH_PINNED_MARKET_TABLES_AND_TRANSACTION_FLOW",
+    "evidence": "research/evidence/native-root-effect-import-certainty-analysis.json; research/evidence/native-material-market-analysis.json",
+    "detail": "All ten localized facility labels/descriptions and effect coefficients are sourced from the pinned Traditional Chinese resource asset and dns.gongdeeffect table. The UI retains the two native gd1/gd3 callback rows with blank localization and zero coefficients. Each callback debits gongde and increments gdN; gd0..gd10 update the rootEffect cache on the next processed xun, while gd11 affects the next market quote. Original-app visual, interaction and save/reload parity remain unverified."
+  },
+  "latest_read_only_live_save_summary": {
+    "status": "OBSERVED_READ_ONLY_LIVE_SAVE_SUMMARY",
+    "evidence": "research/evidence/native-save-summary-20261101.json",
+    "checked_at": "2026-11-01T07:14:32+08:00",
+    "source_build": "1.368",
+    "people_imported": 3134,
+    "people_rejected": 0,
+    "dead_people_available": 26707,
+    "dead_people_imported_as_gameplay": 0,
+    "dead_people_archived": 26707,
+    "history_records_available": 195375,
+    "history_records_imported_as_gameplay": 0,
+    "history_records_archived": 195375,
+    "decoded_tables": 18,
+    "decoded_maps": 6,
+    "archive_record_count": 309713,
+    "archive_stored": false,
+    "snapshot_consistency": "not_checked; installed app may mutate save during read",
+    "scope": "GET summary only; no browser import, storage write, native save write, or raw row capture"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "status": "PASS_HASH_PINNED_NATIVE_CHAMPIONSHIP_PRIZE_PICKER_AND_ELIGIBILITY",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "sources": {
+    "unity_framework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "prize_row_closure_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass254_1.txt",
+      "sha256": "a9c98a5361488f1fcf94112982a9a798f0ea98737ac96b0014ef17a36fbfca1e"
+    },
+    "root_type": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+    },
+    "localized_resources": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "equipment_type": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+      "sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+    },
+    "dns_type": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs",
+      "sha256": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701"
+    },
+    "dictionary_enumerator_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2_NestedType_Enumerator.txt",
+      "sha256": "0e88b69c280e737109877723d950c86c74a7bbdba79bf48b17425218bd6234f2"
+    },
+    "dictionary_type": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/mscorlib/System/Collections/Generic/Dictionary`2.cs",
+      "sha256": "e85902dfde5902ad5ad1ddf314d93f3bae3763d0cd326831f800cf7d6384eca7"
+    }
+  },
+  "native_prize_picker": {
+    "method": "root.showchampion",
+    "entry_address": "0x00B7E70C",
+    "selector": "root.setequipbts",
+    "call_arguments": {
+      "type": 3,
+      "p0n": -1
+    },
+    "renderer": "root.setequipbts delegates into root.show10equip(type0)",
+    "category_source": {
+      "field": "dns.equips",
+      "native_type": "Dictionary<int,equip>[]",
+      "native_field_offset": "0x48",
+      "categories_read": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "array_element_instruction_addresses": {
+        "0": "0x00B7EB8C",
+        "1": "0x00B7EBE8",
+        "2": "0x00B7EC3C",
+        "3": "0x00B7EC90",
+        "4": "0x00B7ECE4"
+      }
+    },
+    "candidate_indexing": {
+      "key_semantics": "Each eligible equip reference is inserted into the temporary prize dictionary with a zero-based sequential ordinal; the key is not the equip's native ID.",
+      "native_instruction_sites": {
+        "counter_initialization": {
+          "address": "0x00B7ED40",
+          "instruction": "MOVZ W25, 0x0"
+        },
+        "dictionary_key_store": {
+          "address": "0x00B7EDD4",
+          "instruction": "STR W25, [X31 + 0x8]"
+        },
+        "dictionary_add": {
+          "address": "0x00B7EDE0",
+          "instruction": "BL 0xCC0444"
+        },
+        "counter_increment": {
+          "address": "0x00B7EDE4",
+          "instruction": "ADD W25, W25, 0x1"
+        }
+      },
+      "order_limit": "The ordinal follows category slots 0 through 4, then each category Dictionary enumerator's ascending backing-entry index; free entries are skipped. The set of eligible entries is fixed by the native owner/damage checks. Row callback identity is separately pinned under rendered_row_identity; exact live Unity layout and scroll behavior remain unverified.",
+      "enumeration_order": {
+        "category_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "dictionary_order": "Ascending Dictionary backing entry-array index, skipping entries whose hashCode sign bit is set; no key sort is performed by MoveNext.",
+        "native_instruction_sites": {
+          "entry_array_address": {
+            "address": "0x00CD6758",
+            "instruction": "MADD X21, X26, X25, X21"
+          },
+          "entry_hash_code_read": {
+            "address": "0x00CD6770",
+            "instruction": "LDR W8, [X0]"
+          },
+          "skip_free_entry": {
+            "address": "0x00CD6774",
+            "instruction": "TBZ X8, 0x1F, 0xCD697C"
+          },
+          "index_bound_check": {
+            "address": "0x00CD67E8",
+            "instruction": "CMP W23, W24"
+          },
+          "index_bound_branch": {
+            "address": "0x00CD67EC",
+            "instruction": "B.CS 0xCD68C8"
+          },
+          "current_index_read": {
+            "address": "0x00CD6844",
+            "instruction": "LDRSW X25, [X0]"
+          },
+          "next_index_calculation": {
+            "address": "0x00CD6868",
+            "instruction": "ADD W27, W25, 0x1"
+          },
+          "next_index_store": {
+            "address": "0x00CD6888",
+            "instruction": "STR W27, [X0]"
+          }
+        },
+        "basis": "Hash-pinned ARM64 MoveNext address arithmetic, index increment/store and free-entry check, plus the Cpp2IL Dictionary entry-array/count declaration."
+      }
+    },
+    "rendered_row_identity": {
+      "method": "root.show10equip(System.Int32 type0)",
+      "closure_type": "root.<>c__DisplayClass254_1",
+      "closure_fields": {
+        "equipment_reference": "e1 at +0x10",
+        "category_type": "type at +0x18",
+        "native_equipment_id": "id at +0x1C"
+      },
+      "native_id_capture": {
+        "row_equipment_reference_capture": {
+          "address": "0x00BBA488",
+          "instruction": "STR X1, [X26 + 0x10]!"
+        },
+        "load_equipment_native_id": {
+          "address": "0x00BBA49C",
+          "instruction": "LDR W2, [X8 + 0x10]"
+        },
+        "capture_native_id_for_row_callback": {
+          "address": "0x00BBA4A4",
+          "instruction": "STR W2, [X24 + 0x1C]!"
+        }
+      },
+      "detail_callback": {
+        "method": "root.<>c__DisplayClass254_1.<show10equip>b__2()",
+        "passes": "root.equiplistp0n, captured category type, and the captured equip.id to root.disequiplist; the captured value is the source equipment's native ID, not the temporary prize ordinal.",
+        "native_instruction_sites": {
+          "pass_native_picker_page": {
+            "address": "0x00BF1630",
+            "instruction": "LDR W1, [X0 + 0x230]"
+          },
+          "pass_captured_type_and_equipment_id": {
+            "address": "0x00BF1634",
+            "instruction": "LDP W2, W3, [X19 + 0x18]"
+          },
+          "call_disequiplist": {
+            "address": "0x00BF1644",
+            "instruction": "B 0xB9C56C"
+          }
+        },
+        "disequiplist_argument_registers": {
+          "native_equipment_id": "X3",
+          "category_type": "X2",
+          "picker_page": "X1",
+          "method_entry_sites": {
+            "native_equipment_id": {
+              "address": "0x00B9C58C",
+              "instruction": "MOV X19, X3"
+            },
+            "category_type": {
+              "address": "0x00B9C590",
+              "instruction": "MOV X20, X2"
+            },
+            "picker_page": {
+              "address": "0x00B9C594",
+              "instruction": "MOV X21, X1"
+            }
+          }
+        }
+      },
+      "prototype_mapping": "The prototype's championship row data-equipment uses item.id and its selection handler resolves that native ID; the pinned native row callback also carries equip.id.",
+      "limits": [
+        "This pins the equipment identity passed by a row callback. It does not establish Unity's rendered layout, scroll order under live mutation, or original-app click/selection behavior."
+      ]
+    },
+    "prize_eligibility": {
+      "native_rule": "Across the five dns.equips category dictionaries, prize entries require equip._owner == -1 and equip.mar == false.",
+      "owner_field_offset": "0x38",
+      "damage_field": "mar",
+      "damage_field_offset": "0x40",
+      "native_instruction_sites": {
+        "owner_first_pass": {
+          "owner_read": [
+            "0x00B7ED88",
+            "LDR W8, [X8 + 0x38]"
+          ],
+          "minus_one_check": [
+            "0x00B7ED8C",
+            "ADDS W31, W8, 0x1"
+          ],
+          "skip_other_owners": [
+            "0x00B7ED90",
+            "B.NE 0xB7ED5C"
+          ],
+          "damage_read": [
+            "0x00B7EDB0",
+            "LDRB W8, [X8 + 0x40]"
+          ],
+          "skip_damaged": [
+            "0x00B7EDB4",
+            "TBNZ X8, 0x0, 0xB7ED5C"
+          ]
+        },
+        "owner_second_pass": {
+          "owner_read": [
+            "0x00B7EE28",
+            "LDR W8, [X8 + 0x38]"
+          ],
+          "minus_one_check": [
+            "0x00B7EE2C",
+            "ADDS W31, W8, 0x1"
+          ],
+          "skip_other_owners": [
+            "0x00B7EE30",
+            "B.NE 0xB7EDFC"
+          ],
+          "damage_read": [
+            "0x00B7EE50",
+            "LDRB W8, [X8 + 0x40]"
+          ],
+          "skip_damaged": [
+            "0x00B7EE54",
+            "TBNZ X8, 0x0, 0xB7EDFC"
+          ]
+        }
+      },
+      "confidence": "hash-pinned ARM64 instruction checks plus IL2CPP field declarations"
+    },
+    "accept_callback": "root.<showchampion>b__147_3 starts the enterchampion coroutine",
+    "cancel_callback": "root.<showchampion>b__147_4 calls root.cancelchampion",
+    "localized_resources": {
+      "championbt": "選擇大比獎品",
+      "champion1": "舉辦",
+      "champion2": "宗門大比中"
+    },
+    "help_text": "當外門弟子人數大於3人，內門弟子有空缺位置（見左邊內門弟子人數）且擁有可以作為獎品的法寶時，每十年可以進行一次宗門大選的舉辦。\n宗門大選將從外門弟子中甄選出首位，可以選擇將其作為優秀弟子收入內門。\n作為獎品的法寶等級越高，可能獲得的優秀弟子的素質越好。",
+    "help_gate": "The help says outsiders > 3, an inner-door vacancy, and a prize-eligible artifact; it also says the event is every ten years and higher artifact level may improve candidate quality.",
+    "scene_gate_conflict": "The hash-pinned showcrect00 scene button gate uses waimen >= 3 and championtime <= 1. The help's wording '大於3人' is not silently normalized to that button condition."
+  },
+  "prototype_mapping": {
+    "entry_label": "championbt localized label",
+    "candidate_source": "game.equipment records whose modeled owner is -1 and whose native mar damage flag is not true",
+    "candidate_status": "native owner/damage eligibility, category 0–4 order, within-category backing-entry order, temporary zero-based ordinal key, and row callback identity via equip.id are mapped; original Unity layout, live scroll/display behavior, and interaction remain unresolved",
+    "selection": "local dialog state only; does not transfer or consume the equipment",
+    "acceptance": "selected candidate gates the local 舉辦 action; verified enterchampion state 4 -> showchampion1 reset remains applied",
+    "not_modeled": [
+      "inner-door vacancy check",
+      "candidate generation",
+      "admission choice",
+      "prize transfer timing",
+      "match schedule",
+      "match result",
+      "Unity RNG parity",
+      "controlled original-app interaction"
+    ]
+  },
+  "checked_at": "2026-11-11T18:27:57+00:00"
+}

@@ -1,0 +1,184 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "method_source": {
+    "format": "Cpp2IL ARM64 disassembly and ISIL",
+    "directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+    "file_count": 161,
+    "method_count": 1251,
+    "sha256_sorted_file_names_and_contents": "ff4a56cc96f11cd6114b5c179b16ff79fca8ce25cfe507480da6913ae00ce59b"
+  },
+  "scan": {
+    "scope": "Direct STR/STUR S or W stores whose displacement exactly matches one of the six dns static float offsets in Assembly-CSharp methods; non-S/W stores to those numeric displacements are separately listed because offsets may alias unrelated instance fields.",
+    "direct_store_count": 0,
+    "result": "No direct store to any of the six static float offsets was found in the 1,251 Assembly-CSharp methods."
+  },
+  "fields": [
+    {
+      "name": "work3_grass",
+      "type": "static float",
+      "token": "0x4000060",
+      "offset": "0x2AC",
+      "direct_read_count": 1,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD32F8 LDR S1, [X8 + 0x2AC]",
+          "register": "S1"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": []
+    },
+    {
+      "name": "work4_rock",
+      "type": "static float",
+      "token": "0x4000061",
+      "offset": "0x2B0",
+      "direct_read_count": 1,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3678 LDR S1, [X8 + 0x2B0]",
+          "register": "S1"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "method": "System.Void .ctor()",
+          "instruction": "0x00BE1B1C STR X20, [X19 + 0x2B0]"
+        }
+      ]
+    },
+    {
+      "name": "work5_drug",
+      "type": "static float",
+      "token": "0x4000062",
+      "offset": "0x2B4",
+      "direct_read_count": 1,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3BB0 LDR S1, [X8 + 0x2B4]",
+          "register": "S1"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": []
+    },
+    {
+      "name": "work5_grass",
+      "type": "static float",
+      "token": "0x4000063",
+      "offset": "0x2B8",
+      "direct_read_count": 4,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3A18 LDR S0, [X8 + 0x2B8]",
+          "register": "S0"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3A64 LDR S1, [X8 + 0x2B8]",
+          "register": "S1"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3AD4 LDR S9, [X8 + 0x2B8]",
+          "register": "S9"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3B08 LDR S0, [X8 + 0x2B8]",
+          "register": "S0"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": []
+    },
+    {
+      "name": "work6_money",
+      "type": "static float",
+      "token": "0x4000064",
+      "offset": "0x2BC",
+      "direct_read_count": 2,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD40EC LDR S10, [X8 + 0x2BC]",
+          "register": "S10"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD4170 LDR S1, [X8 + 0x2BC]",
+          "register": "S1"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": []
+    },
+    {
+      "name": "work6_rock",
+      "type": "static float",
+      "token": "0x4000065",
+      "offset": "0x2C0",
+      "direct_read_count": 4,
+      "direct_read_sites": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3F54 LDR S0, [X8 + 0x2C0]",
+          "register": "S0"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD3FA0 LDR S1, [X8 + 0x2C0]",
+          "register": "S1"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD4010 LDR S10, [X8 + 0x2C0]",
+          "register": "S10"
+        },
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "instruction": "0x00BD4044 LDR S0, [X8 + 0x2C0]",
+          "register": "S0"
+        }
+      ],
+      "direct_store_count": 0,
+      "direct_store_sites": [],
+      "cctor_literal_initializer_recovered": false,
+      "other_width_store_candidates": [
+        {
+          "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+          "method": "System.Void .ctor()",
+          "instruction": "0x00BE1C10 STR X20, [X19 + 0x2C0]"
+        }
+      ]
+    }
+  ],
+  "interpretation": "The native static constructor has no literal initializer for these fields, and the scanned compiled game methods contain no direct writes. CLR zero-initialization is therefore the expected startup state, unless an indirect reflection path, native mutation, or external runtime source changes a value.",
+  "limitations": [
+    "This scan does not observe live process memory and does not exclude reflection-based writes, pointer arithmetic that changes the base before a store, or mutation by code outside the scanned Assembly-CSharp methods.",
+    "Expected startup zero is a static-analysis inference, not a confirmed runtime value; no numeric work rate is added to the prototype from this scan alone.",
+    "Unity assets and external service responses are separate inputs; the scan does not establish values delivered at runtime from outside the binary."
+  ]
+}

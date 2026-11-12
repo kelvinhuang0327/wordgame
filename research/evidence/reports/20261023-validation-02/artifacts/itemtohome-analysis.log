@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:itemtohome-callers
+> python3 scripts/analyze_native_itemtohome_callers.py
+
+{"output": "research/evidence/native-itemtohome-callers-analysis.json", "status": "PASS_HASH_PINNED_DIRECT_CALL_INVENTORY_AND_EVENT_CASES", "direct_calls": 12, "root_event_cases": 5}

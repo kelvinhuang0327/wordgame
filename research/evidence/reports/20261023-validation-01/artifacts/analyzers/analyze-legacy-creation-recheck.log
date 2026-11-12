@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:legacy-creation
+> python3 scripts/analyze_native_legacy_creation.py
+
+Verified root.creatlegacy, root.creatperson person-ID allocation and 12 direct callers, nine person.addday creator argument flows, eight partial ISIL/raw-ARM64 contexts, the partially mapped 0xB20144 guest route, legacy caller/conditions, cond.c0-c4 defaults, and dns.legacyeffectbase; wrote research/evidence/native-legacy-creation-analysis.json

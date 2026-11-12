@@ -1,0 +1,331 @@
+{
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "framework": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+    "framework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "metadata_version": 31
+  },
+  "method_evidence": {
+    "role_title_decoder": {
+      "name": "root.rejob(System.Int32 job)",
+      "entry": "0x00B91CFC",
+      "authority": "shipped-target ARM64 raw disassembly",
+      "range_dispatch": "0x00B920B4-0x00B92128",
+      "direct_range_selectors": [
+        {
+          "range": [
+            20,
+            29
+          ],
+          "selector": "0x00B920B4",
+          "label_block": "0x00B9214C"
+        },
+        {
+          "range": [
+            30,
+            39
+          ],
+          "selector": "0x00B920C0",
+          "label_block": "0x00B921B4"
+        },
+        {
+          "range": [
+            40,
+            49
+          ],
+          "selector": "0x00B920CC",
+          "label_block": "0x00B9221C"
+        },
+        {
+          "range": [
+            50,
+            59
+          ],
+          "selector": "0x00B920D8",
+          "label_block": "0x00B922E4"
+        },
+        {
+          "range": [
+            60,
+            69
+          ],
+          "selector": "0x00B920E4",
+          "label_block": "0x00B92378"
+        },
+        {
+          "range": [
+            200,
+            299
+          ],
+          "selector": "0x00B920F0",
+          "label_block": "0x00B9240C"
+        },
+        {
+          "range": [
+            300,
+            399
+          ],
+          "selector": "0x00B920FC",
+          "label_block": "0x00B92474"
+        },
+        {
+          "range": [
+            400,
+            499
+          ],
+          "selector": "0x00B92108",
+          "label_block": "0x00B924DC"
+        },
+        {
+          "range": [
+            500,
+            599
+          ],
+          "selector": "0x00B92114",
+          "label_block": "0x00B92544"
+        },
+        {
+          "range": [
+            600,
+            699
+          ],
+          "selector": "0x00B92120",
+          "label_block": "0x00B925AC"
+        }
+      ],
+      "representative_disassembly": [
+        "0x00B920B4 SUB W8, W19, #0x1E; 0x00B920B8 CMN W8, #0xA; 0x00B920BC B.HS 0x00B9214C",
+        "0x00B920C0 SUB W8, W19, #0x28; 0x00B920C4 CMN W8, #0xA; 0x00B920C8 B.HS 0x00B921B4",
+        "0x00B920F0 SUB W8, W19, #0x12C; 0x00B920F4 CMN W8, #0x64; 0x00B920F8 B.HS 0x00B9240C",
+        "0x00B92120 SUB W8, W19, #0x2BC; 0x00B92124 CMN W8, #0x64; 0x00B92128 B.HS 0x00B925AC"
+      ],
+      "core_codes": [
+        {
+          "code": -1,
+          "literal_key": "job-1",
+          "title": "除魔隊隊員"
+        },
+        {
+          "code": 0,
+          "literal_key": "pblank1",
+          "title": "無"
+        },
+        {
+          "code": 1,
+          "literal_key": "job1",
+          "title": "掌門"
+        },
+        {
+          "range": [
+            2,
+            6
+          ],
+          "literal_keys": [
+            "w2-w6",
+            "job6"
+          ],
+          "title_pattern": "{峰名}峰主"
+        }
+      ],
+      "title_families": [
+        {
+          "range": [
+            20,
+            29
+          ],
+          "literal_keys": [
+            "w2",
+            "job4"
+          ],
+          "title": "伏魔峰領隊",
+          "family_id": "exorcism-leader"
+        },
+        {
+          "range": [
+            30,
+            39
+          ],
+          "literal_keys": [
+            "w3",
+            "job7",
+            "job8"
+          ],
+          "title": "神藥峰藥田總管",
+          "family_id": "herb-manager"
+        },
+        {
+          "range": [
+            40,
+            49
+          ],
+          "literal_keys": [
+            "w4",
+            "job11",
+            "job8"
+          ],
+          "title": "靈礦峰礦道總管",
+          "family_id": "mine-manager"
+        },
+        {
+          "range": [
+            50,
+            59
+          ],
+          "literal_keys": [
+            "w5",
+            "job12",
+            "job13"
+          ],
+          "title": "丹鼎峰丹閣閣主",
+          "family_id": "alchemy-head"
+        },
+        {
+          "range": [
+            60,
+            69
+          ],
+          "literal_keys": [
+            "w6",
+            "job14",
+            "job15"
+          ],
+          "title": "百器峰器樓樓主",
+          "family_id": "forge-head"
+        },
+        {
+          "range": [
+            200,
+            299
+          ],
+          "literal_keys": [
+            "w2",
+            "job5"
+          ],
+          "title": "伏魔峰副手",
+          "family_id": "exorcism-assistant"
+        },
+        {
+          "range": [
+            300,
+            399
+          ],
+          "literal_keys": [
+            "w3",
+            "job7",
+            "job9"
+          ],
+          "title": "神藥峰藥田副手",
+          "family_id": "herb-assistant"
+        },
+        {
+          "range": [
+            400,
+            499
+          ],
+          "literal_keys": [
+            "w4",
+            "job11",
+            "job9"
+          ],
+          "title": "靈礦峰礦道副手",
+          "family_id": "mine-assistant"
+        },
+        {
+          "range": [
+            500,
+            599
+          ],
+          "literal_keys": [
+            "w5",
+            "job12",
+            "job9"
+          ],
+          "title": "丹鼎峰丹閣副手",
+          "family_id": "alchemy-assistant"
+        },
+        {
+          "range": [
+            600,
+            699
+          ],
+          "literal_keys": [
+            "w6",
+            "job14",
+            "job9"
+          ],
+          "title": "百器峰器樓副手",
+          "family_id": "forge-assistant"
+        }
+      ]
+    },
+    "role_assignment": {
+      "name": "root.dischoosejob(System.Int32 num, System.Int32 p0n)",
+      "entry": "0x00BB6298",
+      "observed_flow": [
+        "Calls root.disjob(num) at 0x00BB62F0.",
+        "For num != -1, retrieves the selected person by p0n and reads the previous person._job from object offset +0x90.",
+        "Calls root.setjob(previousJob, -1) to remove the old assignment.",
+        "Calls person.set_job(num) at 0x00BB638C; the setter at 0x00B3F40C stores w1 to [x0 + 0x90].",
+        "Calls root.setjob(num, p0n) to store the selected numeric role and its person mapping."
+      ],
+      "interpretation": "The numeric field decoded by root.rejob is the person's role assignment; an independent manager-ID field is not part of this native transition."
+    },
+    "role_storage_path": {
+      "name": "root.setjob(System.Int32 job, System.Int32 p0n)",
+      "entry": "0x00B9E28C",
+      "inclusive_end": "0x00B9E730",
+      "authority": "shipped-target ARM64 raw disassembly",
+      "evidence_file": "research/evidence/native-job-role-disassembly.txt",
+      "observed_indexing": [
+        "Codes 2 through 9 are passed to a one-level assignment helper without decimal splitting.",
+        "Codes 10 through 99 are split as group=floor(code/10), slot=code%10, then passed to the two-level helper at 0x00B9ED14.",
+        "Codes 100 through 999 are split as group=floor(code/100), subgroup=floor(code/10)%10, slot=code%10, then passed to the three-level helper at 0x00B9F3A8.",
+        "Both nested paths update the outer group through helper 0x00B9FD10."
+      ],
+      "interpretation": "The decimal tail is consumed as nested assignment indices. This confirms the structural path shape for role codes but does not identify the user-facing meaning of each index or the UI allocation policy."
+    }
+  },
+  "localization_evidence": {
+    "source": "research/private/samples/resources.assets-40-af.json",
+    "source_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "keys_used": [
+      "job-1",
+      "pblank1",
+      "job1",
+      "job4",
+      "job5",
+      "job6",
+      "job7",
+      "job8",
+      "job9",
+      "job11",
+      "job12",
+      "job13",
+      "job14",
+      "job15",
+      "w2",
+      "w3",
+      "w4",
+      "w5",
+      "w6"
+    ]
+  },
+  "prototype_integration": {
+    "save_version": 20,
+    "behavior": "Each disciple stores the native numeric job code. Production-head assignment changes that code to the matching verified role family, and getWorkManager resolves the head from the code. New work-member assignments and manager demotions append at the saved per-target lv index; the maximum covered roster length is ten, and removed member mappings leave holes. Direct peak-master codes 2-6 can be appointed one-per-peak; the old workManagers ID map was removed. Root integer work-count keys w3-w6 are persisted separately in workforceCounts.",
+    "representative_code_policy": "For a newly selected head, the prototype stores the verified target boss path (30/40/50/60 plus target digit). For a new worker assignment, it uses the saved target lv as the member slot and increments lv; it does not reuse holes. Hash-pinned showworktar callbacks confirm append-at-lv and a ten-slot limit for the covered add flow. A legacy first-free allocator remains exported for compatibility tests but is not used by active work assignment. Native UI target labels, other selection order, and indirect helper effects remain unverified.",
+    "migration": "Save versions 1 through 19 migrate to v20. Missing old role codes are inferred as compatibility defaults; duplicate assistant-family codes are moved to unused codes when available; existing v11 manager IDs become the corresponding native head code; v17 adds peak-master role support in v18; v18 adds work counts in v19; v19-to-v20 adds per-target member lv bounds through the highest assigned p slot. Trailing empty slots from older saves cannot be recovered.",
+    "tests": "npm test verifies role-family boundary decoding and localization composition, append-at-lv worker slots, hole preservation, manager demotion, ten-slot capacity, one active holder per peak, v11/v16/v17/v19 migrations, and rendered native titles."
+  },
+  "unresolved": [
+    "The arithmetic nesting of role-code indices is proven, and covered add callbacks support ten member slots per target; the user-facing meaning of each target index, UI selection order, and indirect roster transitions remain unverified.",
+    "The role decoder does not establish productive-worker counting, efficiency aggregation, or production rate.",
+    "Peak-master title assignment is implemented for codes 2-6, but its effect on peak/facility work aggregation, tick output, and final yield remains unresolved.",
+    "No controlled original-app assignment/replay comparison was possible in this pass; native runtime output remains unverified."
+  ],
+  "confidence": "Title families and role-field transition are grounded in target-hash-pinned ARM64 and the shipped Traditional Chinese resource table. Work member paths follow root.setjob; covered showworktar callbacks establish append-at-lv and the ten-slot limit, while covered dischoosejob evidence establishes old-key clearing without direct lv decrement/reindex. UI labels, indirect helpers, and runtime parity remain unverified."
+}

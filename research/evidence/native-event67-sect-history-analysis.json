@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-06T00:06:21+08:00",
+  "status": "PASS_HASH_PINNED_EVENT67_SECT_HISTORY_FORMATTER_AND_PROTOTYPE_MAPPING",
+  "target": {
+    "application": "/Applications/建立門派.app",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "global_metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs": "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
+    "src/game.mjs": "00c362eb353e6b52edf405fa58d8c5c81525744754a31106479ac5a99b1d88d4",
+    "src/main.mjs": "157322c5a95e4d6c43fc9900b4efb1a3dc361b6759c175bc9f3fd05054bee7e2",
+    "src/native-history-display.mjs": "08208c05cd21a2e5643c4648b8cbf99797363f342c8bfc1d21d6e668fca4540d",
+    "src/native-history-resource-candidates.mjs": "44ba29de2459609464f007281eaae12761c1affcc36e4ef7d0f79289b41b23d1",
+    "test/native-event67-expiry.test.mjs": "623acac8affa16dbf36140aaca6cd6e3e78605694fc1068af15e94859193afc5",
+    "test/native-history-display.test.mjs": "03a3f3380c05395aaee53d974e8078a4b6f0d2e461e0b90fe12873e935583c30"
+  },
+  "dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "event_id": 67,
+    "event_index_expression": "list[0] - 67",
+    "table_base_va": "0x1a99fc6",
+    "table_entry_va": "0x1a99fc6",
+    "table_index": 0,
+    "table_halfword": "0x0",
+    "branch_base_va": "0xad9404",
+    "branch_target_va": "0xad9404"
+  },
+  "formatter": {
+    "branch_va": "0xad9404",
+    "output_array_length": 3,
+    "input_payload": [
+      67,
+      "missingPersonId"
+    ],
+    "ordered_output_segments": [
+      [
+        "event0",
+        "root.ints['year'].ToString()",
+        "event1"
+      ],
+      [
+        "name",
+        "list[1]"
+      ],
+      [
+        "eventt670"
+      ]
+    ],
+    "output_stores": [
+      {
+        "index": 0,
+        "index_instruction_va": "0xad94b8",
+        "store_call_va": "0xad94bc"
+      },
+      {
+        "index": 1,
+        "index_instruction_va": "0xad94fc",
+        "store_call_va": "0xad9500"
+      },
+      {
+        "index": 2,
+        "index_instruction_va": "0xad9534",
+        "store_call_va": "0xad9538"
+      }
+    ],
+    "native_name_index": 1,
+    "localized_text": "在外遊歷時不知所蹤，宗門內魂燈未滅，想來至少尚在人間",
+    "resource_bindings": {
+      "event0": {
+        "role": "shared-calendar-year-prefix",
+        "localized_text": "第",
+        "string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_literal_index": 9620,
+        "lookup_instruction_vas": [
+          "0xad943c",
+          "0xad9440",
+          "0xad9444"
+        ],
+        "lookup_instruction_words": [
+          "0xb0009c88",
+          "0x913cc108",
+          "0xf9400101"
+        ]
+      },
+      "event1": {
+        "role": "shared-calendar-year-unit",
+        "localized_text": "年 ",
+        "string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_literal_index": 9622,
+        "lookup_instruction_vas": [
+          "0xad9480",
+          "0xad9484",
+          "0xad9488"
+        ],
+        "lookup_instruction_words": [
+          "0xb0009c88",
+          "0x913d0108",
+          "0xf9400101"
+        ]
+      },
+      "name": {
+        "role": "native-name-token-prefix",
+        "localized_text": "姓名 ",
+        "string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_literal_index": 11325,
+        "lookup_instruction_vas": [
+          "0xad94e0",
+          "0xad94e4",
+          "0xad94e8"
+        ],
+        "lookup_instruction_words": [
+          "0xb0009ca8",
+          "0x9111e108",
+          "0xf9400100"
+        ]
+      },
+      "eventt670": {
+        "role": "event-67-history-text",
+        "localized_text": "在外遊歷時不知所蹤，宗門內魂燈未滅，想來至少尚在人間",
+        "string_literal_slot_va": "0x1e6b7e0",
+        "string_literal_handle": "0xa0004d55",
+        "metadata_literal_index": 9898,
+        "lookup_instruction_vas": [
+          "0xad9514",
+          "0xad9518",
+          "0xad951c"
+        ],
+        "lookup_instruction_words": [
+          "0xd0009c88",
+          "0x911f8108",
+          "0xf9400101"
+        ]
+      }
+    }
+  },
+  "prototype": {
+    "sect_payload": [
+      67,
+      "candidateId"
+    ],
+    "display_function": "nativeSectEvent67MissingPersonDisplay",
+    "chronicle_case": 67,
+    "rendered_segments": [
+      "event0 + captured year + event1",
+      "name{candidateId}",
+      "eventt670"
+    ],
+    "current_test_files": [
+      "test/native-event67-expiry.test.mjs",
+      "test/native-history-display.test.mjs"
+    ]
+  },
+  "raw_arm64_instruction_words": {
+    "0xad93e0": "0x51010d09",
+    "0xad93e4": "0x7101113f",
+    "0xad93f0": "0x913f194a",
+    "0xad93f4": "0x1000008b",
+    "0xad93f8": "0x7869794c",
+    "0xad93fc": "0x8b0c096b",
+    "0xad9400": "0xd61f0160",
+    "0xad9410": "0x52800061",
+    "0xad9414": "0x97fded6c",
+    "0xad94a4": "0xd2800003",
+    "0xad94a8": "0x940c9da6",
+    "0xad94b8": "0xd2800001",
+    "0xad94bc": "0x97f9b440",
+    "0xad94fc": "0x52800021",
+    "0xad9500": "0x97f9b42f",
+    "0xad9534": "0x52800041",
+    "0xad9538": "0x97f9b421"
+  },
+  "basis": "The secondary history.re dispatch halfword, ARM64 array allocation and indexed stores, resource lookup slots, IL2CPP StringLiteral handles, localized resource text, and the prototype payload/display route are checked independently.",
+  "limitations": [
+    "This pins the formatter and prototype wiring, not event-67 expiry eligibility, leavec0 relationship effects, or Unity RNG parity.",
+    "Controlled original-app event-67 callback, chronicle layout, and line wrapping remain unobserved.",
+    "Native history persistence and current-year refresh timing outside the formatter are not established here."
+  ]
+}

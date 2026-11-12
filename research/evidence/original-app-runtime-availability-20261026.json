@@ -1,0 +1,27 @@
+{
+  "status": "CURRENT_APP_WINDOW_OBSERVED; CONTROLLED_REPLAY_NOT_RUN",
+  "checked_at": "2026-10-26T12:40:43+08:00",
+  "target": {
+    "outer_bundle": "/Applications/建立门派.app",
+    "inner_bundle": "/Applications/建立门派.app/Wrapper/ProductName.app",
+    "bundle_identifier": "com.hydrozoa.bac",
+    "inner_executable": "ProductName",
+    "inner_executable_architecture": "arm64",
+    "code_signing_authority": "Apple iPhone OS Application Signing"
+  },
+  "observations": [
+    "The outer bundle has no Contents/MacOS executable; its signed iOS application is nested at Wrapper/ProductName.app.",
+    "open -a /Applications/建立门派.app returned success, but a subsequent process inventory found no matching app process.",
+    "cua.getApp(\"建立门派\") returned \"Running application not found: com.hydrozoa.bac\"; no PID/window was available to pass to REA observe_native_ui.",
+    "xcrun simctl list devices available failed: unable to find utility 'simctl', not a developer tool or in PATH.",
+    "REA process discovery found the running executable in a temporary copy of the same app bundle. Its ProductName executable SHA-256 matches the installed /Applications/建立门派.app inner executable, and its UnityFramework SHA-256 also matches the installed target.",
+    "REA observe_native_ui captured the already-running app window (PID 95961, window ID 6445, title 建立门派) without sending input. The screenshot is 1060×773 with SHA-256 742d005a883dd36a13403c8adf273a57493af0b806abbd7a788f4537ab4aaca0; Evidence ID ev_04ce70192761330c69d7b9e85797c8bcc12c5ab89cfcc4622d13b0666bc246e7.",
+    "The captured screen contains a populated late-game view and an active timed yes/no relationship prompt. No prompt choice or game control was activated."
+  ],
+  "controlled_replay": "NOT_RUN; this observation captured the existing late-game state and sent no game input.",
+  "limitations": [
+    "A current same-build app window is now observable, but the screenshot is passive and does not establish controlled gameplay input/output, rendered text behavior, or save parity.",
+    "The open window contains the user’s late-game state and a timed prompt; it was left untouched. A fresh-start replay remains unverified.",
+    "Previously captured screenshots remain historical passive observations and do not substitute for a controlled replay."
+  ]
+}

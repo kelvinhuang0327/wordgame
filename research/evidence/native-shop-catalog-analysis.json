@@ -1,0 +1,191 @@
+{
+  "status": "PASS_HASH_PINNED_SHOP_CATEGORY_BOUNDS_AND_TITLE_RESOURCES",
+  "date": "2026-10-26",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "architecture": "ARM64"
+  },
+  "source_sha256": {
+    "unityframework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "field_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
+    "localized_resources": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "field": {
+    "name": "dns.shop",
+    "type": "Int32[]",
+    "native_field_offset": "0x2E0",
+    "values": [
+      3,
+      3,
+      10,
+      10,
+      10
+    ]
+  },
+  "categories": [
+    {
+      "category_index": 0,
+      "exclusive_selection_upper_bound": 3,
+      "nonnegative_selection_preview": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "category_index": 1,
+      "exclusive_selection_upper_bound": 3,
+      "nonnegative_selection_preview": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "category_index": 2,
+      "exclusive_selection_upper_bound": 10,
+      "nonnegative_selection_preview": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "category_index": 3,
+      "exclusive_selection_upper_bound": 10,
+      "nonnegative_selection_preview": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "category_index": 4,
+      "exclusive_selection_upper_bound": 10,
+      "nonnegative_selection_preview": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "localized_title_resources": [
+    {
+      "key": "buy0",
+      "label": "靈草全種類包",
+      "root_showshop0_reference_instructions": [
+        "0xb62e20",
+        "0xb62e24"
+      ],
+      "il2cpp_literal_storage_address": "0x1e695f0",
+      "il2cpp_literal_index": 8812,
+      "localization_lookup_call": "0xb62e3c",
+      "ui_dynamic_call_site": "0xb62e58"
+    },
+    {
+      "key": "buy1",
+      "label": "靈材全種類包",
+      "root_showshop0_reference_instructions": [
+        "0xb62eb8",
+        "0xb62ebc"
+      ],
+      "il2cpp_literal_storage_address": "0x1e695f8",
+      "il2cpp_literal_index": 8813,
+      "localization_lookup_call": "0xb62ed4",
+      "ui_dynamic_call_site": "0xb62ef0"
+    },
+    {
+      "key": "buy2",
+      "label": "10億靈石",
+      "root_showshop0_reference_instructions": [
+        "0xb62f50",
+        "0xb62f54"
+      ],
+      "il2cpp_literal_storage_address": "0x1e69600",
+      "il2cpp_literal_index": 8814,
+      "localization_lookup_call": "0xb62f6c",
+      "ui_dynamic_call_site": "0xb62f88"
+    }
+  ],
+  "title_evidence": {
+    "localized_resource_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    "raw_arm64_instruction_words": {
+      "0x00b62e20": "0xf0009828",
+      "0x00b62e24": "0x9117c108",
+      "0x00b62e28": "0xf9400101",
+      "0x00b62e3c": "0x94057510",
+      "0x00b62e48": "0xf94002c8",
+      "0x00b62e4c": "0xf9428d09",
+      "0x00b62e50": "0xf9429102",
+      "0x00b62e54": "0xaa1603e0",
+      "0x00b62e58": "0xd63f0120",
+      "0x00b62eb8": "0xf0009828",
+      "0x00b62ebc": "0x9117e108",
+      "0x00b62ec0": "0xf9400101",
+      "0x00b62ed4": "0x940574ea",
+      "0x00b62ee0": "0xf94002c8",
+      "0x00b62ee4": "0xf9428d09",
+      "0x00b62ee8": "0xf9429102",
+      "0x00b62eec": "0xaa1603e0",
+      "0x00b62ef0": "0xd63f0120",
+      "0x00b62f50": "0xf0009828",
+      "0x00b62f54": "0x91180108",
+      "0x00b62f58": "0xf9400101",
+      "0x00b62f6c": "0x940574c4",
+      "0x00b62f78": "0xf94002c8",
+      "0x00b62f7c": "0xf9428d09",
+      "0x00b62f80": "0xf9429102",
+      "0x00b62f84": "0xaa1603e0",
+      "0x00b62f88": "0xd63f0120"
+    },
+    "ui_target_contract": "Each localized key is resolved by root.showshop0 then passed through a corresponding indirect call using vtable slots +0x518/+0x520; the exact Unity component type is not established here."
+  },
+  "consumer_contract": {
+    "display_method": "root.showshop0(System.Int32 type)",
+    "purchase_guard_method": "root.buydrug()",
+    "purchase_guard": "The parsed category value selects dns.shop[category]; root.buydrug branches away when the root.fishes integer selection is greater than or equal to that entry.",
+    "lower_bound": "This comparison does not establish rejection of negative values; the complete input-validation path is not mapped.",
+    "category_names_and_product_prices": "unresolved; the three localized title labels are not proven to map to any of the five dns.shop indices, and do not establish product prices or payment semantics",
+    "raw_arm64_instruction_words": {
+      "0x00b62c58": "0xf9417108",
+      "0x00b62c64": "0xb940190a",
+      "0x00b62c74": "0x8b090908",
+      "0x00b62c78": "0x91008100",
+      "0x00bdef5c": "0xf9417138",
+      "0x00bdef84": "0xb9401b08",
+      "0x00bdef88": "0x6b08001f",
+      "0x00bdef90": "0x8b20cb08",
+      "0x00bdef94": "0xb9402108",
+      "0x00bdef98": "0x6b0802df",
+      "0x00bdef9c": "0x5400030a"
+    }
+  },
+  "limitations": [
+    "The table and branch establish exclusive upper bounds for root.fishes under each parsed category; the nonnegative value lists are previews, not proof of a lower-bound guard. Three store title labels are recovered, but category-to-title mapping, item descriptions, payment prices, receipts and server behavior remain unresolved.",
+    "No payment request or transaction was performed."
+  ]
+}

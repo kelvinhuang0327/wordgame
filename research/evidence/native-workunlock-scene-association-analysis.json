@@ -1,0 +1,92 @@
+{
+  "status": "PASS_HASH_PINNED_WORKUNLOCK_ROW_SCENE_ASSOCIATIONS",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "level0_sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+  },
+  "inputs": [
+    {
+      "path": "research/evidence/native-workunlock-consumer-analysis.json",
+      "sha256": "6a002e7c123c0486f76c5b07b9b0d1b70b9560abc930385195a0aebe52e91688"
+    },
+    {
+      "path": "research/evidence/native-workunlock-scene-panel-analysis.json",
+      "sha256": "6a67cee2d7f8796a60fbcb53468e1eb060465c883a41c6b5a323b22dcbbb6c12"
+    }
+  ],
+  "join": {
+    "native_ui_binding": "row-indexed rect/content/block{row}/bt; the exact bt child receives the matching row callback",
+    "native_scene_parent": [
+      "Canvas",
+      "root",
+      "crect1",
+      "rect",
+      "content"
+    ],
+    "row_to_block_rule": "showcrect1 binds row N to blockN/bt; serialized scene blockN content is projected for N=0,1,7.",
+    "writer_selector_callback": {
+      "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass197_0.txt",
+      "sha256": "0445b69ebefbf57fd5abfe0452f931310e6dbe1f697989063f0a840ea3679876",
+      "method": "System.Void <showcrect1>b__10()",
+      "callee": "root.showchoosewriter",
+      "authority": "hash-pinned generated closure body; callback is in the showcrect1 closure",
+      "game_object_binding": "unresolved; this does not prove attachment to block0/c0/bt1"
+    },
+    "rows": [
+      {
+        "workunlock_row": 0,
+        "scene_block": "block0",
+        "scene_game_object_path_id": 1180,
+        "serialized_labels": [
+          "采药人",
+          "掘矿人",
+          "屋舍",
+          "护山大阵",
+          "藏书阁阁主"
+        ],
+        "authority": "serialized TextMeshPro scene labels joined through exact same-index row-to-block callback path",
+        "facility_name_or_unlock_effect": "not established"
+      },
+      {
+        "workunlock_row": 1,
+        "scene_block": "block1",
+        "scene_game_object_path_id": 1458,
+        "serialized_labels": [
+          "买入",
+          "卖出"
+        ],
+        "authority": "serialized TextMeshPro scene labels joined through exact same-index row-to-block callback path",
+        "facility_name_or_unlock_effect": "not established"
+      },
+      {
+        "workunlock_row": 7,
+        "scene_block": "block7",
+        "scene_game_object_path_id": 1620,
+        "serialized_labels": [
+          "灵泉",
+          "神兽苑",
+          "冥思阁",
+          "洗孽池",
+          "鉴宝堂",
+          "地图室",
+          "花肥坑",
+          "聚宝盆",
+          "异火窟",
+          "万神鼎"
+        ],
+        "authority": "serialized TextMeshPro scene labels joined through exact same-index row-to-block callback path",
+        "facility_name_or_unlock_effect": "not established"
+      }
+    ]
+  },
+  "limitations": [
+    "Serialized values include test/sample state; only static labels were projected.",
+    "Rows 0, 1, and 7 are associated with scene content, not assigned a single facility name.",
+    "A showcrect1 closure callback opens the writer chooser, but its exact serialized child binding is unresolved.",
+    "The join does not establish each row's post-unlock production effect or controlled runtime transition.",
+    "This is static evidence, not a live screenshot or original-app interaction capture."
+  ]
+}

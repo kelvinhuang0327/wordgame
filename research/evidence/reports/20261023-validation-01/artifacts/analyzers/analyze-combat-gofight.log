@@ -1,0 +1,5 @@
+
+> sect-recreation-research@0.1.0 analyze:combat-gofight
+> python3 scripts/decode_native_combat_gofight.py
+
+{"output": "research/evidence/native-combat-gofight-analysis.json", "verified_string_literals": 8, "verified_instruction_words": 5, "verified_direct_calls": 4, "verified_tail_branches": 1, "gofight_entry": "0x00B79FE8"}

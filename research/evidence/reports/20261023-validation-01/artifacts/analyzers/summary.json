@@ -1,0 +1,403 @@
+{
+  "executed": 40,
+  "passed": 40,
+  "failed": 0,
+  "skipped": [
+    {
+      "command": "npm run analyze:native-save-directory with the real personal Documents directory",
+      "reason": "The analyzer was tested against a synthetic native-save directory; actual private save contents were intentionally outside this validation input."
+    }
+  ],
+  "results": [
+    {
+      "command": "npm run analyze:exile-outcome",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-exile-outcome.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:exile-outcome\n> python3 scripts/decode_native_exile_outcome.py\n\n{\"output\": \"research/evidence/native-exile-outcome-analysis.json\", \"threshold\": 0.5, \"event_ids\": [105, 106], \"checked_instruction_words\": 23, \"checked_call_targets\": 7, \"event_106_enemy_key\": \"job1\", \"event_106_enemy_role\": \"掌門\"}\n"
+    },
+    {
+      "command": "npm run analyze:checkprot",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-checkprot.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:checkprot\n> python3 scripts/decode_native_checkprot.py\n\n{\"output\": \"research/evidence/native-checkprot-analysis.json\", \"def_key\": \"def\", \"shared_literal_consumers\": 5, \"breach_defense_reset\": \"verified\", \"type1_formula\": \"verified; recipient roster and job gates resolved; injury applies when nativeFloats is known\", \"type1_collection\": \"dns.persons: Dictionary<int, person>\", \"type0_formula\": \"grass0-7/rock0-7; positive-only; three sampled attempts; amount=max(1,trunc(value*fraction))\", \"callers\": \"root.addday passes type=0; person.addday passes type=1\", \"checked_instruction_words\": 135, \"checked_call_targets\": 34}\n"
+    },
+    {
+      "command": "npm run analyze:person-death",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-death.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:person-death\n> python3 scripts/analyze_native_person_death.py\n\n{\"output\": \"research/evidence/native-person-death-analysis.json\", \"evidence_records\": 3, \"status\": \"PASS\"}\n"
+    },
+    {
+      "command": "npm run analyze:person-book-effects",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-book-effects.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:person-book-effects\n> python3 scripts/analyze_native_person_book_effects.py\n\n{\"output\": \"research/evidence/native-person-book-effects-analysis.json\", \"status\": \"PASS\"}\n"
+    },
+    {
+      "command": "npm run analyze:book-writing",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-book-writing.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:book-writing\n> python3 scripts/analyze_native_book_writing.py\n\nVerified native writing progress/key, completion event-12 payloads, per-level limits and auto-stop; wrote research/evidence/native-book-writing-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:book-generation",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-book-generation.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:book-generation\n> python3 scripts/analyze_native_book_generation.py\n\nVerified native book shape, conditions, effect table, literal-backed titles and volume rules; wrote research/evidence/native-book-generation-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:guest-departure",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-guest-departure.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:guest-departure\n> python3 scripts/decode_native_guest_departure.py\n\n{\"output\": \"research/evidence/native-guest-departure-analysis.json\", \"disassembly\": \"research/evidence/native-guest-departure-disassembly.txt\", \"event_history_paths\": 2, \"leavec_relation_helpers\": 7, \"checked_instruction_words\": 42, \"checked_call_targets\": 11, \"checked_branch_targets\": 1}\n"
+    },
+    {
+      "command": "npm run analyze:work-role-paths",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-role-paths.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-role-paths\n> python3 scripts/decode_native_work_role_paths.py\n\nwrote research/evidence/native-work-role-paths.json\nVerified hash-pinned root.setjob role codes, the root.retarspeed lv-bounded loop, and covered append/hole lifecycle paths.\n"
+    },
+    {
+      "command": "npm run analyze:work-count-controls",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-count-controls.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-count-controls\n> python3 scripts/decode_native_work_count_controls.py\n\nverified w2 work-count UI handlers -> research/evidence/native-work-count-controls-code-evidence.json\n"
+    },
+    {
+      "command": "npm run analyze:work-resource-keys",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-resource-keys.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-resource-keys\n> python3 scripts/decode_native_work_resource_keys.py\n\ndecoded 26 native work strings and cwtime progress -> research/evidence/native-work-resource-keys.json\n"
+    },
+    {
+      "command": "npm run analyze:combat-gofight",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-combat-gofight.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:combat-gofight\n> python3 scripts/decode_native_combat_gofight.py\n\n{\"output\": \"research/evidence/native-combat-gofight-analysis.json\", \"verified_string_literals\": 8, \"verified_instruction_words\": 5, \"verified_direct_calls\": 4, \"verified_tail_branches\": 1, \"gofight_entry\": \"0x00B79FE8\"}\n"
+    },
+    {
+      "command": "npm run analyze:combat-team-panel",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-combat-team-panel.log",
+      "tail": "  \"root_path_id\": 1614,\n  \"nodes\": 12,\n  \"labels\": {\n    \"Canvas1/allc/fightteam/healbt/Text\": \"治疗全部\",\n    \"Canvas1/allc/fightteam/enterbt/Text\": \"确定\"\n  },\n  \"source_hashes\": {\n    \"globalgamemanagers.assets\": \"9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269\",\n    \"level0\": \"8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed\"\n  }\n}\n"
+    },
+    {
+      "command": "npm run analyze:combat-team-selection",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-combat-team-selection.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:combat-team-selection\n> python3 scripts/analyze_native_combat_team_selection.py\n\nVerified native combat team selection evidence: research/evidence/native-combat-team-selection-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:combat-preview",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-combat-preview.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:combat-preview\n> python3 scripts/decode_native_combat_preview.py\n\n{\"method\": {\"name\": \"root.showfightatk\", \"address\": \"0xb71f10\"}, \"verified_arm64_words\": 36, \"verified_set_active_calls\": 6, \"verified_set_active_values\": 8, \"string_literals\": 5, \"branch_targets\": {\"0xb72564\": \"0xb725cc\", \"0xb72608\": \"0xb7268c\"}, \"labels\": {\"dangerous\": \"非常危險\", \"ordinary\": \"普普通通\", \"easy\": \"輕鬆獲勝\"}, \"target_scale_example_attack_100\": 30.000001907348633, \"output\": \"research/evidence/native-combat-preview-analysis.json\"}\n"
+    },
+    {
+      "command": "npm run analyze:secret-realm-team",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-secret-realm-team.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:secret-realm-team\n> python3 scripts/analyze_native_secret_realm_team_aggregate.py\n\nwrote research/evidence/native-secret-realm-team-aggregate-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:work-target-handler",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-target-handler.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-target-handler\n> python3 scripts/analyze_native_work_target_handler.py\n\nverified work2 localized option values 0-8 and conditional roster-slot route: showworktar(2, 8) -> changeworktar(2, 8); per-slot option-value semantics verified, category 2 uses worklock; option 8 reaches its bounds/error path because worklock[2] covers 0-7; runtime effect and Lock Tower mechanics remain unresolved\n"
+    },
+    {
+      "command": "npm run analyze:workunlock-consumer",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-workunlock-consumer.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:workunlock-consumer\n> python3 scripts/analyze_native_workunlock_consumer.py\n\n{\"output\": \"research/evidence/native-workunlock-consumer-analysis.json\", \"consumer\": {\"method\": \"root.showcrect1()\", \"entry\": \"0x00BA3944\", \"dns_singleton_field_offset\": \"0xB8\", \"workunlock_field_offset\": \"0x378\", \"field_resolution\": \"Cpp2IL dns declaration names Int32[][] workunlock at offset 0x378; ARM64 method instructions load the same offset through the root dns reference.\"}, \"rows\": 8, \"pairs\": [[8, 100], [8, 1000], [8, 1000], [8, 1000], [8, 1000], [8, 1000], [8, 1000], [8, 100]], \"ui_setup_evidence\": {\"method\": \"root.showcrect1()\", \"entry\": \"0x00BA3944\", \"provider\": \"Ghidra\", \"ghidra_evidence_id\": \"ev_2325fa99ff64e17889db49f8cf65510ee8e0eed1203289ce5c7c30493e0c055f\", \"ghidra_evidence_sha256\": \"437087841f77ef0c7c1fb68f3c6458ebef75ed435d8ca7b37177a09c2de1525d\", \"function_slice_sha256\": \"3812451113c67e042045906ee940607808328f9346d34298ae25ad8e92716af3\", \"function_body_bytes\": 10912, \"resolved_float_getter_count\": 1, \"resolved_float_getter_global\": \"0x1e6ef08\", \"resolved_float_getter_key\": \"people\", \"display_conversion\": \"people / 5000, then integer formatting\", \"purchase_button_mapping\": \"unresolved\", \"interpretation\": \"No rock0 balance lookup is present in the recovered setup pseudocode, but the relationship between repeated interactable setters and individual purchase buttons is not established.\"}, \"confidence\": \"hash-pinned shipped ARM64, metadata, localization, exact Ghidra function slice and recovered table data\"}\n"
+    },
+    {
+      "command": "npm run analyze:work-material-unlock",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-material-unlock.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-material-unlock\n> python3 scripts/analyze_native_work_material_unlock.py\n\nverified native W3/W4 material unlock route; wrote research/evidence/native-work-material-unlock-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:work-target-catalogs",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-target-catalogs.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-target-catalogs\n> python3 scripts/analyze_native_work_target_catalogs.py\n\n{\"status\": \"PASS\", \"analyzer\": \"npm run analyze:work-target-catalogs\", \"hash_pins_verified\": {\"unity_framework\": \"4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a\", \"metadata\": \"378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e\", \"root_isil\": \"04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4\", \"localization\": \"a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad\", \"static_data\": \"e43ee214737cbae40f7df08afbac1a08d47baf2c0910b9c9bb22a7895eed6246\", \"target_unlock\": \"0dce5d380457a7989b92d13d96a02e7459c50a2379b2448f2b424e1e2c90b0bc\"}, \"target_handler_report_sha256\": \"78e86e7da7f1aae3524574581b9be93d7df567dd15c852e47c1bddc23c14bfdb\", \"changeworktar_instruction_count\": 2883, \"localized_option_counts\": {\"3\": 8, \"4\": 8, \"5\": 11, \"6\": 8}, \"checked_at\": \"2026-10-23T02:18:30+00:00\"}\n"
+    },
+    {
+      "command": "npm run analyze:work-speed-generation",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-work-speed-generation.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:work-speed-generation\n> python3 scripts/analyze_native_work_speed_generation.py\n\nwrote /Users/kelvin/VibeCoding-WorkSpace/wordgame/research/evidence/native-work-speed-generation.json\nflashworknum rate key: work{num}tar{slot}speed\ncwtime input key: work{type}tar{slot}speed\nconfidence: derived-static\n"
+    },
+    {
+      "command": "npm run analyze:linggen-percent",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-linggen-percent.log",
+      "tail": "    7,\n    7,\n    3,\n    3,\n    1\n  ],\n  \"candidate_sha256\": \"a2d33d013c908ccbde591782e65a50d8e72d26181a84683d86ff7576fbf9d50c\",\n  \"candidate_association\": \"CONFIRMED_BY_FIELDREF_FIELDDEF_AND_FIELDRVA\",\n  \"field_handle_resolution\": \"resolved\",\n  \"evidence\": \"research/evidence/native-linggen-percent-initializer-analysis.json\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-names",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-names.log",
+      "tail": "{\n  \"status\": \"PASS_STATIC_NAME_TABLE_AND_SELECTOR_MAPPING\",\n  \"name_pool_entries\": {\n    \"allnamel\": 503,\n    \"allnamef\": 569,\n    \"allnamef1\": 419\n  },\n  \"root_creatname_random_range_calls\": 2,\n  \"preceding_dns_randomface_call_sites\": 18,\n  \"evidence\": \"research/evidence/native-person-name-generation-analysis.json\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-appearance",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-appearance.log",
+      "tail": "      12\n    ],\n    \"c_moun\": [\n      20,\n      14\n    ]\n  },\n  \"successful_path_random_range_calls\": 18,\n  \"output_vector_length\": 22,\n  \"evidence\": \"research/evidence/native-person-face-generation-analysis.json\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-palette",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-palette.log",
+      "tail": "> sect-recreation-research@0.1.0 analyze:person-palette\n> python3 scripts/analyze_native_person_palette.py\n\n{\n  \"status\": \"PASS_STATIC_PERSON_COLOR_TABLES_AND_PALETTES\",\n  \"bodycolor_rows\": 8,\n  \"eyecolor_rows\": 9,\n  \"body_palette_rows\": 8,\n  \"eye_palette_rows\": 9,\n  \"evidence\": \"research/evidence/native-person-palette-analysis.json\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-face-rendering",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-face-rendering.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:person-face-rendering\n> .venv/bin/python scripts/analyze_native_person_face_rendering.py\n\n{\"face_sprites\": 257, \"prefab_layers\": 12, \"literal_strings\": 12, \"evidence\": \"research/evidence/native-person-face-rendering-analysis.json\"}\n"
+    },
+    {
+      "command": "npm run analyze:person-tags",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-tags.log",
+      "tail": "    7,\n    8,\n    9,\n    10,\n    11,\n    12,\n    13,\n    19\n  ],\n  \"evidence\": \"research/evidence/native-person-tag-generation-analysis.json\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-history-year",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-history-year.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:person-history-year\n> python3 scripts/decode_native_person_history_year.py\n\nPASS: person.addhistory constructs and serializes ID-prefixed history rows; persons_log table binding remains unresolved\nString literal index 13153, value 'year'; output: research/evidence/native-person-history-year-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:native-person-history-formatter",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-native-person-history-formatter.log",
+      "tail": "> python3 scripts/analyze_native_person_history_formatter.py\n\nPASS: showinfohis passes person.history entries to infohistory.re; list[1] dispatches events 2–142\nPASS: event 2 dispatch, one-element output and four-string death phrase assembly match ARM64 bytes and pinned Cpp2IL\nPASS: candidate branch targets and array-length arguments match ARM64 bytes for events 2, 7, 17, 18, 47, 48, 49, 68, 93, 97, 105, 106 and 125\nPASS: exact event text keys match metadata handles and the pinned TextAsset for events 2, 7, 17, 18, 47, 48, 49, 68, 93, 97, 105, 106 and 125\nPASS: relationship events 47/48/49/68 assemble native relation/name/tail segments with pinned array stores and length gates\nPASS: heir event 7 and deceased events 17/18 assemble native legacy-inheritance segments with verified name/legacy token resolvers\nPASS: event-125 relation/name tokens and three ordered output segments match hash-pinned ARM64 and resolver evidence\nPASS: event 12 native personal formatter resolves event0/event1/w1re and emits the optional book{ID} token\nPASS: showtextwithbt resolves name{ID}, book{ID}, and legacy{ID}; events 7, 17, 18 and 125 ordered segments are recovered; persons_log binding and other event assemblies remain unresolved\n"
+    },
+    {
+      "command": "npm run analyze:native-history-token-resolution",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-native-history-token-resolution.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:native-history-token-resolution\n> python3 scripts/analyze_native_history_token_resolution.py\n\nPASS: hash-pinned root.gethistoty1 forwards the original String[] to root.showtextwithbt without reordering\nPASS: hash-pinned root.showtextwithbt resolves info/name/book/legacy tokens and native missing-ID fallbacks\nPASS: REA Ghidra slice covers 7,216 bytes; report research/evidence/native-history-token-resolution-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:native-history-text",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-native-history-text.log",
+      "tail": "PASS: hash-pinned root.showtextwithbt resolves info/name/book/legacy tokens and native missing-ID fallbacks\nPASS: REA Ghidra slice covers 7,216 bytes; report research/evidence/native-history-token-resolution-analysis.json\nPASS: 35 event-text resource candidates across 18 known event IDs; history.re direct suffix selection remains unverified\nPASS: native event 12 sect formatter binds localized text and constructs name{ID}/book{ID} tokens; root.showtextwithbt display lookups are hash-pinned separately\nPASS: primary history.re events 47/48/49 map related-death payloads to five ordered sect-history segments, StringLiteral handles, and localized resources\nPASS: primary history.re events 63/64 map guest-departure payloads to five/seven ordered segments, info/name tokens, StringLiteral handles, and localized resources\nPASS: history.re events 19/20 bind eventt190/eventt200 and reconstruct person.deadfly heir/no-heir segment arrays\nPASS: secondary history.re table maps event 74 to root.rejob role title, colorred/eventt740/color, and the verified death-cleanup payload\nPASS: secondary history.re table maps event 93 to the lifespan-pill writer payload, name{ID}, and eventt930 in native output order\nPASS: secondary history.re table maps event 97 to the tag-12 survival payload, name{ID}, and eventt970 in native output order\nPASS: secondary history.re table maps events 105/106 to the exile writer payloads, name{ID}, and eventt1050/eventt1060 in native output order\n"
+    },
+    {
+      "command": "npm run analyze:native-censor",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-native-censor.log",
+      "tail": "{\n  \"status\": \"PARTIAL_WITH_LIMITATIONS\",\n  \"term_count\": 326,\n  \"unique_term_count\": 303,\n  \"replacement\": \"***\",\n  \"list_add\": \"System.Collections.Generic.List`1.Add\",\n  \"old_value_contents_verified\": false,\n  \"returns_original_input\": true,\n  \"evidence\": \"research/evidence/native-censor-analysis.json\",\n  \"runtime_source\": \"src/native-censor-terms.mjs\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:person-ccond",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-person-ccond.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:person-ccond\n> python3 scripts/analyze_native_person_ccond.py\n\nVerified ccond arrays {'c0': 2, 'c1': 8, 'c2': 8, 'c3': 9, 'c4': 6}, the addlegacyeff vector rule, two Ghidra method slices, and the deadfly inheritance cross-reference; wrote research/evidence/native-person-ccond-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:legacy-creation",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-legacy-creation.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:legacy-creation\n> python3 scripts/analyze_native_legacy_creation.py\n\nVerified root.creatlegacy, root.creatperson person-ID allocation and 12 direct callers, nine person.addday creator argument flows, eight partial ISIL/raw-ARM64 contexts, the partially mapped 0xB20144 guest route, legacy caller/conditions, cond.c0-c4 defaults, and dns.legacyeffectbase; wrote research/evidence/native-legacy-creation-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:legacy-name",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-legacy-name.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:legacy-name\n> .venv/bin/python scripts/analyze_native_legacy_name.py\n\nVerified lazy legacy name getter/generator, all 16 Traditional Chinese lookup keys, and installed source hashes; wrote research/evidence/native-legacy-name-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:reward-resource-ids",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-reward-resource-ids.log",
+      "tail": "    {\n      \"target_index\": 6,\n      \"amount\": 500\n    },\n    {\n      \"target_index\": 7,\n      \"amount\": 1000\n    }\n  ],\n  \"ledger_scope_boundary\": \"The 0-17 names are root.rereward display labels. The complete managed direct-call inventory places uses in history/equipment/cost/title/fight-preview formatting; it does not prove ledger writes. root.recosts forwards cost pair IDs through this display path, but W5 root.cwtime uses dan{resourceId} transaction input keys and dan{targetId} as output; display names do not establish the semantics of those keys.\"\n}\n"
+    },
+    {
+      "command": "npm run analyze:rare-awakening",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-rare-awakening.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:rare-awakening\n> python3 -B scripts/analyze_native_rare_awakening.py\n\n{\"status\": \"PASS\", \"output\": \"research/evidence/native-rare-awakening-analysis.json\", \"event_ids\": [98, 99, 100]}\n"
+    },
+    {
+      "command": "npm run analyze:lifespan-pill",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-lifespan-pill.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:lifespan-pill\n> python3 scripts/analyze_native_lifespan_pill.py\n\nWrote research/evidence/native-lifespan-pill-analysis.json\n"
+    },
+    {
+      "command": "npm run analyze:native-save-format",
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyzers/analyze-native-save-format.log",
+      "tail": "\n> sect-recreation-research@0.1.0 analyze:native-save-format\n> node scripts/analyze_native_save_format.mjs\n\n{\"status\":\"PASS_STATIC_SAVE_FORMAT\",\"sourcesChecked\":5,\"nativePayload\":\"UTF-8 JSON encrypted by DES and emitted as Base64\",\"uuidUse\":\"root._uuid at instance offset 0x88; dns EncryptDES/DecryptDES take the key as a method argument\",\"mapEnvelope\":\"{\\\"re\\\":[...]}\",\"loadPath\":\"root.loadgame calls dns.DecryptDES before restoring paired key/value maps\",\"inMemoryWriter\":\"encryptNativeSavePayload and encodeNativeSaveMapPair generate aligned DES-CBC/PKCS7 Base64 map payloads without writing files\",\"plaintextTableFormats\":[\"re-envelope\",\"JSON array\",\"bare JSON sequence with trailing comma\",\"JSON-string-wrapped records\"],\"scope\":\"format, in-memory payload encoding, and read-only directory parsing are implemented; a separate importer maps supported live records and all unique equipment IDs, while native directory write-back, original-app acceptance, cross-device UUID handling, dead-person/history semantics, and original-app parity remain unverified\"}\n"
+    },
+    {
+      "command": "npm run analyze:growth",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyze-growth.log",
+      "note": "Executed separately to refresh the pinned Cpp2IL cache and growth evidence."
+    },
+    {
+      "command": "node scripts/analyze_native_save_directory.mjs (synthetic directory via test_native_save_directory.mjs)",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/native-save-directory-synthetic.json",
+      "note": "Synthetic fixture only; personal native-save files were not read."
+    },
+    {
+      "command": "npm run analyze:growth",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyze-growth.log",
+      "note": "Executed separately to refresh the pinned Cpp2IL cache and growth evidence."
+    },
+    {
+      "command": "node scripts/analyze_native_save_directory.mjs (synthetic directory via test_native_save_directory.mjs)",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/native-save-directory-synthetic.json",
+      "note": "Synthetic fixture only; personal native-save files were not read."
+    },
+    {
+      "command": "npm run analyze:growth",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/analyze-growth.log",
+      "note": "Executed separately to refresh the pinned Cpp2IL cache and growth evidence."
+    },
+    {
+      "command": "node scripts/analyze_native_save_directory.mjs (synthetic directory via test_native_save_directory.mjs)",
+      "status": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_artifact": "artifacts/native-save-directory-synthetic.json",
+      "note": "Synthetic fixture only; personal native-save files were not read."
+    }
+  ]
+}

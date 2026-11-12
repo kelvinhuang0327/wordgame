@@ -1,0 +1,452 @@
+{
+  "status": "PASS_HASH_PINNED_CHAMPIONSHIP_CANDIDATE_DECISION_AND_MASTER_APPEND_STATIC_FLOW",
+  "target": {
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368",
+    "build": "4",
+    "architecture": "ARM64"
+  },
+  "sources": {
+    "unity_framework": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework",
+      "sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+    },
+    "level0_scene": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/level0",
+      "sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed"
+    },
+    "global_assets": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/globalgamemanagers.assets",
+      "sha256": "9cda83d4974627578305a388ac12d78d3b364c014dac8dca442be2b6dd924269"
+    },
+    "root_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+      "sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4"
+    },
+    "champion_closure_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass152_0.txt",
+      "sha256": "bc64358e1c992458497ea95a598876190b8e6e2621cdb323e7282a5ab1d3a719"
+    },
+    "master_choice_closure_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass229_0.txt",
+      "sha256": "c0670498de79721911393e6c04c43c1774fc56cbff162e3da282d3feeb15a378"
+    },
+    "showask_closure_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass389_0.txt",
+      "sha256": "97e80d58361473083655be1412b138bc52241e1f68c617e136853ff98b1fdf53"
+    },
+    "global_metadata": {
+      "path": "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat",
+      "sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+    },
+    "person_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+    },
+    "person_cs": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
+      "sha256": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
+    },
+    "equip_cs": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+      "sha256": "bd5a8ea9039f41cac74c2732e07f5df4ee3d5abdc1cb29a8fb635f6103149530"
+    },
+    "root_cs": {
+      "path": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs",
+      "sha256": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15"
+    },
+    "path_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/IO/Path.txt",
+      "sha256": "d1e7d89185e7ce2ca6cc059fc93ac80e163111620586e8a0b02305fd668d8082"
+    },
+    "datetime_format_info_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Globalization/DateTimeFormatInfo.txt",
+      "sha256": "e0bd618e9dd16b9f631d79b8074d2ec845cec198ed9d024ea17fad60096af684"
+    },
+    "random_isil": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt",
+      "sha256": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b"
+    },
+    "localized_resources": {
+      "path": "research/private/samples/resources.assets-40-af.json",
+      "sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+    },
+    "apprentice_limit_analysis": {
+      "path": "research/evidence/native-autorecruitment-analysis.json",
+      "sha256": "2060d02eb1f3a660cc522c62b95b99782010809aeb9c16a7c2147c8bda0e2d29"
+    },
+    "itemtohome_analysis": {
+      "path": "research/evidence/native-itemtohome-callers-analysis.json",
+      "sha256": "c0611d5ea52098468a5c15a669b4ddfe4b32576b264a5f8ad2cc05cef2741e0c"
+    },
+    "rea_dischampion_slice": {
+      "path": ".research-cache/rea-focus/root-dischampion.bin",
+      "sha256": "3c6afab2eaf148b3a9d5f905ee149b6ed0611c28276e52f9f5b5a597662cd1f5"
+    },
+    "rea_dischampion_snapshot": {
+      "path": ".research-cache/rea-focus/root-dischampion-rea-snapshot.json",
+      "sha256": "bea0605df8de2831e2827dde112299c6d48c97017b6960a97f4a16adcda9bfa5"
+    }
+  },
+  "evidence_dependencies": {
+    "prize_selector": {
+      "path": "research/evidence/native-championship-prize-selector-analysis.json",
+      "sha256": "7fd8cfb5287247f1e7f66753b0e9130424a4f9a9c0bc6eb3c320dae238660b63",
+      "status": "PASS_HASH_PINNED_NATIVE_CHAMPIONSHIP_PRIZE_PICKER_AND_ELIGIBILITY",
+      "native_rule": "Across the five dns.equips category dictionaries, prize entries require equip._owner == -1 and equip.mar == false."
+    },
+    "rea_dischampion_apprentice_append": {
+      "snapshot": ".research-cache/rea-focus/root-dischampion-rea-snapshot.json",
+      "snapshot_sha256": "bea0605df8de2831e2827dde112299c6d48c97017b6960a97f4a16adcda9bfa5",
+      "slice": ".research-cache/rea-focus/root-dischampion.bin",
+      "slice_sha256": "3c6afab2eaf148b3a9d5f905ee149b6ed0611c28276e52f9f5b5a597662cd1f5",
+      "evidence_id": "ev_0968cb29d666dab36e7dc9d8a39fc6a3f2451d56a2a344ed67b415882ecefa01",
+      "provider": "REA / Ghidra 12.1.4",
+      "field": "person.apprentices",
+      "field_offset": "+0xB0",
+      "field_type": "List<Int32>",
+      "append_call": "List<Int32>.Add (native target 0x00B29F14)",
+      "ordering": [
+        "resolve selected master list at +0xB0",
+        "pass candidate ID to List.Add at 0x00B83EC4",
+        "call person.itemtohome at 0x00B83ED4"
+      ],
+      "route_condition": "selected-master route with nonnull resolved master and nonnull apprentices list",
+      "no_master_route": "branches around this append",
+      "deduplication_guard_in_route": false,
+      "limitations": [
+        "The full 34 MB UnityFramework function analysis exceeded the REA client deadline; this dossier analyzes a byte-exact 3,256-byte ARM64 slice.",
+        "Ghidra's callee inventory reports 115 unresolved call targets in this recovered function; the dossier supports the local field and append sequence, not a complete call graph.",
+        "List<Int32> field type is cross-checked against hash-pinned Cpp2IL person.cs, and native target 0x00B29F14 is cross-checked against person.setmaster's Contains-then-Add sequence."
+      ]
+    }
+  },
+  "native_flow": {
+    "scene_bindings": {
+      "scene_file": "level0",
+      "scene_sha256": "8845efdf03d742432398e136eed049c420bfc1eafe6c24f6032506e79fbfa5ed",
+      "root_component_path_id": 7029,
+      "root_game_object_path_id": 996,
+      "root_game_object_name": "root",
+      "root_component_count": 1,
+      "serialized_fields": {
+        "space0": {
+          "serialized_offset": 32,
+          "file_id": 0,
+          "path_id": 1360,
+          "target_type": "GameObject",
+          "target_name": "space0",
+          "is_null": false
+        },
+        "this1": {
+          "serialized_offset": 44,
+          "file_id": 0,
+          "path_id": 520,
+          "target_type": "GameObject",
+          "target_name": "allc",
+          "is_null": false
+        },
+        "canvas4": {
+          "serialized_offset": 56,
+          "file_id": 0,
+          "path_id": 607,
+          "target_type": "GameObject",
+          "target_name": "Canvas4",
+          "is_null": false
+        },
+        "canvas3": {
+          "serialized_offset": 68,
+          "file_id": 0,
+          "path_id": 1134,
+          "target_type": "GameObject",
+          "target_name": "Canvas3",
+          "is_null": false
+        },
+        "canvas2": {
+          "serialized_offset": 80,
+          "file_id": 0,
+          "path_id": 749,
+          "target_type": "GameObject",
+          "target_name": "Canvas2",
+          "is_null": false
+        },
+        "facecamera0": {
+          "serialized_offset": 92,
+          "file_id": 0,
+          "path_id": 1734,
+          "target_type": "GameObject",
+          "target_name": "faceCamera1",
+          "is_null": false
+        }
+      },
+      "post_history_ui_cleanup": "root.this1 is the nonnull GameObject allc; native championship history writes occur before this UI cleanup branch",
+      "scope": "shipped level0 scene serialization; root.this1 binds the post-settlement UI cleanup route"
+    },
+    "candidate_generation": {
+      "method": "root.showchampion1",
+      "entry_address": "0x00B82100",
+      "per_invocation": "one root.creatperson call is present in the method body",
+      "person_lifecycle_baseline": {
+        "constructor": "creatperson calls person..ctor before root.showchampion1 applies candidate age, family, tags, equipment, and levels",
+        "live": {
+          "field": "person._live",
+          "offset": "+0x60",
+          "value": true,
+          "basis": "person..ctor writes 1 with MOVZ W26, 0x1 then STRB W26 at 0x00B4CBD4; creatperson, showchampion1, and dischampion contain no further direct store or person.set_live call"
+        },
+        "job": {
+          "field": "person._job",
+          "offset": "+0x90",
+          "constructor_default": 0,
+          "prototype_value": 0,
+          "direct_stores_in_constructor_creator_showchampion1_or_dischampion": {
+            "person..ctor": [],
+            "root.creatperson": [],
+            "root.showchampion1": [],
+            "root.dischampion": []
+          },
+          "basis": "fresh IL2CPP object zero-initialization; constructor, creator, showchampion1, and dischampion have no direct field store or person.set_job call"
+        },
+        "onevent": {
+          "field": "person.onevent",
+          "offset": "+0x13C",
+          "constructor_default": 0,
+          "prototype_value": 0,
+          "direct_stores_in_constructor_creator_showchampion1_or_dischampion": {
+            "person..ctor": [],
+            "root.creatperson": [],
+            "root.showchampion1": [],
+            "root.dischampion": []
+          },
+          "basis": "fresh IL2CPP object zero-initialization; constructor, creator, showchampion1, and dischampion have no direct field store"
+        },
+        "prototype_projection": {
+          "alive": true,
+          "nativeJob": 0,
+          "onevent": false
+        },
+        "scope": "mapped candidate lifecycle fields only; remaining generated person fields and native RNG parity stay partial",
+        "callback_closure": {
+          "dischampion_callsite": "0x00B84844 calls root.set_onloop(true) after the branch-specific settlement and shipped-scene UI cleanup",
+          "root_field": "root._onloop at +0x288 is written from the true argument by root.set_onloop",
+          "prototype_projection": "the completed callback is marked resolved-partial and no longer blocks season progression; unresolved settlement effects remain visible"
+        }
+      },
+      "type_argument": "Random.value < 0.5 selects 4; values >= 0.5 select 3, from FCMP/CSEL condition codes",
+      "second_creatperson_argument": "root.creatperson(type, level) receives level=7-selectedPrize.level; the selected record's +0x50 field is equip.level in the hash-pinned Cpp2IL type output",
+      "age": "Random.Range(int minInclusive=15, maxExclusive=40) is passed to person.set_age, so the generated integer age is 15 through 39",
+      "family_and_tag": "The raw LDR D9 operand at 0x00EBA9C8 decodes from the shipped read/execute __TEXT,__il2cpp bytes as -2.182141200360371e-106; Unity Random.value is within [0,1], so B.HI skips set_fami(3), the conditional second Random.value/addtag(5), and the first equipment path. The separate raw LDR D0 operand at 0x00ECCC20 decodes as 2.546847816024859e+89; B.LS always selects set_fami(2) for D8 in [0,1]. The exact operand bytes and double interpretations are hash-pinned, although both locations also map to instructions in the Cpp2IL managed-method dump",
+      "equipment": "root.createquip has signature (lv, maker, type0). With the resolved threshold branches, the first call at lv=min(selectedPrize.level+2,6), maker=-1, type0=-1 is skipped; the second call at lv=selectedPrize.level, maker=-1, type0=-1 is reached on the ordinary non-null path. Its returned item is assigned owner=-1 and attached with person.setequip(type,id). Null-return behavior, generated properties, and selected-prize transfer timing remain unresolved",
+      "levels": "person.set_level_l(0) is observed. Random.Range(float minInclusive=0.0, maxInclusive=7.99) feeds FCVTZS truncation before person.set_level_s, giving ordinary finite outputs 0 through 7",
+      "mapped_creatperson_random_order": "After dns.randomface and root.creatname, root.creatperson draws the weighted scalar linggen at 0x00B55F1C, then one conditional lgs-composition range (special scalar at 0x00B55FFC or ordinary scalar at 0x00B5608C), then begins the random-tag loop at 0x00B56114. The prototype now invokes its corresponding helpers in scalar-linggen, lgs-flags, tag order. Unity global RNG state and distribution parity remain unresolved.",
+      "storage": "the created person and generated UI records are written with mydicint.set_Item; exact dictionary key semantics remain partly unresolved"
+    },
+    "candidate_actions": {
+      "choose_callback": "root.<showchampion1>b__0 calls root.showchoosemaster with a captured person",
+      "decision_callback": "root.<showchampion1>b__1 checks a captured person field at +0x98; one branch calls root.dischampion, another calls root.showask",
+      "master_decision": {
+        "master_id_set": "root.<showchampion1>b__1 invokes root.dischampion directly when the candidate's +0x98 master ID is not -1",
+        "master_id_unset": "when the candidate's +0x98 master ID is -1, it opens root.showask with localized key asknomaster",
+        "prompt": "確定不選擇師尊，讓該名弟子回歸外門嗎？",
+        "affirmative_handler": "dischampion",
+        "negative_handler": "",
+        "negative_behavior": "root.showask's no callback compares nofunc with the empty string and sends no message when nofunc is empty",
+        "static_references": {
+          "no_master_prompt_key": {
+            "name": "asknomaster",
+            "global_va": "0x1e68da8",
+            "file_offset": "0x1e68da8",
+            "encoded_usage": "0xa00042c7",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 8547,
+            "metadata_data_index": 278099,
+            "byte_length": 11,
+            "literal": "asknomaster",
+            "reference_instruction_addresses": [
+              "0xbe9508",
+              "0xbe950c"
+            ]
+          },
+          "affirmative_handler": {
+            "name": "dischampion",
+            "global_va": "0x1e6a758",
+            "file_offset": "0x1e6a758",
+            "encoded_usage": "0xa0004933",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 9369,
+            "metadata_data_index": 288248,
+            "byte_length": 11,
+            "literal": "dischampion",
+            "reference_instruction_addresses": [
+              "0xbe9530",
+              "0xbe9534"
+            ]
+          },
+          "negative_handler": {
+            "name": "empty negative handler",
+            "global_va": "0x1e582b0",
+            "file_offset": "0x1e582b0",
+            "encoded_usage": "0xa0000001",
+            "usage_kind": 5,
+            "metadata_string_literal_index": 0,
+            "metadata_data_index": 0,
+            "byte_length": 0,
+            "literal": "",
+            "reference_instruction_addresses": [
+              "0xbe953c",
+              "0xbe9540"
+            ]
+          }
+        }
+      },
+      "showchoosemaster": "calls root.checklive, person.apprenticescount, and root.setjobbts while constructing the master-choice UI",
+      "master_choice_row": "root.show10job captures the listed person's ID at +0x40 into the row callback; <show10job>b__2 passes that captured ID to root.dischoosemaster",
+      "dischoosemaster": "resolves the pending event person from the root dictionary, writes the selected row ID into that person's +0x98 field, then starts a UI cleanup coroutine",
+      "master_field": "person.setmaster writes the same +0x98 offset; this maps the selection write to the person's master ID. The direct chooser write does not call person.setmaster, so setter side effects are not assumed",
+      "master_eligibility": "showchoosemaster checks each master candidate with root.checklive, counts live apprentices through person.apprenticescount, and includes the row only when that count is strictly below dns.apprentice[master._level_l]; the pending candidate age must be strictly greater than 14",
+      "master_apprentice_limits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        9
+      ],
+      "master_apprentice_append": {
+        "evidence_id": "ev_0968cb29d666dab36e7dc9d8a39fc6a3f2451d56a2a344ed67b415882ecefa01",
+        "provider": "REA / Ghidra 12.1.4",
+        "snapshot": ".research-cache/rea-focus/root-dischampion-rea-snapshot.json",
+        "snapshot_sha256": "bea0605df8de2831e2827dde112299c6d48c97017b6960a97f4a16adcda9bfa5",
+        "slice": ".research-cache/rea-focus/root-dischampion.bin",
+        "slice_sha256": "3c6afab2eaf148b3a9d5f905ee149b6ed0611c28276e52f9f5b5a597662cd1f5",
+        "source_artifact_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        "source_file_offset": "0xB83BD4",
+        "source_virtual_range": "0x00B83BD4..0x00B8488C",
+        "field": "person.apprentices",
+        "field_offset": "+0xB0",
+        "field_type": "List<Int32>",
+        "append_call": "List<Int32>.Add (native target 0x00B29F14)",
+        "candidate_id_expression": "iVar15 is copied to local_d0 and passed by reference as the List.Add value",
+        "ordering": [
+          "resolve selected master list at +0xB0",
+          "pass candidate ID to List.Add at 0x00B83EC4",
+          "call person.itemtohome at 0x00B83ED4"
+        ],
+        "route_condition": "selected-master route with nonnull resolved master and nonnull apprentices list",
+        "no_master_route": "branches around this append",
+        "deduplication_guard_in_route": false,
+        "limitations": [
+          "The full 34 MB UnityFramework function analysis exceeded the REA client deadline; this dossier analyzes a byte-exact 3,256-byte ARM64 slice.",
+          "Ghidra's callee inventory reports 115 unresolved call targets in this recovered function; the dossier supports the local field and append sequence, not a complete call graph.",
+          "List<Int32> field type is cross-checked against hash-pinned Cpp2IL person.cs, and native target 0x00B29F14 is cross-checked against person.setmaster's Contains-then-Add sequence."
+        ]
+      },
+      "dischampion": "The selected-master branch calls person.itemtohome, writes sect event 14 [14,candidateId,masterId], candidate event 14 [year,14,prizeType,prizeId,masterId,candidateAge], and master event 15 [year,15,candidateId], then person.setequip/equip.set_owner and sect event 16 [16,masterId,candidateId]; it calls person.cday before the root.this1 UI cleanup check. The no-master branch writes sect event 15 [15] before assigning the selected prize owner to -2, then checks root.this1 for the UI cleanup path. root.this1 does not gate either history write.",
+      "dischampion_routes": {
+        "master_selected": "When candidate +0x98 is not -1, the selected master is resolved and candidate ID is appended directly to master.apprentices (+0xB0, List<Int32>) by List.Add at 0x00B83EC4, before person.itemtohome at 0x00B83ED4. This path has no Contains/dedup guard. The pinned itemtohome method assigns each known equipped item's owner to the person ID and refreshes equipment, book, and legacy effects. The route appends sect event 14 [14,candidateId,masterId], candidate personal event 14 [year,14,prizeType,prizeId,masterId,candidateAge], and master personal event 15 [year,15,candidateId]. person.addhistory prepends root.ints['year'] at the writer boundary. It then calls person.setequip(type,id), equip.set_owner(candidateId), appends sect event 16 [16,masterId,candidateId] at 0x00B84688-0x00B846AC, and calls person.cday. The root.this1 check at 0x00B846F0 is after these writes and enters UI cleanup when nonnull.",
+        "no_master": "When candidate +0x98 is -1, control branches to 0x00B846FC before the selected-master list append and person.itemtohome, so this route skips both effects. It appends single-field sect event 15 [15] at 0x00B84768-0x00B84774, then reads the selected prize from temptype/tempnum and calls equip.set_owner(-2) at 0x00B847F4. The root.this1 check at 0x00B847F8 occurs after the history and owner writes and controls the UI cleanup path; it does not gate event 15. The shipped level0 scene binds root.this1 at +0x48 to nonnull GameObject allc, so cleanup runs and root.set_onloop(true) follows. Other roster membership/order, history effects and remaining person mutations remain unresolved."
+      }
+    },
+    "localized_records": {
+      "champion0": "花費",
+      "champion1": "舉辦",
+      "champion2": "宗門大比中",
+      "eventt140": "舉辦了門派大比，",
+      "eventt141": "在大比中脫穎而出，拜入",
+      "eventt142": "門下",
+      "ieventt140": "從門派大比脫穎而出，獲得法寶",
+      "ieventt141": "，拜入",
+      "ieventt142": "門下成為內門弟子，時年",
+      "ieventt143": "歲",
+      "eventt150": "舉辦了門派大比，未能選拔出足夠傑出的弟子",
+      "ieventt150": "從門派大比中將弟子",
+      "ieventt151": "收入門下",
+      "eventt160": "從自己的儲物袋中挑選了合適的法寶送給新弟子",
+      "eventt161": "作為見面禮",
+      "help_champion": "當外門弟子人數大於3人，內門弟子有空缺位置（見左邊內門弟子人數）且擁有可以作為獎品的法寶時，每十年可以進行一次宗門大選的舉辦。\n宗門大選將從外門弟子中甄選出首位，可以選擇將其作為優秀弟子收入內門。\n作為獎品的法寶等級越高，可能獲得的優秀弟子的素質越好。",
+      "asknomaster": "確定不選擇師尊，讓該名弟子回歸外門嗎？",
+      "choosemasterbt0": "不為新弟子指定師尊，他會回歸外門泯然眾人"
+    }
+  },
+  "raw_threshold_operands": {
+    "fami3_and_tag5_gate": {
+      "virtual_address": "0x00EBA9C8",
+      "section": "__TEXT,__il2cpp",
+      "section_start": "0xAD0C04",
+      "section_end": "0x197D528",
+      "file_offset": "0xEBA9C8",
+      "section_size": 15386916,
+      "raw_bytes": "d767ee97e10300aa",
+      "uint64_bits": "0xAA0003E197EE67D7",
+      "little_endian_double": -2.182141200360371e-106
+    },
+    "fami1_vs_fami2_gate": {
+      "virtual_address": "0x00ECCC20",
+      "section": "__TEXT,__il2cpp",
+      "section_start": "0xAD0C04",
+      "section_end": "0x197D528",
+      "file_offset": "0xECCC20",
+      "section_size": 15386916,
+      "raw_bytes": "e10314aae3008052",
+      "uint64_bits": "0x528000E3AA1403E1",
+      "little_endian_double": 2.546847816024859e+89
+    },
+    "unity_random_value_semantics": {
+      "range": "[0.0, 1.0], inclusive",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Random-value.html"
+    },
+    "derived_branch_result": "for every Unity Random.value in [0,1], skip set_fami(3), tag 5 and first equip; select fami 2 and reach second equip at selectedPrize.level",
+    "caveat": "The two LDR addresses also map to instructions in the Cpp2IL managed-method dump. Their exact read-only shipped bytes are treated as the loaded operands, not as named source constants."
+  },
+  "prototype_mapping": {
+    "implemented": [
+      "entry gate",
+      "localized prize picker",
+      "local prize selection",
+      "verified championtime reset to 360",
+      "partial candidate generation",
+      "candidate and known master-choice rows in the battle UI",
+      "direct selected-master field write at candidate offset +0x98",
+      "verified asknomaster confirmation with its empty negative callback",
+      "selected-master route appends the candidate ID to master.apprentices (+0xB0) before person.itemtohome; no-master route skips this append",
+      "selected-master dischampion route applies the independently pinned itemtohome owner/effect update when equipment inputs are known",
+      "master-selected dischampion route equips the chosen prize in its category slot and transfers its owner; no-master route sets the prize owner to -2",
+      "selected-master dischampion route appends sect event 14, candidate personal event 14, master personal event 15, and welcome-gift sect event 16 [16,masterId,candidateId]",
+      "no-master dischampion route appends the single-field sect event 15 [15] before setting prize owner -2",
+      "candidate person..ctor lifecycle baseline: live=true, native job=0, onevent=false; the mapped generation and decision methods preserve these fields",
+      "both decision routes complete the shipped UI callback and call root.set_onloop(true); local season progression is no longer held by a resolved partial result"
+    ],
+    "partially_modeled": [
+      "createNativeChampionshipCandidate follows the mapped type, creator-level, age, family, equipment, level_s, live/job/onevent baseline, and verified creatperson scalar-linggen/lgs/tag draw order; Unity global RNG parity and remaining person fields stay unknown",
+      "getNativeChampionshipMasterEligibility enforces candidate age >14 and known live-master/apprentice-cap gates; unknown level or relationship data stays unresolved",
+      "setNativeChampionshipMasterSelection writes the selected ID directly to masterId and marks that it mirrors dischoosemaster at +0x98 without calling person.setmaster",
+      "resolveNativeChampionshipDecision records the exact selected-master or confirmed-no-master choice; the selected-master branch raw-appends candidate ID to the known apprentices list before itemtohome, with missing-list state left unavailable",
+      "the selected-master path applies itemtohome followed by the selected-prize equip/owner write; the no-master path skips itemtohome and sets the selected prize owner to -2",
+      "sect events 15 and 16 are pinned to the no-master failure and selected-master gift routes; the shipped level0 root.this1 binding resolves the later UI cleanup path"
+    ],
+    "not_modeled": [
+      "inner-door vacancy gate",
+      "complete candidate fields, Unity global RNG and cross-method call-order parity",
+      "complete setjobbts row enumeration",
+      "post-decision roster membership/order beyond the verified master apprentice append; other personal histories and remaining person mutations",
+      "the prize transfer before dischampion, match schedule, and match outcome",
+      "controlled original-app flow comparison"
+    ]
+  },
+  "analysis_limits": [
+    "Cpp2IL ISIL is a static reconstruction of the pinned shipped ARM64 binary, not original source.",
+    "The no-master confirmation literals are resolved from raw ARM64 ADRP/ADD instruction pairs, global-metadata.dat usage handles, and the extracted Traditional Chinese resources. Cpp2IL's printed ADRP targets are not treated as literal addresses.",
+    "The candidate type, family/tag branch polarities, equipment arguments and numeric thresholds are read from the hash-pinned ARM64 instructions and mapped __TEXT,__il2cpp bytes. Both numeric operands overlap instruction addresses in the managed-method dump; they are exact loaded bytes, not separately named constant-pool values.",
+    "Unity Random.value's inclusive [0,1] range is taken from Unity 2022.3's official API documentation. This resolves the family/tag/equipment branches but not the rest of the global Unity RNG state or call-order parity.",
+    "The hash-pinned level0 root.this1 PPtr is a post-settlement UI cleanup input, not an event-15 gate. The scene binds it to allc; no separate controlled runtime scene transition was captured.",
+    "Three REA instruction inspections hit the Ghidra 330-second startup deadline, so the threshold mapping is established from local otool section mapping, raw bytes and hash-pinned ISIL rather than fresh Ghidra xrefs.",
+    "Full-function REA analysis on the 34 MB UnityFramework exceeded the 450-second client deadline. A byte-exact 3,256-byte slice at 0x00B83BD4 was then analyzed with Ghidra 12.1.4; the snapshot pins the selected-master List.Add sequence, while 115 unresolved call destinations limit global call-graph coverage.",
+    "No controlled original-app interaction or save mutation was performed."
+  ],
+  "checked_at": "2026-11-11T18:15:10+00:00"
+}

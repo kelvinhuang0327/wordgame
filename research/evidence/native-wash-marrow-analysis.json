@@ -1,0 +1,111 @@
+{
+  "evidence_version": 1,
+  "target": {
+    "app": "/Applications/建立門派.app",
+    "bundle_id": "com.hydrozoa.bac",
+    "version": "1.368 build 4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "native_fields": {
+    "person.linggen": {
+      "type": "Int32",
+      "offset": "0x80",
+      "setter": "person.set_linggen @ 0x00B3F3E4–0x00B3F400",
+      "behavior": "The setter stores the value and marks person data dirty; root.usedanlist passes the previous value minus one."
+    },
+    "person.lgs": {
+      "type": "Boolean[8]",
+      "offset": "0x88",
+      "constructor_allocation": "person..ctor @ 0x00B4CBE4–0x00B4CC04"
+    }
+  },
+  "method": {
+    "name": "root.usedanlist(Int32 p0n, Int32 num)",
+    "start_va": "0x00BCA63C",
+    "end_va": "0x00BCB3BC",
+    "source": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+    "source_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "confidence": "Static behavior derived from Cpp2IL ARM64 disassembly and localized strings; not an original-app runtime observation."
+  },
+  "rules": {
+    "pill_id": 10,
+    "single_root_gate": {
+      "condition": "person.linggen > 3",
+      "branch_va": "0x00BCA958–0x00BCA964",
+      "description": "The native path rejects scalar linggen values 0–3; the localized dan10 description independently says a single-root person cannot use the pill."
+    },
+    "inventory_and_grade": {
+      "inventory_key": "the selected pill id in root's float dictionary",
+      "inventory_decrement": "1",
+      "grade_update": "person.set_linggen(previous linggen - 1)",
+      "grade_update_va": "0x00BCA9B8–0x00BCA9CC"
+    },
+    "root_removal": {
+      "field": "person.lgs[0..4]",
+      "ordinary_grades": "The native scan clears the last active position in the generated cyclic run: when index 0 is active, it clears the position immediately before the first gap; when index 0 is inactive, it clears the highest active position.",
+      "highest_grade": {
+        "condition": "new scalar linggen == 6 (previously 7)",
+        "api": "UnityEngine.Random.Range(Single, Single)",
+        "bounds": [
+          0,
+          4.99
+        ],
+        "call_va": "0x00BCA9D0–0x00BCA9F0",
+        "conversion_va": "0x00BCA9FC–0x00BCAA24",
+        "mutation_va": "0x00BCAA28 -> 0x00BCAFD4",
+        "description": "A truncated random slot from indices 0–4 is cleared; all five ordinary roots are active for scalar grade 7."
+      },
+      "ordinary_scan_va": "0x00BCAEE4–0x00BCAFD8"
+    },
+    "derived_effect_refresh": {
+      "calls": [
+        {
+          "name": "person.addbookeff",
+          "va": "0x00BCAFE0"
+        },
+        {
+          "name": "person.addequipeff",
+          "va": "0x00BCAFEC"
+        },
+        {
+          "name": "person.addlegacyeff",
+          "va": "0x00BCAFF8"
+        }
+      ]
+    }
+  },
+  "prototype": {
+    "source": "src/game.mjs: canUseNativeWashPill/usePill",
+    "behavior": "Accepts only scalar grades 4–7 with a complete eight-boolean lgs vector whose ordinary first-five flags match the recovered cyclic composition and whose special-root slots are clear. Successful use decrements the grade and inventory, removes the recovered root position, updates the displayed grade and recomputes maxAttack when its native inputs are available and clamps current attack to the new cap, matching person.getatkmax. The UI exposes the action and asks for confirmation. Imported source rows are wash-eligible only when _linggen is an Int32 and all eight retained lgs entries are Booleans; malformed serialized values stay unknown and cannot spend inventory. After the lgs update, `usePill` invokes the ordered `usedanlist` effect refresh: known book, equipment, and legacy records rebuild their vectors; unknown source inputs retain the saved vectors.",
+    "limits": [
+      "The supplied seeded roster has no verified scalar linggen IDs or lgs arrays, so its members remain ineligible rather than receiving guessed roots.",
+      "For previous grade 7, the local RNG callback follows the observed float-range/truncation shape, but Unity's global RNG state and distribution are not reproduced.",
+      "Known book/equipment/legacy records are refreshed in the recovered order, but exact original behavior for unavailable source records and unrelated personal-data interactions remains unresolved.",
+      "Malformed or wrong-length lgs from an imported native row remain ineligible rather than being normalized into a guessed root pattern."
+    ]
+  },
+  "validation": {
+    "tests": [
+      "test/game.test.mjs: native marrow washing lowers the linggen grade, removes the final root, and spends one pill",
+      "test/game.test.mjs: native marrow washing refuses single-root and unverified or inconsistent records without spending inventory",
+      "test/ui.test.mjs: offers marrow washing only with exact linggen data and confirms the native pill action",
+      "test/native-save-import.test.mjs: native import does not enable wash marrow from malformed lgs values coerced to booleans",
+      "test/game.test.mjs: native marrow washing rebuilds book effects after changing lgs"
+    ],
+    "test_suite": "Focused wash-marrow engine/import/UI checks: 8/8 pass; prior full suite 802/802 predates this increment.",
+    "latest_incremental_validation": {
+      "checked_at": "2026-11-01T19:25:51+08:00",
+      "status": "PASS_FOCUSED_WASH_MARROW_ENGINE_IMPORT_UI_8_OF_8; FULL_SUITE_NOT_RUN_AFTER_CURRENT_INCREMENT; ORIGINAL_APP_PARITY_UNVERIFIED",
+      "checks": [
+        "Engine: grade/root removal and resource debit, ordered book/equipment/legacy refresh, and unknown-source vector preservation.",
+        "Import: known book refresh after wash and malformed lgs rejection without coercion.",
+        "UI: confirmation flow exposes wash action only with exact linggen data."
+      ]
+    }
+  },
+  "disassembly_excerpt": {
+    "path": "research/evidence/native-wash-marrow-disassembly.txt",
+    "root_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    "person_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+  }
+}

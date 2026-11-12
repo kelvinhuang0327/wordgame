@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT70_SECT_HISTORY_FORMATTER",
+  "target": {
+    "application": "/Applications/建立门派.app",
+    "architecture": "arm64",
+    "authority": "shipped UnityFramework ARM64 instructions, hash-pinned Cpp2IL method anchors, IL2CPP metadata StringLiteral handles, localized TextAsset, and event writer report",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs": "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
+    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160"
+  },
+  "rea_focused_analysis": {
+    "provider": "REA 6.7.0 / Ghidra 12.1.4",
+    "analysis_operation": "read_function_instructions",
+    "evidence_id": "ev_496c8830dd58074cf05445d3a263d4d89e1b42098c5dd5b3b492f38026e45787",
+    "slice_path": ".research-cache/rea-focus/native-event70-history-format.bin",
+    "slice_sha256": "ccfd811255523d8ed881167636190e76e1c452cf92a31ef1b5e91d026b43d31a",
+    "slice_va_range_inclusive": [
+      "0xade904",
+      "0xadeaaf"
+    ],
+    "snapshot_path": ".research-cache/rea-focus/native-event70-history-rea-snapshot.json",
+    "snapshot_sha256": "3cd7bd1fe73b213f54939a8cb4b2845ee9b771ce41d7ff2adbf562b19d09c3ed",
+    "observed_instruction_bytes": 428,
+    "scope": "One 428-byte raw ARM64 formatter branch; no full-file Ghidra analysis, decompilation, or global string scan."
+  },
+  "dispatch": {
+    "method": "history.re(System.Int32[] list)",
+    "event_value_source": "list[0]",
+    "event_index_expression": "list[0] - 67",
+    "event_id": 70,
+    "table_base_va": "0x1a99fc6",
+    "table_entry_va": "0x1a99fcc",
+    "table_index": 3,
+    "table_halfword": "0x1540",
+    "branch_base_va": "0xad9404",
+    "branch_target_va": "0xade904",
+    "writer_evidence": "research/evidence/native-doevent-71-72-analysis.json",
+    "writer_evidence_sha256": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160",
+    "writer_payload": [
+      70,
+      "candidateId",
+      "sourceId"
+    ]
+  },
+  "formatter": {
+    "branch_va": "0xade904",
+    "string_array_length": 5,
+    "ordered_output_segments": [
+      "event0 + root.ints['year'].ToString() + event1",
+      "name{list[1]} (candidate disciple returned to the sect)",
+      "eventt700",
+      "name{list[2]} (missing disciple found in the demonic realm)",
+      "eventt701"
+    ],
+    "list_length_gate": "list.Length > 2 emits output indexes 3 and 4",
+    "array_store_indexes": {
+      "0": "0xADE9BC",
+      "1": "0xADE9FC",
+      "2": "0xADEA34",
+      "3": "0xADEA70",
+      "4": "0xADEAA8"
+    },
+    "resource_bindings": {
+      "event0": {
+        "role": "shared-calendar-year-prefix",
+        "localized_text": "第",
+        "string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_literal_index": 9620,
+        "lookup_instruction_vas": [
+          "0xade93c",
+          "0xade940",
+          "0xade944"
+        ],
+        "lookup_instruction_words": [
+          "0x90009c68",
+          "0x913cc108",
+          "0xf9400101"
+        ]
+      },
+      "event1": {
+        "role": "shared-calendar-year-unit",
+        "localized_text": "年 ",
+        "string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_literal_index": 9622,
+        "lookup_instruction_vas": [
+          "0xade980",
+          "0xade984",
+          "0xade988"
+        ],
+        "lookup_instruction_words": [
+          "0x90009c68",
+          "0x913d0108",
+          "0xf9400101"
+        ]
+      },
+      "name": {
+        "role": "native-name-token-prefix",
+        "localized_text": "姓名 ",
+        "string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_literal_index": 11325,
+        "lookup_instruction_vas": [
+          "0xade9dc",
+          "0xade9e0",
+          "0xade9e4"
+        ],
+        "lookup_instruction_words": [
+          "0x90009c93",
+          "0x9111e273",
+          "0xf9400260"
+        ]
+      },
+      "eventt700": {
+        "role": "localized-history-text",
+        "localized_text": "竟在魔域遇到了宗門失踪已久的弟子",
+        "string_literal_slot_va": "0x1e6b808",
+        "string_literal_handle": "0xa0004d5f",
+        "metadata_literal_index": 9903,
+        "lookup_instruction_vas": [
+          "0xadea10",
+          "0xadea14",
+          "0xadea18"
+        ],
+        "lookup_instruction_words": [
+          "0xb0009c68",
+          "0x91202108",
+          "0xf9400101"
+        ]
+      },
+      "eventt701": {
+        "role": "localized-history-text",
+        "localized_text": "並將之帶回",
+        "string_literal_slot_va": "0x1e6b810",
+        "string_literal_handle": "0xa0004d61",
+        "metadata_literal_index": 9904,
+        "lookup_instruction_vas": [
+          "0xadea84",
+          "0xadea88",
+          "0xadea8c"
+        ],
+        "lookup_instruction_words": [
+          "0xb0009c68",
+          "0x91204108",
+          "0xf9400101"
+        ]
+      }
+    }
+  },
+  "raw_arm64_instruction_words": {
+    "0xad93e0": "0x51010d09",
+    "0xad93e4": "0x7101113f",
+    "0xad93ec": "0x90007e0a",
+    "0xad93f0": "0x913f194a",
+    "0xad93f4": "0x1000008b",
+    "0xad93f8": "0x7869794c",
+    "0xad93fc": "0x8b0c096b",
+    "0xad9400": "0xd61f0160",
+    "0xade904": "0xd0009aa8",
+    "0xade908": "0x91094108",
+    "0xade90c": "0xf9400100",
+    "0xade910": "0x528000a1",
+    "0xade914": "0x97fdd82c",
+    "0xade9a8": "0x940c8866",
+    "0xade9b8": "0xd2800001",
+    "0xade9bc": "0x97f99f00",
+    "0xade9f8": "0x52800021",
+    "0xade9fc": "0x97f99ef0",
+    "0xadea30": "0x52800041",
+    "0xadea34": "0x97f99ee2",
+    "0xadea3c": "0x7100091f",
+    "0xadea40": "0x5405f769",
+    "0xadea6c": "0x52800061",
+    "0xadea70": "0x97f99ed3",
+    "0xadeaa4": "0x52800081",
+    "0xadeaa8": "0x97f99ec5"
+  },
+  "basis": "Raw little-endian ARM64 instruction words decode ADRP+ADD and ADR separately; the secondary-table halfword selects the branch; output indexes, payload reads, IL2CPP StringLiteral handles and TextAsset values are independently checked.",
+  "limitations": [
+    "Cpp2IL's rendered ADRP destinations are not used as address evidence; only raw instruction words are decoded.",
+    "The native formatter reads root.ints['year'] at call time; the original event-time refresh order is not established by this formatter analysis.",
+    "The separate sect-history archive destination, native list view's display behavior, and controlled original-app event replay remain unverified.",
+    "Event-70 candidate iteration order and Unity global random-stream parity remain outside this formatter analysis."
+  ]
+}
