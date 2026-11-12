@@ -15915,6 +15915,24 @@ test('event 58 clearrefriends revisits shifted dead/self entries without an RNG 
   assert.equal(calls, 0);
 });
 
+test('event 58 keeps a missing refriend unresolved after applying its known cleanup prefix', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id, 999];
+  target.alive = false;
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event58-refriend-record-unknown');
+  assert.deepEqual(result.removedRefriendIds, [target.id]);
+  assert.deepEqual(actor.refriends, [999]);
+  assert.equal(calls, 0, 'the unresolved dictionary lookup stops before selection and the guest-event tail');
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
 test('advanceSeason dispatches guest event 58 expiry through the modeled handler', () => {
   const state = game();
   const [actor, target] = state.disciples;
