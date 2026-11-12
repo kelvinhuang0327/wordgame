@@ -17,6 +17,40 @@
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
     "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
   },
+  "event_text_string_literal_bindings": {
+    "sect": {
+      "formatter": "history.re",
+      "isil_rva": "0x138f038",
+      "mach_o_va": "0x1e6b038",
+      "adrp_pc": "0xadc7a4",
+      "add_pc": "0xadc7a8",
+      "load_pc": "0xadc7ac",
+      "lookup_call_pc": "0xadc7b8",
+      "lookup_target": "0xcc027c",
+      "encoded_usage": "0xa0004b6b",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9653,
+      "byte_length": 10,
+      "data_index": 291278,
+      "literal": "eventt1120"
+    },
+    "personal": {
+      "formatter": "infohistory.re",
+      "isil_rva": "0x136d038",
+      "mach_o_va": "0x1e6b038",
+      "adrp_pc": "0xafec40",
+      "add_pc": "0xafec44",
+      "load_pc": "0xafec48",
+      "lookup_call_pc": "0xafec54",
+      "lookup_target": "0xcc027c",
+      "encoded_usage": "0xa0004b6b",
+      "usage_kind": 5,
+      "metadata_string_literal_index": 9653,
+      "byte_length": 10,
+      "data_index": 291278,
+      "literal": "eventt1120"
+    }
+  },
   "producer": {
     "method": "person.adday()",
     "pet_age_gate_target": "0x00B1E1B4",
@@ -73,9 +107,27 @@
     "event_text": {
       "key": "eventt1120",
       "text": "的靈寵成功化形為",
-      "lookup_field_va": "0x00136D038",
-      "mapping_basis": "The event branch performs one event-specific help-dictionary lookup; eventt1120 is the sole event-112 text candidate in the same-build TextAsset.",
-      "mapping_confidence": "derived"
+      "lookup_field_va": "0x1e6b038",
+      "lookup_field_isil_rva": "0x136d038",
+      "string_literal_index": 9653,
+      "mapping_basis": "Raw ARM64 ADRP/ADD/LDR at the event-specific resource lookup resolves to a metadata StringLiteral with the exact eventt1120 key; the same-build TextAsset maps that key to the displayed text.",
+      "mapping_confidence": "hash_pinned_string_literal_and_resource",
+      "string_literal_binding": {
+        "formatter": "infohistory.re",
+        "isil_rva": "0x136d038",
+        "mach_o_va": "0x1e6b038",
+        "adrp_pc": "0xafec40",
+        "add_pc": "0xafec44",
+        "load_pc": "0xafec48",
+        "lookup_call_pc": "0xafec54",
+        "lookup_target": "0xcc027c",
+        "encoded_usage": "0xa0004b6b",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 9653,
+        "byte_length": 10,
+        "data_index": 291278,
+        "literal": "eventt1120"
+      }
     },
     "name_token_resolution": "name{personId}",
     "date_resource_keys": [
@@ -129,8 +181,27 @@
     "event_text": {
       "key": "eventt1120",
       "text": "的靈寵成功化形為",
-      "mapping_basis": "The branch performs one event-specific localized lookup; eventt1120 is the sole event-112-specific text candidate in the same-build resource export.",
-      "mapping_confidence": "derived"
+      "lookup_field_va": "0x1e6b038",
+      "lookup_field_isil_rva": "0x138f038",
+      "string_literal_index": 9653,
+      "mapping_basis": "Raw ARM64 ADRP/ADD/LDR at the event-specific resource lookup resolves to a metadata StringLiteral with the exact eventt1120 key; the same-build TextAsset maps that key to the displayed text.",
+      "mapping_confidence": "hash_pinned_string_literal_and_resource",
+      "string_literal_binding": {
+        "formatter": "history.re",
+        "isil_rva": "0x138f038",
+        "mach_o_va": "0x1e6b038",
+        "adrp_pc": "0xadc7a4",
+        "add_pc": "0xadc7a8",
+        "load_pc": "0xadc7ac",
+        "lookup_call_pc": "0xadc7b8",
+        "lookup_target": "0xcc027c",
+        "encoded_usage": "0xa0004b6b",
+        "usage_kind": 5,
+        "metadata_string_literal_index": 9653,
+        "byte_length": 10,
+        "data_index": 291278,
+        "literal": "eventt1120"
+      }
     },
     "date_resource_keys": [
       "event0",
@@ -139,7 +210,7 @@
     "date_key_basis": "The same sect history formatter uses event0/event1 for the year prefix and unit in hash-pinned event-110/111 branches.",
     "name_token_resolution": "name{personId}",
     "semantic_status": "PARTIAL_HASH_PINNED_ISIL_BRANCH_AND_DISPATCH",
-    "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters; eventt1120 is the sole event-112-specific text candidate. REA/Ghidra dossier and original-app rendering comparison remain unavailable."
+    "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters, and eventt1120 is directly pinned through the metadata StringLiteral lookup. REA/Ghidra dossier and original-app rendering comparison remain unavailable."
   },
   "limitations": [
     "Sect event112 segment ordering is derived from hash-pinned ISIL instruction flow and shared resource mappings, not a completed REA/Ghidra dossier.",

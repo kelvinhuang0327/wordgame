@@ -91,7 +91,7 @@
   "evidence_dependencies": {
     "prize_selector": {
       "path": "research/evidence/native-championship-prize-selector-analysis.json",
-      "sha256": "7fd8cfb5287247f1e7f66753b0e9130424a4f9a9c0bc6eb3c320dae238660b63",
+      "sha256": "462353d223aa6586dd317b14387950484019143734d3d3be4f65389674092147",
       "status": "PASS_HASH_PINNED_NATIVE_CHAMPIONSHIP_PRIZE_PICKER_AND_ELIGIBILITY",
       "native_rule": "Across the five dns.equips category dictionaries, prize entries require equip._owner == -1 and equip.mar == false."
     },
@@ -448,5 +448,5 @@
     "Full-function REA analysis on the 34 MB UnityFramework exceeded the 450-second client deadline. A byte-exact 3,256-byte slice at 0x00B83BD4 was then analyzed with Ghidra 12.1.4; the snapshot pins the selected-master List.Add sequence, while 115 unresolved call destinations limit global call-graph coverage.",
     "No controlled original-app interaction or save mutation was performed."
   ],
-  "checked_at": "2026-11-11T18:15:10+00:00"
+  "checked_at": "2026-11-12T09:15:48+00:00"
 }

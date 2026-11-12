@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 from analyze_native_person_history_formatter import decode_halfword
+from decode_native_calendar import metadata_literal
 from extract_static_game_data import (
     METADATA,
     UNITY,
@@ -53,6 +55,42 @@ def require_anchors(source: str, anchors: tuple[str, ...], label: str) -> None:
     missing = [anchor for anchor in anchors if anchor not in source]
     if missing:
         raise ValueError(f"{label} instruction anchors changed: {missing}")
+
+
+def decode_event_text_lookup(binary: bytes, metadata: bytes, segments: list[tuple[int, int, int, str]],
+                             *, label: str, adrp_pc: int, add_pc: int, load_pc: int,
+                             lookup_pc: int, expected_isil_rva: int) -> dict:
+    address = add_target(binary, add_pc, 8, adrp_target(binary, adrp_pc, 8))
+    load_word = struct.unpack_from("<I", binary, file_offset_for_va(segments, load_pc, 4))[0]
+    if load_word != 0xF9400101:  # LDR X1, [X8]
+        raise ValueError(f"{label}: event-text StringLiteral load changed: {load_word:#010x}")
+    lookup_target = branch_target(binary, segments, lookup_pc)
+    if lookup_target != 0x00CC027C:
+        raise ValueError(f"{label}: event-text lookup call changed: {lookup_target:#x}")
+    handle = struct.unpack_from("<Q", binary, file_offset_for_va(segments, address, 8))[0]
+    usage_kind = (handle & 0xE0000000) >> 29
+    literal_index = (handle & 0x1FFFFFFF) >> 1
+    if usage_kind != 5:
+        raise ValueError(f"{label}: expected StringLiteral usage kind 5, got {usage_kind}")
+    literal, byte_length, data_index = metadata_literal(metadata, literal_index)
+    if literal != "eventt1120":
+        raise ValueError(f"{label}: expected eventt1120 StringLiteral, got {literal!r}")
+    return {
+        "formatter": label,
+        "isil_rva": hex(expected_isil_rva),
+        "mach_o_va": hex(address),
+        "adrp_pc": hex(adrp_pc),
+        "add_pc": hex(add_pc),
+        "load_pc": hex(load_pc),
+        "lookup_call_pc": hex(lookup_pc),
+        "lookup_target": hex(lookup_target),
+        "encoded_usage": hex(handle),
+        "usage_kind": usage_kind,
+        "metadata_string_literal_index": literal_index,
+        "byte_length": byte_length,
+        "data_index": data_index,
+        "literal": literal,
+    }
 
 
 def main() -> None:
@@ -225,6 +263,21 @@ def main() -> None:
         if branch_target(binary, segments, call_site) != expected_target:
             raise ValueError(f"event112 formatter call changed at {call_site:#x}")
 
+    event_text_lookups = {
+        "sect": decode_event_text_lookup(
+            binary, metadata, segments, label="history.re",
+            adrp_pc=0x00ADC7A4, add_pc=0x00ADC7A8, load_pc=0x00ADC7AC,
+            lookup_pc=0x00ADC7B8, expected_isil_rva=0x00138F038,
+        ),
+        "personal": decode_event_text_lookup(
+            binary, metadata, segments, label="infohistory.re",
+            adrp_pc=0x00AFEC40, add_pc=0x00AFEC44, load_pc=0x00AFEC48,
+            lookup_pc=0x00AFEC54, expected_isil_rva=0x00136D038,
+        ),
+    }
+    if event_text_lookups["sect"]["mach_o_va"] != event_text_lookups["personal"]["mach_o_va"]:
+        raise ValueError("event112 personal and sect formatters no longer share the eventt1120 literal")
+
     output = {
         "schema_version": 1,
         "status": "PARTIAL_HASH_PINNED_EVENT112_PERSONAL_AND_SECT_FORMATTERS",
@@ -237,6 +290,7 @@ def main() -> None:
             "global_metadata_sha256": source_hashes[str(METADATA)],
         },
         "source_hashes": source_hashes,
+        "event_text_string_literal_bindings": event_text_lookups,
         "producer": {
             "method": "person.adday()",
             "pet_age_gate_target": "0x00B1E1B4",
@@ -268,9 +322,12 @@ def main() -> None:
             "event_text": {
                 "key": "eventt1120",
                 "text": resources["eventt1120"],
-                "lookup_field_va": "0x00136D038",
-                "mapping_basis": "The event branch performs one event-specific help-dictionary lookup; eventt1120 is the sole event-112 text candidate in the same-build TextAsset.",
-                "mapping_confidence": "derived",
+                "lookup_field_va": event_text_lookups["personal"]["mach_o_va"],
+                "lookup_field_isil_rva": event_text_lookups["personal"]["isil_rva"],
+                "string_literal_index": event_text_lookups["personal"]["metadata_string_literal_index"],
+                "mapping_basis": "Raw ARM64 ADRP/ADD/LDR at the event-specific resource lookup resolves to a metadata StringLiteral with the exact eventt1120 key; the same-build TextAsset maps that key to the displayed text.",
+                "mapping_confidence": "hash_pinned_string_literal_and_resource",
+                "string_literal_binding": event_text_lookups["personal"],
             },
             "name_token_resolution": token_resolution.get("token_resolvers", {}).get("name", {}).get("token_format"),
             "date_resource_keys": ["event0", "event1"],
@@ -302,14 +359,18 @@ def main() -> None:
             "event_text": {
                 "key": "eventt1120",
                 "text": resources["eventt1120"],
-                "mapping_basis": "The branch performs one event-specific localized lookup; eventt1120 is the sole event-112-specific text candidate in the same-build resource export.",
-                "mapping_confidence": "derived",
+                "lookup_field_va": event_text_lookups["sect"]["mach_o_va"],
+                "lookup_field_isil_rva": event_text_lookups["sect"]["isil_rva"],
+                "string_literal_index": event_text_lookups["sect"]["metadata_string_literal_index"],
+                "mapping_basis": "Raw ARM64 ADRP/ADD/LDR at the event-specific resource lookup resolves to a metadata StringLiteral with the exact eventt1120 key; the same-build TextAsset maps that key to the displayed text.",
+                "mapping_confidence": "hash_pinned_string_literal_and_resource",
+                "string_literal_binding": event_text_lookups["sect"],
             },
             "date_resource_keys": ["event0", "event1"],
             "date_key_basis": "The same sect history formatter uses event0/event1 for the year prefix and unit in hash-pinned event-110/111 branches.",
             "name_token_resolution": token_resolution.get("token_resolvers", {}).get("name", {}).get("token_format"),
             "semantic_status": "PARTIAL_HASH_PINNED_ISIL_BRANCH_AND_DISPATCH",
-            "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters; eventt1120 is the sole event-112-specific text candidate. REA/Ghidra dossier and original-app rendering comparison remain unavailable.",
+            "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters, and eventt1120 is directly pinned through the metadata StringLiteral lookup. REA/Ghidra dossier and original-app rendering comparison remain unavailable.",
         },
         "limitations": [
             "Sect event112 segment ordering is derived from hash-pinned ISIL instruction flow and shared resource mappings, not a completed REA/Ghidra dossier.",

@@ -2552,7 +2552,7 @@
   },
   "native_sect_combat_victory_history_event1": {
     "report": "research/evidence/native-combat-settlement-analysis.json",
-    "report_sha256": "d2ae5cdd5f3a382b900287f299c4f4f8b3cc05ad2ca2670dae611fe854d2cb54",
+    "report_sha256": "e78b97b9c31f38968b2d671296ecd9f0f27d93b3f1bd09261fc59b58092e8b07",
     "writer": {
       "settlement_method": "root.ccrect0",
       "success_addhistorya_call": "0x00BD2178 -> root.addhistorya(int[])",
@@ -9408,7 +9408,7 @@
     "research/evidence/native-exile-outcome-analysis.json": "bda7e3bbff4855bc77aeb6427a1a48191d150121765cfcc44e6aede69adfbe31",
     "research/evidence/native-sect-master-handover-analysis.json": "f0a4c47f2e6a461e232f0150ccc6adb7a482e952fab47dfcdf059bd228b9c5f1",
     "research/evidence/native-itemtohome-callers-analysis.json": "c0611d5ea52098468a5c15a669b4ddfe4b32576b264a5f8ad2cc05cef2741e0c",
-    "research/evidence/native-championship-candidate-flow-analysis.json": "75395611013b7330f54f69dd0b3348537c7bab41225614d5e569aa4406c56dbc",
+    "research/evidence/native-championship-candidate-flow-analysis.json": "c317c43b440dd68ae2030d0df720558de15da3441a7f072d971545c85e0efcc6",
     "research/evidence/native-adday-partner-history-formatter-analysis.json": "232b3ae52bfbf268caae5f83efae4da69941453bec2cb6de6c5155676eb14b6e",
     "research/evidence/native-person-adday-second-lvup-analysis.json": "aa97067bf71e75ad152057babae775efdf71ebc8a160ae8e6adef4e740c16186",
     "research/evidence/native-guest-event60-history-analysis.json": "96a29b8dd5b70ace8e7c3218b45d1e673d3dbad954e7d45990902d7f4d480a18",
