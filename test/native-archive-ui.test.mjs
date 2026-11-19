@@ -6,6 +6,7 @@ import { createGame, SAVE_KEY } from '../src/game.mjs';
 const handlers = new Map();
 const documentHandlers = new Map();
 let nativeArchiveReadCount = 0;
+let nativeArchiveReadGate = null;
 let downloadedBlob = null;
 let failNextDatabaseWrite = false;
 const app = {
@@ -79,7 +80,15 @@ const database = {
           get(key) {
             if (store === 'native-archive') nativeArchiveReadCount += 1;
             const request = { result: storeValues.get(store) ?? null };
-            queueMicrotask(() => request.onsuccess?.());
+            const gate = store === 'native-archive' ? nativeArchiveReadGate : null;
+            if (gate) nativeArchiveReadGate = null;
+            queueMicrotask(async () => {
+              if (gate) {
+                gate.enter();
+                await gate.releasePromise;
+              }
+              request.onsuccess?.();
+            });
             return request;
           },
           put(record) {
@@ -1064,6 +1073,119 @@ test('regular JSON import remains unpaired across reload and cannot read, browse
     assert.equal(gameBackup.nativeArchiveBinding, 'unpaired');
     assert.deepEqual(storeValues.get('native-archive'), archiveBefore);
   } finally {
+    document.createElement = originalCreateElement;
+    downloadedBlob = originalDownloadedBlob;
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    nativeArchiveReadCount = 0;
+    await click('reload');
+  }
+});
+
+test('stale archive reads are discarded when JSON import replaces the active game', async () => {
+  const originalSavedGame = storeValues.get('saves');
+  const originalArchive = storeValues.get('native-archive');
+  const originalCreateElement = document.createElement;
+  const originalDownloadedBlob = downloadedBlob;
+  const originalFetch = globalThis.fetch;
+  const downloads = [];
+  const fetchCalls = [];
+  const click = (action, attributes = {}) => handlers.get('click')({
+    target: { closest: () => ({ dataset: { action, ...attributes } }) },
+  });
+  const makeGate = () => {
+    let release;
+    let enter;
+    const gate = {
+      releasePromise: new Promise((resolve) => { release = resolve; }),
+      entered: new Promise((resolve) => { enter = resolve; }),
+      enter: () => enter(),
+      release: () => release(),
+    };
+    return gate;
+  };
+  const importedB = createGame('競態匯入 B');
+  importedB.nativeImportMetadata = { archiveStored: true, deadPeopleAvailable: 1 };
+
+  document.createElement = (tag) => tag === 'a'
+    ? { click() { downloads.push({ filename: this.download, blob: downloadedBlob }); } }
+    : originalCreateElement(tag);
+  globalThis.fetch = async (url, options = {}) => {
+    fetchCalls.push({ url, options });
+    return {
+      ok: true,
+      headers: { get: () => '21' },
+      blob: async () => new Blob(['deterministic test zip']),
+    };
+  };
+
+  async function importOrdinaryB() {
+    const input = {
+      id: 'import-save',
+      files: [{ text: async () => JSON.stringify(importedB) }],
+      value: 'B-save.json',
+    };
+    await documentHandlers.get('change')({ target: input });
+    const storedB = JSON.parse(storeValues.get('saves').serialized);
+    assert.equal(storedB.sectName, importedB.sectName, JSON.stringify({ expected: importedB.sectName, actual: storedB.sectName, toast: toast.textContent, toastClass: toast.className }));
+    assert.equal(storedB.nativeArchiveBinding, 'unpaired', JSON.stringify({ binding: storedB.nativeArchiveBinding, metadata: storedB.nativeImportMetadata }));
+    assert.deepEqual(storeValues.get('native-archive'), originalArchive,
+      'ordinary B import preserves A archive bytes and savedAt');
+  }
+
+  try {
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    await click('reload');
+
+    const browseGate = makeGate();
+    nativeArchiveReadGate = browseGate;
+    const pendingBrowse = click('native-archive-open', { view: 'history' });
+    await browseGate.entered;
+    await importOrdinaryB();
+    browseGate.release();
+    await pendingBrowse;
+    assert.match(app.innerHTML, /競態匯入 B/);
+    assert.doesNotMatch(app.innerHTML, /玄鈴/,
+      'the delayed A browse completion does not put A archive rows on the imported B screen');
+    await click('native-archive-open', { view: 'history' });
+    assert.match(app.innerHTML, /尚未與本機原生封存配對/);
+    assert.doesNotMatch(app.innerHTML, /玄鈴/);
+
+    const jsonDownloadsBefore = downloads.length;
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    await click('reload');
+    const jsonGate = makeGate();
+    nativeArchiveReadGate = jsonGate;
+    const pendingJsonExport = click('native-archive-export');
+    await jsonGate.entered;
+    await importOrdinaryB();
+    jsonGate.release();
+    await pendingJsonExport;
+    assert.equal(downloads.length, jsonDownloadsBefore,
+      'the A archive JSON read completing after B import cannot create a mixed download');
+    assert.deepEqual(storeValues.get('native-archive'), originalArchive);
+
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    await click('reload');
+    const zipGate = makeGate();
+    nativeArchiveReadGate = zipGate;
+    const pendingZipExport = click('native-save-zip-export');
+    await zipGate.entered;
+    await importOrdinaryB();
+    zipGate.release();
+    await pendingZipExport;
+    assert.equal(fetchCalls.length, 0,
+      'the A archive read completing after B import cannot send a mixed ZIP POST');
+    assert.equal(downloads.length, jsonDownloadsBefore,
+      'the cancelled ZIP read does not download');
+    assert.deepEqual(storeValues.get('native-archive'), originalArchive,
+      'the cancelled ZIP read does not persist over A archive bytes or savedAt');
+  } finally {
+    nativeArchiveReadGate = null;
+    globalThis.fetch = originalFetch;
     document.createElement = originalCreateElement;
     downloadedBlob = originalDownloadedBlob;
     storeValues.set('saves', originalSavedGame);

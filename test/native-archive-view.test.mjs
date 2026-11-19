@@ -2200,6 +2200,46 @@ test('a revived person still queued for death keeps its live row and pending dea
   assert.equal(sourceLiveRow._live, false, 'projection keeps the imported live row immutable');
 });
 
+test('repeated equipment projection preserves onchange after the local snapshot stays false', () => {
+  const archive = {
+    livepersons_n_value: { records: [
+      { id: 20, _live: true, onchange: false, equip: [-1, -1, -1, -1, -1] },
+      { id: 21, _live: true, onchange: false },
+      { id: 22, _live: true },
+    ] },
+    equips0_n_value: { records: [{ id: 51, _owner: 20 }] },
+  };
+  const staleLocalPerson = {
+    id: 20,
+    alive: true,
+    nativeOnChange: false,
+    nativeImportedRecord: { id: 20, _live: true, onchange: false, equip: [-1, -1, -1, -1, -1] },
+    equipmentIds: [501, null, null, null, null],
+    nativeEquipmentSlotsKnown: [true, true, true, true, true],
+  };
+  const game = {
+    disciples: [
+      staleLocalPerson,
+      { id: 21, alive: true, nativeOnChange: false, nativeImportedRecord: { id: 21, _live: true, onchange: false } },
+      { id: 22, alive: true, nativeOnChange: false, nativeImportedRecord: { id: 22, _live: true } },
+    ],
+    equipment: [{ id: 501, categoryId: 0, nativeId: 51, nativeOwner: 20 }],
+  };
+
+  const first = projectNativeDeadPersonArchive(archive, game);
+  assert.deepEqual(first.archive.livepersons_n_value.records[0], {
+    id: 20, _live: true, onchange: true, equip: [51, -1, -1, -1, -1],
+  }, 'the first equipment setter marks the native row dirty');
+
+  const second = projectNativeDeadPersonArchive(first.archive, game);
+  assert.equal(second.archive.livepersons_n_value.records[0].onchange, true,
+    'the next projection does not clear the imported dirty bit from a stale local false');
+  assert.equal(second.archive.livepersons_n_value.records[1].onchange, false,
+    'an unchanged false control remains false');
+  assert.equal(Object.hasOwn(second.archive.livepersons_n_value.records[2], 'onchange'), false,
+    'a missing source dirty bit is not fabricated');
+});
+
 test('a queued set-live transition preserves equipment when deadfly did not clear the local slots', () => {
   const sourceRow = { id: 18, _live: true, onchange: false, equip: [51, -1, -1, -1, -1] };
   const archive = {

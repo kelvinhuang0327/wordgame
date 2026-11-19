@@ -719,6 +719,8 @@ test('new-game screen exposes localized native initial traits and applies select
     handlers.get('submit')({ target: { id: 'start-form' }, preventDefault() {} });
     await new Promise((resolve) => setTimeout(resolve, 0));
     const freshNativeSave = JSON.parse(saved);
+    assert.equal(freshNativeSave.nativeArchiveBinding, 'unpaired',
+      'a newly created local game must not inherit the prior native archive pairing');
     assert.deepEqual(freshNativeSave.disciples[0].tags, [19, 4], 'native tag order follows the user toggle order, not FormData DOM order');
     assert.equal(freshNativeSave.disciples[0].name, '司馬長風');
     assert.deepEqual(freshNativeSave.disciples[0].nativeNameParts, { namel: '司馬', namef: '長風' });

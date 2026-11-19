@@ -933,7 +933,10 @@ function projectNativePersonScalars(source, person, {
   copyBoolean('ispet', person.isPet);
   copyBoolean('onevent', person.onevent);
   copyBoolean('nomoney', person.nomoney);
-  copyBoolean('onchange', person.nativeOnChange);
+  // Imported dirty bits are authoritative when already set. Some local game
+  // snapshots keep nativeOnChange=false after an export, so blindly copying
+  // that stale scalar would erase a setter side effect from the archive.
+  copyBoolean('onchange', source.onchange === true || person.nativeOnChange);
   copyBoolean('_onstar', person.nativeOnStar);
   if (person.nativeBornKnown !== false) copyBoolean('born', person.nativeBorn);
   copyBoolean('dojob1', person.nativeDojob1);
@@ -1746,7 +1749,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
     const projected = {
       ...equipmentProjection.record,
       _live: Boolean(person.alive),
-      onchange: scalarProjection.nativeSetterChanged
+      onchange: scalarProjection.nativeSetterChanged || source.onchange === true
         ? true
         : typeof person.nativeOnChange === 'boolean' ? person.nativeOnChange : true,
     };

@@ -150,6 +150,7 @@ let equipmentInventoryPage = 0;
 let secondaryRoute = null;
 let nativeArchiveCache = null;
 let nativeArchiveLoading = false;
+let nativeArchiveReadGeneration = 0;
 let nativeArchiveViewKind = 'deadPeople';
 let nativeArchiveQuery = '';
 let nativeArchivePageIndex = 0;
@@ -199,6 +200,18 @@ function persistGame(source = game, nativeArchive = null) {
 
 function nativeArchiveIsUnpaired() {
   return game?.nativeArchiveBinding === 'unpaired';
+}
+
+function invalidateNativeArchiveRead(clearCache = true) {
+  nativeArchiveReadGeneration += 1;
+  nativeArchiveLoading = false;
+  if (clearCache) nativeArchiveCache = null;
+}
+
+function nativeArchiveReadIsCurrent(generation, requestedGame) {
+  return generation === nativeArchiveReadGeneration
+    && game === requestedGame
+    && !nativeArchiveIsUnpaired();
 }
 
 function announceUnpairedNativeArchive(includeGameBackup = false) {
@@ -1842,18 +1855,25 @@ async function openNativeArchive(view = 'deadPeople') {
   nativeArchiveSelectedIndex = null;
   secondaryRoute = 'native-archive';
   if (nativeArchiveIsUnpaired()) {
-    nativeArchiveCache = null;
-    nativeArchiveLoading = false;
+    invalidateNativeArchiveRead();
     render();
     announceUnpairedNativeArchive();
     return;
   }
   render();
   if (nativeArchiveCache || nativeArchiveLoading) return;
+  const generation = nativeArchiveReadGeneration;
+  const requestedGame = game;
   nativeArchiveLoading = true;
   render();
-  nativeArchiveCache = await loadNativeSaveArchiveAsync();
-  nativeArchiveLoading = false;
+  let archive;
+  try {
+    archive = await loadNativeSaveArchiveAsync();
+  } finally {
+    if (generation === nativeArchiveReadGeneration) nativeArchiveLoading = false;
+  }
+  if (!nativeArchiveReadIsCurrent(generation, requestedGame)) return;
+  nativeArchiveCache = archive;
   render();
   if (!nativeArchiveCache) announce('找不到本機原生封存；請先到「設置與存檔」匯入原生存檔。', 'warning');
 }
@@ -3862,7 +3882,10 @@ async function exportNativeArchive() {
     announceUnpairedNativeArchive();
     return;
   }
+  const generation = nativeArchiveReadGeneration;
+  const exportGame = game;
   const sourceArchive = await loadNativeSaveArchiveAsync();
+  if (!nativeArchiveReadIsCurrent(generation, exportGame)) return;
   if (!sourceArchive) {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
     return;
@@ -3878,12 +3901,12 @@ async function exportNativeArchive() {
     projectedDeathRelationPersonIds, skippedDeathRelationPersonIds,
     projectedPersonalHistoryRows, skippedPersonalHistoryRows,
     projectedPersonFaceIds, skippedPersonFaceIds,
-  } = projectNativeDeadPersonArchive(sourceArchive, game);
+  } = projectNativeDeadPersonArchive(sourceArchive, exportGame);
   const blob = new Blob([stringifyLosslessJson(archive)], { type: 'application/json' });
   const link = document.createElement('a');
   const url = URL.createObjectURL(blob);
   link.href = url;
-  link.download = `${game.sectName}-原生資料封存.json`;
+  link.download = `${exportGame.sectName}-原生資料封存.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 0);
   announce(projectedIds.size || projectedLivePersonIds.size || projectedPartialLivePersonIds.size || projectedDeathRelationPersonIds.size
@@ -3901,14 +3924,17 @@ async function exportNativeSaveZip() {
     announceUnpairedNativeArchive(true);
     return;
   }
+  const generation = nativeArchiveReadGeneration;
+  const requestedGame = game;
   const sourceArchive = await loadNativeSaveArchiveAsync();
+  if (!nativeArchiveReadIsCurrent(generation, requestedGame)) return;
   if (!sourceArchive) {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning', {
       label: '下載 JSON 備份', onClick: exportSave,
     });
     return;
   }
-  const exportGame = structuredClone(game);
+  const exportGame = structuredClone(requestedGame);
   const sourcePersonalHistoryCount = Array.isArray(sourceArchive?.persons_log?.records)
     ? sourceArchive.persons_log.records.length : 0;
   const {
@@ -4088,6 +4114,7 @@ app.addEventListener('submit', async (event) => {
       founderSexCode: selectedFounderSexCode,
       founderAppearance: [...nativeStartAppearance],
     });
+    game.nativeArchiveBinding = 'unpaired';
     nativeExileConfirmation = null;
     displayedNativeDate = currentSeasonLabel(game);
     syncBattleTeamFromNative();
@@ -4828,7 +4855,10 @@ app.addEventListener('click', async (event) => {
     await exportNativeSaveZip();
   } else if (action === 'reload') {
     cancelPendingSeasonAdvance();
-    game = withNativeLoadEvent178(await loadSavedGameAsync());
+    invalidateNativeArchiveRead();
+    const loadedGame = withNativeLoadEvent178(await loadSavedGameAsync());
+    invalidateNativeArchiveRead();
+    game = loadedGame;
     nativeChoicePausedForInfoKey = null;
     nativeExileConfirmation = null;
     displayedNativeDate = game ? currentSeasonLabel(game) : null;
@@ -4837,7 +4867,6 @@ app.addEventListener('click', async (event) => {
     nativeChampionshipEntered = false;
     nativeChampionshipPrizeId = null;
     syncBattleTeamFromNative();
-    nativeArchiveCache = null;
     secondaryRoute = null;
     render();
     announce(game ? '已讀取本機存檔。' : '找不到可讀取的存檔。', game ? 'success' : 'warning');
@@ -5036,6 +5065,7 @@ app.addEventListener('click', async (event) => {
       nativeChampionshipDialogOpen = false;
       nativeChampionshipEntered = false;
       nativeChampionshipPrizeId = null;
+      invalidateNativeArchiveRead();
       game = withNativeLoadEvent178(payload.game);
       nativeExileConfirmation = null;
       displayedNativeDate = currentSeasonLabel(game);
@@ -5082,11 +5112,11 @@ document.addEventListener('change', async (event) => {
     }
     const stored = await persistGame(imported);
     if (!stored) throw new Error('browser storage unavailable');
+    invalidateNativeArchiveRead();
     game = imported;
     nativeExileConfirmation = null;
     displayedNativeDate = currentSeasonLabel(game);
     syncBattleTeamFromNative();
-    nativeArchiveCache = null;
     secondaryRoute = null;
     cancelPendingSeasonAdvance();
     selectedId = game.disciples[0]?.id ?? 1;
