@@ -110,10 +110,10 @@
       "status": "CONFIRMED_ONLY_IF_CONSTRUCTOR_PATH_RUNS_AND_READ_RETURNS_EXACTLY_16",
       "condition": "read return value == 16",
       "mechanism": "the four-word bootstrap buffer is overwritten by the OS bytes; helper returns a success flag",
-      "fallback": "the failure path and its time/clock/counter/PID inputs are pinned; exact seed mixing remains unresolved"
+      "fallback": "the failure path, SpookyHash V2 transform, and input layout are hash-pinned; concrete runtime inputs and startup execution remain unobserved"
     },
     "fallback_seed_generation": {
-      "status": "PASS_HASH_PINNED_ENTROPY_FAILURE_FALLBACK_PARTIALLY_MAPPED",
+      "status": "PASS_HASH_PINNED_ENTROPY_FAILURE_FALLBACK_TRANSFORM_MAPPED",
       "entry_condition": "The 16-byte OS entropy helper returns false; the branch at 0x17AD28 then falls through into the fallback block.",
       "entropy_failure_conditions": [
         "/dev/urandom and the fallback /dev/random open both fail.",
@@ -126,8 +126,73 @@
         "getpid result",
         "opaque helper output from 0x0069A270"
       ],
-      "observed_transform": "The fallback calls helper 0x0059E540 on seed material, calls helper 0x00213628 twice (each loads two 64-bit words and XORs them), then calls 0x0059E540 with W1=0x30; the caller copies 16 output bytes into the state buffer at 0x0017AE00.",
-      "semantic_limit": "The exact 0x0059E540 transform and resulting four state words are not identified; this evidence does not claim an exact fallback-state implementation.",
+      "observed_transform": "Helper 0x0059E540 is the installed Unity SpookyHash V2 Hash128 path. Each input string is hashed with both 64-bit seed words initialized to zero; helper 0x00213628 XOR-folds each 128-bit string hash to one 64-bit word. The final zero-seeded 128-bit hash consumes exactly 48 bytes: gettimeofday-derived time, clock_gettime_nsec_np result, first string hash XOR, sign-extended OSAtomicAdd32Barrier result, sign-extended getpid result, second string hash XOR. Its two little-endian 64-bit outputs are copied as the four uint32 RNG state words at 0x0017AE00.",
+      "hash_helper": {
+        "algorithm": "SpookyHash V2 Hash128",
+        "entry_va": "0x0059E540",
+        "short_input_path": "length <= 191 bytes branches to 0x0059E200; short path processes 32-byte chunks and the remaining tail",
+        "long_input_path": "length >= 192 bytes uses 96-byte blocks and the 0xDEADBEEFDEADBEEF state constant",
+        "classification_evidence": "hash-pinned ARM64 threshold, short-path branch, block stride, and constant match the Unity SpookyHash V2 implementation; this identifies the shipped helper, not startup execution",
+        "string_inputs": [
+          {
+            "source": "pointer loaded from global slot 0x01CFC150",
+            "length": "strlen",
+            "seed_words": [
+              0,
+              0
+            ],
+            "fold": "XOR of the two uint64 output words"
+          },
+          {
+            "source": "pointer returned by helper 0x0069A270",
+            "length": "strlen",
+            "seed_words": [
+              0,
+              0
+            ],
+            "fold": "XOR of the two uint64 output words"
+          }
+        ],
+        "final_material": [
+          {
+            "byte_offset": 0,
+            "byte_length": 8,
+            "value": "gettimeofday-derived time helper 0x00208174 result"
+          },
+          {
+            "byte_offset": 8,
+            "byte_length": 8,
+            "value": "clock helper 0x00812510 result"
+          },
+          {
+            "byte_offset": 16,
+            "byte_length": 8,
+            "value": "first string's SpookyHash output words XORed together"
+          },
+          {
+            "byte_offset": 24,
+            "byte_length": 8,
+            "value": "sign-extended OSAtomicAdd32Barrier result"
+          },
+          {
+            "byte_offset": 32,
+            "byte_length": 8,
+            "value": "sign-extended getpid result"
+          },
+          {
+            "byte_offset": 40,
+            "byte_length": 8,
+            "value": "second string's SpookyHash output words XORed together"
+          }
+        ],
+        "final_material_bytes": 48,
+        "seed_words_for_final_hash": [
+          0,
+          0
+        ],
+        "state_output_bytes": 16
+      },
+      "semantic_limit": "The deterministic transform and input layout are mapped, but runtime string contents, time/clock readings, counter value, PID, and whether the fallback path executed are not observed; no concrete fallback RNG state is claimed.",
       "calls": [
         {
           "va": "0x0017AD2C",
@@ -142,7 +207,7 @@
         {
           "va": "0x0017AD6C",
           "target_va": "0x0059E540",
-          "role": "opaque seed-material helper"
+          "role": "SpookyHash V2 string hash"
         },
         {
           "va": "0x0017AD7C",
@@ -167,7 +232,7 @@
         {
           "va": "0x0017ADC8",
           "target_va": "0x0059E540",
-          "role": "opaque seed-material helper"
+          "role": "SpookyHash V2 environment-string hash"
         },
         {
           "va": "0x0017ADDC",
@@ -177,9 +242,13 @@
         {
           "va": "0x0017ADF8",
           "target_va": "0x0059E540",
-          "role": "final opaque seed-material helper"
+          "role": "final SpookyHash V2 state hash"
         }
-      ]
+      ],
+      "global_slots": {
+        "identity_string_pointer": "0x01CFC150",
+        "atomic_counter": "0x01DEA69C"
+      }
     },
     "unity_random_state_write": {
       "status": "CONFIRMED_IN_CONSTRUCTOR_SUCCESS_PATH; STARTUP_EXECUTION_UNCONFIRMED",
@@ -360,7 +429,7 @@
       {
         "va": "0x0017AD6C",
         "word": "0x94108DF5",
-        "role": "opaque seed-material helper",
+        "role": "SpookyHash V2 string hash",
         "decoded": "BL 0x0059E540"
       },
       {
@@ -390,7 +459,7 @@
       {
         "va": "0x0017ADC8",
         "word": "0x94108DDE",
-        "role": "opaque seed-material helper",
+        "role": "SpookyHash V2 environment-string hash",
         "decoded": "BL 0x0059E540"
       },
       {
@@ -402,7 +471,7 @@
       {
         "va": "0x0017ADF8",
         "word": "0x94108DD2",
-        "role": "final opaque seed-material helper",
+        "role": "final SpookyHash V2 state hash",
         "decoded": "BL 0x0059E540"
       },
       {
@@ -442,6 +511,70 @@
         "va": "0x0017AE00",
         "word": "0xA9002668",
         "role": "final helper output copied as 16-byte state"
+      },
+      {
+        "va": "0x0059E570",
+        "word": "0xF102FC3F",
+        "role": "SpookyHash V2 short/long length compare"
+      },
+      {
+        "va": "0x0059E574",
+        "word": "0x540001E8",
+        "role": "SpookyHash V2 192-byte branch",
+        "decoded": "B.HI 0x0059E5B0"
+      },
+      {
+        "va": "0x0059E5AC",
+        "word": "0x17FFFF15",
+        "role": "SpookyHash V2 short-input branch",
+        "decoded": "B 0x0059E200"
+      },
+      {
+        "va": "0x0059E5B0",
+        "word": "0xD297DDED",
+        "role": "SpookyHash V2 0xDEADBEEF state constant"
+      },
+      {
+        "va": "0x0059E714",
+        "word": "0x91018129",
+        "role": "SpookyHash V2 96-byte long block stride"
+      },
+      {
+        "va": "0x0059E200",
+        "word": "0xD297DDEB",
+        "role": "SpookyHash V2 short-hash entry"
+      },
+      {
+        "va": "0x0059E210",
+        "word": "0x9240102D",
+        "role": "SpookyHash V2 short-tail length mask"
+      },
+      {
+        "va": "0x0017AD3C",
+        "word": "0xD000DC08",
+        "role": "fallback identity-string pointer slot",
+        "decoded": "ADRP/ADD -> 0x01CFC150"
+      },
+      {
+        "va": "0x0017AD84",
+        "word": "0x9000E381",
+        "role": "fallback atomic-counter slot",
+        "decoded": "ADRP/ADD -> 0x01DEA69C"
+      },
+      {
+        "va": "0x0017AD54",
+        "word": "0xA901FFFF",
+        "role": "zero first string-hash seed words"
+      },
+      {
+        "va": "0x0017ADB8",
+        "word": "0xA901FFFF",
+        "role": "zero second string-hash seed words"
+      },
+      {
+        "va": "0x0017ADE4",
+        "word": "0xA901FFFF",
+        "role": "zero final seed-hash seed words"
       }
     ],
     "native_internal_call_resolver": {
@@ -455,7 +588,7 @@
   "unconfirmed": [
     "whether helper 0x2040EC invokes the constructor pointer passed from initializer function 0x17AE34, and the initializer table entry's execution/order in a particular app process",
     "the actual OS entropy bytes and concrete process-start Random state",
-    "the exact fallback transform and resulting four state words when either open fails or read is not exactly 16 bytes",
+    "runtime fallback string contents, time/clock/counter/PID values, and resulting four state words",
     "the first runtime Random call across Unity lifecycle and user interaction paths",
     "full gameplay sequence equivalence to the JavaScript prototype"
   ],
@@ -526,22 +659,22 @@
       }
     ],
     "deep_provider_availability": {
-      "ghidra": "unavailable: JDK ownership probe timed out",
+      "ghidra": "REA Ghidra 12.1.4 accepted the hash-pinned target; function analysis and procedure-info requests exceeded the Codex client 300-second deadline and yielded no REA Evidence; no Ghidra output is used here",
       "hopper": "unavailable: launcher missing",
       "ida": "unavailable: not configured",
       "kuna": "unavailable: not configured"
     },
-    "raw_word_source": "hash-pinned UnityFramework bytes; VA=file offset for __TEXT because REA reports vmaddr=0/fileoff=0"
+    "raw_word_source": "hash-pinned UnityFramework bytes; VA=file offset for __TEXT because REA reports vmaddr=0/fileoff=0; instruction spellings independently inspected with Apple otool"
   },
   "source_tool_output_sha256": {
     "sources": {
       "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
       "/Applications/建立门派.app/Wrapper/ProductName.app/ProductName": "4b8d7973de58af1ac45519615d8318fa7407e50d439464b4de9967bf2cb992f7",
       "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
-      "research/evidence/native-unity-rng-boundary-analysis.json": "12dff49c992a53357e35d157229e23fdf0e6450c0c7f38dfa1b509e9c8474743",
+      "research/evidence/native-unity-rng-boundary-analysis.json": "56e6a73bed6d6367ef33c759d50ed52b4673bdbeff6f1d8a5ce8819b768136d4",
       "research/evidence/rea-unity-macho.json": "8105e07496f2bb63c56d1ed5f6a0cfe5adec63b22f9d50a258b7c6cbc133458f",
-      "src/native-unity-rng.mjs": "3913b8a01a489225f498e609cac0c5c2175d465510e437fea0c7363ea1dcbb10",
-      "scripts/analyze_native_unity_rng_boundary.py": "3b0cc7f670207a721d19bab57976f3e4ffec9703409bc771118462bd1632f6af",
+      "src/native-unity-rng.mjs": "fe874a7b5e969776d14ff37c48f8bbc205488f1378ded58b87de50f669a7c7da",
+      "scripts/analyze_native_unity_rng_boundary.py": "b4ff17abbb909e0787e095b583ad313d70e40e26034970988ea09b193d8489a3",
       ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
       ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
       ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.txt": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
@@ -549,17 +682,17 @@
     },
     "tools": {
       "/Library/Developer/CommandLineTools/usr/bin/python3": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
-      "/usr/bin/file": "8014815e1028410f48966f1880f99c842a5678cf2fcaa010e8d7e9e498f651d0",
+      "/usr/bin/file": "d8e4b968f4b77c651d8f250aac8425d6fb0bba4049d3c1a897d2e86b8a70e8df",
       "/Library/Developer/CommandLineTools/usr/bin/llvm-otool": "bb522e392b7834c29ff579ba8c9259293229163e0fd28b7c64d323d7a858f9d4",
       "/Library/Developer/CommandLineTools/usr/bin/llvm-nm": "06cf29c8e3d60ab11959e6d75618d43e2c43f618b79fc56abd3749c0a43ad587",
       "/Library/Developer/CommandLineTools/usr/bin/llvm-objdump": "dfc9b8179ea5e3af99064ac2b062d5237d09b5b92482f724b5ba98ca0dec9f55"
     },
     "output_sha256_scope": "SHA-256 over canonical UTF-8 JSON serialization with this output_sha256 field omitted; sorted keys, compact separators, no trailing newline",
-    "analyzer_sha256": "713cb05241ef2ed993c76955140c4325f64b569cc007dadc67202e00e9b625e0",
+    "analyzer_sha256": "5fba5ff428043ad5dac4f4eecf0c4c9bc2cb6d8143eb910ac29e1f508979f58c",
     "managed_corpus_sha256": {
       ".research-cache/cpp2il-isil/IsilDump": "efb834fe861219e3410253ae849ac5b98c241e7fffb912bdd616939f79807bc7",
       ".research-cache/cpp2il-output/DiffableCs": "0c0bfba52a4fd08335ddc59b47e9d845ebc24101d1d2959a45395d28d34baa58"
     },
-    "output_sha256": "19eff925ba59c92f6eb167280036975d683b59033ec12fc71b5631672ca1a90f"
+    "output_sha256": "bcedd8301f72b10342f59c4e68cfa246a1db8d0539ab1c8b0e791a68e74b84f3"
   }
 }

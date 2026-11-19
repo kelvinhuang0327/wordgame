@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT57_SECT_WRITERS_AND_FORMATTER",
+  "target": {
+    "application_version": "1.368",
+    "build": "4",
+    "architecture": "arm64"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/List`1.txt": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "dispatch": {
+    "table_va": "0x1a99f40",
+    "entry_va": "0x1a99fae",
+    "halfword": "0x19ef",
+    "branch_base_va": "0xad1d1c",
+    "branch_target_va": "0xad84d8"
+  },
+  "writers": {
+    "root_addhistorya_calls": [
+      "0x00B13164",
+      "0x00B1B630"
+    ],
+    "array_length": 6,
+    "sect_writer_contexts": [
+      {
+        "callsite": "0x00B13164",
+        "paired_person_addhistory_callsite": "0x00B130D4",
+        "personal_receiver_register": "X21",
+        "array_slots": [
+          "list[0]=57",
+          "list[1]=X21.id",
+          "list[2]=X19._fami",
+          "list[3]=X19.id",
+          "list[4]=X23.categoryId",
+          "list[5]=X23.nativeId"
+        ]
+      },
+      {
+        "callsite": "0x00B1B630",
+        "paired_person_addhistory_callsite": "0x00B1B568",
+        "personal_receiver_register": "X19",
+        "preceding_gated_person_addhistory_callsite": "0x00B1B4AC",
+        "array_slots": [
+          "list[0]=57",
+          "list[1]=X19.id",
+          "list[2]=-1; stored at 0x00B1B4B4 immediately before the second cluster continues",
+          "list[3]=person.enemy.get_Item(X20); X31+0x10 is the generic Int32 return buffer",
+          "list[4]=X26.categoryId",
+          "list[5]=X26.nativeId"
+        ]
+      }
+    ],
+    "person_fields": {
+      "id_offset": "0x28",
+      "family_offset": "0x94"
+    },
+    "formatter_call": "root.addhistorya -> history.re at 0x00B72D1C",
+    "personal_call_contexts": [
+      {
+        "callsite": "0x00B130D4",
+        "receiver_register": "X21",
+        "payload_fields_after_event": [
+          "X21.id",
+          "X19._fami",
+          "X19.id",
+          "X23.categoryId",
+          "X23.nativeId"
+        ],
+        "paired_sect_callsite": "0x00B13164"
+      },
+      {
+        "callsite": "0x00B1B4AC",
+        "receiver_register": "X21",
+        "gate": "X21._guest == false; a true value branches to 0x00B1B4B8 and skips this call",
+        "payload_fields_after_event": [
+          "X19.id",
+          "-1",
+          "generated int at X31+0x10",
+          "X26.categoryId",
+          "X26.nativeId"
+        ]
+      },
+      {
+        "callsite": "0x00B1B568",
+        "receiver_register": "X19",
+        "payload_fields_after_event": [
+          "X19.id",
+          "local int at X31+0x0C",
+          "generated int at X31+0x10",
+          "X26.categoryId",
+          "X26.nativeId"
+        ],
+        "paired_sect_callsite": "0x00B1B630"
+      }
+    ],
+    "trigger_boundary": "The second cluster has multiple incoming person.adday branches; the pinned _guest gate only conditions the 0x00B1B4AC personal row and does not establish a unique event-57 expiry trigger.",
+    "second_sect_list3_source": {
+      "owner_field": "person.enemy : List<Int32> at +0x150",
+      "index_register": "X20",
+      "callsite": "0x00B1B468 BL 0xD0192C",
+      "callee": "System.Collections.Generic.List<T>.get_Item(System.Int32 index)",
+      "result_use": "the Int32 return value at X31+0x10 is stored as sect list[3] at 0x00B1B5FC",
+      "source_hash": "7a3f5c9890643bd3b428fc555770f5091ca5389577fe7fe2b1b4835facb7018d"
+    }
+  },
+  "formatter": {
+    "output_slot_count": 6,
+    "output_slot_order": [
+      "event0 + root.ints['year'] + event1 + fami{list[1]} + de",
+      "info{list[2]}",
+      "eventt550",
+      "name{list[3]}",
+      "eventt551",
+      "equip{list[4]}_{list[5]}"
+    ],
+    "localized_text": {
+      "eventt550": "對",
+      "eventt551": "心生好感，贈送了法寶",
+      "fami": "出身 ",
+      "de": "的"
+    },
+    "string_literals": {
+      "event0": {
+        "slot_va": "0x1e6af30",
+        "literal_handle": "0xa0004b29",
+        "metadata_literal_index": 9620,
+        "load_pc": "0xad8544"
+      },
+      "event1": {
+        "slot_va": "0x1e6af40",
+        "literal_handle": "0xa0004b2d",
+        "metadata_literal_index": 9622,
+        "load_pc": "0xad85a4"
+      },
+      "fami": {
+        "slot_va": "0x1e6bd40",
+        "literal_handle": "0xa0004ead",
+        "metadata_literal_index": 10070,
+        "load_pc": "0xad85f4"
+      },
+      "de": {
+        "slot_va": "0x1e6a4f0",
+        "literal_handle": "0xa0004899",
+        "metadata_literal_index": 9292,
+        "load_pc": "0xad8640"
+      },
+      "info": {
+        "slot_va": "0x1e6cf80",
+        "literal_handle": "0xa000533d",
+        "metadata_literal_index": 10654,
+        "load_pc": "0xad86a4"
+      },
+      "eventt550": {
+        "slot_va": "0x1e6b6b8",
+        "literal_handle": "0xa0004d0b",
+        "metadata_literal_index": 9861,
+        "load_pc": "0xad9eec"
+      },
+      "name": {
+        "slot_va": "0x1e6e478",
+        "literal_handle": "0xa000587b",
+        "metadata_literal_index": 11325,
+        "load_pc": "0xad9f30"
+      },
+      "eventt551": {
+        "slot_va": "0x1e6b6c0",
+        "literal_handle": "0xa0004d0d",
+        "metadata_literal_index": 9862,
+        "load_pc": "0xad9f64"
+      },
+      "equip": {
+        "slot_va": "0x1e6ace8",
+        "literal_handle": "0xa0004a97",
+        "metadata_literal_index": 9547,
+        "load_pc": "0xad9fc4"
+      }
+    },
+    "negative_list1_branch": "0x00AD9DE0; not used by the two pinned writers whose list[1] is person.id"
+  },
+  "basis": "Hash-pinned primary history.re dispatch, ARM64 writer/output-store/call-context anchors, StringLiteral handles, Cpp2IL person field offsets, synchronous root.addhistorya call, and localized TextAsset values."
+}

@@ -34,6 +34,18 @@
     {
       "path": "research/evidence/equipment-generation-analysis.json",
       "scope": "createquip category, effect-table, and generated effect-value behavior"
+    },
+    {
+      "path": "research/evidence/native-createquip-cttypes-analysis.json",
+      "scope": "root.ctypes constructor values, category indexing, and subtype truncation; scene-load replacement remains unresolved"
+    },
+    {
+      "path": "research/evidence/native-createquip-cttypes-load-analysis.json",
+      "scope": "read-only scene/type-tree and startup check; scene-load replacement of root.ctypes is unresolved"
+    },
+    {
+      "path": "research/evidence/native-equip-get-name-analysis.json",
+      "scope": "hash-pinned equip.get_name/equip.initname format, suffix index range, and level-gated soulname write"
     }
   ],
   "cwtime_forge_completion": {
@@ -86,19 +98,22 @@
     "implemented": [
       "Imported W6 completion passes the saved p0 maker ID (or the native missing-key default zero) into equipment creation.",
       "Newly created gear preserves its maker and native category-scoped ID while retaining a separate local UI ID.",
+      "Generated equipment uses the statically recovered equip.initname format and suffix index bounds; concrete suffix selection remains dependent on unresolved Unity RNG state.",
       "The recovered creator side effect writes the exact four-integer event-11 payload and the local gear list refreshes the equipment panel.",
       "Imported W5/W6 cwtime reads work{type}build through mydicbool.get_Item and returns before recipe settlement when the value is false or absent."
     ],
     "estimated": [
       "UnityEngine.Random state and exact sampling distribution.",
-      "Generated subtype/display-name parity and complete native-app UI/runtime timing parity."
+      "Concrete W6 category, subtype, effect, condition, and suffix output depends on Unity RNG state; the statically recovered name format is implemented, but the effective cttypes values remain conditional on the unverified scene-load override path.",
+      "Complete native-app UI/runtime timing parity."
     ],
     "fresh_game_scope": "Fresh-game W6 production still uses the explicitly labeled prototype flow; this evidence-derived branch applies to imported native saves."
   },
   "confidence": "Derived from same-build hash-pinned ARM64/Ghidra and Cpp2IL ISIL evidence, corroborated by the separate native work-role and equipment-generation analyses.",
   "remaining_unknowns": [
     "Unity RNG sequence parity for category, subtype, effects, and condition rolls.",
-    "Exact generated display-name source/template and controlled original-app crafting comparison.",
+    "Whether a scene-load path overrides root.cttypes after its statically recovered constructor initialization.",
+    "Controlled original-app crafting input/output comparison.",
     "Original wall-clock callback cadence and full visible inventory conversion."
   ]
 }

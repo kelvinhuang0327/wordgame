@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_INFOHISTORY_EVENT79_NO_FAMILY_PERSONAL_FORMATTER",
+  "method": "infohistory.re(System.Int32[] list)",
+  "authority": "hash-pinned UnityFramework bytes, IL2CPP metadata, Cpp2IL ISIL, and same-build TextAsset",
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "dispatch": {
+    "range": [
+      78,
+      142
+    ],
+    "index_expression": "eventId - 78",
+    "table_va": "0x1a9a452",
+    "branch_base_va": "0xaf89e4",
+    "event79": {
+      "entry_va": "0x1a9a454",
+      "entry_halfword": "0x103b",
+      "formatter_target_va": "0xafcad0"
+    }
+  },
+  "event79_no_family": {
+    "native_input": [
+      "nativeYear",
+      79,
+      "familyCode=-1",
+      "partnerPersonId"
+    ],
+    "family_sentinel_read": {
+      "instruction_va": "0x00afcaf8",
+      "payload_offset": 2,
+      "comparison": "familyCode + 1 == 0"
+    },
+    "fallback_target_va": "0x00b00f04",
+    "output_array_length": 3,
+    "ordered_segments": [
+      "event0 + list[0].ToString() + event1 + eventt780",
+      "name{list[3]}",
+      "ieventt790"
+    ],
+    "input_reads": {
+      "year": {
+        "instruction_va": "0x00b00f58",
+        "array_index": 0
+      },
+      "partnerPersonId": {
+        "instruction_va": "0x00b00ff4",
+        "array_index": 3
+      }
+    },
+    "output_store_calls": [
+      "0x00b00fe4",
+      "0x00b01024",
+      "0x00b0107c"
+    ],
+    "resource_bindings": [
+      {
+        "key": "event0",
+        "role": "localized-resource-key",
+        "global_string_literal_slot_va": "0x1e6af30",
+        "string_literal_handle": "0xa0004b29",
+        "metadata_string_literal_index": 9620,
+        "call_site_va": "0xb00f48",
+        "helper_target_va": "0xcc027c",
+        "resource_text": "第"
+      },
+      {
+        "key": "event1",
+        "role": "localized-resource-key",
+        "global_string_literal_slot_va": "0x1e6af40",
+        "string_literal_handle": "0xa0004b2d",
+        "metadata_string_literal_index": 9622,
+        "call_site_va": "0xb00f8c",
+        "helper_target_va": "0xcc027c",
+        "resource_text": "年 "
+      },
+      {
+        "key": "eventt780",
+        "role": "localized-resource-key",
+        "global_string_literal_slot_va": "0x1e6b878",
+        "string_literal_handle": "0xa0004d7b",
+        "metadata_string_literal_index": 9917,
+        "call_site_va": "0xb00fb8",
+        "helper_target_va": "0xcc027c",
+        "resource_text": "和"
+      },
+      {
+        "key": "name",
+        "role": "dynamic-name-token",
+        "global_string_literal_slot_va": "0x1e6e478",
+        "string_literal_handle": "0xa000587b",
+        "metadata_string_literal_index": 11325,
+        "call_site_va": "0xb01014",
+        "helper_target_va": "0xdf466c"
+      },
+      {
+        "key": "ieventt790",
+        "role": "localized-resource-key",
+        "global_string_literal_slot_va": "0x1e6ce10",
+        "string_literal_handle": "0xa00052e1",
+        "metadata_string_literal_index": 10608,
+        "call_site_va": "0xb0106c",
+        "helper_target_va": "0xcc027c",
+        "resource_text": "日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%"
+      }
+    ],
+    "resource_text": {
+      "event0": "第",
+      "event1": "年 ",
+      "eventt780": "和",
+      "ieventt790": "日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%"
+    }
+  },
+  "limitations": [
+    "This pins the native no-family branch and localized segments; it does not execute the original app.",
+    "Controlled build 1.368 save/reload and rendered-history comparison remain unverified."
+  ]
+}

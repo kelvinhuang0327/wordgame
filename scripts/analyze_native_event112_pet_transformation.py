@@ -93,6 +93,111 @@ def decode_event_text_lookup(binary: bytes, metadata: bytes, segments: list[tupl
     }
 
 
+def verify_event112_sect_raw_segment_trace(binary: bytes,
+                                           segments: list[tuple[int, int, int, str]]) -> dict:
+    # Independently verify the raw ARM64 sequence that allocates the output
+    # String[4], reads the two person IDs, resolves eventt1120, and stores the
+    # four segments at indices 0..3. The shared history token/resource reports
+    # provide the semantic names for those values; this trace binds their
+    # ordering and input offsets to the shipped instruction bytes.
+    expected_words = {
+        0x00AD0C24: 0xAA0003F8,  # MOV X24, X0: retain the input list.
+        0x00ADC6A4: 0x52800081,  # MOV W1, #4
+        0x00ADC6A8: 0x97FDE0C7,  # BL 0xA549C4; String[4] allocation helper.
+        0x00ADC6AC: 0xAA0003F4,  # MOV X20, X0: retain output array.
+        0x00ADC748: 0xAA1403E0,  # MOV X0, X20
+        0x00ADC74C: 0xD2800001,  # MOV X1, #0
+        0x00ADC750: 0x97F9A79B,  # BL 0x9465BC; output slot 0.
+        0x00ADC760: 0x91009300,  # ADD X0, X24, #0x24: input list[1].
+        0x00ADC780: 0x940C5FBB,  # BL 0xDF466C: shared name token helper.
+        0x00ADC788: 0xAA1403E0,  # MOV X0, X20
+        0x00ADC78C: 0x52800021,  # MOV W1, #1
+        0x00ADC790: 0x97F9A78B,  # BL 0x9465BC; output slot 1.
+        0x00ADC7A4: 0xF0009C68,  # ADRP X8, eventt1120 resource page.
+        0x00ADC7A8: 0x9100E108,  # ADD X8, X8, #0x38.
+        0x00ADC7B8: 0x94078EB1,  # BL 0xCC027C: eventt1120 lookup.
+        0x00ADC7C0: 0xAA1403E0,  # MOV X0, X20
+        0x00ADC7C4: 0x52800041,  # MOV W1, #2
+        0x00ADC7C8: 0x97F9A77D,  # BL 0x9465BC; output slot 2.
+        0x00ADC7D8: 0x9100A300,  # ADD X0, X24, #0x28: input list[2].
+        0x00ADC7F0: 0x940C5F9F,  # BL 0xDF466C: shared name token helper.
+        0x00ADC7F8: 0xAA1403E0,  # MOV X0, X20
+        0x00ADC7FC: 0x52800061,  # MOV W1, #3
+        0x00ADC800: 0x97F9A76F,  # BL 0x9465BC; output slot 3.
+    }
+    observed_words = {}
+    for va, expected in expected_words.items():
+        offset = file_offset_for_va(segments, va, 4)
+        actual = struct.unpack_from("<I", binary, offset)[0]
+        if actual != expected:
+            raise ValueError(f"event112 raw segment instruction changed at {va:#x}: {actual:#010x}")
+        observed_words[hex(va)] = f"0x{actual:08X}"
+
+    expected_calls = {
+        0x00ADC6A8: 0x00A549C4,
+        0x00ADC73C: 0x00E00B40,
+        0x00ADC750: 0x009465BC,
+        0x00ADC780: 0x00DF466C,
+        0x00ADC790: 0x009465BC,
+        0x00ADC7B8: 0x00CC027C,
+        0x00ADC7C8: 0x009465BC,
+        0x00ADC7F0: 0x00DF466C,
+        0x00ADC800: 0x009465BC,
+    }
+    for call_pc, expected_target in expected_calls.items():
+        actual_target = branch_target(binary, segments, call_pc)
+        if actual_target != expected_target:
+            raise ValueError(
+                f"event112 raw segment call changed at {call_pc:#x}: "
+                f"{actual_target:#x} != {expected_target:#x}"
+            )
+
+    return {
+        "basis": "hash-pinned UnityFramework ARM64 instruction words, direct llvm-objdump disassembly, and shared hash-pinned history token/resource mappings",
+        "input_list_register": "X24, copied from X0 at 0x00AD0C24",
+        "output_array": {
+            "type": "String[]",
+            "length": 4,
+            "allocation_call_pc": "0x00ADC6A8",
+            "allocation_helper": "0x00A549C4",
+            "result_register": "X20",
+        },
+        "ordered_segments": [
+            {
+                "output_index": 0,
+                "components": ["event0", "year", "event1"],
+                "store_call_pc": "0x00ADC750",
+                "store_helper": "0x009465BC",
+            },
+            {
+                "output_index": 1,
+                "input_list_index": 1,
+                "input_byte_offset": "0x24",
+                "component": "name{ownerPersonId}",
+                "store_call_pc": "0x00ADC790",
+                "store_helper": "0x009465BC",
+            },
+            {
+                "output_index": 2,
+                "component": "eventt1120",
+                "lookup_call_pc": "0x00ADC7B8",
+                "store_call_pc": "0x00ADC7C8",
+                "store_helper": "0x009465BC",
+            },
+            {
+                "output_index": 3,
+                "input_list_index": 2,
+                "input_byte_offset": "0x28",
+                "component": "name{petId}",
+                "store_call_pc": "0x00ADC800",
+                "store_helper": "0x009465BC",
+            },
+        ],
+        "verified_instruction_words": observed_words,
+        "semantic_limit": "This independently confirms raw slot indices, list offsets, and call order; it is not a Ghidra function dossier or a runtime rendering observation.",
+    }
+
+
 def main() -> None:
     source_hashes = {
         str(path.relative_to(PROJECT)) if path.is_relative_to(PROJECT) else str(path): require_hash(path, digest)
@@ -196,6 +301,7 @@ def main() -> None:
             f"event112 sect dispatch changed: table={sect_table:#x}, entry={sect_entry:#x}, "
             f"halfword={sect_halfword:#x}, target={sect_target:#x}"
         )
+    sect_raw_segment_trace = verify_event112_sect_raw_segment_trace(binary, segments)
     for event_id, expected_target in ((110, 0x00ADB2EC), (111, 0x00ADB0D0)):
         entry_for_known_event = sect_table + (event_id - 0x43) * 2
         halfword_for_known_event = decode_halfword(binary, segments, entry_for_known_event)
@@ -319,6 +425,7 @@ def main() -> None:
                 ["eventt1120"],
                 ["name", "petId"],
             ],
+            "raw_arm64_segment_trace": sect_raw_segment_trace,
             "event_text": {
                 "key": "eventt1120",
                 "text": resources["eventt1120"],
@@ -369,12 +476,12 @@ def main() -> None:
             "date_resource_keys": ["event0", "event1"],
             "date_key_basis": "The same sect history formatter uses event0/event1 for the year prefix and unit in hash-pinned event-110/111 branches.",
             "name_token_resolution": token_resolution.get("token_resolvers", {}).get("name", {}).get("token_format"),
-            "semantic_status": "PARTIAL_HASH_PINNED_ISIL_BRANCH_AND_DISPATCH",
-            "note": "The branch stores four ordered output slots. Date and name-token mappings reuse hash-pinned shared formatters, and eventt1120 is directly pinned through the metadata StringLiteral lookup. REA/Ghidra dossier and original-app rendering comparison remain unavailable.",
+            "semantic_status": "PARTIAL_HASH_PINNED_ISIL_BRANCH_RAW_ARM64_SEGMENT_TRACE_AND_DISPATCH",
+            "note": "The four output indices and owner/pet input offsets are independently checked against raw ARM64 bytes and a direct llvm-objdump disassembly; date, name-token, and event-text meanings reuse hash-pinned shared mappings. A REA/Ghidra function dossier and original-app rendering comparison remain unavailable.",
         },
         "limitations": [
-            "Sect event112 segment ordering is derived from hash-pinned ISIL instruction flow and shared resource mappings, not a completed REA/Ghidra dossier.",
-            "A focused REA/Ghidra analyze_function request timed out after the 450-second client deadline; no function dossier was returned.",
+            "Raw ARM64 and independent llvm-objdump evidence now corroborate event112 segment indices and owner/pet input offsets; a complete REA/Ghidra function dossier remains unavailable.",
+            "The focused REA/Ghidra analyze_function request timed out at the 300-second client deadline; no function dossier was returned.",
             "Original-app personal-history wrapping and refresh timing were not dynamically compared.",
             "Shared person.adday RNG order outside the verified event-112 early return remains incomplete.",
         ],

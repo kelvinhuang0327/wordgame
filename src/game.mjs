@@ -26,6 +26,10 @@ import {
   refreshNativeWaimenMaximum,
   updateNativeWaimenSpeed,
 } from './native-overview-ledgers.mjs';
+import {
+  isNativeInt64, NATIVE_INT64_MAX, nativeInt32Projection, nativeInt64BigInt, nativeInt64Calendar,
+  nativeInt64Value, parseLosslessJson, stringifyLosslessJson,
+} from './native-int64.mjs';
 
 export { NATIVE_AUTO_RECRUITMENT_APPRENTICE_LIMITS };
 
@@ -147,7 +151,9 @@ const NATIVE_WORK_MEMBER_SLOT_LIMIT = 10;
 const EXPLORATION_TARGET_IDS = new Set([...EXPLORATION_TARGETS, ...SPECIAL_EXPLORATION_TARGETS].map((target) => target.id));
 const STANDARD_EXPLORATION_TARGET_IDS = new Set(EXPLORATION_TARGETS.map((target) => target.id));
 
-const clone = (value) => JSON.parse(JSON.stringify(value));
+const clone = (value) => typeof globalThis.structuredClone === 'function'
+  ? globalThis.structuredClone(value)
+  : parseLosslessJson(stringifyLosslessJson(value));
 
 function makeEffects() {
   return Array.from({ length: 3 }, () => Array(NATIVE_PERSON_EFFECT_LENGTH).fill(0));
@@ -181,6 +187,18 @@ function makeDisciple({ id, name, realm = 0, layer = 0, exp = 0, linggen, lingge
     nativeBookWriteProgress: 0,
     nativeHistoryEvents: [], legacyPassed: false, legacy: [], alive: true,
   };
+}
+
+// Native root.showinfo rebuilds cached person effects only while the runtime
+// history list is non-empty. This marker tracks personal history appended in
+// the current session; imported persons_log rows are archive data, not entries
+// in that runtime List<Int32[]>.
+function appendNativeRuntimePersonalHistory(person, record) {
+  if (!person || typeof person !== 'object' || Array.isArray(person)) return;
+  person.nativeHistoryEvents ??= [];
+  if (!Array.isArray(person.nativeHistoryEvents)) return;
+  person.nativeHistoryEvents.push(record);
+  person.nativeRuntimeHistoryNonempty = true;
 }
 
 /**
@@ -250,6 +268,10 @@ const NATIVE_PERSON_CONSTRUCTOR_DEFAULTS = Object.freeze({
   // let native checklive use the verified fresh-object values.
   nativeLiveKnown: true,
   nativeOneventKnown: true,
+  nativeIsPetKnown: true,
+  nativeGuestKnown: true,
+  nativeFlyKnown: true,
+  nativeLeaveKnown: true,
   nativeOverviewEligibilityKnown: true,
   // person._fly (+0x68) and nomoney (+0x69) retain fresh-object zero values
   // before any creator-specific changes.
@@ -263,9 +285,11 @@ const NATIVE_PERSON_CONSTRUCTOR_DEFAULTS = Object.freeze({
   // person..ctor allocates an empty List<Int32> for flags (+0xE0).
   // Creator-specific flag mutations are applied afterward by each route.
   nativeFlags: [],
-  // person..ctor creates fresh _history/history lists. The archive candidate
-  // projects their constructor-empty state only while this prototype has not
-  // recorded a personal event; later _history cache population is unresolved.
+  // person..ctor creates fresh _history/history lists. Same-build Cpp2IL
+  // Assembly-CSharp source has only the _history declaration; modeled
+  // personal events append to runtime history (+0x50) and persons_log. The
+  // fresh serialized cache remains empty; imported caches and external writers
+  // are separate unresolved cases.
   nativeHistoryContainersKnown: true,
   // person.dojob1 (+0x135) is zero-initialized by person..ctor; the direct
   // bodies of root.creatperson/showchampion1/dischampion do not store it.
@@ -274,12 +298,17 @@ const NATIVE_PERSON_CONSTRUCTOR_DEFAULTS = Object.freeze({
   nativePetId: -1,
   nativePetIdKnown: true,
   nativeBorn: true,
+  nativeBornKnown: true,
   nativeLvupTime: 0,
   // person..ctor leaves _expspeed at fresh-object zero initialization (+0x118).
   nativeExpSpeed: 0,
   nativeExpSpeedProjectionKnown: true,
   // person..ctor explicitly initializes _lvupsrate (+0x110) to 100.0.
   nativeLvupsrate: 100,
+  // person..ctor leaves _lvupdrate (+0x114) zero-initialized. Its save marker
+  // stays route-specific because later creator/helper writes are not mapped
+  // for every creation path.
+  nativeLvupdrate: 0,
   eventNum: -1,
 });
 
@@ -312,6 +341,7 @@ function applyNativePersonConstructorDefaults(person) {
   // elements are zero-initialized by the runtime.
   person.nativeWork = Array(8).fill(0);
   person.nativeWorkProjectionStatus = 'constructor-default';
+  person.nativeWorkVectorKnown = true;
   // person..ctor allocates a new Int32[8] for _lg_work (+0x128), also zero-filled.
   person.nativeLinggenWork = Array(8).fill(0);
   // person..ctor also allocates an empty List<Int32> for books at +0xB8.
@@ -409,6 +439,10 @@ export function createGame(sectName = '雲棲宗', options = {}) {
   if (founderAppearance) founder.nativeFaceSaveQueued = true;
   if (hasNativeInitialTraits) {
     applyNativePersonConstructorDefaults(founder);
+    founder.nativeCreationCoverage = 'native-root-startgame-founder';
+    // The clean root.startgame founder starts with _lvupdrate=0. The success
+    // cache can be refreshed through a UI expression path, so it stays gated.
+    founder.nativeLvupdrateKnown = true;
     if (founderSexCode === 3 || founderSexCode === 4) {
       // person..ctor allocates empty children/apprentices/friends/refriends/enemy
       // lists and root.startgame's mapped founder stores do not change them.
@@ -783,12 +817,23 @@ export function getNativeChampionshipPrizeCandidates(game) {
     const rows = categories.get(categoryId);
     if (!rows || !Number.isSafeInteger(item?.id)
       || getEquipmentOwner(game, item) !== -1
-      || item?.mar !== false) continue;
+      || item?.mar !== false || item?.nativeMarKnown === false) continue;
     rows.push(item);
   }
   // root.showchampion scans dns.equips categories 0 through 4. Keep each
   // category's backing-dictionary order while applying that outer category order.
   return EQUIPMENT_CATEGORIES.flatMap(({ id }) => categories.get(id));
+}
+
+function hasUniqueNativePersonIds(people) {
+  if (!Array.isArray(people)) return false;
+  const ids = new Set();
+  for (const person of people) {
+    if (!Number.isInteger(person?.id) || person.id < 0 || person.id > 0x7fffffff
+      || ids.has(person.id)) return false;
+    ids.add(person.id);
+  }
+  return true;
 }
 
 /**
@@ -807,32 +852,64 @@ export function getNativeChampionshipMasterEligibility(game, candidate) {
   if (!Array.isArray(game?.disciples)) {
     return { status: 'unknown-master-roster', candidateAge, candidates: [], unresolvedMasterIds: [] };
   }
+  if (!hasUniqueNativePersonIds(game.disciples)) {
+    return {
+      status: 'unknown-master-roster', candidateAge, candidates: [],
+      unresolvedMasterIds: [{ id: null, reason: 'duplicate-or-invalid-native-person-ids' }],
+    };
+  }
 
   const candidates = [];
   const unresolvedMasterIds = [];
   const pickerRows = [];
+  const nativeDictionaryOrder = getProvenNativePersonsDictionaryOrder(game, game.disciples);
+  const pickerRoster = nativeDictionaryOrder ?? game.disciples;
+  const nativeDictionaryOrderKnown = nativeDictionaryOrder !== null;
+  let unknownPickerRowCount = 0;
 
   // showchoosemaster first calls setjobbts(type=1), whose show10job rows use
   // checklivewithonevent, age >= 15, and a 30-row cap. That helper deliberately
   // does not reject onevent; showchoosemaster's later checklive does.
-  for (const master of game.disciples) {
+  for (const master of pickerRoster) {
     if (!hasKnownNativeChampionshipPickerState(master)) {
       unresolvedMasterIds.push({ id: master?.id ?? null, reason: 'unknown-picker-live-state' });
-      // Unknown eligibility may consume one of the native 30 rows. Later local
-      // array entries cannot safely be offered as though the picker had room.
-      break;
+      unknownPickerRowCount += 1;
+      // With exact native ordering, an unknown row can consume a row before
+      // every local entry after it. Without it, continue only to bound whether
+      // the unknown row could change the native 30-person set.
+      if (nativeDictionaryOrderKnown) break;
+      continue;
     }
     if (!isNativeChampionshipPickerRowEligible(master, game)) continue;
     const masterAge = getNativeKnownAge(master);
     if (masterAge === null) {
       unresolvedMasterIds.push({ id: master.id, reason: 'unknown-master-age' });
-      // The age gate runs before the row counter. An unknown age can change
-      // whether later people appear before the native 30-row cutoff.
-      break;
+      unknownPickerRowCount += 1;
+      if (nativeDictionaryOrderKnown) break;
+      continue;
     }
     if (masterAge < NATIVE_CHAMPIONSHIP_MASTER_MIN_AGE) continue;
     pickerRows.push(master);
-    if (pickerRows.length === NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT) break;
+    if (nativeDictionaryOrderKnown
+      && pickerRows.length === NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT) break;
+  }
+
+  const candidateSetUnknownDueToOrder = !nativeDictionaryOrderKnown
+    && (pickerRows.length > NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT
+      || pickerRows.length + unknownPickerRowCount > NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT);
+  if (candidateSetUnknownDueToOrder) {
+    return {
+      status: 'partial-master-roster',
+      candidateAge,
+      candidates: [],
+      unresolvedMasterIds,
+      pickerRowCount: null,
+      pickerRowLimit: NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT,
+      pickerRowLimitReached: true,
+      nativeDictionaryOrderKnown: false,
+      candidateSetUnknownDueToOrder: true,
+      rosterEnumeration: 'local-roster-order-unproven-at-setjobbts-30-row-cap',
+    };
   }
 
   for (const master of pickerRows) {
@@ -864,7 +941,8 @@ export function getNativeChampionshipMasterEligibility(game, candidate) {
     }
   }
   return {
-    status: unresolvedMasterIds.length || pickerRows.length === NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT
+    status: unresolvedMasterIds.length || !nativeDictionaryOrderKnown
+      || pickerRows.length === NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT
       ? 'partial-master-roster' : 'known',
     candidateAge,
     candidates,
@@ -872,7 +950,11 @@ export function getNativeChampionshipMasterEligibility(game, candidate) {
     pickerRowCount: pickerRows.length,
     pickerRowLimit: NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT,
     pickerRowLimitReached: pickerRows.length === NATIVE_CHAMPIONSHIP_MASTER_ROW_LIMIT,
-    rosterEnumeration: 'setjobbts-filter-not-fully-reconstructed',
+    nativeDictionaryOrderKnown,
+    candidateSetUnknownDueToOrder: false,
+    rosterEnumeration: nativeDictionaryOrderKnown
+      ? 'proven-native-dictionary-slot-order'
+      : 'local-roster-order-unproven',
   };
 }
 
@@ -880,7 +962,10 @@ function isNativeChampionshipPickerRowEligible(person, game) {
   if (!person || !Number.isInteger(person.id) || person.id === -1) return false;
   if (person.fly) {
     if (game && typeof game === 'object') applyNativePersonSetLive(game, person, false);
-    else person.alive = false;
+    else {
+      person.alive = false;
+      markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
+    }
     return false;
   }
   return Boolean(person.alive && !person.isPet && !person.leave && !person.guest);
@@ -911,6 +996,9 @@ export function hasPendingNativeChampionship(game) {
  * master's apprentices list without calling person.setmaster.
  */
 export function setNativeChampionshipMasterSelection(game, candidateId, masterId) {
+  if (!hasUniqueNativePersonIds(game?.disciples)) {
+    return { ok: false, status: 'unknown-person-roster' };
+  }
   const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === Number(candidateId));
   const candidate = getDisciple(game, candidateId);
   if (!event || !candidate || !Number.isSafeInteger(Number(masterId))) {
@@ -948,6 +1036,9 @@ export function setNativeChampionshipMasterSelection(game, candidateId, masterId
  * history and equipment writes while keeping remaining roster/UI effects partial.
  */
 export function resolveNativeChampionshipDecision(game, candidateId, decision) {
+  if (!hasUniqueNativePersonIds(game?.disciples)) {
+    return { ok: false, status: 'unknown-person-roster' };
+  }
   const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === Number(candidateId));
   const candidate = getDisciple(game, candidateId);
   if (!event || !candidate) return { ok: false, status: 'missing-pending-candidate' };
@@ -1115,18 +1206,20 @@ function getNativeYearCacheValue(game) {
   const ints = game?.nativeSaveMaps?.ints;
   if (isRecord(ints)) {
     if (!Object.hasOwn(ints, 'year')) return 0;
-    return Number.isSafeInteger(ints.year) ? ints.year : null;
+    return isNativeInt64(ints.year) ? ints.year : null;
   }
-  if (Number.isSafeInteger(game?.nativeYearCache)) return game.nativeYearCache;
+  if (isNativeInt64(game?.nativeYearCache)) return game.nativeYearCache;
   const time = game?.seasonCount;
-  if (!Number.isSafeInteger(time) || time < 0) return null;
-  return time === 0 ? 1 : Math.floor((time - 1) / NATIVE_XUNS_PER_YEAR) + 1;
+  const calendar = nativeInt64Calendar(time);
+  return calendar?.year ?? null;
 }
 
 function captureNativeHistoryYear(game) {
-  const nativeYear = getNativeYearCacheValue(game);
-  const nativeYearKnown = Number.isSafeInteger(nativeYear)
-    && nativeYear >= -0x80000000 && nativeYear <= 0x7fffffff;
+  const nativeYear64 = getNativeYearCacheValue(game);
+  const nativeYearKnown = isNativeInt64(nativeYear64);
+  // person.addhistory reads mydicint's Int64 year, then stores W0 into its
+  // Int32[] payload. Preserve the observed low-32-bit signed conversion.
+  const nativeYear = nativeYearKnown ? nativeInt32Projection(nativeYear64) : null;
   return {
     nativeYear: nativeYearKnown ? nativeYear : null,
     nativeYearKnown,
@@ -1135,8 +1228,9 @@ function captureNativeHistoryYear(game) {
 
 function refreshNativeYearCacheBeforeAdday(game) {
   const time = game?.seasonCount;
-  if (!Number.isSafeInteger(time) || time < 0) return null;
-  const year = Math.floor(time / NATIVE_XUNS_PER_YEAR) + 1;
+  const calendar = nativeInt64Calendar(time);
+  if (!calendar) return null;
+  const { year } = calendar;
   game.nativeYearCache = year;
   const ints = game?.nativeSaveMaps?.ints;
   if (isRecord(ints)) ints.year = year;
@@ -1150,11 +1244,11 @@ function syncNativeTimeAfterAdday(game) {
 
 function syncCalendarFromXunCount(game) {
   // Mirrors root.addday's `time` counter and root.redate's raw ARM64 conversion.
-  const elapsedXuns = Math.max(0, Math.trunc(game.seasonCount));
-  const xunOfYear = elapsedXuns % NATIVE_XUNS_PER_YEAR;
-  game.year = Math.floor(elapsedXuns / NATIVE_XUNS_PER_YEAR) + 1;
-  game.month = Math.floor(xunOfYear / XUNS_PER_MONTH) + 1;
-  game.xun = (xunOfYear % XUNS_PER_MONTH) + 1;
+  const calendar = nativeInt64Calendar(game.seasonCount) ?? nativeInt64Calendar(0);
+  game.seasonCount = calendar.time;
+  game.year = calendar.year;
+  game.month = calendar.month;
+  game.xun = calendar.xun;
   game.season = Math.floor((game.month - 1) / (MONTHS_PER_YEAR / SEASONS.length));
 }
 
@@ -2047,8 +2141,9 @@ function nativeGetPe(game, personId, path = new Set()) {
   }
   if (path.has(personId)) return { status: 'unknown', reason: 'parent-cycle' };
   const person = getDisciple(game, personId);
-  if (!person || ![person.fatherId, person.motherId].every((id) => Number.isInteger(id)
-      && id >= -0x80000000 && id <= 0x7fffffff)) {
+  if (!person
+    || !hasKnownNativeRelationshipIdField(person, 'fatherId', 'nativeFatherKnown')
+    || !hasKnownNativeRelationshipIdField(person, 'motherId', 'nativeMotherKnown')) {
     return { status: 'unknown', reason: 'person-parent-or-age-data', personId };
   }
 
@@ -2081,6 +2176,12 @@ function nativeCheckRelaType0(game, first, second) {
     return { status: 'unknown', reason: 'person-id' };
   }
   if (first.id === second.id) return { status: 'known', related: true };
+  if (!hasKnownNativeRelationshipIdField(first, 'fatherId', 'nativeFatherKnown')
+    || !hasKnownNativeRelationshipIdField(first, 'motherId', 'nativeMotherKnown')
+    || !hasKnownNativeRelationshipIdField(second, 'fatherId', 'nativeFatherKnown')
+    || !hasKnownNativeRelationshipIdField(second, 'motherId', 'nativeMotherKnown')) {
+    return { status: 'unknown', reason: 'parent-relationship-inputs' };
+  }
   const firstParents = [first.fatherId, first.motherId];
   const secondParents = [second.fatherId, second.motherId];
   const sharedDirectParent = firstParents.find((parentId) => Number.isInteger(parentId)
@@ -2106,6 +2207,37 @@ function hasKnownNativePartner(person) {
   return person?.nativePartnerKnown === true
     && (person.partnerId === null || person.partnerId === -1
       || (Number.isInteger(person.partnerId) && person.partnerId >= 0));
+}
+
+function hasKnownNativeRelationshipIdField(person, valueKey, knownKey) {
+  const value = person?.[valueKey];
+  if (!Number.isInteger(value) || value < -0x80000000 || value > 0x7fffffff) return false;
+  if (person[knownKey] === true) return true;
+  if (person[knownKey] === false) return false;
+  return person.nativeRelationshipsKnown === true;
+}
+
+function hasKnownNativeMaster(person) {
+  return hasKnownNativeRelationshipIdField(person, 'masterId', 'nativeMasterKnown');
+}
+
+function hasKnownNativeFami(person) {
+  const fami = person?.fami;
+  if (!Number.isInteger(fami) || fami < -0x80000000 || fami > 0x7fffffff) return false;
+  if (person.nativeFamiKnown === true) return true;
+  if (person.nativeFamiKnown === false) return false;
+  return person.nativeRelationshipsKnown === true;
+}
+
+function hasKnownNativeEnemy0(person) {
+  return hasKnownNativeRelationshipIdField(person, 'enemy0', 'nativeEnemy0Known');
+}
+
+function hasKnownNativeEvent81List(person, key) {
+  const list = person?.[key];
+  const isNativePersonId = (value) => Number.isInteger(value) && value >= 0 && value <= 0x7fffffff;
+  if (!Array.isArray(list) || !list.every(isNativePersonId)) return false;
+  return hasKnownNativePersonList(person, key);
 }
 
 function hasKnownNativePartner0(person) {
@@ -2143,38 +2275,66 @@ function enqueueNativeDeadPersonId(game, person) {
 }
 
 function nativeCheckLive(game, personId) {
-  if (personId === -1) return false;
-  const person = getDisciple(game, personId);
-  if (!person) return false;
-  if (person.fly === true) {
-    // root.checklive calls person.set_live(false); the deadperson append is
-    // conditional on the native onload cache, unlike the live-state store.
-    applyNativePersonSetLive(game, person, false);
-  }
-  return person.alive && !person.isPet && !person.leave && !person.onevent && !person.guest;
+  // Boolean-only consumers must not turn an imported default for a missing
+  // native flag into a live/dead decision. Status-aware callers use the
+  // detailed result directly so they can preserve an unknown branch.
+  const result = nativeCheckLiveWithKnownPrefix(game, personId);
+  return result.status === 'known' && result.eligible;
 }
 
-function nativeCheckLiveWithKnownPrefix(game, personId) {
+function nativeCheckLiveWithKnownPrefix(game, personId, { includeOnevent = true } = {}) {
   if (personId === -1) return { status: 'known', eligible: false };
   const person = getDisciple(game, personId);
   if (!person) return { status: 'known', eligible: false };
-  if (typeof person.fly !== 'boolean') return { status: 'unknown', unknownField: 'fly' };
+  const fly = nativePersonLifecycleFlag(person, '_fly', 'fly');
+  if (fly === null) return { status: 'unknown', unknownField: 'fly' };
 
-  const liveTransition = person.fly === true
+  // root.checklive calls person.set_live(false) for a flying person before it
+  // reads the later lifecycle fields. Keep that known prefix even when a later
+  // field is missing from the imported record.
+  const liveTransition = fly === true
     ? applyNativePersonSetLive(game, person, false) : null;
-  // The setter makes _live false, which proves checklive returns false even
-  // when later eligibility fields are unavailable.
-  if (person.alive === false) return { status: 'known', eligible: false, liveTransition };
-  if (person.isPet === true) return { status: 'known', eligible: false, liveTransition };
-  if (typeof person.isPet !== 'boolean') return { status: 'unknown', unknownField: 'isPet', liveTransition };
-  if (person.alive !== true) return { status: 'unknown', unknownField: 'alive', liveTransition };
-  if (person.leave === true) return { status: 'known', eligible: false, liveTransition };
-  if (typeof person.leave !== 'boolean') return { status: 'unknown', unknownField: 'leave', liveTransition };
-  if (person.onevent === true) return { status: 'known', eligible: false, liveTransition };
-  if (typeof person.onevent !== 'boolean') return { status: 'unknown', unknownField: 'onevent', liveTransition };
-  if (person.guest === true) return { status: 'known', eligible: false, liveTransition };
-  if (typeof person.guest !== 'boolean') return { status: 'unknown', unknownField: 'guest', liveTransition };
+  if (fly === true) return { status: 'known', eligible: false, liveTransition };
+
+  // root.checklive reads ispet (+0x78) before _live (+0x60).
+  const isPet = nativePersonLifecycleFlag(person, 'ispet', 'isPet');
+  if (isPet === null) return { status: 'unknown', unknownField: 'isPet', liveTransition };
+  if (isPet === true) return { status: 'known', eligible: false, liveTransition };
+  const alive = nativePersonLifecycleFlag(person, '_live', 'alive');
+  if (alive === null) return { status: 'unknown', unknownField: 'alive', liveTransition };
+  if (alive === false) return { status: 'known', eligible: false, liveTransition };
+  const leave = nativePersonLifecycleFlag(person, '_leave', 'leave');
+  if (leave === null) return { status: 'unknown', unknownField: 'leave', liveTransition };
+  if (leave === true) return { status: 'known', eligible: false, liveTransition };
+  if (includeOnevent) {
+    const onevent = nativePersonLifecycleFlag(person, 'onevent', 'onevent');
+    if (onevent === null) return { status: 'unknown', unknownField: 'onevent', liveTransition };
+    if (onevent === true) return { status: 'known', eligible: false, liveTransition };
+  }
+  const guest = nativePersonLifecycleFlag(person, '_guest', 'guest');
+  if (guest === null) return { status: 'unknown', unknownField: 'guest', liveTransition };
+  if (guest === true) return { status: 'known', eligible: false, liveTransition };
   return { status: 'known', eligible: true, liveTransition };
+}
+
+function nativeCheckGuestLiveWithKnownPrefix(game, personId) {
+  if (personId === -1) return { status: 'known', eligible: false };
+  const person = getDisciple(game, personId);
+  if (!person) return { status: 'known', eligible: false };
+  const fly = nativePersonLifecycleFlag(person, '_fly', 'fly');
+  if (fly === null) return { status: 'unknown', unknownField: 'fly' };
+  const liveTransition = fly === true
+    ? applyNativePersonSetLive(game, person, false) : null;
+  if (fly === true) return { status: 'known', eligible: false, liveTransition };
+  const isPet = nativePersonLifecycleFlag(person, 'ispet', 'isPet');
+  if (isPet === null) return { status: 'unknown', unknownField: 'isPet', liveTransition };
+  if (isPet === true) return { status: 'known', eligible: false, liveTransition };
+  const alive = nativePersonLifecycleFlag(person, '_live', 'alive');
+  if (alive === null) return { status: 'unknown', unknownField: 'alive', liveTransition };
+  if (alive === false) return { status: 'known', eligible: false, liveTransition };
+  const guest = nativePersonLifecycleFlag(person, '_guest', 'guest');
+  if (guest === null) return { status: 'unknown', unknownField: 'guest', liveTransition };
+  return { status: 'known', eligible: guest === true, liveTransition };
 }
 
 // person.adday calls root.checklive0 for the rare partner/master branch. The
@@ -2186,13 +2346,8 @@ function nativeCheckLive0(person) {
 }
 
 function nativeCheckLiveWithOnevent(game, personId) {
-  if (personId === -1) return false;
-  const person = getDisciple(game, personId);
-  if (!person) return false;
-  if (person.fly === true) {
-    applyNativePersonSetLive(game, person, false);
-  }
-  return person.alive && !person.isPet && !person.leave && !person.guest;
+  const result = nativeCheckLiveWithKnownPrefix(game, personId, { includeOnevent: false });
+  return result.status === 'known' && result.eligible;
 }
 
 /**
@@ -2221,7 +2376,7 @@ function appendNativeDeathRelationshipHistory(game, relative, source, relationCo
   const yearCapture = captureNativeHistoryYear(game);
   const nativeHistorySequence = nextNativeHistorySequence(game);
   relative.nativeHistoryEvents ??= [];
-  relative.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(relative, {
     eventId,
     relatedPersonId: relative.id,
     relationCode,
@@ -2232,7 +2387,7 @@ function appendNativeDeathRelationshipHistory(game, relative, source, relationCo
     ...(yearCapture.nativeYearKnown
       ? {
         payloadOffset: 1,
-        nativeInputPayload: [yearCapture.nativeYear, eventId, relative.id, relationCode, source.id],
+        nativeInputPayload: [yearCapture.nativeYear, eventId, relationCode, source.id],
       }
       : {}),
     ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
@@ -2305,8 +2460,9 @@ function applyNativeDeathRelationshipEffects(game, source, rng, skippedRelations
   const relationEffects = [];
   const unresolvedRelationshipIds = [];
   let unknownRng = null;
+  let unknownEligibility = null;
   const apply = (relatedId, relationCode, { checkFullEligibility = false } = {}) => {
-    if (unknownRng) return;
+    if (unknownRng || unknownEligibility) return;
     if (!Number.isInteger(relatedId) || relatedId < 0 || visitedIds.has(relatedId)) return;
     const relative = getDisciple(game, relatedId);
     if (!relative) {
@@ -2315,7 +2471,17 @@ function applyNativeDeathRelationshipEffects(game, source, rng, skippedRelations
       return;
     }
     if (checkFullEligibility) {
-      if (!nativeCheckLive(game, relatedId)) return;
+      const liveCheck = nativeCheckLiveWithKnownPrefix(game, relatedId);
+      if (liveCheck.status !== 'known') {
+        unknownEligibility = { personId: relatedId, field: liveCheck.unknownField };
+        unresolvedRelationshipIds.push(relatedId);
+        visitedIds.add(relatedId);
+        return;
+      }
+      if (!liveCheck.eligible) {
+        visitedIds.add(relatedId);
+        return;
+      }
     } else if (!relative.alive || relative.leave || relative.guest) {
       visitedIds.add(relatedId);
       return;
@@ -2369,15 +2535,21 @@ function applyNativeDeathRelationshipEffects(game, source, rng, skippedRelations
   if (!unknownRng) apply(source.fatherId, 5);
   if (!unknownRng) apply(source.motherId, 5);
   for (const apprenticeId of source.apprenticeIds) {
-    if (unknownRng) break;
+    if (unknownRng || unknownEligibility) break;
     apply(apprenticeId, 0, { checkFullEligibility: true });
   }
   for (const childId of source.childrenIds) {
-    if (unknownRng) break;
-    if (!nativeCheckLive(game, childId)) continue;
+    if (unknownRng || unknownEligibility) break;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, childId);
+    if (liveCheck.status !== 'known') {
+      unknownEligibility = { personId: childId, field: liveCheck.unknownField };
+      unresolvedRelationshipIds.push(childId);
+      break;
+    }
+    if (!liveCheck.eligible) continue;
     const child = getDisciple(game, childId);
     if (!child) continue;
-    apply(childId, child.fatherId === source.id ? 1 : 2, { checkFullEligibility: true });
+    apply(childId, child.fatherId === source.id ? 1 : 2);
   }
 
   const status = unknownRng
@@ -2387,6 +2559,7 @@ function applyNativeDeathRelationshipEffects(game, source, rng, skippedRelations
     status,
     relationEffects,
     unresolvedRelationshipIds,
+    ...(unknownEligibility ? { unresolvedEligibility: unknownEligibility } : {}),
     ...(unknownRng ? { reason: unknownRng.reason, ...(Object.hasOwn(unknownRng, 'invalidSample')
       ? { invalidSample: unknownRng.invalidSample } : {}) } : {}),
   };
@@ -2410,9 +2583,17 @@ function applyNativeRelasetenemy(game, deceased, skippedPersonId) {
 
   const affectedPersonIds = [];
   const unresolvedPersonIds = [];
+  let encounteredUnknownEnemyList = false;
   let stoppedAtUnknownEnemyList = false;
+  let unresolvedEligibility = null;
   const removeEnemyFromLiveRelative = (relativeId) => {
-    if (!nativeCheckLive(game, relativeId) || relativeId === skippedPersonId) return true;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, relativeId);
+    if (liveCheck.status !== 'known') {
+      unresolvedPersonIds.push(relativeId);
+      unresolvedEligibility = { personId: relativeId, field: liveCheck.unknownField };
+      return false;
+    }
+    if (!liveCheck.eligible || relativeId === skippedPersonId) return true;
     const relative = getDisciple(game, relativeId);
     if (!relative) {
       unresolvedPersonIds.push(relativeId);
@@ -2420,7 +2601,21 @@ function applyNativeRelasetenemy(game, deceased, skippedPersonId) {
     }
     if (relative.nativeEnemyListKnown !== true || !Array.isArray(relative.enemies)) {
       unresolvedPersonIds.push(relativeId);
-      return false;
+      encounteredUnknownEnemyList = true;
+      if (relative.nativeEnemyListPresent !== true) {
+        // The native method returns when the List object itself is null. A
+        // missing local field does not prove that it exists, so stop at this
+        // uncertain control-flow boundary.
+        stoppedAtUnknownEnemyList = true;
+        return false;
+      }
+      // When the List object is known non-null, native relasetenemy calls
+      // List.Remove and then sets onchange before moving to the next field.
+      // Preserve that known dirty flag and continue, while leaving incomplete
+      // local list contents untouched.
+      relative.nativeOnChange = true;
+      affectedPersonIds.push(relativeId);
+      return true;
     }
 
     // Native List<int>.Remove removes one occurrence, then relasetenemy marks
@@ -2443,20 +2638,24 @@ function applyNativeRelasetenemy(game, deceased, skippedPersonId) {
     ...deceased.childrenIds,
   ]) {
     if (!removeEnemyFromLiveRelative(relativeId)) {
-      stoppedAtUnknownEnemyList = true;
       break;
     }
   }
 
   return {
-    status: unresolvedPersonIds.length > 0
+    status: unresolvedEligibility
+      ? 'partial-unknown-native-checklive'
+      : unresolvedPersonIds.length > 0
       ? 'partial-unknown-native-enemy-lists'
       : 'applied-known-native-enemy-cleanup',
     deceasedPersonId: deceased.id,
     skippedPersonId,
     affectedPersonIds,
     unresolvedPersonIds,
+    encounteredUnknownEnemyList,
     stoppedAtUnknownEnemyList,
+    stoppedAtUnknownEligibility: unresolvedEligibility !== null,
+    ...(unresolvedEligibility ? { unresolvedEligibility } : {}),
   };
 }
 
@@ -2465,12 +2664,15 @@ function applyNativeDeathFly(game, person) {
   person.equipmentIds = Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(null);
   person.nativeEquipmentSlotsKnown = Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(true);
   person.nativeEquipmentSlot4Known = true;
-
-  if (!hasKnownNativePersonList(person, 'apprenticeIds')) {
+  const preserveUnknownOwners = () => {
     for (const item of ownedEquipment) {
       item.nativeOwner = null;
       item.nativeOwnerKnown = false;
     }
+  };
+
+  if (!hasKnownNativePersonList(person, 'apprenticeIds')) {
+    preserveUnknownOwners();
     return {
       status: 'unknown-native-apprentice-roster',
       heirPersonId: null,
@@ -2481,7 +2683,24 @@ function applyNativeDeathFly(game, person) {
   // deadfly chooses the first apprentice accepted by root.checklive. This
   // skips missing, pet, non-live, departed, in-event, and guest persons; the
   // native check also clears live for an ascended candidate before rejecting it.
-  const heirId = person.apprenticeIds.find((id) => nativeCheckLive(game, id)) ?? -1;
+  let heirId = -1;
+  for (const apprenticeId of person.apprenticeIds) {
+    const eligibility = nativeCheckLiveWithKnownPrefix(game, apprenticeId);
+    if (eligibility.status !== 'known') {
+      preserveUnknownOwners();
+      return {
+        status: 'unknown-native-heir-eligibility',
+        heirPersonId: null,
+        unknownApprenticeId: apprenticeId,
+        unknownField: eligibility.unknownField,
+        affectedEquipmentIds: ownedEquipment.map(({ id }) => id),
+      };
+    }
+    if (eligibility.eligible) {
+      heirId = apprenticeId;
+      break;
+    }
+  }
   for (const item of ownedEquipment) {
     item.nativeOwner = heirId;
     delete item.nativeOwnerKnown;
@@ -2538,9 +2757,10 @@ function nativeLegacySlot4Scalar(game, person) {
   if (equipmentId === null) return person?.nativeEquipmentSlot4Known === false ? undefined : -1;
   if (!Number.isInteger(equipmentId) || !Array.isArray(game?.equipment)) return undefined;
   const equipment = game.equipment.find((item) => item.id === equipmentId);
-  // The native ccond reads item +0x30, but subtypeId has not been proven to
-  // be that field. Only an explicitly imported nativeType1 value is used.
-  return Number.isInteger(equipment?.nativeType1) ? equipment.nativeType1 : undefined;
+  // equip.cs maps item +0x30 to type1. Preserve its raw selector here; its
+  // product-level meaning is still not inferred from the local subtype label.
+  return equipment?.nativeType1Known !== false && Number.isInteger(equipment?.nativeType1)
+    ? equipment.nativeType1 : undefined;
 }
 
 function applyNativeDeathLegacyInheritance(game, deceased) {
@@ -2552,7 +2772,8 @@ function applyNativeDeathLegacyInheritance(game, deceased) {
     effectResults: [],
   });
 
-  if (!Number.isInteger(deceased.nativeLegacyId) || deceased.nativeLegacyId < -1) {
+  if (deceased.nativeLegacyIdKnown === false
+    || !Number.isInteger(deceased.nativeLegacyId) || deceased.nativeLegacyId < -1) {
     return unknown('unknown-source-legacy-id');
   }
   if (deceased.nativeLegacyId === -1) {
@@ -2571,18 +2792,25 @@ function applyNativeDeathLegacyInheritance(game, deceased) {
   for (const apprenticeId of deceased.apprenticeIds) {
     const candidate = getDisciple(game, apprenticeId);
     if (!candidate) continue;
-    if (!Number.isInteger(candidate.nativeLegacyId) || candidate.nativeLegacyId < -1) {
+    if (candidate.nativeLegacyIdKnown === false
+      || !Number.isInteger(candidate.nativeLegacyId) || candidate.nativeLegacyId < -1) {
       unresolvedPersonIds.push(candidate.id);
-      continue;
+      break;
     }
-    if (candidate.nativeLegacyId !== -1 || !nativeCheckLive(game, candidate.id)) continue;
+    if (candidate.nativeLegacyId !== -1) continue;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (liveCheck.status !== 'known') {
+      unresolvedPersonIds.push(candidate.id);
+      break;
+    }
+    if (!liveCheck.eligible) continue;
 
     const conditionMatch = nativePersonMatchesCondition(candidate, legacyRecord.cond, {
       slot4Scalar: nativeLegacySlot4Scalar(game, candidate),
     });
     if (conditionMatch === null) {
       unresolvedPersonIds.push(candidate.id);
-      continue;
+      break;
     }
     if (!conditionMatch) continue;
 
@@ -2721,7 +2949,9 @@ function applyNativePersonDeadFlyMethod(game, person) {
     effectRefresh,
     legacyEffect,
     jobEffect,
-    unresolvedApprenticePersonIds: equipmentEffect.status === 'unknown-native-apprentice-roster' ? [person.id] : [],
+    unresolvedApprenticePersonIds: equipmentEffect.status === 'unknown-native-apprentice-roster'
+      ? [person.id]
+      : Number.isInteger(equipmentEffect.unknownApprenticeId) ? [equipmentEffect.unknownApprenticeId] : [],
     unresolvedLegacyPersonIds: legacyEffect.unresolvedPersonIds,
   };
 }
@@ -2742,38 +2972,36 @@ function applyNativePersonDeadMethod(game, person, rng = nativeUnityRandom, skip
     };
   }
 
-  const equipmentEffect = applyNativeDeathFly(game, person);
-  const legacyEffect = applyNativeDeathLegacyInheritance(game, person);
-  const jobEffect = applyNativeJobVacancyCleanup(game, person);
+  // person.dead calls person.deadfly before processing relationships. Keep
+  // that same mapped effect bundle as the direct high-realm deadfly route,
+  // including equipment/legacy effect-vector refreshes.
+  const deadFlyResult = applyNativePersonDeadFlyMethod(game, person);
+  const { equipmentEffect, legacyEffect, jobEffect } = deadFlyResult;
   const relationshipResult = applyNativeDeathRelationshipEffects(game, person, rng, skippedRelationshipId);
-  const legacyIsKnown = ['no-native-legacy', 'inherited', 'no-eligible-apprentice'].includes(legacyEffect.status);
-  const hasUnknownEffects = equipmentEffect.status === 'unknown-native-apprentice-roster'
-    || !legacyIsKnown
+  const hasUnknownEffects = deadFlyResult.status !== 'applied-known-deadfly-side-effects'
     || relationshipResult.status !== 'applied-known-relationships';
   return {
     status: hasUnknownEffects ? 'partial-unknown' : 'applied-known-death-side-effects',
     equipmentEffect,
+    effectRefresh: deadFlyResult.effectRefresh,
     jobEffect,
     legacyEffect,
     relationEffects: relationshipResult.relationEffects,
-    unresolvedApprenticePersonIds: equipmentEffect.status === 'unknown-native-apprentice-roster' ? [person.id] : [],
+    unresolvedApprenticePersonIds: equipmentEffect.status === 'unknown-native-apprentice-roster'
+      ? [person.id]
+      : Number.isInteger(equipmentEffect.unknownApprenticeId) ? [equipmentEffect.unknownApprenticeId] : [],
     unresolvedLegacyPersonIds: legacyEffect.unresolvedPersonIds,
     unresolvedRelationshipIds: relationshipResult.unresolvedRelationshipIds,
+    ...(relationshipResult.unresolvedEligibility
+      ? { unresolvedRelationshipEligibility: relationshipResult.unresolvedEligibility } : {}),
     relationshipStatus: relationshipResult.status,
     ...(relationshipResult.reason ? { unresolvedRelationshipReason: relationshipResult.reason } : {}),
   };
 }
 
 function applyNativeCheckprotPatrolInjuries(game, scaledAttack, currentDefense, rng = nativeUnityRandom, damageSnapshot = null) {
-  const eligible = [];
-  for (const person of game.disciples) {
-    if (!nativeCheckLive(game, person.id)) continue;
-    if (person.nativeJob !== -1 && person.nativeJob !== 1) continue;
-    eligible.push(person);
-  }
-
   if (!isRecord(game.nativeFloats)) {
-    return { status: 'unknown-native-floats', personIds: eligible.map(({ id }) => id), injured: [], deaths: [] };
+    return { status: 'unknown-native-floats', personIds: [], injured: [], deaths: [] };
   }
 
   // mydicfloat.get_Item returns 0 for an absent key. Preserve the separate
@@ -2792,8 +3020,45 @@ function applyNativeCheckprotPatrolInjuries(game, scaledAttack, currentDefense, 
   const unresolvedDeathApprenticePersonIds = [];
   const unresolvedDeathLegacyPersonIds = [];
   const unresolvedDeathRelationshipIds = [];
+  const eligible = [];
+  const result = (status, unresolved = null) => ({
+    status,
+    attackScale,
+    damageFraction,
+    remainingFraction,
+    personIds: eligible.map(({ id }) => id),
+    injured,
+    deaths,
+    deathEquipmentEffects,
+    deathLegacyEffects,
+    deathRelationshipEffects,
+    unresolvedDeathApprenticePersonIds,
+    unresolvedDeathLegacyPersonIds: [...new Set(unresolvedDeathLegacyPersonIds)],
+    unresolvedDeathRelationshipIds: [...new Set(unresolvedDeathRelationshipIds)],
+    ...(unresolved ? {
+      unresolvedPersonId: unresolved.personId,
+      unresolvedField: unresolved.field,
+      reason: `unknown-native-${unresolved.field}`,
+    } : {}),
+    deadMethodSideEffects: 'PARTIAL: attack/live/event history, known person.deadfly equipment and legacy inheritance, event-17/18 and event-74 history, and known person.reladead outcomes are mirrored; legacy records, apprentice lists, or conditions absent from the prototype remain unresolved.',
+  });
 
-  for (const person of eligible) {
+  // root.checkprot enumerates dns.persons in native order and immediately
+  // applies each eligible person's injury/death effects. Preserve that order:
+  // an unknown checklive/job gate can affect later death RNG and must not be
+  // silently treated as a rejected candidate.
+  for (const person of game.disciples) {
+    const checklive = nativeCheckLiveWithKnownPrefix(game, person.id);
+    if (checklive.status !== 'known') {
+      return result('partial-unknown-native-checklive', { personId: person.id, field: checklive.unknownField ?? 'checklive' });
+    }
+    if (!checklive.eligible) continue;
+    if (!Number.isInteger(person.nativeJob)) {
+      return result('partial-unknown-native-job', { personId: person.id, field: 'job' });
+    }
+    if (person.nativeJob !== -1 && person.nativeJob !== 1) continue;
+    eligible.push(person);
+
     const previousAttack = Math.trunc(Number(person.attack));
     const nextAttack = Math.max(0, Math.trunc(Math.fround(previousAttack * remainingFraction)));
     if (nextAttack === previousAttack) continue;
@@ -2819,22 +3084,7 @@ function applyNativeCheckprotPatrolInjuries(game, scaledAttack, currentDefense, 
     }
   }
 
-  return {
-    status: 'applied',
-    attackScale,
-    damageFraction,
-    remainingFraction,
-    personIds: eligible.map(({ id }) => id),
-    injured,
-    deaths,
-    deathEquipmentEffects,
-    deathLegacyEffects,
-    deathRelationshipEffects,
-    unresolvedDeathApprenticePersonIds,
-    unresolvedDeathLegacyPersonIds: [...new Set(unresolvedDeathLegacyPersonIds)],
-    unresolvedDeathRelationshipIds: [...new Set(unresolvedDeathRelationshipIds)],
-    deadMethodSideEffects: 'PARTIAL: attack/live/event history, known person.deadfly equipment and legacy inheritance, event-17/18 and event-74 history, and known person.reladead outcomes are mirrored; legacy records, apprentice lists, or conditions absent from the prototype remain unresolved.',
-  };
+  return result('applied');
 }
 
 /** Apply the type-0 breach resource branch of root.checkprot to a known
@@ -2949,6 +3199,17 @@ function setNativeGuardDefense(game, defense) {
   if (isRecord(nativeInts)) nativeInts.def = defense;
 }
 
+/** root.checkprot and the guard UI read root.ints["def"]. The native
+ * dictionary getter returns zero for a missing key, so a retained native map
+ * is authoritative over the local projection even when that key is absent. */
+function getNativeGuardDefense(game) {
+  const nativeInts = game?.nativeSaveMaps?.ints;
+  if (isRecord(nativeInts)) {
+    return Number(Object.hasOwn(nativeInts, 'def') ? nativeInts.def : 0);
+  }
+  return Number(game?.guardFormation?.defense ?? 0);
+}
+
 export function advanceNativeType0CheckprotEvent(game, rng = nativeUnityRandom) {
   const targets = game?.nativeFightTargets;
   if (!Array.isArray(targets) || targets.length !== NATIVE_FIGHT_TARGET_COUNT
@@ -2956,14 +3217,15 @@ export function advanceNativeType0CheckprotEvent(game, rng = nativeUnityRandom) 
     return { status: 'unknown-native-fight-targets' };
   }
 
-  const nativeTime = Number(game.seasonCount);
-  if (!Number.isSafeInteger(nativeTime) || nativeTime < 0) {
+  const nativeTime = nativeInt64BigInt(game.seasonCount);
+  if (nativeTime === null || nativeTime < 0n) {
     return { status: 'unknown-native-time' };
   }
-  if (nativeTime === 0 || nativeTime % NATIVE_XUNS_PER_YEAR !== 0) {
+  const displayTime = nativeInt64Value(nativeTime);
+  if (nativeTime === 0n || nativeTime % BigInt(NATIVE_XUNS_PER_YEAR) !== 0n) {
     return {
       status: 'not-scheduled',
-      nativeTime,
+      nativeTime: displayTime,
       xunsPerYear: NATIVE_XUNS_PER_YEAR,
     };
   }
@@ -2995,7 +3257,7 @@ export function advanceNativeType0CheckprotEvent(game, rng = nativeUnityRandom) 
   const selectedIndex = Math.trunc(nativeFloat(targetRoll * rangeMax));
   const targetIndex = candidates[Math.max(0, Math.min(candidates.length - 1, selectedIndex))];
   const incomingAttack = nativeFloat(nativeFloat(NATIVE_GAME_TABLES.fightatk[targetIndex]) * nativeFloat(0.25));
-  const defenseBefore = Number(game.guardFormation?.defense ?? 0);
+  const defenseBefore = getNativeGuardDefense(game);
   const defenseRange = readNativeIntegerRange(rng, 80, 120);
   if (!defenseRange.ok) {
     return {
@@ -3077,10 +3339,16 @@ function setNativeFriends(source, candidate) {
 
 function hasNativeSetFriendsData(source, candidate) {
   return Boolean(source && candidate
-    && [source.fatherId, source.motherId, source.enemy0, candidate.fatherId, candidate.motherId, candidate.fami]
-      .every(Number.isInteger)
-    && [source.friends, source.enemies, candidate.refriends, candidate.enemies]
-      .every((list) => Array.isArray(list) && list.every(Number.isInteger)));
+    && hasKnownNativeRelationshipIdField(source, 'fatherId', 'nativeFatherKnown')
+    && hasKnownNativeRelationshipIdField(source, 'motherId', 'nativeMotherKnown')
+    && hasKnownNativeEnemy0(source)
+    && hasKnownNativeRelationshipIdField(candidate, 'fatherId', 'nativeFatherKnown')
+    && hasKnownNativeRelationshipIdField(candidate, 'motherId', 'nativeMotherKnown')
+    && hasKnownNativeFami(candidate)
+    && hasKnownNativePersonList(source, 'friends')
+    && hasKnownNativePersonList(source, 'enemies')
+    && hasKnownNativePersonList(candidate, 'refriends')
+    && hasKnownNativePersonList(candidate, 'enemies'));
 }
 
 function setNativeFriends0(game, source, candidate) {
@@ -3109,9 +3377,7 @@ function nativeSetFriends0InputStatus(game, source, candidate) {
   const oldFriendId = source.friends[0];
   const oldFriend = getDisciple(game, oldFriendId);
   if (!oldFriend || oldFriend.id !== oldFriendId) return 'old-friend-record-unknown';
-  if (oldFriend.refriends === undefined
-    || (oldFriend.refriends !== null
-      && (!Array.isArray(oldFriend.refriends) || !oldFriend.refriends.every(Number.isInteger)))) {
+  if (!hasKnownNativePersonList(oldFriend, 'refriends')) {
     return 'old-friend-refriends-unknown';
   }
   return 'complete';
@@ -3123,7 +3389,7 @@ function nativeSetFriendsGatesPass(source, candidate) {
     && !(source.enemy0 !== -1 && candidate.fami === 7);
 }
 
-function fallIn(game, source, candidate, rng) {
+function fallIn(game, source, candidate, rng, onRandomDraw = null) {
   // Native fallin rejects same-sex pairs before it asks root.checkrela or
   // reads the friend count. Missing sex is not evidence of a same-sex pair,
   // and missing relationship collections cannot establish a no-op.
@@ -3150,6 +3416,7 @@ function fallIn(game, source, candidate, rng) {
   if (source.friends.length >= 2 && !source.tags.includes(13)) return false;
 
   const threshold = Math.fround(source.tags.includes(9) ? 0.01 : 0.1);
+  onRandomDraw?.();
   const sample = readNativeUnityRandomSample(rng);
   if (!sample.ok) {
     return {
@@ -3159,7 +3426,14 @@ function fallIn(game, source, candidate, rng) {
     };
   }
   if (!(sample.value < threshold)) return false;
-  return setNativeFriends(source, candidate);
+  const changed = setNativeFriends(source, candidate);
+  if (nativeSetFriendsGatesPass(source, candidate)) {
+    // person.setfriends marks both records dirty after passing its family and
+    // enemy gates, even when an existing list entry prevents a List.Add.
+    source.nativeOnChange = true;
+    candidate.nativeOnChange = true;
+  }
+  return changed;
 }
 
 function clearNativeFriendsInNativeOrder(game, source) {
@@ -3189,13 +3463,14 @@ function clearNativeFriendsInNativeOrder(game, source) {
       index += 1;
       continue;
     }
-    if (typeof candidate.alive !== 'boolean') {
+    const candidateLive = nativePersonLifecycleFlag(candidate, '_live', 'alive');
+    if (candidateLive === null) {
       return { status: 'unknown-inputs', reason: 'friend-live-state-unknown', friendsRemoved: removed };
     }
     // person.clearfriends checks the stored _live byte directly; root.checklive
     // is a broader roster predicate that also excludes guests, pets, leavers,
     // onevent records, and flying people, so it would prune valid friendships.
-    const removeOnlyFromFriends = candidate.alive !== true || candidate.id === source.id;
+    const removeOnlyFromFriends = candidateLive !== true || candidate.id === source.id;
     if (removeOnlyFromFriends) {
       // Dead and self entries use List.RemoveAt on source.friends only.
       source.friends.splice(index, 1);
@@ -3213,7 +3488,7 @@ function clearNativeFriendsInNativeOrder(game, source) {
       continue;
     }
 
-    if (!Number.isInteger(source.enemy0)) {
+    if (!hasKnownNativeEnemy0(source)) {
       return { status: 'unknown-inputs', reason: 'source-enemy0-unknown', friendsRemoved: removed };
     }
     let defriend = false;
@@ -3224,19 +3499,19 @@ function clearNativeFriendsInNativeOrder(game, source) {
       defriend = candidate.fami === 7;
     }
     if (!defriend) {
-      if (!Number.isInteger(source.fatherId)) {
+      if (!hasKnownNativeRelationshipIdField(source, 'fatherId', 'nativeFatherKnown')) {
         return { status: 'unknown-inputs', reason: 'source-father-state-unknown', friendsRemoved: removed };
       }
       defriend = candidate.id === source.fatherId;
     }
     if (!defriend) {
-      if (!Number.isInteger(source.motherId)) {
+      if (!hasKnownNativeRelationshipIdField(source, 'motherId', 'nativeMotherKnown')) {
         return { status: 'unknown-inputs', reason: 'source-mother-state-unknown', friendsRemoved: removed };
       }
       defriend = candidate.id === source.motherId;
     }
     if (!defriend) {
-      if (!Array.isArray(source.childrenIds) || !source.childrenIds.every(Number.isInteger)) {
+      if (!hasKnownNativePersonList(source, 'childrenIds')) {
         return { status: 'unknown-inputs', reason: 'source-children-state-unknown', friendsRemoved: removed };
       }
       defriend = source.childrenIds.includes(candidate.id);
@@ -3700,12 +3975,18 @@ export function advanceNativeGuestEvent59(game, person, rng = nativeUnityRandom)
   clearNativeFriends(game, person.id);
   if (person.friends.length < 1) return { status: 'no-friend-after-cleanup' };
 
-  const selectionRead = readNativeUnityRandomSample(rng);
+  let randomDraws = 0;
+  const countedRng = () => {
+    randomDraws += 1;
+    return rng();
+  };
+  const selectionRead = readNativeUnityRandomSample(countedRng);
   if (!selectionRead.ok) {
     return {
       status: 'unknown-inputs', reason: 'friend-selection-rng',
       ...(Object.hasOwn(selectionRead, 'sample') ? { invalidRandomValue: selectionRead.sample } : {}),
       randomSampleReason: selectionRead.reason,
+      randomDraws,
     };
   }
   const selectionSample = selectionRead.sample;
@@ -3714,24 +3995,28 @@ export function advanceNativeGuestEvent59(game, person, rng = nativeUnityRandom)
   const selectedId = person.friends[selectedIndex];
   const targetMatches = game.disciples.filter((candidate) => candidate?.id === selectedId);
   if (targetMatches.length !== 1 || !hasNativeRelationshipData(targetMatches[0])) {
-    return { status: 'unknown-inputs', reason: 'selected-friend-relationships' };
+    return { status: 'unknown-inputs', reason: 'selected-friend-relationships', randomDraws };
   }
   const target = targetMatches[0];
   if (typeof target.leave !== 'boolean' || !Number.isInteger(target.nativeLevelL)) {
-    return { status: 'unknown-inputs', reason: 'selected-friend-state' };
+    return { status: 'unknown-inputs', reason: 'selected-friend-state', randomDraws };
   }
   if (target.leave) return { status: 'rejected-leaver' };
   if (target.nativeLevelL < person.nativeLevelL) return { status: 'rejected-lower-level' };
   if (target.friends.includes(person.id)) return { status: 'rejected-reciprocal-friend' };
 
-  const amount = calculateNativeGuestEvent59CompensationAmount(person.nativeLevelL, rng);
-  if (!Number.isSafeInteger(amount)) return { status: 'unknown-inputs', reason: 'compensation-rng-or-level' };
+  const amount = calculateNativeGuestEvent59CompensationAmount(person.nativeLevelL, countedRng);
+  if (!Number.isSafeInteger(amount)) {
+    return { status: 'unknown-inputs', reason: 'compensation-rng-or-level', randomDraws };
+  }
   const displayFlag = amount > 0x7fffffff ? 1 : 0;
   const displayAmount = displayFlag ? Math.trunc(amount / 100) : amount;
   const previousMoney = isRecord(game.nativeFloats)
     ? nativeFloatLedgerValue(game, 'money')
     : Number.isFinite(game.resources?.stones) ? game.resources.stones : null;
-  if (!Number.isFinite(previousMoney)) return { status: 'unknown-inputs', reason: 'money-ledger' };
+  if (!Number.isFinite(previousMoney)) {
+    return { status: 'unknown-inputs', reason: 'money-ledger', randomDraws };
+  }
   const nextMoney = Math.max(0, previousMoney - amount);
   setNativeFloatLedgerValue(game, 'money', nextMoney);
   game.resources.stones = nextMoney;
@@ -3742,14 +4027,20 @@ export function advanceNativeGuestEvent59(game, person, rng = nativeUnityRandom)
   // root.redate, so person.addhistory reads the year cache left by the prior
   // refresh. Capture it at the writer boundary, not from the current calendar.
   const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
   target.nativeHistoryEvents ??= [];
-  target.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(target, {
     eventId: 59,
     payloadOffset: 1,
     payload: [...payload],
     nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload],
     sourcePersonId: person.id,
     targetPersonId: target.id,
+    relatedPersonId: target.id,
+    fami: person.fami,
+    compensationAmount: displayAmount,
+    compensationDisplayFlag: displayFlag,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     nativeTimeValue: null,
     nativeTimeKnown: false,
     ...yearCapture,
@@ -3769,7 +4060,7 @@ export function advanceNativeGuestEvent59(game, person, rng = nativeUnityRandom)
   };
   game.nativeHistoryEvents.push(sectRecord);
 
-  const postHistoryRead = readNativeUnityRandomSample(rng);
+  const postHistoryRead = readNativeUnityRandomSample(countedRng);
   if (!postHistoryRead.ok) {
     return {
       status: 'partial-posthistory-rng-unknown',
@@ -3786,6 +4077,7 @@ export function advanceNativeGuestEvent59(game, person, rng = nativeUnityRandom)
       season,
       unityRandomParity: false,
       callSite: '0x00B0F460',
+      randomDraws,
       ...(Object.hasOwn(postHistoryRead, 'sample') ? { invalidRandomValue: postHistoryRead.sample } : {}),
       randomSampleReason: postHistoryRead.reason,
     };
@@ -3914,9 +4206,10 @@ export function getNativeGoldEquipmentKnownPayload(level) {
 
 /**
  * Resolve the gold-equipment indexes person.lvup would still add for a known
- * 天梯修復進度 value and known category/id inventory. The native level-up
- * predicates and Unity Random state are not reproduced, so the result remains
- * a plan instead of mutating the playable season.
+ * 天梯修復進度 value and known category/id inventory. This pure helper returns
+ * the exact award plan; applyNativeTiantiLevelUp consumes it only after the
+ * modeled success path obtains a valid native integer Range result. Full
+ * level-up eligibility and process-wide Unity Random parity remain partial.
  */
 export function getNativeGoldEquipmentAwardPlan(counterValue, existingIdentities = []) {
   if (!Number.isSafeInteger(counterValue) || counterValue < 0 || !Array.isArray(existingIdentities)) return null;
@@ -4184,7 +4477,7 @@ function applyNativeCreatorBeauty(appearance, tags) {
 const NATIVE_LOAD_REPAIR_UNKNOWNS = Object.freeze([
   '存檔沒有保存 Unity Random 全域狀態或載入前抽樣；人物外觀、姓名、靈根與標籤只重現已映射的 root.creatperson draw slice。',
   'root.creatperson 將 dns.randomface 向量寫入 dns.personsface[暫存 creator ID]，不是直接加入 dns.saveface 佇列；qsavegame 已釘定的 persons_face.sa 追加路徑只序列化 dns.saveface.re。dns.saveface 靜態初始化及 qsavegame 佇列追加／清除路徑已釘定；是否有其他路徑將該 creator-ID 快取落盤仍未確認。root.loadgame 缺號修補重鍵人物後逐人查 personsface；有效命中恢復外觀，缺鍵時 savenewface 收到 null 並由 JsonUtility.ToJson(null) 得到空字串，本地佇列已覆蓋此結果。非空但不符合 22 槽渲染形狀的命中會保留原始向量且不再誤列為 miss；其非空序列化輸出與渲染仍未確認，原 App 對輸出檔的接受度亦未驗證。',
-  'facekey/facevalue 與 history/_history 僅映射到建構器空列表狀態；_history 後續快取填入、未掃描的間接欄位寫入，以及 addbookeff 在 loadgame 中的精確先後仍未完全映射。',
+  'facekey/facevalue 與 history/_history 僅映射到建構器空列表狀態；root.loadgame 修補後的 savenewface 只接收外觀向量並寫入 saveface 序列化佇列，釘定方法未直接存取這兩個人物自訂列表。_history 後續快取填入、其他未掃描的間接欄位寫入，以及 addbookeff 在 loadgame 中的精確先後仍未完全映射。',
 ]);
 
 function validNativeLoadRepairFaceVector(face, personId) {
@@ -4248,6 +4541,31 @@ export function applyNativeLoadRepairs(game, stagedRng) {
     expectedCreatorIds.push(creatorId);
     expectedActiveIds.add(targetId);
   }
+  const sourceRosterIds = plan.sourceRosterPersonIdsInOrder ?? sourceIds;
+  const nonLiveSourceIds = plan.nonLiveSourceIds ?? [];
+  if (!Array.isArray(sourceRosterIds) || !Array.isArray(nonLiveSourceIds)) {
+    return { status: 'unresolved', game: null, applied: 0, reason: 'native-load-repair-roster-source-ids-invalid' };
+  }
+  const sourceRosterIdSet = new Set(sourceRosterIds);
+  const nonLiveSourceIdSet = new Set(nonLiveSourceIds);
+  if (sourceRosterIdSet.size !== sourceRosterIds.length
+    || sourceRosterIds.some((id) => !Number.isInteger(id) || id < -0x80000000 || id > 0x7fffffff)
+    || nonLiveSourceIdSet.size !== nonLiveSourceIds.length
+    || nonLiveSourceIds.some((id) => !sourceRosterIdSet.has(id) || sourceIdSet.has(id))
+    || sourceRosterIds.length !== sourceIds.length + nonLiveSourceIds.length
+    || sourceRosterIds.some((id) => !sourceIdSet.has(id) && !nonLiveSourceIdSet.has(id))) {
+    return { status: 'unresolved', game: null, applied: 0, reason: 'native-load-repair-roster-source-ids-invalid' };
+  }
+  const localOnlyIdSet = nonLiveSourceIdSet;
+  const conflictingLocalOnlyIds = [...new Set([...expectedMissingIds, ...expectedCreatorIds])]
+    .filter((id) => localOnlyIdSet.has(id));
+  if (conflictingLocalOnlyIds.length > 0) {
+    return {
+      status: 'unresolved', game: null, applied: 0,
+      reason: 'native-load-repair-ID-conflicts-with-local-nonlive-record',
+      conflictingLocalOnlyIds,
+    };
+  }
   const matchesIds = (actual, expected) => Array.isArray(actual)
     && actual.length === expected.length
     && actual.every((id, index) => id === expected[index]);
@@ -4263,14 +4581,15 @@ export function applyNativeLoadRepairs(game, stagedRng) {
   }
 
   const importedIds = game.disciples.map(({ id }) => id);
-  if (importedIds.length !== plan.sourcePersonIdsInOrder.length
-    || importedIds.some((id, index) => id !== plan.sourcePersonIdsInOrder[index])
-    || new Set(importedIds).size !== importedIds.length) {
+  if (importedIds.length !== sourceRosterIds.length
+    || importedIds.some((id, index) => id !== sourceRosterIds[index])
+    || new Set(importedIds).size !== importedIds.length
+    || sourceIds.some((id) => !sourceRosterIdSet.has(id))) {
     return { status: 'unresolved', game: null, applied: 0, reason: 'imported-person-order-changed-after-plan' };
   }
 
   const repairedGame = clone(game);
-  const activeIds = new Set(importedIds);
+  const activeIds = new Set(sourceIds);
   let randomDraws = 0;
   try {
     for (let index = 0; index < plan.missingTargetIds.length; index += 1) {
@@ -4358,6 +4677,7 @@ export function applyNativeLoadRepairs(game, stagedRng) {
         nativeLvupdrate: 0,
         nativeLvupdrateKnown: true,
         sexCode: 3,
+        nativeSexCode: 3,
         nativeSexKnown: true,
         nativeLinggenFlags: [...profile.nativeLinggenFlags],
         nativeLinggenDataKnown: true,
@@ -4429,7 +4749,7 @@ export function applyNativeLoadRepairs(game, stagedRng) {
     ...metadata,
     peopleImportedFromSave: importedIds.length,
     peopleImported: repairedGame.disciples.length,
-    peopleAfterNativeLoadRepair: repairedGame.disciples.length,
+    peopleAfterNativeLoadRepair: plan.expectedDictionaryIdsInOrder.length,
     peopleLoadRepairApplied: applied,
     nativeAppearanceVectorsImported: repairedGame.disciples
       .filter((person) => Array.isArray(person.nativeAppearance)).length,
@@ -4444,7 +4764,9 @@ export function applyNativeLoadRepairs(game, stagedRng) {
       status: 'proven',
       build: '1.368/4',
       reason: 'sparse-load-repair-rekey-slot-order',
-      importedPersonIdsInOrder: [...importedIds],
+      importedPersonIdsInOrder: [...sourceIds],
+      sourceRosterPersonIdsInOrder: [...sourceRosterIds],
+      nonLiveSourceIds: [...nonLiveSourceIds],
       sparseLoadRepairApplied: applied,
       expectedDictionaryIdsInOrder: [...plan.expectedDictionaryIdsInOrder],
     },
@@ -4675,7 +4997,16 @@ function resolveNativeAddayNoPartnerEvent121(game, source) {
 
   let liveApprentices = 0;
   for (const apprenticeId of source.apprenticeIds) {
-    if (nativeCheckLive(game, apprenticeId)) liveApprentices += 1;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, apprenticeId);
+    if (liveCheck.status !== 'known') {
+      return {
+        status: 'unknown',
+        reason: 'apprentice-checklive',
+        unresolvedEligibility: { personId: apprenticeId, field: liveCheck.unknownField },
+        randomDraws: 0,
+      };
+    }
+    if (liveCheck.eligible) liveApprentices += 1;
   }
   if (liveApprentices < 1) {
     return { status: 'not-triggered', reason: 'no-live-apprentice', randomDraws: 0 };
@@ -5595,14 +5926,27 @@ function createNativeEvent71Child(
 function nativePersonsDictionaryBaseIds(game, provenance) {
   const metadata = game?.nativeImportMetadata;
   const importedIds = provenance?.importedPersonIdsInOrder;
+  const sourceRosterIds = provenance?.sourceRosterPersonIdsInOrder ?? importedIds;
+  const nonLiveSourceIds = provenance?.nonLiveSourceIds ?? [];
   const sparseRepair = metadata?.nativeLoadRepairPlan;
   if (metadata?.sourceBuild !== '1.368' || provenance?.build !== '1.368/4'
     || provenance?.status !== 'proven' || !Array.isArray(importedIds)
-    || importedIds.length === 0) return null;
+    || importedIds.length === 0 || !Array.isArray(sourceRosterIds)
+    || !Array.isArray(nonLiveSourceIds)) return null;
 
   const importedSet = new Set(importedIds);
   if (importedSet.size !== importedIds.length
     || importedIds.some((id) => !Number.isInteger(id) || id < 0 || id > 0x7fffffff)) return null;
+  const sourceRosterSet = new Set(sourceRosterIds);
+  const nonLiveSet = new Set(nonLiveSourceIds);
+  if (sourceRosterSet.size !== sourceRosterIds.length
+    || sourceRosterIds.some((id) => !Number.isInteger(id) || id < 0 || id > 0x7fffffff)
+    || nonLiveSet.size !== nonLiveSourceIds.length
+    || nonLiveSourceIds.some((id) => !sourceRosterSet.has(id) || importedSet.has(id))
+    || sourceRosterIds.length !== importedIds.length + nonLiveSourceIds.length
+    || sourceRosterIds.some((id) => !importedSet.has(id) && !nonLiveSet.has(id))
+    || !sameOrderedIds(sourceRosterIds.filter((id) => importedSet.has(id)), importedIds)
+    || !sameOrderedIds(sourceRosterIds.filter((id) => nonLiveSet.has(id)), nonLiveSourceIds)) return null;
 
   if (provenance.reason === 'dense-zero-based-live-person-ids-skip-load-repair') {
     if (sparseRepair && sparseRepair.status !== 'not-required') return null;
@@ -5634,6 +5978,12 @@ function invalidateNativePersonsDictionaryOrder(provenance, reason) {
   return false;
 }
 
+function sameOrderedIds(actual, expected) {
+  return Array.isArray(actual) && Array.isArray(expected)
+    && actual.length === expected.length
+    && actual.every((id, index) => id === expected[index]);
+}
+
 function hasNativePersonsDictionaryCreatorEvidence(person) {
   return typeof person?.nativeCreationCoverage === 'string'
     || typeof person?.nativeChampionshipCoverage === 'string'
@@ -5648,6 +5998,23 @@ function recordNativePersonsDictionaryInsertion(game, person) {
 
   const baseIds = nativePersonsDictionaryBaseIds(game, provenance);
   if (!baseIds) return invalidateNativePersonsDictionaryOrder(provenance, 'unsupported-native-persons0-base');
+  const importedSourceIds = provenance.importedPersonIdsInOrder;
+  const sourceRosterIds = provenance.sourceRosterPersonIdsInOrder ?? baseIds;
+  const nonLiveSourceIds = provenance.nonLiveSourceIds ?? [];
+  if (!Array.isArray(sourceRosterIds) || !Array.isArray(nonLiveSourceIds)) {
+    return invalidateNativePersonsDictionaryOrder(provenance, 'source-roster-provenance-missing');
+  }
+  const sourceRosterIdSet = new Set(sourceRosterIds);
+  const nonLiveSourceIdSet = new Set(nonLiveSourceIds);
+  if (sourceRosterIdSet.size !== sourceRosterIds.length
+    || sourceRosterIds.length !== importedSourceIds.length + nonLiveSourceIds.length
+    || sourceRosterIds.some((id) => !importedSourceIds.includes(id) && !nonLiveSourceIdSet.has(id))
+    || !sameOrderedIds(sourceRosterIds.filter((id) => importedSourceIds.includes(id)), importedSourceIds)
+    || !sameOrderedIds(sourceRosterIds.filter((id) => nonLiveSourceIdSet.has(id)), nonLiveSourceIds)
+    || nonLiveSourceIdSet.size !== nonLiveSourceIds.length
+    || nonLiveSourceIds.some((id) => !sourceRosterIdSet.has(id) || baseIds.includes(id))) {
+    return invalidateNativePersonsDictionaryOrder(provenance, 'source-roster-provenance-invalid');
+  }
   const trackedIds = metadata.nativePostLoadCreatedPersonIds;
   if (!Array.isArray(trackedIds)) {
     return invalidateNativePersonsDictionaryOrder(provenance, 'post-load-insertion-history-missing');
@@ -5663,6 +6030,7 @@ function recordNativePersonsDictionaryInsertion(game, person) {
   const activeIds = new Set([...baseIds, ...trackedIds]);
   const expectedId = allocateNativePersonIdFromSet(activeIds);
   if (!Number.isInteger(person?.id) || person.id !== expectedId
+    || nonLiveSourceIdSet.has(person.id)
     || !hasNativePersonsDictionaryCreatorEvidence(person)) {
     return invalidateNativePersonsDictionaryOrder(provenance, 'post-load-creator-id-or-route-unproven');
   }
@@ -5675,11 +6043,16 @@ function recordNativePersonsDictionaryInsertion(game, person) {
     }
     currentRosterIds.add(rosterPerson.id);
     if (rosterPerson.id === person.id) currentPersonOccurrences += 1;
-    else if (!activeIds.has(rosterPerson.id)) {
+    else if (!activeIds.has(rosterPerson.id) && !nonLiveSourceIdSet.has(rosterPerson.id)) {
       return invalidateNativePersonsDictionaryOrder(provenance, 'untracked-post-load-person-insertion');
     }
   }
-  if (currentPersonOccurrences > 1 || baseIds.some((id) => !currentRosterIds.has(id))) {
+  if (currentPersonOccurrences > 1
+    || sourceRosterIds.some((id) => !currentRosterIds.has(id))
+    || nonLiveSourceIds.some((id) => {
+      const sourcePerson = game.disciples.find((candidate) => candidate?.id === id);
+      return sourcePerson?.nativeLiveKnown !== true || sourcePerson.alive !== false;
+    })) {
     return invalidateNativePersonsDictionaryOrder(provenance, 'post-load-roster-base-changed');
   }
 
@@ -5687,13 +6060,16 @@ function recordNativePersonsDictionaryInsertion(game, person) {
   return true;
 }
 
-function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
+function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot, atXunStart = false) {
   const provenance = game?.nativeImportMetadata?.persons0OrderProvenance;
   const importedIds = provenance?.importedPersonIdsInOrder;
   const sparseRepair = game?.nativeImportMetadata?.nativeLoadRepairPlan;
+  const sourceRosterIds = provenance?.sourceRosterPersonIdsInOrder ?? importedIds;
+  const nonLiveSourceIds = provenance?.nonLiveSourceIds ?? [];
   if (game?.nativeImportMetadata?.sourceBuild !== '1.368'
     || provenance?.build !== '1.368/4' || provenance?.status !== 'proven'
     || !Array.isArray(importedIds) || importedIds.length === 0
+    || !Array.isArray(sourceRosterIds) || !Array.isArray(nonLiveSourceIds)
     || !Array.isArray(rosterSnapshot)) return null;
 
   const importedIdSet = new Set(importedIds);
@@ -5701,9 +6077,29 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
     || importedIds.some((id) => !Number.isInteger(id) || id < 0 || id > 0x7fffffff)) {
     return null;
   }
+  const sourceRosterIdSet = new Set(sourceRosterIds);
+  const nonLiveSourceIdSet = new Set(nonLiveSourceIds);
+  if (sourceRosterIdSet.size !== sourceRosterIds.length
+    || sourceRosterIds.some((id) => !Number.isInteger(id) || id < 0 || id > 0x7fffffff)
+    || nonLiveSourceIdSet.size !== nonLiveSourceIds.length
+    || nonLiveSourceIds.some((id) => !sourceRosterIdSet.has(id) || importedIdSet.has(id))
+    || sourceRosterIds.length !== importedIds.length + nonLiveSourceIds.length
+    || sourceRosterIds.some((id) => !importedIdSet.has(id) && !nonLiveSourceIdSet.has(id))
+    || !sameOrderedIds(sourceRosterIds.filter((id) => importedIdSet.has(id)), importedIds)
+    || !sameOrderedIds(sourceRosterIds.filter((id) => nonLiveSourceIdSet.has(id)), nonLiveSourceIds)
+    || importedIds.some((id) => !sourceRosterIdSet.has(id))) return null;
 
   const sameIds = (left, right) => Array.isArray(left) && left.length === right.length
     && left.every((id, index) => id === right[index]);
+  const rosterById = new Map();
+  for (const person of rosterSnapshot) {
+    if (!Number.isInteger(person?.id) || person.id < 0 || rosterById.has(person.id)) return null;
+    rosterById.set(person.id, person);
+  }
+  for (const id of nonLiveSourceIds) {
+    const person = rosterById.get(id);
+    if (!person || person.nativeLiveKnown !== true || person.alive !== false) return null;
+  }
   const entries = [];
   const freeEntrySlots = [];
   const entryById = new Map();
@@ -5731,8 +6127,7 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
   if (provenance.reason === 'dense-zero-based-live-person-ids-skip-load-repair') {
     if (importedIds.some((id) => id >= importedIds.length)
       || Array.from({ length: importedIds.length }, (_, id) => id).some((id) => !importedIdSet.has(id))
-      || rosterSnapshot.length < importedIds.length
-      || !sameIds(rosterSnapshot.slice(0, importedIds.length).map(({ id }) => id), importedIds)) {
+      || (sparseRepair && sparseRepair.status !== 'not-required')) {
       return null;
     }
   } else if (provenance.reason === 'sparse-load-repair-rekey-slot-order') {
@@ -5742,9 +6137,7 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
       || !sameIds(sparseRepair.sourcePersonIdsInOrder, importedIds)
       || !Array.isArray(sparseRepair.missingTargetIds)
       || !Array.isArray(sparseRepair.creatorIdsInOrder)
-      || !Array.isArray(sparseRepair.expectedDictionaryIdsInOrder)
-      || rosterSnapshot.length < importedIds.length + sparseRepair.missingTargetIds.length
-      || !sameIds(rosterSnapshot.slice(0, importedIds.length).map(({ id }) => id), importedIds)) return null;
+      || !Array.isArray(sparseRepair.expectedDictionaryIdsInOrder)) return null;
 
     const maximumSourceId = importedIds.reduce((maximum, id) => Math.max(maximum, id), 0);
     if (maximumSourceId >= NATIVE_PERSON_LIMIT) return null;
@@ -5757,9 +6150,9 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
     for (let index = 0; index < expectedMissingIds.length; index += 1) {
       const targetId = expectedMissingIds[index];
       const creatorId = allocateNativePersonIdFromSet(activeIds);
-      const repairedPerson = rosterSnapshot[importedIds.length + index];
+      const repairedPerson = rosterById.get(targetId);
       if (creatorId === null || creatorId === targetId
-        || repairedPerson?.id !== targetId
+        || !repairedPerson || repairedPerson.id !== targetId
         || repairedPerson.nativeCreationCoverage !== 'partial-root-loadgame-creatperson-repair'
         || repairedPerson.nativeLoadRepairCreatorId !== creatorId
         || repairedPerson.nativeLoadRepairTargetId !== targetId
@@ -5780,45 +6173,63 @@ function getProvenNativePersonsDictionaryOrder(game, rosterSnapshot) {
     return null;
   }
 
-  const rosterIds = new Set();
-  const importedAndRepairedCount = importedIds.length
-    + (sparseRepairOrder ? sparseRepair.missingTargetIds.length : 0);
-  if (rosterSnapshot.length < importedAndRepairedCount) return null;
-  for (let index = 0; index < importedAndRepairedCount; index += 1) {
-    const person = rosterSnapshot[index];
-    if (!Number.isInteger(person?.id) || person.id < 0 || rosterIds.has(person.id)) return null;
-    rosterIds.add(person.id);
+  const repairTargetIds = sparseRepairOrder ? sparseRepair.missingTargetIds : [];
+  const expectedRosterIds = new Set(sourceRosterIds);
+  for (const id of repairTargetIds) {
+    if (expectedRosterIds.has(id)) return null;
+    expectedRosterIds.add(id);
   }
-
-  const rosterById = new Map();
-  for (const person of rosterSnapshot) {
-    if (!Number.isInteger(person?.id) || person.id < 0 || rosterById.has(person.id)) return null;
-    rosterById.set(person.id, person);
-  }
-  const appendedPeople = rosterSnapshot.slice(importedAndRepairedCount);
   const postLoadCreatedIds = game.nativeImportMetadata.nativePostLoadCreatedPersonIds;
-  if (!Array.isArray(postLoadCreatedIds) && appendedPeople.length > 0) return null;
   const trackedIds = Array.isArray(postLoadCreatedIds) ? postLoadCreatedIds : [];
-  const appendedIds = new Set(appendedPeople.map(({ id }) => id));
-  if (appendedIds.size !== appendedPeople.length || trackedIds.length !== appendedPeople.length
-    || new Set(trackedIds).size !== trackedIds.length
-    || trackedIds.some((id) => !appendedIds.has(id))) return null;
+  const trackedIdSet = new Set(trackedIds);
+  if (trackedIdSet.size !== trackedIds.length
+    || trackedIds.some((id) => !Number.isInteger(id) || id < 0 || id > 0x7fffffff
+      || expectedRosterIds.has(id) || nonLiveSourceIdSet.has(id))) return null;
+  for (const id of trackedIds) expectedRosterIds.add(id);
+  if (expectedRosterIds.size !== rosterById.size
+    || [...expectedRosterIds].some((id) => !rosterById.has(id))) {
+    // At a xun boundary deferred creators have been committed. An observed
+    // membership gap breaks the history even if the same IDs reappear later.
+    if (atXunStart) invalidateNativePersonsDictionaryOrder(provenance, 'untracked-post-load-key-change');
+    return null;
+  }
+  const rosterIds = new Set(entries.filter((id) => id !== null));
 
   // Sparse load repair leaves a free Entry slot; later creators reuse it.
   // Record actual root.creatperson chronology because advanceSeason can append
   // a child immediately while committing other creators from a deferred list.
   // Dictionary resize compacts active entries but preserves their relative order.
-  for (const id of trackedIds) {
+  // A controlled post-load remove/reinsert trace identifies its position
+  // among the creator insertions. An incomplete trace cannot prove slot reuse.
+  const keyHistory = provenance.postLoadKeyHistory;
+  if (Object.hasOwn(provenance, 'postLoadKeyHistory')
+    && (keyHistory?.complete !== true || !Array.isArray(keyHistory.operations)
+      || !Number.isInteger(keyHistory.afterCreatorCount) || keyHistory.afterCreatorCount < 0
+      || keyHistory.afterCreatorCount > trackedIds.length)) return null;
+  for (let index = 0; index <= trackedIds.length; index += 1) {
+    if (keyHistory && index === keyHistory.afterCreatorCount) {
+      for (const change of keyHistory.operations) {
+        if (!rosterIds.has(change?.id)) return null;
+        if (change.operation === 'remove') {
+          if (!removeEntry(change.id)) return null;
+        } else if (change.operation !== 'insert' || !insertEntry(change.id)) {
+          return null;
+        }
+      }
+      if (entryById.size !== rosterIds.size) return null;
+    }
+    if (index === trackedIds.length) break;
+    const id = trackedIds[index];
     const person = rosterById.get(id);
     const knownCreator = hasNativePersonsDictionaryCreatorEvidence(person);
     const expectedId = allocateNativePersonIdFromSet(rosterIds);
     if (!knownCreator || expectedId === null || id !== expectedId || person?.id !== id
+      || nonLiveSourceIdSet.has(id)
       || !insertEntry(person.id)) return null;
     rosterIds.add(person.id);
   }
   const dictionaryIds = entries.filter((id) => id !== null);
-  if (dictionaryIds.length !== rosterSnapshot.length
-    || rosterIds.size !== rosterSnapshot.length) return null;
+  if (dictionaryIds.length !== rosterIds.size) return null;
   const orderedPeople = dictionaryIds.map((id) => rosterById.get(id));
   if (orderedPeople.some((person) => !person)) return null;
   for (const person of orderedPeople) {
@@ -5834,6 +6245,7 @@ function hasProvenCompleteNativePersonsDictionary(game) {
   const baseCount = metadata?.peopleAfterNativeLoadRepair;
   const applied = metadata?.peopleLoadRepairApplied;
   const postLoadCreatedIds = metadata?.nativePostLoadCreatedPersonIds;
+  const dictionaryOrder = getProvenNativePersonsDictionaryOrder(game, game?.disciples);
   const repairCount = plan?.status === 'not-required'
     ? 0
     : plan?.status === 'applied' && Array.isArray(plan.missingTargetIds)
@@ -5842,11 +6254,10 @@ function hasProvenCompleteNativePersonsDictionary(game) {
   return metadata?.sourceBuild === '1.368'
     && metadata.peopleRejected === 0
     && Number.isInteger(baseCount) && baseCount >= 0
-    && metadata.peopleImported === baseCount
+    && metadata.peopleImported === game?.disciples?.length
     && Number.isInteger(applied) && repairCount === applied
     && Array.isArray(postLoadCreatedIds)
-    && baseCount + postLoadCreatedIds.length === game?.disciples?.length
-    && getProvenNativePersonsDictionaryOrder(game, game.disciples) !== null;
+    && baseCount + postLoadCreatedIds.length === dictionaryOrder?.length;
 }
 
 function throwNativeMissingPersonDictionaryKeyIfProven(game, key) {
@@ -5913,7 +6324,16 @@ function resolveNativeEvent70Expiry(game, source, rng, persons0, persons0OrderPa
         unknowns: [`candidate ${candidate.id} has no mapped native job code`],
       };
     }
-    if (!nativeCheckLive(game, candidate.id)) continue;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (liveCheck.status !== 'known') {
+      return {
+        status: 'event70-expiry-unresolved', eventNum: 70, personId: source.id,
+        candidateId: candidate.id, scanned, randomDraws,
+        unresolvedEligibility: { personId: candidate.id, field: liveCheck.unknownField },
+        unknowns: [`candidate ${candidate.id} has an unknown root.checklive ${liveCheck.unknownField} input`],
+      };
+    }
+    if (!liveCheck.eligible) continue;
     if (candidate.nativeLevelKnown === false || !Number.isInteger(candidate.nativeLevelL)) {
       return {
         status: 'event70-expiry-unresolved', eventNum: 70, personId: source.id,
@@ -5941,11 +6361,12 @@ function resolveNativeEvent70Expiry(game, source, rng, persons0, persons0OrderPa
 
     const liveTransition = applyNativePersonSetLive(game, source, true);
     source.leave = false;
+    markNativeLifecycleFieldKnown(source, 'nativeLeaveKnown');
     source.nativeOnChange = true;
     const itemToHome = applyNativeItemToHome(game, source);
     source.feel = (source.feel + 10) | 0;
     source.nativeOnChange = true;
-    appendNativeRelationshipPersonalHistory(game, source, 70, source.id, [candidate.id]);
+    const personalHistory = appendNativeRelationshipPersonalHistory(game, source, 70, source.id, [candidate.id]);
     appendNativeRelationshipEventHistory(game, 70, [70, candidate.id, source.id]);
     return {
       status: 'event70-returned-partial', eventNum: 70, personId: source.id,
@@ -5953,12 +6374,11 @@ function resolveNativeEvent70Expiry(game, source, rng, persons0, persons0OrderPa
       candidateOrder,
       nativeDictionaryOrderParityKnown: persons0OrderParityKnown,
       effects: 'live=true;leave=false;itemtohome;feel+=10;personal-and-sect-history;nativeOnChange=true',
-      personalHistoryInput: [0, 70, candidate.id, source.id],
+      personalHistoryInput: [...personalHistory.nativeInputPayload],
       sectHistoryPayload: [70, candidate.id, source.id],
       unknowns: [
         ...candidateOrderUnknowns,
         'Unity global random-stream parity is not runtime-verified',
-        'history year/text rendering remains partial',
       ],
     };
   }
@@ -5984,6 +6404,21 @@ export function advanceNativeLeaveEvent(
   if (!isRecord(game) || !isRecord(person) || ![69, 70, 71].includes(person.eventNum)
     || !Number.isInteger(person.eventTime) || person.eventTime < 1 || typeof rng !== 'function') return null;
   const eventNum = person.eventNum;
+  const sameIdPeople = Array.isArray(game.disciples)
+    ? game.disciples.filter((candidate) => candidate?.id === person.id)
+    : [];
+  if (!Number.isInteger(person.id) || sameIdPeople.length !== 1 || sameIdPeople[0] !== person) {
+    return {
+      status: 'leave-event-source-identity-unknown',
+      eventNum,
+      personId: person.id,
+      eventTime: person.eventTime,
+      reason: sameIdPeople.length > 1
+        ? 'duplicate-person-id'
+        : sameIdPeople.length === 0 ? 'source-person-not-in-roster' : 'source-person-id-mismatch',
+      matchingPeople: sameIdPeople.length,
+    };
+  }
   person.nativeOnChange = true;
   person.eventTime -= 1;
   if (person.eventTime > 0) {
@@ -5993,13 +6428,15 @@ export function advanceNativeLeaveEvent(
   if (eventNum === 69) {
     const liveTransition = applyNativePersonSetLive(game, person, true);
     person.leave = false;
+    markNativeLifecycleFieldKnown(person, 'nativeLeaveKnown');
     const feelKnown = Number.isInteger(person.feel);
     if (feelKnown) person.feel = (person.feel - 50) | 0;
     person.nativeOnChange = true;
     const itemToHome = applyNativeItemToHome(game, person);
     appendNativeDirectPersonalHistory(game, person, [69], captureNativeHistoryYear(game));
     appendNativeRelationshipEventHistory(game, 69, [69, person.id]);
-    const complete = itemToHome.complete && feelKnown;
+    const complete = itemToHome.ownershipComplete === true
+      && itemToHome.effectsComplete === true && feelKnown;
     return {
       status: complete ? 'event69-returned' : 'event69-returned-partial', eventNum, personId: person.id,
       liveTransition, itemToHome,
@@ -6008,7 +6445,10 @@ export function advanceNativeLeaveEvent(
       effects: 'live=true;leave=false;feel-=50;itemtohome;personal-and-sect-history;nativeOnChange=true',
       unknowns: [
         ...(!feelKnown ? ['event-69 feel value is unavailable; native signed Int32 subtraction was not applied'] : []),
-        ...(!itemToHome.complete ? [`event-69 itemtohome remains unresolved: ${itemToHome.status}`] : []),
+        ...(itemToHome.ownershipComplete !== true
+          ? [`event-69 itemtohome ownership remains unresolved: ${itemToHome.status}`] : []),
+        ...(itemToHome.effectsComplete !== true
+          ? ['event-69 itemtohome book/equipment/legacy effect refresh is incomplete'] : []),
       ],
     };
   }
@@ -6106,18 +6546,22 @@ export function advanceNativeLeaveEvent(
   person.nativePartner0Known = true;
   person.nativeOnChange = true;
   child.guest = true;
+  markNativeLifecycleFieldKnown(child, 'nativeGuestKnown');
   child.age = 0;
   child.fami = -1;
   child.nativeLevelL = 0;
   child.nativeLevelS = 0;
   child.leave = false;
+  markNativeLifecycleFieldKnown(child, 'nativeLeaveKnown');
   child.nativeOnChange = true;
 
   if (childTagRoll < 0.2) applyNativePersonAddTag(child, 16);
   child.nativeFaceSaveQueued = true;
   faceVectors.set(child.id, child.nativeAppearance);
   person.onevent = true;
+  person.nativeOneventKnown = true;
   child.onevent = true;
+  child.nativeOneventKnown = true;
   const liveTransition = applyNativePersonSetLive(game, child, false);
   game.disciples.push(child);
   recordNativePersonsDictionaryInsertion(game, child);
@@ -6259,12 +6703,18 @@ const NATIVE_CHAMPIONSHIP_CANDIDATE_UNKNOWNS = Object.freeze([
 export function createNativeChampionshipCandidate(game, prizeEquipmentId, rng = nativeUnityRandom) {
   if (!isRecord(game) || !Array.isArray(game.disciples) || !Array.isArray(game.equipment)
     || typeof rng !== 'function') return { ok: false, status: 'invalid-input' };
+  if (!hasUniqueNativePersonIds(game.disciples)) {
+    return { ok: false, status: 'unknown-person-roster' };
+  }
   const prizeId = Number(prizeEquipmentId?.id ?? prizeEquipmentId);
   const prize = Number.isSafeInteger(prizeId)
     ? getNativeChampionshipPrizeCandidates(game).find((item) => item.id === prizeId)
     : null;
   if (!prize) return { ok: false, status: 'missing-storehouse-prize' };
   if (hasPendingNativeChampionship(game)) return { ok: false, status: 'pending-candidate-exists' };
+  if (prize.nativeEquipmentLevelKnown === false) {
+    return { ok: false, status: 'unknown-prize-level' };
+  }
   const prizeLevel = Number.isInteger(prize.forgeLevel) ? prize.forgeLevel : prize.level;
   if (!Number.isInteger(prizeLevel) || prizeLevel < 0 || prizeLevel >= EQUIPMENT_TIERS.length) {
     return { ok: false, status: 'unknown-prize-level' };
@@ -6468,6 +6918,18 @@ export function createNativeChampionshipCandidate(game, prizeEquipmentId, rng = 
 export function createNativeAutoRecruitment(game, caller, persons0, rng = nativeUnityRandom, reservedPeople = []) {
   if (!isRecord(game) || !isRecord(caller) || !Array.isArray(persons0) || typeof rng !== 'function') {
     return { status: 'invalid-input' };
+  }
+  const sameIdCallers = Array.isArray(game.disciples)
+    ? game.disciples.filter((person) => person?.id === caller.id)
+    : [];
+  if (!Number.isInteger(caller.id) || sameIdCallers.length !== 1 || sameIdCallers[0] !== caller) {
+    return {
+      status: 'unknown-caller-identity',
+      callerId: caller.id,
+      matchingCallers: sameIdCallers.length,
+      reason: sameIdCallers.length > 1 ? 'duplicate-person-id'
+        : sameIdCallers.length === 0 ? 'caller-not-in-roster' : 'caller-id-mismatch',
+    };
   }
   const rollbackFaceQueue = captureNativeFaceSaveQueueRollback(game);
   if (!Number.isInteger(caller.nativeLevelL) || caller.nativeLevelL < 0
@@ -6798,13 +7260,20 @@ function nativeRejobtDiscriminator(nativeJob) {
 function appendNativeAddayCreationHistory(game, source, person) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
   const personalPayload = [54, person.fami, person.id];
   source.nativeHistoryEvents ??= [];
-  source.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(source, {
     eventId: 54,
+    payloadOffset: 1,
     payload: [...personalPayload],
+    sourcePersonId: source.id,
+    createdPersonId: person.id,
+    familyCode: person.fami,
+    personId: person.id,
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     ...yearCapture,
     nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...personalPayload],
     season,
@@ -7099,7 +7568,7 @@ export function createNativeAddayFallbackGuest(game, source, rng = nativeUnityRa
 function appendNativeAutoRecruitmentHistory(game, eventId, relatedPerson, payload) {
   const season = currentSeasonLabel(game);
   relatedPerson.nativeHistoryEvents ??= [];
-  relatedPerson.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(relatedPerson, {
     eventId,
     payload: [...payload],
     nativeTimeValue: null,
@@ -7118,7 +7587,8 @@ function appendNativeRelationshipEventHistory(game, eventId, payload, relatedPer
     ...(eventId === 70 ? { sourcePersonId: payload[2] } : {}),
     payload: [...payload],
     season: currentSeasonLabel(game),
-    ...([52, 53, 67, 69, 70, 88, 113, 114, 121, 122, 123, 142, NATIVE_LIFESPAN_PILL_EVENT,
+    ...([52, 53, 67, 69, 70, 88, 113, 114, 121, 122, 123, 142, 143, 144, 145, 146, 148,
+      NATIVE_LIFESPAN_PILL_EVENT,
       NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT].includes(eventId) ? captureNativeHistoryYear(game) : {}),
   });
 }
@@ -7126,9 +7596,13 @@ function appendNativeRelationshipEventHistory(game, eventId, payload, relatedPer
 function appendNativeRelationshipPersonalHistory(game, person, eventId, relatedPersonId, extraPayload = []) {
   person.nativeHistoryEvents ??= [];
   const payload = [eventId, ...extraPayload, relatedPersonId];
-  const yearCapture = [51, 52, 53, NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT].includes(eventId)
+  const yearCapture = [35, 36, 37, 51, 52, 53, 70, 78, 79, 80,
+    NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT].includes(eventId)
     ? captureNativeHistoryYear(game) : null;
-  person.nativeHistoryEvents.push({
+  const nativeHistorySequence = [35, 36, 37, 51, 52, 53, 70, 78, 79, 80,
+    NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT].includes(eventId)
+    ? nextNativeHistorySequence(game) : null;
+  const record = {
     eventId,
     payloadOffset: 1,
     payload,
@@ -7137,15 +7611,18 @@ function appendNativeRelationshipPersonalHistory(game, person, eventId, relatedP
     nativeTimeKnown: false,
     season: currentSeasonLabel(game),
     ...(yearCapture ?? {}),
-    ...([70, NATIVE_LIFESPAN_PILL_EVENT].includes(eventId) ? captureNativeHistoryYear(game) : {}),
-  });
+    ...(eventId === NATIVE_LIFESPAN_PILL_EVENT ? captureNativeHistoryYear(game) : {}),
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
+  };
+  appendNativeRuntimePersonalHistory(person, record);
+  return record;
 }
 
 function appendNativeDirectPersonalHistory(game, person, payload, yearCapture = null) {
   person.nativeHistoryEvents ??= [];
-  const nativeHistorySequence = [103, 104, 107, 108, 109, 117, 118, 119, 121, 122, 123, 138].includes(payload[0])
+  const nativeHistorySequence = [21, 22, 55, 56, 57, 58, 65, 66, 67, 69, 93, 103, 104, 107, 108, 109, 110, 111, 112, 115, 117, 118, 119, 121, 122, 123, 138, 179].includes(payload[0])
     ? nextNativeHistorySequence(game) : null;
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId: payload[0],
     payloadOffset: 1,
     payload: [...payload],
@@ -7188,7 +7665,7 @@ function appendNativeLvupOutcomeHistory(game, person, eventId, {
 function appendNativeEvent110Or111History(game, person, eventId) {
   if (eventId === 111 && (person.nativePetIdKnown !== true
     || !Number.isInteger(person.nativePetId)
-    || person.nativePetId < -0x80000000 || person.nativePetId > 0x7fffffff)) {
+    || person.nativePetId < -1 || person.nativePetId > 0x7fffffff)) {
     return { historyStatus: 'unknown-event111-pet-payload' };
   }
   if (eventId !== 110 && eventId !== 111) return { historyStatus: 'unknown-history-event' };
@@ -7419,6 +7896,28 @@ function hasKnownNativePersonList(person, key) {
       || person.nativeRelationshipsKnown === true
       || person.nativeConstructorListsKnown === true;
   }
+  if (key === 'refriends') {
+    const isNativePersonId = (value) => Number.isInteger(value) && value >= 0 && value <= 0x7fffffff;
+    if (person.nativeRefriendsKnown === false || !person.refriends.every(isNativePersonId)) return false;
+    if (isRecord(person.nativeImportedRecord)) {
+      return Array.isArray(person.nativeImportedRecord.refriends)
+        && person.nativeImportedRecord.refriends.every(isNativePersonId);
+    }
+    return person.nativeRefriendsKnown === true
+      || person.nativeRelationshipsKnown === true
+      || person.nativeConstructorListsKnown === true;
+  }
+  if (key === 'enemies') {
+    const isNativePersonId = (value) => Number.isInteger(value) && value >= 0 && value <= 0x7fffffff;
+    if (person.nativeEnemyListKnown === false || !person.enemies.every(isNativePersonId)) return false;
+    if (isRecord(person.nativeImportedRecord)) {
+      return Array.isArray(person.nativeImportedRecord.enemy)
+        && person.nativeImportedRecord.enemy.every(isNativePersonId);
+    }
+    return person.nativeEnemyListKnown === true
+      || person.nativeRelationshipsKnown === true
+      || person.nativeConstructorListsKnown === true;
+  }
   if (key === 'tags') {
     const isNativeInt32Value = (value) => Number.isInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff;
@@ -7433,16 +7932,6 @@ function hasKnownNativePersonList(person, key) {
   return person.nativeRelationshipsKnown === true
       || person.nativeConstructorListsKnown === true
       || Array.isArray(person.nativeImportedRecord?.[key]);
-}
-
-function nativeEvent118CheckliveInputsKnown(person) {
-  return person?.nativeOverviewEligibilityKnown === true
-    && typeof person.alive === 'boolean'
-    && typeof person.isPet === 'boolean'
-    && typeof person.leave === 'boolean'
-    && typeof person.onevent === 'boolean'
-    && typeof person.guest === 'boolean'
-    && typeof person.fly === 'boolean';
 }
 
 function appendNativeEvent118History(game, source, first, second) {
@@ -7954,7 +8443,9 @@ function advanceNativeEvent119KnownTail(
       return unknown('event119-replacement-onevent-flags-unknown', '0x00B22484', spouseRouteDetails);
     }
     source.onevent = true;
+    source.nativeOneventKnown = true;
     candidate.onevent = true;
+    candidate.nativeOneventKnown = true;
     const event = { eventId: 145, sourceId: candidate.id, candidateId: source.id };
     enqueueNativePrompt(game, 'pendingNativeRelationshipProposals', event);
     return {
@@ -7992,12 +8483,16 @@ function advanceNativeEvent119KnownTail(
       });
     }
     const candidate = getDisciple(game, sourcePartnerId);
-    if (candidate && !nativeEvent118CheckliveInputsKnown(candidate)) {
+    const candidateLive = nativeCheckLiveWithKnownPrefix(game, sourcePartnerId);
+    if (candidateLive.status !== 'known') {
       return unknown('event119-tag20-partner-checklive-inputs-unknown', '0x00B1F440', {
-        f1f3d4Roll: f1f3d4.roll, sourcePartnerId, ...details,
+        f1f3d4Roll: f1f3d4.roll,
+        sourcePartnerId,
+        unresolvedEligibility: { personId: sourcePartnerId, field: candidateLive.unknownField },
+        ...details,
       });
     }
-    if (!nativeCheckLive(game, sourcePartnerId)) {
+    if (!candidateLive.eligible) {
       return continueAfterF1F604({
         f1f3d4Roll: f1f3d4.roll,
         sourcePartnerId,
@@ -8385,19 +8880,23 @@ function advanceNativeEvent119AfterEvent118Miss(game, source, rng, reservedPeopl
   if (firstId === secondId) return continuation('event119-selected-same-apprentice');
 
   const first = getDisciple(game, firstId);
-  if (first && !nativeEvent118CheckliveInputsKnown(first)) {
+  const firstLive = nativeCheckLiveWithKnownPrefix(game, firstId);
+  if (firstLive.status !== 'known') {
     return unknown('event119-first-checklive-inputs-unknown', {
       gateRoll, gateThreshold, selectedIndices, selectedIds, firstId,
+      unresolvedEligibility: { personId: firstId, field: firstLive.unknownField },
     });
   }
-  if (!nativeCheckLive(game, firstId)) return continuation('event119-first-apprentice-not-live', { firstId });
+  if (!firstLive.eligible) return continuation('event119-first-apprentice-not-live', { firstId });
   const second = getDisciple(game, secondId);
-  if (second && !nativeEvent118CheckliveInputsKnown(second)) {
+  const secondLive = nativeCheckLiveWithKnownPrefix(game, secondId);
+  if (secondLive.status !== 'known') {
     return unknown('event119-second-checklive-inputs-unknown', {
       gateRoll, gateThreshold, selectedIndices, selectedIds, firstId, secondId,
+      unresolvedEligibility: { personId: secondId, field: secondLive.unknownField },
     });
   }
-  if (!nativeCheckLive(game, secondId)) {
+  if (!secondLive.eligible) {
     return continuation('event119-second-apprentice-not-live', { firstId, secondId });
   }
   if (!first || !second) return continuation('event119-selected-record-missing', { firstId, secondId });
@@ -8580,7 +9079,8 @@ function advanceNativeEvent118AfterEvent115Miss(game, source, rng, reservedPeopl
     const apprentice = getDisciple(game, apprenticeId);
     // A missing dictionary entry makes root.checklive return false.
     if (!apprentice) continue;
-    if (!nativeEvent118CheckliveInputsKnown(apprentice)) {
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, apprenticeId);
+    if (liveCheck.status !== 'known') {
       return {
         status: 'unknown-event113-continuation-after-event118-gate',
         reason: 'event118-checklive-inputs-unknown',
@@ -8588,10 +9088,11 @@ function advanceNativeEvent118AfterEvent115Miss(game, source, rng, reservedPeopl
         gateThreshold: NATIVE_EVENT118_TRIGGER_RATE,
         apprenticeId,
         apprenticeIndex: index,
+        unresolvedEligibility: { personId: apprenticeId, field: liveCheck.unknownField },
         randomDraws: draws,
       };
     }
-    if (!nativeCheckLive(game, apprenticeId)) continue;
+    if (!liveCheck.eligible) continue;
     if (!first) {
       first = apprentice;
       continue;
@@ -8837,15 +9338,17 @@ function applyNativePersonWeddingFamilyEquipment(game, person) {
       }
       const item = matches[0];
       const ownerId = getEquipmentOwner(game, item);
-      if (ownerId === null || !Number.isInteger(ownerId) || typeof item.mar !== 'boolean') {
+      if (ownerId === null || !Number.isInteger(ownerId) || typeof item.mar !== 'boolean'
+        || item.nativeMarKnown === false) {
         complete = false;
         result.skippedSources.push({ role, personId, slot, reason: 'unknown-equipment-owner-or-mar' });
         break;
       }
       if (ownerId !== personId || item.mar) continue;
 
-      const itemType = Number.isInteger(item.type) ? item.type : item.categoryId;
-      if (!Number.isInteger(itemType) || !Number.isInteger(item.level)) {
+      const itemType = item.nativeEquipmentTypeKnown === true && Number.isInteger(item.nativeEquipmentType)
+        ? item.nativeEquipmentType : null;
+      if (itemType === null || item.nativeEquipmentLevelKnown === false || !Number.isInteger(item.level)) {
         complete = false;
         result.skippedSources.push({ role, personId, slot, reason: 'unknown-equipment-history-fields' });
         break;
@@ -9042,7 +9545,7 @@ function appendNativeBirthPersonalHistories(game, source, child) {
   const sourcePayload = [71, source.id, child.id];
   const sourceSequence = nextNativeHistorySequence(game);
   source.nativeHistoryEvents ??= [];
-  source.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(source, {
     ...base,
     eventId: 71,
     sourcePersonId: source.id,
@@ -9056,7 +9559,7 @@ function appendNativeBirthPersonalHistories(game, source, child) {
   const childPayload = [87, 2, source.id];
   const childSequence = nextNativeHistorySequence(game);
   child.nativeHistoryEvents ??= [];
-  child.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(child, {
     ...base,
     eventId: 87,
     sourcePersonId: source.id,
@@ -9092,9 +9595,10 @@ function appendNativeAddayPartnerChildHistories(game, source, partner, child) {
     person.nativeHistoryEvents ??= [];
     const nativeHistorySequence = nextNativeHistorySequence(game);
     personalHistorySequences.push(nativeHistorySequence);
-    person.nativeHistoryEvents.push({
+    appendNativeRuntimePersonalHistory(person, {
       eventId: payload[0],
       relatedPersonId: payload.length > 1 ? payload[1] : null,
+      historyPersonId: person.id,
       ...(payload[0] === 88 ? {
         sourcePersonId: source.id,
         partnerPersonId: partner.id,
@@ -9129,7 +9633,7 @@ function appendNativeAddayPartnerBreakthroughHistory(game, source, partner, even
   const yearCapture = captureNativeHistoryYear(game);
   const payload = [eventId, source.id, tagId, partner.id];
   const nativeInputPayload = [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload];
-  const makePersonalRecord = () => ({
+  const makePersonalRecord = (nativeHistorySequence) => ({
     eventId,
     payloadOffset: 1,
     payload: [...payload],
@@ -9137,6 +9641,7 @@ function appendNativeAddayPartnerBreakthroughHistory(game, source, partner, even
     sourcePersonId: source.id,
     partnerPersonId: partner.id,
     tagId,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     nativeTimeValue: null,
     nativeTimeKnown: false,
     ...yearCapture,
@@ -9146,7 +9651,8 @@ function appendNativeAddayPartnerBreakthroughHistory(game, source, partner, even
   // person.adday writes the same year-prefixed personal payload to the source
   // and partner, with root.addhistorya between those two calls.
   source.nativeHistoryEvents ??= [];
-  source.nativeHistoryEvents.push(makePersonalRecord());
+  const sourceSequence = nextNativeHistorySequence(game);
+  appendNativeRuntimePersonalHistory(source, makePersonalRecord(sourceSequence));
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({
     eventId,
@@ -9159,12 +9665,14 @@ function appendNativeAddayPartnerBreakthroughHistory(game, source, partner, even
     season,
   });
   partner.nativeHistoryEvents ??= [];
-  partner.nativeHistoryEvents.push(makePersonalRecord());
+  const partnerSequence = nextNativeHistorySequence(game);
+  appendNativeRuntimePersonalHistory(partner, makePersonalRecord(partnerSequence));
 
   return {
     payload: [...payload],
     nativeInputPayload: [...nativeInputPayload],
     personalWriters: [source.id, partner.id],
+    personalHistorySequences: [sourceSequence, partnerSequence],
     sectWriter: true,
     yearCapture,
     displayStatus: 'native-event-91-92-formatter-mapped',
@@ -9213,7 +9721,7 @@ function appendNativeChampionshipSelectedHistory(game, event, candidate) {
 
   const candidatePayload = [14, categoryId, prize.id, masterId, candidateAge];
   candidate.nativeHistoryEvents ??= [];
-  candidate.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(candidate, {
     eventId: 14,
     equipmentCategoryId: categoryId,
     equipmentId: prize.id,
@@ -9230,7 +9738,7 @@ function appendNativeChampionshipSelectedHistory(game, event, candidate) {
 
   const masterPayload = [15, candidate.id];
   master.nativeHistoryEvents ??= [];
-  master.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(master, {
     eventId: 15,
     candidatePersonId: candidate.id,
     payloadOffset: 1,
@@ -9297,7 +9805,10 @@ function applyNativeItemToHome(game, person) {
   const slots = person?.equipmentIds;
   if (!slotsKnown || !Array.isArray(slots) || slots.length !== NATIVE_EQUIPMENT_SLOT_COUNT
     || !slots.every((id) => id === null || (Number.isInteger(id) && id >= 0))) {
-    return { status: 'unknown-equipment-slots', complete: false, effectRefresh: null };
+    return {
+      status: 'unknown-equipment-slots', complete: false, ownershipComplete: false,
+      effectsComplete: false, effectRefresh: null,
+    };
   }
 
   const items = [];
@@ -9305,7 +9816,10 @@ function applyNativeItemToHome(game, person) {
     if (id === null) continue;
     const matches = Array.isArray(game?.equipment) ? game.equipment.filter((item) => item?.id === id) : [];
     if (matches.length !== 1) {
-      return { status: 'unknown-equipment-record', complete: false, effectRefresh: null };
+      return {
+        status: 'unknown-equipment-record', complete: false, ownershipComplete: false,
+        effectsComplete: false, effectRefresh: null,
+      };
     }
     items.push(matches[0]);
   }
@@ -9315,9 +9829,15 @@ function applyNativeItemToHome(game, person) {
     item.nativeOwnerKnown = true;
   }
   const effectRefresh = refreshNativePersonEffectVectors(game, person);
+  const effectsComplete = effectRefresh.effectsComplete === true;
   return {
     status: 'applied',
+    // `complete` is kept as the existing alias for the fully applied owner
+    // writes. The separately named effectsComplete covers itemtohome's three
+    // book/equipment/legacy refresh calls.
     complete: true,
+    ownershipComplete: true,
+    effectsComplete,
     equipmentIds: items.map((item) => item.id),
     effectRefresh,
   };
@@ -9378,6 +9898,9 @@ export function resolveNativeAutoRecruitment(game, outcome, rng = nativeUnityRan
   const person = getDisciple(game, event.newPersonId);
   const target = getDisciple(game, event.targetPersonId);
   if (!caller || !person || (outcome === 'accept' && !target)) return { ok: false, status: 'event-person-missing' };
+  if (outcome === 'accept' && getNativeKnownAge(person) === null) {
+    return { ok: false, status: 'event-person-age-unknown' };
+  }
   if (outcome === 'accept' && (!hasKnownNativePersonList(caller, 'apprenticeIds')
     || !Array.isArray(caller.apprenticeIds)
     || !caller.apprenticeIds.every(Number.isInteger))) {
@@ -9392,7 +9915,9 @@ export function resolveNativeAutoRecruitment(game, outcome, rng = nativeUnityRan
     // root.doevent clears onevent on the caller and generated person before
     // applying event 165 (stores at 0x00BD9854 and 0x00BD9894).
     caller.onevent = false;
+    caller.nativeOneventKnown = true;
     person.onevent = false;
+    person.nativeOneventKnown = true;
     const liveTransition = applyNativePersonSetLive(game, person, true);
     const masterTransition = applyNativePersonSetMaster(person, caller);
     const itemToHome = applyNativeItemToHome(game, person);
@@ -9414,6 +9939,7 @@ export function resolveNativeAutoRecruitment(game, outcome, rng = nativeUnityRan
   // Event 166 clears onevent after setfriends and before set_live(true)
   // (store at 0x00BD92C0); the caller is not written on this path.
   person.onevent = false;
+  person.nativeOneventKnown = true;
   const liveTransition = applyNativePersonSetLive(game, person, true);
   const guestTransition = applyNativePersonSetGuest(person, true);
   person.fami = nativeFloatRangeTruncated(rng, 4, 6.99);
@@ -9436,6 +9962,9 @@ export function resolveNativeEvent51Proposal(game, outcome, rng = nativeUnityRan
   const caller = getDisciple(game, event.callerId);
   const person = getDisciple(game, event.newPersonId);
   if (!caller || !person || caller.id === person.id) return { ok: false, status: 'event-person-missing' };
+  if (outcome === 'accept' && getNativeKnownAge(person) === null) {
+    return { ok: false, status: 'event-person-age-unknown' };
+  }
   // Event 53 can append tag 15 on either live guest branch. Do not consume the
   // prompt or draw RNG until the persisted tag list is known and writable.
   if (outcome === 'decline' && !hasKnownNativePersonList(person, 'tags')) {
@@ -9453,7 +9982,9 @@ export function resolveNativeEvent51Proposal(game, outcome, rng = nativeUnityRan
 
   game.pendingNativeAutoRecruitments.shift();
   caller.onevent = false;
+  caller.nativeOneventKnown = true;
   person.onevent = false;
+  person.nativeOneventKnown = true;
   const callbackEventId = outcome === 'accept' ? 52 : 53;
   const payload = [callbackEventId, caller.id, person.id];
   if (outcome === 'accept') {
@@ -9492,6 +10023,7 @@ export function resolveNativeEvent51Proposal(game, outcome, rng = nativeUnityRan
   if (outcomeRoll < 0.3) {
     liveTransition = applyNativePersonSetLive(game, person, true);
     person.guest = true;
+    markNativeLifecycleFieldKnown(person, 'nativeGuestKnown');
     person.nativeOnChange = true;
     const familySample = readNativeUnityFloatRange(rng, 4, 6.99);
     if (!familySample.ok) {
@@ -9514,12 +10046,14 @@ export function resolveNativeEvent51Proposal(game, outcome, rng = nativeUnityRan
     person.fami = 7;
     person.nativeOnChange = true;
     person.guest = true;
+    markNativeLifecycleFieldKnown(person, 'nativeGuestKnown');
     person.nativeOnChange = true;
     applyNativePersonAddTag(person, 15);
     guestEvent = scheduleNativeAddayGuestFollowup(game, person, rng);
   } else {
     liveTransition = applyNativePersonSetLive(game, person, false);
     person.guest = true;
+    markNativeLifecycleFieldKnown(person, 'nativeGuestKnown');
     person.nativeOnChange = true;
   }
   appendNativeRelationshipEventHistory(game, callbackEventId, payload);
@@ -9566,7 +10100,9 @@ export function resolveNativeBirthChoice(game, outcome, rng = nativeUnityRandom)
   const payload = [callbackEventId, source.id, child.id];
   if (outcome === 'accept') {
     child.onevent = false;
+    child.nativeOneventKnown = true;
     source.onevent = false;
+    source.nativeOneventKnown = true;
     const childGuest = applyNativePersonSetGuest(child, false);
     const sourceGuest = applyNativePersonSetGuest(source, false);
     const childLive = applyNativePersonSetLive(game, child, true);
@@ -9607,6 +10143,7 @@ export function resolveNativeBirthChoice(game, outcome, rng = nativeUnityRandom)
   let sourceTagTransition = null;
   if (outcomeRoll < 0.2) {
     source.onevent = false;
+    source.nativeOneventKnown = true;
     sourceLiveTransition = applyNativePersonSetLive(game, source, true);
     source.fami = 7;
     source.nativeOnChange = true;
@@ -9622,6 +10159,7 @@ export function resolveNativeBirthChoice(game, outcome, rng = nativeUnityRandom)
   // root.doevent's shared event-72 tail enrolls the child as a family-7 guest
   // on both source outcomes, then performs a second guestevent/history write.
   child.onevent = false;
+  child.nativeOneventKnown = true;
   const childLiveTransition = applyNativePersonSetLive(game, child, true);
   child.fami = 7;
   child.nativeOnChange = true;
@@ -9677,7 +10215,9 @@ export function resolveNativeGuestRelationshipProposal(game, outcome, rng = nati
     applyNativePersonSetFeel(resident, resident.feel + 10);
     applyNativePersonSetFeel(joiningGuest, joiningGuest.feel + 10);
     candidate.onevent = false;
+    candidate.nativeOneventKnown = true;
     source.onevent = false;
+    source.nativeOneventKnown = true;
     appendNativeRelationshipEventHistory(game, 35, payload);
     appendNativeRelationshipPersonalHistory(game, resident, 35, joiningGuest.id);
     const joiningGuestAge = getNativeKnownAge(joiningGuest);
@@ -9705,7 +10245,9 @@ export function resolveNativeGuestRelationshipProposal(game, outcome, rng = nati
   // participants; person.set_live(true) writes the native _live byte.
   applyNativePersonSetLive(game, joiningGuest, true);
   source.onevent = false;
+  source.nativeOneventKnown = true;
   candidate.onevent = false;
+  candidate.nativeOneventKnown = true;
   appendNativeRelationshipEventHistory(game, 36, payload);
   appendNativeRelationshipPersonalHistory(game, resident, 36, joiningGuest.id);
     applyNativePersonSetFeel(resident, resident.feel - 5);
@@ -9751,7 +10293,9 @@ export function resolveNativeRelationshipProposal(game, outcome, rng = nativeUni
       applyNativePersonSetFeel(candidate, candidate.feel - 5);
     }
     source.onevent = false;
+    source.nativeOneventKnown = true;
     candidate.onevent = false;
+    candidate.nativeOneventKnown = true;
     appendNativeRelationshipEventHistory(game, eventId, payload);
     appendNativeDirectPersonalHistory(game, source, payload);
     appendNativeDirectPersonalHistory(game, candidate, payload);
@@ -9786,7 +10330,11 @@ export function resolveNativeRelationshipProposal(game, outcome, rng = nativeUni
       applyNativePersonSetFeel(candidate, candidate.feel - 5);
     }
     source.onevent = false;
-    if (event.eventId === 81) candidate.onevent = false;
+    source.nativeOneventKnown = true;
+    if (event.eventId === 81) {
+      candidate.onevent = false;
+      candidate.nativeOneventKnown = true;
+    }
     appendNativeRelationshipEventHistory(game, callbackEventId, payload);
     const appendProposalPersonalHistory = (person) => {
       appendNativeDirectPersonalHistory(game, person, payload, yearCapture);
@@ -9835,7 +10383,9 @@ export function resolveNativeRelationshipProposal(game, outcome, rng = nativeUni
     applyNativePersonSetFeel(source, source.feel + 10);
     applyNativePersonSetFeel(candidate, candidate.feel + 10);
     source.onevent = false;
+    source.nativeOneventKnown = true;
     candidate.onevent = false;
+    candidate.nativeOneventKnown = true;
     appendNativeRelationshipEventHistory(game, 78, payload);
     appendNativeRelationshipPersonalHistory(game, source, 78, candidate.id, [event.familyCode]);
     const candidateAge = getNativeKnownAge(candidate);
@@ -9855,7 +10405,9 @@ export function resolveNativeRelationshipProposal(game, outcome, rng = nativeUni
   applyNativePersonSetFeel(source, source.feel - 5);
   applyNativePersonSetFeel(candidate, candidate.feel - 5);
   source.onevent = false;
+  source.nativeOneventKnown = true;
   candidate.onevent = false;
+  candidate.nativeOneventKnown = true;
   appendNativeRelationshipEventHistory(game, 79, payload);
   appendNativeRelationshipPersonalHistory(game, source, 79, candidate.id, [event.familyCode]);
   return {
@@ -9874,6 +10426,17 @@ export function advanceNativeRelationshipProposalEvent78(game, source, rng = nat
   if (!game || !source || typeof rng !== 'function') {
     return { status: 'unknown-inputs', reason: 'game-source-or-rng' };
   }
+  const matchingSources = Array.isArray(game.disciples)
+    ? game.disciples.filter((person) => person?.id === source.id)
+    : [];
+  if (!Number.isSafeInteger(source.id) || matchingSources.length !== 1 || matchingSources[0] !== source) {
+    return {
+      status: 'unknown-source-record', randomDraws: 0,
+      reason: matchingSources.length > 1 ? 'duplicate-person-id'
+        : matchingSources.length === 0 ? 'source-person-not-in-roster' : 'source-person-id-mismatch',
+      matchingSources: matchingSources.length,
+    };
+  }
   if (game.pendingNativeRelationshipProposals === undefined) game.pendingNativeRelationshipProposals = [];
   if (!Array.isArray(game.pendingNativeRelationshipProposals)) {
     return { status: 'unknown-inputs', reason: 'pendingNativeRelationshipProposals' };
@@ -9881,16 +10444,17 @@ export function advanceNativeRelationshipProposalEvent78(game, source, rng = nat
   if (game.pendingNativeRelationshipProposals.length > 0) {
     return { status: 'pending-event-exists', randomDraws: 0 };
   }
-  if (source.guest === true) return { status: 'guest-adday-returns-before-event-78', randomDraws: 0 };
-  if (source.nativeRelationshipsKnown !== true
-    || !Number.isInteger(source.id)
+  const sourceGuest = nativePersonLifecycleFlag(source, '_guest', 'guest');
+  if (sourceGuest === null) return { status: 'unknown-source-state', reason: 'guest', randomDraws: 0 };
+  if (sourceGuest === true) return { status: 'guest-adday-returns-before-event-78', randomDraws: 0 };
+  if (!Number.isSafeInteger(source.id)
     || !hasKnownNativePartner(source)
-    || !Number.isInteger(source.masterId)
+    || !hasKnownNativeMaster(source)
     || !Number.isInteger(source.nativeLevelL)
-    || !Number.isInteger(source.enemy0)
+    || !hasKnownNativeEnemy0(source)
     || !hasKnownNativePersonList(source, 'tags')
-    || !Array.isArray(source.friends)
-    || !Array.isArray(source.refriends)) {
+    || !hasKnownNativePersonList(source, 'friends')
+    || !hasKnownNativePersonList(source, 'refriends')) {
     return { status: 'unknown-source-state', randomDraws: 0 };
   }
   if (hasNativePartner(source)) return { status: 'source-already-partnered', randomDraws: 0 };
@@ -9938,11 +10502,22 @@ export function advanceNativeRelationshipProposalEvent78(game, source, rng = nat
     }
   }
 
-  // The second Random.value selects 10% for tag 13 and 1/3600 otherwise.
-  // Native compares the float Random.value against the double table value.
+  // The second native Random.value is compared against D9 when tag 13 is
+  // present. The current reaching-definition analysis cannot prove D9's
+  // value at 0x00B18474; the observed 0.1 load does not reach this compare.
+  // Consume the known draw, then stop instead of inventing a trigger rate.
   const proposalRoll = nextRoll();
   if (proposalRoll === null) return { status: 'unknown-rng-result', reason: 'relationship-proposal-gate', randomDraws };
-  const proposalThreshold = source.tags.includes(13) ? 0.1 : 1 / 3600;
+  if (source.tags.includes(13)) {
+    return {
+      status: 'unknown-tag13-proposal-threshold',
+      reason: 'native-D9-reaching-definition-unresolved-at-0x00B18474',
+      proposalRoll,
+      proposalThreshold: null,
+      randomDraws,
+    };
+  }
+  const proposalThreshold = 1 / 3600;
   if (!(proposalRoll < proposalThreshold)) {
     return { status: 'trigger-gate-missed', proposalRoll, proposalThreshold, randomDraws };
   }
@@ -9952,18 +10527,25 @@ export function advanceNativeRelationshipProposalEvent78(game, source, rng = nat
 
   for (const candidateId of source.friends) {
     if (!source.refriends.includes(candidateId)) continue;
-    const candidate = game.disciples.find((person) => person.id === candidateId);
-    if (!candidate) return { status: 'unknown-friend-candidate', candidateId, randomDraws };
+    const matchingCandidates = game.disciples.filter((person) => person?.id === candidateId);
+    if (matchingCandidates.length !== 1) {
+      return {
+        status: 'unknown-friend-candidate',
+        reason: matchingCandidates.length === 0 ? 'friend-person-not-in-roster' : 'duplicate-person-id',
+        candidateId,
+        matchingCandidates: matchingCandidates.length,
+        randomDraws,
+      };
+    }
+    const candidate = matchingCandidates[0];
     const candidateAge = getNativeKnownAge(candidate);
-    if (candidate.nativeRelationshipsKnown !== true
-      || !hasKnownNativePartner(candidate)
+    const candidateGuest = nativePersonLifecycleFlag(candidate, '_guest', 'guest');
+    if (!hasKnownNativePartner(candidate)
       || candidateAge === null
-      || !Number.isInteger(candidate.masterId)
-      || !Number.isInteger(candidate.fami)
+      || !hasKnownNativeMaster(candidate)
+      || !hasKnownNativeFami(candidate)
       || !hasKnownNativePersonList(candidate, 'tags')
-      || typeof candidate.guest !== 'boolean'
-      || typeof source.onevent !== 'boolean'
-      || typeof candidate.onevent !== 'boolean') {
+      || candidateGuest === null) {
       return { status: 'unknown-candidate-state', candidateId, randomDraws };
     }
     if (hasNativePartner(candidate) || candidateAge < 15
@@ -9977,10 +10559,12 @@ export function advanceNativeRelationshipProposalEvent78(game, source, rng = nat
       if (!(masterPairRoll < Math.fround(0.9))) continue;
     }
 
-    const familyCode = candidate.guest ? -1 : candidate.fami;
+    const familyCode = candidateGuest ? -1 : candidate.fami;
     const event = { eventId: 78, sourceId: source.id, familyCode, candidateId: candidate.id };
     source.onevent = true;
+    source.nativeOneventKnown = true;
     candidate.onevent = true;
+    candidate.nativeOneventKnown = true;
     enqueueNativePrompt(game, 'pendingNativeRelationshipProposals', event);
     return {
       status: 'scheduled',
@@ -10112,6 +10696,8 @@ function createNativeEvent81GeneratedGuest(game, source, rng, reservedPeople = [
     guest: true,
     leave: false,
     onevent: true,
+    nativeSexCode: sexCode,
+    nativeSexKnown: true,
     nativeLevelL: 0,
     nativeFlags: [],
     nativeLinggenFlags,
@@ -10229,6 +10815,7 @@ function createNativeEvent81GeneratedGuest(game, source, rng, reservedPeople = [
     );
   }
   source.onevent = true;
+  source.nativeOneventKnown = true;
   const event = { eventId: 34, sourceId: source.id, candidateId: person.id };
   enqueueNativePrompt(game, 'pendingNativeGuestRelationshipProposals', event);
   return {
@@ -10251,8 +10838,15 @@ export function advanceNativeEvent81Proposal(game, source, persons0, rng = nativ
     || !Array.isArray(reservedPeople)) {
     return { status: 'unknown-event81-inputs', randomDraws: 0 };
   }
-  if (!Number.isSafeInteger(source.id) || getDisciple(game, source.id) !== source) {
-    return { status: 'unknown-event81-source-record', randomDraws: 0 };
+  const matchingSources = game.disciples.filter((person) => person?.id === source.id);
+  if (!Number.isSafeInteger(source.id) || matchingSources.length !== 1
+    || matchingSources[0] !== source || getDisciple(game, source.id) !== source) {
+    return {
+      status: 'unknown-event81-source-record', randomDraws: 0,
+      reason: matchingSources.length > 1 ? 'duplicate-person-id'
+        : matchingSources.length === 0 ? 'source-person-not-in-roster' : 'source-person-id-mismatch',
+      matchingSources: matchingSources.length,
+    };
   }
   const sourceAge = getNativeKnownAge(source);
   if (sourceAge === null || typeof source.onevent !== 'boolean'
@@ -10347,15 +10941,26 @@ export function advanceNativeEvent81Proposal(game, source, persons0, rng = nativ
     }
     for (const person of persons0) {
       if (!person || person.id === source.id || getDisciple(game, person.id) !== person) continue;
-      if (person.nativeRelationshipsKnown !== true || !Number.isInteger(person.nativeLevelL)
-        || !Number.isInteger(person.masterId) || !hasKnownNativePartner(person)
-        || !Number.isInteger(person.fatherId) || !Number.isInteger(person.motherId)
-        || getNativeKnownAge(person) === null || !Array.isArray(person.friends)
-        || !hasKnownNativePersonList(person, 'tags') || !Array.isArray(source.enemies)
+      if ((person.nativeLevelKnown !== true && person.nativeRelationshipsKnown !== true)
+        || !Number.isInteger(person.nativeLevelL) || person.nativeLevelKnown === false
+        || !hasKnownNativeMaster(person) || !hasKnownNativePartner(person)
+        || !hasKnownNativeRelationshipIdField(person, 'fatherId', 'nativeFatherKnown')
+        || !hasKnownNativeRelationshipIdField(person, 'motherId', 'nativeMotherKnown')
+        || getNativeKnownAge(person) === null
+        || !hasKnownNativeEvent81List(person, 'friends')
+        || !hasKnownNativeEvent81List(person, 'refriends')
+        || !hasKnownNativeEvent81List(person, 'enemies')
+        || !hasKnownNativeFami(person)
+        || !hasKnownNativePersonList(person, 'tags')
+        || (person.nativeSexKnown !== true && person.nativeRelationshipsKnown !== true)
+        || person.nativeSexKnown === false
+        || !hasKnownNativeEvent81List(source, 'enemies')
         || (person.sexCode !== 3 && person.sexCode !== 4)
-        || typeof person.alive !== 'boolean' || typeof person.fly !== 'boolean'
-        || typeof person.leave !== 'boolean' || typeof person.onevent !== 'boolean'
-        || typeof person.isPet !== 'boolean' || typeof person.guest !== 'boolean') {
+        || ['_live', '_fly', '_leave', 'onevent', 'ispet', '_guest']
+          .some((field) => nativePersonLifecycleFlag(person, field, {
+            _live: 'alive', _fly: 'fly', _leave: 'leave', onevent: 'onevent',
+            ispet: 'isPet', _guest: 'guest',
+          }[field]) === null)) {
         return { status: 'unknown-event81-candidate-state', candidateId: person.id, scanRoll, randomDraws };
       }
       if (person.nativeLevelL !== source.nativeLevelL || source.enemies.includes(person.id)
@@ -10423,7 +11028,9 @@ export function advanceNativeEvent81Proposal(game, source, persons0, rng = nativ
   setNativeFriends0(game, source, candidate);
   setNativeFriends0(game, candidate, source);
   candidate.onevent = true;
+  candidate.nativeOneventKnown = true;
   source.onevent = true;
+  source.nativeOneventKnown = true;
   const event = { eventId: 81, sourceId: source.id, candidateId: candidate.id };
   enqueueNativePrompt(game, 'pendingNativeRelationshipProposals', event);
   return {
@@ -10438,6 +11045,11 @@ export function advanceNativeEvent113FromPetGateMiss(game, source, rng = nativeU
   if (!isRecord(game) || !Array.isArray(game.disciples) || !isRecord(source)
     || typeof rng !== 'function') {
     return { status: 'unknown-event113-predecessor-inputs', randomDraws: 0 };
+  }
+  const sourceMatches = game.disciples.filter((person) => person?.id === source.id);
+  if (!Number.isSafeInteger(source.id) || sourceMatches.length !== 1
+    || sourceMatches[0] !== source || getDisciple(game, source.id) !== source) {
+    return { status: 'unknown-event113-source-record', randomDraws: 0 };
   }
   if (!hasKnownNativePersonList(source, 'tags')) {
     return { status: 'unknown-event113-predecessor-tags', randomDraws: 0 };
@@ -10613,12 +11225,14 @@ export function advanceNativeEvent113AfterPetGate(
   }
   const partner = getDisciple(game, partnerId);
   if (!partner) return continuation('event115-partner-record-unknown', { partnerId });
-  if (typeof partner.alive !== 'boolean' || typeof partner.isPet !== 'boolean'
-    || typeof partner.leave !== 'boolean' || typeof partner.onevent !== 'boolean'
-    || typeof partner.guest !== 'boolean' || typeof partner.fly !== 'boolean') {
-    return continuation('event115-checklive-inputs-unknown', { partnerId });
+  const liveCheck = nativeCheckLiveWithKnownPrefix(game, partnerId);
+  if (liveCheck.status !== 'known') {
+    return continuation('event115-checklive-inputs-unknown', {
+      partnerId,
+      unknownLifecycleField: liveCheck.unknownField,
+    });
   }
-  if (!nativeCheckLive(game, partnerId)) {
+  if (!liveCheck.eligible) {
     // At 0xB1E740 the native continuation checks _live (+0x60) first. A still-
     // live partner rejoins the event-118 gate; a dead partner is split by _fly
     // (+0x68) into event 117 (dead) or 138 (ascended), after feel -= 5.
@@ -10667,12 +11281,12 @@ function applyNativeEvent113ProposalEffects(game, source, { randomDraws = 0, ...
       randomDraws, ...details,
     };
   }
-  if (!Array.isArray(source.friends)) {
+  if (!hasKnownNativePersonList(source, 'friends')) {
     return { status: 'unknown-event113-friends', randomDraws, ...details };
   }
   for (const id of source.friends) {
     const friend = getDisciple(game, id);
-    if (!friend || !Array.isArray(friend.refriends)) {
+    if (!friend || !hasKnownNativePersonList(friend, 'refriends')) {
       return {
         status: 'unknown-event113-blankfriends-record', friendId: id,
         randomDraws, ...details,
@@ -10687,6 +11301,7 @@ function applyNativeEvent113ProposalEffects(game, source, { randomDraws = 0, ...
   }
 
   source.onevent = true;
+  source.nativeOneventKnown = true;
   source.nativeOnChange = true;
   const event = { eventId: 113, sourceId: source.id, candidateId: source.nativePetId };
   if (candidate) enqueueNativePrompt(game, 'pendingNativeRelationshipProposals', event);
@@ -10737,7 +11352,9 @@ export function advanceNativeEvent113Proposal(game, source, rng = nativeUnityRan
   if (!game || !Array.isArray(game.disciples) || !source || typeof rng !== 'function') {
     return total({ status: 'unknown-event113-inputs', randomDraws: 0 });
   }
-  if (!Number.isSafeInteger(source.id) || getDisciple(game, source.id) !== source) {
+  const sourceMatches = game.disciples.filter((person) => person?.id === source.id);
+  if (!Number.isSafeInteger(source.id) || sourceMatches.length !== 1
+    || sourceMatches[0] !== source || getDisciple(game, source.id) !== source) {
     return total({ status: 'unknown-event113-source-record', randomDraws: 0 });
   }
   const sourceAge = getNativeKnownAge(source);
@@ -10777,17 +11394,30 @@ export function advanceNativeEvent113Proposal(game, source, rng = nativeUnityRan
       return total({ status: 'unknown-event113-preselector-pet-reference', ...preselector, randomDraws });
     }
     if (source.nativePetId !== -1) {
+      if (!Number.isSafeInteger(source.nativePetId)
+        || source.nativePetId < 0 || source.nativePetId > 0x7fffffff) {
+        return total({ status: 'unknown-event113-preselector-pet-reference', ...preselector, randomDraws });
+      }
       if (!Array.isArray(source.nativeFlags)) {
         return total({ status: 'unknown-event113-preselector-flags', ...preselector, randomDraws });
       }
       if (!source.nativeFlags.includes(1)) {
-        const preselectorPet = getDisciple(game, source.nativePetId);
-        if (!preselectorPet || preselectorPet.id === source.id) {
+        const preselectorPetMatches = game.disciples.filter((person) => person?.id === source.nativePetId);
+        if (preselectorPetMatches.length === 0) {
+          throwNativeMissingPersonDictionaryKeyIfProven(game, source.nativePetId);
           return total({
             status: 'unknown-event113-preselector-pet-record',
             candidateId: source.nativePetId, ...preselector, randomDraws,
           });
         }
+        if (preselectorPetMatches.length !== 1 || preselectorPetMatches[0] === source
+          || getDisciple(game, source.nativePetId) !== preselectorPetMatches[0]) {
+          return total({
+            status: 'unknown-event113-preselector-pet-record',
+            candidateId: source.nativePetId, ...preselector, randomDraws,
+          });
+        }
+        const preselectorPet = preselectorPetMatches[0];
         const preselectorPetAge = getNativeKnownAge(preselectorPet);
         if (preselectorPetAge === null) {
           return total({
@@ -10855,7 +11485,7 @@ function inspectNativeAddaySpousePair(game, source) {
     return { status: 'unknown', reason: 'source-partner' };
   }
   if (sourcePartnerId === -1) return { status: 'ineligible', reason: 'source-has-no-partner' };
-  if (source.nativeRelationshipsKnown !== true || !Array.isArray(source.friends)) {
+  if (!hasKnownNativePersonList(source, 'friends')) {
     return { status: 'unknown', reason: 'source-friends' };
   }
   if (source.friends.length === 0) return { status: 'ineligible', reason: 'source-has-no-friends' };
@@ -10902,7 +11532,9 @@ function findUniqueNativeFreeEquipment(game, source, recipient) {
       const owner = getEquipmentOwner(game, item);
       if (owner === null) return { status: 'unknown', reason: `equipment-owner-${categoryId}` };
       if (owner !== source.id) continue;
-      if (typeof item.mar !== 'boolean') return { status: 'unknown', reason: `equipment-mar-${categoryId}` };
+      if (item.nativeMarKnown === false || typeof item.mar !== 'boolean') {
+        return { status: 'unknown', reason: `equipment-mar-${categoryId}` };
+      }
       if (item.mar) continue;
       if (!Number.isInteger(item.id) || !Number.isInteger(item.nativeId)) {
         return { status: 'unknown', reason: `equipment-id-${categoryId}` };
@@ -10918,6 +11550,152 @@ function findUniqueNativeFreeEquipment(game, source, recipient) {
   return { status: 'none' };
 }
 
+function resolveNativeAddayPar0GiftPrefix(game, source, rng) {
+  const unknown = (reason, randomDraws, details = {}) => ({
+    status: 'unknown-native-adday-partner-breakthrough-inputs',
+    reason,
+    randomDraws,
+    rngOrderStopRequired: true,
+    ...details,
+  });
+  const flags = source?.nativeFlags;
+  if (!Array.isArray(flags) || !flags.every((flag) => Number.isInteger(flag)
+    && flag >= -0x80000000 && flag <= 0x7fffffff)) {
+    return unknown('par0-gift-flags', 2);
+  }
+  if (!flags.includes(30)) {
+    return unknown('par0-gift-flag-30-gate-miss', 2, { downstreamCallSite: '0x00B14110' });
+  }
+  if (source.nativePar0Known !== true || !Number.isInteger(source.par0)
+    || source.par0 < -1 || source.par0 > 0x7fffffff) {
+    return unknown('par0-gift-par0', 2);
+  }
+
+  const recipientCheckLive = nativeCheckLiveWithKnownPrefix(game, source.par0);
+  if (recipientCheckLive.status !== 'known') {
+    return unknown(`par0-gift-checklive-${recipientCheckLive.unknownField ?? 'state'}`, 2, {
+      recipientId: source.par0,
+      unknownField: recipientCheckLive.unknownField ?? 'checklive',
+      ...(recipientCheckLive.liveTransition ? { liveTransition: recipientCheckLive.liveTransition } : {}),
+    });
+  }
+  if (!recipientCheckLive.eligible) {
+    return unknown('par0-gift-checklive-gate-miss', 2, {
+      recipientId: source.par0,
+      downstreamCallSite: '0x00B14110',
+    });
+  }
+  const recipient = getDisciple(game, source.par0);
+  if (!recipient) return unknown('par0-gift-recipient-record', 2, { recipientId: source.par0 });
+
+  const giftSample = readNativeUnityRandomSample(rng);
+  if (!giftSample.ok) {
+    return unknown('event-179-gift-roll', 3, {
+      recipientId: recipient.id,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+      randomFailure: giftSample,
+    });
+  }
+  const giftRoll = giftSample.value;
+  if (!(giftRoll < NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE)) {
+    return unknown('event-179-gift-roll-miss', 3, {
+      recipientId: recipient.id,
+      giftRoll,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+      downstreamCallSite: '0x00B14110',
+    });
+  }
+
+  if (isRecord(game?.nativeImportMetadata)
+    && game.nativeImportMetadata.equipmentCollectionKnown !== true) {
+    return unknown('freeequip-equipment-collection', 3, {
+      recipientId: recipient.id,
+      giftRoll,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+    });
+  }
+  const selection = findUniqueNativeFreeEquipment(game, source, recipient);
+  if (selection.status === 'unknown' || selection.status === 'ambiguous') {
+    return unknown(`freeequip-${selection.reason}`, 3, {
+      recipientId: recipient.id,
+      giftRoll,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+      ...(Number.isInteger(selection.itemCount) ? { itemCount: selection.itemCount } : {}),
+    });
+  }
+  if (selection.status === 'none') {
+    return unknown('freeequip-no-candidate', 3, {
+      recipientId: recipient.id,
+      giftRoll,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+      downstreamCallSite: '0x00B14110',
+    });
+  }
+
+  const item = selection.item;
+  if (item.nativeEquipmentTypeKnown !== true || !Number.isInteger(item.nativeEquipmentType)
+    || item.nativeEquipmentType < -0x80000000 || item.nativeEquipmentType > 0x7fffffff) {
+    return unknown('event-179-equipment-type', 3, {
+      recipientId: recipient.id,
+      equipmentId: item.nativeId,
+      giftRoll,
+      giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+      nextCallSite: '0x00B13F34',
+    });
+  }
+
+  // equip.set_owner stores the new owner, invokes a save-neutral equipment UI
+  // refresh, and sets onchange. person.adday then calls fallin(par0, current)
+  // and fallin(current, par0), writes root history, then recipient/source
+  // personal history before resuming the unresolved adday continuation.
+  item.nativeOwner = recipient.id;
+  item.nativeOwnerRaw = recipient.id;
+  item.nativeOwnerKnown = true;
+  item.onchange = true;
+
+  let randomDraws = 3;
+  const fallInResults = [];
+  let unresolvedFallIn = null;
+  for (const [fallInSource, fallInCandidate] of [[recipient, source], [source, recipient]]) {
+    const result = fallIn(game, fallInSource, fallInCandidate, rng, () => { randomDraws += 1; });
+    fallInResults.push({
+      sourcePersonId: fallInSource.id,
+      candidatePersonId: fallInCandidate.id,
+      result: typeof result === 'boolean' ? result : { ...result },
+    });
+    if (typeof result !== 'boolean') {
+      unresolvedFallIn = result;
+      // The second native call follows this one, but may consume RNG depending
+      // on the unknown relation result. Preserve the known histories below,
+      // then stop the shared stream at this boundary.
+      break;
+    }
+  }
+
+  const histories = appendNativeAddayPar0GiftHistory(game, source, recipient, item);
+  return unknown(unresolvedFallIn
+    ? `event-179-fallin-${unresolvedFallIn.reason ?? unresolvedFallIn.status}`
+    : 'event-179-continuation-unresolved-after-history', randomDraws, {
+    recipientId: recipient.id,
+    selectedNativeEquipmentId: item.nativeId,
+    selectedLocalEquipmentId: item.id,
+    equipmentCategoryId: item.categoryId,
+    equipmentType: item.nativeEquipmentType,
+    giftRoll,
+    giftThreshold: NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE,
+    equipmentSelection: 'unique-native-freeequip-candidate',
+    ownerTransfer: 'applied',
+    equipmentOnChange: true,
+    equipmentRefresh: 'save-neutral-root-flashequipbt-not-rendered',
+    fallInResults,
+    ...(unresolvedFallIn ? { unresolvedFallIn: { ...unresolvedFallIn } } : {}),
+    histories,
+    giftStatus: unresolvedFallIn ? 'owner-and-histories-applied-relationship-partial' : 'owner-fallin-and-histories-applied',
+    nextCallSite: '0x00B14110',
+    continuationStatus: 'unresolved',
+  });
+}
+
 function appendNativeAddayEvent142History(game, source, recipient, item) {
   const eventId = 142;
   const payload = [eventId, source.id, recipient.id, item.categoryId, item.nativeId];
@@ -10926,7 +11704,8 @@ function appendNativeAddayEvent142History(game, source, recipient, item) {
   const season = currentSeasonLabel(game);
   for (const person of [source, recipient]) {
     person.nativeHistoryEvents ??= [];
-    person.nativeHistoryEvents.push({
+    const nativeHistorySequence = nextNativeHistorySequence(game);
+    appendNativeRuntimePersonalHistory(person, {
       eventId,
       payloadOffset: 1,
       payload: [...payload],
@@ -10937,6 +11716,7 @@ function appendNativeAddayEvent142History(game, source, recipient, item) {
       equipmentId: item.nativeId,
       nativeTimeValue: null,
       nativeTimeKnown: false,
+      ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
       ...yearCapture,
       season,
     });
@@ -10950,15 +11730,19 @@ function appendNativeAddayReplacementSpouseHistory(game, source, candidate, even
   const yearCapture = captureNativeHistoryYear(game);
   const nativeInputPayload = [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload];
   const season = currentSeasonLabel(game);
-  for (const person of [candidate, source]) {
+  // Both fixed-build branches call person.addhistory on X19 (source) before
+  // X20 (candidate); preserve that order in the archive sequence token.
+  for (const person of [source, candidate]) {
     person.nativeHistoryEvents ??= [];
-    person.nativeHistoryEvents.push({
+    const nativeHistorySequence = nextNativeHistorySequence(game);
+    appendNativeRuntimePersonalHistory(person, {
       eventId,
       payloadOffset: 1,
       payload: [...payload],
       nativeInputPayload: [...nativeInputPayload],
       candidatePersonId: candidate.id,
       sourcePersonId: source.id,
+      ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
       nativeTimeValue: null,
       nativeTimeKnown: false,
       ...yearCapture,
@@ -10976,14 +11760,16 @@ function appendNativeAddayEvent148History(game, source, candidate) {
   const nativeInputPayload = [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload];
   const season = currentSeasonLabel(game);
   for (const person of [source, candidate]) {
+    const nativeHistorySequence = nextNativeHistorySequence(game);
     person.nativeHistoryEvents ??= [];
-    person.nativeHistoryEvents.push({
+    appendNativeRuntimePersonalHistory(person, {
       eventId,
       payloadOffset: 1,
       payload: [...payload],
       nativeInputPayload: [...nativeInputPayload],
       sourcePersonId: source.id,
       candidatePersonId: candidate.id,
+      ...(nativeHistorySequence === null ? {} : { nativeHistorySequence }),
       nativeTimeValue: null,
       nativeTimeKnown: false,
       ...yearCapture,
@@ -11066,7 +11852,7 @@ function appendNativeAddayEvent83History(game, source, candidate) {
   };
   const appendPersonalHistory = (person) => {
     person.nativeHistoryEvents ??= [];
-    person.nativeHistoryEvents.push({
+    appendNativeRuntimePersonalHistory(person, {
       eventId,
       payloadOffset: 1,
       payload: [...payload],
@@ -11176,7 +11962,9 @@ function applyNativeAddayReplacementSpouseEvent143(game, source, candidate, rand
   }
   source.fami = 7;
   source.guest = true;
+  markNativeLifecycleFieldKnown(source, 'nativeGuestKnown');
   source.leave = true;
+  markNativeLifecycleFieldKnown(source, 'nativeLeaveKnown');
   // addtag/set_fami/set_guest/set_leave all mark the native person record dirty.
   source.nativeOnChange = true;
 
@@ -11235,6 +12023,9 @@ function applyNativeAddayReplacementSpouseEvent143(game, source, candidate, rand
     if (relationshipEffects.status === 'unknown-rng') {
       unresolvedEffects.push('leavec-master-relationship-rng-unknown');
     }
+    if (relationshipEffects.status === 'unknown-checklive') {
+      unresolvedEffects.push('leavec-relationship-checklive-unknown');
+    }
   } else {
     unresolvedEffects.push('leavec-relationship-lists');
   }
@@ -11260,7 +12051,12 @@ function applyNativeAddayReplacementSpouseEvent143(game, source, candidate, rand
   };
 }
 
-/** Reproduce person.adday's ordered event-142 gift and event-145 proposal gates. */
+/**
+ * Reproduce the observable prefix of person.adday's event-142/145 gates.
+ * Both native thresholds have METHOD_ENTRY reaching definitions in the pinned
+ * adday CFG, so effectful routes stop until caller/runtime evidence resolves
+ * those values.
+ */
 export function advanceNativeAddaySpouseRelationshipEvents(game, source, rng = nativeUnityRandom) {
   const unknown = (reason, randomDraws, eventId = null) => ({
     status: 'unknown-native-adday-spouse-event', reason, eventId, randomDraws,
@@ -11278,89 +12074,23 @@ export function advanceNativeAddaySpouseRelationshipEvents(game, source, rng = n
   if (!isNativeUnityRandomValue(giftSample)) return unknown('event-142-gate-roll', 1, 142);
   const giftRoll = nativeFloat(giftSample);
   let randomDraws = 1;
-  let gift = null;
-  let pair = null;
-  if (giftRoll < 1 / 360) {
-    pair = inspectNativeAddaySpousePair(game, source);
-    if (pair.status === 'unknown') return unknown(pair.reason, randomDraws, 142);
-    if (pair.status === 'eligible') {
-      const first = findUniqueNativeFreeEquipment(game, source, pair.oldPartner);
-      if (first.status === 'unknown' || first.status === 'ambiguous') {
-        return unknown(first.reason, randomDraws, 142);
-      }
-      if (first.status === 'selected') gift = first.item;
-      if (!gift) {
-        const second = findUniqueNativeFreeEquipment(game, source, pair.candidate);
-        if (second.status === 'unknown' || second.status === 'ambiguous') {
-          return unknown(second.reason, randomDraws, 142);
-        }
-        if (second.status === 'selected') gift = second.item;
-      }
-      if (gift) {
-        gift.nativeOwner = pair.candidate.id;
-        gift.nativeOwnerKnown = true;
-        gift.onchange = true;
-        const friendshipSample = rng();
-        randomDraws += 1;
-        if (!isNativeUnityRandomValue(friendshipSample)) return unknown('event-142-friendship-roll', randomDraws, 142);
-        const friendshipRoll = nativeFloat(friendshipSample);
-        let friendship = null;
-        if (friendshipRoll < nativeFloat(0.1)) {
-          const candidatePartnerId = knownNativePartnerId(pair.candidate);
-          if (pair.candidate.nativeRelationshipsKnown !== true || !Array.isArray(pair.candidate.friends)
-            || candidatePartnerId === undefined
-            || !hasKnownNativePersonList(pair.candidate, 'tags') || !pair.candidate.tags.every(Number.isInteger)) {
-            return unknown('event-142-friendship-condition', randomDraws, 142);
-          }
-          if ((pair.candidate.friends.length === 0 && candidatePartnerId === -1)
-            || pair.candidate.tags.includes(13)) {
-            const before = snapshotNativeRelationshipLists([pair.candidate, source]);
-            friendship = setNativeFriends(pair.candidate, source);
-            markNativeRelationshipListChanges(before);
-            if (nativeSetFriendsGatesPass(pair.candidate, source)) {
-              pair.candidate.nativeOnChange = true;
-              source.nativeOnChange = true;
-            }
-          } else {
-            const extraSample = rng();
-            randomDraws += 1;
-            if (!isNativeUnityRandomValue(extraSample)) return unknown('event-142-secondary-friendship-roll', randomDraws, 142);
-            if (nativeFloat(extraSample) < nativeFloat(0.01)) {
-              const before = snapshotNativeRelationshipLists([pair.candidate, source]);
-              friendship = setNativeFriends(pair.candidate, source);
-              markNativeRelationshipListChanges(before);
-              if (nativeSetFriendsGatesPass(pair.candidate, source)) {
-                pair.candidate.nativeOnChange = true;
-                source.nativeOnChange = true;
-              }
-            }
-          }
-        } else {
-          const extraSample = rng();
-          randomDraws += 1;
-          if (!isNativeUnityRandomValue(extraSample)) return unknown('event-142-secondary-friendship-roll', randomDraws, 142);
-          if (nativeFloat(extraSample) < nativeFloat(0.01)) {
-            if (pair.candidate.nativeRelationshipsKnown !== true || !Array.isArray(pair.candidate.friends)
-              || !Array.isArray(pair.candidate.refriends) || !Array.isArray(pair.candidate.enemies)
-              || !Array.isArray(source.friends) || !Array.isArray(source.refriends)
-              || !Array.isArray(source.enemies)) return unknown('event-142-setfriends-lists', randomDraws, 142);
-            const before = snapshotNativeRelationshipLists([pair.candidate, source]);
-            friendship = setNativeFriends(pair.candidate, source);
-            markNativeRelationshipListChanges(before);
-            if (nativeSetFriendsGatesPass(pair.candidate, source)) {
-              pair.candidate.nativeOnChange = true;
-              source.nativeOnChange = true;
-            }
-          }
-        }
-        const histories = appendNativeAddayEvent142History(game, source, pair.candidate, gift);
-        logEvent(game, '贈送法器', `${source.name}贈送了${pair.candidate.name}一件法器。`, 'relationship');
-        return {
-          status: 'gifted', eventId: 142, sourceId: source.id, recipientId: pair.candidate.id,
-          equipmentId: gift.nativeId, categoryId: gift.categoryId, giftRoll, friendshipRoll,
-          friendship, histories, randomDraws,
-        };
-      }
+  const pair = inspectNativeAddaySpousePair(game, source);
+  if (pair.status === 'unknown') return unknown(pair.reason, randomDraws, 142);
+
+  if (pair.status === 'eligible') {
+    const first = findUniqueNativeFreeEquipment(game, source, pair.oldPartner);
+    if (first.status === 'unknown' || first.status === 'ambiguous') {
+      return unknown(first.reason, randomDraws, 142);
+    }
+    if (first.status === 'selected') {
+      return unknown('event-142-threshold-reaching-definition-unresolved-at-0x00B1EF20', randomDraws, 142);
+    }
+    const second = findUniqueNativeFreeEquipment(game, source, pair.candidate);
+    if (second.status === 'unknown' || second.status === 'ambiguous') {
+      return unknown(second.reason, randomDraws, 142);
+    }
+    if (second.status === 'selected') {
+      return unknown('event-142-threshold-reaching-definition-unresolved-at-0x00B1EF20', randomDraws, 142);
     }
   }
 
@@ -11368,71 +12098,16 @@ export function advanceNativeAddaySpouseRelationshipEvents(game, source, rng = n
   randomDraws += 1;
   if (!isNativeUnityRandomValue(proposalSample)) return unknown('event-145-gate-roll', randomDraws, 145);
   const proposalRoll = nativeFloat(proposalSample);
-  if (!(proposalRoll < 1 / 3600)) {
-    return { status: 'gates-missed', eventId: 145, giftRoll, proposalRoll, randomDraws };
-  }
-  if (!pair || pair.status !== 'eligible') {
-    pair = inspectNativeAddaySpousePair(game, source);
-  }
-  if (pair.status === 'unknown') return unknown(pair.reason, randomDraws, 145);
   if (pair.status !== 'eligible') {
     return { status: 'not-eligible', eventId: 145, reason: pair.reason, giftRoll, proposalRoll, randomDraws };
   }
-  if (pair.candidate.nativeRelationshipsKnown !== true || !Array.isArray(pair.candidate.friends)) {
+  if (!hasKnownNativePersonList(pair.candidate, 'friends')) {
     return unknown('candidate-friends', randomDraws, 145);
   }
   if (!pair.candidate.friends.includes(source.id)) {
     return { status: 'not-eligible', eventId: 145, reason: 'candidate-not-mutual-friend', giftRoll, proposalRoll, randomDraws };
   }
-  const outcomeSample = rng();
-  randomDraws += 1;
-  if (!isNativeUnityRandomValue(outcomeSample)) return unknown('event-145-outcome-roll', randomDraws, 145);
-  const outcomeRoll = nativeFloat(outcomeSample);
-  const alternateEventId = source.sexCode === 3 ? 143 : source.sexCode === 4 ? 144 : null;
-  if (outcomeRoll < nativeFloat(0.1)) {
-    if (alternateEventId === 144) {
-      return applyNativeAddayReplacementSpouseEvent144(
-        game, source, pair.candidate, randomDraws, 'outcome-below-0.1',
-      );
-    }
-    if (alternateEventId === 143) {
-      return applyNativeAddayReplacementSpouseEvent143(
-        game, source, pair.candidate, randomDraws, 'outcome-below-0.1', rng,
-      );
-    }
-    return unknown('event-143-144-alternate-effects', randomDraws, alternateEventId);
-  }
-  if (pair.oldPartner.nativeRelationshipsKnown !== true || !Number.isInteger(pair.oldPartner.masterId)) {
-    return unknown('old-partner-master', randomDraws, 145);
-  }
-  if (pair.oldPartner.masterId === -1) {
-    if (alternateEventId === 144) {
-      return applyNativeAddayReplacementSpouseEvent144(
-        game, source, pair.candidate, randomDraws, 'old-partner-master-minus-one',
-      );
-    }
-    if (alternateEventId === 143) {
-      return applyNativeAddayReplacementSpouseEvent143(
-        game, source, pair.candidate, randomDraws, 'old-partner-master-minus-one', rng,
-      );
-    }
-    return unknown('event-143-144-no-old-master-alternate-effects', randomDraws, alternateEventId);
-  }
-  const candidatePartnerId = knownNativePartnerId(pair.candidate);
-  if (candidatePartnerId === undefined) {
-    return unknown('candidate-partner', randomDraws, 145);
-  }
-  if (candidatePartnerId !== -1) {
-    return { status: 'not-eligible', eventId: 145, reason: 'candidate-already-partnered', giftRoll, proposalRoll, outcomeRoll, randomDraws };
-  }
-  if (typeof source.onevent !== 'boolean' || typeof pair.candidate.onevent !== 'boolean') {
-    return unknown('onevent-flags', randomDraws, 145);
-  }
-  source.onevent = true;
-  pair.candidate.onevent = true;
-  const event = { eventId: 145, sourceId: pair.candidate.id, candidateId: source.id };
-  enqueueNativePrompt(game, 'pendingNativeRelationshipProposals', event);
-  return { status: 'scheduled', ...event, giftRoll, proposalRoll, outcomeRoll, randomDraws };
+  return unknown('event-145-threshold-reaching-definition-unresolved-at-0x00B1F1CC', randomDraws, 145);
 }
 
 const NATIVE_ROOT_GUESTEVENT_FAMILY_SEVEN_THRESHOLDS = Object.freeze([
@@ -11444,16 +12119,537 @@ const NATIVE_ROOT_GUESTEVENT_OTHER_THRESHOLDS = Object.freeze([
   [0.7, 34], [0.72, 59], [0.8, 60], [0.85, 66], [0.9, 65],
 ]);
 
+const NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE = Math.fround(1 / 3600);
+const NATIVE_ADDAY_PAR0_GIFT_TRIGGER_RATE = Math.fround(1 / 3600);
+const NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE = Math.fround(1 / 360000);
+const NATIVE_ADDAY_PAR0_FALLTHROUGH_DENOMINATOR = 3584.0000000037253;
+const NATIVE_ADDAY_PAR0_FALLTHROUGH_TAG0_DENOMINATOR = 704.0000000037253;
+const NATIVE_ADDAY_PAR0_FALLTHROUGH_TAG9_MULTIPLIER = 8.000000000465661;
+
+function nativeAddayNormalizedJob(job) {
+  if (!Number.isInteger(job) || job < -0x80000000 || job > 0x7fffffff) return null;
+  if (job < 10) return job;
+  if (job <= 99) return Math.trunc(job / 10);
+  return Math.trunc(job / 100);
+}
+
+function nativeAddaySelfContinuationThreshold(levelL) {
+  if (!Number.isInteger(levelL) || levelL < -0x80000000 || levelL > 0x7fffffff) return null;
+  const denominatorNumerator = (Math.imul(levelL, 3600) + 3600) | 0;
+  return 1 / (denominatorNumerator / 2);
+}
+
+// Same-build person.adday enters at 0x00B16190 after either live check passes.
+// This models its relationship branches and history writers through 0x00B175C4;
+// the self-candidate continuation models five static probability gates only.
+function applyNativeAddayRareRefriendBody(game, source, candidate, rng, priorRandomDraws, details) {
+  if (candidate.id === source.id) {
+    const firstSample = readNativeUnityRandomSample(rng);
+    let randomDraws = 1;
+    const continuationGates = [];
+    const unknownContinuation = (reason, nextCallSite, extra = {}) => ({
+      ...details,
+      status: 'unknown-native-adday-partner-breakthrough-inputs',
+      reason,
+      randomDraws: priorRandomDraws + randomDraws,
+      rngOrderStopRequired: true,
+      nextCallSite,
+      continuationStatus: continuationGates.length > 0 ? 'partial' : 'unresolved',
+      continuationGates,
+      firstContinuationSample: firstSample.ok ? firstSample.value : null,
+      ...extra,
+    });
+    if (!firstSample.ok) {
+      return unknownContinuation('rare-refriend-self-continuation-rng', '0x00B1624C', {
+        randomFailure: firstSample,
+      });
+    }
+
+    const firstThreshold = source.nativeLevelKnown === false
+      ? null
+      : nativeAddaySelfContinuationThreshold(source.nativeLevelL);
+    if (firstThreshold === null) {
+      return unknownContinuation('rare-refriend-self-continuation-level-unknown', '0x00B16250');
+    }
+
+    const gates = [
+      { callSite: '0x00B1624C', threshold: firstThreshold, hitResume: '0x00B16274', missResume: '0x00B163D4' },
+      { callSite: '0x00B163D4', threshold: firstThreshold, hitResume: '0x00B163FC', missResume: '0x00B166E0' },
+      {
+        callSite: '0x00B166E0',
+        threshold: Math.fround(1 / 3600),
+        hitResume: '0x00B166F8',
+        missResume: '0x00B178C8',
+      },
+      {
+        callSite: '0x00B178CC',
+        threshold: Math.fround(1 / 3600),
+        hitResume: '0x00B178E4',
+        missResume: '0x00B17A44',
+      },
+      {
+        callSite: '0x00B17A48',
+        threshold: Math.fround(1 / 360000),
+        hitResume: '0x00B17A60',
+        missResume: '0x00B181F0',
+      },
+    ];
+    for (const [index, gate] of gates.entries()) {
+      const sample = index === 0 ? firstSample : readNativeUnityRandomSample(rng);
+      if (index > 0) randomDraws += 1;
+      if (!sample.ok) {
+        return unknownContinuation('rare-refriend-self-continuation-rng', gate.callSite, {
+          randomFailure: sample,
+        });
+      }
+      const hit = sample.value < gate.threshold;
+      continuationGates.push({
+        callSite: gate.callSite,
+        sample: sample.value,
+        threshold: gate.threshold,
+        outcome: hit ? 'branch-not-taken' : 'branch-taken',
+        nextCallSite: hit ? gate.hitResume : gate.missResume,
+      });
+      if (hit) {
+        return unknownContinuation('rare-refriend-self-continuation-tail-unresolved', gate.hitResume);
+      }
+    }
+    return unknownContinuation('rare-refriend-self-continuation-tail-unresolved', '0x00B181F0');
+  }
+
+  const unresolvedEffects = [];
+  let relationshipUpdate = { status: 'not-needed' };
+  let randomDraws = 0;
+  let randomFailure = null;
+  const canSetFriends = (left, right) => hasNativeSetFriendsData(left, right)
+    && [left.friends, left.enemies, right.refriends, right.enemies]
+      .every((list) => list.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff));
+  const setFriends = (left, right, route) => {
+    if (!canSetFriends(left, right)) {
+      relationshipUpdate = { status: 'unknown-inputs', route };
+      unresolvedEffects.push('relationship-update');
+      return;
+    }
+    relationshipUpdate = { status: 'applied', route, changed: setNativeFriends(left, right) };
+  };
+
+  if (![3, 4].includes(source.sexCode) || ![3, 4].includes(candidate.sexCode)) {
+    relationshipUpdate = { status: 'unknown-inputs', route: 'sex-gate' };
+    unresolvedEffects.push('relationship-update-sex-gate');
+  } else if (source.sexCode !== candidate.sexCode) {
+    if (!hasKnownNativeFami(candidate)) {
+      relationshipUpdate = { status: 'unknown-inputs', route: 'candidate-family-gate' };
+      unresolvedEffects.push('relationship-update-family-gate');
+    } else if (!hasKnownNativePersonList(candidate, 'tags')
+      || !candidate.tags.every(Number.isInteger)) {
+      relationshipUpdate = { status: 'unknown-inputs', route: 'candidate-tag-13-gate' };
+      unresolvedEffects.push('relationship-update-tag-13-gate');
+    } else if (candidate.fami === 7) {
+      if (candidate.tags.includes(13)) {
+        setFriends(candidate, source, 'family-7-tag-13-setfriends-candidate-to-source');
+      } else if (!hasKnownNativePersonList(candidate, 'friends')
+        || !candidate.friends.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)) {
+        relationshipUpdate = { status: 'unknown-inputs', route: 'family-7-friends-count-gate' };
+        unresolvedEffects.push('relationship-update-friends-count-gate');
+      } else if (candidate.friends.length === 0) {
+        if (!hasKnownNativePartner(candidate)) {
+          relationshipUpdate = { status: 'unknown-inputs', route: 'family-7-partner-gate' };
+          unresolvedEffects.push('relationship-update-partner-gate');
+        } else if (candidate.partnerId === null || candidate.partnerId === -1) {
+          setFriends(candidate, source, 'family-7-unpartnered-setfriends-candidate-to-source');
+        }
+      }
+    } else if (!candidate.tags.includes(13)) {
+      if (!hasKnownNativePersonList(source, 'friends')
+        || !source.friends.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)) {
+        relationshipUpdate = { status: 'unknown-inputs', route: 'source-friends-count-gate' };
+        unresolvedEffects.push('relationship-update-friends-count-gate');
+      } else if (source.friends.length === 0) {
+        if (!hasKnownNativePartner(source)) {
+          relationshipUpdate = { status: 'unknown-inputs', route: 'source-partner-gate' };
+          unresolvedEffects.push('relationship-update-partner-gate');
+        } else if (source.partnerId === null || source.partnerId === -1) {
+          const sample = readNativeUnityRandomSample(rng);
+          randomDraws = 1;
+          if (!sample.ok) {
+            randomFailure = sample;
+            relationshipUpdate = { status: 'unknown-rng', route: 'non-family-7-setfriends0-gate' };
+            unresolvedEffects.push('relationship-update-rng');
+          } else if (sample.value < Math.fround(0.1)) {
+            if (nativeSetFriends0InputStatus(game, source, candidate) !== 'complete') {
+              relationshipUpdate = { status: 'unknown-inputs', route: 'non-family-7-setfriends0-inputs' };
+              unresolvedEffects.push('relationship-update-setfriends0-inputs');
+            } else {
+              relationshipUpdate = {
+                status: 'applied',
+                route: 'non-family-7-setfriends0-source-to-candidate',
+                changed: setNativeFriends0(game, source, candidate),
+                roll: sample.value,
+                threshold: Math.fround(0.1),
+              };
+            }
+          } else {
+            relationshipUpdate = {
+              status: 'not-applied',
+              route: 'non-family-7-setfriends0-source-to-candidate',
+              roll: sample.value,
+              threshold: Math.fround(0.1),
+            };
+          }
+        }
+      }
+    }
+  }
+
+  const yearCapture = captureNativeHistoryYear(game);
+  const candidateOnevent = nativePersonLifecycleFlag(candidate, 'onevent', 'onevent');
+  let candidateEvent66 = null;
+  if (candidateOnevent === false) {
+    candidate.nativeHistoryEvents ??= [];
+    appendNativeDirectPersonalHistory(game, candidate, [66, -1, source.id], yearCapture);
+    candidateEvent66 = candidate.nativeHistoryEvents.at(-1);
+    candidateEvent66.sourcePersonId = source.id;
+    candidateEvent66.historyPersonId = candidate.id;
+  } else if (candidateOnevent === null) {
+    unresolvedEffects.push('candidate-event66-onevent-gate');
+  }
+
+  const sourcePayload = [65, -1, candidate.id];
+  source.nativeHistoryEvents ??= [];
+  appendNativeDirectPersonalHistory(game, source, sourcePayload, yearCapture);
+  const sourceEvent65 = source.nativeHistoryEvents.at(-1);
+  const sectPayload = [65, source.id, -1, candidate.id];
+  game.nativeHistoryEvents ??= [];
+  game.nativeHistoryEvents.push({
+    eventId: 65,
+    relatedPersonId: source.id,
+    sourcePersonId: candidate.id,
+    targetPersonId: source.id,
+    fami: -1,
+    payload: sectPayload,
+    ...yearCapture,
+    season: currentSeasonLabel(game),
+  });
+  const sectEvent65 = game.nativeHistoryEvents.at(-1);
+
+  return {
+    status: 'unknown-native-adday-partner-breakthrough-inputs',
+    reason: 'rare-refriend-body-tail-unresolved',
+    randomDraws: priorRandomDraws + randomDraws,
+    rngOrderStopRequired: true,
+    nextCallSite: '0x00B16244',
+    continuationStatus: 'unresolved',
+    ...details,
+    relationshipUpdate,
+    ...(randomFailure ? { randomFailure } : {}),
+    candidateEvent66: candidateEvent66 ? {
+      personId: candidate.id,
+      payload: [...candidateEvent66.payload],
+      nativeHistorySequence: candidateEvent66.nativeHistorySequence ?? null,
+    } : candidateOnevent === true ? { status: 'skipped-onevent-true' } : { status: 'unknown-onevent' },
+    sourceEvent65: {
+      personId: source.id,
+      payload: [...sourceEvent65.payload],
+      nativeHistorySequence: sourceEvent65.nativeHistorySequence ?? null,
+    },
+    sectEvent65: { relatedPersonId: source.id, payload: [...sectEvent65.payload] },
+    yearCapture,
+    unresolvedEffects,
+  };
+}
+
+function resolveNativeAddayRareRefriendPrefix(game, source, rng, priorRandomDraws) {
+  const unknown = (reason, localRandomDraws, details = {}) => ({
+    status: 'unknown-native-adday-partner-breakthrough-inputs',
+    reason,
+    randomDraws: priorRandomDraws + localRandomDraws,
+    rngOrderStopRequired: true,
+    ...details,
+  });
+  const gateSample = readNativeUnityRandomSample(rng);
+  if (!gateSample.ok) {
+    return unknown('rare-refriend-gate-rng', 1, {
+      randomFailure: gateSample,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+    });
+  }
+  if (!(gateSample.value < NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE)) {
+    return unknown('rare-refriend-gate-miss', 1, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      nextCallSite: '0x00B16244',
+      continuationStatus: 'unresolved',
+    });
+  }
+
+  const normalizedJob = nativeAddayNormalizedJob(source.nativeJob);
+  if (normalizedJob === null) {
+    return unknown('rare-refriend-native-job-unknown', 1, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      nextCallSite: '0x00B1412C',
+    });
+  }
+  if (((normalizedJob | 2) !== 2)) {
+    return unknown('rare-refriend-normalized-job-gate-miss', 1, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      nextCallSite: '0x00B16244',
+      continuationStatus: 'unresolved',
+    });
+  }
+  if (!hasKnownNativePersonList(source, 'refriends')
+    || !source.refriends.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)) {
+    return unknown('rare-refriend-list-unknown', 1, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      nextCallSite: '0x00B1413C',
+    });
+  }
+
+  const refriendsCount = source.refriends.length;
+  const countAsFloat = nativeFloat(refriendsCount);
+  const countPlusOne = nativeFloat(countAsFloat + nativeFloat(1));
+  const rangeUpperBound = nativeFloat(countPlusOne + nativeFloat(-0.009999999776482582));
+  let refriendIndex;
+  try {
+    refriendIndex = Math.trunc(nativeFloatRange(
+      createStrictNativeUnityRandomAdapter(rng), 0, rangeUpperBound,
+    ));
+  } catch (error) {
+    return unknown('rare-refriend-index-rng', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      randomFailure: error instanceof NativeUnityRandomInputError
+        ? error.randomResult : { reason: 'float-range-provider-error' },
+      rangeUpperBound,
+    });
+  }
+  if (refriendIndex < 0 || refriendIndex >= refriendsCount) {
+    return unknown('rare-refriend-empty-or-extra-index', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      refriendIndex,
+      refriendsCount,
+      rangeUpperBound,
+      nextCallSite: '0x00B1509C',
+    });
+  }
+
+  const candidateId = source.refriends[refriendIndex];
+  const matches = game.disciples.filter((person) => person?.id === candidateId);
+  if (matches.length !== 1) {
+    return unknown('rare-refriend-candidate-record', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      matchingRecords: matches.length,
+      nextCallSite: '0x00B141B4',
+    });
+  }
+  const candidate = matches[0];
+  if (!hasKnownNativePersonList(candidate, 'friends')
+    || !candidate.friends.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)) {
+    return unknown('rare-refriend-candidate-friends-unknown', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      nextCallSite: '0x00B14210',
+    });
+  }
+
+  const reciprocalFriend = candidate.friends.includes(source.id);
+  let removedRefriendId = null;
+  let removalIndex = null;
+  if (!reciprocalFriend) {
+    // Native List.Remove receives the selected person ID in W20 here. It
+    // removes the first equal value; the subsequent W20=-1 makes both
+    // checklive calls operate on the sentinel before this prefix resumes.
+    removalIndex = source.refriends.indexOf(candidateId);
+    removedRefriendId = removalIndex >= 0 ? source.refriends.splice(removalIndex, 1)[0] : null;
+  }
+  const checkPersonId = reciprocalFriend ? candidateId : -1;
+  const candidateCheckLive = nativeCheckLiveWithKnownPrefix(game, checkPersonId);
+  if (candidateCheckLive.status !== 'known') {
+    return unknown('rare-refriend-checklive-input-unknown', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      reciprocalFriend,
+      ...(reciprocalFriend ? {} : { removedRefriendId, removalIndex }),
+      unknownField: candidateCheckLive.unknownField ?? 'checklive',
+      nextCallSite: '0x00B14264',
+    });
+  }
+  if (candidateCheckLive.eligible) {
+    return applyNativeAddayRareRefriendBody(game, source, candidate, rng, priorRandomDraws + 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      reciprocalFriend,
+      candidateCheckLive: true,
+      candidateCheckGuestLive: false,
+      ...(reciprocalFriend ? {} : { removedRefriendId, removalIndex }),
+      continuationCallSite: '0x00B16190',
+    });
+  }
+
+  const candidateCheckGuestLive = nativeCheckGuestLiveWithKnownPrefix(game, checkPersonId);
+  if (candidateCheckGuestLive.status !== 'known') {
+    return unknown('rare-refriend-checkguestlive-input-unknown', 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      reciprocalFriend,
+      ...(reciprocalFriend ? {} : { removedRefriendId, removalIndex }),
+      unknownField: candidateCheckGuestLive.unknownField ?? 'checkguestlive',
+      nextCallSite: '0x00B14294',
+    });
+  }
+  if (candidateCheckGuestLive.eligible) {
+    return applyNativeAddayRareRefriendBody(game, source, candidate, rng, priorRandomDraws + 2, {
+      gateRoll: gateSample.value,
+      gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+      normalizedJob,
+      candidateId,
+      refriendIndex,
+      reciprocalFriend,
+      candidateCheckLive: false,
+      candidateCheckGuestLive: true,
+      ...(reciprocalFriend ? {} : { removedRefriendId, removalIndex }),
+      continuationCallSite: '0x00B16190',
+    });
+  }
+
+  return unknown('rare-refriend-no-live-candidate-continuation', 2, {
+    gateRoll: gateSample.value,
+    gateThreshold: NATIVE_ADDAY_RARE_REFRIEND_TRIGGER_RATE,
+    normalizedJob,
+    candidateId,
+    refriendIndex,
+    reciprocalFriend,
+    candidateCheckLive: candidateCheckLive.eligible,
+    candidateCheckGuestLive: candidateCheckGuestLive.eligible,
+    ...(reciprocalFriend ? {} : {
+      nativeListOperation: 'List<int>.Remove(candidate-id)',
+      removedRefriendId,
+      removalIndex,
+    }),
+    nextCallSite: '0x00B16244',
+  });
+}
+
+function resolveNativeAddayHighRateRefriendPrefix(game, source, rng) {
+  const unknown = (reason, randomDraws, details = {}) => ({
+    status: 'unknown-native-adday-partner-breakthrough-inputs',
+    reason,
+    randomDraws,
+    rngOrderStopRequired: true,
+    ...details,
+  });
+  if (!hasKnownNativePersonList(source, 'refriends')) {
+    return unknown('high-rate-refriends-list', 2);
+  }
+
+  const refriendsCount = source.refriends.length;
+  const countAsFloat = nativeFloat(refriendsCount);
+  const countPlusOne = nativeFloat(countAsFloat + nativeFloat(1));
+  const rangeUpperBound = nativeFloat(countPlusOne + nativeFloat(-0.009999999776482582));
+  let refriendIndex;
+  try {
+    refriendIndex = Math.trunc(nativeFloatRange(
+      createStrictNativeUnityRandomAdapter(rng), 0, rangeUpperBound,
+    ));
+  } catch (error) {
+    return unknown('high-rate-refriends-index-rng', 3, {
+      randomFailure: error instanceof NativeUnityRandomInputError
+        ? error.randomResult : { reason: 'float-range-provider-error' },
+      rangeUpperBound,
+    });
+  }
+
+  if (refriendIndex >= refriendsCount) {
+    return unknown('high-rate-refriends-empty-or-extra-index', 3, {
+      refriendIndex,
+      refriendsCount,
+      rangeUpperBound,
+      downstreamCallSite: '0x00B153A4',
+    });
+  }
+
+  const candidateId = source.refriends[refriendIndex];
+  const matches = game.disciples.filter((person) => person?.id === candidateId);
+  if (matches.length !== 1) {
+    return unknown('high-rate-refriends-candidate-record', 3, {
+      candidateId,
+      refriendIndex,
+      matchingRecords: matches.length,
+    });
+  }
+  const candidate = matches[0];
+  if (!hasKnownNativePersonList(candidate, 'friends')) {
+    return unknown('high-rate-refriends-candidate-friends', 3, {
+      candidateId,
+      refriendIndex,
+    });
+  }
+  if (candidate.friends.includes(source.id)) {
+    return unknown('high-rate-refriends-reciprocal-continuation', 3, {
+      candidateId,
+      refriendIndex,
+      downstreamCallSite: '0x00B14BD4',
+    });
+  }
+
+  // The native call at 0x00B1601C is List<int>.Remove(item), not RemoveAt.
+  // W21 still contains the selected index here, so it removes the first
+  // refriends entry whose person ID happens to equal that index.
+  const removalIndex = source.refriends.indexOf(refriendIndex);
+  const removedRefriendId = removalIndex >= 0 ? source.refriends.splice(removalIndex, 1)[0] : null;
+  return {
+    status: removalIndex >= 0 ? 'refriend-entry-removed' : 'refriend-removal-no-match',
+    reason: 'selected-refriend-is-not-a-reciprocal-friend',
+    sourceId: source.id,
+    candidateId,
+    refriendIndex,
+    removalValue: refriendIndex,
+    removedRefriendId,
+    removalIndex: removalIndex >= 0 ? removalIndex : null,
+    refriendsCountBefore: refriendsCount,
+    refriendsCountAfter: source.refriends.length,
+    rangeUpperBound,
+    randomDraws: 3,
+    callSite: '0x00B16000',
+    nativeListOperation: 'List<int>.Remove(selected-index-value)',
+    rngParity: 'high-rate-refriend-List.Remove-prefix-mapped;full-adday-prefix-unresolved',
+  };
+}
+
 /**
  * Reproduce the hash-pinned person.adday companion-breakthrough branch at
  * 0x00B216C0–0x00B21B44, including its personal and sect history writers.
  * The native formatter branch remains separately tracked as unresolved.
  */
 export function advanceNativeAddayPartnerBreakthrough(game, source, rng = nativeUnityRandom) {
-  const unknown = (reason) => ({
+  const unknown = (reason, details = {}) => ({
     status: 'unknown-native-adday-partner-breakthrough-inputs',
     reason,
     randomDraws: 0,
+    ...details,
   });
   if (!game || !Array.isArray(game.disciples) || !source || typeof rng !== 'function') {
     return unknown('game-source-or-rng');
@@ -11479,7 +12675,16 @@ export function advanceNativeAddayPartnerBreakthrough(game, source, rng = native
 
   // The original path calls root.checklive(person.partner) before its tag, job, and
   // level gates. This helper intentionally uses the same native predicate.
-  if (!nativeCheckLive(game, partner.id)) {
+  const partnerCheckLive = nativeCheckLiveWithKnownPrefix(game, partner.id);
+  if (partnerCheckLive.status !== 'known') {
+    return unknown(`partner-checklive-${partnerCheckLive.unknownField ?? 'state'}`, {
+      partnerId: partner.id,
+      unknownField: partnerCheckLive.unknownField ?? 'checklive',
+      randomOrderKnown: false,
+      ...(partnerCheckLive.liveTransition ? { liveTransition: partnerCheckLive.liveTransition } : {}),
+    });
+  }
+  if (!partnerCheckLive.eligible) {
     return { status: 'partner-checklive-gate-failed', partnerId: partner.id, randomDraws: 0 };
   }
   if (!hasKnownNativePersonList(source, 'tags') || !source.tags.every(Number.isInteger)) return unknown('source-tags');
@@ -11524,6 +12729,7 @@ export function advanceNativeAddayPartnerBreakthrough(game, source, rng = native
     // Keep the serialized cache in sync with the source field as well as the
     // one-off roll used by the local breakthrough simulator.
     source.nativeLvupsrate = nativeFloat(100);
+    source.nativeLvupsrateKnown = true;
     const levelUpSample = readNativeUnityRandomSample(rng);
     if (!levelUpSample.ok) {
       return {
@@ -11579,6 +12785,222 @@ export function advanceNativeAddayPartnerBreakthrough(game, source, rng = native
     nativeRelasetenemyStatus: relasetenemy.status,
     histories,
     historyStatus: histories.displayStatus,
+  };
+}
+
+/**
+ * Reproduce the known person.adday prefix before the 0x00B216C0
+ * companion-breakthrough body. The sibling flag-30/par0 event-179 route models
+ * its gift roll, unique freeequip candidate, owner transfer, fallin/history
+ * effects, and adjacent rare-refriend prefix for complete known inputs.
+ * Later adday bodies remain unresolved, so this helper stops at their mapped
+ * branch boundaries.
+ */
+export function advanceNativeAddayPartnerBreakthroughFromAdday(game, source, rng = nativeUnityRandom) {
+  const unknown = (reason, randomDraws, details = {}) => ({
+    status: 'unknown-native-adday-partner-breakthrough-inputs',
+    reason,
+    randomDraws,
+    rngOrderStopRequired: true,
+    ...details,
+  });
+  if (!game || !Array.isArray(game.disciples) || !source || typeof rng !== 'function'
+    || !Number.isSafeInteger(source.id) || getDisciple(game, source.id) !== source) {
+    return unknown('game-source-or-rng', 0);
+  }
+  if (source.guest === true || source.isPet === true || source.alive !== true || source.leave === true) {
+    return { status: 'not-applicable-source-lifecycle', randomDraws: 0 };
+  }
+
+  // person.adday reads Random.value before lvuptime, level, job, tag, and
+  // partner gates. Keep that draw first so known misses preserve the stream.
+  const triggerSample = readNativeUnityRandomSample(rng);
+  if (!triggerSample.ok) {
+    return unknown('trigger-rng', 1, {
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      randomFailure: triggerSample,
+    });
+  }
+  const triggerRoll = triggerSample.value;
+  const triggerPassed = triggerRoll < NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE;
+  const fallThrough = (reason, details = {}) => {
+    if (!hasKnownNativePersonList(source, 'tags') || !source.tags.every(Number.isInteger)) {
+      return unknown('fallthrough-source-tags', 1, {
+        triggerRoll,
+        triggerPassed,
+        triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+        fallthroughReason: reason,
+        ...details,
+      });
+    }
+    const baseDenominator = source.tags.includes(0)
+      ? NATIVE_ADDAY_PAR0_FALLTHROUGH_TAG0_DENOMINATOR
+      : NATIVE_ADDAY_PAR0_FALLTHROUGH_DENOMINATOR;
+    const denominator = source.tags.includes(9)
+      ? baseDenominator * NATIVE_ADDAY_PAR0_FALLTHROUGH_TAG9_MULTIPLIER
+      : baseDenominator;
+    const threshold = 1 / denominator;
+    const continuationSample = readNativeUnityRandomSample(rng);
+    if (!continuationSample.ok) {
+      return unknown('par0-fallthrough-rng', 2, {
+        triggerRoll,
+        triggerPassed,
+        triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+        denominator,
+        threshold,
+        randomFailure: continuationSample,
+        ...details,
+      });
+    }
+    const continuationRoll = continuationSample.value;
+    let highRateRoute = false;
+    if (continuationRoll < threshold) {
+      const age = getNativeKnownAge(source);
+      if (age === null) {
+        return unknown('par0-fallthrough-age', 2, {
+          triggerRoll,
+          triggerPassed,
+          triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+          denominator,
+          threshold,
+          continuationRoll,
+          ...details,
+        });
+      }
+      highRateRoute = age >= 15;
+    }
+    const giftPrefix = highRateRoute
+      ? null : resolveNativeAddayPar0GiftPrefix(game, source, rng);
+    const continuation = highRateRoute
+      ? resolveNativeAddayHighRateRefriendPrefix(game, source, rng)
+      : (giftPrefix.unresolvedFallIn === undefined
+        && (giftPrefix.nextCallSite === '0x00B14110'
+          || giftPrefix.downstreamCallSite === '0x00B14110')
+        ? {
+          ...giftPrefix,
+          ...resolveNativeAddayRareRefriendPrefix(game, source, rng, giftPrefix.randomDraws),
+          previousPrefixStatus: giftPrefix.status,
+          previousPrefixReason: giftPrefix.reason,
+        }
+        : giftPrefix);
+    return {
+      ...continuation,
+      triggerRoll,
+      triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      fallthroughReason: reason,
+      denominator,
+      threshold,
+      continuationRoll,
+      highRateRoute,
+      ...details,
+    };
+  };
+
+  if (!triggerPassed) return fallThrough('partner-breakthrough-trigger-miss');
+  if (!Number.isInteger(source.nativeLvupTime) || source.nativeLvupTimeKnown === false) {
+    return unknown('source-lvuptime', 1, {
+      triggerRoll, triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    });
+  }
+  if (source.nativeLvupTime < 100) {
+    return fallThrough('source-lvuptime-gate-failed', {
+      nativeLvupTime: source.nativeLvupTime,
+    });
+  }
+  if (!Number.isInteger(source.nativeLevelL)) {
+    return unknown('source-native-level-l', 1, {
+      triggerRoll, triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    });
+  }
+  if (source.nativeLevelL > 3) {
+    return fallThrough('source-native-level-l-gate-failed', {
+      nativeLevelL: source.nativeLevelL,
+    });
+  }
+  if (!Number.isInteger(source.nativeJob)) {
+    return unknown('source-native-job', 1, {
+      triggerRoll, triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    });
+  }
+  if (source.nativeJob === 1) return fallThrough('source-native-job-gate-failed');
+  if (!hasKnownNativePersonList(source, 'tags') || !source.tags.every(Number.isInteger)) {
+    return unknown('source-tags', 1, {
+      triggerRoll, triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    });
+  }
+  if ([17, 18, 4, 12, 13].some((tagId) => source.tags.includes(tagId))) {
+    return fallThrough('source-tag-gate-failed', { sourceTags: [...source.tags] });
+  }
+  if (!hasKnownNativePartner(source)) {
+    return unknown('source-partner', 1, {
+      triggerRoll, triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    });
+  }
+  if (!hasNativePartner(source)) return fallThrough('source-has-no-partner');
+  const partner = getDisciple(game, source.partnerId);
+  if (!partner) return unknown('partner-record', 1, {
+    triggerRoll,
+    triggerPassed,
+    triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    partnerId: source.partnerId,
+  });
+
+  const partnerCheckLive = nativeCheckLiveWithKnownPrefix(game, partner.id);
+  if (partnerCheckLive.status !== 'known') {
+    return unknown('partner-checklive', 1, {
+      triggerRoll,
+      triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      partnerId: partner.id,
+      unknownField: partnerCheckLive.unknownField ?? 'checklive',
+    });
+  }
+  if (!partnerCheckLive.eligible) return fallThrough('partner-checklive-gate-failed', { partnerId: partner.id });
+  if (!hasKnownNativePersonList(partner, 'tags') || !partner.tags.every(Number.isInteger)) {
+    return unknown('partner-tags', 1, {
+      triggerRoll,
+      triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      partnerId: partner.id,
+    });
+  }
+  if (partner.tags.includes(4) || partner.tags.includes(12)) {
+    return fallThrough('partner-tag-gate-failed', { partnerId: partner.id });
+  }
+  if (!Number.isInteger(partner.nativeJob)) {
+    return unknown('partner-native-job', 1, {
+      triggerRoll,
+      triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      partnerId: partner.id,
+    });
+  }
+  if (partner.nativeJob === 1) return fallThrough('partner-job-gate-failed', { partnerId: partner.id });
+  if (!Number.isInteger(partner.nativeLevelL)) {
+    return unknown('partner-native-level-l', 1, {
+      triggerRoll,
+      triggerPassed,
+      triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+      partnerId: partner.id,
+    });
+  }
+  if (partner.nativeLevelL > source.nativeLevelL) {
+    return fallThrough('partner-level-gate-failed', { partnerId: partner.id });
+  }
+
+  const result = advanceNativeAddayPartnerBreakthrough(game, source, rng);
+  return {
+    ...result,
+    triggerRoll,
+    triggerThreshold: NATIVE_ADDAY_PARTNER_BREAKTHROUGH_TRIGGER_RATE,
+    rngParity: 'mapped-trigger-and-body-slice;full-adday-prefix-unresolved',
+    ...(Number.isInteger(result.randomDraws) ? { randomDraws: 1 + result.randomDraws } : {}),
   };
 }
 
@@ -11807,8 +13229,12 @@ function scheduleNativeAddayGuestFollowup(game, person, rng) {
 
 function appendNativeGuestIncidentHistory(game, eventId, source, target) {
   const season = currentSeasonLabel(game);
+  // root.addhistorya calls history.re synchronously, where this branch reads
+  // root.ints["year"]. The preceding personal addhistory time helper remains
+  // separate and unresolved, so only the sect row receives this snapshot.
+  const yearCapture = captureNativeHistoryYear(game);
   target.nativeHistoryEvents ??= [];
-  target.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(target, {
     eventId,
     sourcePersonId: source.id,
     targetPersonId: target.id,
@@ -11825,6 +13251,7 @@ function appendNativeGuestIncidentHistory(game, eventId, source, target) {
     targetPersonId: target.id,
     payload: [eventId, source.id, target.id],
     season,
+    ...yearCapture,
   });
 }
 
@@ -11843,10 +13270,10 @@ function appendNativeAddayGuestResolutionHistory(game, eventId, source, guest) {
     season,
   };
   guest.nativeHistoryEvents ??= [];
-  guest.nativeHistoryEvents.push(personalRecord);
+  appendNativeRuntimePersonalHistory(guest, personalRecord);
   if (eventId === NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS.sourcePresent) {
     source.nativeHistoryEvents ??= [];
-    source.nativeHistoryEvents.push({ ...personalRecord });
+    appendNativeRuntimePersonalHistory(source, { ...personalRecord });
   }
 
   game.nativeHistoryEvents ??= [];
@@ -11881,7 +13308,7 @@ function appendNativeAddayGuestGiftHistory(game, source, guest, item) {
   const season = currentSeasonLabel(game);
   const payload = [NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, guest.id, source.id, item.categoryId, item.id];
   source.nativeHistoryEvents ??= [];
-  source.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(source, {
     eventId: NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT,
     historyCategory: 6,
     payloadOffset: 1,
@@ -11922,13 +13349,70 @@ function appendNativeAddayGuestGiftHistory(game, source, guest, item) {
   return true;
 }
 
+function appendNativeAddayPar0GiftHistory(game, source, recipient, item) {
+  const yearCapture = captureNativeHistoryYear(game);
+  const season = currentSeasonLabel(game);
+  const payload = [179, source.id, recipient.id, item.nativeEquipmentType, item.nativeId];
+  game.nativeHistoryEvents ??= [];
+  game.nativeHistoryEvents.push({
+    eventId: 179,
+    historyKind: 'native-adday-par0-gift',
+    relatedPersonId: source.id,
+    sourcePersonId: source.id,
+    recipientPersonId: recipient.id,
+    equipmentType: item.nativeEquipmentType,
+    equipmentId: item.nativeId,
+    payloadOffset: 0,
+    payload: [...payload],
+    ...yearCapture,
+    season,
+  });
+
+  const nativeInputPayload = [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload];
+  const writers = [];
+  // person.adday writes the recipient's and then caller's direct histories
+  // after root.addhistorya has recorded the sect row.
+  for (const person of [recipient, source]) {
+    person.nativeHistoryEvents ??= [];
+    const nativeHistorySequence = nextNativeHistorySequence(game);
+    appendNativeRuntimePersonalHistory(person, {
+      eventId: 179,
+      historyKind: 'native-adday-par0-gift',
+      historyPersonId: person.id,
+      payloadOffset: 1,
+      payload: [...payload],
+      nativeInputPayload: [...nativeInputPayload],
+      sourcePersonId: source.id,
+      recipientPersonId: recipient.id,
+      equipmentType: item.nativeEquipmentType,
+      equipmentId: item.nativeId,
+      nativeTimeValue: null,
+      nativeTimeKnown: false,
+      ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
+      ...yearCapture,
+      season,
+    });
+    writers.push({ personId: person.id, nativeHistorySequence });
+  }
+  return { payload, writers, yearCapture };
+}
+
 function appendNativeCheckprotDeathHistory(game, person) {
   const season = currentSeasonLabel(game);
+  const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
+  const payload = [2];
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId: 2,
+    relatedPersonId: person.id,
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...yearCapture,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     season,
   });
 
@@ -11938,19 +13422,26 @@ function appendNativeCheckprotDeathHistory(game, person) {
     relatedPersonId: person.id,
     payload: [2, person.id],
     season,
+    ...yearCapture,
   });
 }
 
 function appendNativeTag12SurvivalHistory(game, person) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
+  const payload = [NATIVE_TAG12_SURVIVAL_EVENT];
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId: NATIVE_TAG12_SURVIVAL_EVENT,
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season,
     ...yearCapture,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
   });
 
   game.nativeHistoryEvents ??= [];
@@ -11966,7 +13457,7 @@ function appendNativeTag12SurvivalHistory(game, person) {
 function appendNativeRareAwakeningHistory(game, person, eventId) {
   const season = currentSeasonLabel(game);
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId,
     nativeTimeValue: null,
     nativeTimeKnown: false,
@@ -12313,7 +13804,7 @@ export function advanceNativeAutoLegacyCreation(game, person, rng = nativeUnityR
     weaponType1 = null;
   } else if (slot4Known && Number.isInteger(slot4Id)) {
     const item = game.equipment?.find((entry) => entry.id === slot4Id);
-    if (Number.isInteger(item?.nativeType1)) weaponType1 = item.nativeType1;
+    if (item?.nativeType1Known !== false && Number.isInteger(item?.nativeType1)) weaponType1 = item.nativeType1;
     else weaponSlotKnown = false;
   } else {
     weaponSlotKnown = false;
@@ -12322,6 +13813,7 @@ export function advanceNativeAutoLegacyCreation(game, person, rng = nativeUnityR
   const generated = generateNativeLegacyRecord({
     id: person.id,
     nativeLinggenFlags: person.nativeLinggenFlags,
+    nativeLinggenFlagsKnown: person.nativeLinggenDataKnown === undefined || person.nativeLinggenDataKnown === true,
     weaponSlotKnown,
     weaponType1,
   }, rng);
@@ -12383,14 +13875,21 @@ function appendNativeDeathFlyHistory(game, person, heirId, eventId) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
   const hasHeir = heirId !== -1;
+  const nativeHistorySequence = nextNativeHistorySequence(game);
+  const payload = hasHeir ? [eventId, heirId] : [eventId];
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId,
+    relatedPersonId: person.id,
     ...(hasHeir ? { heirPersonId: heirId } : {}),
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season,
     ...yearCapture,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
   });
 
   game.nativeHistoryEvents ??= [];
@@ -12406,23 +13905,38 @@ function appendNativeDeathFlyHistory(game, person, heirId, eventId) {
 
 function appendNativeLegacyInheritanceHistory(game, deceased, heir, legacyId) {
   const season = currentSeasonLabel(game);
+  const yearCapture = captureNativeHistoryYear(game);
+  const deceasedSequence = nextNativeHistorySequence(game);
+  const deceasedPayload = [17, heir.id, legacyId];
   deceased.nativeHistoryEvents ??= [];
-  deceased.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(deceased, {
     eventId: 17,
     heirPersonId: heir.id,
     legacyId,
+    payloadOffset: 1,
+    payload: deceasedPayload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...deceasedPayload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...yearCapture,
+    ...(deceasedSequence !== null ? { nativeHistorySequence: deceasedSequence } : {}),
     season,
   });
 
+  const heirSequence = nextNativeHistorySequence(game);
+  const heirPayload = [7, deceased.id, legacyId];
   heir.nativeHistoryEvents ??= [];
-  heir.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(heir, {
     eventId: 7,
     sourcePersonId: deceased.id,
     legacyId,
+    payloadOffset: 1,
+    payload: heirPayload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...heirPayload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...yearCapture,
+    ...(heirSequence !== null ? { nativeHistorySequence: heirSequence } : {}),
     season,
   });
 
@@ -12434,18 +13948,27 @@ function appendNativeLegacyInheritanceHistory(game, deceased, heir, legacyId) {
     targetPersonId: heir.id,
     legacyId,
     payload: [17, deceased.id, heir.id, legacyId],
+    ...yearCapture,
     season,
   });
 }
 
 function appendNativeLegacyNoHeirHistory(game, deceased, legacyId) {
   const season = currentSeasonLabel(game);
+  const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
+  const payload = [18, legacyId];
   deceased.nativeHistoryEvents ??= [];
-  deceased.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(deceased, {
     eventId: 18,
     legacyId,
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload],
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...yearCapture,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     season,
   });
 
@@ -12455,6 +13978,7 @@ function appendNativeLegacyNoHeirHistory(game, deceased, legacyId) {
     relatedPersonId: deceased.id,
     legacyId,
     payload: [18, deceased.id, legacyId],
+    ...yearCapture,
     season,
   });
 }
@@ -12506,15 +14030,35 @@ function resolveNativeGuestPartnerEvent(game, source, rng) {
 
   // The native handler uses friends[0] only; it does not search for a later match.
   const candidate = getDisciple(game, source.friends[0]);
-  if (!nativeCheckLive(game, candidate?.id)
-    || candidate.nativeJob === 1
-    || nativeRealmLayerCompare(source, candidate) < 0) return null;
+  if (!candidate) return null;
+  const checklive = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+  if (checklive.status !== 'known') {
+    return {
+      status: 'unknown-inputs',
+      reason: `candidate-checklive-${checklive.unknownField ?? 'state'}`,
+      candidateId: candidate.id,
+      unknownField: checklive.unknownField ?? 'checklive',
+      randomDraws: 0,
+      randomOrderKnown: false,
+      relationshipCleanup: { status: 'complete', friendsRemoved },
+    };
+  }
+  if (!checklive.eligible) return null;
+  if (!Number.isInteger(candidate.nativeJob)) {
+    return {
+      status: 'unknown-inputs', reason: 'candidate-native-job-unknown',
+      candidateId: candidate.id, unknownField: 'job', randomDraws: 0,
+      randomOrderKnown: false,
+      relationshipCleanup: { status: 'complete', friendsRemoved },
+    };
+  }
+  if (candidate.nativeJob === 1 || nativeRealmLayerCompare(source, candidate) < 0) return null;
 
   const attackMultiplier = nativeIntRange(rng, 1, 3);
   const attack = Math.fround(Number(source.attack) * attackMultiplier);
   const defenseMultiplier = nativeIntRange(rng, 80, 120);
   const scaledAttack = Math.fround(Math.fround(defenseMultiplier / 100) * attack);
-  const currentDefense = Number(game.guardFormation?.defense ?? 0);
+  const currentDefense = getNativeGuardDefense(game);
   if (scaledAttack <= currentDefense) {
     const absorbed = Math.trunc(scaledAttack);
     setNativeGuardDefense(game, Math.max(0, currentDefense - absorbed));
@@ -12526,14 +14070,23 @@ function resolveNativeGuestPartnerEvent(game, source, rng) {
   // root.checkprot writes root.ints["def"] = 0 before resolving breach fallout.
   setNativeGuardDefense(game, 0);
   const nativeInjuries = applyNativeCheckprotPatrolInjuries(game, scaledAttack, currentDefense, rng);
+  const patrolRngOrderKnown = nativeInjuries.status === 'applied';
   applyNativePersonSetLive(game, candidate, false);
   applyNativePersonSetLeave(candidate, true);
   candidate.partner0 = source.id;
   candidate.nativePartner0Known = true;
   // person.adday calls root.leaveevent(0, candidate) immediately after its
   // failed checkprot branch sets these fields. Event 71 is only scheduled
-  // when the native sex, level and apprentice list inputs are known.
-  const leaveEventSchedule = scheduleNativeLeaveEvent(game, candidate, rng);
+  // when the native sex, level and apprentice list inputs are known. A patrol
+  // injury that may call person.dead(-1) can consume relationship RNG before
+  // this point, so do not reuse the injected stream when that prefix is unknown.
+  const leaveEventSchedule = patrolRngOrderKnown
+    ? scheduleNativeLeaveEvent(game, candidate, rng)
+    : {
+      status: 'unknown-after-patrol-injury-rng-order',
+      reason: nativeInjuries.reason ?? 'patrol-injury-rng-order-unknown',
+      randomOrderKnown: false,
+    };
   candidate.nativeLeaveEventCoverage = 'partial-person-adday-root-leaveevent-type0';
   candidate.nativeLeaveEventScheduleStatus = leaveEventSchedule.status;
   if (leaveEventSchedule.status.startsWith('event71-eligibility-unknown')) {
@@ -12548,12 +14101,24 @@ function resolveNativeGuestPartnerEvent(game, source, rng) {
   // this route retains the five equipment slots and does not rebuild vectors.
   for (const gear of getGears(game, candidate)) gear.nativeOwner = -2;
   applyNativeJobVacancyCleanup(game, candidate);
-  const relationshipResult = applyNativeGuestCaptureRelationshipEffects(game, candidate, rng);
+  const relationshipResult = patrolRngOrderKnown
+    ? applyNativeGuestCaptureRelationshipEffects(game, candidate, rng)
+    : {
+      relationEffects: [],
+      unresolvedRelationshipIds: [],
+      relationshipStatus: 'unknown-patrol-injury-rng-order',
+      unresolvedRelationshipReason: 'patrol-injury-rng-order-unknown',
+    };
   const injuryNarrative = nativeInjuries.status === 'applied'
     ? (nativeInjuries.deaths.length > 0 ? '伏魔隊弟子受傷並有人隕落' : '伏魔隊弟子受了些傷')
     : '伏魔隊傷亡仍待原生浮點狀態確認';
   logEvent(game, '魔修擄人', `魔修${source.name}為${candidate.name}的道侶，要求宗門將其交還；護山大陣未能攔住，${injuryNarrative}，${candidate.name}為其擄走。`, 'danger');
   return {
+    status: patrolRngOrderKnown ? 'captured' : 'unknown-inputs',
+    ...(patrolRngOrderKnown ? {} : {
+      reason: 'patrol-injury-rng-order-unknown',
+      randomOrderKnown: false,
+    }),
     eventId: 64,
     outcome: 'captured',
     sourcePersonId: source.id,
@@ -12578,19 +14143,10 @@ function advanceNativeGuestPartnerEvent(game, person, rng) {
 }
 
 function nativeGuestEvent34PairInputStatus(game, source, candidate) {
-  if (!hasNativeRelationshipData(source) || !hasNativeRelationshipData(candidate)) return 'pair-relationship-lists-unknown';
-  for (const person of [source, candidate]) {
-    if (![person.fatherId, person.motherId, person.enemy0].every(Number.isInteger)) {
-      return 'pair-family-or-enemy-state-unknown';
-    }
-    if (!Number.isInteger(person.fami)) return 'pair-family-state-unknown';
-  }
-  for (const person of [source, candidate]) {
-    if (person.friends.length === 0) continue;
-    const firstFriend = getDisciple(game, person.friends[0]);
-    if (!firstFriend) return 'setfriends0-first-friend-missing';
-    if (!hasNativeRelationshipData(firstFriend)) return 'setfriends0-reciprocal-list-unknown';
-  }
+  const sourceStatus = nativeSetFriends0InputStatus(game, source, candidate);
+  if (sourceStatus !== 'complete') return `source-${sourceStatus}`;
+  const candidateStatus = nativeSetFriends0InputStatus(game, candidate, source);
+  if (candidateStatus !== 'complete') return `candidate-${candidateStatus}`;
   return 'complete';
 }
 
@@ -12606,7 +14162,9 @@ function createNativeGuestRelationshipProposal(game, source, candidate, route) {
   const inputStatus = nativeGuestEvent34PairInputStatus(game, source, candidate);
   if (inputStatus !== 'complete') return { status: 'unknown-inputs', reason: inputStatus, route };
   source.onevent = true;
+  source.nativeOneventKnown = true;
   candidate.onevent = true;
+  candidate.nativeOneventKnown = true;
   const firstFriendUpdate = setNativeFriends0(game, source, candidate);
   const secondFriendUpdate = setNativeFriends0(game, candidate, source);
   const event = { eventId: 34, sourceId: source.id, candidateId: candidate.id };
@@ -12642,7 +14200,7 @@ function nativeGuestEvent34CandidateFromRefriends(game, source, rng) {
   if (!candidate || candidate.id !== candidateId) {
     return { status: 'unknown-inputs', reason: 'selected-refriend-record-missing', candidateId, selectionRoll, selectedIndex };
   }
-  if (!Array.isArray(candidate.friends)) {
+  if (!hasKnownNativePersonList(candidate, 'friends')) {
     return { status: 'unknown-inputs', reason: 'selected-candidate-friends-unknown', candidateId, selectionRoll, selectedIndex };
   }
   if (!candidate.friends.includes(source.id)) {
@@ -12650,11 +14208,18 @@ function nativeGuestEvent34CandidateFromRefriends(game, source, rng) {
     if (removalIndex >= 0) source.refriends.splice(removalIndex, 1);
     return { status: 'fallback-required', reason: 'candidate-not-reciprocal-friend', candidateId, selectionRoll, selectedIndex };
   }
-  if (typeof candidate.alive !== 'boolean' || typeof candidate.guest !== 'boolean'
-    || typeof candidate.leave !== 'boolean' || typeof candidate.onevent !== 'boolean') {
-    return { status: 'unknown-inputs', reason: 'selected-candidate-live-state-unknown', candidateId, selectionRoll, selectedIndex };
+  const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidateId);
+  if (liveCheck.status !== 'known') {
+    return {
+      status: 'unknown-inputs',
+      reason: 'selected-candidate-checklive-unknown',
+      candidateId,
+      unknownField: liveCheck.unknownField,
+      selectionRoll,
+      selectedIndex,
+    };
   }
-  if (!nativeCheckLive(game, candidateId)) {
+  if (!liveCheck.eligible) {
     return { status: 'fallback-required', reason: 'selected-candidate-not-live', candidateId, selectionRoll, selectedIndex };
   }
   if (!hasKnownNativePartner(candidate)) {
@@ -12678,7 +14243,7 @@ function nativeGuestEvent34CandidateFromRefriends(game, source, rng) {
 function nativeGuestEvent34FallbackCandidate(game, source, persons0, rng) {
   if (!Array.isArray(persons0)) return { status: 'unknown-inputs', reason: 'persons0-roster-unknown' };
   if (!Number.isInteger(source.nativeLevelL)) return { status: 'unknown-inputs', reason: 'source-native-level-unknown' };
-  if (!Array.isArray(source.enemies) || source.nativeRelationshipsKnown !== true) {
+  if (!hasKnownNativePersonList(source, 'enemies')) {
     return { status: 'unknown-inputs', reason: 'source-enemy-list-unknown' };
   }
   const randomDraws = [];
@@ -12695,7 +14260,7 @@ function nativeGuestEvent34FallbackCandidate(game, source, persons0, rng) {
       return { status: 'unknown-inputs', reason: 'candidate-partner-state-unknown', candidateId: candidate.id, randomDraws };
     }
     if (hasNativePartner(candidate)) continue;
-    if (!Array.isArray(candidate.friends)) return { status: 'unknown-inputs', reason: 'candidate-friends-unknown', candidateId: candidate.id, randomDraws };
+    if (!hasKnownNativePersonList(candidate, 'friends')) return { status: 'unknown-inputs', reason: 'candidate-friends-unknown', candidateId: candidate.id, randomDraws };
     if (candidate.friends.length !== 0) continue;
     if (candidate.sexCode !== 3 && candidate.sexCode !== 4) return { status: 'unknown-inputs', reason: 'candidate-sex-unknown', candidateId: candidate.id, randomDraws };
     if (!Number.isInteger(source.sexCode)) return { status: 'unknown-inputs', reason: 'source-sex-unknown', candidateId: candidate.id, randomDraws };
@@ -12778,7 +14343,7 @@ function advanceNativeGuestEvent60Expiry(game, person, rng) {
     reason,
     ...extra,
   });
-  if (!Number.isInteger(person.enemy0)) {
+  if (!hasKnownNativeEnemy0(person)) {
     return unresolved('event60-enemy0-unknown');
   }
   if (person.enemy0 !== -1) {
@@ -12903,12 +14468,14 @@ export function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
     if (roll < Math.fround(0.9)) {
       // root.checklive is called before the repeated Contains gate. Its only
       // modeled mutation is the native flying-person death side effect.
-      const target = getDisciple(game, enemyId);
-      if (target && ['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']
-        .some((field) => typeof target[field] !== 'boolean')) {
-        return unresolved('event61-primary-checklive-state-unknown', { targetPersonId: enemyId, randomDraws });
+      const liveCheck = nativeCheckLiveWithKnownPrefix(game, enemyId);
+      if (liveCheck.status !== 'known') {
+        return unresolved('event61-primary-checklive-state-unknown', {
+          targetPersonId: enemyId,
+          unknownField: liveCheck.unknownField,
+          randomDraws,
+        });
       }
-      nativeCheckLive(game, enemyId);
     }
   }
 
@@ -12930,11 +14497,17 @@ export function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
     if (normalizedJob === null) {
       return unresolved('event61-candidate-job-unknown', { candidateId: candidate.id, candidateIndex, randomDraws, selectedRandomDraws });
     }
-    if (['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']
-      .some((field) => typeof candidate[field] !== 'boolean')) {
-      return unresolved('event61-candidate-live-state-unknown', { candidateId: candidate.id, candidateIndex, randomDraws, selectedRandomDraws });
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (liveCheck.status !== 'known') {
+      return unresolved('event61-candidate-live-state-unknown', {
+        candidateId: candidate.id,
+        candidateIndex,
+        unknownField: liveCheck.unknownField,
+        randomDraws,
+        selectedRandomDraws,
+      });
     }
-    if (!nativeCheckLive(game, candidate.id)) continue;
+    if (!liveCheck.eligible) continue;
     if (!Number.isInteger(candidate.nativeLevelL)) {
       return unresolved('event61-candidate-level-unknown', { candidateId: candidate.id, candidateIndex, randomDraws, selectedRandomDraws });
     }
@@ -12966,8 +14539,19 @@ export function advanceNativeGuestEvent61Expiry(game, person, persons0, rng) {
     }
   }
 
+  const selectedLiveCheck = selected
+    ? nativeCheckLiveWithKnownPrefix(game, selected.candidate.id)
+    : { status: 'known', eligible: false };
+  if (selected && selectedLiveCheck.status !== 'known') {
+    return unresolved('event61-selected-checklive-state-unknown', {
+      candidateId: selected.candidate.id,
+      unknownField: selectedLiveCheck.unknownField,
+      randomDraws,
+      selectedRandomDraws,
+    });
+  }
   const guestEventFollowup = () => scheduleNativeGuestExpiryFollowup(game, person, rng);
-  if (!selected || !nativeCheckLive(game, selected.candidate.id)) {
+  if (!selected || !selectedLiveCheck.eligible) {
     const followup = guestEventFollowup();
     return {
       personId: person.id,
@@ -13334,7 +14918,9 @@ function advanceNativeGuestEvent57Expiry(game, person, rng) {
     status: 'expiry-effect-unresolved',
     reason,
   });
-  if (!Number.isInteger(person.id) || getDisciple(game, person.id) !== person) {
+  if (!Array.isArray(game?.disciples) || !Number.isInteger(person.id)
+    || game.disciples.filter((candidate) => candidate?.id === person.id).length !== 1
+    || getDisciple(game, person.id) !== person) {
     return unresolved('event57-self-record-unknown');
   }
   if (!Number.isInteger(person.fami)) return unresolved('event57-family-unknown');
@@ -13353,11 +14939,19 @@ function advanceNativeGuestEvent57Expiry(game, person, rng) {
 }
 
 function nativeGuestEvent56ListKnown(person, property, importedProperty) {
-  if (!Array.isArray(person?.[property]) || !person[property].every(Number.isInteger)) return false;
-  if (person.nativeRelationshipsKnown === true || person.nativeConstructorListsKnown === true) return true;
-  if (property === 'enemies' && person.nativeEnemyListKnown === true) return true;
-  return isRecord(person.nativeImportedRecord)
-    && Array.isArray(person.nativeImportedRecord[importedProperty]);
+  if (hasKnownNativePersonList(person, property)) return true;
+  // Some pre-marker local snapshots named the projected enemy collection
+  // `enemies`; same-build native rows use `enemy`, which the shared helper
+  // validates directly. Keep the plural alias only for those older snapshots.
+  if (property !== 'enemies' || importedProperty !== 'enemies'
+    || person?.nativeEnemyListKnown === false
+    || !Array.isArray(person?.enemies)
+    || !person.enemies.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)) {
+    return false;
+  }
+  const importedEnemies = person.nativeImportedRecord?.enemies;
+  return Array.isArray(importedEnemies)
+    && importedEnemies.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff);
 }
 
 function appendNativeGuestEvent56History(game, eventId, actor, target, extraPayload = [], { personalFirst = false } = {}) {
@@ -13517,14 +15111,13 @@ export function advanceNativeGuestEvent58Expiry(game, person, rng) {
     return finish('actor-friends-contains-selected-index', { selectedIndex, selectedPersonId });
   }
 
-  for (const field of ['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']) {
-    if (typeof target[field] !== 'boolean') {
-      return unresolved('event58-selected-person-live-state-unknown', {
-        removedRefriendIds, selectedIndex, selectedPersonId, field,
-      });
-    }
+  const liveCheck = nativeCheckLiveWithKnownPrefix(game, selectedPersonId);
+  if (liveCheck.status !== 'known') {
+    return unresolved('event58-selected-person-live-state-unknown', {
+      removedRefriendIds, selectedIndex, selectedPersonId, field: liveCheck.unknownField,
+    });
   }
-  if (!nativeCheckLive(game, selectedPersonId)) {
+  if (!liveCheck.eligible) {
     return finish('selected-person-not-live', { selectedIndex, selectedPersonId });
   }
   if (!Number.isInteger(target.feel)) {
@@ -13576,7 +15169,6 @@ function scheduleNativeGuestExpiryFollowup(game, person, rng) {
 }
 
 export function advanceNativeGuestEvent56Expiry(game, person, rng) {
-  if (person && typeof person === 'object') person.nativeGuestEvent56Resolved = false;
   const personId = person?.id;
   const expiredEventTime = person?.eventTime;
   const unresolved = (reason, extra = {}) => ({
@@ -13590,6 +15182,10 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
   if (!Array.isArray(game?.disciples) || !Number.isInteger(person?.id)
     || game.disciples.filter((candidate) => candidate?.id === person.id).length !== 1
     || getDisciple(game, person.id) !== person) return unresolved('event56-self-record-unknown');
+  if (person.guest !== true || person.eventNum !== 56 || expiredEventTime !== 0) {
+    return unresolved('event56-expiry-entry-state-unknown');
+  }
+  person.nativeGuestEvent56Resolved = false;
   if (!nativeGuestEvent56ListKnown(person, 'enemies', 'enemy')) {
     return unresolved('event56-enemy-list-unknown');
   }
@@ -13671,11 +15267,13 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
     throwNativeMissingPersonDictionaryKeyIfProven(game, selectedEnemyId);
     return unresolved('event56-selected-enemy-record-missing', { removedEnemyIds, selectedEnemyId, selectedIndex });
   }
-  const enemyLive = nativeCheckLive(game, target.id);
-  if (!enemyLive || !Number.isInteger(target.nativeLevelL)) {
-    if (!Number.isInteger(target.nativeLevelL)) {
-      return unresolved('event56-selected-enemy-level-unknown', { removedEnemyIds, selectedEnemyId });
-    }
+  const enemyLiveCheck = nativeCheckLiveWithKnownPrefix(game, target.id);
+  if (enemyLiveCheck.status !== 'known') {
+    return unresolved('event56-selected-enemy-live-state-unknown', {
+      removedEnemyIds, selectedEnemyId, unknownField: enemyLiveCheck.unknownField,
+    });
+  }
+  if (!enemyLiveCheck.eligible) {
     const guestEventFollowup = followup();
     markResolved();
     return {
@@ -13690,6 +15288,9 @@ export function advanceNativeGuestEvent56Expiry(game, person, rng) {
       selectedIndex,
       guestEventFollowup,
     };
+  }
+  if (!Number.isInteger(target.nativeLevelL)) {
+    return unresolved('event56-selected-enemy-level-unknown', { removedEnemyIds, selectedEnemyId });
   }
   if (!Number.isInteger(person.nativeLevelL)) {
     return unresolved('event56-actor-level-unknown', { removedEnemyIds, selectedEnemyId, selectedIndex });
@@ -13874,10 +15475,6 @@ function resolveNativeGuestEvent55CandidateSearch(game, source, persons0, draw, 
       candidateDraws: [],
     };
   }
-  if (!Array.isArray(source?.friends) || !Array.isArray(source?.refriends)) {
-    return { status: 'unknown-inputs', reason: 'source-relationship-lists-unknown', candidateDraws: [] };
-  }
-
   const seenIds = new Set();
   const candidateDraws = [];
   for (const candidate of persons0) {
@@ -13893,20 +15490,28 @@ function resolveNativeGuestEvent55CandidateSearch(game, source, persons0, draw, 
     if (rosterMatches.length !== 1 || rosterMatches[0] !== candidate) {
       return { status: 'unknown-inputs', reason: 'candidate-person-identity-unknown', candidateId: candidate.id, candidateDraws };
     }
-    for (const field of ['alive', 'isPet', 'leave', 'onevent', 'guest']) {
-      if (typeof candidate[field] !== 'boolean') {
-        return { status: 'unknown-inputs', reason: 'candidate-live-state-unknown', candidateId: candidate.id, field, candidateDraws };
-      }
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (liveCheck.status !== 'known') {
+      return {
+        status: 'unknown-inputs', reason: 'candidate-live-state-unknown',
+        candidateId: candidate.id, field: liveCheck.unknownField, candidateDraws,
+      };
     }
 
     // person.adday enumerates dns.persons0, resolves each key through
     // dns.persons, and calls root.checklive before the relationship filters.
-    if (!nativeCheckLive(game, candidate.id)) continue;
+    if (!liveCheck.eligible) continue;
+    if (!Array.isArray(source?.refriends)) {
+      return { status: 'unknown-inputs', reason: 'source-refriends-list-unknown', candidateId: candidate.id, candidateDraws };
+    }
     if (source.refriends.includes(candidate.id)) continue;
     if (!Number.isInteger(source.sexCode) || !Number.isInteger(candidate.sexCode)) {
       return { status: 'unknown-inputs', reason: 'candidate-sex-unknown', candidateId: candidate.id, candidateDraws };
     }
     if (candidate.sexCode === source.sexCode) continue;
+    if (!Array.isArray(source?.friends)) {
+      return { status: 'unknown-inputs', reason: 'source-friends-list-unknown', candidateId: candidate.id, candidateDraws };
+    }
     if (source.friends.includes(candidate.id)) continue;
     if (!hasKnownNativePersonList(candidate, 'tags') || !candidate.tags.every(Number.isInteger)) {
       return { status: 'unknown-inputs', reason: 'candidate-tags-unknown', candidateId: candidate.id, candidateDraws };
@@ -13971,7 +15576,7 @@ function appendNativeGuestEvent55GiftHistory(game, actor, recipient, item) {
     season,
   };
   recipient.nativeHistoryEvents ??= [];
-  recipient.nativeHistoryEvents.push({ ...giftHistory, historyCategory: 6, payloadOffset: 1 });
+  appendNativeRuntimePersonalHistory(recipient, { ...giftHistory, historyCategory: 6, payloadOffset: 1 });
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({ ...giftHistory, historyCategory: 5, payloadOffset: 0 });
 
@@ -14118,14 +15723,20 @@ export function advanceNativeGuestEvent55Expiry(
   const targetMatches = game.disciples.filter((candidate) => candidate?.id === targetId);
   if (targetMatches.length > 1) return unresolved('event55-selected-person-duplicate-id', { relationshipCleanup, targetId, targetIndex, candidateSearch, draws });
   const target = targetMatches[0] ?? null;
-  if (target) {
-    for (const field of ['alive', 'isPet', 'leave', 'onevent', 'guest', 'fly']) {
-      if (typeof target[field] !== 'boolean') {
-        return unresolved('event55-selected-person-live-state-unknown', { relationshipCleanup, targetId, targetIndex, field, candidateSearch, draws });
-      }
-    }
+  const targetLiveCheck = targetAlreadyLive
+    ? { status: 'known', eligible: true }
+    : nativeCheckLiveWithKnownPrefix(game, targetId);
+  if (targetLiveCheck.status !== 'known') {
+    return unresolved('event55-selected-person-checklive-unknown', {
+      relationshipCleanup,
+      targetId,
+      targetIndex,
+      unknownField: targetLiveCheck.unknownField,
+      candidateSearch,
+      draws,
+    });
   }
-  const targetLive = targetAlreadyLive || nativeCheckLive(game, targetId);
+  const targetLive = targetLiveCheck.eligible;
   if (!targetLive || !target || target.id === person.id) {
     const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, person, rng);
     return {
@@ -14145,9 +15756,8 @@ export function advanceNativeGuestEvent55Expiry(
     };
   }
 
-  const pairInputs = nativeGuestEvent34PairInputStatus(game, person, target);
-  if (pairInputs !== 'complete') {
-    return unresolved('event55-person-relationship-inputs-unknown', { relationshipCleanup, targetId, targetIndex, pairInputs, candidateSearch, draws });
+  if (!hasNativeSetFriendsData(person, target)) {
+    return unresolved('event55-person-relationship-inputs-unknown', { relationshipCleanup, targetId, targetIndex, candidateSearch, draws });
   }
   const relationshipAdded = setNativeFriends(person, target);
   if (relationshipAdded) {
@@ -14159,22 +15769,37 @@ export function advanceNativeGuestEvent55Expiry(
   if (reciprocalRoll === null) return unresolved('event55-reciprocal-rng-unknown', { relationshipCleanup, targetId, targetIndex, draws });
   let reciprocalUpdate = false;
   let reciprocalRoute = 'not-selected';
+  let setFriends0InputStatus = null;
+  let relationshipMutationUnknown = null;
   if (reciprocalRoll < nativeFloat(0.1)) {
-    if (target.friends.length === 0) {
+    if (!hasKnownNativePersonList(target, 'friends')) {
+      reciprocalRoute = 'friend-list-unknown';
+      relationshipMutationUnknown = { method: 'setfriends', status: 'target-friends-list-unknown' };
+    } else if (target.friends.length === 0) {
       if (!hasKnownNativePartner0(target)) {
-        return unresolved('event55-first-friend-partner-state-unknown', { relationshipCleanup, targetId, targetIndex, draws });
-      }
-      if (target.partner0 === -1) {
+        reciprocalRoute = 'empty-friends-partner-state-unknown';
+        relationshipMutationUnknown = { method: 'setfriends', status: 'target-partner0-unknown' };
+      } else if (target.partner0 === -1) {
         reciprocalRoute = 'empty-friends-unpartnered';
-        reciprocalUpdate = setNativeFriends(target, person);
+        if (!hasNativeSetFriendsData(target, person)) {
+          reciprocalRoute = 'empty-friends-setfriends-inputs-unknown';
+          relationshipMutationUnknown = { method: 'setfriends', status: 'setfriends-inputs-unknown' };
+        } else {
+          reciprocalUpdate = setNativeFriends(target, person);
+        }
       }
     } else {
       if (!hasKnownNativePersonList(target, 'tags') || !target.tags.every(Number.isInteger)) {
-        return unresolved('event55-first-friend-tags-unknown', { relationshipCleanup, targetId, targetIndex, draws });
-      }
-      if (target.tags.includes(13)) {
+        reciprocalRoute = 'existing-friends-tags-unknown';
+        relationshipMutationUnknown = { method: 'setfriends', status: 'target-tags-unknown' };
+      } else if (target.tags.includes(13)) {
         reciprocalRoute = 'tag13-existing-friends';
-        reciprocalUpdate = setNativeFriends(target, person);
+        if (!hasNativeSetFriendsData(target, person)) {
+          reciprocalRoute = 'tag13-setfriends-inputs-unknown';
+          relationshipMutationUnknown = { method: 'setfriends', status: 'setfriends-inputs-unknown' };
+        } else {
+          reciprocalUpdate = setNativeFriends(target, person);
+        }
       }
     }
     if (reciprocalUpdate) {
@@ -14186,10 +15811,16 @@ export function advanceNativeGuestEvent55Expiry(
     if (friendReplacementRoll === null) return unresolved('event55-friend-replacement-rng-unknown', { relationshipCleanup, targetId, targetIndex, draws });
     if (friendReplacementRoll < nativeFloat(0.01)) {
       reciprocalRoute = 'replace-first-friend';
-      reciprocalUpdate = setNativeFriends0(game, target, person);
-      if (reciprocalUpdate) {
-        target.nativeOnChange = true;
-        person.nativeOnChange = true;
+      setFriends0InputStatus = nativeSetFriends0InputStatus(game, target, person);
+      if (setFriends0InputStatus === 'complete') {
+        reciprocalUpdate = setNativeFriends0(game, target, person);
+        if (reciprocalUpdate) {
+          target.nativeOnChange = true;
+          person.nativeOnChange = true;
+        }
+      } else {
+        reciprocalRoute = 'replace-first-friend-input-unknown';
+        relationshipMutationUnknown = { method: 'setfriends0', status: setFriends0InputStatus };
       }
     }
   }
@@ -14231,13 +15862,8 @@ export function advanceNativeGuestEvent55Expiry(
   }
   if (!generated?.item) return unresolved('event55-createquip-unresolved', { relationshipCleanup, targetId, targetIndex, draws, itemLevel });
   const item = generated.item;
-  if (!Number.isInteger(person.par0) || person.par0 < -1) {
-    return unresolved('event55-source-par0-unknown', {
-      relationshipCleanup, targetId, targetIndex, draws, itemLevel,
-      equipmentCreated: { id: item.id, categoryId: item.categoryId, nativeOwnerKnown: false },
-    });
-  }
-  item.nativeOwner = person.par0;
+  // person.adday 0xB11DD4 passes the selected recipient ID to equip.set_owner.
+  item.nativeOwner = target.id;
 
   let autoEquipped = null;
   let equipmentSlotStatus = 'unknown';
@@ -14256,6 +15882,14 @@ export function advanceNativeGuestEvent55Expiry(
     }
   }
 
+  // The additional local gift-history record still requires the sponsor ID.
+  if (!Number.isInteger(person.par0) || person.par0 < -1) {
+    return unresolved('event55-source-par0-unknown', {
+      relationshipCleanup, targetId, targetIndex, draws, itemLevel,
+      equipmentCreated: { id: item.id, categoryId: item.categoryId, nativeOwner: target.id },
+      autoEquipped, equipmentSlotStatus,
+    });
+  }
   if (!Number.isInteger(person.fami) || person.fami < -1 || person.fami > 7) {
     return unresolved('event55-source-family-unknown', {
       relationshipCleanup, targetId, targetIndex, draws, itemLevel,
@@ -14264,18 +15898,23 @@ export function advanceNativeGuestEvent55Expiry(
     });
   }
   const histories = appendNativeGuestEvent55GiftHistory(game, person, target, item);
-  const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, target, rng);
+  // 0xB11F68–0xB11F98 looks up the source person before root.guestevent.
+  const guestEventFollowup = scheduleNativeAddayGuestFollowup(game, person, rng);
   const scheduleUnknown = isNativeGuestEventScheduleUnknown(guestEventFollowup);
   const status = scheduleUnknown
     ? 'effects-applied-schedule-unknown'
-    : equipmentSlotStatus === 'unknown' ? 'expiry-effect-unresolved' : 'applied';
+    : equipmentSlotStatus === 'unknown' || relationshipMutationUnknown !== null
+      ? 'expiry-effect-unresolved' : 'applied';
   return {
     personId: person.id,
     targetPersonId: target.id,
     eventNum: 55,
     eventTime: expiredEventTime,
     status,
-    ...(equipmentSlotStatus === 'unknown' ? { reason: 'event55-equipment-slot-state-unknown' } : {}),
+    ...(equipmentSlotStatus === 'unknown'
+      ? { reason: 'event55-equipment-slot-state-unknown' }
+      : relationshipMutationUnknown !== null
+        ? { reason: `event55-${relationshipMutationUnknown.method}-inputs-unknown` } : {}),
     branch: `${targetSelectionBranch}-gift`,
     targetIndex,
     ...(candidateIndex === null ? {} : { candidateIndex }),
@@ -14285,6 +15924,9 @@ export function advanceNativeGuestEvent55Expiry(
     reciprocalRoute,
     reciprocalRoll,
     reciprocalUpdate,
+    ...(relationshipMutationUnknown !== null
+      ? { relationshipMutation: relationshipMutationUnknown }
+      : {}),
     levelRoll,
     itemLevel,
     equipment: { id: item.id, name: item.name, categoryId: item.categoryId, forgeLevel: item.forgeLevel },
@@ -14292,6 +15934,7 @@ export function advanceNativeGuestEvent55Expiry(
     equipmentSlotStatus,
     histories,
     guestEventFollowup,
+    randomOrderKnown: !scheduleUnknown,
     draws,
     ...(candidateSearch ? { candidateSearch } : {}),
     randomnessEstimated: true,
@@ -14334,7 +15977,9 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
     reason,
     ...extra,
   });
-  if (!Number.isInteger(person?.id) || getDisciple(game, person.id) !== person
+  if (!Array.isArray(game?.disciples) || !Number.isInteger(person?.id)
+    || game.disciples.filter((candidate) => candidate?.id === person.id).length !== 1
+    || getDisciple(game, person.id) !== person
     || person.guest !== true || person.eventNum !== 65 || expiredEventTime !== 0) {
     return unresolved('event65-expiry-entry-state-unknown');
   }
@@ -14429,7 +16074,7 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
         }
         let shouldSetFriends = person.tags.includes(13);
         if (!shouldSetFriends) {
-          if (!Array.isArray(person.friends) || !person.friends.every(Number.isInteger)) {
+          if (!hasKnownNativePersonList(person, 'friends') || !person.friends.every(Number.isInteger)) {
             return unresolved('event65-sex-mismatch-source-friends-unknown', {
               relationshipCleanup,
               candidateId: candidate.id,
@@ -14438,7 +16083,7 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
             });
           }
           if (person.friends.length === 0) {
-            if (!Number.isInteger(person.enemy0)) {
+            if (!hasKnownNativeEnemy0(person)) {
               return unresolved('event65-sex-mismatch-source-enemy0-unknown', {
                 relationshipCleanup,
                 candidateId: candidate.id,
@@ -14511,7 +16156,7 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
           if (candidate.tags.includes(13)) {
             shouldSetFriends = true;
           } else {
-            if (!Array.isArray(candidate.friends) || !candidate.friends.every(Number.isInteger)) {
+            if (!hasKnownNativePersonList(candidate, 'friends') || !candidate.friends.every(Number.isInteger)) {
               return unresolved('event65-sex-mismatch-candidate-friends-unknown', {
                 relationshipCleanup,
                 candidateId: candidate.id,
@@ -14520,7 +16165,7 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
               });
             }
             if (candidate.friends.length === 0) {
-              if (!Number.isInteger(candidate.enemy0)) {
+              if (!hasKnownNativeEnemy0(candidate)) {
                 return unresolved('event65-sex-mismatch-candidate-enemy0-unknown', {
                   relationshipCleanup,
                   candidateId: candidate.id,
@@ -14686,16 +16331,17 @@ function advanceNativeGuestEvent65Expiry(game, person, persons0, rng, persons0Or
         randomDraws,
       });
     }
-    if (['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']
-      .some((field) => typeof candidate[field] !== 'boolean')) {
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, candidate.id);
+    if (liveCheck.status !== 'known') {
       return unresolved('event65-fallback-candidate-live-state-unknown', {
         relationshipCleanup,
         candidateId: candidate.id,
         candidateIndex: index,
+        field: liveCheck.unknownField,
         randomDraws,
       });
     }
-    if (!nativeCheckLive(game, candidate.id)) continue;
+    if (!liveCheck.eligible) continue;
     if (candidate.nativeLevelKnown === false || !Number.isInteger(candidate.nativeLevelL)) {
       return unresolved('event65-fallback-candidate-level-unknown', {
         relationshipCleanup,
@@ -14819,7 +16465,7 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
     };
   };
 
-  if (!Array.isArray(person.friends) || !person.friends.every(Number.isInteger)) {
+  if (!hasKnownNativePersonList(person, 'friends') || !person.friends.every(Number.isInteger)) {
     return unresolved('event67-friends-list-unknown', { relationshipCleanup });
   }
   if (person.friends.length === 0) {
@@ -14846,12 +16492,15 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
   if (normalizedJob === null) {
     return unresolved('event67-first-friend-job-unknown', { relationshipCleanup, candidateId });
   }
-  if (['alive', 'fly', 'isPet', 'leave', 'onevent', 'guest']
-    .some((field) => typeof candidate[field] !== 'boolean')) {
-    return unresolved('event67-first-friend-live-state-unknown', { relationshipCleanup, candidateId });
+  const candidateLiveCheck = nativeCheckLiveWithKnownPrefix(game, candidateId);
+  if (candidateLiveCheck.status !== 'known') {
+    return unresolved('event67-first-friend-checklive-unknown', {
+      relationshipCleanup,
+      candidateId,
+      unknownField: candidateLiveCheck.unknownField,
+    });
   }
-  const candidateLive = nativeCheckLive(game, candidateId);
-  if (!candidateLive) {
+  if (!candidateLiveCheck.eligible) {
     return finish('native-no-candidate', {
       candidateResolution: { status: 'first-friend-not-live', candidateId, normalizedJob },
     });
@@ -14923,7 +16572,8 @@ function advanceNativeGuestEvent67Expiry(game, person, rng) {
     relationshipEffects = applyNativeGuestCaptureRelationshipEffects(
       game, candidate, rng, { allowMasterRandomDraw: !leaveEventRngUnknown },
     );
-    if (relationshipEffects.status === 'unknown-rng') relationshipRngUnknown = true;
+    if (relationshipEffects.status === 'unknown-rng'
+      || relationshipEffects.status === 'unknown-checklive') relationshipRngUnknown = true;
     const masterId = candidate.masterId;
     const master = Number.isInteger(masterId) && masterId >= 0 ? getDisciple(game, masterId) : null;
     if (Number.isInteger(masterId) && masterId >= 0 && masterId !== candidate.partnerId
@@ -15247,6 +16897,7 @@ function advanceNativeAddayGuestEvent567(game, person, rng) {
     // Native person.adday clears leave as soon as the creator key exists,
     // before checking the creator's live and leave fields.
     person.leave = false;
+    markNativeLifecycleFieldKnown(person, 'nativeLeaveKnown');
     if (!source.alive) {
       outcome = 'source-dead';
       resolutionEventId = NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS.sourceDead;
@@ -15284,14 +16935,42 @@ function advanceNativeAddayGuestEvent567(game, person, rng) {
 
 export function processNativePar0RelationshipsForDisciple(game, discipleId, rng = nativeUnityRandom) {
   const source = getDisciple(game, discipleId);
-  if (!source || !Number.isInteger(source.par0) || source.par0 < 0) return 0;
-  if (!nativeCheckLive(game, source.par0)) return 0;
+  if (!source) return 0;
+  if (!hasKnownNativeRelationshipIdField(source, 'par0', 'nativePar0Known')) {
+    return {
+      status: 'unknown-inputs',
+      friendshipAdditions: 0,
+      relationshipStage: 'source-par0',
+      randomDraws: 0,
+      randomOrderKnown: false,
+      candidateId: Number.isInteger(source.par0) ? source.par0 : null,
+      unknownField: 'par0',
+      reason: 'source-par0-unknown',
+    };
+  }
+  if (source.par0 < 0) return 0;
+  const par0CheckLive = nativeCheckLiveWithKnownPrefix(game, source.par0);
+  if (par0CheckLive.status !== 'known') {
+    return {
+      status: 'unknown-inputs',
+      friendshipAdditions: 0,
+      relationshipStage: 'par0-checklive',
+      randomDraws: 0,
+      randomOrderKnown: false,
+      candidateId: source.par0,
+      unknownField: par0CheckLive.unknownField ?? 'checklive',
+      reason: `par0-checklive-${par0CheckLive.unknownField ?? 'state'}`,
+      ...(par0CheckLive.liveTransition ? { liveTransition: par0CheckLive.liveTransition } : {}),
+    };
+  }
+  if (!par0CheckLive.eligible) return 0;
   const candidate = getDisciple(game, source.par0);
   if (!candidate) return 0;
 
   let additions = 0;
+  let randomDraws = 0;
   const applyDirection = (from, to, stage) => {
-    const result = fallIn(game, from, to, rng);
+    const result = fallIn(game, from, to, rng, () => { randomDraws += 1; });
     if (typeof result === 'boolean') {
       if (result) additions += 1;
       return null;
@@ -15304,6 +16983,8 @@ export function processNativePar0RelationshipsForDisciple(game, discipleId, rng 
         : knownDirection ? 'partial-unknown-inputs' : 'unknown-inputs',
       friendshipAdditions: additions,
       relationshipStage: stage,
+      randomDraws,
+      randomOrderKnown: false,
       reason: result.reason ?? 'relationship-inputs-unknown',
       ...(Object.hasOwn(result, 'sample') ? { invalidRandomValue: result.sample } : {}),
     };
@@ -15401,7 +17082,7 @@ export function breakthroughRate(game, disciple) {
   const layer = Math.min(9, disciple.layer);
   const base = Number(game.config.breakthroughRates?.[disciple.realm]?.[layer] ?? 0);
   const technique = techniqueFor(game, disciple);
-  const gearEffects = gearsFor(game, disciple).filter((gear) => !gear.mar);
+  const gearEffects = gearsFor(game, disciple);
   const nativeGearEffectTotals = getNativeEquipmentEffectTotals(disciple, gearEffects, {
     slot4Scalar: nativeLegacySlot4Scalar(game, disciple),
   });
@@ -15636,19 +17317,83 @@ function hasKnownNativeCheckliveState(person) {
   if (!person || !Number.isInteger(person.id) || person.id === -1) return true;
   const imported = isRecord(person.nativeImportedRecord) ? person.nativeImportedRecord : null;
   const isNativeBooleanValue = (value) => typeof value === 'boolean' || value === 0 || value === 1;
+  const overviewMarkers = ['nativeIsPetKnown', 'nativeGuestKnown', 'nativeFlyKnown', 'nativeLeaveKnown'];
   const importedOverviewKnown = imported !== null
-    && ['_live', 'ispet', '_guest', '_fly', '_leave']
+    && ['ispet', '_guest', '_fly', '_leave']
       .every((key) => isNativeBooleanValue(imported[key]));
-  const overviewKnown = person.nativeOverviewEligibilityKnown === true || importedOverviewKnown
+  const explicitOverviewKnown = overviewMarkers.every((key) => person[key] === true);
+  const hasExplicitUnknownOverviewField = overviewMarkers.some((key) => person[key] === false);
+  const overviewKnown = !hasExplicitUnknownOverviewField && (
+    person.nativeOverviewEligibilityKnown === true || importedOverviewKnown || explicitOverviewKnown
     || (person.nativeOverviewEligibilityKnown === undefined
-      && ['isPet', 'guest', 'fly', 'leave'].every((key) => typeof person[key] === 'boolean'));
+      && ['isPet', 'guest', 'fly', 'leave'].every((key) => typeof person[key] === 'boolean'))
+  );
   const liveKnown = person.nativeLiveKnown === true
-    || (imported !== null && isNativeBooleanValue(imported._live))
-    || (person.nativeLiveKnown === undefined && typeof person.alive === 'boolean');
+    || (person.nativeLiveKnown === undefined && imported !== null && isNativeBooleanValue(imported._live))
+    || (person.nativeLiveKnown === undefined && imported === null && typeof person.alive === 'boolean');
   const oneventKnown = person.nativeOneventKnown === true
-    || (imported !== null && isNativeBooleanValue(imported.onevent))
-    || (person.nativeOneventKnown === undefined && typeof person.onevent === 'boolean');
+    || (person.nativeOneventKnown === undefined && imported !== null && isNativeBooleanValue(imported.onevent))
+    || (person.nativeOneventKnown === undefined && imported === null && typeof person.onevent === 'boolean');
   return overviewKnown && liveKnown && oneventKnown;
+}
+
+function nativePersonLifecycleFlag(person, nativeField, projectedField) {
+  const imported = isRecord(person?.nativeImportedRecord) ? person.nativeImportedRecord : null;
+  const knownField = {
+    _live: 'nativeLiveKnown',
+    onevent: 'nativeOneventKnown',
+    ispet: 'nativeIsPetKnown',
+    _guest: 'nativeGuestKnown',
+    _fly: 'nativeFlyKnown',
+    _leave: 'nativeLeaveKnown',
+  }[nativeField];
+  if (knownField && person?.[knownField] === false) return null;
+  if (knownField && person?.[knownField] === true) {
+    return typeof person?.[projectedField] === 'boolean' ? person[projectedField] : null;
+  }
+  if (imported) {
+    const value = imported[nativeField];
+    const sourceKnown = typeof value === 'boolean' || value === 0 || value === 1;
+    if (sourceKnown && typeof person?.[projectedField] === 'boolean') return person[projectedField];
+    return null;
+  }
+  if (person?.nativeOverviewEligibilityKnown === false
+    || (nativeField === '_live' && person?.nativeLiveKnown === false)) return null;
+  const value = person?.[projectedField];
+  if (typeof value === 'boolean') return value;
+  // Prototype-created people predate the imported native snapshot and use
+  // omitted lifecycle flags as their ordinary false defaults.
+  if (value === undefined) return false;
+  return null;
+}
+
+export function resolveNativeCtodayPersonRoute(person) {
+  const isPet = nativePersonLifecycleFlag(person, 'ispet', 'isPet');
+  if (isPet === null) return { status: 'unknown', field: 'ispet' };
+  if (isPet) return { status: 'pet' };
+
+  const guest = nativePersonLifecycleFlag(person, '_guest', 'guest');
+  if (guest === null) return { status: 'unknown', field: '_guest' };
+  if (guest) {
+    const live = nativePersonLifecycleFlag(person, '_live', 'alive');
+    if (live === null) return { status: 'unknown', field: '_live' };
+    return live ? { status: 'guest' } : { status: 'advance-only', reason: 'dead-guest' };
+  }
+
+  const fly = nativePersonLifecycleFlag(person, '_fly', 'fly');
+  if (fly) return { status: 'advance-only', reason: 'flying' };
+  const leave = nativePersonLifecycleFlag(person, '_leave', 'leave');
+  const live = nativePersonLifecycleFlag(person, '_live', 'alive');
+  if (fly === false) {
+    if (leave === null) return { status: 'unknown', field: '_leave' };
+    if (leave) return { status: 'leave-event' };
+    if (live === null) return { status: 'unknown', field: '_live' };
+    return live ? { status: 'resident' } : { status: 'advance-only', reason: 'dead-non-leaver' };
+  }
+  if (leave === false && live === false) {
+    return { status: 'advance-only', reason: 'dead-non-leaver' };
+  }
+  return { status: 'unknown', field: '_fly' };
 }
 
 export function calculateNativeExperienceSpeed(game, person, {
@@ -15725,18 +17470,23 @@ function nativeCdayRecomputesExperienceRate(person) {
 
 function nativeExperienceSpeedProjectionInputsKnown(game, person) {
   const source = person?.nativeImportedRecord;
+  const hashPinnedFreshFounder = person?.nativeCreationCoverage === 'native-root-startgame-founder'
+    && person.id === 0
+    && isRecord(game?.nativeSaveMaps?.sf)
+    && isRecord(game?.nativeSaveMaps?.ints);
   const nativeBoolean = (value) => typeof value === 'boolean' || value === 0 || value === 1;
-  if (!isRecord(source)
-    || !Object.hasOwn(source, '_expspeed') || !Number.isFinite(source._expspeed)
-    || !Number.isInteger(source._level_l) || source._level_l < 0
-    || !Number.isInteger(source._linggen) || source._linggen < 0
-    || !Number.isInteger(source._job)
-    || !Number.isInteger(source.partner) || source.partner < -1
-    || !nativeBoolean(source._fly) || !nativeBoolean(source._guest) || !nativeBoolean(source.nomoney)
-    || !hasKnownNativePersonList(source, 'tags') || !source.tags.every(Number.isInteger)
-    || !['_effect0', '_effect1', '_effect2'].every((field) =>
+  const importedSourceComplete = isRecord(source)
+    && Object.hasOwn(source, '_expspeed') && Number.isFinite(source._expspeed)
+    && Number.isInteger(source._level_l) && source._level_l >= 0
+    && Number.isInteger(source._linggen) && source._linggen >= 0
+    && Number.isInteger(source._job)
+    && Number.isInteger(source.partner) && source.partner >= -1
+    && nativeBoolean(source._fly) && nativeBoolean(source._guest) && nativeBoolean(source.nomoney)
+    && hasKnownNativePersonList(source, 'tags') && source.tags.every(Number.isInteger)
+    && ['_effect0', '_effect1', '_effect2'].every((field) =>
       Array.isArray(source[field]) && source[field].length === NATIVE_PERSON_EFFECT_LENGTH
-        && source[field].every(Number.isFinite))
+        && source[field].every(Number.isFinite));
+  if ((!importedSourceComplete && !hashPinnedFreshFounder)
     || !hasKnownNativePersonList(person, 'tags') || !person.tags.every(Number.isInteger)
     || !Number.isInteger(person.nativeJob) || !Number.isInteger(person.nativeLevelL)
     || typeof person.fly !== 'boolean' || typeof person.guest !== 'boolean'
@@ -15866,6 +17616,7 @@ export function nativeDailyRecoveryAmount(maxAttack) {
 
 export function advanceNativeAgeForXun(person, { includeDead = false } = {}) {
   if (!includeDead && !person?.alive) return false;
+  if (person?.nativeAgeCounterKnown === false) return false;
   const agecount = Number.isInteger(person.agecount) ? person.agecount : NATIVE_AGE_TICKS_PER_YEAR;
   const remaining = agecount - 1;
   person.nativeOnChange = true;
@@ -16443,9 +18194,11 @@ export function getNativeEquipmentSalePreview(game, equipmentId) {
   const ownerId = getEquipmentOwner(game, item);
   if (ownerId === null) return { ok: false, item, amount: null, reason: 'unknown-owner' };
   if (ownerId !== -1) return { ok: false, item, amount: null, reason: 'not-in-storage' };
-  const amount = getNativeEquipmentSaleValue(item.level, item.mar);
+  const amount = item.nativeEquipmentLevelKnown === false || item.nativeMarKnown === false
+    ? null : getNativeEquipmentSaleValue(item.level, item.mar);
   if (amount === null) {
-    const reason = !Number.isInteger(item.level) || item.level < 0 || item.level >= NATIVE_GAME_TABLES.equipsale.length
+    const reason = item.nativeEquipmentLevelKnown === false || !Number.isInteger(item.level)
+      || item.level < 0 || item.level >= NATIVE_GAME_TABLES.equipsale.length
       ? 'unknown-level'
       : 'unknown-condition';
     return { ok: false, item, amount: null, reason };
@@ -16491,16 +18244,31 @@ function nativeMarketWriteBalance(game, key, item, value) {
   else writeNativeResourceBalance(game, item.resourceId, value);
 }
 
+function nativeMarketBuyCost(unitPrice, amount) {
+  return nativeFloat(nativeFloat(unitPrice) * nativeFloat(amount));
+}
+
+function nativeMarketMaxBuyAmount(money, unitPrice) {
+  // The rounded debit is monotone but can differ from unitPrice * amount
+  // in either direction. Find the last payable quantity across those ties.
+  let lower = 0;
+  let upper = NATIVE_MARKET_INT_MAX;
+  while (lower < upper) {
+    const midpoint = Math.ceil((lower + upper) / 2);
+    if (nativeMarketBuyCost(unitPrice, midpoint) <= money) lower = midpoint;
+    else upper = midpoint - 1;
+  }
+  return lower;
+}
+
 function nativeMarketSaleUnitPrice(baseUnitPrice, saleBonusLevel) {
   const effect = NATIVE_STATIC_FIELD_CANDIDATES.unmappedArrays.gongdeeffect.values[NATIVE_MARKET_SALE_MERIT_EFFECT_INDEX];
   const bonus = nativeFloat(nativeFloat(effect) * nativeFloat(saleBonusLevel));
   const percent = nativeFloat(bonus + nativeFloat(100));
   const weightedPrice = nativeFloat(percent * nativeFloat(baseUnitPrice));
   const singlePrice = nativeFloat(weightedPrice / nativeFloat(100));
-  // root.sale converts the Single with FCVTZS, then converts that signed Int32
-  // back to Single. A positive infinity is the one branch that keeps Single.
-  if (singlePrice === Infinity) return Infinity;
-  if (!Number.isFinite(singlePrice) || singlePrice > 0x7fffffff || singlePrice < -0x80000000) return -0x80000000;
+  // The native outcome outside the signed Int32 price range is unconfirmed.
+  if (!Number.isFinite(singlePrice) || singlePrice > NATIVE_MARKET_INT_MAX || singlePrice < -0x80000000) return null;
   return Math.trunc(singlePrice);
 }
 
@@ -16547,6 +18315,8 @@ export function getNativeGongdeFacilityStatus(game, index) {
   // level as a 64-bit value.
   const cost = calculateNativeGongdeCost(level | 0);
   const effectPercent = nativeFloat(facility.effectPercent);
+  const rootEffectFormulaBlocked = facility.index < NATIVE_ROOT_EFFECT_LENGTH
+    && game?.nativeRootEffectFormulaBlocked === true;
   return {
     known: true,
     index: facility.index,
@@ -16560,8 +18330,9 @@ export function getNativeGongdeFacilityStatus(game, index) {
     effectPercent,
     currentEffectPercent: nativeFloat(nativeFloat(level) * effectPercent),
     nextEffectPercent: nativeFloat(nativeFloat(nextLevel) * effectPercent),
-    canUpgrade: balance >= cost,
-    reason: null,
+    canUpgrade: balance >= cost && !rootEffectFormulaBlocked,
+    reason: rootEffectFormulaBlocked ? 'native-root-effect-local-override' : null,
+    rootEffectFormulaBlocked,
   };
 }
 
@@ -16570,6 +18341,15 @@ export function upgradeNativeGongdeFacility(game, index) {
   const status = getNativeGongdeFacilityStatus(game, index);
   const name = status.facility?.name || `未命名設施 ${status.key ?? ''}`;
   if (!status.known) return { ok: false, reason: status.reason, message: `需要有效的原生 sf 帳本才能升級${name}。` };
+  if (status.reason === 'native-root-effect-local-override') {
+    return {
+      ok: false,
+      reason: status.reason,
+      key: status.key,
+      level: status.level,
+      message: `本機舊版突破估算仍覆蓋原生效果；${name}升級暫停，避免帳本與 rootEffect 快取不一致。`,
+    };
+  }
   if (!status.canUpgrade) {
     return {
       ok: false,
@@ -16633,9 +18413,12 @@ export function getNativeMarketPreview(game, group, index) {
   const saleBonusLevel = isRecord(nativeSf) && Object.hasOwn(nativeSf, NATIVE_MARKET_SALE_BONUS_KEY)
     ? nativeSf[NATIVE_MARKET_SALE_BONUS_KEY]
     : 0;
-  if (!Number.isSafeInteger(saleBonusLevel)) return { ok: false, item, reason: 'unknown-sale-bonus-level' };
   const buyUnitPrice = item.baseUnitPrice * NATIVE_MARKET_BUY_PRICE_MULTIPLIER;
-  const sellUnitPrice = nativeMarketSaleUnitPrice(item.baseUnitPrice, saleBonusLevel);
+  const saleBonusKnown = Number.isSafeInteger(saleBonusLevel);
+  const sellUnitPrice = saleBonusKnown ? nativeMarketSaleUnitPrice(item.baseUnitPrice, saleBonusLevel) : null;
+  const sellUnavailableReason = sellUnitPrice === null
+    ? (saleBonusKnown ? 'sale-price-out-of-range' : 'unknown-sale-bonus-level')
+    : null;
   return {
     ok: true,
     item,
@@ -16644,8 +18427,9 @@ export function getNativeMarketPreview(game, group, index) {
     saleBonusLevel,
     buyUnitPrice,
     sellUnitPrice,
-    maxBuyAmount: Math.min(NATIVE_MARKET_INT_MAX, Math.max(0, Math.trunc(moneyBalance / buyUnitPrice))),
-    maxSellAmount: Math.min(NATIVE_MARKET_INT_MAX, Math.max(0, Math.trunc(materialBalance))),
+    sellUnavailableReason,
+    maxBuyAmount: nativeMarketMaxBuyAmount(moneyBalance, buyUnitPrice),
+    maxSellAmount: sellUnavailableReason ? 0 : Math.min(NATIVE_MARKET_INT_MAX, Math.max(0, Math.trunc(materialBalance))),
     balancesFromNativeFloatLedger: isRecord(game?.nativeFloats)
       || isRecord(game?.nativeSaveMaps?.floats),
   };
@@ -16658,6 +18442,9 @@ export function tradeNativeMarketResource(game, group, index, direction, request
   if (!['buy', 'sell'].includes(direction) || !Number.isSafeInteger(requestedAmount)
     || requestedAmount < 1 || requestedAmount > NATIVE_MARKET_INT_MAX) {
     return { ok: false, message: '交易數量無效。', reason: 'invalid-request' };
+  }
+  if (direction === 'sell' && preview.sellUnavailableReason) {
+    return { ok: false, message: '此素材的賣價尚未確認。', reason: preview.sellUnavailableReason };
   }
   const { item } = preview;
   const amount = direction === 'buy'
@@ -16675,9 +18462,7 @@ export function tradeNativeMarketResource(game, group, index, direction, request
   const moneyBefore = preview.moneyBalance;
   const materialBefore = preview.materialBalance;
   if (direction === 'buy') {
-    // root.buy multiplies the base Int32 unit price by ten before calculating
-    // affordability, then rounds the total debit through a Single operation.
-    const cost = nativeFloat(nativeFloat(preview.buyUnitPrice) * nativeFloat(amount));
+    const cost = nativeMarketBuyCost(preview.buyUnitPrice, amount);
     nativeMarketWriteBalance(game, 'money', item, moneyBefore - cost);
     nativeMarketWriteBalance(game, item.ledgerKey, item, materialBefore + amount);
     return {
@@ -16743,7 +18528,7 @@ export function getGuardFormation(game) {
   const ints = game.nativeSaveMaps?.ints;
   const nativeLevel = isRecord(ints) ? (Object.hasOwn(ints, 'work01lv') ? ints.work01lv : 0) : undefined;
   const level = isRecord(ints) ? nativeLevel : Number(game.guardFormation?.level ?? 0);
-  const defense = Number(game.guardFormation?.defense ?? 0);
+  const defense = getNativeGuardDefense(game);
   const maxDefense = Number(NATIVE_GAME_TABLES.protdef[level] ?? 0);
   return { level, defense, maxDefense, missingDefense: Math.max(0, maxDefense - defense) };
 }
@@ -16809,7 +18594,7 @@ export function repairGuardFormation(game) {
   if (preview.missingDefense === 0) return { ok: false, message: '護山大陣目前無需修復。' };
   if (preview.repairAmount === 0) return { ok: false, message: '至少需要一枚靈石才能修復護山大陣。' };
 
-  setNativeGuardDefense(game, game.guardFormation.defense + preview.repairAmount);
+  setNativeGuardDefense(game, getNativeGuardDefense(game) + preview.repairAmount);
   writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - preview.repairAmount);
   logEvent(game, '護山大陣修復', `消耗 ${fmtLogNumber(preview.repairAmount)} 枚靈石，恢復 ${fmtLogNumber(preview.repairAmount)} 點防禦。`, 'defense');
   return { ok: true, message: `消耗 ${fmtLogNumber(preview.repairAmount)} 枚靈石，恢復 ${fmtLogNumber(preview.repairAmount)} 點防禦。`, repaired: preview.repairAmount };
@@ -16825,8 +18610,14 @@ export function canRepairEquipment(game, equipmentId) {
   const item = game.equipment.find((gear) => gear.id === Number(equipmentId));
   if (!item) return { ok: false, item: null, recipe: null, missing: [], reason: 'missing-equipment' };
   if (getEquipmentOwner(game, item) === -2) return { ok: false, item, recipe: null, missing: [], reason: 'no-owner' };
+  if (item.nativeEquipmentLevelKnown === false) {
+    return { ok: false, item, recipe: null, missing: [], reason: 'unknown-level' };
+  }
   const recipe = getRepairRecipe(item.forgeLevel ?? item.level ?? 0);
   if (!recipe) return { ok: false, item, recipe: null, missing: [], reason: 'invalid-level' };
+  if (item.nativeMarKnown === false || typeof item.mar !== 'boolean') {
+    return { ok: false, item, recipe, missing: [], reason: 'unknown-condition' };
+  }
   if (item.mar !== true) return { ok: false, item, recipe, missing: [], reason: 'not-damaged' };
   const missing = recipe.costs
     .map(({ resourceId, amount }) => ({ resourceId, amount: Math.max(0, amount - nativeResourceBalance(game, resourceId)) }))
@@ -16834,17 +18625,50 @@ export function canRepairEquipment(game, equipmentId) {
   return { ok: missing.length === 0, item, recipe, missing, reason: missing.length ? 'insufficient-resources' : null };
 }
 
+function nativeReequipRepairedEquipment(game, item) {
+  const ownerId = getEquipmentOwner(game, item);
+  if (!Number.isInteger(ownerId) || ownerId < 0 || !Array.isArray(game?.disciples)) return false;
+  const person = game.disciples.find((candidate) => candidate?.id === ownerId);
+  if (!person || nativePersonLifecycleFlag(person, '_live', 'alive') !== true) return false;
+  const slot = Number.isInteger(item?.categoryId)
+    ? item.categoryId
+    : EQUIPMENT_CATEGORIES.findIndex(({ name }) => name === item?.kind);
+  if (!Number.isInteger(slot) || slot < 0 || slot >= NATIVE_EQUIPMENT_SLOT_COUNT
+    || !Array.isArray(person.equipmentIds) || person.equipmentIds.length !== NATIVE_EQUIPMENT_SLOT_COUNT
+    || !Array.isArray(person.nativeEquipmentSlotsKnown)
+    || person.nativeEquipmentSlotsKnown.length !== NATIVE_EQUIPMENT_SLOT_COUNT
+    || person.nativeEquipmentSlotsKnown[slot] !== true || person.equipmentIds[slot] !== null) return false;
+
+  // root.repair calls person.setequip(type, id) only for the live owner when
+  // the matching native slot is empty. That setter also marks the person dirty
+  // and rebuilds equipment/legacy effects.
+  person.equipmentIds[slot] = item.id;
+  markNativeEquipmentSlotsKnown(person, [slot]);
+  person.nativeOnChange = true;
+  if (slot === 4) {
+    person.nativeEquipmentSlot4Known = item.nativeType1Known !== false
+      && Number.isInteger(item.nativeType1);
+  }
+  refreshNativePersonEffectVectors(game, person);
+  return true;
+}
+
 export function repairEquipment(game, equipmentId) {
   const check = canRepairEquipment(game, equipmentId);
   if (!check.item) return { ok: false, message: '找不到要修復的法器。' };
   if (check.reason === 'no-owner') return { ok: false, message: '這件法器已解除所屬，不能修復。' };
+  if (check.reason === 'unknown-level') return { ok: false, message: '這件法器的階序未確認，無法判定修理配方。' };
   if (!check.recipe) return { ok: false, message: '找不到這個法器階序的修理配方。' };
+  if (check.reason === 'unknown-condition') return { ok: false, message: '這件法器的損傷狀態未確認，無法判定修理需求。' };
   if (check.reason === 'not-damaged') return { ok: false, message: '這件法器目前不需要修理。' };
   if (!check.ok) return { ok: false, message: '修理資源不足，法器沒有變更。', missing: check.missing };
   payNativeRecipeCosts(game, check.recipe.costs);
   check.item.mar = false;
-  check.item.soulb = true;
-  logEvent(game, '法器修復', `${check.item.name}已修復並存回宗門庫房。`, 'gear');
+  // equip.savechange's native repair path clears mar and sets onchange. The
+  // adjacent soulb byte is a separate field and is not written by repair.
+  check.item.onchange = true;
+  nativeReequipRepairedEquipment(game, check.item);
+  logEvent(game, '法器修復', `${check.item.name}已修復。`, 'gear');
   return { ok: true, message: `${check.item.name}已修復。`, item: check.item, recipe: check.recipe };
 }
 
@@ -16861,12 +18685,18 @@ export function getEquipmentEffectSummary(item) {
   return item.effects.flatMap((value, id) => Number(value) === 0 ? [] : [{ id, name: EQUIPMENT_EFFECTS[id], value: Number(value) }]);
 }
 
+function hasKnownNativeLinggenFlags(person) {
+  return (person?.nativeLinggenDataKnown === undefined || person.nativeLinggenDataKnown === true)
+    && Array.isArray(person?.nativeLinggenFlags)
+    && person.nativeLinggenFlags.length === NATIVE_PERSON_LINGGEN_FLAG_COUNT
+    && person.nativeLinggenFlags.every((flag) => typeof flag === 'boolean');
+}
+
 /** Reproduce person.addequipeff's c1 linggen match factor for one item. */
 export function getNativeEquipmentLinggenFactor(person, item) {
   const linggenFlags = person?.nativeLinggenFlags;
   const conditionC1 = item?.nativeConditions?.c1 ?? item?.nativeConditionC1;
-  if (!Array.isArray(linggenFlags) || linggenFlags.length !== 8
-    || !linggenFlags.every((flag) => typeof flag === 'boolean')
+  if (!hasKnownNativeLinggenFlags(person)
     || !Array.isArray(conditionC1) || conditionC1.length !== 8
     || !conditionC1.every(Number.isInteger)) return null;
 
@@ -16907,8 +18737,12 @@ function nativeConditionScalarMatches(value, requirements, { noValueSentinel = f
   return !requirements.some((requirement, index) => index !== value && requirement === 2);
 }
 
-function nativeConditionFlagsMatch(flags, requirements) {
+function nativeConditionFlagsMatch(person, requirements) {
   const hasConstraint = requirements.some((requirement) => requirement === 0 || requirement === 2);
+  if (person?.nativeLinggenDataKnown !== undefined && person.nativeLinggenDataKnown !== true) {
+    return hasConstraint ? null : true;
+  }
+  const flags = person?.nativeLinggenFlags;
   if (!Array.isArray(flags)) return hasConstraint ? null : true;
   if (flags.length !== requirements.length || !flags.every((flag) => typeof flag === 'boolean')) return null;
   for (let index = 0; index < requirements.length; index += 1) {
@@ -16947,7 +18781,7 @@ export function nativePersonMatchesCondition(person, condition, { slot4Scalar } 
 
   const checks = [
     sexCheck,
-    nativeConditionFlagsMatch(person?.nativeLinggenFlags, c1),
+    nativeConditionFlagsMatch(person, c1),
     nativeConditionScalarMatches(person?.linggenId, c2),
     nativeConditionScalarMatches(person?.nativeLevelL, c3),
     nativeConditionScalarMatches(slot4Scalar, c4, { noValueSentinel: true }),
@@ -16998,7 +18832,7 @@ export function calculateNativeBookEffectRefresh(person, books, {
     if (!isNumberArray(book.effect, NATIVE_PERSON_EFFECT_LENGTH)
       || book.effect.length !== NATIVE_PERSON_EFFECT_LENGTH) return unknown(`book-${bookIndex}-effect`);
     const flags = person.nativeLinggenFlags;
-    if (!Array.isArray(flags) || flags.length !== 8 || !flags.every((flag) => typeof flag === 'boolean')) {
+    if (!hasKnownNativeLinggenFlags(person)) {
       return unknown('native-linggen-flags');
     }
 
@@ -17064,6 +18898,10 @@ function nativeBookEffectRecords(game) {
 /** Re-run the native global-book effect collection after a known person change. */
 export function refreshNativeBookEffectsForPerson(game, person) {
   const books = nativeBookEffectRecords(game);
+  // person.addbookeff calls addabookeff once per global book, and each call
+  // marks onchange before checking its condition. An empty collection makes
+  // no such call and therefore does not set the dirty flag here.
+  if (books.length > 0 && isRecord(person)) person.nativeOnChange = true;
   if (books.length === 0 && game?.nativeBookCollectionKnown !== true) {
     return { status: 'no-native-books', effectVector: null, bookResults: [] };
   }
@@ -17097,7 +18935,7 @@ export function refreshNativePersonEffectVectors(game, person, { refreshBook = t
   if (slotsKnown && equipmentIdsKnown
     && Array.isArray(person?.effects?.[1])
     && person.effects[1].length === NATIVE_PERSON_EFFECT_LENGTH) {
-    const totals = getNativeEquipmentEffectTotals(person, gearsFor(game, person).filter((item) => !item.mar), {
+    const totals = getNativeEquipmentEffectTotals(person, gearsFor(game, person), {
       slot4Scalar: nativeLegacySlot4Scalar(game, person),
     });
     if (totals.complete) {
@@ -17175,7 +19013,7 @@ export function calculateNativeLegacyEffects(person, legacyRecord, { slot4Scalar
   }
 
   const flags = person.nativeLinggenFlags;
-  if (!Array.isArray(flags) || flags.length !== 8 || !flags.every((flag) => typeof flag === 'boolean')) return unknown;
+  if (!hasKnownNativeLinggenFlags(person)) return unknown;
   const activeLinggenCount = flags.filter(Boolean).length;
   const matchingLinggenCount = flags.reduce((count, active, index) => (
     count + (active && legacyRecord.cond.c1[index] === 2 ? 1 : 0)
@@ -17217,6 +19055,7 @@ export function applyNativeLegacyEffects(person, legacyRecord, options = {}) {
 export function generateNativeLegacyRecord({
   id,
   nativeLinggenFlags,
+  nativeLinggenFlagsKnown = true,
   weaponSlotKnown = false,
   weaponType1,
   effectBase = NATIVE_LEGACY_EFFECT_BASE,
@@ -17236,7 +19075,7 @@ export function generateNativeLegacyRecord({
       : {}),
   });
   if (!Number.isInteger(id) || id < -0x80000000 || id > 0x7fffffff) return unknown('legacy-id');
-  if (!Array.isArray(nativeLinggenFlags) || nativeLinggenFlags.length !== 8
+  if (nativeLinggenFlagsKnown !== true || !Array.isArray(nativeLinggenFlags) || nativeLinggenFlags.length !== 8
     || !nativeLinggenFlags.every((flag) => typeof flag === 'boolean')) return unknown('native-linggen-flags');
   if (weaponSlotKnown !== true) return unknown('weapon-slot');
   if (weaponType1 !== null && (!Number.isInteger(weaponType1) || weaponType1 < 0 || weaponType1 >= 6)) {
@@ -17333,6 +19172,11 @@ export function getNativeEquipmentEffectTotals(person, equippedItems = [], { slo
   const conditionResults = [];
   let complete = true;
   for (const item of equippedItems) {
+    if (item?.nativeMarKnown === false || typeof item?.mar !== 'boolean') {
+      conditionResults.push({ equipmentId: item?.id ?? null, result: null, reason: 'unknown-mar-state' });
+      complete = false;
+      continue;
+    }
     if (item.mar || !Array.isArray(item.effects) || item.effects.length !== NATIVE_EQUIPMENT_EFFECT_LENGTH) continue;
     const conditionMatch = nativeEquipmentConditionMatch(person, item, slot4Scalar);
     conditionResults.push({ equipmentId: item.id ?? null, result: conditionMatch });
@@ -17377,7 +19221,8 @@ export function calculateNativeExplorationEfficiency(game, person) {
   if (!person) return null;
 
   const savedWorkRate = person.nativeWork?.[2];
-  if (Number.isFinite(savedWorkRate) && person.nativeWorkProjectionStatus !== 'constructor-default') {
+  if (person.nativeWorkVectorKnown !== false && Number.isFinite(savedWorkRate)
+    && person.nativeWorkProjectionStatus !== 'constructor-default') {
     return {
       efficiency: nativeFloat(savedWorkRate),
       estimated: nativeWorkProjectionEstimated(person, 2),
@@ -17397,7 +19242,7 @@ function calculateNativeExplorationEfficiencyFromEffectVectors(game, person) {
   const vectorsComplete = Array.isArray(sourceRows) && sourceRows.length === 3
     && sourceRows.every((row) => Array.isArray(row) && row.length > 10 && Number.isFinite(row[10]));
   const rows = vectorsComplete ? sourceRows : [[], [], []];
-  const gear = gearsFor(game, person).filter((item) => !item.mar);
+  const gear = gearsFor(game, person);
   const equipment = getNativeEquipmentEffectTotals(person, gear, {
     slot4Scalar: nativeLegacySlot4Scalar(game, person),
   });
@@ -17481,7 +19326,8 @@ export function calculateNativeWorkEfficiency(game, person, workType) {
 
 function nativeRetarspeedPersonRate(game, person, workType) {
   const savedWorkRate = person?.nativeWork?.[Number(workType)];
-  if (Number.isFinite(savedWorkRate) && person.nativeWorkProjectionStatus !== 'constructor-default') {
+  if (person?.nativeWorkVectorKnown !== false && Number.isFinite(savedWorkRate)
+    && person.nativeWorkProjectionStatus !== 'constructor-default') {
     const estimated = nativeWorkProjectionEstimated(person, workType);
     return {
       workType: Number(workType),
@@ -18291,6 +20137,7 @@ function advanceNativeCdayHighRealmPath(game, person, rng) {
     // index is outside the prototype's modeled realm range.
     person.nativeLevelS = 9;
     person.nativeLvupsrate = nativeFloat(100);
+    person.nativeLvupsrateKnown = true;
     if (person.nativeLevelL >= REALMS.length) {
       return {
         status: 'unknown-native-cday-forced-lvup',
@@ -18356,7 +20203,7 @@ export function calculateNativeBreakthroughDeathRate(game, person, { allowMissin
   const vectorsComplete = Array.isArray(sourceRows) && sourceRows.length === 3
     && sourceRows.every((row) => Array.isArray(row) && row.length > 9 && Number.isFinite(row[9]));
   const rows = vectorsComplete ? sourceRows : [[], [], []];
-  const gear = gearsFor(game, person).filter((item) => !item.mar);
+  const gear = gearsFor(game, person);
   const slot4Scalar = nativeLegacySlot4Scalar(game, person);
   const equipment = getNativeEquipmentEffectTotals(person, gear, { slot4Scalar });
 
@@ -18365,6 +20212,7 @@ export function calculateNativeBreakthroughDeathRate(game, person, { allowMissin
   // supplement from equipment records while that vector is not synchronized.
   if (person.nativeEffectsKnown !== true && person.nativeEquipmentEffectsSynchronized !== true) {
     for (const item of gear) {
+      if (item.nativeMarKnown === false || typeof item.mar !== 'boolean' || item.mar) continue;
       if (!Array.isArray(item.effects) || item.effects.length !== NATIVE_EQUIPMENT_EFFECT_LENGTH) continue;
       if (nativeEquipmentConditionMatch(person, item, slot4Scalar) === false) continue;
       const factor = getNativeEquipmentLinggenFactor(person, item) ?? 1;
@@ -18455,23 +20303,31 @@ function grantPill(game, pillId, amount = 1) {
 export function getNativeEquipmentSoulProgress(item) {
   const thresholds = NATIVE_STATIC_FIELD_CANDIDATES.arrays.soul.values;
   const level = item?.level;
-  if (!Number.isInteger(level) || level < 6) return { status: 'not-eligible', level };
-  if (level >= thresholds.length) return { status: 'unknown', reason: 'equipment-level', level };
-  const threshold = thresholds[level];
-  if (item.prototypeSoulAwakened === true) {
-    return { status: 'awakened', level, soul: Number.isInteger(item.soul) ? item.soul : null, threshold };
+  if (item?.nativeEquipmentLevelKnown === false || !Number.isInteger(level)
+    || level < 0 || level >= thresholds.length) {
+    return { status: 'unknown', reason: 'equipment-level', level };
   }
-  if (item.soulb === true) return { status: 'unknown', reason: 'native-soulb-source', level, threshold };
-  if (item.soulb !== false || !Number.isInteger(item.soul) || item.soul < 0) {
+  if (!Number.isInteger(level) || level < 6) return { status: 'not-eligible', level };
+  const threshold = thresholds[level];
+  if (item.nativeSoulbKnown === false || typeof item.soulb !== 'boolean') {
+    return { status: 'unknown', reason: 'native-soulb-state', level, threshold };
+  }
+  if (item.nativeSoulKnown === false || !Number.isInteger(item.soul)
+    || item.soul < 0 || item.soul > 0x7fffffff) {
     return { status: 'unknown', reason: 'equipment-soul-fields', level, threshold };
   }
+  if (item.prototypeSoulAwakened === true) {
+    return { status: 'awakened', level, soul: item.soul, threshold };
+  }
+  if (item.soulb === true) return { status: 'unknown', reason: 'native-soulb-source', level, threshold };
+  if (item.soulb !== false) return { status: 'unknown', reason: 'native-soulb-state', level, threshold };
   return { status: 'progress', level, soul: item.soul, threshold, remaining: Math.max(0, threshold - item.soul) };
 }
 
 function appendNativeEquipmentSoulHistory(game, person, item, nativeEquipmentId) {
   const season = currentSeasonLabel(game);
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId: 33,
     equipmentId: nativeEquipmentId,
     payload: [33, nativeEquipmentId],
@@ -18518,6 +20374,7 @@ export function advanceNativeEquipmentSoulProgression(game, person, rng = native
   if (!Number.isInteger(equipmentId)) return unknown('fifth-equipment-id');
   const item = game.equipment?.find((gear) => gear?.id === equipmentId);
   if (!item) return unknown('fifth-equipment-record');
+  if (item.nativeEquipmentLevelKnown === false) return unknown('equipment-level');
   if (!Number.isInteger(item.level)) return unknown('equipment-level');
   if (item.level < 6) return { status: 'not-eligible', reason: 'equipment-level', personId: person.id, equipmentId };
 
@@ -18535,6 +20392,8 @@ export function advanceNativeEquipmentSoulProgression(game, person, rng = native
   const previousSoul = item.soul;
   const soul = (previousSoul + gain) | 0;
   item.soul = soul;
+  item.nativeSoulKnown = true;
+  item.nativeSoulbKnown = true;
   if (soul < soulProgress.threshold) {
     return {
       status: 'progressed', personId: person.id, equipmentId, level: item.level,
@@ -18543,6 +20402,7 @@ export function advanceNativeEquipmentSoulProgression(game, person, rng = native
   }
 
   item.soulb = true;
+  item.nativeSoulbKnown = true;
   item.prototypeSoulAwakened = true;
   const selectorSample = readNativeUnityRandomSample(rng);
   if (!selectorSample.ok) {
@@ -18637,6 +20497,20 @@ export function advanceNativeEquipmentSoulProgression(game, person, rng = native
 }
 
 export function advanceSeason(game, rng = nativeUnityRandom) {
+  if (!hasUniqueNativePersonIds(game?.disciples)) {
+    return {
+      status: 'unknown-person-roster',
+      reason: 'duplicate-or-invalid-native-person-ids',
+      personCount: Array.isArray(game?.disciples) ? game.disciples.length : null,
+    };
+  }
+  const nativeTimeBeforeAdvance = nativeInt64BigInt(game?.seasonCount);
+  if (nativeTimeBeforeAdvance === null || nativeTimeBeforeAdvance < 0n) {
+    return { status: 'unknown-native-time' };
+  }
+  if (nativeTimeBeforeAdvance === NATIVE_INT64_MAX) {
+    return { status: 'unknown-native-time-overflow' };
+  }
   const nativeResourceProjectionsAtXunStart = {
     stones: game.resources?.stones,
     herbs: game.resources?.herbs,
@@ -18781,6 +20655,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   const nativeCdayHighRealmUnknowns = [];
   const nativeCdayPathResults = [];
   const nativeCdayMoneyMaintenance = [];
+  const nativeCdayMoneyUnknowns = [];
   const nativeAddayGuests = [];
   const nativeAddayCreatedPeople = [];
   const nativeAddayPersonFaceInitializations = [];
@@ -18806,8 +20681,11 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   const nativeAddayPetTransformations = [];
   const nativeAddaySpouseRelationshipEvents = [];
   const nativeAddaySpouseRelationshipUnknowns = [];
+  const nativeAddayPar0RelationshipUpdates = [];
+  const nativeAddayPar0RelationshipUnknowns = [];
   const nativeAddayPartnerBreakthroughEvents = [];
   const nativeAddayPartnerBreakthroughUnknowns = [];
+  const nativeAddayRefriendPrunes = [];
   const nativeRelationshipProposalParticipantIds = new Set();
   const nativeLegacyCreations = [];
   const nativeEquipmentSoulProgressions = [];
@@ -18826,7 +20704,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   const nativeBreakthroughUnknowns = [];
   const nativeAgeRecoveryUnknowns = [];
   const rosterSnapshot = [...game.disciples];
-  const provenNativeDictionaryOrder = getProvenNativePersonsDictionaryOrder(game, rosterSnapshot);
+  const provenNativeDictionaryOrder = getProvenNativePersonsDictionaryOrder(game, rosterSnapshot, true);
   const xunStartPeople = provenNativeDictionaryOrder ?? rosterSnapshot;
   const nativeProtectionPopulation = advanceNativeProtectionPopulationForXun(game, xunStartPeople);
   // root.ctoday rebuilds dns.persons0 from the same persons dictionary before
@@ -18850,7 +20728,8 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   const nativeAddayRngOrderSkippedPeople = [];
   const stopNativeAddayRngOrder = (person, callSite, outcome, unknownDrawCount = false) => {
     if (nativeAddayRngOrderStop) return;
-    const consumedDraws = outcome?.randomDraws ?? outcome?.creatorRandomDraws ?? 0;
+    const consumedDraws = outcome?.randomDraws ?? outcome?.creatorRandomDraws
+      ?? (unknownDrawCount ? null : 0);
     if (!unknownDrawCount && (!Number.isFinite(consumedDraws) || consumedDraws <= 0)) return;
     nativeAddayRngOrderStop = {
       sourcePersonId: person.id,
@@ -18862,14 +20741,40 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   };
 
   for (const person of xunStartPeople) {
+    const nativeCtodayRoute = resolveNativeCtodayPersonRoute(person);
+    if (nativeCtodayRoute.status === 'unknown') {
+      stopNativeAddayRngOrder(person, 'root-ctoday-lifecycle-gates', {
+        status: 'unknown-native-ctoday-lifecycle-gate',
+        field: nativeCtodayRoute.field,
+      }, true);
+      nativeAddayRngOrderSkippedPeople.push({
+        personId: person.id,
+        sourcePersonId: nativeAddayRngOrderStop.sourcePersonId,
+        callSite: nativeAddayRngOrderStop.callSite,
+        status: nativeAddayRngOrderStop.sourcePersonId === person.id
+          ? 'skipped-after-unknown-native-lifecycle-gate'
+          : 'skipped-after-unresolved-shared-rng-prefix',
+        lifecycleField: nativeCtodayRoute.field,
+      });
+      continue;
+    }
     // root.ctoday routes pets through person.addage and immediately advances
     // the enumerator, bypassing person.cday and person.addday. addage itself
     // does not check _live, so dead pets still advance their age counter.
-    if (person.isPet === true) {
+    if (nativeCtodayRoute.status === 'pet') {
       advanceNativeAgeForXun(person, { includeDead: true });
       continue;
     }
-    if (nativeAddayRngOrderStop) {
+    if (nativeCtodayRoute.status === 'advance-only') continue;
+    // The mapped event-78 proposal and ordinary par0 fallin routes can leave
+    // relationship/history state unresolved, but neither writes root.floats.
+    // Preserve the next person's deterministic cday fee while keeping every
+    // RNG-dependent cday/adday path behind the shared-stream stop.
+    const cdayMoneyMayRunAfterRngStop = [
+      'event78-relationship-proposal',
+      'adday-par0-relationships',
+    ].includes(nativeAddayRngOrderStop?.callSite);
+    if (nativeAddayRngOrderStop && !cdayMoneyMayRunAfterRngStop) {
       nativeAddayRngOrderSkippedPeople.push({
         personId: person.id,
         sourcePersonId: nativeAddayRngOrderStop.sourcePersonId,
@@ -18890,18 +20795,25 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     // in a separate pass.
     let cdayExperienceSpeed = null;
     let cdayExperienceSpeedRefreshed = false;
-    const cdayEligible = person.isPet !== true && person.alive === true
-      && (person.guest === true || (person.fly !== true && person.leave !== true));
+    const cdayEligible = nativeCtodayRoute.status === 'guest'
+      || nativeCtodayRoute.status === 'resident';
     const nativeCdayMoney = cdayEligible
       ? applyNativeCdayMoneyMaintenance(game, person)
       : { status: 'not-cday-eligible', known: false };
-    const hasNativeCdaySnapshot = isRecord(game?.nativeImportMetadata)
-      || isRecord(game?.nativeSaveMaps?.ints)
-      || isRecord(game?.nativeSaveMaps?.floats)
-      || isRecord(game?.nativeFloats);
-    const prototypeCdayMoneyFallback = !nativeCdayMoney.known && !hasNativeCdaySnapshot;
     if (nativeCdayMoney.known) {
       nativeCdayMoneyMaintenance.push({ personId: person.id, ...nativeCdayMoney });
+    } else if (cdayEligible) {
+      nativeCdayMoneyUnknowns.push({ personId: person.id, ...nativeCdayMoney });
+    }
+    if (nativeAddayRngOrderStop) {
+      nativeAddayRngOrderSkippedPeople.push({
+        personId: person.id,
+        sourcePersonId: nativeAddayRngOrderStop.sourcePersonId,
+        callSite: nativeAddayRngOrderStop.callSite,
+        status: 'adday-skipped-after-unresolved-shared-rng-prefix',
+        cdayMoneyStatus: nativeCdayMoney.status,
+      });
+      continue;
     }
     let nativeCdayPath = null;
     if (cdayEligible) {
@@ -18949,7 +20861,12 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           const maxAttack = calculateNativeMaxAttack(person, game.rootEffect);
           if (maxAttack !== null) {
             person.maxAttack = maxAttack;
-            if (person.nativeBorn === true) person.attack = maxAttack;
+            if (person.nativeBorn === true) {
+              person.attack = maxAttack;
+              person.nativeBorn = false;
+              person.nativeBornKnown = true;
+              person.nativeOnChange = true;
+            }
             person.injury = person.attack < maxAttack ? 1 : 0;
             person.nativeCombatStatsInitialized = true;
           }
@@ -18971,10 +20888,8 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     // relationship and guest creation routes. Keep these deterministic tick
     // effects ahead of adday paths that can return early.
     const assigned = person.job === 'cultivate';
-    const canPay = nativeCdayMoney.known
-      ? person.nomoney !== true
-      : prototypeCdayMoneyFallback && nativeResourceBalance(game, 0) > 0;
-    if (person.alive && !person.leave && person.guest !== true) {
+    const nativeCdayFeeKnownUnpaid = nativeCdayMoney.known && person.nomoney === true;
+    if (nativeCtodayRoute.status === 'resident') {
       const nativeExpSpeed = cdayExperienceSpeedRefreshed
         ? cdayExperienceSpeed
         : calculateNativeExperienceSpeed(game, person, {
@@ -18999,7 +20914,8 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
             ? Number(gear.effects[1] ?? 0)
             : 0), 0);
           const multiplier = (assigned ? 1 : 0.42) * (1 + aptitude + (technique?.cultivation ?? 0) + gearEfficiency + game.meritLevels.cultivation * 0.05);
-          const gain = Math.max(1, Math.round(base * multiplier * (assigned && !canPay ? 0.55 : 1) + gearAbsolute));
+          const gain = Math.max(1, Math.round(base * multiplier
+            * (assigned && nativeCdayFeeKnownUnpaid ? 0.55 : 1) + gearAbsolute));
           person.exp += gain;
         }
       } else {
@@ -19032,9 +20948,9 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           reason: automaticBreakthrough.reason,
           randomFailure: automaticBreakthrough.randomFailure ?? null,
         });
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
+        stopNativeAddayRngOrder(
+          person, 'automatic-breakthrough-roll', automaticBreakthrough, true,
+        );
         // The native success/failure branch is unknown; do not run its mutually
         // exclusive recovery, awakening, history, or later RNG paths.
         continue;
@@ -19048,9 +20964,10 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           stage: 'automatic-breakthrough-native-inputs',
           reason: automaticBreakthrough.reason ?? automaticBreakthrough.status,
         });
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
+        stopNativeAddayRngOrder(person, 'automatic-breakthrough-native-inputs', {
+          ...automaticBreakthrough,
+          randomDraws: 1,
+        });
         // The success/failure branch is unknown. Do not run either branch's
         // recovery, awakening, history, or later RNG paths.
         continue;
@@ -19067,9 +20984,6 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         });
       }
       if (automaticBreakthrough?.success) {
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
         continue;
       }
       const maxAttack = maxAttackForDisciple(person, game.rootEffect);
@@ -19099,26 +21013,17 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       const awakening = advanceNativeRareAwakening(game, person, rng);
       if (awakening.status === 'applied') nativeRareAwakenings.push(awakening);
       if (awakening.status === 'applied') {
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
         continue;
       }
       if (awakening.status === 'invalid-random-value') {
         nativeRareAwakeningUnknowns.push({ personId: person.id, ...awakening });
         stopNativeAddayRngOrder(person, 'rare-awakening', awakening, true);
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
         continue;
       }
       const breakthroughChance = advanceNativeBreakthroughChanceHistory(game, person, rng);
       if (breakthroughChance.status === 'applied'
         || breakthroughChance.status === 'applied-without-history-unknown-year') {
         nativeAddayBreakthroughChanceEvents.push(breakthroughChance);
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
         continue;
       }
       if (breakthroughChance.triggered
@@ -19131,9 +21036,6 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
           breakthroughChance,
           breakthroughChance.status === 'unknown-native-tags',
         );
-        if (assigned && canPay && prototypeCdayMoneyFallback) {
-          writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
-        }
         continue;
       }
     }
@@ -19141,8 +21043,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     // root.ctoday calls person.leaveevent for non-pets that are not guests or
     // flying and are either non-live or marked leave. Event 71 uses this
     // non-guest timer path, not the guest follow-up countdown below.
-    if (person.isPet !== true && person.guest !== true && person.fly !== true
-      && (person.alive !== true || person.leave === true)) {
+    if (nativeCtodayRoute.status === 'leave-event') {
       const leaveEvent = advanceNativeLeaveEvent(
         game, person, rng, nativeAddayCreatedPeople, nativePersons0, nativeFaceVectorsById,
         nativePersons0OrderParityKnown,
@@ -19150,6 +21051,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       if (leaveEvent) {
         nativeLeaveEventResolutions.push(leaveEvent);
       }
+      continue;
     }
     if (person.guest === true) {
       const eventNum = Number.isInteger(person.eventNum) ? person.eventNum : 0;
@@ -19195,6 +21097,25 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
         } else if (guestEventExpiry) {
           nativeGuestUnresolvedEventExpirations.push(guestEventExpiry);
         }
+        if (guestEventExpiry?.status === 'effects-applied-schedule-unknown'
+          || guestEventExpiry?.status === 'known-prefix-applied-schedule-unknown') {
+          // Re-entering root.guestevent may consume a selector, gate, or delay
+          // draw. When its route remains unresolved, later people share a
+          // shifted process-wide Unity RNG stream and cannot be projected.
+          const unresolvedFollowup = guestEventExpiry.guestEventFollowup ?? guestEventExpiry;
+          stopNativeAddayRngOrder(
+            person,
+            `guest-event-${eventNum}-expiry-followup`,
+            unresolvedFollowup,
+            true,
+          );
+        }
+        if ((eventNum === 55 || eventNum === 65) && guestEventExpiry?.status === 'expiry-effect-unresolved'
+          && guestEventExpiry.randomOrderKnown !== true) {
+          // An unresolved selector or gift prefix leaves the position of the
+          // next person's adday draws unknown.
+          stopNativeAddayRngOrder(person, `guest-event-${eventNum}-expiry-prefix`, guestEventExpiry, true);
+        }
         // The event switch dispatches the timer value captured on entry. If an
         // expiry handler calls root.guestevent, its newly selected timer starts
         // on the next xun and must not be decremented again in this adday call.
@@ -19208,15 +21129,41 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
               eventTime: person.eventTime,
               status: 'expiry-effect-unresolved',
             });
+            stopNativeAddayRngOrder(person, 'event-63-expiry-unknown-order', partnerEvent, true);
           }
         }
         if (eventNum === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT) {
           const nativeGuestEvent179 = advanceNativeAddayGuestEvent179(game, person, rng);
-          if (nativeGuestEvent179) nativeGuestEvent179Resolutions.push(nativeGuestEvent179);
+          if (nativeGuestEvent179) {
+            nativeGuestEvent179Resolutions.push(nativeGuestEvent179);
+            const unresolvedEffectPrefix = [
+              'unknown-rng', 'partial-unknown-rng', 'unknown-inputs', 'partial-unknown-inputs',
+            ].includes(nativeGuestEvent179.status)
+              || ['unknown-guest-level', 'creation-failed'].includes(nativeGuestEvent179.gift?.status);
+            if (unresolvedEffectPrefix
+              || isNativeGuestEventScheduleUnknown(nativeGuestEvent179.guestEventFollowup)) {
+              const unresolvedRoute = nativeGuestEvent179.status
+                ? nativeGuestEvent179
+                : ['unknown-guest-level', 'creation-failed'].includes(nativeGuestEvent179.gift?.status)
+                  ? nativeGuestEvent179.gift
+                  : nativeGuestEvent179.guestEventFollowup;
+              stopNativeAddayRngOrder(person, 'guest-event-179-expiry', unresolvedRoute, true);
+            }
+          }
         }
         if (eventNum === NATIVE_ADDAY_GUEST_EVENT) {
           const nativeGuestEvent567 = advanceNativeAddayGuestEvent567(game, person, rng);
-          if (nativeGuestEvent567) nativeGuestEvent567Resolutions.push(nativeGuestEvent567);
+          if (nativeGuestEvent567) {
+            nativeGuestEvent567Resolutions.push(nativeGuestEvent567);
+            if (isNativeGuestEventScheduleUnknown(nativeGuestEvent567.guestEventFollowup)) {
+              stopNativeAddayRngOrder(
+                person,
+                'guest-event-567-expiry-followup',
+                nativeGuestEvent567.guestEventFollowup,
+                true,
+              );
+            }
+          }
         }
 
         const modeledEvent = eventNum === NATIVE_GUEST_PARTNER_EVENT
@@ -19232,6 +21179,19 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
               eventTime: 0,
               status: 'expiry-effect-unresolved',
             });
+          }
+          // The hash-pinned person.adday CFG has a live, non-pet guest route
+          // for eventnum 93 with eventtime 1. It decrements the timer, then
+          // reaches the later adday selector after several Random.value calls.
+          // This expiry is not modeled above, so the process-wide stream after
+          // it cannot be reused for later people.
+          if (eventNum === 93 && eventTime === 1
+            && person.guest === true && person.alive === true && person.fly !== true
+            && person.onevent === false && person.leave === false
+            && getNativeKnownAge(person) >= 15) {
+            stopNativeAddayRngOrder(person, 'eventnum93-expiry-adday-prefix', {
+              status: 'unknown-native-eventnum93-adday-rng-prefix',
+            }, true);
           }
         }
       }
@@ -19249,6 +21209,35 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       || equipmentSoulProgression.status === 'unknown-rng') {
       nativeEquipmentSoulProgressions.push(equipmentSoulProgression);
     }
+    if (equipmentSoulProgression.status === 'unknown-rng') {
+      stopNativeAddayRngOrder(person, 'equipment-soul-progression', equipmentSoulProgression);
+      // person.adday cannot continue to its later RNG gates on a stream whose
+      // equipment-face selector or payload draw no longer has a valid result.
+      continue;
+    }
+    // person.adday processes an existing par0 pair at 0x00B0F120, after the
+    // earlier equipment-soul block and before the event-59 call at 0x00B0F460.
+    const par0RelationshipResult = processNativePar0RelationshipsForDisciple(
+      game, person.id, rng,
+    );
+    if (typeof par0RelationshipResult === 'number') {
+      if (par0RelationshipResult > 0) {
+        nativeAddayPar0RelationshipUpdates.push({
+          personId: person.id,
+          candidateId: person.par0,
+          friendshipAdditions: par0RelationshipResult,
+        });
+      }
+    } else if (par0RelationshipResult?.status) {
+      nativeAddayPar0RelationshipUnknowns.push({ personId: person.id, ...par0RelationshipResult });
+      stopNativeAddayRngOrder(
+        person,
+        'adday-par0-relationships',
+        par0RelationshipResult,
+        par0RelationshipResult.randomOrderKnown !== true,
+      );
+      continue;
+    }
     // Keep this event at its pinned person.adday callsite (0x00B0F460), before
     // automatic recruitment (0x00B13710). Its selection and compensation
     // consume Unity draws, so placing it later shifts every following route.
@@ -19256,6 +21245,13 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       const event59 = advanceNativeGuestEvent59(game, person, rng);
       if (event59.status === 'applied' || event59.status === 'partial-posthistory-rng-unknown') {
         nativeGuestEvent59Resolutions.push(event59);
+      }
+      if (event59.status === 'partial-posthistory-rng-unknown'
+        || (event59.status === 'unknown-inputs' && event59.randomDraws > 0)) {
+        stopNativeAddayRngOrder(person, 'event59-person-addday', event59);
+        // Event 59's unresolved branch changes which later adday work can
+        // observe the shared RNG stream; preserve its known effects and stop.
+        continue;
       }
     }
     if (nativePersons0Ids.has(person.id)) {
@@ -19379,6 +21375,18 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       }
       continue;
     }
+    if (relationshipProposal.status.startsWith('unknown-')) {
+      nativeRelationshipProposalUnknowns.push({ personId: person.id, ...relationshipProposal });
+      stopNativeAddayRngOrder(
+        person,
+        'event78-relationship-proposal',
+        relationshipProposal,
+        relationshipProposal.randomDraws === 0,
+      );
+      // An unresolved event-78 outcome changes whether later adday routes run
+      // for this person. Preserve only the known RNG prefix and skip the rest.
+      continue;
+    }
     const event81Proposal = advanceNativeEvent81Proposal(
       game, person, nativePersons0, rng, nativeAddayCreatedPeople,
     );
@@ -19444,6 +21452,15 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       if (event113.status === 'unknown-native-adday-spouse-event-partial') {
         nativeAddaySpouseRelationshipEvents.push(event113);
         nativeAddaySpouseRelationshipUnknowns.push({ personId: person.id, ...event113 });
+        const unresolvedRngTailEffects = new Set([
+          'guestevent-enemy-list-rng-order',
+          'leaveevent-apprentice-gate-rng-order',
+          'leavec-master-rng-order',
+          'leavec-master-relationship-rng-unknown',
+        ]);
+        if (event113.unresolvedEffects?.some((effect) => unresolvedRngTailEffects.has(effect))) {
+          stopNativeAddayRngOrder(person, 'event113-event143-unresolved-rng-tail', event113);
+        }
         continue;
       }
       if (event113.status === 'unknown-native-adday-spouse-event') {
@@ -19570,6 +21587,10 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       // The event-121 miss now traverses the mapped no-partner gates. This
       // branch still stops because its selected alternate route is unresolved.
       stopNativeAddayRemainder = true;
+      stopNativeAddayRngOrder(person, 'native-adday-pet-no-partner-route', {
+        status: nativePet.noPartnerGate?.status ?? 'unknown-no-partner-route',
+        randomDraws: nativePet.randomDraws ?? 0,
+      }, true);
     }
     if (!stopNativeAddayRemainder) {
       if (nativePet.status === 'created') {
@@ -19610,6 +21631,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       const nativeGuest = createNativeAddayGuest(game, person, rng, nativeAddayCreatedPeople);
       if (nativeGuest?.status === 'unknown-rng') {
         nativeAddayGuestUnknowns.push({ personId: person.id, ...nativeGuest });
+        stopNativeAddayRngOrder(person, 'B20144-adday-guest-creator', nativeGuest);
         // The remaining same-xun relationship callbacks share Unity's global
         // stream; do not invent their outcomes after an invalid creator draw.
         continue;
@@ -19644,18 +21666,35 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       }
       if (spouseRelationship.status.startsWith('unknown-native-adday-spouse')) {
         nativeAddaySpouseRelationshipUnknowns.push({ personId: person.id, ...spouseRelationship });
-        continue;
+        stopNativeAddayRngOrder(person, 'adday-spouse-relationship', spouseRelationship);
+      } else {
+        const partnerBreakthrough = advanceNativeAddayPartnerBreakthroughFromAdday(game, person, rng);
+        if (partnerBreakthrough.status === 'applied') {
+          nativeAddayPartnerBreakthroughEvents.push(partnerBreakthrough);
+          continue;
+        }
+        if (partnerBreakthrough.status === 'refriend-pruned'
+          || partnerBreakthrough.status === 'refriend-entry-removed'
+          || partnerBreakthrough.status === 'refriend-removal-no-match') {
+          nativeAddayRefriendPrunes.push(partnerBreakthrough);
+          continue;
+        }
+        const partnerId = knownNativePartnerId(person);
+        if (partnerBreakthrough.status.startsWith('unknown-native-adday')
+          && (partnerBreakthrough.rngOrderStopRequired === true
+            || partnerId === undefined || partnerId >= 0)) {
+          nativeAddayPartnerBreakthroughUnknowns.push({ personId: person.id, ...partnerBreakthrough });
+          stopNativeAddayRngOrder(
+            person,
+            'adday-partner-breakthrough',
+            partnerBreakthrough,
+            partnerBreakthrough.randomDraws === 0,
+          );
+        }
       }
-      const partnerBreakthrough = advanceNativeAddayPartnerBreakthrough(game, person, rng);
-      if (partnerBreakthrough.status === 'applied') {
-        nativeAddayPartnerBreakthroughEvents.push(partnerBreakthrough);
-        continue;
-      }
-      const partnerId = knownNativePartnerId(person);
-      if (partnerBreakthrough.status.startsWith('unknown-native-adday')
-        && (partnerId === undefined || partnerId >= 0)) {
-        nativeAddayPartnerBreakthroughUnknowns.push({ personId: person.id, ...partnerBreakthrough });
-      }
+    }
+    if (nativeAddayRngOrderStop?.sourcePersonId === person.id) {
+      continue;
     }
     // Event 121 has a confirmed return from person.adday. The mapped no-partner
     // gates continue to the regular adday remainder unless a partial input or
@@ -19667,9 +21706,6 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     else if (legacyCreation.status === 'invalid-random-value') {
       nativeAutoLegacyUnknowns.push({ personId: person.id, ...legacyCreation });
       stopNativeAddayRngOrder(person, 'auto-legacy-creation', legacyCreation);
-    }
-    if (assigned && canPay && prototypeCdayMoneyFallback) {
-      writeNativeResourceBalance(game, 0, nativeResourceBalance(game, 0) - 1);
     }
   }
 
@@ -19702,7 +21738,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   // mainloop0 then redraws, advances time and runs dayevent callbacks.
   refreshNativeRootEffectCache(game);
   refreshNativeYearCacheBeforeAdday(game);
-  game.seasonCount += 1;
+  game.seasonCount = nativeInt64Value(nativeTimeBeforeAdvance + 1n);
   syncNativeTimeAfterAdday(game);
   const nativeWaimenRecruitment = advanceNativeWaimenRecruitment(
     game.nativeSaveMaps?.ints,
@@ -19719,9 +21755,9 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   // mainloop0 calls root.addday before root.dayevent. Its type-0 checkprot
   // branch runs after the time increment and annual waimen update, but before
   // dayevent can consume more Unity RNG or append later history records.
-  const nativeDefenseTime = Number(game.seasonCount);
-  const nativeDefenseDue = Number.isSafeInteger(nativeDefenseTime)
-    && nativeDefenseTime > 0 && nativeDefenseTime % NATIVE_XUNS_PER_YEAR === 0;
+  const nativeDefenseTime = nativeInt64BigInt(game.seasonCount);
+  const nativeDefenseDue = nativeDefenseTime !== null
+    && nativeDefenseTime > 0n && nativeDefenseTime % BigInt(NATIVE_XUNS_PER_YEAR) === 0n;
   const nativeDefenseIncident = nativeAddayRngOrderStop && nativeDefenseDue
     ? {
       status: 'skipped-after-unresolved-shared-rng-prefix',
@@ -19796,6 +21832,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     nativeCdayHighRealmUnknowns,
     nativeCdayPathResults,
     nativeCdayMoneyMaintenance,
+    nativeCdayMoneyUnknowns,
     nativeAddayRngOrderStop,
     nativeAddayRngOrderSkippedPeople,
     nativeLeaveEvent71Resolutions: nativeLeaveEventResolutions.filter(({ eventNum }) => eventNum === 71),
@@ -19812,8 +21849,11 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
     nativeAddayPetTransformations,
     nativeAddaySpouseRelationshipEvents,
     nativeAddaySpouseRelationshipUnknowns,
+    nativeAddayPar0RelationshipUpdates,
+    nativeAddayPar0RelationshipUnknowns,
     nativeAddayPartnerBreakthroughEvents,
     nativeAddayPartnerBreakthroughUnknowns,
+    nativeAddayRefriendPrunes,
     nativeAutoRecruitmentCreations,
     nativeAutoRecruitmentUnknowns,
     nativeAddayFallbackGuestCreations,
@@ -19868,7 +21908,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
  */
 export function generateNativeBookRecord(author, rng = nativeUnityRandom) {
   const flags = author?.nativeLinggenFlags;
-  if (!Array.isArray(flags) || flags.length !== 8 || !flags.every((flag) => typeof flag === 'boolean')) {
+  if (!hasKnownNativeLinggenFlags(author)) {
     return { status: 'unknown-native-author', reason: 'nativeLinggenFlags' };
   }
   if (!Number.isInteger(author?.linggenId) || author.linggenId < 0 || author.linggenId >= 8) {
@@ -19987,6 +22027,11 @@ export function isNativeBookWriterEligible(person, game = null) {
 
 export function isNativeCheckliveEligible(person, game = null) {
   if (!person || !Number.isInteger(person.id) || person.id === -1) return false;
+  const hasImportedLifecycleSnapshot = isRecord(person.nativeImportedRecord)
+    || person.nativeOverviewEligibilityKnown === false
+    || person.nativeLiveKnown === false
+    || person.nativeOneventKnown === false;
+  if (hasImportedLifecycleSnapshot && !hasKnownNativeCheckliveState(person)) return false;
   // root.checklive calls person.set_live(false) for an ascended person before
   // rejecting it. The setter marks onchange and only appends to dns.deadperson
   // when the transient dns.onload cache is false.
@@ -19994,6 +22039,7 @@ export function isNativeCheckliveEligible(person, game = null) {
     if (game && typeof game === 'object') applyNativePersonSetLive(game, person, false);
     else {
       person.alive = false;
+      markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
       person.nativeOnChange = true;
     }
     return false;
@@ -20001,10 +22047,13 @@ export function isNativeCheckliveEligible(person, game = null) {
   return isNativeCheckliveEligibleWithoutSideEffects(person);
 }
 
-function applyNewNativeBookToEligibleDisciples(game, nativeBookRecord) {
+export function applyNewNativeBookToEligibleDisciples(game, nativeBookRecord) {
   const outcomes = { applied: 0, conditionMismatch: 0, unknown: 0 };
   for (const person of game.disciples) {
     if (!isNativeCheckliveEligible(person, game)) continue;
+    // root.creatbook calls person.addabookeff after root.checklive for each
+    // eligible roster member; addabookeff marks onchange before ccond checks.
+    person.nativeOnChange = true;
     const result = calculateNativeBookEffectRefresh(person, [nativeBookRecord]);
     if (result.status !== 'applied') {
       outcomes.unknown += 1;
@@ -20024,7 +22073,7 @@ function applyNewNativeBookToEligibleDisciples(game, nativeBookRecord) {
 
 function appendNativeBookWritingHistory(game, author, bookId) {
   const season = currentSeasonLabel(game);
-  const nativeYear = getNativeYearCacheValue(game);
+  const { nativeYear, nativeYearKnown } = captureNativeHistoryYear(game);
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({
     eventId: NATIVE_BOOK_WRITTEN_EVENT,
@@ -20033,17 +22082,17 @@ function appendNativeBookWritingHistory(game, author, bookId) {
     payload: [NATIVE_BOOK_WRITTEN_EVENT, author.id, bookId],
     season,
     nativeYear,
-    nativeYearKnown: Number.isSafeInteger(nativeYear),
+    nativeYearKnown,
   });
   author.nativeHistoryEvents ??= [];
-  author.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(author, {
     eventId: NATIVE_BOOK_WRITTEN_EVENT,
     bookId,
     payload: [NATIVE_BOOK_WRITTEN_EVENT, bookId],
     payloadOffset: 1,
     nativeInputPayload: [0, NATIVE_BOOK_WRITTEN_EVENT, bookId],
     nativeYear,
-    nativeYearKnown: Number.isSafeInteger(nativeYear),
+    nativeYearKnown,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season,
@@ -20058,7 +22107,9 @@ function advanceSectBookWriting(game, rng = nativeUnityRandom) {
     return { status: 'writer-unavailable', writerId: writer?.id ?? null };
   }
 
-  writer.nativeBookWriteProgress += 1;
+  // ccrect1 uses ADD W, so the Int32 field wraps before the signed threshold
+  // comparison (CMP W; B.LT).
+  writer.nativeBookWriteProgress = (writer.nativeBookWriteProgress + 1) | 0;
   // person.set_writenum writes both _writenum and onchange on each tick.
   writer.nativeOnChange = true;
   if (writer.nativeBookWriteProgress < NATIVE_BOOK_WRITE_XUNS) {
@@ -20257,7 +22308,9 @@ function applyNativeLongevityPillRelationships(game, person) {
     unresolvedEffects: [...new Set(unresolvedEffects)],
   });
 
-  if (!hasNativeLongevityRelationshipData(person)) {
+  if (!hasNativeLongevityRelationshipData(person)
+    || !hasKnownNativePartner(person)
+    || !hasKnownNativePersonList(person, 'refriends')) {
     unresolvedEffects.push('原生 partner/friends/refriends 欄位不完整，延壽丹的關係歷史與同步後續未套用。');
     return finish();
   }
@@ -20268,11 +22321,12 @@ function applyNativeLongevityPillRelationships(game, person) {
       unresolvedEffects.push('原生 partner 對象或其關係欄位不完整，延壽丹的伴侶後續未套用。');
       return finish();
     }
-    const oldFriend = partner.friends.length > 0 ? getDisciple(game, partner.friends[0]) : null;
-    if (partner.friends.length > 0 && (!oldFriend || !Array.isArray(oldFriend.refriends))) {
-      unresolvedEffects.push('原生 partner 的首位 friends 對象缺少 reciprocal refriends 清單，未套用伴侶替換。');
+    const setFriends0Status = nativeSetFriends0InputStatus(game, partner, person);
+    if (setFriends0Status !== 'complete') {
+      unresolvedEffects.push(`原生 partner 的 setfriends0 輸入欄位不完整（${setFriends0Status}），未套用伴侶替換。`);
       return finish();
     }
+    const oldFriend = partner.friends.length > 0 ? getDisciple(game, partner.friends[0]) : null;
 
     const snapshot = snapshotNativeRelationshipLists([partner, person, oldFriend]);
     setNativeFriends0(game, partner, person);
@@ -20281,7 +22335,9 @@ function applyNativeLongevityPillRelationships(game, person) {
       partner.nativeOnChange = true;
       person.nativeOnChange = true;
     }
-    if (partner.partnerId !== person.id) {
+    if (!hasKnownNativePartner(partner)) {
+      unresolvedEffects.push('原生 partner 對象的 partner 欄位未知，無法判定是否寫入 event 147；已保留前置 setfriends0 效果。');
+    } else if (partner.partnerId !== person.id) {
       person.partnerId = null;
       const relationshipPayload = [NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT, person.id, partner.id];
       appendNativeRelationshipEventHistory(game, NATIVE_LIFESPAN_PILL_RELATIONSHIP_EVENT, relationshipPayload);
@@ -20300,7 +22356,7 @@ function applyNativeLongevityPillRelationships(game, person) {
   for (let index = 0; index < person.refriends.length; index += 1) {
     const candidate = getDisciple(game, person.refriends[index]);
     if (!candidate) continue;
-    if (!hasNativeLongevityRelationshipData(candidate)) {
+    if (!hasNativeLongevityRelationshipData(candidate) || !hasNativeSetFriendsData(candidate, person)) {
       unresolvedEffects.push(`refriends 對象 ${candidate.id} 的原生關係欄位不完整，未套用其 setfriends 回呼。`);
       continue;
     }
@@ -20343,17 +22399,7 @@ export function useLongevityPill(game, discipleId) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
   const personalHistoryPayload = [NATIVE_LIFESPAN_PILL_EVENT];
-  person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
-    eventId: NATIVE_LIFESPAN_PILL_EVENT,
-    payload: personalHistoryPayload,
-    payloadOffset: 1,
-    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...personalHistoryPayload],
-    nativeTimeValue: null,
-    nativeTimeKnown: false,
-    season,
-    ...yearCapture,
-  });
+  appendNativeDirectPersonalHistory(game, person, personalHistoryPayload, yearCapture);
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({
     eventId: NATIVE_LIFESPAN_PILL_EVENT,
@@ -20412,17 +22458,7 @@ export function reviveSectMasterWithLongevityPill(game, discipleId) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
   const personalHistoryPayload = [NATIVE_LIFESPAN_PILL_EVENT];
-  person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
-    eventId: NATIVE_LIFESPAN_PILL_EVENT,
-    payload: personalHistoryPayload,
-    payloadOffset: 1,
-    nativeInputPayload: [yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0, ...personalHistoryPayload],
-    nativeTimeValue: null,
-    nativeTimeKnown: false,
-    season,
-    ...yearCapture,
-  });
+  appendNativeDirectPersonalHistory(game, person, personalHistoryPayload, yearCapture);
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({
     eventId: NATIVE_LIFESPAN_PILL_EVENT,
@@ -20521,8 +22557,17 @@ function applyNativeLvupFailureTail(person, { nativeStageWasCurrent }) {
   return { status: 'applied-known-scalar-resets', exp: 0, feel: 0, fu: 0, stage };
 }
 
+function markNativeLifecycleFieldKnown(person, field) {
+  person[field] = true;
+  const overviewFields = [
+    'nativeLiveKnown', 'nativeIsPetKnown', 'nativeGuestKnown', 'nativeFlyKnown', 'nativeLeaveKnown',
+  ];
+  if (overviewFields.every((key) => person[key] === true)) person.nativeOverviewEligibilityKnown = true;
+}
+
 function applyNativePersonSetLive(game, person, live) {
   person.alive = live;
+  markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
   person.nativeOnChange = true;
   if (live) return { status: 'applied-known-live-store', alive: true };
 
@@ -20536,12 +22581,14 @@ function applyNativePersonSetLive(game, person, live) {
 
 function applyNativePersonSetGuest(person, guest) {
   person.guest = guest;
+  markNativeLifecycleFieldKnown(person, 'nativeGuestKnown');
   person.nativeOnChange = true;
   return { status: 'applied-known-guest-store', guest };
 }
 
 function applyNativePersonSetLeave(person, leave) {
   person.leave = leave;
+  markNativeLifecycleFieldKnown(person, 'nativeLeaveKnown');
   person.nativeOnChange = true;
   return { status: 'applied-known-leave-store', leave };
 }
@@ -20667,6 +22714,7 @@ export function attemptBreakthrough(game, discipleId, roll = nativePercentRoll()
       person.nativeFuKnown = true;
       person.nativeOnChange = true;
       person.nativeLvupTime = 0;
+      person.nativeLvupTimeKnown = true;
     }
     if (nativeHighRealmAscension) {
       // person.lvup normalizes _level_s >= 10 to 9, then writes _level_s=9,
@@ -20679,8 +22727,10 @@ export function attemptBreakthrough(game, discipleId, roll = nativePercentRoll()
       person.realm = 9;
       person.layer = 9;
       person.nativeLvupTime = 0;
+      person.nativeLvupTimeKnown = true;
       applyNativePersonSetLive(game, person, false);
       person.fly = true;
+      markNativeLifecycleFieldKnown(person, 'nativeFlyKnown');
     let nativeTiantiProgress;
     let nativeDeathFly;
     if (person.guest) {
@@ -20803,6 +22853,7 @@ export function attemptBreakthrough(game, discipleId, roll = nativePercentRoll()
       if (person.tags.includes(12)) {
         person.attack = 1;
         person.alive = true;
+        markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
         person.injury = person.attack < person.maxAttack ? 1 : 0;
         appendNativeTag12SurvivalHistory(game, person);
         tag12SurvivalEvent = { eventId: NATIVE_TAG12_SURVIVAL_EVENT, personalHistoryRecorded: true, sectHistoryRecorded: true };
@@ -20902,6 +22953,7 @@ export function attemptBreakthrough(game, discipleId, roll = nativePercentRoll()
     if (deathTriggered && person.tags?.includes(12)) {
       person.attack = 1;
       person.alive = true;
+      markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
       person.injury = person.attack < person.maxAttack ? 1 : 0;
       appendNativeTag12SurvivalHistory(game, person);
       nativeFailureSurvivalEvent = {
@@ -20993,15 +23045,19 @@ export function assignJob(game, discipleId, jobId, targetIndex = 0) {
 
 function appendNativeSectMasterChangeHistory(game, person) {
   const season = currentSeasonLabel(game);
+  const yearCapture = captureNativeHistoryYear(game);
+  const nativeHistorySequence = nextNativeHistorySequence(game);
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId: NATIVE_SECT_MASTER_CHANGE_EVENT,
     payloadOffset: 1,
     payload: [NATIVE_SECT_MASTER_CHANGE_EVENT],
     nativeInputPayload: [0, NATIVE_SECT_MASTER_CHANGE_EVENT],
     nativeTimeValue: null,
     nativeTimeKnown: false,
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
     season,
+    ...yearCapture,
   });
   game.nativeHistoryEvents ??= [];
   game.nativeHistoryEvents.push({
@@ -21177,7 +23233,7 @@ function appendNativeRelationshipDepartureHistory(game, relative, source, relati
     season,
   };
   relative.nativeHistoryEvents ??= [];
-  relative.nativeHistoryEvents.push(personalRecord);
+  appendNativeRuntimePersonalHistory(relative, personalRecord);
 
   const payload = [eventId, source.id, relationCode, relative.id];
   game.nativeHistoryEvents ??= [];
@@ -21200,7 +23256,7 @@ function appendNativeExileOutcomeHistory(game, person, eventId) {
   const season = currentSeasonLabel(game);
   const yearCapture = captureNativeHistoryYear(game);
   person.nativeHistoryEvents ??= [];
-  person.nativeHistoryEvents.push({
+  appendNativeRuntimePersonalHistory(person, {
     eventId,
     nativeTimeValue: null,
     nativeTimeKnown: false,
@@ -21330,16 +23386,46 @@ function applyNativeExileRelationshipEffects(game, person, rng) {
   apply(person.fatherId, 5);
   apply(person.motherId, 5);
   for (const childId of (Array.isArray(person.childrenIds) ? person.childrenIds : [])) {
-    if (!nativeCheckLive(game, childId)) continue;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, childId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(childId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: childId, field: liveCheck.unknownField },
+      };
+    }
+    if (!liveCheck.eligible) continue;
     const child = getDisciple(game, childId);
     if (!child) continue;
     apply(childId, child.fatherId === person.id ? 1 : 2);
   }
   for (const apprenticeId of (Array.isArray(person.apprenticeIds) ? person.apprenticeIds : [])) {
-    if (nativeCheckLive(game, apprenticeId)) apply(apprenticeId, 0);
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, apprenticeId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(apprenticeId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: apprenticeId, field: liveCheck.unknownField },
+      };
+    }
+    if (liveCheck.eligible) apply(apprenticeId, 0);
   }
   for (const friendId of (Array.isArray(person.refriends) ? person.refriends : [])) {
-    if (nativeCheckLive(game, friendId)) apply(friendId, -1);
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, friendId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(friendId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: friendId, field: liveCheck.unknownField },
+      };
+    }
+    if (liveCheck.eligible) apply(friendId, -1);
   }
 
   return { relationEffects, unresolvedRelationshipIds };
@@ -21419,16 +23505,46 @@ function applyNativeGuestCaptureRelationshipEffects(game, person, rng, { allowMa
   apply(person.fatherId, 5);
   apply(person.motherId, 5);
   for (const childId of (Array.isArray(person.childrenIds) ? person.childrenIds : [])) {
-    if (!nativeCheckLive(game, childId)) continue;
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, childId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(childId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: childId, field: liveCheck.unknownField },
+      };
+    }
+    if (!liveCheck.eligible) continue;
     const child = getDisciple(game, childId);
     if (!child) continue;
     apply(childId, child.fatherId === person.id ? 1 : 2);
   }
   for (const apprenticeId of (Array.isArray(person.apprenticeIds) ? person.apprenticeIds : [])) {
-    if (nativeCheckLive(game, apprenticeId)) apply(apprenticeId, 0);
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, apprenticeId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(apprenticeId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: apprenticeId, field: liveCheck.unknownField },
+      };
+    }
+    if (liveCheck.eligible) apply(apprenticeId, 0);
   }
   for (const friendId of (Array.isArray(person.refriends) ? person.refriends : [])) {
-    if (nativeCheckLive(game, friendId)) apply(friendId, -1);
+    const liveCheck = nativeCheckLiveWithKnownPrefix(game, friendId);
+    if (liveCheck.status !== 'known') {
+      unresolvedRelationshipIds.push(friendId);
+      return {
+        relationEffects,
+        unresolvedRelationshipIds,
+        status: 'unknown-checklive',
+        unresolvedEligibility: { personId: friendId, field: liveCheck.unknownField },
+      };
+    }
+    if (liveCheck.eligible) apply(friendId, -1);
   }
 
   return { relationEffects, unresolvedRelationshipIds };
@@ -21517,7 +23633,19 @@ function applyNativeExileOutcomeBranch(game, person, rng) {
  * are modeled; relationship-list completeness and Unity RNG parity remain open.
  */
 export function expelDisciple(game, discipleId, rng = nativeUnityRandom) {
-  const person = getDisciple(game, discipleId);
+  const discipleKey = Number(discipleId);
+  const matchingPeople = Array.isArray(game?.disciples)
+    ? game.disciples.filter((entry) => entry?.id === discipleKey)
+    : [];
+  if (matchingPeople.length > 1) {
+    return {
+      ok: false,
+      status: 'ambiguous-person-id',
+      matchingPeople: matchingPeople.length,
+      message: '人物 ID 重複，無法確認逐出對象；人物狀態未變更。',
+    };
+  }
+  const person = matchingPeople[0] ?? getDisciple(game, discipleId);
   if (!person?.alive) return { ok: false, message: '找不到這名弟子。' };
   if (person.leave) return { ok: false, message: `${person.name}已離宗。` };
   if (typeof rng !== 'function') {
@@ -21537,9 +23665,19 @@ export function expelDisciple(game, discipleId, rng = nativeUnityRandom) {
     };
   }
 
+  let leavec0Result = null;
+  const leavec0Note = () => {
+    if (leavec0Result?.status !== 'partial-leavec0') return '裝備已依原生離宗規則處理。';
+    const equipmentUnknown = leavec0Result.unresolvedEffects.some((effect) => (
+      effect.startsWith('leavec0-equipment') || effect === 'leavec0-owner-slot-membership-unknown'
+    ));
+    return equipmentUnknown
+      ? '裝備歸屬仍有未確認的原生欄位。'
+      : '離宗清理仍有未確認的原生欄位。';
+  };
   const returnPartialRandomOutcome = (randomResult, relationshipResult, outcomeResult = null, familyResult = null) => {
     const affectedRelationshipIds = relationshipResult.relationEffects.map(({ personId: id }) => id);
-    const message = `${person.name}已逐出師門；後續亂數輸入於「${randomResult.randomStage}」無法確認，因此未推定其後的事件、家族或訪客分支。`;
+    const message = `${person.name}已逐出師門；${leavec0Note()}後續亂數輸入於「${randomResult.randomStage}」無法確認，因此未推定其後的事件、家族或訪客分支。`;
     logEvent(game, '逐出師門', message, 'danger');
     return {
       ok: true,
@@ -21548,6 +23686,7 @@ export function expelDisciple(game, discipleId, rng = nativeUnityRandom) {
       affectedRelationshipIds,
       relationEffects: relationshipResult.relationEffects,
       unresolvedRelationshipIds: relationshipResult.unresolvedRelationshipIds,
+      leavec0Result,
       outcomeResult,
       familyResult,
       guestEventResult: null,
@@ -21559,16 +23698,40 @@ export function expelDisciple(game, discipleId, rng = nativeUnityRandom) {
     };
   };
 
-  // person.exile() enters person.leavec0(), which changes each slotted item's
-  // owner to -2. It leaves the five equipment references in place; the
-  // separate itemtohome routine is not called by this exile route.
+  const returnPartialRelationshipOutcome = (relationshipResult) => {
+    const affectedRelationshipIds = relationshipResult.relationEffects.map(({ personId: id }) => id);
+    const { personId: unresolvedPersonId, field } = relationshipResult.unresolvedEligibility;
+    const message = `${person.name}已逐出師門；${leavec0Note()}關係人 ${unresolvedPersonId} 的原生 ${field} 狀態未知，已保留已確認的關係效果，未推定後續關係、事件、家族或訪客分支。`;
+    logEvent(game, '逐出師門', message, 'danger');
+    return {
+      ok: true,
+      status: 'partial-unknown-native-inputs',
+      person,
+      affectedRelationshipIds,
+      relationEffects: relationshipResult.relationEffects,
+      unresolvedRelationshipIds: relationshipResult.unresolvedRelationshipIds,
+      unresolvedEligibility: relationshipResult.unresolvedEligibility,
+      unresolvedStage: 'exile-relationship-checklive',
+      leavec0Result,
+      outcomeResult: null,
+      familyResult: null,
+      guestEventResult: null,
+      message,
+    };
+  };
+
+  // person.exile() enters person.leavec0(), which changes slotted items to
+  // owner -2 and returns other owned items to owner -1. It leaves the five
+  // equipment references in place; itemtohome is not called by this route.
   applyNativePersonSetGuest(person, true);
   applyNativePersonSetLeave(person, true);
-  for (const gear of getGears(game, person)) gear.nativeOwner = -2;
-  applyNativeJobVacancyCleanup(game, person);
+  leavec0Result = applyNativeLeavec0(game, person);
   const relationshipResult = applyNativeExileRelationshipEffects(game, person, rng);
   if (relationshipResult.status === 'unknown-rng') {
     return returnPartialRandomOutcome(relationshipResult, relationshipResult);
+  }
+  if (relationshipResult.status === 'unknown-checklive') {
+    return returnPartialRelationshipOutcome(relationshipResult);
   }
   const affectedRelationshipIds = relationshipResult.relationEffects.map(({ personId }) => personId);
   const outcomeResult = applyNativeExileOutcomeBranch(game, person, rng);
@@ -21596,12 +23759,14 @@ export function expelDisciple(game, discipleId, rng = nativeUnityRandom) {
     : guestEventResult.remainingGuestEventUnknown
       ? '訪客事件排程仍有未解析的原生條件。'
       : '家族支線未排入延遲訪客事件。';
-  logEvent(game, '逐出師門', `${person.name}已離開門中，所佩法器解除所屬。${relationNote}${unresolvedRelationNote}原作事件 ${outcomeResult.eventId} 已記錄。${enemyNote}家族抽選與訪客事件排程按已驗證的原生分支處理；亂數序列仍為估算。`, 'danger');
+  logEvent(game, '逐出師門', `${person.name}已離開門中；${leavec0Note()}${relationNote}${unresolvedRelationNote}原作事件 ${outcomeResult.eventId} 已記錄。${enemyNote}家族抽選與訪客事件排程按已驗證的原生分支處理；亂數序列仍為估算。`, 'danger');
   return {
     ok: true, person, affectedRelationshipIds, relationEffects: relationshipResult.relationEffects,
     unresolvedRelationshipIds: relationshipResult.unresolvedRelationshipIds,
+    ...(leavec0Result.status === 'partial-leavec0' ? { status: 'partial-leavec0' } : {}),
+    leavec0Result,
     outcomeResult, familyResult, guestEventResult,
-    message: `${person.name}已逐出師門。${relationNote}${unresolvedRelationNote}原作事件 ${outcomeResult.eventId} 已記錄。${enemyNote}${guestEventNote}亂數序列仍為估算。`,
+    message: `${person.name}已逐出師門；${leavec0Note()}${relationNote}${unresolvedRelationNote}原作事件 ${outcomeResult.eventId} 已記錄。${enemyNote}${guestEventNote}亂數序列仍為估算。`,
   };
 }
 
@@ -22237,12 +24402,13 @@ const NATIVE_LG_WORK_FIELD_RULES = Object.freeze([
  */
 export function refreshNativeLinggenWork(person) {
   const flags = person?.nativeLinggenFlags;
-  if (!Array.isArray(flags) || flags.length !== 8
-    || !flags.every((flag) => typeof flag === 'boolean')) {
+  if (!hasKnownNativeLinggenFlags(person)) {
     return { status: 'unknown-native-linggen-flags', values: null };
   }
   const values = person?.nativeLinggenWork;
-  if (!Array.isArray(values) || values.length !== 8 || !values.every(Number.isInteger)) {
+  if (person?.nativeLinggenWorkKnown === false || !Array.isArray(values)
+    || values.length !== 8 || !values.every((value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff)) {
     return { status: 'unknown-native-linggen-work-vector', values: null };
   }
 
@@ -22261,23 +24427,9 @@ export function refreshNativeLinggenWork(person) {
   return { status: 'updated', activeLinggenCount, values: [...values], updatedIndexes };
 }
 
-function previousNativeCdayWorkRateIsKnown(person, workType) {
-  const savedRate = person?.nativeWork?.[workType];
-  if (!Number.isFinite(savedRate)) return false;
-  if (person.nativeWorkProjectionStatus === 'partial-cday-refresh') {
-    return person.nativeWorkProjectionEstimates?.[workType] === false;
-  }
-  const importedWork = person.nativeImportedRecord?._work;
-  return person.nativeWorkProjectionStatus === undefined
-    && isRecord(person.nativeImportedRecord)
-    && Array.isArray(importedWork)
-    && Number.isFinite(importedWork[workType])
-    && importedWork[workType] === savedRate;
-}
-
 /** Recompute only the individual _work values written by person.cday. */
 function refreshNativeCdayWorkRates(game, person) {
-  if (!Array.isArray(person?.nativeWork) || person.nativeWork.length !== 8
+  if (person?.nativeWorkVectorKnown === false || !Array.isArray(person?.nativeWork) || person.nativeWork.length !== 8
     || !person.nativeWork.every(Number.isFinite)) {
     return { status: 'unknown-native-work-vector', workRates: [] };
   }
@@ -22290,11 +24442,10 @@ function refreshNativeCdayWorkRates(game, person) {
   const workRates = [];
   const applyRate = (workType, efficiency, estimated) => {
     if (!Number.isFinite(efficiency) || typeof estimated !== 'boolean') return;
-    const preservePrevious = estimated && previousNativeCdayWorkRateIsKnown(person, workType);
-    // Imported and previously exact cday caches are the last known native
-    // values. Keep them when this cday's formula inputs are incomplete, while
-    // marking the post-cday projection estimated.
-    if (!preservePrevious) person.nativeWork[workType] = nativeFloat(efficiency);
+    // Native cday overwrites these cache slots every time. When its source
+    // vectors are incomplete this value is only a projection, but retaining
+    // an imported/pre-cday number would make the post-cday cache stale.
+    person.nativeWork[workType] = nativeFloat(efficiency);
     workProjectionEstimates[workType] = estimated;
     workRates.push({ workType, efficiency: person.nativeWork[workType], estimated });
   };
@@ -22313,6 +24464,17 @@ function refreshNativeCdayWorkRates(game, person) {
   return { status: workRates.length > 0 ? 'applied' : 'no-work-rate-values', workRates };
 }
 
+function hasKnownNativeBornState(person) {
+  if (person?.nativeBornKnown !== undefined) {
+    return person.nativeBornKnown === true && typeof person.nativeBorn === 'boolean';
+  }
+  const imported = isRecord(person?.nativeImportedRecord) ? person.nativeImportedRecord : null;
+  if (imported) {
+    return typeof imported.born === 'boolean' || imported.born === 0 || imported.born === 1;
+  }
+  return typeof person?.nativeBorn === 'boolean';
+}
+
 /**
  * Apply the mapped person.cday derived-cache writes after the native
  * championship gift route. Inputs produced by the prototype candidate
@@ -22320,7 +24482,7 @@ function refreshNativeCdayWorkRates(game, person) {
  */
 export function applyNativeCdayRefresh(game, person) {
   if (!isRecord(person)) return { status: 'invalid-person' };
-  if (!Array.isArray(person.nativeWork) || person.nativeWork.length !== 8
+  if (person.nativeWorkVectorKnown === false || !Array.isArray(person.nativeWork) || person.nativeWork.length !== 8
     || !person.nativeWork.every(Number.isFinite)) {
     return { status: 'unknown-native-work-vector', workRates: [], experienceSpeed: null };
   }
@@ -22343,13 +24505,15 @@ export function applyNativeCdayRefresh(game, person) {
   person.nativeLvupdrateKnown = Number.isFinite(levelUpDeathRate?.rate) && levelUpDeathRate.estimated !== true;
   const maxAttack = calculateNativeMaxAttack(person, game.rootEffect);
   const attackRefreshEstimated = person.nativeEffectsKnown !== true;
-  let bornAttackReset = false;
+  const bornStateKnown = hasKnownNativeBornState(person);
+  let bornAttackReset = bornStateKnown ? false : null;
   if (Number.isFinite(maxAttack)) {
     person.maxAttack = maxAttack;
     person.nativeMaxAttackEstimated = attackRefreshEstimated;
-    if (person.nativeBorn === true) {
+    if (bornStateKnown && person.nativeBorn === true) {
       person.attack = maxAttack;
       person.nativeBorn = false;
+      person.nativeBornKnown = true;
       person.nativeOnChange = true;
       bornAttackReset = true;
     } else if (Number.isFinite(person.attack) && person.attack > maxAttack) {
@@ -22383,7 +24547,7 @@ export function applyNativeCdayRefresh(game, person) {
       : { status: 'unknown-native-level-up-death-rate' },
     attack: Number.isFinite(maxAttack)
       ? {
-        status: 'refreshed',
+        status: bornStateKnown ? 'refreshed' : 'unknown-native-born-state',
         current: person.attack,
         maximum: person.maxAttack,
         bornReset: bornAttackReset,
@@ -22566,7 +24730,8 @@ export function equipItem(game, discipleId, equipmentId) {
   if (slots[4] === null) person.nativeEquipmentSlot4Known = true;
   else {
     const slotFourGear = game.equipment.find((gear) => gear.id === slots[4]);
-    person.nativeEquipmentSlot4Known = Number.isInteger(slotFourGear?.nativeType1);
+    person.nativeEquipmentSlot4Known = slotFourGear?.nativeType1Known !== false
+      && Number.isInteger(slotFourGear?.nativeType1);
   }
   item.nativeOwner = person.id;
   refreshNativePersonEffectVectors(game, person);
@@ -22632,7 +24797,7 @@ export function setBookWriter(game, writerId) {
   const progress = Number(person.nativeBookWriteProgress) || 0;
   return {
     ok: true,
-    message: `${person.name}${progress > 0 ? `續寫功法（已累積 ${progress}/${NATIVE_BOOK_WRITE_XUNS} 旬）` : '開始撰寫功法'}。`,
+    message: `${person.name}${progress !== 0 ? `續寫功法（已累積 ${progress}/${NATIVE_BOOK_WRITE_XUNS} 旬）` : '開始撰寫功法'}。`,
   };
 }
 
@@ -22667,13 +24832,28 @@ export function passLegacy(game, mentorId, heirId) {
 }
 
 export function upgradeBreakthroughMerit(game) {
+  if (isRecord(game?.nativeImportMetadata) || isRecord(game?.nativeSaveMaps)) {
+    if (game.nativeRootEffectFormulaBlocked === true) {
+      return {
+        ok: false,
+        reason: 'native-root-effect-local-override',
+        message: '本機舊版突破估算仍覆蓋原生效果；冥思閣升級暫停，避免功德帳本與突破快取不一致。',
+      };
+    }
+    const nativeUpgrade = upgradeNativeGongdeFacility(game, 8);
+    if (!nativeUpgrade.ok) return nativeUpgrade;
+    return {
+      ...nativeUpgrade,
+      message: `${nativeUpgrade.name}升至第 ${nativeUpgrade.level} 階，扣除 ${nativeUpgrade.cost} 功德；突破效果於下一次已處理旬更新。`,
+    };
+  }
+
   const cost = 5 + game.meritLevels.breakthrough * 5;
   if (game.resources.merit < cost) return { ok: false, message: `功德不足，升級需要 ${cost} 點。` };
   game.resources.merit -= cost;
   game.meritLevels.breakthrough += 1;
   game.rootEffect[8] = game.meritLevels.breakthrough;
-  // This prototype merit-board action is not yet tied to a native sf key write.
-  // Keep its local effect from being overwritten by the native cache refresh.
+  // Local-only prototype games have no sf.gd8 ledger to refresh this effect from.
   game.nativeRootEffectFormulaBlocked = true;
   game.nativeRootEffectKnown = false;
   logEvent(game, '功德台進階', `全宗門弟子的突破成功率提升 ${game.rootEffect[8]}%。`, 'merit');
@@ -22683,7 +24863,8 @@ export function upgradeBreakthroughMerit(game) {
 function appendNativeCombatTag12SurvivalHistory(game, person) {
   person.nativeHistoryEvents ??= [];
   const yearCapture = captureNativeHistoryYear(game);
-  person.nativeHistoryEvents.push({
+  const nativeHistorySequence = nextNativeHistorySequence(game);
+  appendNativeRuntimePersonalHistory(person, {
     eventId: NATIVE_COMBAT_TAG12_SURVIVAL_EVENT,
     nativeTimeValue: null,
     nativeTimeKnown: false,
@@ -22695,6 +24876,7 @@ function appendNativeCombatTag12SurvivalHistory(game, person) {
       yearCapture.nativeYearKnown ? yearCapture.nativeYear : 0,
       NATIVE_COMBAT_TAG12_SURVIVAL_EVENT,
     ],
+    ...(nativeHistorySequence !== null ? { nativeHistorySequence } : {}),
   });
 }
 
@@ -22910,6 +25092,7 @@ function advanceNativeCombatForXun(game, rng = nativeUnityRandom) {
       }
 
       person.alive = false;
+      markNativeLifecycleFieldKnown(person, 'nativeLiveKnown');
       appendNativeCheckprotDeathHistory(game, person);
       person.nativeJob = 0;
       person.job = 'cultivate';
@@ -23091,22 +25274,28 @@ const isNativeSoulFaceJson = (value) => {
   }
 };
 const isFiniteNumber = (value) => typeof value === 'number' && Number.isFinite(value);
+const isFiniteNativeSingle = (value) => isFiniteNumber(value) && Number.isFinite(Math.fround(value));
 const isNumberArray = (value, minLength = 0) => Array.isArray(value)
   && value.length >= minLength
   && value.every(isFiniteNumber);
+const isNativeSingleArray = (value, minLength = 0) => Array.isArray(value)
+  && value.length >= minLength
+  && value.every(isFiniteNativeSingle);
 const isIdArray = (value) => Array.isArray(value)
   && value.every((id) => Number.isInteger(id) && id >= 0);
 
 const NATIVE_RELATIONSHIP_ID_KEYS = Object.freeze(['par0', 'partner0', 'masterId', 'fatherId', 'motherId', 'enemy0']);
 const NATIVE_RELATIONSHIP_LIST_KEYS = Object.freeze(['friends', 'refriends', 'enemies', 'childrenIds', 'apprenticeIds']);
+const isNativeRelationshipId = (value) => Number.isInteger(value) && value >= -1 && value <= 0x7fffffff;
+const isNativeRelationshipIdList = (value) => Array.isArray(value)
+  && value.every((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff);
 
 function hasCompleteNativeRelationshipState(person) {
-  return NATIVE_RELATIONSHIP_ID_KEYS.every((key) => Number.isInteger(person[key])
-      && person[key] >= -1 && person[key] <= 0x7fffffff)
+  return NATIVE_RELATIONSHIP_ID_KEYS.every((key) => isNativeRelationshipId(person[key]))
     && Object.hasOwn(person, 'partnerId')
     && (person.partnerId === null
-      || (Number.isInteger(person.partnerId) && person.partnerId >= -1 && person.partnerId <= 0x7fffffff))
-    && NATIVE_RELATIONSHIP_LIST_KEYS.every((key) => isIdArray(person[key])
+      || isNativeRelationshipId(person.partnerId))
+    && NATIVE_RELATIONSHIP_LIST_KEYS.every((key) => isNativeRelationshipIdList(person[key])
       && new Set(person[key]).size === person[key].length);
 }
 
@@ -23123,8 +25312,7 @@ function normalizeNativeRelationshipScalarKnownness(person) {
     ['nativePar0Known', 'par0'],
     ['nativeEnemy0Known', 'enemy0'],
   ]) {
-    const validValue = Number.isInteger(person[valueKey])
-      && person[valueKey] >= -1 && person[valueKey] <= 0x7fffffff;
+    const validValue = isNativeRelationshipId(person[valueKey]);
     person[knownKey] = person[knownKey] === undefined
       ? relationshipClaim && validValue
       : person[knownKey] === true && validValue;
@@ -23134,33 +25322,55 @@ function normalizeNativeRelationshipScalarKnownness(person) {
 function normalizeNativeRelationshipFields(person) {
   person.sexCode = person.sexCode === 3 || person.sexCode === 4 ? person.sexCode : null;
   const nativeRelationshipsWereKnown = person.nativeRelationshipsKnown === true;
-  const par0WasValid = Number.isInteger(person.par0)
-    && person.par0 >= -1 && person.par0 <= 0x7fffffff;
-  const enemy0WasValid = Number.isInteger(person.enemy0)
-    && person.enemy0 >= -1 && person.enemy0 <= 0x7fffffff;
+  const par0WasValid = isNativeRelationshipId(person.par0);
+  const enemy0WasValid = isNativeRelationshipId(person.enemy0);
   const par0Known = person.nativePar0Known === undefined
     ? nativeRelationshipsWereKnown && par0WasValid
     : person.nativePar0Known === true && par0WasValid;
   const enemy0Known = person.nativeEnemy0Known === undefined
     ? nativeRelationshipsWereKnown && enemy0WasValid
     : person.nativeEnemy0Known === true && enemy0WasValid;
-  const partner0WasValid = Number.isInteger(person.partner0)
-    && person.partner0 >= -1 && person.partner0 <= 0x7fffffff;
+  const partner0WasValid = isNativeRelationshipId(person.partner0);
   const partner0Known = person.nativePartner0Known === undefined
     ? nativeRelationshipsWereKnown && partner0WasValid
     : person.nativePartner0Known === true && partner0WasValid;
   person.nativePartner0Known = partner0Known;
   person.nativePar0Known = par0Known;
   person.nativeEnemy0Known = enemy0Known;
+  for (const [knownKey, valueKey] of [
+    ['nativeMasterKnown', 'masterId'],
+    ['nativeFatherKnown', 'fatherId'],
+    ['nativeMotherKnown', 'motherId'],
+  ]) {
+    if (!isNativeRelationshipId(person[valueKey])) person[knownKey] = false;
+  }
+  for (const [knownKey, listKey] of [
+    ['nativeFriendsKnown', 'friends'],
+    ['nativeRefriendsKnown', 'refriends'],
+    ['nativeEnemyListKnown', 'enemies'],
+    ['nativeChildrenKnown', 'childrenIds'],
+    ['nativeApprenticesKnown', 'apprenticeIds'],
+  ]) {
+    if (!isNativeRelationshipIdList(person[listKey])) person[knownKey] = false;
+  }
+  if (person.partnerId !== null && !isNativeRelationshipId(person.partnerId)) {
+    person.partnerId = null;
+    person.nativePartnerKnown = false;
+  }
   person.nativeRelationshipsKnown = nativeRelationshipsWereKnown
     && partner0Known && par0Known && enemy0Known
+    && ['nativePartnerKnown', 'nativeMasterKnown', 'nativeFatherKnown', 'nativeMotherKnown',
+      'nativeFriendsKnown', 'nativeRefriendsKnown', 'nativeEnemyListKnown', 'nativeChildrenKnown', 'nativeApprenticesKnown']
+      .every((key) => person[key] !== false)
     && person.sexCode !== null && hasCompleteNativeRelationshipState(person);
   for (const key of ['par0', 'partner0', 'masterId', 'fatherId', 'motherId', 'enemy0']) {
-    if (!Number.isInteger(person[key]) || person[key] < -1) person[key] = -1;
+    if (!isNativeRelationshipId(person[key])) person[key] = -1;
   }
   person.fami = Number.isInteger(person.fami) ? person.fami : null;
   for (const key of ['friends', 'refriends', 'enemies', 'childrenIds', 'apprenticeIds']) {
-    const ids = Array.isArray(person[key]) ? person[key].filter((id) => Number.isInteger(id) && id >= 0) : [];
+    const ids = Array.isArray(person[key])
+      ? person[key].filter((id) => Number.isInteger(id) && id >= 0 && id <= 0x7fffffff)
+      : [];
     person[key] = [...new Set(ids)];
   }
 }
@@ -23175,8 +25385,45 @@ function isValidNativeHistoryYearCapture(record) {
       && record.nativeYear >= -0x80000000 && record.nativeYear <= 0x7fffffff);
 }
 
+function isValidNativeNonnegativeInt32(value) {
+  return Number.isInteger(value) && value >= 0 && value <= 0x7fffffff;
+}
+
+function isValidNativeInt32(value) {
+  return Number.isInteger(value) && value >= -0x80000000 && value <= 0x7fffffff;
+}
+
+function hasValidNativeHistoryArrayValues(record) {
+  const isInt32 = (value) => Number.isInteger(value)
+    && value >= -0x80000000 && value <= 0x7fffffff;
+  return ['payload', 'nativeInputPayload'].every((field) => !Array.isArray(record[field])
+    || record[field].every(isInt32));
+}
+
+function isValidNativeEventHistoryPayload(record, expectedPayload) {
+  if (!isValidNativeHistoryYearCapture(record)) return false;
+  if (record.payload === undefined && record.payloadOffset === undefined
+    && record.nativeInputPayload === undefined) return true;
+  const validInt32 = (value) => Number.isInteger(value)
+    && value >= -0x80000000 && value <= 0x7fffffff;
+  const payload = record.payload;
+  const nativeInputPayload = record.nativeInputPayload;
+  return record.payloadOffset === 1
+    && Array.isArray(payload) && payload.length === expectedPayload.length
+    && payload.every((value, index) => value === expectedPayload[index])
+    && payload.every(validInt32)
+    && Array.isArray(nativeInputPayload) && nativeInputPayload.length === expectedPayload.length + 1
+    && nativeInputPayload.every(validInt32)
+    && nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+    && nativeInputPayload.slice(1).every((value, index) => value === expectedPayload[index]);
+}
+
+function isValidNativeSingleEventHistoryRecord(record, eventId) {
+  return isValidNativeEventHistoryPayload(record, [eventId]);
+}
+
 export function isValidNativePersonHistoryRecord(record) {
-  if (!isRecord(record)) return false;
+  if (!isRecord(record) || !hasValidNativeHistoryArrayValues(record)) return false;
   const legacyEvent54MissingNativeTime = record.eventId === 54
     && record.nativeTimeValue === undefined && record.nativeTimeKnown === undefined;
   if ((!legacyEvent54MissingNativeTime
@@ -23324,7 +25571,13 @@ export function isValidNativePersonHistoryRecord(record) {
       && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
       && record.nativeInputPayload.every(validInt32)
       && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
-      && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
+      && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index])
+      && record.payload[1] !== record.payload[2]
+      && (record.relatedPersonId === record.payload[2]
+        || (record.relatedPersonId === record.payload[1]
+          && record.historyPersonId === record.payload[2]
+          && record.candidatePersonId === record.payload[1]
+          && record.sourcePersonId === record.payload[2]));
   }
   if (record.eventId === 143 || record.eventId === 144) {
     const validInt32 = (value) => Number.isInteger(value)
@@ -23551,6 +25804,32 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
       && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
   }
+  if (record.eventId === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+    && record.historyKind === 'native-adday-par0-gift') {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    return isValidNativeHistoryYearCapture(record)
+      && record.payloadOffset === 1
+      && Array.isArray(payload) && payload.length === 5
+      && payload.every(validInt32) && payload[0] === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+      && Number.isInteger(record.historyPersonId) && record.historyPersonId >= 0
+      && Number.isInteger(record.sourcePersonId) && record.sourcePersonId >= 0
+      && Number.isInteger(record.recipientPersonId) && record.recipientPersonId >= 0
+      && record.sourcePersonId !== record.recipientPersonId
+      && (record.historyPersonId === record.sourcePersonId
+        || record.historyPersonId === record.recipientPersonId)
+      && payload[1] === record.sourcePersonId
+      && payload[2] === record.recipientPersonId
+      && Number.isInteger(record.equipmentType) && validInt32(record.equipmentType)
+      && payload[3] === record.equipmentType
+      && Number.isInteger(record.equipmentId) && record.equipmentId >= 0
+      && payload[4] === record.equipmentId
+      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 6
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
+  }
   if (record.eventId === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT) {
     return record.historyCategory === 6 && record.payloadOffset === 1
       && Array.isArray(record.payload) && record.payload.length === 5
@@ -23570,56 +25849,74 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 33
       && record.nativeInputPayload[2] === record.equipmentId;
   }
-  if (record.eventId === 36) {
-    return record.payloadOffset === 1
-      && Array.isArray(record.payload) && record.payload.length === 2
-      && record.payload.every(Number.isInteger) && record.payload[0] === 36 && record.payload[1] >= 0
-      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 3
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 36
-      && record.nativeInputPayload[2] === record.payload[1];
+  if ([35, 36, 37, 78, 79, 80].includes(record.eventId)) {
+    const eventId = record.eventId;
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    const expectedPayloadLength = [35, 36].includes(eventId) ? 2 : 3;
+    const validPayloadFields = [35, 36].includes(eventId)
+      ? payload?.[1] >= 0
+      : [37, 80].includes(eventId)
+        ? payload?.[1] >= 0 && payload?.[2] >= 0
+        : (payload?.[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, payload?.[1]))
+          && payload?.[2] >= 0;
+    return isValidNativeHistoryYearCapture(record)
+      && record.payloadOffset === 1
+      && Array.isArray(payload) && payload.length === expectedPayloadLength
+      && payload.every(validInt32) && payload[0] === eventId && validPayloadFields
+      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === expectedPayloadLength + 1
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
   }
-  if (record.eventId === 35) {
-    return record.payloadOffset === 1
-      && Array.isArray(record.payload) && record.payload.length === 2
-      && record.payload.every(Number.isInteger) && record.payload[0] === 35 && record.payload[1] >= 0
-      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 3
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 35
-      && record.nativeInputPayload[2] === record.payload[1];
+  if (record.eventId === 87 && Array.isArray(record.payload) && record.payload.length === 1) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const historyPersonId = record.historyPersonId ?? record.childPersonId;
+    return isValidNativeHistoryYearCapture(record)
+      && record.payloadOffset === 1
+      && validInt32(historyPersonId) && historyPersonId >= 0
+      && (record.historyPersonId === undefined || record.historyPersonId === historyPersonId)
+      && (record.childPersonId === undefined || record.childPersonId === historyPersonId)
+      && record.payload[0] === 87
+      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 2
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload[1] === 87;
   }
-  if (record.eventId === 37) {
-    return record.payloadOffset === 1
-      && Array.isArray(record.payload) && record.payload.length === 3
-      && record.payload.every(Number.isInteger)
-      && record.payload[0] === 37 && record.payload[1] >= 0 && record.payload[2] >= 0
+  if (record.eventId === 88) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    const historyPersonId = record.historyPersonId;
+    const otherParentId = payload?.[1];
+    const childPersonId = payload?.[2];
+    const hasWriterRoles = record.sourcePersonId !== undefined || record.partnerPersonId !== undefined;
+    const writerRolesValid = !hasWriterRoles
+      || (validInt32(record.sourcePersonId) && record.sourcePersonId >= 0
+        && validInt32(record.partnerPersonId) && record.partnerPersonId >= 0
+        && record.sourcePersonId !== record.partnerPersonId
+        && record.childPersonId === childPersonId
+        && (historyPersonId === record.sourcePersonId
+          ? otherParentId === record.partnerPersonId
+          : historyPersonId === record.partnerPersonId && otherParentId === record.sourcePersonId));
+    return isValidNativeHistoryYearCapture(record)
+      && record.payloadOffset === 1
+      && validInt32(historyPersonId) && historyPersonId >= 0
+      && Array.isArray(payload) && payload.length === 3
+      && payload.every(validInt32) && payload[0] === 88
+      && Number.isInteger(otherParentId) && otherParentId >= 0
+      && Number.isInteger(childPersonId) && childPersonId >= 0
+      && historyPersonId !== otherParentId && historyPersonId !== childPersonId
+      && otherParentId !== childPersonId
+      && (record.relatedPersonId === undefined || record.relatedPersonId === otherParentId)
+      && (record.childPersonId === undefined || record.childPersonId === childPersonId)
+      && writerRolesValid
       && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 37
-      && record.nativeInputPayload[2] === record.payload[1]
-      && record.nativeInputPayload[3] === record.payload[2];
-  }
-  if (record.eventId === 78 || record.eventId === 79) {
-    return record.payloadOffset === 1
-      && Array.isArray(record.payload) && record.payload.length === 3
-      && record.payload.every(Number.isInteger) && record.payload[0] === record.eventId
-      && (record.payload[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, record.payload[1])) && record.payload[2] >= 0
-      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === record.eventId
-      && record.nativeInputPayload[2] === record.payload[1]
-      && record.nativeInputPayload[3] === record.payload[2];
-  }
-  if (record.eventId === 80) {
-    return record.payloadOffset === 1
-      && Array.isArray(record.payload) && record.payload.length === 3
-      && record.payload.every(Number.isInteger) && record.payload[0] === 80
-      && record.payload[1] >= 0 && record.payload[2] >= 0
-      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 80
-      && record.nativeInputPayload[2] === record.payload[1]
-      && record.nativeInputPayload[3] === record.payload[2];
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
   }
   if (record.eventId === 71 || record.eventId === 87) {
     const eventId = record.eventId;
@@ -23645,16 +25942,17 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
   }
   if (record.eventId === 70) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
     return record.payloadOffset === 1
       && isValidNativeHistoryYearCapture(record)
       && Array.isArray(record.payload) && record.payload.length === 3
-      && record.payload.every(Number.isInteger) && record.payload[0] === 70
+      && record.payload.every(validInt32) && record.payload[0] === 70
       && record.payload[1] >= 0 && record.payload[2] >= 0
       && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
-      && record.nativeInputPayload.every(Number.isInteger)
-      && record.nativeInputPayload[0] === 0 && record.nativeInputPayload[1] === 70
-      && record.nativeInputPayload[2] === record.payload[1]
-      && record.nativeInputPayload[3] === record.payload[2];
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
   }
   if (record.eventId === 56) {
     const validInt32 = (value) => Number.isInteger(value)
@@ -23669,6 +25967,22 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
       && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
   }
+  if (record.eventId === 57) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    const nativeInputPayload = record.nativeInputPayload;
+    return isValidNativeHistoryYearCapture(record)
+      && record.payloadOffset === 1
+      && Array.isArray(payload) && payload.length === 6
+      && payload.every(validInt32) && payload[0] === 57
+      && payload[1] >= 0 && (payload[2] === -1 || (payload[2] >= 0 && payload[2] <= 7))
+      && payload[3] >= 0 && payload[4] >= 0 && payload[4] <= 4 && payload[5] >= 0
+      && Array.isArray(nativeInputPayload) && nativeInputPayload.length === 7
+      && nativeInputPayload.every(validInt32)
+      && nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
+  }
   if (record.eventId === 58) {
     const validInt32 = (value) => Number.isInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff;
@@ -23682,6 +25996,23 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload.every(validInt32)
       && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
       && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
+  }
+  if (record.eventId === 66) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    return isValidNativeHistoryYearCapture(record)
+      && Number.isSafeInteger(record.historyPersonId) && record.historyPersonId >= 0
+      && Number.isSafeInteger(record.sourcePersonId) && record.sourcePersonId >= 0
+      && record.historyPersonId !== record.sourcePersonId
+      && record.payloadOffset === 1
+      && Array.isArray(payload) && payload.length === 3
+      && payload.every(validInt32) && payload[0] === 66
+      && payload[1] === -1 && payload[2] === record.sourcePersonId
+      && Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
+      && record.nativeInputPayload.every(validInt32)
+      && record.nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
+      && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
   }
   if (record.eventId === 65) {
     const validInt32 = (value) => Number.isInteger(value)
@@ -23797,14 +26128,19 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload.slice(1).every((value, index) => value === record.payload[index]);
   }
   if (record.eventId === 7) {
-    return Number.isInteger(record.sourcePersonId) && record.sourcePersonId >= 0
-      && Number.isInteger(record.legacyId) && record.legacyId >= 0;
+    return isValidNativeNonnegativeInt32(record.sourcePersonId)
+      && isValidNativeNonnegativeInt32(record.legacyId)
+      && isValidNativeEventHistoryPayload(record, [7, record.sourcePersonId, record.legacyId]);
   }
   if (record.eventId === 17) {
-    return Number.isInteger(record.heirPersonId) && record.heirPersonId >= 0
-      && Number.isInteger(record.legacyId) && record.legacyId >= 0;
+    return isValidNativeNonnegativeInt32(record.heirPersonId)
+      && isValidNativeNonnegativeInt32(record.legacyId)
+      && isValidNativeEventHistoryPayload(record, [17, record.heirPersonId, record.legacyId]);
   }
-  if (record.eventId === 18) return Number.isInteger(record.legacyId) && record.legacyId >= 0;
+  if (record.eventId === 18) {
+    return isValidNativeNonnegativeInt32(record.legacyId)
+      && isValidNativeEventHistoryPayload(record, [18, record.legacyId]);
+  }
   if (record.eventId === NATIVE_LIFESPAN_PILL_EVENT) {
     if (!isValidNativeHistoryYearCapture(record)) return false;
     if (record.payload === undefined && record.payloadOffset === undefined
@@ -23819,8 +26155,12 @@ export function isValidNativePersonHistoryRecord(record) {
       && nativeInputPayload[0] === (record.nativeYearKnown === true ? record.nativeYear : 0)
       && nativeInputPayload[1] === NATIVE_LIFESPAN_PILL_EVENT;
   }
-  if (record.eventId === NATIVE_TAG12_SURVIVAL_EVENT) return isValidNativeHistoryYearCapture(record);
-  if (record.eventId === NATIVE_COMBAT_TAG12_SURVIVAL_EVENT) return true;
+  if (record.eventId === 2 || record.eventId === 20) {
+    return isValidNativeSingleEventHistoryRecord(record, record.eventId);
+  }
+  if ([NATIVE_TAG12_SURVIVAL_EVENT, NATIVE_COMBAT_TAG12_SURVIVAL_EVENT].includes(record.eventId)) {
+    return isValidNativeSingleEventHistoryRecord(record, record.eventId);
+  }
   if (record.eventId === 29 || record.eventId === 30 || record.eventId === 31) {
     const validInt32 = (value) => Number.isInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff;
@@ -23841,9 +26181,7 @@ export function isValidNativePersonHistoryRecord(record) {
       && record.nativeInputPayload[0] === record.nativeYear
       && record.nativeInputPayload.slice(1).every((value, index) => value === payload[index]);
   }
-  if (record.eventId === 2) return true;
   if (NATIVE_RARE_AWAKENING_EVENT_IDS.includes(record.eventId)) return true;
-  if (record.eventId === 20) return isValidNativeHistoryYearCapture(record);
   if (record.eventId === 54) {
     const validInt32 = (value) => Number.isInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff;
@@ -23863,18 +26201,21 @@ export function isValidNativePersonHistoryRecord(record) {
       && payload[2] >= 0
       && validNativeInputPayload;
   }
-  if (record.eventId === 19) return Number.isInteger(record.heirPersonId) && record.heirPersonId >= 0
-    && isValidNativeHistoryYearCapture(record);
+  if (record.eventId === 19) {
+    return isValidNativeNonnegativeInt32(record.heirPersonId)
+      && isValidNativeEventHistoryPayload(record, [19, record.heirPersonId]);
+  }
   if (record.eventId === 105 || record.eventId === 106) return isValidNativeHistoryYearCapture(record);
   if (record.eventId === 165 || record.eventId === 166) {
     return Array.isArray(record.payload) && record.payload.length === 3
-      && record.payload.every(Number.isInteger) && record.payload[0] === record.eventId
-      && record.payload[1] >= 0 && record.payload[2] >= 0;
+      && record.payload[0] === record.eventId
+      && isValidNativeNonnegativeInt32(record.payload[1])
+      && isValidNativeNonnegativeInt32(record.payload[2]);
   }
   if (record.eventId === 167) {
     return Array.isArray(record.payload) && record.payload.length === 4
-      && record.payload.every(Number.isInteger) && record.payload[0] === 167
-      && record.payload[1] >= 0 && record.payload[2] >= 0 && record.payload[3] >= 0;
+      && record.payload[0] === 167
+      && record.payload.slice(1).every(isValidNativeNonnegativeInt32);
   }
   if (Object.values(NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS).includes(record.eventId)) {
     return Number.isInteger(record.type1) && record.type1 >= 0
@@ -23883,16 +26224,15 @@ export function isValidNativePersonHistoryRecord(record) {
   }
   if (NATIVE_DEATH_RELATION_EVENT_IDS.has(record.eventId)) {
     const validNativeInputPayload = record.nativeInputPayload === undefined
-      || (Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 5
+      || (Array.isArray(record.nativeInputPayload) && record.nativeInputPayload.length === 4
         && record.payloadOffset === 1
         && record.nativeInputPayload.every((value) => Number.isInteger(value)
           && value >= -0x80000000 && value <= 0x7fffffff)
         && record.nativeInputPayload[0] === record.nativeYear
         && record.nativeInputPayload[1] === record.eventId
-        && record.nativeInputPayload[2] === record.relatedPersonId
         && Number.isInteger(record.relatedPersonId) && record.relatedPersonId >= 0
-        && record.nativeInputPayload[3] === record.relationCode
-        && record.nativeInputPayload[4] === record.sourcePersonId);
+        && record.nativeInputPayload[2] === record.relationCode
+        && record.nativeInputPayload[3] === record.sourcePersonId);
     return isValidNativeHistoryYearCapture(record)
       && validNativeInputPayload
       && NATIVE_EXILE_RELATION_CODES.has(record.relationCode)
@@ -23925,6 +26265,26 @@ export function isValidNativePersonHistoryRecord(record) {
 }
 
 function isValidNativeSectHistoryRecord(record) {
+  if (!isRecord(record) || !hasValidNativeHistoryArrayValues(record)) return false;
+  if (record.eventId === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+    && record.historyKind === 'native-adday-par0-gift') {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    return record.payloadOffset === 0
+      && isValidNativeHistoryYearCapture(record)
+      && typeof record.season === 'string'
+      && Number.isInteger(record.relatedPersonId) && record.relatedPersonId >= 0
+      && Number.isInteger(record.sourcePersonId) && record.sourcePersonId === record.relatedPersonId
+      && Number.isInteger(record.recipientPersonId) && record.recipientPersonId >= 0
+      && record.sourcePersonId !== record.recipientPersonId
+      && Number.isInteger(record.equipmentType) && validInt32(record.equipmentType)
+      && Number.isInteger(record.equipmentId) && record.equipmentId >= 0
+      && Array.isArray(payload) && payload.length === 5
+      && payload.every(validInt32) && payload[0] === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+      && payload[1] === record.sourcePersonId && payload[2] === record.recipientPersonId
+      && payload[3] === record.equipmentType && payload[4] === record.equipmentId;
+  }
   if (isRecord(record) && record.eventId === 566) {
     const validInt32 = (value) => Number.isInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff;
@@ -23935,6 +26295,20 @@ function isValidNativeSectHistoryRecord(record) {
       && payload.every(validInt32) && payload[0] === 566
       && payload[1] === record.relatedPersonId
       && payload[2] >= 0 && payload[2] <= 8
+      && typeof record.season === 'string';
+  }
+  if (isRecord(record) && record.eventId === 57) {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    return isValidNativeHistoryYearCapture(record)
+      && Number.isInteger(record.relatedPersonId) && record.relatedPersonId >= 0
+      && Array.isArray(payload) && payload.length === 6
+      && payload.every(validInt32) && payload[0] === 57
+      && payload[1] === record.relatedPersonId
+      && payload[2] >= -1 && payload[2] <= 7
+      && payload[3] >= 0
+      && payload[4] >= 0 && payload[4] <= 4 && payload[5] >= 0
       && typeof record.season === 'string';
   }
   if (isRecord(record) && record.eventId === 119) {
@@ -24259,6 +26633,25 @@ function isValidNativeSectHistoryRecord(record) {
       && record.payload.length === 3 && record.payload[1] === record.relatedPersonId
       && record.payload[2] === record.equipmentId;
   }
+  if (record.eventId === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+    && record.historyKind === 'native-adday-par0-gift') {
+    const validInt32 = (value) => Number.isInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const payload = record.payload;
+    return record.payloadOffset === 0 && isValidNativeHistoryYearCapture(record)
+      && typeof record.season === 'string'
+      && Number.isInteger(record.relatedPersonId) && record.relatedPersonId >= 0
+      && record.relatedPersonId === record.sourcePersonId
+      && Number.isInteger(record.sourcePersonId) && record.sourcePersonId >= 0
+      && Number.isInteger(record.recipientPersonId) && record.recipientPersonId >= 0
+      && record.sourcePersonId !== record.recipientPersonId
+      && Number.isInteger(record.equipmentType) && validInt32(record.equipmentType)
+      && Number.isInteger(record.equipmentId) && record.equipmentId >= 0
+      && Array.isArray(payload) && payload.length === 5
+      && payload.every(validInt32) && payload[0] === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT
+      && payload[1] === record.sourcePersonId && payload[2] === record.recipientPersonId
+      && payload[3] === record.equipmentType && payload[4] === record.equipmentId;
+  }
   if (record.eventId === NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT) {
     const expectedOffset = record.historyCategory === 5 ? 0 : record.historyCategory === 6 ? 1 : null;
     return expectedOffset !== null && record.payloadOffset === expectedOffset && record.payload.length === 5
@@ -24431,15 +26824,18 @@ function isValidNativeSectHistoryRecord(record) {
       && isValidNativeHistoryYearCapture(record);
   }
   if (record.eventId === 165 || record.eventId === 166) {
-    return record.payload.length === 3 && record.payload[1] >= 0 && record.payload[2] === record.relatedPersonId;
+    return record.payload.length === 3 && record.payload[0] === record.eventId
+      && isValidNativeNonnegativeInt32(record.payload[1])
+      && isValidNativeNonnegativeInt32(record.relatedPersonId)
+      && record.payload[2] === record.relatedPersonId;
   }
   if (record.eventId === 35 || record.eventId === 36) {
     return record.payload.length === 3 && record.payload[1] === record.relatedPersonId
       && record.payload[2] >= 0;
   }
   if (record.eventId === 167) {
-    return record.payload.length === 4 && record.payload[1] >= 0
-      && record.payload[2] >= 0 && record.payload[3] >= 0;
+    return record.payload.length === 4 && record.payload[0] === 167
+      && record.payload.slice(1).every(isValidNativeNonnegativeInt32);
   }
   if (NATIVE_DEATH_RELATION_EVENT_IDS.has(record.eventId)) {
     return NATIVE_EXILE_RELATION_CODES.has(record.relationCode)
@@ -24451,7 +26847,8 @@ function isValidNativeSectHistoryRecord(record) {
       && record.payload[3] === record.sourcePersonId;
   }
   if (record.eventId === 63 || record.eventId === 64) {
-    return Number.isInteger(record.sourcePersonId) && record.sourcePersonId >= 0
+    return isValidNativeHistoryYearCapture(record)
+      && Number.isInteger(record.sourcePersonId) && record.sourcePersonId >= 0
       && Number.isInteger(record.targetPersonId) && record.targetPersonId === record.relatedPersonId
       && record.payload.length === 3
       && record.payload[1] === record.sourcePersonId
@@ -24468,25 +26865,25 @@ function isValidNativeSectHistoryRecord(record) {
 
 function isValidNativeLegacyRecord(record) {
   return isRecord(record)
-    && Number.isInteger(record.id) && record.id >= 0 && record.id <= 0x7fffffff
+    && isValidNativeNonnegativeInt32(record.id)
     && (record.name === undefined || typeof record.name === 'string')
     && isRecord(record.cond)
     && ['c0', 'c1', 'c2', 'c3', 'c4'].every((key, index) => (
       isNativeConditionInt32Array(record.cond[key], NATIVE_PERSON_CONDITION_LENGTHS[index])
     ))
     && Array.isArray(record.effect) && record.effect.length === NATIVE_PERSON_EFFECT_LENGTH
-    && record.effect.every(isFiniteNumber);
+    && record.effect.every(isFiniteNativeSingle);
 }
 
 function isValidNativeBookRecord(record) {
   return isRecord(record)
-    && Number.isInteger(record.authorId) && record.authorId >= 0 && record.authorId <= 0x7fffffff
+    && Number.isInteger(record.authorId) && record.authorId >= -1 && record.authorId <= 0x7fffffff
     && isRecord(record.cond)
     && ['c0', 'c1', 'c2', 'c3', 'c4'].every((key, index) => (
       isNativeConditionInt32Array(record.cond[key], NATIVE_PERSON_CONDITION_LENGTHS[index])
     ))
     && Array.isArray(record.effect) && record.effect.length === NATIVE_PERSON_EFFECT_LENGTH
-    && record.effect.every(isFiniteNumber)
+    && record.effect.every(isFiniteNativeSingle)
     && Number.isInteger(record.selectedEffectIndex)
     && record.selectedEffectIndex >= 0 && record.selectedEffectIndex < NATIVE_PERSON_EFFECT_LENGTH
     && record.effect.every((value, index) => index === record.selectedEffectIndex || value === 0)
@@ -24501,12 +26898,13 @@ function isValidNativeBookRecord(record) {
 }
 
 function isValidNativeCombatState(combat) {
+  const startedAt = nativeInt64BigInt(combat?.startedAt);
   return isRecord(combat)
     && Number.isInteger(combat.targetIndex) && combat.targetIndex >= 0 && combat.targetIndex < NATIVE_FIGHT_TARGET_COUNT
     && Number.isInteger(combat.remainingXuns) && combat.remainingXuns >= 1 && combat.remainingXuns <= NATIVE_GAME_TABLES.fighttime
     && isFiniteNumber(combat.teamAttack) && combat.teamAttack >= 0
     && ['dangerous', 'ordinary', 'easy', 'unknown'].includes(combat.previewStatus)
-    && Number.isInteger(combat.startedAt) && combat.startedAt >= 0;
+    && startedAt !== null && startedAt >= 0n;
 }
 
 function normalizeEquipmentSlots(game, person) {
@@ -24574,21 +26972,23 @@ export function isValidGameSave(saved) {
     && saved.nativeAutoSelectMode !== NATIVE_AUTOSELECT_MODE.countdown
     && saved.nativeAutoSelectMode !== NATIVE_AUTOSELECT_MODE.immediate) return false;
   if (Object.hasOwn(saved, 'nativeYearCache')
-    && (!Number.isSafeInteger(saved.nativeYearCache)
-      || saved.nativeYearCache < -0x80000000 || saved.nativeYearCache > 0x7fffffff)) return false;
+    && !isNativeInt64(saved.nativeYearCache)) return false;
+  const savedNativeInts = saved.nativeSaveMaps?.ints;
+  if (savedNativeInts !== undefined
+    && (!isRecord(savedNativeInts) || !Object.values(savedNativeInts).every(isNativeInt64))) return false;
   if (Object.hasOwn(saved, 'nativeHistorySequenceNext')
     && (!Number.isSafeInteger(saved.nativeHistorySequenceNext) || saved.nativeHistorySequenceNext < 0)) return false;
   if (Object.hasOwn(saved, 'nativePromptSequence')
     && (!Number.isSafeInteger(saved.nativePromptSequence) || saved.nativePromptSequence < 0)) return false;
-  if (!Number.isInteger(saved.year) || saved.year < 1
+  if (!isNativeInt64(saved.year) || nativeInt64BigInt(saved.year) < 1n
     || !Number.isInteger(saved.month) || saved.month < 1 || saved.month > MONTHS_PER_YEAR
     || !Number.isInteger(saved.xun) || saved.xun < 1 || saved.xun > XUNS_PER_MONTH
     || !Number.isInteger(saved.season) || saved.season < 0 || saved.season >= SEASONS.length) return false;
-  if (!Number.isInteger(saved.seasonCount) || saved.seasonCount < 0) return false;
-  const xunOfYear = saved.seasonCount % NATIVE_XUNS_PER_YEAR;
-  if (saved.year !== Math.floor(saved.seasonCount / NATIVE_XUNS_PER_YEAR) + 1
-    || saved.month !== Math.floor(xunOfYear / XUNS_PER_MONTH) + 1
-    || saved.xun !== (xunOfYear % XUNS_PER_MONTH) + 1
+  const calendar = nativeInt64Calendar(saved.seasonCount);
+  if (!calendar) return false;
+  if (saved.year !== calendar.year
+    || saved.month !== calendar.month
+    || saved.xun !== calendar.xun
     || saved.season !== Math.floor((saved.month - 1) / (MONTHS_PER_YEAR / SEASONS.length))) return false;
   if (!isRecord(saved.guardFormation)
     || !Number.isInteger(saved.guardFormation.level) || saved.guardFormation.level < 0
@@ -24735,7 +27135,8 @@ export function isValidGameSave(saved) {
   if (!Array.isArray(saved.disciples) || saved.disciples.length < 1 || saved.disciples.length > 25_000) return false;
   const discipleIds = new Set();
   for (const person of saved.disciples) {
-    if (!isRecord(person) || !Number.isInteger(person.id) || discipleIds.has(person.id) || typeof person.name !== 'string') return false;
+    if (!isRecord(person) || !isValidNativeNonnegativeInt32(person.id)
+      || discipleIds.has(person.id) || typeof person.name !== 'string') return false;
     discipleIds.add(person.id);
     if (person.nativeImportedRecord !== undefined
       && (!isRecord(person.nativeImportedRecord)
@@ -24743,24 +27144,55 @@ export function isValidGameSave(saved) {
         || !Object.values(person.nativeImportedRecord).every((value) => isNativeJsonValue(value)))) return false;
     if (!Number.isInteger(person.realm) || person.realm < 0 || person.realm >= REALMS.length) return false;
     if (!Number.isInteger(person.layer) || person.layer < 0 || person.layer >= (REALM_STAGES[person.realm]?.length ?? 0)) return false;
-    if (!isFiniteNumber(person.exp) || !isFiniteNumber(person.feel) || !isFiniteNumber(person.attack)) return false;
-    if (!isFiniteNumber(person.hp) || !isFiniteNumber(person.maxHp) || !isFiniteNumber(person.injury) || !isFiniteNumber(person.dan)) return false;
+    if (!isFiniteNativeSingle(person.exp) || !isValidNativeInt32(person.feel)
+      || !isValidNativeInt32(person.attack)) return false;
+    if (!isFiniteNumber(person.hp) || !isFiniteNumber(person.maxHp)
+      || !isFiniteNumber(person.injury) || !isValidNativeInt32(person.dan)) return false;
     if (person.nativeCombatStatsInitialized !== undefined
       && typeof person.nativeCombatStatsInitialized !== 'boolean') return false;
     // A fresh founder reaches the first overview before any cday-derived
     // attack cap exists; only that explicit phase may persist zero atk/atkmax.
     if (person.nativeCombatStatsInitialized === false
       && (person.attack !== 0 || person.maxAttack !== 0)) return false;
-    if (person.maxAttack !== undefined && (!isFiniteNumber(person.maxAttack)
+    if (person.maxAttack !== undefined && (!isValidNativeNonnegativeInt32(person.maxAttack)
       || person.maxAttack < (person.nativeCombatStatsInitialized === false ? 0 : 1))) return false;
     if (person.linggenId !== undefined
       && (!Number.isInteger(person.linggenId) || person.linggenId < 0 || person.linggenId >= LINGGEN_GRADES.length)) return false;
     if (person.nativeLinggenFlags !== undefined
       && (!Array.isArray(person.nativeLinggenFlags) || person.nativeLinggenFlags.length !== 8
         || !person.nativeLinggenFlags.every((flag) => typeof flag === 'boolean'))) return false;
+    if (person.nativeLinggenDataKnown !== undefined && typeof person.nativeLinggenDataKnown !== 'boolean') return false;
+    if (person.nativeSexCode !== undefined
+      && (!Number.isInteger(person.nativeSexCode)
+        || person.nativeSexCode < -0x80000000 || person.nativeSexCode > 0x7fffffff)) return false;
+    if (person.nativeSexKnown !== undefined && typeof person.nativeSexKnown !== 'boolean') return false;
+    if (person.nativeSexKnown !== undefined) {
+      const supportedSex = person.nativeSexCode === 3 || person.nativeSexCode === 4;
+      if (!Number.isInteger(person.nativeSexCode)
+        || person.nativeSexKnown !== supportedSex
+        || person.sexCode !== (supportedSex ? person.nativeSexCode : null)) return false;
+    }
     if (person.nativeAppearance !== undefined
       && (!Array.isArray(person.nativeAppearance) || person.nativeAppearance.length !== 22
-        || !person.nativeAppearance.every(Number.isInteger))) return false;
+        || !person.nativeAppearance.every(isValidNativeInt32))) return false;
+    if (person.nativeFaceKey !== undefined
+      && (!Array.isArray(person.nativeFaceKey)
+        || !person.nativeFaceKey.every((value) => typeof value === 'string'))) return false;
+    if (person.nativePersonFaceKeyKnown !== undefined
+      && typeof person.nativePersonFaceKeyKnown !== 'boolean') return false;
+    if (person.nativePersonFaceKeyKnown === true && !Array.isArray(person.nativeFaceKey)) return false;
+    if (person.nativeFaceValue !== undefined
+      && (!Array.isArray(person.nativeFaceValue)
+        || !person.nativeFaceValue.every((value) => Number.isInteger(value)
+          && value >= -0x80000000 && value <= 0x7fffffff))) return false;
+    if (person.nativePersonFaceValueKnown !== undefined
+      && typeof person.nativePersonFaceValueKnown !== 'boolean') return false;
+    if (person.nativePersonFaceValueKnown === true && !Array.isArray(person.nativeFaceValue)) return false;
+    if (person.nativePersonFaceListsKnown !== undefined
+      && (typeof person.nativePersonFaceListsKnown !== 'boolean'
+        || (person.nativePersonFaceListsKnown === true
+          && (!Array.isArray(person.nativeFaceKey) || !Array.isArray(person.nativeFaceValue)
+            || person.nativeFaceKey.length !== person.nativeFaceValue.length)))) return false;
     if (person.nativeNameParts !== undefined
       && (!isRecord(person.nativeNameParts)
         || typeof person.nativeNameParts.namel !== 'string'
@@ -24769,21 +27201,43 @@ export function isValidGameSave(saved) {
       && (!Array.isArray(person.nativeFlags) || !person.nativeFlags.every((flag) => Number.isInteger(flag)
         && flag >= -0x80000000 && flag <= 0x7fffffff))) return false;
     if (person.nativeEnemyListKnown !== undefined && typeof person.nativeEnemyListKnown !== 'boolean') return false;
+    if (person.nativeRefriendsKnown !== undefined && typeof person.nativeRefriendsKnown !== 'boolean') return false;
+    if (person.nativeEnemyListPresent !== undefined && typeof person.nativeEnemyListPresent !== 'boolean') return false;
+    if (person.nativeEnemyListKnown === true && person.nativeEnemyListPresent === false) return false;
     if (person.nativeApprenticesKnown !== undefined && typeof person.nativeApprenticesKnown !== 'boolean') return false;
     if (person.nativeChildrenKnown !== undefined && typeof person.nativeChildrenKnown !== 'boolean') return false;
     if (person.nativeTagsKnown !== undefined && typeof person.nativeTagsKnown !== 'boolean') return false;
     if (person.nativeOverviewEligibilityKnown !== undefined
       && typeof person.nativeOverviewEligibilityKnown !== 'boolean') return false;
+    for (const field of [
+      'nativeLiveKnown', 'nativeOneventKnown', 'nativeIsPetKnown', 'nativeGuestKnown', 'nativeFlyKnown', 'nativeLeaveKnown',
+    ]) {
+      if (person[field] !== undefined && typeof person[field] !== 'boolean') return false;
+    }
+    if (person.nativeOverviewEligibilityKnown === true
+      && ['nativeLiveKnown', 'nativeIsPetKnown', 'nativeGuestKnown', 'nativeFlyKnown', 'nativeLeaveKnown']
+        .some((field) => person[field] === false)) return false;
     if (person.nativeType1 !== undefined && (!Number.isInteger(person.nativeType1) || person.nativeType1 < 0 || person.nativeType1 > 8)) return false;
     if (person.nativeOnChange !== undefined && typeof person.nativeOnChange !== 'boolean') return false;
     if (person.nativeOnStar !== undefined && typeof person.nativeOnStar !== 'boolean') return false;
     if (person.nativeBorn !== undefined && typeof person.nativeBorn !== 'boolean') return false;
+    if (person.nativeBornKnown !== undefined && typeof person.nativeBornKnown !== 'boolean') return false;
+    if (person.nativeBornKnown === true && typeof person.nativeBorn !== 'boolean') return false;
     if (person.nativeMaxAttackEstimated !== undefined && typeof person.nativeMaxAttackEstimated !== 'boolean') return false;
     if (person.nativePetId !== undefined
       && (!Number.isInteger(person.nativePetId) || person.nativePetId < -0x80000000 || person.nativePetId > 0x7fffffff)) return false;
     if (person.nativePetIdKnown !== undefined && typeof person.nativePetIdKnown !== 'boolean') return false;
+    if (person.nativeLvupTimeKnown !== undefined && typeof person.nativeLvupTimeKnown !== 'boolean') return false;
     if (person.nativeLvupTime !== undefined
       && (!Number.isInteger(person.nativeLvupTime) || person.nativeLvupTime < -0x80000000 || person.nativeLvupTime > 0x7fffffff)) return false;
+    if (person.nativeLinggenWorkKnown !== undefined && typeof person.nativeLinggenWorkKnown !== 'boolean') return false;
+    if (person.nativeLinggenWork !== undefined
+      && (!Array.isArray(person.nativeLinggenWork)
+        || ![0, 8].includes(person.nativeLinggenWork.length)
+        || !person.nativeLinggenWork.every((value) => Number.isInteger(value)
+          && value >= -0x80000000 && value <= 0x7fffffff))) return false;
+    if (person.nativeLinggenWorkKnown === true
+      && (!Array.isArray(person.nativeLinggenWork) || person.nativeLinggenWork.length !== 8)) return false;
     if (person.nativeFacePayloadValue !== undefined
       && (!Number.isInteger(person.nativeFacePayloadValue) || person.nativeFacePayloadValue < 4 || person.nativeFacePayloadValue > 8)) return false;
     if (person.nativeCreationCoverage !== undefined && typeof person.nativeCreationCoverage !== 'string') return false;
@@ -24792,6 +27246,14 @@ export function isValidGameSave(saved) {
     for (const field of ['nativeAgeKnown', 'nativeFamiKnown', 'nativeLevelKnown']) {
       if (person[field] !== undefined && typeof person[field] !== 'boolean') return false;
     }
+    if (person.nativeAgeKnown === true && !isValidNativeNonnegativeInt32(person.age)) return false;
+    if (person.fami !== undefined && person.fami !== null && !isValidNativeInt32(person.fami)) return false;
+    if (person.nativeFamiKnown === true && !isValidNativeInt32(person.fami)) return false;
+    if (person.nativeLevelKnown === true
+      && (!Number.isInteger(person.nativeLevelL) || person.nativeLevelL < 0
+        || person.nativeLevelL >= REALM_STAGES.length
+        || !Number.isInteger(person.nativeLevelS) || person.nativeLevelS < 0
+        || person.nativeLevelS >= (REALM_STAGES[person.nativeLevelL]?.length ?? 0))) return false;
     const hasLoadRepairIdentity = ['nativeLoadRepairCreatorId', 'nativeLoadRepairTargetId', 'nativeLoadRepairGeneratedAppearance']
       .some((field) => Object.hasOwn(person, field));
     if (hasLoadRepairIdentity
@@ -24808,13 +27270,20 @@ export function isValidGameSave(saved) {
         || person.nativeCreationCoverage !== 'partial-root-loadgame-creatperson-repair'
         || person.nativeAgeKnown !== true || person.nativeFamiKnown !== true
         || person.nativeLevelKnown !== true)) return false;
-    if (person.nativeExpSpeed !== undefined && !isFiniteNumber(person.nativeExpSpeed)) return false;
+    if (person.nativeExpSpeed !== undefined && !isFiniteNativeSingle(person.nativeExpSpeed)) return false;
     if (person.nativeExpSpeedProjectionKnown !== undefined
       && typeof person.nativeExpSpeedProjectionKnown !== 'boolean') return false;
-    if (person.nativeLvupsrate !== undefined && !isFiniteNumber(person.nativeLvupsrate)) return false;
+    if (person.nativeLvupsrate !== undefined && !isFiniteNativeSingle(person.nativeLvupsrate)) return false;
     if (person.nativeLvupsrateKnown !== undefined && typeof person.nativeLvupsrateKnown !== 'boolean') return false;
-    if (person.nativeLvupdrate !== undefined && !isFiniteNumber(person.nativeLvupdrate)) return false;
+    if (person.nativeLvupdrate !== undefined && !isFiniteNativeSingle(person.nativeLvupdrate)) return false;
     if (person.nativeLvupdrateKnown !== undefined && typeof person.nativeLvupdrateKnown !== 'boolean') return false;
+    if (person.nativeWorkVectorKnown !== undefined && typeof person.nativeWorkVectorKnown !== 'boolean') return false;
+    if (person.nativeWorkVectorKnown === true
+      && (!Array.isArray(person.nativeWork) || person.nativeWork.length !== 8
+        || !person.nativeWork.every(isFiniteNativeSingle))) return false;
+    if (person.nativeWorkVectorKnown === false
+      && Array.isArray(person.nativeWork) && person.nativeWork.length !== 0
+      && person.nativeWorkProjectionStatus !== 'partial-cday-refresh') return false;
     if (person.nativeWorkProjectionStatus !== undefined
       && (!['constructor-default', 'partial-cday-refresh'].includes(person.nativeWorkProjectionStatus)
         || !Array.isArray(person.nativeWork) || person.nativeWork.length !== 8
@@ -24835,14 +27304,12 @@ export function isValidGameSave(saved) {
       ['nativeMotherKnown', 'motherId'],
     ]) {
       if (person[knownKey] !== undefined && typeof person[knownKey] !== 'boolean') return false;
-      if (person[knownKey] === true
-        && (!Number.isInteger(person[valueKey]) || person[valueKey] < -1 || person[valueKey] > 0x7fffffff)) return false;
+      if (person[knownKey] === true && !isNativeRelationshipId(person[valueKey])) return false;
     }
     if (person.nativePartnerKnown !== undefined && typeof person.nativePartnerKnown !== 'boolean') return false;
     if (person.nativePartner0Known !== undefined && typeof person.nativePartner0Known !== 'boolean') return false;
     if (person.nativeRelationshipsKnown === true && person.nativePartner0Known === false) return false;
-    if (person.nativePartner0Known === true
-      && (!Number.isInteger(person.partner0) || person.partner0 < -1 || person.partner0 > 0x7fffffff)) return false;
+    if (person.nativePartner0Known === true && !isNativeRelationshipId(person.partner0)) return false;
     if (person.nativeEffectsRefreshComplete !== undefined
       && typeof person.nativeEffectsRefreshComplete !== 'boolean') return false;
     if (person.nativeEquipmentEffectsSynchronized !== undefined
@@ -24859,32 +27326,36 @@ export function isValidGameSave(saved) {
     if (person.isPet !== undefined && typeof person.isPet !== 'boolean') return false;
     if (person.leave !== undefined && typeof person.leave !== 'boolean') return false;
     if (person.onevent !== undefined && typeof person.onevent !== 'boolean') return false;
-    if (!Number.isInteger(person.nativeJob)) return false;
-    if (person.age !== undefined && (!Number.isInteger(person.age) || person.age < 0)) return false;
+    if (!Number.isInteger(person.nativeJob)
+      || person.nativeJob < -0x80000000 || person.nativeJob > 0x7fffffff) return false;
+    if (person.age !== undefined && !isValidNativeNonnegativeInt32(person.age)) return false;
     if (person.agecount !== undefined && (!Number.isInteger(person.agecount) || person.agecount < 0 || person.agecount > 0x7fffffff)) return false;
-    if (person.agedrug !== undefined && (!Number.isInteger(person.agedrug) || person.agedrug < 0)) return false;
-    if (person.eventTime !== undefined && (!Number.isInteger(person.eventTime) || person.eventTime < 0 || person.eventTime > 0x7fffffff)) return false;
-    if (person.eventNum !== undefined && (!Number.isInteger(person.eventNum) || person.eventNum < -1 || person.eventNum > 0x7fffffff)) return false;
+    if (person.agedrug !== undefined
+      && (!Number.isInteger(person.agedrug) || person.agedrug < -0x80000000 || person.agedrug > 0x7fffffff)) return false;
+    if (person.eventTime !== undefined
+      && (!Number.isInteger(person.eventTime) || person.eventTime < 0 || person.eventTime > 0x7fffffff)) return false;
+    if (person.eventNum !== undefined
+      && (!Number.isInteger(person.eventNum) || person.eventNum < -1 || person.eventNum > 0x7fffffff)) return false;
     if (typeof person.alive !== 'boolean' || typeof person.guest !== 'boolean' || typeof person.job !== 'string') return false;
     const isPeakMaster = person.job === 'peak-master' && isNativePeakMasterCode(person.nativeJob);
     if ((!JOBS.some((job) => job.id === person.job) && !isPeakMaster)
-      || !Array.isArray(person.tags) || !person.tags.every(Number.isInteger)) return false;
+      || !Array.isArray(person.tags) || !person.tags.every(isValidNativeInt32)) return false;
     if (!Array.isArray(person.effects) || person.effects.length !== 3
       || !person.effects.every((row) => Array.isArray(row)
-        && row.length === NATIVE_PERSON_EFFECT_LENGTH && row.every(isFiniteNumber))) return false;
+        && row.length === NATIVE_PERSON_EFFECT_LENGTH && isNativeSingleArray(row, NATIVE_PERSON_EFFECT_LENGTH))) return false;
     if (!Array.isArray(person.legacy)) return false;
-    if (person.partnerId !== null && !Number.isInteger(person.partnerId)) return false;
+    if (person.partnerId !== null && !isNativeRelationshipId(person.partnerId)) return false;
     if (typeof person.nativeRelationshipsKnown !== 'boolean'
       || (person.sexCode !== null && person.sexCode !== 3 && person.sexCode !== 4)
       || (person.nativeRelationshipsKnown
         && (person.nativePar0Known !== true || person.nativeEnemy0Known !== true
           || !hasCompleteNativeRelationshipState(person)))
       || (person.nativePar0Known !== undefined && typeof person.nativePar0Known !== 'boolean')
-      || (person.nativePar0Known === true && (!Number.isInteger(person.par0) || person.par0 < -1 || person.par0 > 0x7fffffff))
+      || (person.nativePar0Known === true && !isNativeRelationshipId(person.par0))
       || (person.nativeEnemy0Known !== undefined && typeof person.nativeEnemy0Known !== 'boolean')
-      || (person.nativeEnemy0Known === true && (!Number.isInteger(person.enemy0) || person.enemy0 < -1 || person.enemy0 > 0x7fffffff))
-      || !['par0', 'partner0', 'fatherId', 'motherId', 'enemy0'].every((key) => Number.isInteger(person[key]) && person[key] >= -1)
-      || (person.masterId !== undefined && (!Number.isInteger(person.masterId) || person.masterId < -1))
+      || (person.nativeEnemy0Known === true && !isNativeRelationshipId(person.enemy0))
+      || !['par0', 'partner0', 'masterId', 'fatherId', 'motherId', 'enemy0']
+        .every((key) => isNativeRelationshipId(person[key]))
       || (person.nativeLevelL !== undefined && (!Number.isInteger(person.nativeLevelL)
         || person.nativeLevelL < -0x80000000 || person.nativeLevelL > 0x7fffffff))
       || (person.nativeLevelS !== undefined && (!Number.isInteger(person.nativeLevelS)
@@ -24920,8 +27391,8 @@ export function isValidGameSave(saved) {
       || (person.nativeBookIds !== undefined && (!isIdArray(person.nativeBookIds)
         || !person.nativeBookIds.every((id) => id <= 0x7fffffff)))
       || (person.fami !== null && !Number.isInteger(person.fami))
-      || !['friends', 'refriends', 'enemies', 'childrenIds'].every((key) => isIdArray(person[key]))
-      || (person.apprenticeIds !== undefined && !isIdArray(person.apprenticeIds))
+      || !['friends', 'refriends', 'enemies', 'childrenIds'].every((key) => isNativeRelationshipIdList(person[key]))
+      || (person.apprenticeIds !== undefined && !isNativeRelationshipIdList(person.apprenticeIds))
       || ((person.nativeHistoryLatestArchiveSequence === undefined)
         !== (person.nativeHistoryLatestArchiveYear === undefined))
       || (person.nativeHistoryLatestArchiveSequence !== undefined
@@ -24938,7 +27409,7 @@ export function isValidGameSave(saved) {
       || new Set(person.equipmentIds.filter(Number.isInteger)).size !== person.equipmentIds.filter(Number.isInteger).length) return false;
     if (person.techniqueId !== null && !Number.isInteger(person.techniqueId)) return false;
     if (!Number.isInteger(person.nativeBookWriteProgress)
-      || person.nativeBookWriteProgress < 0 || person.nativeBookWriteProgress >= NATIVE_BOOK_WRITE_XUNS) return false;
+      || person.nativeBookWriteProgress < -0x80000000 || person.nativeBookWriteProgress > 0x7fffffff) return false;
   }
   if (saved.nativeDeadPersonIds?.some((id) => !discipleIds.has(id))) return false;
   const peakMasterCodes = saved.disciples
@@ -25007,18 +27478,33 @@ export function isValidGameSave(saved) {
     || !Object.entries(saved.resources.nativeItems).every(([id, count]) => /^\d+$/.test(id) && isFiniteNumber(count))) return false;
   if (!Array.isArray(saved.equipment) || !saved.equipment.every((item) => isRecord(item)
     && Number.isInteger(item.id) && typeof item.name === 'string' && typeof item.kind === 'string'
-    && (item.nativeId === undefined || (Number.isInteger(item.nativeId) && item.nativeId >= 0))
-    && (item.maker === undefined || Number.isInteger(item.maker))
+    && (item.nativeId === undefined || isValidNativeNonnegativeInt32(item.nativeId))
+    && (item.maker === undefined || (Number.isInteger(item.maker)
+      && item.maker >= -0x80000000 && item.maker <= 0x7fffffff))
+    && (item.nativeMakerKnown === undefined || typeof item.nativeMakerKnown === 'boolean')
+    && (item.nativeMakerKnown !== true || (Number.isInteger(item.maker)
+      && item.maker >= -0x80000000 && item.maker <= 0x7fffffff))
+    && (item.facekey === undefined || (Array.isArray(item.facekey)
+      && item.facekey.every((value) => typeof value === 'string')))
+    && (item.nativeFaceKeyKnown === undefined || typeof item.nativeFaceKeyKnown === 'boolean')
+    && (item.nativeFaceKeyKnown !== true || Array.isArray(item.facekey))
+    && (item.facevalue === undefined || (Array.isArray(item.facevalue)
+      && item.facevalue.every((value) => Number.isInteger(value)
+        && value >= -0x80000000 && value <= 0x7fffffff)))
+    && (item.nativeFaceValueKnown === undefined || typeof item.nativeFaceValueKnown === 'boolean')
+    && (item.nativeFaceValueKnown !== true || Array.isArray(item.facevalue))
     && (item.nativeOwnerKnown === undefined || typeof item.nativeOwnerKnown === 'boolean')
-    && (item.nativeOwner === undefined || (Number.isInteger(item.nativeOwner) && item.nativeOwner >= -2)
+    && (item.nativeOwner === undefined || (isValidNativeInt32(item.nativeOwner) && item.nativeOwner >= -2)
       || (item.nativeOwner === null && item.nativeOwnerKnown === false))
+    && (item.nativeOwnerRaw === undefined || item.nativeOwnerRaw === null
+      || isValidNativeInt32(item.nativeOwnerRaw))
     && (item.nativeOwnerKnown !== false || item.nativeOwner === null)
     && (item.nativeConditionsStatus === undefined || item.nativeConditionsStatus === 'unknown')
     && isFiniteNumber(item.attack) && isFiniteNumber(item.hp)
     && (item.cultivation === undefined || isFiniteNumber(item.cultivation))
     && (item.effects === undefined || (Array.isArray(item.effects)
       && (item.effects.length === 3 || item.effects.length === NATIVE_EQUIPMENT_EFFECT_LENGTH)
-      && item.effects.every(isFiniteNumber)))
+      && item.effects.every(isFiniteNativeSingle)))
     && (item.nativeConditionC1 === undefined || (Array.isArray(item.nativeConditionC1)
       && item.nativeConditionC1.length === 8
       && item.nativeConditionC1.every((value) => Number.isInteger(value) && value >= -0x80000000 && value <= 0x7fffffff)))
@@ -25031,19 +27517,38 @@ export function isValidGameSave(saved) {
     && (item.effectKeys === undefined || (Array.isArray(item.effectKeys)
       && item.effectKeys.every((id) => Number.isInteger(id) && id >= 0 && id < NATIVE_EQUIPMENT_EFFECT_LENGTH)))
     && (item.categoryId === undefined || (Number.isInteger(item.categoryId) && item.categoryId >= 0 && item.categoryId < EQUIPMENT_CATEGORIES.length))
+    && (item.nativeEquipmentType === undefined || (Number.isInteger(item.nativeEquipmentType)
+      && item.nativeEquipmentType >= -0x80000000 && item.nativeEquipmentType <= 0x7fffffff))
+    && (item.nativeEquipmentTypeKnown === undefined || typeof item.nativeEquipmentTypeKnown === 'boolean')
+    && (item.nativeEquipmentTypeKnown !== true || (Number.isInteger(item.nativeEquipmentType)
+      && item.nativeEquipmentType >= -0x80000000 && item.nativeEquipmentType <= 0x7fffffff))
     && (item.subtypeId === undefined || (Number.isInteger(item.subtypeId) && item.subtypeId >= 0 && item.subtypeId < 6))
     && (item.nativeType1 === undefined || (Number.isInteger(item.nativeType1) && item.nativeType1 >= 0 && item.nativeType1 < 6))
+    && (item.nativeType1Known === undefined || typeof item.nativeType1Known === 'boolean')
+    && (item.nativeType1Known !== true || (Number.isInteger(item.categoryId)
+      && Number.isInteger(item.nativeType1)
+      && item.nativeType1 < EQUIPMENT_CATEGORIES[item.categoryId].subtypes.length))
     && (item.categoryId === undefined || item.subtypeId === undefined
       || item.subtypeId < EQUIPMENT_CATEGORIES[item.categoryId].subtypes.length)
     && (item.forgeLevel === undefined || (Number.isInteger(item.forgeLevel) && item.forgeLevel >= 0 && item.forgeLevel < EQUIPMENT_TIERS.length))
     && (item.level === undefined || (Number.isInteger(item.level) && item.level >= 0 && item.level < NATIVE_GAME_TABLES.repaircost.length))
+    && (item.nativeEquipmentLevelKnown === undefined || typeof item.nativeEquipmentLevelKnown === 'boolean')
+    && (item.nativeEquipmentLevelKnown !== true || (Number.isInteger(item.level)
+      && item.level >= 0 && item.level < NATIVE_GAME_TABLES.repaircost.length))
     && (item.soul === undefined || (Number.isInteger(item.soul) && item.soul >= 0 && item.soul <= 0x7fffffff))
     && (item.prototypeSoulAwakened === undefined || typeof item.prototypeSoulAwakened === 'boolean')
+    && (item.nativeMarKnown === undefined || typeof item.nativeMarKnown === 'boolean')
+    && (item.nativeMarKnown !== true || typeof item.mar === 'boolean')
     && (item.mar === undefined || typeof item.mar === 'boolean')
-    && (item.soulb === undefined || typeof item.soulb === 'boolean'))) return false;
+    && (item.onchange === undefined || typeof item.onchange === 'boolean')
+    && (item.soulb === undefined || typeof item.soulb === 'boolean')
+    && (item.nativeSoulKnown === undefined || typeof item.nativeSoulKnown === 'boolean')
+    && (item.nativeSoulKnown !== true || (Number.isInteger(item.soul) && item.soul >= 0 && item.soul <= 0x7fffffff))
+    && (item.nativeSoulbKnown === undefined || typeof item.nativeSoulbKnown === 'boolean')
+    && (item.nativeSoulbKnown !== true || typeof item.soulb === 'boolean'))) return false;
   if (!Array.isArray(saved.techniques) || !saved.techniques.every((item) => isRecord(item)
     && Number.isInteger(item.id) && typeof item.name === 'string' && typeof item.description === 'string'
-    && isFiniteNumber(item.cultivation) && isNumberArray(item.effects, 3)
+    && isFiniteNumber(item.cultivation) && isNativeSingleArray(item.effects, 3)
     && (item.nativeWritten === undefined || typeof item.nativeWritten === 'boolean')
     && (item.nativeGenerationStatus === undefined
       || ['generated-partial', 'unknown-native-author', 'unknown-rng-result'].includes(item.nativeGenerationStatus))
@@ -25051,18 +27556,21 @@ export function isValidGameSave(saved) {
     && (item.nativeBookRecord === undefined || isValidNativeBookRecord(item.nativeBookRecord))
     && (item.nativeBookRecord === undefined || item.nativeGenerationStatus === 'generated-partial')
     && (item.nativeImportedRecord === undefined || (isRecord(item.nativeImportedRecord)
-      && Number.isInteger(item.nativeImportedRecord.nativeId) && item.nativeImportedRecord.nativeId >= 0
+      && isValidNativeNonnegativeInt32(item.nativeImportedRecord.nativeId)
       && Number.isInteger(item.nativeImportedRecord.authorId) && item.nativeImportedRecord.authorId >= -1
+      && item.nativeImportedRecord.authorId <= 0x7fffffff
       && isRecord(item.nativeImportedRecord.conditions)
       && ['c0', 'c1', 'c2', 'c3', 'c4'].every((key, index) => (
         isNativeConditionInt32Array(item.nativeImportedRecord.conditions[key], NATIVE_PERSON_CONDITION_LENGTHS[index])
       ))
-      && isNumberArray(item.nativeImportedRecord.effect, NATIVE_PERSON_EFFECT_LENGTH)))
+      && isNativeSingleArray(item.nativeImportedRecord.effect, NATIVE_PERSON_EFFECT_LENGTH)))
     && (item.nativeEffectRecipients === undefined || (isRecord(item.nativeEffectRecipients)
       && ['applied', 'conditionMismatch', 'unknown'].every((key) => Number.isInteger(item.nativeEffectRecipients[key])
         && item.nativeEffectRecipients[key] >= 0)))
     && (item.nativeWritten !== true || (Number.isInteger(item.nativeAuthorId) && discipleIds.has(item.nativeAuthorId)
-      && Number.isInteger(item.nativeCompletedAt) && item.nativeCompletedAt >= 0 && item.nativeCompletedAt <= saved.seasonCount)))) return false;
+      && isNativeInt64(item.nativeCompletedAt)
+      && nativeInt64BigInt(item.nativeCompletedAt) >= 0n
+      && nativeInt64BigInt(item.nativeCompletedAt) <= nativeInt64BigInt(saved.seasonCount))))) return false;
   if (!isRecord(saved.config) || !isNumberArray(saved.config.expThresholds, REALMS.length)
     || !Array.isArray(saved.config.breakthroughRates) || saved.config.breakthroughRates.length !== REALMS.length
     || !saved.config.breakthroughRates.every((row, index) => isNumberArray(row, REALM_STAGES[index].length)
@@ -25098,7 +27606,7 @@ export function isValidGameSave(saved) {
   }
   if (Object.hasOwn(saved, 'workManagers')) return false;
   if (!isRecord(saved.meritLevels) || !isFiniteNumber(saved.meritLevels.breakthrough) || !isFiniteNumber(saved.meritLevels.cultivation)) return false;
-  if (!isNumberArray(saved.rootEffect, NATIVE_ROOT_EFFECT_LENGTH) || !Array.isArray(saved.log) || saved.log.length > 1000) return false;
+  if (!isNativeSingleArray(saved.rootEffect, NATIVE_ROOT_EFFECT_LENGTH) || !Array.isArray(saved.log) || saved.log.length > 1000) return false;
   if (saved.nativeHistoryEvents !== undefined && (!Array.isArray(saved.nativeHistoryEvents)
     || !saved.nativeHistoryEvents.every(isValidNativeSectHistoryRecord))) return false;
   const equipmentCategoryIds = EQUIPMENT_CATEGORIES.map(({ id }) => String(id));
@@ -25198,6 +27706,73 @@ function removeSyntheticNativeImportNotice(game) {
   return log.length === game.log.length ? game : { ...game, log };
 }
 
+function markLegacyImportedEquipmentKnownnessUnknown(saved) {
+  if (!isRecord(saved?.nativeImportMetadata) || !Array.isArray(saved.equipment)) return saved;
+  let migrated = null;
+  for (const [index, item] of saved.equipment.entries()) {
+    if (!isRecord(item) || item.nativeSaveRecordProjectable === true || !Number.isInteger(item.nativeId)) continue;
+    const missingMarkers = [
+      'nativeMarKnown', 'nativeSoulKnown', 'nativeSoulbKnown',
+      'nativeEquipmentTypeKnown', 'nativeType1Known', 'nativeEquipmentLevelKnown', 'nativeMakerKnown',
+      'nativeFaceKeyKnown', 'nativeFaceValueKnown',
+    ]
+      .filter((field) => item[field] === undefined);
+    const makerIsInt32 = Number.isInteger(item.maker)
+      && item.maker >= -0x80000000 && item.maker <= 0x7fffffff;
+    const faceKeyIsValid = Array.isArray(item.facekey)
+      && item.facekey.every((value) => typeof value === 'string');
+    const faceValueIsValid = Array.isArray(item.facevalue)
+      && item.facevalue.every((value) => Number.isInteger(value)
+        && value >= -0x80000000 && value <= 0x7fffffff);
+    if (missingMarkers.length === 0 && makerIsInt32 && faceKeyIsValid && faceValueIsValid) continue;
+    migrated ??= clone(saved);
+    for (const field of missingMarkers) migrated.equipment[index][field] = false;
+    if (!makerIsInt32) {
+      migrated.equipment[index].maker = -1;
+      migrated.equipment[index].nativeMakerKnown = false;
+    }
+    if (!faceKeyIsValid) {
+      migrated.equipment[index].facekey = [];
+      migrated.equipment[index].nativeFaceKeyKnown = false;
+    }
+    if (!faceValueIsValid) {
+      migrated.equipment[index].facevalue = [];
+      migrated.equipment[index].nativeFaceValueKnown = false;
+    }
+  }
+  return migrated ?? saved;
+}
+
+function markLegacyImportedPersonFaceListsUnknown(saved) {
+  if (!isRecord(saved?.nativeImportMetadata) || !Array.isArray(saved.disciples)) return saved;
+  let migrated = null;
+  for (const [index, person] of saved.disciples.entries()) {
+    if (!isRecord(person) || !isRecord(person.nativeImportedRecord)) continue;
+    const faceKeyIsValid = Array.isArray(person.nativeFaceKey)
+      && person.nativeFaceKey.every((value) => typeof value === 'string');
+    const faceValueIsValid = Array.isArray(person.nativeFaceValue)
+      && person.nativeFaceValue.every((value) => Number.isInteger(value)
+        && value >= -0x80000000 && value <= 0x7fffffff);
+    const markerUpdates = [
+      ['nativePersonFaceKeyKnown', false],
+      ['nativePersonFaceValueKnown', false],
+    ].filter(([field]) => person[field] === undefined || typeof person[field] !== 'boolean');
+    if (markerUpdates.length === 0 && faceKeyIsValid && faceValueIsValid) continue;
+    migrated ??= clone(saved);
+    const migratedPerson = migrated.disciples[index];
+    for (const [field, value] of markerUpdates) migratedPerson[field] = value;
+    if (!faceKeyIsValid) {
+      migratedPerson.nativeFaceKey = [];
+      migratedPerson.nativePersonFaceKeyKnown = false;
+    }
+    if (!faceValueIsValid) {
+      migratedPerson.nativeFaceValue = [];
+      migratedPerson.nativePersonFaceValueKnown = false;
+    }
+  }
+  return migrated ?? saved;
+}
+
 function synchronizeNativeFloatMapProjection(game) {
   const sourceFloats = game?.nativeFloats;
   const sourceSavedFloats = game?.nativeSaveMaps?.floats;
@@ -25246,7 +27821,11 @@ function synchronizeNativeFloatMapProjection(game) {
 }
 
 function finishMigratedGameSave(migrated) {
-  const normalized = synchronizeNativeFloatMapProjection(removeSyntheticNativeImportNotice(migrated));
+  const normalized = markLegacyImportedPersonFaceListsUnknown(
+    markLegacyImportedEquipmentKnownnessUnknown(
+      synchronizeNativeFloatMapProjection(removeSyntheticNativeImportNotice(migrated)),
+    ),
+  );
   if (!migrateNativeDrugInventory(normalized) || !isValidGameSave(normalized)) return null;
   return refreshNativeAttackCaps(normalized);
 }
@@ -25262,10 +27841,56 @@ function synchronizeNativeWorkCountProjection(game) {
   }
 }
 
+function migrateLegacyPersonalHistoryInputs(saved) {
+  if (!Array.isArray(saved?.disciples)) return saved;
+  const corrections = [];
+  for (const [personIndex, person] of saved.disciples.entries()) {
+    if (!Array.isArray(person?.nativeHistoryEvents)) continue;
+    for (const [eventIndex, event] of person.nativeHistoryEvents.entries()) {
+      const payload = event?.nativeInputPayload;
+      if (!Array.isArray(payload) || payload.some((value) => !Number.isInteger(value)
+        || value < -0x80000000 || value > 0x7fffffff) || event.payloadOffset !== 1) continue;
+      if (NATIVE_DEATH_RELATION_EVENT_IDS.has(event?.eventId) && payload.length === 5
+        && event.nativeYearKnown === true && isValidNativeHistoryYearCapture(event)
+        && payload[0] === event.nativeYear && payload[1] === event.eventId
+        && payload[2] === person.id && event.relatedPersonId === person.id
+        && NATIVE_EXILE_RELATION_CODES.has(event.relationCode) && payload[3] === event.relationCode
+        && Number.isInteger(event.sourcePersonId) && event.sourcePersonId >= 0
+        && event.sourcePersonId <= 0x7fffffff && payload[4] === event.sourcePersonId) {
+        corrections.push({ personIndex, eventIndex, nativeInputPayload: [payload[0], payload[1], payload[3], payload[4]] });
+        continue;
+      }
+      if (event?.eventId === 70 && payload.length === 4
+        && event.nativeYearKnown === true && isValidNativeHistoryYearCapture(event)
+        && Number.isSafeInteger(event.nativeYear) && payload[0] === 0 && event.nativeYear !== 0
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every((value) => Number.isInteger(value)
+          && value >= -0x80000000 && value <= 0x7fffffff)
+        && event.payload[0] === 70 && event.payload[1] >= 0 && event.payload[2] === person.id
+        && event.payload[1] !== person.id && event.relatedPersonId === person.id
+        && payload[1] === 70 && payload[2] === event.payload[1] && payload[3] === person.id) {
+        corrections.push({ personIndex, eventIndex, nativeInputPayload: [event.nativeYear, ...payload.slice(1)] });
+      }
+    }
+  }
+  if (corrections.length === 0) return saved;
+  const migrated = clone(saved);
+  for (const { personIndex, eventIndex, nativeInputPayload } of corrections) {
+    migrated.disciples[personIndex].nativeHistoryEvents[eventIndex].nativeInputPayload = nativeInputPayload;
+  }
+  return migrated;
+}
+
 export function migrateGameSave(saved) {
   if (!isRecord(saved)) return null;
   if (saved.version === SAVE_VERSION) {
-    const normalized = synchronizeNativeFloatMapProjection(removeSyntheticNativeImportNotice(saved));
+    const normalized = migrateLegacyPersonalHistoryInputs(
+      markLegacyImportedPersonFaceListsUnknown(
+        markLegacyImportedEquipmentKnownnessUnknown(
+          synchronizeNativeFloatMapProjection(removeSyntheticNativeImportNotice(saved)),
+        ),
+      ),
+    );
     if (Array.isArray(normalized.disciples)) {
       for (const person of normalized.disciples) normalizeNativeRelationshipScalarKnownness(person);
     }
@@ -25436,13 +28061,19 @@ export function migrateGameSave(saved) {
   // Save versions 1–5 treated four prototype seasons as a year. Native
   // root.redate maps its `time` counter to 12 months and 36 xun per year.
   // Preserve the saved tick count, then rebuild the calendar from native cadence.
-  if (!Number.isInteger(migrated.seasonCount) || migrated.seasonCount < 0) {
-    const legacyYear = Number.isInteger(migrated.year) && migrated.year > 0 ? migrated.year : 1;
+  const savedNativeTime = nativeInt64BigInt(migrated.seasonCount);
+  if (savedNativeTime === null || savedNativeTime < 0n) {
+    const legacyYearValue = nativeInt64BigInt(migrated.year);
+    const legacyYear = legacyYearValue !== null && legacyYearValue > 0n ? legacyYearValue : 1n;
     const legacySeason = Number.isInteger(migrated.season) && migrated.season >= 0 && migrated.season < SEASONS.length
       ? migrated.season
       : 0;
-    migrated.seasonCount = Math.max(0, (legacyYear - 1) * NATIVE_XUNS_PER_YEAR
-      + legacySeason * NATIVE_XUNS_PER_YEAR / SEASONS.length);
+    const reconstructedTime = (legacyYear - 1n) * BigInt(NATIVE_XUNS_PER_YEAR)
+      + BigInt(legacySeason * NATIVE_XUNS_PER_YEAR / SEASONS.length);
+    migrated.seasonCount = reconstructedTime <= (1n << 63n) - 1n
+      ? nativeInt64Value(reconstructedTime) : 0;
+  } else {
+    migrated.seasonCount = nativeInt64Value(savedNativeTime);
   }
   syncCalendarFromXunCount(migrated);
 
@@ -25474,7 +28105,7 @@ export function migrateGameSave(saved) {
 
 export function loadSavedGame(storage = globalThis.localStorage) {
   try {
-    const current = JSON.parse(storage?.getItem(SAVE_KEY) ?? 'null');
+    const current = parseLosslessJson(storage?.getItem(SAVE_KEY) ?? 'null');
     if (current?.persistenceStore === 'indexeddb') return null;
   } catch {
     // Continue through the versioned recovery keys for ordinary malformed saves.
@@ -25483,7 +28114,7 @@ export function loadSavedGame(storage = globalThis.localStorage) {
     try {
       const raw = storage?.getItem(key);
       if (!raw) continue;
-      const saved = migrateGameSave(JSON.parse(raw));
+      const saved = migrateGameSave(parseLosslessJson(raw));
       if (!saved) continue;
       if (key !== SAVE_KEY) saveGame(saved, storage);
       return saved;
@@ -25496,17 +28127,24 @@ export function loadSavedGame(storage = globalThis.localStorage) {
 
 export function saveGame(game, storage = globalThis.localStorage) {
   try {
-    storage?.setItem(SAVE_KEY, JSON.stringify(createGamePersistenceSnapshot(game)));
+    storage?.setItem(SAVE_KEY, stringifyLosslessJson(createGamePersistenceSnapshot(game)));
     return Boolean(storage);
   } catch {
     return false;
   }
 }
 
-/** Snapshot browser saves without the session-only sect history UI records. */
+/** Snapshot browser saves without the session-only sect feed or runtime-list marker. */
 export function createGamePersistenceSnapshot(game) {
   if (!isRecord(game)) return game;
-  return { ...game, nativeHistoryEvents: [] };
+  const disciples = Array.isArray(game.disciples)
+    ? game.disciples.map((person) => {
+      if (!isRecord(person) || !Object.hasOwn(person, 'nativeRuntimeHistoryNonempty')) return person;
+      const { nativeRuntimeHistoryNonempty: _runtimeHistory, ...savedPerson } = person;
+      return savedPerson;
+    })
+    : game.disciples;
+  return { ...game, disciples, nativeHistoryEvents: [] };
 }
 
 const LARGE_SAVE_DATABASE = 'wordgame-local-save-v1';
@@ -25575,7 +28213,7 @@ export async function loadSavedGameAsync(storage = globalThis.localStorage, inde
     const database = await openLargeSaveDatabase(indexedDB);
     const record = database ? await readLargeSave(database) : null;
     if (typeof record?.serialized === 'string') {
-      const migrated = migrateGameSave(JSON.parse(record.serialized));
+      const migrated = migrateGameSave(parseLosslessJson(record.serialized));
       if (migrated) return migrated;
     }
   } catch {
@@ -25590,7 +28228,7 @@ export async function loadNativeSaveArchiveAsync(indexedDB = globalThis.indexedD
   try {
     const database = await openLargeSaveDatabase(indexedDB);
     const record = database ? await readLargeSave(database, NATIVE_ARCHIVE_STORE) : null;
-    return typeof record?.serialized === 'string' ? JSON.parse(record.serialized) : null;
+    return typeof record?.serialized === 'string' ? parseLosslessJson(record.serialized) : null;
   } catch {
     return null;
   }
@@ -25601,12 +28239,12 @@ export async function saveGameAsync(game, storage = globalThis.localStorage, ind
   if (!indexedDB) return nativeArchive ? false : saveGame(game, storage);
   let serialized;
   try {
-    serialized = JSON.stringify(createGamePersistenceSnapshot(game));
+    serialized = stringifyLosslessJson(createGamePersistenceSnapshot(game));
     const byteLength = new TextEncoder().encode(serialized).length;
     const nativeArchiveRecord = nativeArchive ? {
       version: 1,
       savedAt: Date.now(),
-      serialized: JSON.stringify(nativeArchive),
+      serialized: stringifyLosslessJson(nativeArchive),
       tableNames: Object.keys(nativeArchive),
       recordCounts: Object.fromEntries(Object.entries(nativeArchive).map(([name, table]) => [name, table?.records?.length ?? 0])),
     } : null;
@@ -25639,7 +28277,7 @@ export async function saveNewGameSnapshotAsync(game, storage = globalThis.localS
   let serialized;
   let byteLength;
   try {
-    serialized = JSON.stringify(createGamePersistenceSnapshot(game));
+    serialized = stringifyLosslessJson(createGamePersistenceSnapshot(game));
     if (typeof serialized !== 'string') return false;
     byteLength = new TextEncoder().encode(serialized).length;
   } catch {
@@ -25688,7 +28326,7 @@ export async function loadNewGameSnapshotAsync(storage = globalThis.localStorage
         || !Number.isFinite(record.savedAt) || record.savedAt >= currentRecord.savedAt);
       if (typeof record?.serialized === 'string' && !snapshotIsCurrent) return null;
       if (snapshotIsCurrent && typeof record.serialized === 'string') {
-        const migrated = migrateGameSave(JSON.parse(record.serialized));
+        const migrated = migrateGameSave(parseLosslessJson(record.serialized));
         if (migrated) return migrated;
       }
     } catch {
@@ -25699,7 +28337,7 @@ export async function loadNewGameSnapshotAsync(storage = globalThis.localStorage
   try {
     const raw = storage?.getItem(NEW_GAME_SNAPSHOT_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
+    const parsed = parseLosslessJson(raw);
     if (parsed?.persistenceStore === 'indexeddb') return null;
     return migrateGameSave(parsed);
   } catch {
@@ -25729,7 +28367,7 @@ export async function hasNewGameSnapshotAsync(storage = globalThis.localStorage,
   try {
     const raw = storage?.getItem(NEW_GAME_SNAPSHOT_KEY);
     if (!raw) return false;
-    const parsed = JSON.parse(raw);
+    const parsed = parseLosslessJson(raw);
     if (parsed?.persistenceStore === 'indexeddb') return false;
     return Boolean(migrateGameSave(parsed));
   } catch {

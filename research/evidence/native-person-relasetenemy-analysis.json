@@ -55,9 +55,10 @@
   },
   "prototype_status": {
     "status": "INTEGRATED_WITH_EXPLICIT_UNKNOWN_INPUTS",
-    "implementation": "advanceNativeAddayPartnerBreakthrough invokes a hash-pinned relasetenemy projection after partner.dead(currentPerson.id); it uses nativeCheckLive, preserves scalar/list traversal order, removes only the passed person ID from relatives' enemy arrays, marks each visited relative changed, and stops at the first live relative whose enemy list is unknown.",
+    "implementation": "advanceNativeAddayPartnerBreakthrough invokes a hash-pinned relasetenemy projection after partner.dead(currentPerson.id); it uses nativeCheckLiveWithKnownPrefix, preserves scalar/list traversal order, removes only the passed person ID from relatives' enemy arrays, marks each visited relative changed, and stops at the first unresolved checklive or enemy-list control-flow boundary.",
     "limitations": [
       "The prototype can only apply this operation when the deceased person's relationship snapshot and each visited live relative's enemy list are explicitly known.",
+      "An unresolved root.checklive lifecycle field stops the ordered traversal before later relatives are mutated; this preserves the known prefix but does not infer the original runtime's output beyond it.",
       "The surrounding native person.dead relation/event, legacy and equipment effects retain their separately tracked limitations.",
       "Unity process-state parity and controlled original-app output comparison are not established by static analysis."
     ]

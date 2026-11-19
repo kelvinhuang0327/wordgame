@@ -20,7 +20,6 @@ ROOT_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root
 RESOURCE_SAMPLE = PROJECT / "research/private/samples/resources.assets-40-af.json"
 CALLBACK_REPORT = PROJECT / "research/evidence/native-event51-callback-analysis.json"
 TOKEN_REPORT = PROJECT / "research/evidence/native-history-token-resolution-analysis.json"
-RESOURCE_REPORT = PROJECT / "research/evidence/native-history-text-resources-analysis.json"
 REA_SLICE = PROJECT / ".research-cache/rea-focus/history-event52-sect-formatter-ad2970.bin"
 REA_BUNDLE = PROJECT / ".research-cache/rea-focus/history-event52-sect-rea-evidence.json"
 OUTPUT = PROJECT / "research/evidence/native-event52-sect-history-analysis.json"
@@ -31,9 +30,8 @@ EXPECTED_HASHES = {
     HISTORY_ISIL: "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
     ROOT_ISIL: "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
     RESOURCE_SAMPLE: "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
-    CALLBACK_REPORT: "5f16b73bf1dd10f863534e91206f0b3402920ff615c929b12e78d7606593448f",
+    CALLBACK_REPORT: "edd47e7602d967e72fe8fd89febe3fb8a3e07e941fc7d8c890cee90319f9ade6",
     TOKEN_REPORT: "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
-    RESOURCE_REPORT: "0ce94a5ece43f2ab2bf11265330ff085049a13ae016f705dbda0806d7710ba8e",
     REA_SLICE: "f9ab560e5a9e4e8e151cbc232e973d0e4dc30dedea5f625e8d7f175c69574d34",
     REA_BUNDLE: "04fa6b3a1cdc3ebecd29fa38b8b4963867446557b02abc9950211f8c5aac94af",
 }
@@ -95,7 +93,6 @@ def main() -> None:
     root = method_body(ROOT_ISIL.read_text(encoding="utf-8"), "System.Void addhistorya(System.Int32[] list)")
     callback = json.loads(CALLBACK_REPORT.read_text(encoding="utf-8"))
     token_report = json.loads(TOKEN_REPORT.read_text(encoding="utf-8"))
-    resources = json.loads(RESOURCE_REPORT.read_text(encoding="utf-8"))
     resource_sample = json.loads(RESOURCE_SAMPLE.read_text(encoding="utf-8"))
     bundle = json.loads(REA_BUNDLE.read_text(encoding="utf-8"))
 
@@ -202,11 +199,9 @@ def main() -> None:
     }
     if sample_text != expected_text:
         raise ValueError(f"event-52 localized text changed: {sample_text}")
-    candidates = resources.get("resource_asset", {}).get("candidates", [])
-    if not any(row.get("event_id") == 52 and row.get("key") == "eventt520"
-               and row.get("text_sha256") == "7b5bb568c34c12b32c008480106ecfdc1a3b627c011c285934b23e06395b94d1"
-               for row in candidates):
-        raise ValueError("eventt520 resource candidate hash changed")
+    eventt520_sha256 = hashlib.sha256(sample_text["eventt520"].encode("utf-8")).hexdigest()
+    if eventt520_sha256 != "7b5bb568c34c12b32c008480106ecfdc1a3b627c011c285934b23e06395b94d1":
+        raise ValueError("eventt520 localized resource hash changed")
 
     bindings = []
     for key, (slot, expected_index) in RESOURCE_SLOTS.items():

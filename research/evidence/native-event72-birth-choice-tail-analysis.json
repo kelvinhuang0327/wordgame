@@ -84,7 +84,7 @@
     "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
-    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160"
+    "research/evidence/native-doevent-71-72-analysis.json": "2c8b83d0e9534c27505d65e4a3ac7cae442e4e4f41de6a3d44b17bae151b3f87"
   },
   "limitations": [
     "The callback and setter control flow is statically pinned; a controlled original-app callback replay was not performed.",

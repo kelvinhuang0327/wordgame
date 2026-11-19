@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { advanceNativeLeaveEvent as nativeAdvanceNativeLeaveEvent, advanceSeason as nativeAdvanceSeason, createGame, createNativeAddayGuest as nativeCreateNativeAddayGuest, currentSeasonLabel, getExplorationStatus, getNativeMainPeakUpgrade, getProductionXunCosts, isValidGameSave, loadNativeSaveArchiveAsync, migrateGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, NATIVE_BOOK_WRITE_XUNS, SAVE_KEY, setBookWriter, setExplorationLeader } from '../src/game.mjs';
+import { advanceNativeLeaveEvent as nativeAdvanceNativeLeaveEvent, advanceSeason as nativeAdvanceSeason, createGame, createNativeAddayGuest as nativeCreateNativeAddayGuest, currentSeasonLabel, getExplorationStatus, getNativeMainPeakUpgrade, getProductionXunCosts, isValidGameSave, loadSavedGame, loadSavedGameAsync, loadNativeSaveArchiveAsync, migrateGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, NATIVE_BOOK_WRITE_XUNS, SAVE_KEY, saveGameAsync, setBookWriter, setExplorationLeader } from '../src/game.mjs';
 import { EQUIPMENT_CATEGORIES, EQUIPMENT_TIERS, NATIVE_AUTOSELECT_MODE, NATIVE_EQUIPMENT_EFFECT_LENGTH, NATIVE_FAMILY_NAMES, NATIVE_INITIAL_TRAIT_IDS, NATIVE_INITIAL_TRAIT_GONGDE_ADJUSTMENTS, NATIVE_RESOURCE_LABELS } from '../src/data.mjs';
 import { decodeNativeWorkRoleCode } from '../src/native-roles.mjs';
+import { parseLosslessJson } from '../src/native-int64.mjs';
 import { NATIVE_HELP_CONTENT } from '../src/native-help-content.mjs';
 import { generateNativeEquipmentSoulFace } from '../src/native-person-appearance.mjs';
 import { createNativeUnityRandom, setNativeUnityRandomSource } from '../src/native-unity-rng.mjs';
@@ -48,6 +49,24 @@ function markNativeApprenticeListsKnownForFixture(game) {
   for (const person of game.disciples ?? []) {
     person.apprenticeIds ??= [];
     person.nativeApprenticesKnown = true;
+    // These UI cases advance a guest timer that is checked before per-person
+    // adday. Give the earlier relationship-proposal pass complete fixture
+    // inputs and a job that misses the event-81 creator branch, so the guest
+    // expiry assertion is not gated by an unrelated unknown RNG prefix.
+    person.nativeRelationshipsKnown = true;
+    person.nativePartnerKnown = true;
+    person.partnerId ??= null;
+    person.nativeMasterKnown = true;
+    person.masterId ??= -1;
+    person.nativeEnemy0Known = true;
+    person.enemy0 ??= -1;
+    person.nativeLevelL ??= 0;
+    person.nativeTagsKnown = true;
+    person.nativeFriendsKnown = true;
+    person.tags ??= [];
+    person.friends ??= [];
+    person.refriends ??= [];
+    person.nativeJob = 1;
   }
 }
 
@@ -60,6 +79,9 @@ let fightteamRosterNode = null;
 let simulateFightteamRosterReplacement = false;
 let bookWriterFocusCount = 0;
 const bookWriterSelectNode = { focus() { bookWriterFocusCount += 1; } };
+let nativeMarketFocusButton = null;
+let nativeMarketFocusButtonSelector = null;
+let nativeMarketFocusHeading = null;
 let renderedAppMarkup = '';
 const app = {
   get innerHTML() { return renderedAppMarkup; },
@@ -74,6 +96,11 @@ const app = {
     if (selector === '[data-native-initial-gongde-total]') return nativeTraitGongdeTotal;
     if (selector === '[data-fightteam-roster]') return fightteamRosterNode;
     if (selector === '[data-book-writer]') return bookWriterSelectNode;
+    if (selector.startsWith('[data-action="native-market-trade"]')) {
+      nativeMarketFocusButtonSelector = selector;
+      return nativeMarketFocusButton;
+    }
+    if (selector === '.native-market-hero h1') return nativeMarketFocusHeading;
     return null;
   },
 };
@@ -186,6 +213,7 @@ function createMemoryIndexedDB() {
     },
   };
   return {
+    currentSave() { return stores.get('saves')?.get('current'); },
     open() {
       const request = { result: database };
       queueMicrotask(() => {
@@ -196,6 +224,8 @@ function createMemoryIndexedDB() {
     },
   };
 }
+
+const memoryIndexedDB = createMemoryIndexedDB();
 
 globalThis.localStorage = {
   getItem(key) {
@@ -312,6 +342,67 @@ test('功德設施 UI exposes verified facilities and persists the shared native
     assert.match(toast.textContent, /靈泉升至第 2 階，扣除 2 功德/);
   } finally {
     saved = savedBeforeUpgrade;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });
+  }
+});
+
+test('library breakthrough panel uses the native gd8 ledger when native state is present', async () => {
+  const savedBeforeUpgrade = saved;
+  try {
+    const fixture = createGame('冥思閣原生帳本 UI 測試');
+    fixture.nativeSaveMaps = { sf: { gongde: 5, gd8: 2 }, ints: {}, flags: {}, floats: {} };
+    fixture.rootEffect[8] = 2;
+    fixture.nativeRootEffectKnown = true;
+    fixture.nativeRootEffectInputsKnown = true;
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'library' } }) } });
+
+    assert.match(app.innerHTML, /data-native-upgrade-key="gd8"/);
+    assert.match(app.innerHTML, /冥思閣・gd8[\s\S]*?突破護持・第 2 階/);
+    assert.match(app.innerHTML, /目前第 2 階・突破成功率增加 2%・功德 5/);
+    assert.match(app.innerHTML, /data-action="upgrade-merit">升級冥思閣・3 功德/);
+    assert.doesNotMatch(app.innerHTML, /輪迴功德台/,
+      'a native ledger does not display the prototype-only merit-level panel');
+
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'upgrade-merit' } }) } });
+    const upgradedSave = JSON.parse(saved);
+    assert.equal(upgradedSave.nativeSaveMaps.sf.gd8, 3);
+    assert.equal(upgradedSave.nativeSaveMaps.sf.gongde, 2);
+    assert.equal(upgradedSave.meritLevels.breakthrough, fixture.meritLevels.breakthrough,
+      'the native callback leaves the prototype merit-level field untouched');
+    assert.equal(upgradedSave.rootEffect[8], 2,
+      'the cached effect remains until the next processed xun');
+    assert.equal(upgradedSave.nativeRootEffectKnown, true);
+    assert.match(toast.textContent, /冥思閣升至第 3 階，扣除 3 功德/);
+    assert.match(app.innerHTML, /data-action="upgrade-merit" disabled aria-disabled="true"/,
+      'the next native upgrade disables when the sf.gongde balance is insufficient');
+  } finally {
+    saved = savedBeforeUpgrade;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });
+  }
+});
+
+test('legacy local root-effect override disables native gd0–gd10 upgrades but keeps gd11 active', async () => {
+  const savedBeforeFixture = saved;
+  try {
+    const fixture = createGame('舊突破快取覆蓋保護 UI 測試');
+    fixture.nativeSaveMaps = { sf: { gongde: 100, gd0: 0, gd8: 2, gd11: 0 }, ints: {}, flags: {}, floats: {} };
+    fixture.nativeRootEffectFormulaBlocked = true;
+    fixture.nativeRootEffectKnown = false;
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'production' } }) } });
+
+    assert.match(app.innerHTML, /data-native-upgrade-key="gd0"[\s\S]*?data-action="upgrade-native-gongde-facility" data-gongde-index="0" disabled aria-disabled="true"/);
+    assert.match(app.innerHTML, /gd0–gd10 升級暫停/);
+    assert.match(app.innerHTML, /data-action="upgrade-native-sale-bonus">升級鑒寶堂・1 功德/,
+      'the independent gd11 sale-price callback remains available');
+    assert.doesNotMatch(app.innerHTML, /data-action="upgrade-native-sale-bonus" disabled/);
+  } finally {
+    saved = savedBeforeFixture;
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });
   }
@@ -667,9 +758,10 @@ test('new-game screen exposes localized native initial traits and applies select
         `fresh founder work type ${type} renders the known native rate without an estimate label`);
     }
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'settings' } }) } });
-    assert.match(app.innerHTML, /目前：普通/);
-    assert.match(app.innerHTML, /目前：立即拒絕/);
-    assert.match(app.innerHTML, /目前：每5年/);
+    const settingsPanel = app.innerHTML.match(/<section class="panel native-settings-panel"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(settingsPanel, /data-action="game-speed" data-speed="1" aria-pressed="true"/);
+    assert.match(settingsPanel, /data-action="native-autoselect-mode" data-mode="1" aria-pressed="true"><b>開<\/b>/);
+    assert.match(settingsPanel, /data-action="native-autosave-interval" data-index="1" aria-pressed="true"><b>每5年<\/b>/);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'library' } }) } });
     const freshWriterSelect = app.innerHTML.match(/<select id="library-writer"[\s\S]*?<\/select>/)?.[0] ?? '';
     assert.match(freshWriterSelect, /<option value="0"[^>]*>司馬長風・築基/,
@@ -691,31 +783,38 @@ test('new-game screen exposes localized native initial traits and applies select
 
 test('settings expose and persist the recovered native autosave interval selector', async () => {
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'settings' } }) } });
-  assert.match(app.innerHTML, /<h2>自動選擇<\/h2>/);
-  assert.match(app.innerHTML, /目前：立即拒絕/);
-  assert.match(app.innerHTML, /data-action="native-autoselect-mode" data-mode="0" aria-pressed="false"/);
+  let settingsPanel = app.innerHTML.match(/<section class="panel native-settings-panel"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(settingsPanel, /<b>自動選擇<\/b>/);
+  assert.match(settingsPanel, /data-action="native-autoselect-mode" data-mode="1" aria-pressed="true"><b>開<\/b>/);
+  assert.match(settingsPanel, /data-action="native-autoselect-mode" data-mode="0" aria-pressed="false"><b>關<\/b>/);
+  assert.match(settingsPanel, /data-action="save"/);
+  assert.match(settingsPanel, /帳號識別與雲端同步尚未映射/);
+  assert.match(settingsPanel, /綁定帳號[\s\S]*?繼承帳號/);
+  assert.match(settingsPanel, /語言切換尚未映射/);
+  assert.match(settingsPanel, /方向切換尚未映射/);
+  assert.equal((settingsPanel.match(/disabled aria-disabled="true"/g) ?? []).length, 9,
+    'account, language, audio, and orientation controls are visible but unavailable until mapped');
+  assert.doesNotMatch(settingsPanel, /startgame9|root\.dayevent|helpconfig6|ints\[/,
+    'native settings show product labels without reverse-engineering internals');
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-autoselect-mode', mode: '0' } }) } });
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.match(app.innerHTML, /目前：60 秒後拒絕/);
+  settingsPanel = app.innerHTML.match(/<section class="panel native-settings-panel"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(settingsPanel, /data-action="native-autoselect-mode" data-mode="0" aria-pressed="true"><b>關<\/b>/);
   assert.equal(JSON.parse(saved).nativeAutoSelectMode, NATIVE_AUTOSELECT_MODE.countdown);
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-autoselect-mode', mode: '1' } }) } });
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.match(app.innerHTML, /目前：立即拒絕/);
+  settingsPanel = app.innerHTML.match(/<section class="panel native-settings-panel"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(settingsPanel, /data-action="native-autoselect-mode" data-mode="1" aria-pressed="true"><b>開<\/b>/);
   assert.equal(JSON.parse(saved).nativeAutoSelectMode, NATIVE_AUTOSELECT_MODE.immediate);
-  assert.match(app.innerHTML, /<h2>存檔時間<\/h2>/);
-  assert.match(app.innerHTML, /目前：每5年/);
   assert.match(app.innerHTML, /每1年/);
   assert.match(app.innerHTML, /每5年/);
   assert.match(app.innerHTML, /每30年/);
   assert.match(app.innerHTML, /每100年/);
-  assert.match(app.innerHTML, /36 次推演/);
-  assert.match(app.innerHTML, /180 次推演/);
-  assert.match(app.innerHTML, /root\.dayevent 呼叫/);
+  assert.doesNotMatch(settingsPanel, /root\.dayevent/);
   assert.match(app.innerHTML, /data-action="native-autosave-interval" data-index="1" aria-pressed="true"/);
 
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-autosave-interval', index: '2' } }) } });
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.match(app.innerHTML, /目前：每30年/);
   assert.match(app.innerHTML, /data-action="native-autosave-interval" data-index="2" aria-pressed="true"/);
   assert.equal(JSON.parse(saved).nativeAutoSaveIntervalIndex, 2);
 });
@@ -765,32 +864,52 @@ test('fresh game displays the verified native w2 zero default and keeps unknown 
   }
 });
 
+function createPendingEvent164(mode) {
+  const game = createGame('事件164 UI 測試');
+  game.nativeAutoSelectMode = mode;
+  game.nativeSaveMaps ??= { sf: {}, ints: {}, flags: {}, floats: {} };
+  game.nativeSaveMaps.sf.autoselect = mode;
+  const caller = game.disciples[0];
+  Object.assign(caller, {
+    nativeApprenticesKnown: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    fami: 0,
+    nativeFamiKnown: true,
+    nativeRefriendsKnown: true,
+    nativeEnemyListKnown: true,
+  });
+  const person = structuredClone(game.disciples[3]);
+  Object.assign(person, {
+    id: 5,
+    name: '復仇少年',
+    job: 'cultivate',
+    nativeJob: 0,
+    age: 17,
+    nativeAgeKnown: true,
+    alive: false,
+    onevent: true,
+    enemy0: 2,
+    nativeEnemy0Known: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeFriendsKnown: true,
+    nativeEnemyListKnown: true,
+    nativeLevelL: 0,
+    nativeLevelS: 3,
+  });
+  game.disciples.push(person);
+  game.pendingNativeAutoRecruitments = [{
+    eventId: 164, callerId: caller.id, newPersonId: person.id, targetPersonId: person.enemy0,
+  }];
+  return { game, caller, person };
+}
+
 test('event164 renders a resumable native decision modal and persists the acceptance callback', async () => {
   const before = saved;
   try {
-    const pendingGame = createGame('事件164 UI 測試');
-    pendingGame.nativeAutoSelectMode = NATIVE_AUTOSELECT_MODE.countdown;
-    const pendingPerson = structuredClone(pendingGame.disciples[3]);
-    Object.assign(pendingPerson, {
-      id: 5,
-      name: '復仇少年',
-      job: 'cultivate',
-      nativeJob: 0,
-      age: 17,
-      alive: false,
-      onevent: true,
-      enemy0: 2,
-      nativeLevelL: 0,
-      nativeLevelS: 3,
-    });
-    pendingGame.disciples.push(pendingPerson);
-    pendingGame.pendingNativeAutoRecruitments = [{
-      eventId: 164,
-      callerId: 1,
-      newPersonId: pendingPerson.id,
-      targetPersonId: 2,
-    }];
-    saved = JSON.stringify(pendingGame);
+    const { game, caller, person } = createPendingEvent164(NATIVE_AUTOSELECT_MODE.countdown);
+    saved = JSON.stringify(game);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
 
     assert.match(app.innerHTML, /class="native-choice-panel" role="dialog" aria-modal="true" aria-label="拜師請求"/);
@@ -807,8 +926,8 @@ test('event164 renders a resumable native decision modal and persists the accept
     assert.doesNotMatch(app.innerHTML, /native-auto-recruitment-copy|native-choice-modal/);
     const resolvedSave = JSON.parse(saved);
     assert.deepEqual(resolvedSave.pendingNativeAutoRecruitments, []);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === 5)?.alive, true);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === 5)?.masterId, 1);
+    assert.equal(resolvedSave.disciples.find(({ id }) => id === person.id)?.alive, true);
+    assert.equal(resolvedSave.disciples.find(({ id }) => id === person.id)?.masterId, caller.id);
     assert.deepEqual(resolvedSave.nativeHistoryEvents, [],
       'acceptance effects persist while the transient sect event feed is omitted');
   } finally {
@@ -820,42 +939,44 @@ test('event164 renders a resumable native decision modal and persists the accept
 test('event164 follows native autoselect mode 1 and immediately declines the apprenticeship', async () => {
   const before = saved;
   try {
-    const pendingGame = createGame('事件164立即拒絕測試');
-    pendingGame.nativeAutoSelectMode = NATIVE_AUTOSELECT_MODE.immediate;
-    pendingGame.nativeSaveMaps ??= { sf: {}, ints: {}, flags: {}, floats: {} };
-    pendingGame.nativeSaveMaps.sf.autoselect = NATIVE_AUTOSELECT_MODE.immediate;
-    pendingGame.disciples[0].fami = 0;
-    const pendingPerson = structuredClone(pendingGame.disciples[3]);
-    Object.assign(pendingPerson, {
-      id: 5,
-      name: '復仇少年',
-      job: 'cultivate',
-      nativeJob: 0,
-      age: 17,
-      alive: false,
-      onevent: true,
-      enemy0: 2,
-      nativeLevelL: 0,
-      nativeLevelS: 3,
-    });
-    pendingGame.disciples.push(pendingPerson);
-    pendingGame.pendingNativeAutoRecruitments = [{
-      eventId: 164,
-      callerId: 1,
-      newPersonId: pendingPerson.id,
-      targetPersonId: 2,
-    }];
-    saved = JSON.stringify(pendingGame);
+    const { game, person, caller } = createPendingEvent164(NATIVE_AUTOSELECT_MODE.immediate);
+    saved = JSON.stringify(game);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
     await new Promise((resolve) => setTimeout(resolve, 20));
 
     assert.doesNotMatch(app.innerHTML, /native-auto-recruitment-copy/);
     const resolvedSave = JSON.parse(saved);
     assert.deepEqual(resolvedSave.pendingNativeAutoRecruitments, []);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === pendingPerson.id)?.alive, true);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === pendingPerson.id)?.onevent, false);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === pendingPerson.id)?.guest, true);
-    assert.equal(resolvedSave.disciples.find(({ id }) => id === pendingPerson.id)?.masterId, -1);
+    const guest = resolvedSave.disciples.find(({ id }) => id === person.id);
+    assert.equal(guest.alive, true);
+    assert.equal(guest.onevent, false);
+    assert.equal(guest.guest, true);
+    assert.equal(guest.masterId, -1);
+    assert.ok(guest.friends.includes(caller.id));
+    assert.ok(resolvedSave.disciples.find(({ id }) => id === caller.id).refriends.includes(person.id));
+  } finally {
+    saved = before;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+test('event164 keeps immediate decline pending when only caller fami certainty is missing', async () => {
+  const before = saved;
+  try {
+    const { game, caller } = createPendingEvent164(NATIVE_AUTOSELECT_MODE.immediate);
+    delete caller.nativeFamiKnown;
+    saved = JSON.stringify(game);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'save' } }) } });
+    const beforeDecline = JSON.parse(saved);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    assert.match(toast.textContent, /關係資料不完整.*事件仍待處理/);
+    assert.match(app.innerHTML, /id="native-auto-recruitment-copy"/);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'save' } }) } });
+    const pending = JSON.parse(saved);
+    assert.deepEqual(pending.pendingNativeAutoRecruitments, game.pendingNativeAutoRecruitments);
+    assert.deepEqual(pending.disciples, beforeDecline.disciples);
   } finally {
     saved = before;
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
@@ -1002,6 +1123,49 @@ test('event51 explains that decline remains pending when imported tags are incom
     assert.equal(incompleteMasterResult.pendingNativeAutoRecruitments.length, 1);
     assert.equal(incompleteMasterResult.disciples.find(({ id }) => id === caller.id)?.onevent, true);
     assert.equal(incompleteMasterResult.disciples.find(({ id }) => id === person.id)?.alive, false);
+  } finally {
+    saved = before;
+    toast.textContent = beforeToast;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+test('event51 acceptance keeps the prompt pending when history age is unknown', async () => {
+  const before = saved;
+  const beforeToast = toast.textContent;
+  try {
+    const pendingGame = createGame('事件51 年齡未知 UI 測試');
+    const caller = pendingGame.disciples[0];
+    Object.assign(caller, {
+      onevent: true,
+      nativeOnStar: true,
+      nativeNameParts: { namel: '掌門', namef: '本人' },
+    });
+    const person = structuredClone(pendingGame.disciples[3]);
+    Object.assign(person, {
+      id: 5, name: '年齡未知少年', nativeNameParts: { namel: '年齡未知', namef: '少年' },
+      nativeOnStar: true, job: 'cultivate', nativeJob: 0,
+      alive: false, onevent: true, age: 17, nativeAgeKnown: false,
+      nativeLevelL: 0, nativeLevelS: 3,
+    });
+    pendingGame.disciples.push(person);
+    pendingGame.pendingNativeAutoRecruitments = [{
+      eventId: 51, callerId: caller.id, newPersonId: person.id,
+    }];
+    saved = JSON.stringify(pendingGame);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+
+    await handlers.get('click')({ target: { closest: () => ({ dataset: {
+      action: 'resolve-native-auto-recruitment', outcome: 'accept',
+    } }) } });
+
+    assert.match(toast.textContent, /原生年齡未解析.*事件仍待處理/);
+    const unresolved = JSON.parse(saved);
+    assert.equal(unresolved.pendingNativeAutoRecruitments.length, 1);
+    assert.equal(unresolved.disciples.find(({ id }) => id === caller.id)?.onevent, true);
+    assert.equal(unresolved.disciples.find(({ id }) => id === person.id)?.alive, false);
+    assert.equal(unresolved.disciples.find(({ id }) => id === person.id)?.nativeAgeKnown, false);
+    assert.deepEqual(unresolved.nativeHistoryEvents, []);
   } finally {
     saved = before;
     toast.textContent = beforeToast;
@@ -2195,6 +2359,7 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
   });
   saved = JSON.stringify(savedGame);
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });
 
   const windowBar = app.innerHTML.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0];
   assert.match(windowBar ?? '', /<span class="app-window-title">建立门派<\/span>/);
@@ -2230,9 +2395,20 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
     ['battle', '伏魔討伐'],
     ['library', '功法與傳承'],
     ['chronicle', '宗門記事'],
-    ['settings', '設置與存檔'],
+    ['settings', '設置'],
     ['exploration', '秘境名錄'],
   ];
+  const primaryTabByRoute = {
+    overview: 'overview',
+    production: 'production',
+    disciples: 'disciples',
+    market: 'library',
+    battle: 'overview',
+    library: 'library',
+    chronicle: 'overview',
+    settings: 'settings',
+    exploration: 'overview',
+  };
   for (const [id, heading] of routes) {
     if (id === 'battle') {
       await handlers.get('click')({
@@ -2270,6 +2446,9 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
     assert.ok(app.innerHTML.includes(heading), `${id} page should render ${heading}`);
     assert.match(app.innerHTML, /class="status-sidebar"/);
     assert.match(app.innerHTML, /class="event-sidebar(?:\s|\")/);
+    const currentPrimaryTabs = [...(app.innerHTML.match(/<nav class="top-nav"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/data-tab="([^"]+)"[^>]*aria-current="page"/g)]
+      .map((match) => match[1]);
+    assert.deepEqual(currentPrimaryTabs, [primaryTabByRoute[id]], `${id} should keep exactly its mapped primary tab active`);
     if (id === 'market') {
       const marketNav = app.innerHTML.match(/<nav class="top-nav"[\s\S]*?<\/nav>/)?.[0];
       assert.match(marketNav, /data-tab="library"[^>]*aria-current="page"/);
@@ -3062,12 +3241,14 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'settings' } }) } });
   assert.match(app.innerHTML, /data-action="game-speed" data-speed="0"/);
   assert.match(app.innerHTML, /data-action="game-speed" data-speed="3"/);
-  assert.match(app.innerHTML, /原作新局預設「普通」/);
-  assert.match(app.innerHTML, /startgame9 與 newgame 兩條新局候選路徑都會經 startgame 重建時間字典；缺鍵回傳 0，因此日期初值推得「第 1 年 1 月上旬」/);
-  assert.match(app.innerHTML, /場景進入回呼仍未映射/);
+  assert.doesNotMatch(app.innerHTML, /startgame9|root\.dayevent|helpconfig6/);
+  assert.match(app.innerHTML, /語言切換尚未映射/);
+  assert.match(app.innerHTML, /音樂[\s\S]*?尚未映射/);
+  assert.match(app.innerHTML, /音效[\s\S]*?尚未映射/);
+  assert.match(app.innerHTML, /方向切換尚未映射/);
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'game-speed', speed: '0' } }) } });
   assert.equal(JSON.parse(saved).gameSpeedIndex, 0, 'the selected native speed is persisted with the save');
-  assert.match(app.innerHTML, /目前：快・0\.5 秒/);
+  assert.match(app.innerHTML, /data-action="game-speed" data-speed="0" aria-pressed="true"/);
   const xunBeforeQueuedTick = JSON.parse(saved).seasonCount;
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'next-season' } }) } });
   assert.match(app.innerHTML, /取消推演/);
@@ -3075,7 +3256,7 @@ test('matches the prototype primary tabs and keeps secondary routes reachable', 
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'next-season' } }) } });
   assert.doesNotMatch(app.innerHTML, /取消推演/);
   assert.equal(JSON.parse(saved).seasonCount, xunBeforeQueuedTick, 'the pending one-xun request can be cancelled');
-  assert.match(app.innerHTML, /data-action="save">儲存/);
+  assert.match(app.innerHTML, /data-action="save">手動存檔<\/button>/);
   assert.match(app.innerHTML, /data-action="reload">讀取/);
   assert.match(app.innerHTML, /data-action="export">匯出/);
   assert.match(app.innerHTML, /data-action="import">選擇檔案/);
@@ -3577,6 +3758,16 @@ test('equipment library displays recovered soul progress and labels imported sou
   assert.match(app.innerHTML, /data-native-soul-progress="900"/);
   assert.match(app.innerHTML, /器魂 42,000 \/ 120,000/);
 
+  item.nativeSoulbKnown = false;
+  saved = JSON.stringify(fixture);
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'library' } }) } });
+  assert.match(app.innerHTML, /data-native-soul-unknown="900"/);
+  assert.match(app.innerHTML, /原生 soulb 狀態未還原/);
+  assert.doesNotMatch(app.innerHTML, /器魂 42,000 \/ 120,000/,
+    'an imported false fallback is not shown as confirmed soul progress');
+
+  item.nativeSoulbKnown = true;
   item.soulb = true;
   saved = JSON.stringify(fixture);
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
@@ -3683,7 +3874,24 @@ test('equipment library warns only when native equipment conditions are unrecove
       nativeConditionC1: Array(8).fill(1),
       nativeConditionsStatus: undefined,
     });
-    fixture.nextEquipmentId = 905;
+    fixture.equipment.push({
+      ...fixture.equipment[0],
+      id: 905,
+      nativeId: 99997,
+      name: '損傷狀態未知法器',
+      nativeMarKnown: false,
+    });
+    fixture.equipment.push({
+      ...fixture.equipment[0],
+      id: 906,
+      nativeId: 99996,
+      name: '階序類型未解析法器',
+      nativeEquipmentLevelKnown: false,
+      nativeType1Known: false,
+      nativeMarKnown: true,
+      mar: false,
+    });
+    fixture.nextEquipmentId = 907;
     saved = JSON.stringify(fixture);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
     assert.match(app.innerHTML, /10\/100/, 'the native overview ledger displays the restored tianti progress');
@@ -3693,6 +3901,16 @@ test('equipment library warns only when native equipment conditions are unrecove
     assert.match(app.innerHTML, /原生佩戴條件尚未還原；效果目前按估算處理/);
     assert.doesNotMatch(app.innerHTML, /data-native-equipment-condition-unknown="904"/,
       'known all-one conditions do not display an unknown-condition warning');
+    assert.match(app.innerHTML, /data-native-equipment-damage-unknown="905"/,
+      'an unknown native damage flag is shown explicitly');
+    assert.doesNotMatch(app.innerHTML, /data-action="repair-gear" data-equipment="905"/,
+      'repair is unavailable until native damage state is known');
+    assert.doesNotMatch(app.innerHTML, /data-native-sale-estimate="905"/,
+      'sale estimate is hidden until native damage state is known');
+    assert.doesNotMatch(app.innerHTML, /data-native-sale-estimate="906"/,
+      'the storage view hides a quote whose native tier is unresolved');
+    assert.match(app.innerHTML, /階序未解析・[^<]*類型未解析/,
+      'safe visual fallbacks are labeled as unresolved source fields');
   } finally {
     saved = previous;
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
@@ -3875,6 +4093,33 @@ test('shows an existing ineligible author and preserves its progress when paused
   assert.doesNotMatch(options, /<option value="1"/);
 });
 
+test('library UI keeps signed writer progress visible and clamps the progress bar', async () => {
+  const previous = saved;
+  try {
+    const fixture = createGame('原生簽名進度顯示');
+    const author = fixture.disciples[0];
+    author.guest = true;
+    author.nativeBookWriteProgress = -1;
+    fixture.bookWriterId = author.id;
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'library' } }) } });
+    assert.match(app.innerHTML, /-1 \/ 360 旬/);
+    assert.match(app.innerHTML, /尚餘 361 旬/);
+    assert.match(app.innerHTML, /<progress max="360" value="0"/);
+
+    author.nativeBookWriteProgress = 360;
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'library' } }) } });
+    assert.match(app.innerHTML, /360 \/ 360 旬/);
+    assert.match(app.innerHTML, /尚餘 1 旬/);
+    assert.match(app.innerHTML, /<progress max="360" value="360"/);
+  } finally {
+    saved = previous;
+  }
+});
+
 test('fresh-start library shows the founder’s native one-book capacity', async () => {
   const previous = saved;
   try {
@@ -3919,7 +4164,7 @@ test('shows the latest authored book from the native completion event', async ()
   assert.ok(app.innerHTML.includes(technique.name));
 });
 
-test('selecting a disciple refreshes and saves known global native book effects', async () => {
+test('person detail refresh follows the native runtime-history gate', async () => {
   const fixture = createGame('弟子詳情功法重算測試宗門');
   const person = fixture.disciples[0];
   Object.assign(person, {
@@ -3927,11 +4172,18 @@ test('selecting a disciple refreshes and saves known global native book effects'
     linggenId: 0,
     nativeLevelL: 0,
     nativeLinggenFlags: Array(8).fill(false),
+    nativeOnChange: false,
   });
-  person.effects[0].fill(77);
   const effect = Array(11).fill(0);
   effect[0] = 7.25;
   effect[8] = 1.5;
+  person.effects[0].splice(0, person.effects[0].length, ...effect);
+  const staleEquipmentEffects = Array(11).fill(0);
+  staleEquipmentEffects[9] = 4;
+  person.effects[1].splice(0, person.effects[1].length, ...staleEquipmentEffects);
+  const staleLegacyEffects = Array(11).fill(0);
+  staleLegacyEffects[9] = 5;
+  person.effects[2].splice(0, person.effects[2].length, ...staleLegacyEffects);
   const conditions = {
     c0: Array(2).fill(1),
     c1: Array(8).fill(1),
@@ -3959,9 +4211,32 @@ test('selecting a disciple refreshes and saves known global native book effects'
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'disciples' } }) } });
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'select-person', id: String(person.id) } }) } });
 
+  const withoutRuntimeHistory = JSON.parse(saved).disciples.find(({ id }) => id === person.id);
+  assert.deepEqual(withoutRuntimeHistory.effects[0], effect,
+    'a person with no current-session history skips root.showinfo effect refresh');
+  assert.deepEqual(withoutRuntimeHistory.effects[1], staleEquipmentEffects);
+  assert.deepEqual(withoutRuntimeHistory.effects[2], staleLegacyEffects);
+  assert.equal(withoutRuntimeHistory.nativeOnChange, false,
+    'the skipped native path does not dirty the person');
+
+  const withRuntimeHistory = JSON.parse(saved);
+  withRuntimeHistory.disciples.find(({ id }) => id === person.id).nativeRuntimeHistoryNonempty = true;
+  saved = JSON.stringify(withRuntimeHistory);
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'disciples' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'select-person', id: String(person.id) } }) } });
+
   const persisted = JSON.parse(saved).disciples.find(({ id }) => id === person.id);
   assert.deepEqual(persisted.effects[0], effect,
-    'the showinfo-equivalent selection path rebuilds all 11 effect0 slots from the global native book collection');
+    'the native history gate rebuilds all 11 effect0 slots from the global book collection');
+  assert.deepEqual(persisted.effects[1], Array(11).fill(0),
+    'the same showinfo call rebuilds _effect1 from the verified empty equipment slots');
+  assert.deepEqual(persisted.effects[2], Array(11).fill(0),
+    'the same showinfo call clears _effect2 for the known empty legacy slot');
+  assert.equal(persisted.nativeOnChange, true,
+    'a non-empty book collection marks the selected native person dirty even when ccond leaves effect0 unchanged');
+  assert.equal(Object.hasOwn(persisted, 'nativeRuntimeHistoryNonempty'), false,
+    'the session-only runtime-list marker is omitted from the persisted snapshot');
 });
 
 test('offers marrow washing only with exact linggen data and confirms the native pill action', async () => {
@@ -5589,13 +5864,13 @@ test('keeps a generic guestevent expiry visible after its unresolved timer reach
   }
 });
 
-test('shows event 57 as a resolved family-seven gate miss after expiry', async () => {
+test('event 57 expiry re-enters root.guestevent and clears the old event when no follow-up is selected', async () => {
   const fixture = createGame('事件 57 家族門檻顯示測試宗門');
   markNativeApprenticeListsKnownForFixture(fixture);
   const source = fixture.disciples[0];
   const created = createNativeAddayGuest(fixture, source, () => 0);
   assert.ok(created);
-  Object.assign(created.person, { eventNum: 57, eventTime: 1, age: 17, fami: 4 });
+  Object.assign(created.person, { eventNum: 57, eventTime: 1, age: 17, fami: 4, leave: false });
   fixture.disciples.forEach((person) => { person.age = 17; });
   fixture.disciples.push(created.person);
   fixture.gameSpeedIndex = 0;
@@ -5609,9 +5884,11 @@ test('shows event 57 as a resolved family-seven gate miss after expiry', async (
   try {
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'next-season' } }) } });
     await new Promise((resolve) => setTimeout(resolve, 600));
-    assert.match(app.innerHTML, /原生事件 57・客卿後續選擇/);
-    assert.match(app.innerHTML, /已到期・七家門派條件未達，後續分支停止/);
-    assert.doesNotMatch(app.innerHTML, /已到期・效果待解析/);
+    const advancedGuest = JSON.parse(saved).disciples.find(({ id }) => id === created.person.id);
+    assert.equal(advancedGuest.eventNum, 0,
+      'root.guestevent clears event 57 when its follow-up selector chooses no event');
+    assert.ok(advancedGuest.eventTime > 0, 'the re-entered guestevent stores its new delay');
+    assert.doesNotMatch(app.innerHTML, /原生事件 57・客卿後續選擇|已到期・效果待解析/);
   } finally {
     restoreNativeRandom();
   }
@@ -5871,7 +6148,7 @@ test('previews a native save before replacing the browser save and then imports 
     bookWriting: { status: 'restored', writerName: imported.disciples[0].name, writerId: imported.disciples[0].id,
       progressRecords: 2004, progressingPeople: 2 },
   };
-  globalThis.indexedDB = createMemoryIndexedDB();
+  globalThis.indexedDB = memoryIndexedDB;
   globalThis.fetch = async (url, options = {}) => {
     if (url.endsWith('/summary')) return { ok: true, json: async () => ({ available: true, report }) };
     importRequests += 1;
@@ -6262,6 +6539,7 @@ test('battle page separates the championship entry gate from demon-hunt controls
       alive: true,
       guest: false,
       leave: false,
+      fly: false,
       onevent: false,
       isPet: false,
       nativeLevelL: 2,
@@ -6274,7 +6552,10 @@ test('battle page separates the championship entry gate from demon-hunt controls
     });
     const prize = { id: 901, name: '大比測試法器', kind: '佩飾', categoryId: 3, tier: '地階', forgeLevel: 2, nativeOwner: -1, nativeOwnerKnown: true, attack: 0, hp: 0, mar: false };
     const damagedPrize = { id: 9005, name: '大比破損測試法器', kind: '佩飾', categoryId: 3, tier: '地階', forgeLevel: 2, level: 2, nativeOwner: -1, nativeOwnerKnown: true, attack: 0, hp: 0, mar: true };
-    nativeGame.equipment.push(prize, damagedPrize);
+    const unknownLevelPrize = {
+      ...prize, id: 902, name: '大比階序未解析法器', level: 2, nativeEquipmentLevelKnown: false,
+    };
+    nativeGame.equipment.push(prize, damagedPrize, unknownLevelPrize);
     nativeGame.nativeSaveMaps = { ints: { waimen: 2, championtime: 12, freeequip: 1, neimen: 0, allneimen: 1 } };
     saved = JSON.stringify(nativeGame);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
@@ -6313,12 +6594,19 @@ test('battle page separates the championship entry gate from demon-hunt controls
     assert.match(app.innerHTML, /setequipbts\(type=3\)/);
     assert.match(app.innerHTML, /大比測試法器/);
     assert.doesNotMatch(app.innerHTML, /大比破損測試法器/);
+    assert.match(app.innerHTML, /大比階序未解析法器/);
+    assert.match(app.innerHTML, /階序未解析/,
+      'a listed prize with an unknown source tier is labeled as unresolved');
     assert.match(app.innerHTML, /data-action="championship-accept" disabled/);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'championship-cancel' } }) } });
     assert.doesNotMatch(app.innerHTML, /role="dialog"[^>]*aria-labelledby="native-championship-title"/);
     assert.equal(JSON.parse(saved).nativeSaveMaps.ints.championtime, 1,
       'cancelling prize selection leaves the cooldown unchanged');
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'championship-open' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'championship-prize-select', equipment: String(unknownLevelPrize.id) } }) } });
+    assert.match(app.innerHTML, /階序未解析，暫時無法開始大比/);
+    assert.match(app.innerHTML, /data-action="championship-accept" disabled/,
+      'the UI cannot start candidate generation from an unresolved native tier');
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'championship-prize-select', equipment: String(prize.id) } }) } });
     assert.match(app.innerHTML, /data-equipment="901" aria-pressed="true"/);
     assert.doesNotMatch(app.innerHTML, /data-action="championship-accept" disabled/);
@@ -6326,13 +6614,45 @@ test('battle page separates the championship entry gate from demon-hunt controls
     assert.match(app.innerHTML, /大比候選人/);
     assert.match(app.innerHTML, /選擇師父/);
     assert.match(app.innerHTML, /請選擇一位有空缺的在籍師父/);
+    assert.match(app.innerHTML, /目前按本機名冊順序列出已知候選；原生字典順序未證實/);
     assert.doesNotMatch(app.innerHTML, /data-action="championship-open"/);
     const candidateSave = JSON.parse(saved);
     assert.equal(candidateSave.nativeSaveMaps.ints.championtime, 360);
     const candidateId = candidateSave.pendingNativeChampionships[0].candidateId;
+    const candidate = candidateSave.disciples.find(({ id }) => id === candidateId);
+    assert.ok(Array.isArray(candidate.nativeAppearance),
+      'the generated candidate has an age-dependent native face vector');
     assert.equal(candidateSave.equipment.find(({ id }) => id === prize.id).nativeOwner, -1,
       'choosing the prize does not guess whether or when the native flow transfers it');
     assert.match(app.innerHTML, new RegExp(`data-action="championship-master-select" data-candidate="${candidateId}" data-master="${master.id}"`));
+    const knownAgeCandidateCard = app.innerHTML.match(/<div class="native-championship-candidate">([\s\S]*?)<\/div><\/div><h3>/)?.[1] ?? '';
+    assert.match(knownAgeCandidateCard, /data-face-family=/,
+      'a known-age candidate keeps its age-specific native portrait');
+
+    const unknownAgeSave = JSON.parse(JSON.stringify(candidateSave));
+    unknownAgeSave.disciples.find(({ id }) => id === candidateId).nativeAgeKnown = false;
+    saved = JSON.stringify(unknownAgeSave);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'battle' } }) } });
+    const unknownAgeCandidateCard = app.innerHTML.match(/<div class="native-championship-candidate">([\s\S]*?)<\/div><\/div><h3>/)?.[1] ?? '';
+    assert.match(unknownAgeCandidateCard, /年齡未知/,
+      'the championship candidate card does not display an untrusted numeric age');
+    assert.doesNotMatch(unknownAgeCandidateCard, new RegExp(`${candidate.age} 歲`));
+    assert.doesNotMatch(unknownAgeCandidateCard, /data-face-family=/,
+      'unknown age does not select an age-dependent native portrait branch');
+    assert.match(unknownAgeCandidateCard, /avatar-(?:blue|rose|green)\.png/,
+      'the card uses a neutral local portrait fallback while age is unresolved');
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'people' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'select-person', id: String(candidateId) } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-person-palette-open' } }) } });
+    assert.match(app.innerHTML, /年齡未知/);
+    assert.match(app.innerHTML, /暫不推定肖像分支/,
+      'the color-palette preview does not invent the child/adult branch for an unknown-age person');
+    assert.doesNotMatch(app.innerHTML, /data-preview-bodycolor-index=/);
+
+    saved = JSON.stringify(candidateSave);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'battle' } }) } });
     await handlers.get('click')({ target: { closest: () => ({ dataset: {
       action: 'championship-master-select', candidate: String(candidateId), master: String(master.id),
     } }) } });
@@ -6484,6 +6804,13 @@ test('overview reproduces the native leader and hunt actions, including direct r
       'an imported or calculated native _expspeed cache is shown on the action page');
     assert.match(app.innerHTML, /aria-label="每旬修為增量 1\.40">\+1\.40<\/small>/,
       'the cached native rate follows the observed two-decimal home display');
+
+    overviewGame.disciples[0].nativeExpSpeedProjectionKnown = false;
+    saved = JSON.stringify(overviewGame);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });
+    assert.match(app.innerHTML, /aria-label="每旬修為增量 1\.40（估算）">\+1\.40・估算<\/small>/,
+      'a numeric but explicitly unverified cday projection is disclosed as an estimate');
 
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'home-enemy-step', delta: '1' } }) } });
     assert.match(app.innerHTML, /data-native-home-enemy="target-1"/,
@@ -6782,6 +7109,28 @@ test('assignment panel shows maintenance pricing only when nativeLevelL is known
     assert.match(guestRowLabel, /旬費未知/,
       'missing native _level_l remains unknown even when a prototype realm is present');
     assert.doesNotMatch(guestRowLabel, /旬費 [\d.]+ 靈石\/旬/);
+
+    Object.assign(guest, {
+      alive: true, leave: false, fly: false, isPet: false, guest: false,
+      nativeLiveKnown: true, nativeLeaveKnown: true, nativeIsPetKnown: true,
+      nativeGuestKnown: true, nativeFlyKnown: false,
+      nativeOverviewEligibilityKnown: false,
+      nativeLevelL: 0,
+    });
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'production' } }) } });
+
+    const lifecycleAssignmentPanel = app.innerHTML.indexOf('class="assignment-panel"');
+    const lifecycleGuestName = app.innerHTML.indexOf(`<b>${guest.name}</b>`, lifecycleAssignmentPanel);
+    assert.notEqual(lifecycleGuestName, -1, 'the row with an unresolved fly flag remains visible');
+    const lifecycleFeeLabelEnd = app.innerHTML.indexOf('</small>', lifecycleGuestName);
+    const lifecycleGuestRowLabel = app.innerHTML.slice(lifecycleGuestName, lifecycleFeeLabelEnd);
+    assert.match(lifecycleGuestRowLabel, /旬費未知/,
+      'an unresolved ctoday lifecycle route does not display a definite maintenance fee');
+    assert.doesNotMatch(lifecycleGuestRowLabel, /旬費 [\d.]+ 靈石\/旬/);
+
   } finally {
     saved = before;
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
@@ -6969,5 +7318,218 @@ test('native xun completion discloses estimated W6 equipment output', async () =
     globalThis.clearTimeout = previousClearTimeout;
     saved = before;
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+test('native xun gold-award notice reports the recovered unconstrained condition', async () => {
+  const before = saved;
+  const previousSetTimeout = globalThis.setTimeout;
+  const previousClearTimeout = globalThis.clearTimeout;
+  const scheduled = [];
+  const rng = () => 0.5;
+  rng.rangeInt = (minInclusive, maxExclusive) => (
+    minInclusive === 7 && maxExclusive === 14 ? 10 : minInclusive
+  );
+  const restoreNativeRandom = setNativeUnityRandomSource(rng);
+  try {
+    const fixture = createGame('天梯金裝條件提示 UI 測試', {
+      initialTraits: [], founderSexCode: 3,
+    });
+    const founder = fixture.disciples[0];
+    fixture.disciples = [founder];
+    Object.assign(founder, {
+      nativeLevelL: 0,
+      nativeLevelS: 0,
+      nativeEffectsKnown: true,
+      nativeRelationshipsKnown: true,
+      nativePartnerKnown: true,
+      partnerId: null,
+      exp: 1000,
+    });
+    fixture.gameSpeedIndex = 0;
+    saved = JSON.stringify(fixture);
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+
+    globalThis.setTimeout = (callback, delay) => {
+      scheduled.push({ callback, delay });
+      return scheduled.length;
+    };
+    globalThis.clearTimeout = () => {};
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'next-season' } }) } });
+    const tick = scheduled.find(({ delay }) => delay === 500);
+    assert.ok(tick, 'the native fast speed queues one half-second xun update');
+    tick.callback();
+
+    assert.match(toast.textContent, /天梯修復進度 0→10\/100；新增 仙靈暖玉；新增金裝的原生佩戴條件已確認為無限制/);
+    assert.doesNotMatch(toast.textContent, /金裝原生佩戴條件尚未還原|效果仍按估算處理/);
+    const persisted = JSON.parse(saved);
+    const awarded = persisted.equipment.find(({ name }) => name === '仙靈暖玉');
+    assert.deepEqual(awarded.nativeConditions, {
+      c0: [1, 1], c1: Array(8).fill(1), c2: Array(8).fill(1),
+      c3: Array(9).fill(1), c4: Array(6).fill(1),
+    });
+  } finally {
+    restoreNativeRandom();
+    globalThis.setTimeout = previousSetTimeout;
+    globalThis.clearTimeout = previousClearTimeout;
+    saved = before;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+const marketCases = [
+  { name: 'maximum Float32 purchase', group: 'rock', index: 7, resourceId: 17, gd11: 0,
+    direction: 'buy', requested: 0x7fffffff, money: 17_200_000_000, stock: 0, moneyAfter: 400_000_000, stockAfter: 42 },
+  { name: 'buy with unknown Int64 sale bonus', group: 'grass', index: 0, resourceId: 2, gd11: 9_007_199_254_740_992n,
+    direction: 'buy', requested: 1, money: 100.5, stock: 1, moneyAfter: 60.5, stockAfter: 2 },
+  { name: 'refuse overflow sale', group: 'rock', index: 7, resourceId: 17, gd11: 900,
+    direction: 'sell', requested: 1, money: 100, stock: 1, moneyAfter: 100, stockAfter: 1 },
+];
+
+for (const backend of ['localStorage', 'IndexedDB']) {
+  for (const row of marketCases) {
+    test(`market UI: ${row.name} using ${backend}`, async (t) => {
+      const prior = saved;
+      const priorDB = globalThis.indexedDB;
+      const click = (dataset) => handlers.get('click')({ target: { closest: () => ({ dataset }) } });
+      t.after(async () => {
+        globalThis.indexedDB = priorDB;
+        saved = prior;
+        await click({ action: 'reload' });
+        await click({ action: 'tab', tab: 'overview' });
+      });
+      globalThis.indexedDB = backend === 'IndexedDB' ? memoryIndexedDB : undefined;
+      const key = row.group + row.index;
+      const fixture = createGame('市場帳本測試');
+      fixture.nativeFloats = { money: row.money, [key]: row.stock };
+      fixture.nativeSaveMaps = { ints: {}, floats: { ...fixture.nativeFloats }, sf: { gd11: row.gd11 } };
+      fixture.resources.stones = row.money;
+      fixture.resources.nativeItems[row.resourceId] = row.stock;
+      if (key === 'grass0') fixture.resources.herbs = row.stock;
+      assert.ok(await saveGameAsync(fixture));
+      await click({ action: 'reload' });
+      await click({ action: 'tab', tab: 'market' });
+      await click({ action: 'native-market-amount', amount: String(row.requested) });
+
+      const button = (direction) => app.innerHTML.match(new RegExp(
+        `<button[^>]*data-action="native-market-trade" data-direction="${direction}" data-group="${row.group}" data-index="${row.index}" data-amount="${row.requested}"[^>]*>`,
+      ))?.[0];
+      const tradeButton = button(row.direction);
+      assert.ok(tradeButton, 'the quoted action is rendered');
+      const refused = row.direction === 'sell';
+      assert.equal(tradeButton.includes('disabled'), refused);
+      if (typeof row.gd11 === 'bigint') {
+        assert.equal((app.innerHTML.match(/data-direction="sell"[^>]*disabled/g) ?? []).length, 16);
+      }
+      const before = saved;
+      const recordBefore = memoryIndexedDB.currentSave();
+      const localWrites = t.mock.method(globalThis.localStorage, 'setItem');
+      // Exercise the handler even for a stale, previously enabled sell button.
+      await click({ action: 'native-market-trade', direction: row.direction, group: row.group,
+        index: String(row.index), amount: String(row.requested) });
+      await new Promise((resolve) => setImmediate(resolve));
+      if (refused) {
+        assert.match(toast.className, /warning/);
+        assert.doesNotMatch(toast.textContent, /收入/);
+        assert.equal(saved, before);
+        assert.equal(localWrites.mock.callCount(), 0);
+        assert.equal(memoryIndexedDB.currentSave(), recordBefore);
+      } else {
+        assert.match(toast.className, /success/);
+        assert.match(toast.textContent, /買入/);
+      }
+      assert.ok(app.innerHTML.includes(`可用靈石</small><b>${row.moneyAfter.toLocaleString('zh-TW')}</b>`));
+      const marketRow = app.innerHTML.split('<article class="native-market-row">')
+        .find((markup) => markup.includes(`<small>${key}</small>`));
+      assert.ok(marketRow?.includes(`庫存 <b>${row.stockAfter}</b>`));
+      const copies = [parseLosslessJson(saved), loadSavedGame()];
+      if (backend === 'IndexedDB') {
+        // With localStorage omitted, the database read cannot fall back to its mirror.
+        copies.push(parseLosslessJson(memoryIndexedDB.currentSave().serialized));
+        copies.push(await loadSavedGameAsync(null, memoryIndexedDB));
+      }
+      for (const copy of copies) {
+        for (const ledger of [copy.nativeFloats, copy.nativeSaveMaps.floats]) {
+          assert.equal(ledger.money, row.moneyAfter);
+          assert.equal(ledger[key], row.stockAfter);
+        }
+        assert.equal(copy.resources.stones, row.moneyAfter);
+        assert.equal(copy.resources.nativeItems[row.resourceId], row.stockAfter);
+        if (key === 'grass0') assert.equal(copy.resources.herbs, row.stockAfter);
+        assert.equal(copy.nativeSaveMaps.sf.gd11, row.gd11);
+      }
+    });
+  }
+}
+
+test('market trade restores keyboard focus and leaves mouse focus alone', async () => {
+  const prior = saved;
+  const priorDB = globalThis.indexedDB;
+  const click = (button, detail = 0) => handlers.get('click')({ detail, target: { closest: () => button } });
+  const makeFocusTarget = ({ disabled = false, tabIndex } = {}) => ({
+    disabled,
+    tabIndex,
+    focusCalls: [],
+    focus(options) { this.focusCalls.push(options); },
+  });
+  const keyboardButton = {
+    dataset: { action: 'native-market-trade', direction: 'buy', group: 'grass', index: '0', amount: '1' },
+    disabled: false,
+  };
+  const resetMarket = async () => {
+    nativeMarketFocusButtonSelector = null;
+    const fixture = createGame('市集焦點回歸測試');
+    fixture.nativeFloats = { money: 100.5, grass0: 1 };
+    fixture.nativeSaveMaps = { ints: {}, floats: { money: 100.5, grass0: 1 }, sf: { gd11: 0 } };
+    fixture.resources.stones = 100.5;
+    fixture.resources.herbs = 1;
+    fixture.resources.nativeItems[2] = 1;
+    saved = JSON.stringify(fixture);
+    await click({ dataset: { action: 'reload' }, disabled: false });
+    await click({ dataset: { action: 'tab', tab: 'market' }, disabled: false });
+    assert.match(app.innerHTML, /data-action="native-market-trade" data-direction="buy" data-group="grass" data-index="0" data-amount="1"/);
+  };
+
+  try {
+    globalThis.indexedDB = undefined;
+
+    await resetMarket();
+    nativeMarketFocusButton = makeFocusTarget();
+    nativeMarketFocusHeading = makeFocusTarget({ tabIndex: -1 });
+    await click(keyboardButton, 0);
+    assert.equal(nativeMarketFocusButton.focusCalls.length, 1, 'keyboard activation restores focus to the matching trade button');
+    assert.equal(nativeMarketFocusButtonSelector,
+      '[data-action="native-market-trade"][data-direction="buy"][data-group="grass"][data-index="0"]');
+    assert.deepEqual(nativeMarketFocusButton.focusCalls[0], { preventScroll: true });
+    assert.equal(nativeMarketFocusHeading.focusCalls.length, 0);
+    assert.match(app.innerHTML, /<h1 tabindex="-1">百寶閣<\/h1>/,
+      'the market heading in the rendered page is programmatically focusable');
+
+    await resetMarket();
+    nativeMarketFocusButton = makeFocusTarget({ disabled: true });
+    nativeMarketFocusHeading = makeFocusTarget({ tabIndex: -1 });
+    await click(keyboardButton, 0);
+    assert.equal(nativeMarketFocusButton.focusCalls.length, 0, 'a disabled matching button is not focused');
+    assert.equal(nativeMarketFocusButtonSelector,
+      '[data-action="native-market-trade"][data-direction="buy"][data-group="grass"][data-index="0"]');
+    assert.equal(nativeMarketFocusHeading.tabIndex, -1, 'the fallback heading can receive programmatic focus');
+    assert.equal(nativeMarketFocusHeading.focusCalls.length, 1, 'keyboard activation falls back to the market heading');
+    assert.deepEqual(nativeMarketFocusHeading.focusCalls[0], { preventScroll: true });
+
+    await resetMarket();
+    nativeMarketFocusButton = makeFocusTarget();
+    nativeMarketFocusHeading = makeFocusTarget({ tabIndex: -1 });
+    await click(keyboardButton, 1);
+    assert.equal(nativeMarketFocusButton.focusCalls.length, 0, 'mouse activation does not invoke keyboard focus restoration');
+    assert.equal(nativeMarketFocusHeading.focusCalls.length, 0);
+    assert.equal(nativeMarketFocusButtonSelector, null, 'mouse activation does not query keyboard focus targets');
+  } finally {
+    nativeMarketFocusButton = null;
+    nativeMarketFocusButtonSelector = null;
+    nativeMarketFocusHeading = null;
+    globalThis.indexedDB = priorDB;
+    saved = prior;
+    await click({ dataset: { action: 'reload' }, disabled: false });
+    await click({ dataset: { action: 'tab', tab: 'overview' }, disabled: false });
   }
 });

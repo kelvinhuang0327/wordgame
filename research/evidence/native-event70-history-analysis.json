@@ -13,7 +13,7 @@
     "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
     ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs": "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
-    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160"
+    "research/evidence/native-doevent-71-72-analysis.json": "2c8b83d0e9534c27505d65e4a3ac7cae442e4e4f41de6a3d44b17bae151b3f87"
   },
   "rea_focused_analysis": {
     "provider": "REA 6.7.0 / Ghidra 12.1.4",
@@ -42,7 +42,7 @@
     "branch_base_va": "0xad9404",
     "branch_target_va": "0xade904",
     "writer_evidence": "research/evidence/native-doevent-71-72-analysis.json",
-    "writer_evidence_sha256": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160",
+    "writer_evidence_sha256": "2c8b83d0e9534c27505d65e4a3ac7cae442e4e4f41de6a3d44b17bae151b3f87",
     "writer_payload": [
       70,
       "candidateId",

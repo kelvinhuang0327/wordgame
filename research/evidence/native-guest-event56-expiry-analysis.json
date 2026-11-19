@@ -36,20 +36,7 @@
       "enemy_list_offset": "0x150",
       "random_range": "[0, enemyCount - 0.01f]",
       "index_conversion": "FCVTZS truncation toward zero",
-      "target_resolution": "root dictionary lookup, root.checklive, and target level <= source level + 1; failing a target gate enters the shared guest-event tail.",
-      "missing_person_key": {
-        "lookup_call_site_va": "0x00b0fc80",
-        "lookup_target_va": "0x00cc027c",
-        "lookup_method": "Dictionary<Int32, person>.get_Item",
-        "contains_key_guard_before_lookup": false,
-        "missing_key_behavior": "The same-build get_Item method calls ThrowHelper.ThrowKeyNotFoundException when no entry is found; the checklive and shared-tail calls are after the lookup.",
-        "supporting_isil": {
-          "path": ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/Collections/Generic/Dictionary`2.txt",
-          "sha256": "9bacfa19885eb07f95bae3563fbe85623aff0b4c0bc59101209b9007535ddaeb",
-          "method_va": "0x00cc027c",
-          "throw_helper_call": "ThrowHelper.ThrowKeyNotFoundException"
-        }
-      }
+      "target_resolution": "root dictionary lookup, root.checklive, and target level <= source level + 1; failing a target gate enters the shared guest-event tail."
     },
     "rescue": {
       "list": "selected target.refriends (+0x148)",
@@ -122,5 +109,5 @@
     "Per-save dictionary enumeration order versus the prototype array projection",
     "Controlled original-app input/output and rendered-history parity"
   ],
-  "checked_at": "2026-11-11T22:29:26+08:00"
+  "checked_at": "2026-11-14T09:22:55+08:00"
 }

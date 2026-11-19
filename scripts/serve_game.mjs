@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeNativeSaveDirectory } from './native_save_format.mjs';
 import { createNativeSaveExport } from './native_save_export.mjs';
+import { parseLosslessJson, stringifyLosslessJson } from '../src/native-int64.mjs';
 import { convertNativeSaveToGame } from '../src/native-save-import.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -111,7 +112,7 @@ function readJsonBody(request, maxBytes = MAX_NATIVE_EXPORT_BODY_BYTES) {
         return;
       }
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+        resolve(parseLosslessJson(Buffer.concat(chunks).toString('utf8')));
       } catch {
         reject(requestFailure(400, '原生存檔匯出資料格式錯誤。'));
       }
@@ -120,7 +121,7 @@ function readJsonBody(request, maxBytes = MAX_NATIVE_EXPORT_BODY_BYTES) {
 }
 
 function jsonResponse(response, status, payload) {
-  const body = JSON.stringify(payload);
+  const body = stringifyLosslessJson(payload);
   response.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(body),
@@ -194,6 +195,7 @@ const server = createServer(async (request, response) => {
       const nativeSave = createNativeSaveExport(payload, appUuid, {
         tableNames: Object.keys(decoded.tables),
         mapNames: Object.keys(decoded.maps),
+        validateDecoded: convertNativeSaveToGame,
       });
       response.writeHead(200, {
         'Content-Type': 'application/zip',
@@ -242,5 +244,5 @@ const server = createServer(async (request, response) => {
 
 const port = Number(process.env.PORT ?? 4174);
 server.listen(port, '127.0.0.1', () => {
-  process.stdout.write(`門派復刻原型已啟動：http://127.0.0.1:${port}\n`);
+  process.stdout.write(`門派復刻原型已啟動：http://127.0.0.1:${server.address().port}\n`);
 });

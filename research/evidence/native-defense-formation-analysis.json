@@ -501,7 +501,7 @@
           "predecessor_control_flow": {
             "tag_checks": "Current tags 4, 12, and 13 are checked before the gift branch.",
             "live_partner_diversion": "When current has none of those tags, a live partner with neither tag 4 nor 12, job != 1, and level_l <= current.level_l branches to 0x00B216C0.",
-            "appearance_gate": "At 0x00B13DF4, tag 0 chooses denominator 720 instead of 3600; tag 9 multiplies it by 10. If Random.value is below the reciprocal and current.age >= 15, control diverts to 0x00B14AF4; otherwise it continues to the flag/par0 gift checks.",
+            "appearance_gate": "At 0x00B13DF4, tag 0 selects the exact denominator 704.0000000037253; without tag 0 the denominator is 3584.0000000037253. Tag 9 multiplies the selected denominator by 8.000000000465661. If Random.value is below the reciprocal and current.age >= 15, control diverts to 0x00B14AF4, which samples current.refriends and removes an in-range entry only when its candidate does not list the current ID in friends; other routes remain unresolved.",
             "new_guest_age": "The type1 6-8 path sets age=2 through person.set_age; same/later addday iteration timing is unknown."
           },
           "effects": [
@@ -552,7 +552,7 @@
         "evidence_files": {
           "callpath_note": {
             "path": "research/evidence/native-defense-incident-callpaths.txt",
-            "sha256": "7aa60106f7184169b7b7e3da6949365868fc15e0d1387dd2365171d14f21f6e7"
+            "sha256": "172a361b56cb2341220ec3e078da2a7deb381e3e6fb05f49d917e6bb744da780"
           },
           "assembly_excerpt": {
             "path": "research/evidence/native-social-pair-disassembly.txt",
@@ -573,7 +573,7 @@
           "The full meaning and user-visible outcomes of the generated guest type1 branches.",
           "Whether the newly created person is processed later in the same daily iteration or a subsequent one.",
           "The within-category enumeration order for multiple root.freeequip matches, the product-level name/source for equip +0x30, and the 0x00B216C0 live-partner diversion.",
-          "The full meaning and scheduling role of eventnum=567 and the refriends branch at 0x00B14AF4.",
+          "The refriends index and non-reciprocal RemoveAt route at 0x00B14AF4 are mapped; the 0x00B153A4 extra-index branch, reciprocal-friend continuation, eventnum=567 meaning, and full scheduling/RNG order remain unresolved.",
           "The Unity runtime RNG sequence and refriends maintenance."
         ],
         "prototype_processing": {

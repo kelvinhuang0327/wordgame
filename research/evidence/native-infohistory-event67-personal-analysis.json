@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_INFOHISTORY_EVENT67_PERSONAL_FORMATTER",
+  "method": "infohistory.re(System.Int32[] list)",
+  "authority": "hash-pinned UnityFramework, IL2CPP metadata, Cpp2IL ISIL, mscorlib ISIL, and same-build TextAsset",
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "dispatch": {
+    "range": [
+      2,
+      77
+    ],
+    "index_expression": "eventId - 2",
+    "table_va": "0x1a9a3ba",
+    "branch_base_va": "0xaf1734",
+    "event67_entry_va": "0x1a9a43c",
+    "entry_halfword": "0x125b",
+    "formatter_target_va": "0xaf60a0"
+  },
+  "event67": {
+    "writer_input": [
+      "nativeYear",
+      67
+    ],
+    "formatter_input": [
+      "nativeYear",
+      67
+    ],
+    "year_read_instruction": "0x00AF610C ADD X0, X19, 0x20",
+    "year_to_string_helper": "0x00F5955C",
+    "output_array_length": 1,
+    "output_store_index": 0,
+    "ordered_segments": [
+      "event0 + list[0].ToString() + event1 + eventt670"
+    ],
+    "concatenation_method": "Method: System.String Concat(System.String str0, System.String str1, System.String str2, System.String str3)",
+    "resource_bindings": [
+      {
+        "key": "event0",
+        "global_string_literal_slot_va": "0x1e6af30",
+        "metadata_string_literal_index": 9620,
+        "call_site_va": "0xaf60fc",
+        "helper_target_va": "0xcc027c"
+      },
+      {
+        "key": "event1",
+        "global_string_literal_slot_va": "0x1e6af40",
+        "metadata_string_literal_index": 9622,
+        "call_site_va": "0xaf6140",
+        "helper_target_va": "0xcc027c"
+      },
+      {
+        "key": "eventt670",
+        "global_string_literal_slot_va": "0x1e6b7e0",
+        "metadata_string_literal_index": 9898,
+        "call_site_va": "0xaf616c",
+        "helper_target_va": "0xcc027c"
+      }
+    ],
+    "resource_text": {
+      "event0": "第",
+      "event1": "年 ",
+      "eventt670": "在外遊歷時不知所蹤，宗門內魂燈未滅，想來至少尚在人間"
+    }
+  },
+  "writer_evidence": "research/evidence/reports/20261113-native-event67-personal-history-export.md",
+  "limitations": [
+    "Static writer and formatter evidence does not execute the original app.",
+    "Original event-67 personal-history screen rendering, save/reload acceptance, and click behavior remain unverified."
+  ]
+}

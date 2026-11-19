@@ -60,6 +60,11 @@ function personalHistoryResourceText(eventId, key) {
     ?? null;
 }
 
+function nativeSectRelationLabel(relationCode) {
+  const label = NATIVE_HISTORY_SHARED_RESOURCES[`relation${relationCode}`];
+  return typeof label === 'string' ? label : null;
+}
+
 function nativePersonBaseName(person) {
   if (!person) return '';
   const parts = person.nativeNameParts && typeof person.nativeNameParts === 'object'
@@ -708,25 +713,28 @@ function nativeRelationshipProposalPersonalHistory(record, people, eventId, outc
   const partnerPersonId = payload?.[2];
   const date = capturedYearSegments(record, eventId);
   const prefix = personalHistoryResourceText(eventId, 'eventt780');
-  const familyPrefix = personalHistoryResourceText(eventId, 'fami');
-  const possessive = personalHistoryResourceText(eventId, 'de');
+  const noFamily = eventId === 79 && familyCode === -1;
+  const familyPrefix = noFamily ? null : personalHistoryResourceText(eventId, 'fami');
+  const possessive = noFamily ? null : personalHistoryResourceText(eventId, 'de');
   const suffix = personalHistoryResourceText(eventId, outcomeKey);
-  if (!date || !prefix || !familyPrefix || !possessive || !suffix
+  if (!date || !prefix || (!noFamily && (!familyPrefix || !possessive)) || !suffix
     || !Array.isArray(payload) || payload.length !== 3 || payload[0] !== eventId
-    || !Number.isSafeInteger(familyCode) || familyCode < 0
+    || !Number.isSafeInteger(familyCode) || (familyCode < 0 && !noFamily)
     || !Number.isSafeInteger(partnerPersonId) || partnerPersonId < 0) return null;
 
-  const familyName = personalHistoryResourceText(eventId, `fami${familyCode}`);
-  if (!familyName) return null;
+  const familyName = noFamily ? null : personalHistoryResourceText(eventId, `fami${familyCode}`);
+  if (!noFamily && !familyName) return null;
   const partner = nativeHistoryPersonById(people, partnerPersonId);
   const nativeOutputSegments = [
-    `${date.text}${prefix}${familyPrefix}${familyName}${possessive}`,
+    noFamily
+      ? `${date.text}${prefix}`
+      : `${date.text}${prefix}${familyPrefix}${familyName}${possessive}`,
     nativePersonName(partner),
     suffix,
   ];
   return {
     eventId,
-    resourceKey: `event0 + captured-year(${date.year}) + event1 + eventt780 + fami + fami${familyCode} + de + name{${partnerPersonId}} + ${outcomeKey}`,
+    resourceKey: `event0 + captured-year(${date.year}) + event1 + eventt780${noFamily ? '' : ` + fami + fami${familyCode} + de`} + name{${partnerPersonId}} + ${outcomeKey}`,
     text: nativeOutputSegments.join(''),
     segments: nativeOutputSegments,
     nativeOutputSegments,
@@ -887,6 +895,72 @@ function nativeAddayPartnerChildHistory(record, people) {
   };
 }
 
+function nativeAddayPar0GiftPersonalHistory(record, people, equipment) {
+  const validInt32 = (value) => Number.isSafeInteger(value)
+    && value >= -0x80000000 && value <= 0x7fffffff;
+  const nativeYearIsKnown = record?.nativeYearKnown === true && validInt32(record.nativeYear);
+  const payload = record?.payload;
+  const nativeInputPayload = record?.nativeInputPayload;
+  if ((record?.nativeYearKnown === true && !nativeYearIsKnown)
+    || (record?.nativeYearKnown === false && record.nativeYear !== undefined && record.nativeYear !== null)
+    || (record?.nativeYearKnown !== true && record?.nativeYearKnown !== false)
+    || (record.historyKind !== undefined && record.historyKind !== 'native-adday-par0-gift')
+    || record.payloadOffset !== 1 || !Array.isArray(payload) || payload.length !== 5
+    || !payload.every(validInt32) || payload[0] !== 179
+    || payload[1] < 0 || payload[2] < 0 || payload[1] === payload[2]
+    || payload[3] < 0 || payload[3] > 4 || payload[4] < 0
+    || !Array.isArray(nativeInputPayload) || nativeInputPayload.length !== 6
+    || !nativeInputPayload.every(validInt32)
+    || nativeInputPayload[0] !== (nativeYearIsKnown ? record.nativeYear : 0)
+    || nativeInputPayload.slice(1).some((value, index) => value !== payload[index])
+    || record.sourcePersonId !== payload[1]
+    || record.recipientPersonId !== payload[2]
+    || record.equipmentType !== payload[3]
+    || record.equipmentId !== payload[4]
+    || (record.equipmentCategoryId !== undefined && record.equipmentCategoryId !== payload[3])
+    || (record.historyPersonId !== undefined
+      && record.historyPersonId !== payload[1] && record.historyPersonId !== payload[2])) return null;
+
+  const date = capturedYearSegments(record, 179);
+  const giftText = personalHistoryResourceText(179, 'eventt1790');
+  const sourcePersonId = payload[1];
+  const recipientPersonId = payload[2];
+  const equipmentCategoryId = payload[3];
+  const equipmentId = payload[4];
+  const source = nativeHistoryPersonById(people, sourcePersonId);
+  const recipient = nativeHistoryPersonById(people, recipientPersonId);
+  const item = nativeHistoryEquipmentById(equipment, equipmentCategoryId, equipmentId);
+  if (!date || !giftText || !item) return null;
+
+  const nativeOutputSegments = [
+    date.text,
+    nativePersonName(source),
+    nativeCensorModel(giftText),
+    nativePersonName(recipient),
+    item.name,
+  ];
+  return {
+    eventId: 179,
+    sourcePersonId,
+    sourcePersonResolved: Boolean(source),
+    recipientPersonId,
+    recipientPersonResolved: Boolean(recipient),
+    equipmentType: equipmentCategoryId,
+    equipmentCategoryId,
+    equipmentId,
+    equipmentResolved: true,
+    equipmentName: item.name,
+    equipmentNameSource: item.nameSource,
+    resourceKey: `event0 + ${date.yearSource === 'native-root-ints-year-cache' ? 'native' : 'captured'}-year(${date.year}) + event1 + name{${sourcePersonId}} + eventt1790 + name{${recipientPersonId}} + equip${equipmentCategoryId}_${equipmentId}`,
+    text: nativeOutputSegments.join(''),
+    segments: nativeOutputSegments,
+    nativeOutputSegments,
+    capturedSeason: record.season,
+    yearSource: date.yearSource,
+    timeSource: date.yearSource,
+  };
+}
+
 /** Render only personal-history text whose native formatter key is confirmed. */
 export function nativePersonHistoryDisplay(record, {
   people = [], legacies = [], books = [], equipment = [], sectName = null, includeYearPrefix = false, rng = null,
@@ -913,6 +987,10 @@ export function nativePersonHistoryDisplay(record, {
 
   if ([118, 119].includes(record?.eventId)) {
     return nativeEvent118119PersonalHistory(record, people);
+  }
+
+  if (record?.eventId === 179) {
+    return nativeAddayPar0GiftPersonalHistory(record, people, equipment);
   }
 
   if ([566, 568].includes(record?.eventId)) {
@@ -1148,6 +1226,41 @@ export function nativePersonHistoryDisplay(record, {
     };
   }
 
+  if (record.eventId === 67) {
+    const payload = record.payload;
+    const nativeInputPayload = record.nativeInputPayload;
+    const validInt32 = (value) => Number.isSafeInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const nativeYearIsKnown = record.nativeYearKnown === true && validInt32(record.nativeYear);
+    if ((record.nativeYearKnown === true && !nativeYearIsKnown)
+      || (record.nativeYearKnown === false && record.nativeYear !== undefined && record.nativeYear !== null)
+      || (record.nativeYearKnown !== true && record.nativeYearKnown !== false)
+      || record.payloadOffset !== 1 || !Array.isArray(payload) || payload.length !== 1
+      || !payload.every(validInt32) || payload[0] !== 67
+      || (record.historyPersonId !== undefined
+        && (!validInt32(record.historyPersonId) || record.historyPersonId < 0))
+      || !Array.isArray(nativeInputPayload) || nativeInputPayload.length !== 2
+      || !nativeInputPayload.every(validInt32)
+      || nativeInputPayload[0] !== (nativeYearIsKnown ? record.nativeYear : 0)
+      || nativeInputPayload[1] !== 67) return null;
+
+    const date = capturedYearSegments(record, 67);
+    const eventText = personalHistoryResourceText(67, 'eventt670');
+    if (!date || !eventText) return null;
+    const nativeOutputSegments = [`${date.text}${nativeCensorModel(eventText)}`];
+    return {
+      eventId: 67,
+      historyPersonId: record.historyPersonId,
+      resourceKey: `event0 + ${date.yearSource === 'native-root-ints-year-cache' ? 'native' : 'captured'}-year(${date.year}) + event1 + eventt670`,
+      text: nativeOutputSegments.join(''),
+      segments: nativeOutputSegments,
+      nativeOutputSegments,
+      capturedSeason: record.season,
+      yearSource: date.yearSource,
+      timeSource: date.yearSource,
+    };
+  }
+
   if (record.eventId === 70) {
     const payload = record.payload;
     const nativeInputPayload = record.nativeInputPayload;
@@ -1338,6 +1451,69 @@ export function nativePersonHistoryDisplay(record, {
       candidatePersonResolved: Boolean(candidate),
       sourcePersonId,
       sourcePersonResolved: Boolean(source),
+      capturedSeason: record.season,
+      yearSource: date.yearSource,
+      timeSource: date.yearSource,
+    };
+  }
+
+  if (record.eventId === 147) {
+    const payload = record.payload;
+    const nativeInputPayload = record.nativeInputPayload;
+    const validInt32 = (value) => Number.isSafeInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    const nativeYearIsKnown = record.nativeYearKnown === true && validInt32(record.nativeYear);
+    if ((record.nativeYearKnown === true && !nativeYearIsKnown)
+      || (record.nativeYearKnown === false && record.nativeYear !== undefined && record.nativeYear !== null)
+      || (record.nativeYearKnown !== true && record.nativeYearKnown !== false)
+      || record.payloadOffset !== 1 || !Array.isArray(payload) || payload.length !== 3
+      || !payload.every(validInt32) || payload[0] !== 147
+      || payload[1] < 0 || payload[2] < 0 || payload[1] === payload[2]
+      || (record.pillUserId !== undefined && record.pillUserId !== payload[1])
+      || (record.partnerId !== undefined && record.partnerId !== payload[2])
+      || (record.relatedPersonId !== undefined
+        && (!validInt32(record.relatedPersonId)
+          || ![payload[1], payload[2]].includes(record.relatedPersonId)
+          || (record.historyPersonId !== undefined
+            && record.relatedPersonId !== (record.historyPersonId === payload[1] ? payload[2] : payload[1]))))
+      || (record.historyPersonId !== undefined
+        && record.historyPersonId !== payload[1] && record.historyPersonId !== payload[2])
+      || !Array.isArray(nativeInputPayload) || nativeInputPayload.length !== 4
+      || !nativeInputPayload.every(validInt32)
+      || nativeInputPayload[0] !== (nativeYearIsKnown ? record.nativeYear : 0)
+      || nativeInputPayload.slice(1).some((value, index) => value !== payload[index])) return null;
+
+    const date = capturedYearSegments(record, 147);
+    const awakening = personalHistoryResourceText(147, 'eventt1470');
+    const ending = personalHistoryResourceText(147, 'eventt1471');
+    if (!date || !awakening || !ending) return null;
+
+    const pillUserId = payload[1];
+    const partnerId = payload[2];
+    const pillUser = nativeHistoryPersonById(people, pillUserId);
+    const partner = nativeHistoryPersonById(people, partnerId);
+    const nativeOutputSegments = [
+      date.text,
+      nativePersonName(pillUser),
+      awakening,
+      nativePersonName(partner),
+      ending,
+    ];
+    return {
+      eventId: 147,
+      resourceKey: `event0 + ${date.yearSource === 'native-root-ints-year-cache' ? 'native' : 'captured'}-year(${date.year}) + event1 + name{${pillUserId}} + eventt1470 + name{${partnerId}} + eventt1471`,
+      text: nativeOutputSegments.join(''),
+      segments: nativeOutputSegments,
+      nativeOutputSegments,
+      historyPersonId: record.historyPersonId,
+      pillUserId,
+      pillUserResolved: Boolean(pillUser),
+      partnerId,
+      partnerResolved: Boolean(partner),
+      infoPersonReferences: [
+        { segmentIndex: 1, personId: pillUserId },
+        { segmentIndex: 3, personId: partnerId },
+      ],
       capturedSeason: record.season,
       yearSource: date.yearSource,
       timeSource: date.yearSource,
@@ -1700,6 +1876,68 @@ export function nativePersonHistoryDisplay(record, {
       attackerPersonResolved: Boolean(attacker),
       infoPersonReferences: [{ segmentIndex: 3, personId: attackerPersonId }],
       resourceKey: `event0 + captured-year(${date.year}) + event1 + name{${victimPersonId}} + eventt560 + fami{${attackerFamilyCode}} + de + info{${attackerPersonId}} + eventt561`,
+      text: nativeOutputSegments.join(''),
+      segments: nativeOutputSegments,
+      nativeOutputSegments,
+      capturedSeason: record.season,
+      yearSource: date.yearSource,
+      timeSource: date.yearSource,
+    };
+  }
+
+  if (record.eventId === 57) {
+    const payload = record.payload;
+    const nativeInputPayload = record.nativeInputPayload;
+    const validInt32 = (value) => Number.isSafeInteger(value)
+      && value >= -0x80000000 && value <= 0x7fffffff;
+    if (record.payloadOffset !== 1 || !Array.isArray(payload) || payload.length !== 6
+      || !payload.every(validInt32) || payload[0] !== 57
+      || payload[1] < 0 || (payload[2] !== -1 && (payload[2] < 0 || payload[2] > 7))
+      || payload[3] < 0 || payload[4] < 0 || payload[4] > 4 || payload[5] < 0
+      || !Array.isArray(nativeInputPayload) || nativeInputPayload.length !== 7
+      || !nativeInputPayload.every(validInt32)
+      || nativeInputPayload[0] !== (record.nativeYearKnown === true ? record.nativeYear : 0)
+      || nativeInputPayload.slice(1).some((value, index) => value !== payload[index])) return null;
+
+    const date = capturedYearSegments(record, 57);
+    const namePersonId = payload[1];
+    const familyCode = payload[2];
+    const infoPersonId = payload[3];
+    const equipmentCategoryId = payload[4];
+    const equipmentId = payload[5];
+    const familyName = familyCode === -1 ? null : personalHistoryResourceText(57, `fami${familyCode}`);
+    const possessive = familyCode === -1 ? null : personalHistoryResourceText(57, 'de');
+    const framing = personalHistoryResourceText(57, 'eventt570');
+    const attack = personalHistoryResourceText(57, 'eventt571');
+    const damage = personalHistoryResourceText(57, 'eventt572');
+    const equipmentItem = nativeHistoryEquipmentById(equipment, equipmentCategoryId, equipmentId);
+    if (!date || (familyCode !== -1 && (!familyName || !possessive))
+      || !framing || !attack || !damage || !equipmentItem) return null;
+
+    const namedPerson = nativeHistoryPersonById(people, namePersonId);
+    const infoPerson = nativeHistoryPersonById(people, infoPersonId);
+    const nativeOutputSegments = [
+      date.text,
+      nativePersonName(namedPerson),
+      familyCode === -1 ? framing : `${framing}${familyName}${possessive}`,
+      nativeInfoPersonName(infoPerson),
+      attack,
+      equipmentItem.name,
+      damage,
+    ];
+    return {
+      eventId: 57,
+      namePersonId,
+      namePersonResolved: Boolean(namedPerson),
+      familyCode,
+      familyName,
+      infoPersonId,
+      infoPersonResolved: Boolean(infoPerson),
+      infoPersonReferences: [{ segmentIndex: 3, personId: infoPersonId }],
+      equipmentCategoryId,
+      equipmentId,
+      equipmentResolved: true,
+      resourceKey: `event0 + captured-year(${date.year}) + event1 + name{${namePersonId}} + eventt570${familyCode === -1 ? '' : ` + fami{${familyCode}} + de`} + info{${infoPersonId}} + eventt571 + equip${equipmentCategoryId}_${equipmentId} + eventt572`,
       text: nativeOutputSegments.join(''),
       segments: nativeOutputSegments,
       nativeOutputSegments,
@@ -3212,7 +3450,7 @@ export function nativeSectRelatedDeathDisplay(record, { people = [] } = {}) {
   const payload = record?.payload;
   if (![47, 48, 49].includes(eventId) || !Array.isArray(payload) || payload.length !== 4
     || payload[0] !== eventId || !Number.isInteger(payload[1]) || payload[1] < 0
-    || !Number.isInteger(payload[2]) || !Object.hasOwn(EVENT_125_RELATION_LABELS, String(payload[2]))
+    || !Number.isInteger(payload[2]) || nativeSectRelationLabel(payload[2]) === null
     || !Number.isInteger(payload[3]) || payload[3] < 0
     || record.relatedPersonId !== payload[1]
     || record.relationCode !== payload[2]
@@ -3227,7 +3465,7 @@ export function nativeSectRelatedDeathDisplay(record, { people = [] } = {}) {
   if (!date || !prefix || !fallPrefix || !outcome) return null;
 
   const relationCode = payload[2];
-  const relation = EVENT_125_RELATION_LABELS[String(relationCode)];
+  const relation = nativeSectRelationLabel(relationCode);
   const deceased = nativeHistoryPersonById(people, payload[3]);
   const affected = nativeHistoryPersonById(people, payload[1]);
   const segments = [
@@ -3246,7 +3484,7 @@ export function nativeSectRelatedDeathDisplay(record, { people = [] } = {}) {
     relation,
     deceasedPersonId: payload[3],
     deceasedPersonResolved: Boolean(deceased),
-    resourceKey: `event0 + captured-year(${date.year}) + event1 + eventt470 + relation${relationCode} + name{${payload[3]}} + eventt471 + name{${payload[1]}} + ${outcomeKey}`,
+    resourceKey: `event0 + captured-year(${date.year}) + event1 + eventt470 + root.helps.re['relation${relationCode}'] + name{${payload[3]}} + eventt471 + name{${payload[1]}} + ${outcomeKey}`,
     text: segments.join(''),
     segments,
     nativeOutputSegments: segments,
@@ -3376,7 +3614,10 @@ export function nativeSectGuestDepartureDisplay(record, { people = [] } = {}) {
   ];
   if (eventId === 64) segments.push(targetName, captureTail);
 
-  const resourceKey = `event0 + captured-year(${date.year}) + event1 + eventt630 + info{${payload[1]}} + eventt631 + name{${payload[2]}} + ${eventId === 63 ? 'eventt632' : `eventt640 + name{${payload[2]}} + eventt641`}`;
+  const yearKey = date.yearSource === 'native-root-ints-year-cache'
+    ? "root.ints['year']"
+    : `captured-year(${date.year})`;
+  const resourceKey = `event0 + ${yearKey} + event1 + eventt630 + info{${payload[1]}} + eventt631 + name{${payload[2]}} + ${eventId === 63 ? 'eventt632' : `eventt640 + name{${payload[2]}} + eventt641`}`;
   return {
     eventId,
     sourcePersonId: payload[1],
@@ -3743,6 +3984,59 @@ export function nativeSectGuestEvent56Display(record, { people = [] } = {}) {
     attackerPersonResolved: Boolean(attacker),
     infoPersonReferences: [{ segmentIndex: 3, personId: payload[3] }],
     resourceKey: `event0 + captured-year(${date.year}) + event1 + name{${payload[1]}} + eventt560 + fami + fami${payload[2]} + de + info{${payload[3]}} + eventt561`,
+    text: segments.join(''),
+    segments,
+    nativeOutputSegments: segments,
+    capturedSeason: record.season,
+    yearSource: date.yearSource,
+    timeSource: date.yearSource,
+  };
+}
+
+/** Reconstruct the six history.re output slots for sect event 57. */
+export function nativeSectEvent57Display(record, { people = [], equipment = [] } = {}) {
+  const payload = record?.payload;
+  const validInt32 = (value) => Number.isSafeInteger(value)
+    && value >= -0x80000000 && value <= 0x7fffffff;
+  if (record?.eventId !== 57 || !Array.isArray(payload) || payload.length !== 6
+    || !payload.every(validInt32) || payload[0] !== 57 || payload[1] < 0
+    || (payload[2] !== -1 && (payload[2] < 0 || payload[2] > 7)) || payload[3] < 0
+    || payload[4] < 0 || payload[4] > 4 || payload[5] < 0
+    || (record.relatedPersonId !== undefined && record.relatedPersonId !== payload[1])
+    || (record.season !== undefined && typeof record.season !== 'string')) return null;
+
+  const date = capturedYearSegments(record, 57);
+  const familyText = personalHistoryResourceText(57, `fami${payload[1]}`);
+  const possessive = personalHistoryResourceText(57, 'de');
+  const affectionLead = personalHistoryResourceText(57, 'eventt550');
+  const giftText = personalHistoryResourceText(57, 'eventt551');
+  const infoPerson = nativeHistoryPersonById(people, payload[2]);
+  const namedPerson = nativeHistoryPersonById(people, payload[3]);
+  const equipmentItem = nativeHistoryEquipmentById(equipment, payload[4], payload[5]);
+  if (!date || !familyText || !possessive || !affectionLead || !giftText || !equipmentItem) return null;
+
+  const segments = [
+    `${date.text}${familyText}${possessive}`,
+    nativeInfoPersonName(infoPerson),
+    affectionLead,
+    nativePersonName(namedPerson),
+    giftText,
+    equipmentItem.name,
+  ];
+  return {
+    eventId: 57,
+    relatedPersonId: payload[1],
+    familyResourceId: payload[1],
+    infoPersonId: payload[2],
+    infoPersonResolved: Boolean(infoPerson),
+    namePersonId: payload[3],
+    namePersonResolved: Boolean(namedPerson),
+    equipmentCategoryId: payload[4],
+    equipmentId: payload[5],
+    equipmentResolved: true,
+    infoPersonReferences: [{ segmentIndex: 1, personId: payload[2] }],
+    namePersonReferences: [{ segmentIndex: 3, personId: payload[3] }],
+    resourceKey: `event0 + root.ints['year'] + event1 + fami{${payload[1]}} + de + info{${payload[2]}} + eventt550 + name{${payload[3]}} + eventt551 + equip${payload[4]}_${payload[5]}`,
     text: segments.join(''),
     segments,
     nativeOutputSegments: segments,

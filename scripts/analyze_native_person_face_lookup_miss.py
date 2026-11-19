@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -31,7 +32,11 @@ DNS_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/dns.t
 MYLIST_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mylist`1.txt"
 DNS_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/dns.cs"
 MYLIST_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mylist`1.cs"
+PERSON_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs"
+ASSEMBLY_CSHARP_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp"
 OUTPUT = PROJECT / "research/evidence/native-person-face-lookup-miss-analysis.json"
+EXPECTED_ASSEMBLY_CSHARP_ISIL_COUNT = 161
+EXPECTED_ASSEMBLY_CSHARP_ISIL_MANIFEST_SHA256 = "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe"
 
 EXPECTED_HASHES = {
     "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
@@ -41,6 +46,12 @@ EXPECTED_HASHES = {
     "mylist_isil": "498f23f867c0a5cef789826e6291db6932d245483281c3ebea1dbff8518b977b",
     "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
     "mylist_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5",
+    "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
+}
+
+PERSON_FACE_LIST_FIELDS = {
+    "facekey": {"declaration": "public List<String> facekey; //Field offset: 0x30", "offset": 0x30},
+    "facevalue": {"declaration": "public List<Int32> facevalue; //Field offset: 0x38", "offset": 0x38},
 }
 
 
@@ -50,6 +61,88 @@ def digest(raw: bytes) -> str:
 
 def read_word(binary: bytes, segments, address: int) -> int:
     return struct.unpack_from("<I", binary, file_offset_for_va(segments, address, 4))[0]
+
+
+def savenewface_callsite_census() -> dict:
+    files = sorted(ASSEMBLY_CSHARP_ISIL.rglob("*.txt"))
+    if len(files) != EXPECTED_ASSEMBLY_CSHARP_ISIL_COUNT:
+        raise ValueError(
+            f"Assembly-CSharp ISIL file count changed: expected "
+            f"{EXPECTED_ASSEMBLY_CSHARP_ISIL_COUNT}, got {len(files)}"
+        )
+
+    manifest = bytearray()
+    callsites = []
+    for path in files:
+        relative_path = path.relative_to(ASSEMBLY_CSHARP_ISIL).as_posix()
+        raw = path.read_bytes()
+        manifest.extend(relative_path.encode("utf-8"))
+        manifest.extend(b"\0")
+        manifest.extend(digest(raw).encode("ascii"))
+        manifest.extend(b"\n")
+
+        method = None
+        for line_number, line in enumerate(raw.decode("utf-8", errors="replace").splitlines(), 1):
+            if line.startswith("Method: "):
+                method = line[len("Method: "):].strip()
+            if "Call root.savenewface, X0, X1" not in line:
+                continue
+            instruction_index = line.strip().split(maxsplit=1)[0]
+            if method is None or not instruction_index.isdigit():
+                raise ValueError(f"Malformed root.savenewface callsite at {relative_path}:{line_number}")
+            callsites.append({
+                "file": relative_path,
+                "method": method,
+                "il_instruction_index": int(instruction_index),
+                "source_line": line_number,
+            })
+
+    manifest_sha256 = digest(bytes(manifest))
+    if manifest_sha256 != EXPECTED_ASSEMBLY_CSHARP_ISIL_MANIFEST_SHA256:
+        raise ValueError(
+            "Assembly-CSharp ISIL manifest changed: "
+            f"expected {EXPECTED_ASSEMBLY_CSHARP_ISIL_MANIFEST_SHA256}, got {manifest_sha256}"
+        )
+    if len(callsites) != 15:
+        raise ValueError(f"Expected 15 direct root.savenewface callsites, got {len(callsites)}")
+
+    return {
+        "scanned_directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+        "file_count": len(files),
+        "file_manifest_sha256": manifest_sha256,
+        "matched_instruction": "Call root.savenewface, X0, X1",
+        "callsite_count": len(callsites),
+        "callsites": callsites,
+        "scope": "Direct statically named calls in the pinned Assembly-CSharp ISIL text dump; this does not find reflection, indirect/delegate dispatch, or other-assembly references.",
+    }
+
+
+def method_body(text: str, signature: str) -> str:
+    marker = f"Method: {signature}"
+    start = text.find(marker)
+    if start < 0:
+        raise ValueError(f"Cpp2IL method not found: {signature}")
+    end = text.find("\nMethod: ", start + len(marker))
+    return text[start:end if end >= 0 else None]
+
+
+def disassembly_instructions(body: str) -> dict[int, str]:
+    disassembly = body.split("\nISIL:", 1)[0]
+    instructions = {}
+    for line in disassembly.splitlines():
+        match = re.match(r"\s*(0x[0-9A-Fa-f]+)\s+(.*)", line)
+        if match:
+            instructions[int(match.group(1), 16)] = match.group(2).strip()
+    return instructions
+
+
+def non_stack_field_references(instructions: dict[int, str], offset: int) -> list[dict[str, str]]:
+    pattern = re.compile(rf"\[(?P<base>X\d+)\s*\+\s*0x{offset:X}\]")
+    return [
+        {"address": hex(address), "instruction": instruction}
+        for address, instruction in instructions.items()
+        if (match := pattern.search(instruction)) and match.group("base") != "X31"
+    ]
 
 
 def branch_target(binary: bytes, segments, address: int) -> int:
@@ -73,6 +166,7 @@ def main() -> None:
         "mylist_isil": MYLIST_ISIL.read_bytes(),
         "dns_cs": DNS_CS.read_bytes(),
         "mylist_cs": MYLIST_CS.read_bytes(),
+        "person_cs": PERSON_CS.read_bytes(),
     }
     observed_hashes = {
         "unityframework": digest(binary),
@@ -89,13 +183,35 @@ def main() -> None:
 
     dns_fields = inputs["dns_cs"].decode("utf-8")
     mylist_fields = inputs["mylist_cs"].decode("utf-8")
+    person_fields = inputs["person_cs"].decode("utf-8")
     if "mylist<String> saveface; //Field offset: 0xA8" not in dns_fields:
         raise ValueError("dns.saveface declaration or static field offset changed")
     if "public List<T> re; //Field offset: 0x0" not in mylist_fields:
         raise ValueError("mylist<T>.re declaration or managed field offset changed")
+    for field, field_info in PERSON_FACE_LIST_FIELDS.items():
+        if field_info["declaration"] not in person_fields:
+            raise ValueError(f"person.{field} declaration or field offset changed")
     dns_ctor = inputs["dns_isil"].decode("utf-8")
     mylist_ctor = inputs["mylist_isil"].decode("utf-8")
     loadgame_text = inputs["loadgame_isil"].decode("utf-8")
+    root_text = inputs["root_isil"].decode("utf-8")
+    savenewface_text = method_body(root_text, "System.Void savenewface(System.Int32[] face)")
+    savenewface_instructions = disassembly_instructions(savenewface_text)
+    for address, expected in {
+        0x00B61D58: "STR X1, [X31 + 0x8]",
+        0x00B61D6C: "LDR X0, [X19]",
+        0x00B61D7C: "BL 0x173EC80",
+        0x00B61DBC: "BL 0xB29F14",
+    }.items():
+        actual = savenewface_instructions.get(address)
+        if actual != expected:
+            raise ValueError(f"savenewface instruction changed at {address:#x}: {actual!r} != {expected!r}")
+    face_list_accesses = {
+        field: non_stack_field_references(savenewface_instructions, field_info["offset"])
+        for field, field_info in PERSON_FACE_LIST_FIELDS.items()
+    }
+    if any(face_list_accesses.values()):
+        raise ValueError(f"savenewface now directly references person custom-list offsets: {face_list_accesses}")
     for expected in [
         "Method: System.Void .cctor()",
         "0x00B2EA20 BL 0xA54B84",
@@ -122,6 +238,13 @@ def main() -> None:
     repair_face_positions = [loadgame_text.find(instruction) for instruction in load_repair_and_face_pass]
     if any(position < 0 for position in repair_face_positions) or repair_face_positions != sorted(repair_face_positions):
         raise ValueError("root.loadgame repair, rekey, and face-save instruction order changed")
+    for expected in [
+        "0x00C07634 LDUR X1, [X29 - 0x98]",  # TryGetValue out-vector becomes the face argument.
+        "0x00C07638 MOV X0, X21",  # root0 is the receiver; no person object is passed.
+        "0x00C07640 BL 0xB61CF4",
+    ]:
+        if expected not in loadgame_text:
+            raise ValueError(f"root.loadgame face-save argument flow changed: missing {expected}")
 
     segments = macho_segments(binary)
     expected_words = {
@@ -220,6 +343,23 @@ def main() -> None:
             "conclusion": "The root.loadgame coroutine creates and inserts repaired people before its later personsface lookup and savenewface call. A missing target-ID key for a repaired person therefore follows the pinned null-to-empty-string queue path.",
             "scope": "Pinned same-build instruction order; it does not establish original-app archive acceptance or other runtime writers.",
         },
+        "person_custom_face_lists": {
+            "fields": {
+                field: {"declaration": field_info["declaration"], "offset": hex(field_info["offset"])}
+                for field, field_info in PERSON_FACE_LIST_FIELDS.items()
+            },
+            "post_repair_call": {
+                "caller": "root.loadgame() / <loadgame>d__46.MoveNext()",
+                "callsite": "0x00C07640",
+                "receiver": "dns.root0 is restored into X0 at 0x00C07638",
+                "argument": "The Dictionary.TryGetValue Int32[] out-vector is loaded into X1 at 0x00C07634; no person reference is passed to savenewface.",
+                "callee_signature": "root.savenewface(System.Int32[] face)",
+                "callee_effect": "The pinned body serializes the supplied vector with JsonUtility.ToJson and appends the resulting String to dns.saveface.re.",
+                "person_custom_list_direct_accesses": face_list_accesses,
+                "conclusion": "This mapped post-repair face-save call has no direct access to person.facekey (+0x30) or person.facevalue (+0x38); it supports preserving their constructor-empty state across this queueing step.",
+            },
+            "scope": "This closes only the direct access gap for the mapped savenewface queue call. It does not exclude unexpanded helper effects, indirect/reflection writes elsewhere, other runtime writers, or prove original-app archive acceptance.",
+        },
         "queue_initialization": {
             "static_field": "dns.saveface",
             "static_field_offset": "0xA8",
@@ -232,6 +372,7 @@ def main() -> None:
             "inner_list_constructor_callsite": "0x00DAA66C",
             "conclusion": "The pinned dns static constructor creates the mylist<String> saveface wrapper and its List<String> re field. This closes the missing static-initialization evidence gap for the pinned build; it does not prove original-app archive acceptance or exclude runtime queue replacement/mutation outside the separately pinned qsavegame append/clear path.",
         },
+        "savenewface_direct_callsite_census": savenewface_callsite_census(),
         "limitations": [
             "The static path establishes the returned literal and enqueue call, not whether an original-app save containing an empty persons_face row reloads successfully.",
             "Malformed but present face vectors take a separate route and remain outside this missing-key fix.",

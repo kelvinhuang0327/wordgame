@@ -34,14 +34,43 @@ import { allocateNativeJobCodeForAction, decodeNativeJobPath, decodeNativeWorkRo
 import { NATIVE_W2_TARGET_SLOTS } from '../src/data.mjs';
 import { createNativeUnityRandom } from '../src/native-unity-rng.mjs';
 import { decodeNativeSaveDirectory, encodeNativeSaveDirectory } from '../scripts/native_save_format.mjs';
+import { nativeInt64Calendar, parseLosslessJson } from '../src/native-int64.mjs';
 import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
 function game() {
   return createGame('測試宗門');
 }
 
+function secretRealmRewardGame() {
+  const state = createGame('秘境獎勵測試', { initialTraits: [] });
+  const [leader] = state.disciples;
+  setExplorationLeader(state, leader.id);
+  return state;
+}
+
+function moveGuestToXunStartForExpiryTest(state, guest) {
+  state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
+}
+
 function advanceSeason(state, rng) {
   return nativeAdvanceSeason(state, rng === undefined ? undefined : withExplicitTestIntegerRange(rng));
+}
+
+function setKnownNoopNativeEvent78Inputs(person) {
+  Object.assign(person, {
+    nativeRelationshipsKnown: true,
+    nativePartnerKnown: true,
+    partnerId: -1,
+    masterId: -1,
+    nativeLevelL: 1,
+    enemy0: -1,
+    tags: [],
+    nativeTagsKnown: true,
+    friends: [],
+    nativeFriendsKnown: true,
+    refriends: [],
+    enemies: [],
+  });
 }
 
 function advanceNativeType0CheckprotEvent(state, rng) {
@@ -154,6 +183,38 @@ function markCompleteNativeRelationships(person) {
     nativeFriendsKnown: true,
   });
   return person;
+}
+
+function prepareNativeAddayGuestCreatorSeason(sourceAge = 18) {
+  const state = game();
+  state.disciples.forEach((person, index) => {
+    markCompleteNativeRelationships(person);
+    Object.assign(person, {
+      age: 17,
+      nativeLevelL: person.realm,
+      linggenId: 0,
+      tags: [],
+      nativeTagsKnown: true,
+      nativeFlags: [],
+      nativePetId: -1,
+      nativePetIdKnown: true,
+      nativeAppearance: Array(22).fill(0),
+      sexCode: index === 0 ? 3 : 4,
+      onevent: false,
+      leave: false,
+      guest: false,
+      isPet: false,
+      alive: true,
+      fly: false,
+    });
+  });
+  const [source, partner] = state.disciples;
+  source.age = sourceAge;
+  source.partnerId = partner.id;
+  source.nativePartnerKnown = true;
+  partner.partnerId = null;
+  partner.nativePartnerKnown = true;
+  return { state, source, partner };
 }
 
 function markPartnerUnresolved(person) {
@@ -406,6 +467,10 @@ test('fresh native founder attack remains zero until its first completed cday', 
   const result = advanceSeason(reloaded, () => 0.99);
   const cday = result.nativeCdayPathResults.find((path) => path.personId === reloadedFounder.id);
   assert.equal(cday?.status, 'continue-cday', 'the first xun reaches the ordinary native cday path');
+  assert.equal(reloadedFounder.nativeExpSpeed, 0.8399999737739563,
+    'the fresh founder uses the exact no-partner cday rate from its mapped constructor inputs');
+  assert.equal(reloadedFounder.nativeExpSpeedProjectionKnown, true,
+    'the hash-pinned fresh-start source is sufficient even without an imported person row');
   assert.equal(reloadedFounder.nativeCombatStatsInitialized, true);
   assert.equal(reloadedFounder.maxAttack, 20, 'the mapped first cday computes the native founder cap');
   assert.equal(reloadedFounder.attack, 20,
@@ -671,6 +736,22 @@ test('native speed polling intervals and one-step time control match static evid
 test('native autosave interval table, default, imported selector, and save validation match pinned analysis', () => {
   assert.equal(nativeAutoSaveEvidence.status, 'PASS_HASH_PINNED_NATIVE_AUTOSAVE_SELECTOR_AND_COUNTDOWN');
   assert.ok(Object.values(nativeAutoSaveEvidence.countdown.control_flow_checks).every(Boolean));
+  assert.equal(nativeAutoSaveEvidence.countdown.dayevent_direct_call_site_count, 8);
+  assert.equal(nativeAutoSaveEvidence.countdown.dayevent_direct_call_sites.length, 8);
+  assert.equal(nativeAutoSaveEvidence.countdown.dayevent_direct_call_sites.filter(({ recursive }) => recursive).length, 1);
+  assert.deepEqual(nativeAutoSaveEvidence.countdown.dayevent_callers_verified, [
+    'root.dischoosejob1(System.Int32 n)',
+    'root.doevent(System.Int32[] temp)',
+    'root.mainloop0()',
+    'root.useitem2(System.String text)',
+    'root.useitemv(System.Int32 p0n, System.Int32 num)',
+    'root_NestedType___c__DisplayClass431_0.<gameend>b__0()',
+    'root_NestedType__loadsceen_d__326.MoveNext()',
+  ]);
+  assert.deepEqual(nativeAutoSaveEvidence.countdown.dayevent_caller_corpus, {
+    file_count: 161,
+    sha256: '92c2ea663d7cf1c9598e26fefe333076a4b33e975b7415daa9713ff5d49103bf',
+  });
   assert.deepEqual(NATIVE_AUTO_SAVE_INTERVALS.map(({ index, key, displayLabel, dayEventCalls }) => ({ index, key, displayLabel, dayEventCalls })),
     nativeAutoSaveEvidence.selector.options);
   assert.equal(nativeAutoSaveEvidence.selector.localized_setting_label, '存檔時間');
@@ -958,6 +1039,27 @@ test('native static field candidates preserve exact values and identify recovere
   assert.equal(nativeChampiontimeEvidence.freeequip_recount_literal_reference_sites.length, 2);
 });
 
+test('advanceSeason stops before xun mutation when the person dictionary IDs are ambiguous', () => {
+  const state = game();
+  state.disciples.push(structuredClone(state.disciples[0]));
+  const before = structuredClone(state);
+  let draws = 0;
+
+  const result = advanceSeason(state, () => {
+    draws += 1;
+    return 0.5;
+  });
+
+  assert.deepEqual(result, {
+    status: 'unknown-person-roster',
+    reason: 'duplicate-or-invalid-native-person-ids',
+    personCount: before.disciples.length,
+  });
+  assert.equal(draws, 0);
+  assert.deepEqual(state, before,
+    'invalid dictionary identity stops before resources, time, roster, history, or save-map changes');
+});
+
 test('advanceSeason adds the verified native protected-population aggregate to ints.peoples', () => {
   const state = game();
   state.nativeSaveMaps = { ints: { peoples: 7 } };
@@ -1232,6 +1334,9 @@ test('native event 59 selects a known friend, deducts compensation, and writes i
   assert.equal(state.nativeSaveMaps.floats.money, 30);
   assert.deepEqual(result.payload, [59, 4, actor.id, target.id, 120, 0]);
   assert.deepEqual(target.nativeHistoryEvents.at(-1).nativeInputPayload, [1, 59, 4, actor.id, target.id, 120, 0]);
+  assert.equal(Number.isSafeInteger(target.nativeHistoryEvents.at(-1).nativeHistorySequence), true,
+    'the selected friend history receives a shared cross-person order token');
+  assert.equal(target.nativeHistoryEvents.at(-1).relatedPersonId, target.id);
   assert.equal(target.nativeHistoryEvents.at(-1).nativeYear, 1);
   assert.equal(target.nativeHistoryEvents.at(-1).nativeYearKnown, true);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [59, 4, actor.id, target.id, 120, 0]);
@@ -1314,6 +1419,7 @@ test('native event 59 rejects invalid raw friend-selection samples before compen
 
     assert.equal(result.status, 'unknown-inputs');
     assert.equal(result.reason, 'friend-selection-rng');
+    assert.equal(result.randomDraws, 1, 'the failed selector sample still advances the shared RNG provider once');
     assert.equal(result.invalidRandomValue, invalidSample);
     assert.equal(result.randomSampleReason, 'random-value-out-of-range');
     assert.equal(state.nativeFloats.money, 150);
@@ -1418,6 +1524,52 @@ test('advanceSeason exposes event 59 partial post-history RNG outcomes in its re
   assert.equal(state.nativeHistoryEvents.some((entry) => entry.eventId === 59), true);
   assert.equal(actor.enemies.includes(target.id), false);
   assert.equal(target.enemies.includes(actor.id), false);
+  assert.equal(result.nativeGuestEvent59Resolutions[0].randomDraws, 3);
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: actor.id,
+    callSite: 'event59-person-addday',
+    unresolvedStatus: 'partial-posthistory-rng-unknown',
+    consumedDraws: 3,
+    drawCountUnknown: false,
+  });
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+  assert.deepEqual(draws, [], 'later recruitment gates must not consume values after the failed event-59 tail');
+});
+
+test('advanceSeason stops after event 59 consumes an invalid friend selector sample', () => {
+  const state = game();
+  const [actor, target] = state.disciples;
+  for (const [person, sexCode] of [[actor, 3], [target, 4]]) {
+    Object.assign(person, {
+      alive: true, leave: false, guest: false, isPet: false,
+      nativeRelationshipsKnown: true, sexCode, nativeLevelL: 1,
+      fami: person === actor ? 4 : 2, tags: [],
+      par0: -1, partner0: -1, partnerId: null, masterId: -1,
+      fatherId: -1, motherId: -1, enemy0: -1,
+      friends: [], refriends: [], enemies: [], childrenIds: [], apprenticeIds: [],
+    });
+  }
+  actor.friends = [target.id];
+  state.resources.stones = 10_000;
+  state.nativeFloats = { money: 10_000 };
+  const draws = [0.99, 0.99, '0.1', ...Array(20).fill(0.99)];
+
+  const result = advanceSeason(state, () => draws.shift());
+
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: actor.id,
+    callSite: 'event59-person-addday',
+    unresolvedStatus: 'unknown-inputs',
+    consumedDraws: 1,
+    drawCountUnknown: false,
+  });
+  assert.deepEqual(result.nativeGuestEvent59Resolutions, []);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+  assert.deepEqual(draws, Array(20).fill(0.99),
+    'later adday routes must not consume values after the invalid friend selector');
 });
 
 test('advanceSeason consumes event 59 randomness before the later automatic-recruitment gate', () => {
@@ -1491,7 +1643,101 @@ test('native event 59 captures the prior root year cache before the year-boundar
   const malformedYear = structuredClone(state);
   malformedYear.disciples.find((person) => person.id === target.id)
     .nativeHistoryEvents.find((event) => event.eventId === 59).nativeYear = 10.5;
-  assert.equal(isValidGameSave(malformedYear), false, 'captured cached years must remain signed Int32 values');
+  assert.equal(isValidGameSave(malformedYear), false, 'captured cached years must remain exact integers');
+});
+
+test('native history narrows the Int64 year to the signed Int32 payload used by person.addhistory', () => {
+  const state = game();
+  const [actor, target] = state.disciples;
+  for (const [person, sexCode] of [[actor, 3], [target, 4]]) {
+    Object.assign(person, {
+      alive: true, leave: false, guest: false, isPet: false,
+      nativeRelationshipsKnown: true, sexCode, nativeLevelL: 1,
+      fami: person === actor ? 4 : 2, tags: [],
+      par0: -1, partner0: -1, partnerId: null, masterId: -1,
+      fatherId: -1, motherId: -1, enemy0: -1,
+      friends: [], refriends: [], enemies: [], childrenIds: [], apprenticeIds: [],
+    });
+    markCompleteNativeRelationships(person);
+    person.fami = person === actor ? 4 : 2;
+  }
+  actor.friends = [target.id];
+  const nativeYear64 = 0x80000001;
+  const nativeTime = (nativeYear64 - 1) * 36;
+  state.seasonCount = nativeTime;
+  state.year = nativeYear64;
+  state.month = 1;
+  state.xun = 1;
+  state.season = 0;
+  state.nativeYearCache = nativeYear64;
+  state.nativeSaveMaps = { ints: { time: nativeTime, year: nativeYear64 }, floats: { money: 10_000 } };
+  state.nativeFloats = state.nativeSaveMaps.floats;
+  state.resources.stones = 10_000;
+
+  const result = advanceSeason(state, () => 0.99);
+  const personal = target.nativeHistoryEvents.find((event) => event.eventId === 59);
+  const sect = state.nativeHistoryEvents.find((event) => event.eventId === 59);
+  const storedYear = nativeYear64 | 0;
+
+  assert.equal(result.nativeGuestEvent59Resolutions.length, 1);
+  assert.equal(personal.nativeYearKnown, true);
+  assert.equal(personal.nativeYear, storedYear);
+  assert.deepEqual(personal.nativeInputPayload, [storedYear, ...personal.payload]);
+  assert.equal(sect.nativeYearKnown, true);
+  assert.equal(sect.nativeYear, storedYear);
+  assert.equal(state.nativeYearCache, nativeYear64,
+    'the live mydicint year remains Int64 while the history array stores its Int32 projection');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('native calendar save accepts exact Int64-backed years and rejects unsafe JavaScript time values', () => {
+  const nativeLongYear = 0x80000001;
+  const nativeLongTime = (nativeLongYear - 1) * 36;
+  const state = game();
+  state.seasonCount = nativeLongTime;
+  state.year = nativeLongYear;
+  state.month = 1;
+  state.xun = 1;
+  state.season = 0;
+  state.nativeYearCache = nativeLongYear;
+  state.nativeSaveMaps = { ints: { time: nativeLongTime, year: nativeLongYear } };
+  assert.equal(isValidGameSave(state), true,
+    'mydicint year/time values are Int64 and need not fit a signed Int32');
+
+  const unsafeTime = Number.MAX_SAFE_INTEGER + 1;
+  const unsafeYear = Math.floor(unsafeTime / 36) + 1;
+  const unsafeState = game();
+  unsafeState.seasonCount = unsafeTime;
+  unsafeState.year = unsafeYear;
+  const yearRemainder = unsafeTime % 36;
+  unsafeState.month = Math.floor(yearRemainder / 3) + 1;
+  unsafeState.xun = (yearRemainder % 3) + 1;
+  unsafeState.season = Math.floor((unsafeState.month - 1) / 3);
+  unsafeState.nativeYearCache = 1;
+  assert.equal(isValidGameSave(unsafeState), false,
+    'a JavaScript number beyond its exact integer range cannot stand in for native Int64 time');
+
+  const unsafeMap = game();
+  unsafeMap.nativeSaveMaps = { ints: { unrelatedNativeKey: unsafeTime } };
+  assert.equal(isValidGameSave(unsafeMap), false,
+    'every preserved mydicint entry must remain exactly representable, not just the calendar key');
+});
+
+test('legacy migration rebuilds an unsafe saved tick count from its safe calendar fields', () => {
+  const oldSave = game();
+  oldSave.version = 5;
+  oldSave.seasonCount = Number.MAX_SAFE_INTEGER + 1;
+  oldSave.year = 4;
+  oldSave.season = 2;
+
+  const migrated = migrateGameSave(oldSave);
+
+  assert.equal(migrated.seasonCount, 126);
+  assert.equal(migrated.year, 4);
+  assert.equal(migrated.month, 7);
+  assert.equal(migrated.xun, 1);
+  assert.equal(Number.isSafeInteger(migrated.seasonCount), true);
+  assert.equal(isValidGameSave(migrated), true);
 });
 
 test('native event 148 personal and sect history rows preserve source/candidate payload order in saves', () => {
@@ -1660,6 +1906,7 @@ test('native person.lvup stores tianti progress and gold gear with unconstrained
   assert.equal(person.fu, 0, 'the accepted native lvup path clears _fu');
   assert.equal(person.nativeFuKnown, true);
   assert.equal(person.nativeLvupTime, 0, 'the accepted native lvup path clears lvuptime');
+  assert.equal(person.nativeLvupTimeKnown, true, 'the explicit native clear establishes a known zero');
   assert.equal(person.nativeOnChange, true, 'the accepted native lvup path marks the person changed');
   assert.equal(result.nativeLevelUpRate.source, 'cday-matched-recalculation');
   assert.equal(result.nativeTiantiProgress.status, 'applied');
@@ -1951,6 +2198,14 @@ test('native equipment sale preview only quotes known unassigned equipment', () 
   item.level = 8;
   assert.equal(getNativeEquipmentSalePreview(state, item.id).reason, 'unknown-level');
   item.level = 3;
+  item.nativeEquipmentLevelKnown = false;
+  assert.equal(getNativeEquipmentSalePreview(state, item.id).reason, 'unknown-level',
+    'a safe imported tier fallback is not proof of the native level field');
+  item.nativeEquipmentLevelKnown = true;
+  item.mar = false;
+  item.nativeMarKnown = false;
+  assert.equal(getNativeEquipmentSalePreview(state, item.id).reason, 'unknown-condition',
+    'an imported safe fallback is not proof of the native damage flag');
   item.mar = undefined;
   assert.equal(getNativeEquipmentSalePreview(state, item.id).reason, 'unknown-condition');
   assert.equal(getNativeEquipmentSalePreview(state, 999999).reason, 'missing-equipment');
@@ -2034,13 +2289,14 @@ test('native championship gate and championtime countdown follow ccrect0 per-xun
     'allneimen <= neimen also fails closed when the imported counters are over capacity');
   const storedPrize = { id: 901, name: '入庫測試法器', kind: '佩飾', attack: 0, hp: 0, nativeOwner: -1, nativeOwnerKnown: true, level: 2, forgeLevel: 2, mar: false };
   const damagedStoredGear = { id: 9000, name: '破損庫房法器', kind: '佩飾', attack: 0, hp: 0, nativeOwner: -1, nativeOwnerKnown: true, level: 2, forgeLevel: 2, mar: true };
+  const unknownConditionGear = { id: 9001, name: '損傷狀態未知法器', kind: '佩飾', attack: 0, hp: 0, nativeOwner: -1, nativeOwnerKnown: true, level: 2, forgeLevel: 2, mar: false, nativeMarKnown: false };
   const ownedGear = { id: 902, name: '在門弟子法器', kind: '佩飾', attack: 0, hp: 0, nativeOwner: eligible.disciples[0].id, nativeOwnerKnown: true };
   const unknownGear = { id: 903, name: '來源未知法器', kind: '佩飾', attack: 0, hp: 0, nativeOwner: null, nativeOwnerKnown: false };
   const earlierCategoryPrize = { id: 9500, name: '髮冠獎品', kind: EQUIPMENT_CATEGORIES[0].name, categoryId: 0, nativeOwner: -1, nativeOwnerKnown: true, mar: false };
   const laterSameCategoryPrize = { id: 9501, name: '後入庫佩飾', kind: EQUIPMENT_CATEGORIES[3].name, categoryId: 3, nativeOwner: -1, nativeOwnerKnown: true, mar: false };
   const laterCategoryPrize = { id: 9502, name: '武器獎品', kind: EQUIPMENT_CATEGORIES[4].name, categoryId: 4, nativeOwner: -1, nativeOwnerKnown: true, mar: false };
   const invalidCategoryGear = { id: 9503, name: '不存在類別法器', kind: EQUIPMENT_CATEGORIES[4].name, categoryId: 5, nativeOwner: -1, nativeOwnerKnown: true, mar: false };
-  eligible.equipment.push(storedPrize, damagedStoredGear, ownedGear, unknownGear);
+  eligible.equipment.push(storedPrize, damagedStoredGear, unknownConditionGear, ownedGear, unknownGear);
   const candidates = getNativeChampionshipPrizeCandidates({
     ...eligible,
     equipment: [...eligible.equipment, laterSameCategoryPrize, laterCategoryPrize, invalidCategoryGear, earlierCategoryPrize],
@@ -2048,6 +2304,8 @@ test('native championship gate and championtime countdown follow ccrect0 per-xun
   assert.ok(candidates.includes(storedPrize), 'known storehouse equipment is offered as a prize candidate');
   assert.equal(candidates.includes(damagedStoredGear), false,
     'native showchampion skips storehouse equipment whose mar damage flag is true');
+  assert.equal(candidates.includes(unknownConditionGear), false,
+    'a safe projected false value does not turn an unknown mar field into a prize');
   assert.equal(candidates.includes(ownedGear), false, 'equipment assigned to a disciple is excluded');
   assert.equal(candidates.includes(unknownGear), false, 'equipment with unknown ownership is excluded');
   assert.equal(candidates.includes(invalidCategoryGear), false,
@@ -2151,15 +2409,17 @@ test('championship master eligibility uses the strict candidate age and live app
   const [master, liveApprentice, departedApprentice] = state.disciples;
   state.disciples = [master, liveApprentice, departedApprentice];
   Object.assign(master, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 2, nativeRelationshipsKnown: true,
     apprenticeIds: [liveApprentice.id, departedApprentice.id],
   });
   Object.assign(liveApprentice, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 0, nativeRelationshipsKnown: true, apprenticeIds: [],
   });
-  Object.assign(departedApprentice, { alive: false, guest: false, leave: false, onevent: false, isPet: false });
+  Object.assign(departedApprentice, {
+    alive: false, guest: false, leave: false, onevent: false, isPet: false, fly: false,
+  });
   const candidate = { id: 99, age: 15 };
 
   const underAge = getNativeChampionshipMasterEligibility(state, { ...candidate, age: 14 });
@@ -2169,7 +2429,8 @@ test('championship master eligibility uses the strict candidate age and live app
     'unknown-candidate-age', 'an explicit unknown-age marker prevents the candidate from passing the age gate');
 
   const hasVacancy = getNativeChampionshipMasterEligibility(state, candidate);
-  assert.equal(hasVacancy.status, 'known');
+  assert.equal(hasVacancy.status, 'partial-master-roster',
+    'local array order is not the native candidate Dictionary slot order');
   assert.deepEqual(hasVacancy.candidates, [{
     id: master.id,
     name: master.name,
@@ -2178,7 +2439,8 @@ test('championship master eligibility uses the strict candidate age and live app
     apprenticeLimit: 2,
     remainingSlots: 1,
   }], 'only live apprentices count against the exact level-L cap');
-  assert.equal(hasVacancy.rosterEnumeration, 'setjobbts-filter-not-fully-reconstructed');
+  assert.equal(hasVacancy.nativeDictionaryOrderKnown, false);
+  assert.equal(hasVacancy.rosterEnumeration, 'local-roster-order-unproven');
 
   master.nativeAgeKnown = false;
   const unknownMasterAge = getNativeChampionshipMasterEligibility(state, candidate);
@@ -2199,11 +2461,126 @@ test('championship master eligibility uses the strict candidate age and live app
     'missing native relationship data stays unresolved instead of inventing an empty roster');
 });
 
+test('championship picker uses proven Dictionary order and withholds an ambiguous 30-row set', () => {
+  const state = game();
+  const makeMaster = (id) => ({
+    id,
+    name: `師父${id}`,
+    age: 30,
+    alive: true,
+    isPet: false,
+    guest: false,
+    fly: false,
+    leave: false,
+    onevent: false,
+    nativeOverviewEligibilityKnown: true,
+    nativeLevelL: 2,
+    nativeRelationshipsKnown: true,
+    nativeApprenticesKnown: true,
+    apprenticeIds: [],
+    nativeCreationCoverage: 'test-known-dictionary-insertion',
+  });
+  const nativeInsertOrder = Array.from({ length: 31 }, (_, id) => id);
+  const peopleById = new Map(nativeInsertOrder.map((id) => [id, makeMaster(id)]));
+  // The imported prefix is ID 0. Later creators were inserted 1..30, while a
+  // deferred local commit stored them in reverse order in game.disciples.
+  state.disciples = [peopleById.get(0), ...nativeInsertOrder.slice(1).reverse().map((id) => peopleById.get(id))];
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    persons0OrderProvenance: {
+      build: '1.368/4',
+      status: 'proven',
+      reason: 'dense-zero-based-live-person-ids-skip-load-repair',
+      importedPersonIdsInOrder: [0],
+    },
+    nativeLoadRepairPlan: { status: 'not-required' },
+    nativePostLoadCreatedPersonIds: nativeInsertOrder.slice(1),
+  };
+  const candidate = { id: 99, age: 30 };
+
+  const proven = getNativeChampionshipMasterEligibility(state, candidate);
+  assert.equal(proven.nativeDictionaryOrderKnown, true);
+  assert.equal(proven.pickerRowLimitReached, true);
+  assert.deepEqual(proven.candidates.map(({ id }) => id), nativeInsertOrder.slice(0, 30),
+    'the 30-row picker follows Dictionary insertion slots instead of the local roster commit order');
+
+  state.nativeImportMetadata.persons0OrderProvenance.status = 'unknown';
+  const unknown = getNativeChampionshipMasterEligibility(state, candidate);
+  assert.equal(unknown.candidateSetUnknownDueToOrder, true);
+  assert.equal(unknown.pickerRowCount, null);
+  assert.deepEqual(unknown.candidates, [],
+    'when unknown order can change which 30 masters are shown, the prototype offers no guessed set');
+});
+
+test('championship candidate refuses to generate from an unresolved imported prize level', () => {
+  const state = game();
+  const prize = {
+    id: 909, name: '階序未知獎品', kind: EQUIPMENT_CATEGORIES[4].name, categoryId: 4,
+    level: 6, forgeLevel: 6, nativeEquipmentLevelKnown: false,
+    nativeOwner: -1, nativeOwnerKnown: true, mar: false, nativeMarKnown: true,
+  };
+  state.equipment.push(prize);
+  let draws = 0;
+
+  const result = createNativeChampionshipCandidate(state, prize.id, () => {
+    draws += 1;
+    return 0.5;
+  });
+
+  assert.deepEqual(result, { ok: false, status: 'unknown-prize-level' });
+  assert.equal(draws, 0, 'an unresolved safe fallback does not enter candidate generation');
+  assert.equal(state.pendingNativeChampionships.length, 0);
+});
+
+test('championship candidate and master enumeration stop on duplicate person IDs', () => {
+  const state = game();
+  const source = state.disciples[0];
+  source.age = 30;
+  source.nativeAgeKnown = true;
+  state.disciples.push(structuredClone(source));
+  const prize = {
+    id: 920, name: '重複 roster 獎品', kind: EQUIPMENT_CATEGORIES[4].name, categoryId: 4,
+    level: 6, forgeLevel: 6, nativeEquipmentLevelKnown: true,
+    nativeOwner: -1, nativeOwnerKnown: true, mar: false, nativeMarKnown: true,
+  };
+  state.equipment.push(prize);
+  const beforeEquipment = structuredClone(state.equipment);
+  let draws = 0;
+
+  const eligibility = getNativeChampionshipMasterEligibility(state, source);
+  const generated = createNativeChampionshipCandidate(state, prize.id, () => {
+    draws += 1;
+    return 0.5;
+  });
+
+  assert.equal(eligibility.status, 'unknown-master-roster');
+  assert.deepEqual(eligibility.candidates, []);
+  assert.equal(generated.status, 'unknown-person-roster');
+  assert.equal(draws, 0);
+  assert.deepEqual(state.equipment, beforeEquipment);
+  assert.deepEqual(state.pendingNativeChampionships, []);
+});
+
+test('championship decisions stop when a pending candidate ID is ambiguous', () => {
+  const state = game();
+  const candidate = state.disciples[0];
+  state.pendingNativeChampionships = [{ candidateId: candidate.id, masterId: -1, stage: 'candidate-created' }];
+  state.disciples.push(structuredClone(candidate));
+
+  const selection = setNativeChampionshipMasterSelection(state, candidate.id, state.disciples[1].id);
+  const decision = resolveNativeChampionshipDecision(state, candidate.id, 'no-master');
+
+  assert.deepEqual(selection, { ok: false, status: 'unknown-person-roster' });
+  assert.deepEqual(decision, { ok: false, status: 'unknown-person-roster' });
+  assert.equal(candidate.masterId, -1);
+  assert.equal(state.pendingNativeChampionships[0].stage, 'candidate-created');
+});
+
 test('championship candidate uses the recovered creator, family, equipment, age, and level_s branches', () => {
   const state = game();
   const [master] = state.disciples;
   Object.assign(master, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 2, nativeRelationshipsKnown: true, apprenticeIds: [],
     friends: [], refriends: [], enemies: [], childrenIds: [],
   });
@@ -2300,7 +2677,7 @@ test('championship decision callbacks apply verified prize writes and preserve u
   const state = game();
   const [master] = state.disciples;
   Object.assign(master, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 2, nativeRelationshipsKnown: true, apprenticeIds: [],
   });
   markCompleteNativeRelationships(master);
@@ -2354,7 +2731,7 @@ test('championship decision callbacks apply verified prize writes and preserve u
   const withMaster = game();
   const [eligibleMaster] = withMaster.disciples;
   Object.assign(eligibleMaster, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 1, nativeRelationshipsKnown: true, apprenticeIds: [],
   });
   markCompleteNativeRelationships(eligibleMaster);
@@ -2489,7 +2866,7 @@ test('championship callback rejects a selected master whose apprentice completen
   const state = game();
   const [master] = state.disciples;
   Object.assign(master, {
-    alive: true, guest: false, leave: false, onevent: false, isPet: false,
+    alive: true, guest: false, leave: false, onevent: false, isPet: false, fly: false,
     nativeLevelL: 1, nativeRelationshipsKnown: true, nativeApprenticesKnown: true, apprenticeIds: [],
   });
   const prize = {
@@ -2576,6 +2953,36 @@ test('dns.randomsoulface maps its selector code separately from the category-ind
   assert.ok(nativeEquipmentSoulFaceEvidence.known_limits.some((limit) => limit.includes('original-app pixel/layout parity')));
 });
 
+test('equipment soul progression stops when imported soul fields are explicitly unknown', () => {
+  for (const [field, knownMarker, reason] of [
+    ['soulb', 'nativeSoulbKnown', 'native-soulb-state'],
+    ['soul', 'nativeSoulKnown', 'equipment-soul-fields'],
+    ['level', 'nativeEquipmentLevelKnown', 'equipment-level'],
+  ]) {
+    const state = game();
+    const person = state.disciples[0];
+    person.nativeLevelL = 0;
+    const item = addNativeSoulTestGear(state, person, { soul: 42_000 });
+    item[knownMarker] = false;
+    let randomDraws = 0;
+
+    const preview = gameApi.getNativeEquipmentSoulProgress(item);
+    const result = gameApi.advanceNativeEquipmentSoulProgression(state, person, () => {
+      randomDraws += 1;
+      return 0.5;
+    });
+
+    assert.equal(preview.status, 'unknown', `${field}: progress is not inferred from a fallback`);
+    assert.equal(preview.reason, reason);
+    assert.equal(result.status, 'unknown-native-equipment-soul-inputs');
+    assert.equal(result.reason, reason);
+    assert.equal(item.soul, 42_000, `${field}: unresolved inputs do not increment the saved counter`);
+    assert.equal(item.soulb, false);
+    assert.equal(randomDraws, 0, `${field}: unresolved inputs stop before the soul-face RNG`);
+    assert.equal(isValidGameSave(state), true);
+  }
+});
+
 test('person.addday advances fifth-slot soul and triples native equipment effects once at threshold', () => {
   const state = game();
   const person = state.disciples[0];
@@ -2607,6 +3014,8 @@ test('person.addday advances fifth-slot soul and triples native equipment effect
   assert.equal(result.equipmentEffectMultiplier, 3);
   assert.equal(item.soul, 120_000);
   assert.equal(item.soulb, true);
+  assert.equal(item.nativeSoulKnown, true);
+  assert.equal(item.nativeSoulbKnown, true);
   assert.equal(item.effects[10], 7.5);
   assert.equal(person.effects[1][10], 7.5, 'known equipped totals refresh after soul completion');
   assert.equal(randomDraws, 7, 'one selector draw precedes the six randomsoulface table draws');
@@ -2688,6 +3097,38 @@ test('advanceSeason spends soul-awakening RNG before automatic-recruitment gates
   assert.equal(result.nativeEquipmentSoulProgressions[0]?.status, 'awakened');
   assert.ok(result.nativeAutoRecruitmentCreations.some(({ callerId }) => callerId === caller.id),
     'the two gate values must reach automatic recruitment after the seven soul-face draws');
+});
+
+test('advanceSeason stops later adday RNG after an invalid soul-face selector', () => {
+  const state = game();
+  const person = state.disciples[0];
+  person.nativeLevelL = 0;
+  const item = addNativeSoulTestGear(state, person, { soul: 119_999 });
+  const values = [0.99, 0.99, Number.NaN, ...Array(20).fill(0.99)];
+  const draws = [];
+
+  const result = advanceSeason(state, () => {
+    const value = values.shift();
+    draws.push(value);
+    return value;
+  });
+
+  assert.equal(item.soul, 120_000, 'the known threshold-crossing prefix remains applied');
+  assert.equal(item.soulb, true);
+  assert.equal(result.nativeEquipmentSoulProgressions[0].status, 'unknown-rng');
+  assert.equal(result.nativeEquipmentSoulProgressions[0].randomStage, 'soul-face-selector');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: person.id,
+    callSite: 'equipment-soul-progression',
+    unresolvedStatus: 'unknown-rng',
+    consumedDraws: 1,
+    drawCountUnknown: false,
+  });
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+  assert.deepEqual(draws, [0.99, 0.99, Number.NaN]);
+  assert.equal(values.length, 20, 'later adday gates must not continue on the unresolved Unity stream');
+  assert.equal(isValidGameSave(state), true);
 });
 
 test('native equipment soul progression preserves guest and unknown fifth-slot gates', () => {
@@ -2828,6 +3269,7 @@ test('native death rate follows danger/effect/tag/family terms and excludes sect
       c2: Array(8).fill(1), c3: Array(9).fill(1), c4: Array(6).fill(1),
     },
     effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0),
+    mar: false,
   };
   item.effects[9] = 4;
   gearState.equipment.push(item);
@@ -3016,9 +3458,16 @@ test('native _work[2] certainty requires a complete person refresh and known non
 test('advanceSeason applies exact person.cday work-rate writes before adday', () => {
   const state = createGame('旬內原生工作率', { initialTraits: [3, 8] });
   const founder = state.disciples[0];
+  founder.nativeOnChange = false;
 
   advanceSeason(state, () => 0.99);
 
+  assert.equal(founder.nativeBorn, false,
+    'person.cday consumes the constructor born flag after initializing attack');
+  assert.equal(founder.attack, founder.maxAttack,
+    'the born branch copies the refreshed atkmax into _atk');
+  assert.equal(founder.nativeOnChange, true,
+    'the born branch marks the person row dirty');
   assert.deepEqual(founder.nativeWork.slice(2, 7), [100, 110, 110, 200, 100],
     'person.cday writes _work[2] and _work[3..6] from known vectors and selected traits');
   assert.equal(founder.nativeWorkProjectionStatus, 'partial-cday-refresh');
@@ -3043,7 +3492,7 @@ test('native _work[2] stays estimated when the global book collection is unknown
   assert.equal(calculateNativeExplorationEfficiency(state, person).estimated, true);
 });
 
-test('native cday preserves an imported _work[2] when its refresh inputs are incomplete', () => {
+test('native cday replaces imported work caches with current estimated rates when inputs are incomplete', () => {
   const state = game();
   const person = state.disciples[0];
   person.guest = false;
@@ -3052,22 +3501,22 @@ test('native cday preserves an imported _work[2] when its refresh inputs are inc
   person.nativeEquipmentEffectsSynchronized = true;
   state.nativeRootEffectKnown = false;
   person.nativeWork = Array(8).fill(100);
-  person.nativeWork[2] = 137.5;
+  person.nativeWork.fill(137.5, 2, 7);
   person.nativeImportedRecord = { _work: [...person.nativeWork] };
   delete person.nativeWorkProjectionStatus;
   delete person.nativeWorkProjectionEstimates;
 
   const cday = applyNativeCdayRefresh(state, person);
-  const work2 = cday.workRates.find(({ workType }) => workType === 2);
 
-  assert.equal(person.nativeWork[2], 137.5,
-    'an incomplete local formula must not replace the exact imported native cache with a guessed value');
-  assert.deepEqual(work2, { workType: 2, efficiency: 137.5, estimated: true },
-    'the preserved prior value is explicitly stale/estimated after the modeled cday');
+  assert.deepEqual(person.nativeWork.slice(2, 7), [100, 100, 100, 100, 100],
+    'cday projections replace imported pre-cday caches with current formula results');
+  assert.deepEqual(cday.workRates, [2, 3, 4, 5, 6].map((workType) => ({
+    workType, efficiency: 100, estimated: true,
+  })), 'every uncertain current projection remains explicitly estimated');
   assert.equal(person.nativeWorkProjectionStatus, 'partial-cday-refresh');
   assert.equal(person.nativeWorkProjectionEstimates[2], true);
   assert.deepEqual(calculateNativeExplorationEfficiency(state, person), {
-    efficiency: 137.5,
+    efficiency: 100,
     estimated: true,
     vectorsComplete: true,
     equipmentComplete: true,
@@ -3403,6 +3852,8 @@ test('successful breakthrough applies death and tag-12 survival outcomes with an
   Object.assign(survivingPartner, { sexCode: 4, partnerId: doomed.id });
   assert.equal(equipItem(deadState, doomed.id, 1).ok, true);
   doomed.effects[0][9] = 100;
+  doomed.effects[1].fill(9);
+  doomed.effects[2].fill(6);
   const death = attemptBreakthrough(deadState, doomed.id, 0, () => 0);
   assert.equal(death.success, true);
   assert.equal(death.died, true);
@@ -3412,6 +3863,11 @@ test('successful breakthrough applies death and tag-12 survival outcomes with an
   assert.equal(doomed.alive, false);
   assert.equal(death.deathSideEffects.status, 'applied-known-death-side-effects');
   assert.equal(death.deathSideEffects.legacyEffect.status, 'no-native-legacy');
+  assert.equal(death.deathSideEffects.effectRefresh.complete, true);
+  assert.equal(doomed.effects[1].every((value) => value === 0), true,
+    'person.dead reaches deadfly, which refreshes the cleared equipment effect vector');
+  assert.equal(doomed.effects[2].every((value) => value === 0), true,
+    'person.dead refreshes the known empty legacy effect vector through deadfly');
   assert.deepEqual(doomed.equipmentIds, Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(null));
   assert.equal(getEquipmentOwner(deadState, deadState.equipment.find(({ id }) => id === 1)), -1,
     'the verified no-apprentice deadfly path returns the deceased person’s equipment to stock');
@@ -3459,8 +3915,248 @@ test('successful breakthrough applies death and tag-12 survival outcomes with an
   assert.equal(isValidGameSave(rebirthState), true);
 });
 
+test('validates breakthrough tag-12 event 97 payloads and preserves marker-only legacy records', () => {
+  const record = {
+    eventId: NATIVE_TAG12_SURVIVAL_EVENT,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+    payload: [NATIVE_TAG12_SURVIVAL_EVENT],
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 8,
+    nativeInputPayload: [8, NATIVE_TAG12_SURVIVAL_EVENT],
+  };
+  const legacyRecord = {
+    eventId: NATIVE_TAG12_SURVIVAL_EVENT,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+  };
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true);
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true);
+  assert.equal(isValidGameSave(saveWith(record)), true);
+  assert.equal(isValidGameSave(saveWith(legacyRecord)), true,
+    'older payload-free event-97 saves remain accepted');
+  for (const mutate of [
+    (invalid) => { invalid.payload = [97, 1]; invalid.nativeInputPayload = [8, 97, 1]; },
+    (invalid) => { invalid.payloadOffset = 0; },
+    (invalid) => { invalid.nativeInputPayload = [7, 97]; },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-97 payload metadata is rejected');
+    assert.equal(isValidGameSave(saveWith(invalid)), false,
+      'malformed event-97 rows cannot enter a persisted game save');
+  }
+});
+
+test('validates checkprot event-2 personal history payloads and preserves marker-only legacy records', () => {
+  const record = {
+    eventId: 2,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+    payload: [2],
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 8,
+    nativeInputPayload: [8, 2],
+  };
+  const legacyRecord = {
+    eventId: 2,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+  };
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true);
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true);
+  assert.equal(isValidGameSave(saveWith(record)), true);
+  assert.equal(isValidGameSave(saveWith(legacyRecord)), true,
+    'older payload-free event-2 saves remain accepted');
+  for (const mutate of [
+    (invalid) => { invalid.payload = [2, 1]; invalid.nativeInputPayload = [8, 2, 1]; },
+    (invalid) => { invalid.payloadOffset = 0; },
+    (invalid) => { invalid.nativeInputPayload = [7, 2]; },
+    (invalid) => { invalid.nativeYear = 8.5; },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-2 payload metadata is rejected');
+    assert.equal(isValidGameSave(saveWith(invalid)), false,
+      'malformed event-2 rows cannot enter a persisted game save');
+  }
+});
+
+test('validates deadfly event-20 personal history payloads and preserves marker-only legacy records', () => {
+  const record = {
+    eventId: 20,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第13年1月下旬',
+    payload: [20],
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 12,
+    nativeInputPayload: [12, 20],
+  };
+  const legacyRecord = {
+    eventId: 20,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第13年1月下旬',
+  };
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true);
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true);
+  assert.equal(isValidGameSave(saveWith(record)), true);
+  assert.equal(isValidGameSave(saveWith(legacyRecord)), true,
+    'older payload-free event-20 saves remain accepted');
+  for (const mutate of [
+    (invalid) => { invalid.payload = [20, 5]; invalid.nativeInputPayload = [12, 20, 5]; },
+    (invalid) => { invalid.payloadOffset = 0; },
+    (invalid) => { invalid.nativeInputPayload = [11, 20]; },
+    (invalid) => { invalid.nativeYearKnown = false; },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-20 payload metadata is rejected');
+    assert.equal(isValidGameSave(saveWith(invalid)), false,
+      'malformed event-20 rows cannot enter a persisted game save');
+  }
+});
+
+test('validates deadfly event-19 personal history payloads and preserves pre-migration records', () => {
+  const record = {
+    eventId: 19,
+    relatedPersonId: 3,
+    heirPersonId: 4,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第13年1月下旬',
+    payload: [19, 4],
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 12,
+    nativeInputPayload: [12, 19, 4],
+  };
+  const legacyRecord = {
+    eventId: 19,
+    heirPersonId: 4,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第13年1月下旬',
+    nativeYearKnown: true,
+    nativeYear: 12,
+  };
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true);
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true,
+    'pre-migration event-19 records keep their heir metadata without requiring the new payload fields');
+  assert.equal(isValidGameSave(saveWith(record)), true);
+  assert.equal(isValidGameSave(saveWith(legacyRecord)), true);
+  for (const mutate of [
+    (invalid) => { invalid.payload = [19, 4, 3]; invalid.nativeInputPayload = [12, 19, 4, 3]; },
+    (invalid) => { invalid.payloadOffset = 0; },
+    (invalid) => { invalid.nativeInputPayload = [11, 19, 4]; },
+    (invalid) => { invalid.heirPersonId = 5; },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-19 payload metadata is rejected');
+    assert.equal(isValidGameSave(saveWith(invalid)), false,
+      'malformed event-19 rows cannot enter a persisted game save');
+  }
+});
+
+test('validates native legacy-inheritance personal payloads and preserves old records without payload metadata', () => {
+  const cases = [
+    {
+      eventId: 7, sourcePersonId: 3, legacyId: 41,
+      payload: [7, 3, 41], nativeInputPayload: [12, 7, 3, 41],
+    },
+    {
+      eventId: 17, heirPersonId: 4, legacyId: 41,
+      payload: [17, 4, 41], nativeInputPayload: [12, 17, 4, 41],
+    },
+    {
+      eventId: 18, legacyId: 41,
+      payload: [18, 41], nativeInputPayload: [12, 18, 41],
+    },
+  ].map((record) => ({
+    ...record,
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 12,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第13年1月下旬',
+  }));
+  const legacyRecords = cases.map(({ eventId, sourcePersonId, heirPersonId, legacyId, season,
+    nativeTimeValue, nativeTimeKnown }) => ({
+    eventId, sourcePersonId, heirPersonId, legacyId, season, nativeTimeValue, nativeTimeKnown,
+  }));
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+
+  for (const [index, record] of cases.entries()) {
+    const legacyRecord = legacyRecords[index];
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true, `event ${record.eventId} native payload`);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true,
+      `event ${record.eventId} pre-migration record`);
+    assert.equal(isValidGameSave(saveWith(record)), true, `event ${record.eventId} native save`);
+    assert.equal(isValidGameSave(saveWith(legacyRecord)), true, `event ${record.eventId} legacy save`);
+    const invalidLegacyId = structuredClone(legacyRecord);
+    invalidLegacyId.legacyId = 0x80000000;
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalidLegacyId), false,
+      `event ${record.eventId} legacy marker rejects an out-of-range native Int32 ID`);
+    for (const mutate of [
+      (invalid) => { invalid.payload = [...invalid.payload, 99]; invalid.nativeInputPayload.push(99); },
+      (invalid) => { invalid.payloadOffset = 0; },
+      (invalid) => { invalid.nativeInputPayload[0] = 11; },
+    ]) {
+      const invalid = structuredClone(record);
+      mutate(invalid);
+      assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+        `malformed event-${record.eventId} payload metadata is rejected`);
+      assert.equal(isValidGameSave(saveWith(invalid)), false,
+        `malformed event-${record.eventId} row cannot enter a persisted game save`);
+    }
+  }
+});
+
 test('person.deadfly inherits from an independently known apprentice list and writes native events 7, 17', () => {
   const state = game();
+  state.nativeYearCache = 12;
   const deceased = state.disciples[0];
   const heir = state.disciples[1];
   const condition = {
@@ -3500,6 +4196,14 @@ test('person.deadfly inherits from an independently known apprentice list and wr
     && entry.heirPersonId === heir.id && entry.legacyId === 41));
   assert.ok(heir.nativeHistoryEvents.some((entry) => entry.eventId === 7
     && entry.sourcePersonId === deceased.id && entry.legacyId === 41));
+  const deceasedHistory = deceased.nativeHistoryEvents.find((entry) => entry.eventId === 17);
+  const heirHistory = heir.nativeHistoryEvents.find((entry) => entry.eventId === 7);
+  assert.deepEqual(deceasedHistory.nativeInputPayload, [12, 17, heir.id, 41]);
+  assert.deepEqual(heirHistory.nativeInputPayload, [12, 7, deceased.id, 41]);
+  assert.equal(deceasedHistory.nativeYearKnown, true);
+  assert.equal(heirHistory.nativeYearKnown, true);
+  assert.ok(deceasedHistory.nativeHistorySequence < heirHistory.nativeHistorySequence,
+    'personal writers follow native deadfly call order: deceased event 17, then heir event 7');
   assert.deepEqual(state.nativeHistoryEvents.find((entry) => entry.eventId === 17)?.payload,
     [17, deceased.id, heir.id, 41]);
   assert.equal(state.nativeHistoryEvents.some((entry) => entry.eventId === 18), false,
@@ -3546,6 +4250,7 @@ test('native accepted lvup records personal event 22 with the known post-level a
 
 test('person.deadfly emits event 18 only after a known roster has no matching empty-legacy apprentice', () => {
   const state = game();
+  state.nativeYearCache = 12;
   const deceased = markCompleteNativeRelationships(state.disciples[0]);
   const occupiedApprentice = state.disciples[1];
   const conditionMismatch = state.disciples[3];
@@ -3571,7 +4276,11 @@ test('person.deadfly emits event 18 only after a known roster has no matching em
   const result = attemptBreakthrough(state, deceased.id, 0, () => 0);
 
   assert.equal(result.deathSideEffects.legacyEffect.status, 'no-eligible-apprentice');
-  assert.deepEqual(deceased.nativeHistoryEvents.find((entry) => entry.eventId === 18)?.legacyId, 42);
+  const personalHistory = deceased.nativeHistoryEvents.find((entry) => entry.eventId === 18);
+  assert.equal(personalHistory?.legacyId, 42);
+  assert.deepEqual(personalHistory?.nativeInputPayload, [12, 18, 42]);
+  assert.equal(personalHistory?.nativeYearKnown, true);
+  assert.ok(Number.isSafeInteger(personalHistory?.nativeHistorySequence));
   assert.deepEqual(state.nativeHistoryEvents.find((entry) => entry.eventId === 18)?.payload,
     [18, deceased.id, 42]);
   assert.ok(state.log.some((entry) => entry.title === '傳承無人承接'),
@@ -3634,6 +4343,44 @@ test('person.deadfly leaves missing legacy inputs unknown and does not invent ev
     'loading an older prototype save must not infer that its native legacy field was -1');
   assert.equal(olderSaveCase.nativeHistoryEvents.some((entry) => [17, 18].includes(entry.eventId)), false);
   assert.equal(isValidGameSave(olderSaveCase), true);
+
+  const unknownSourceState = game();
+  const unknownSource = markCompleteNativeRelationships(unknownSourceState.disciples[0]);
+  Object.assign(unknownSource, {
+    realm: 2, layer: 1, exp: PROTOTYPE_CONFIG.expThresholds[2], tags: [],
+    nativeJob: 0, nativeLegacyId: -1, nativeLegacyIdKnown: false,
+  });
+  unknownSource.effects[0][9] = 100;
+  const unknownSourceDeath = attemptBreakthrough(unknownSourceState, unknownSource.id, 0, () => 0);
+  assert.equal(unknownSourceDeath.deathSideEffects.legacyEffect.status, 'unknown-source-legacy-id',
+    'an explicit unknown marker cannot be overridden by a placeholder -1 sentinel');
+  assert.equal(unknownSourceState.nativeHistoryEvents.some((entry) => entry.eventId === 18), false);
+
+  const orderedCandidateState = game();
+  const [orderedDeceased, unknownLegacyCandidate, laterEligibleCandidate] = orderedCandidateState.disciples;
+  markCompleteNativeRelationships(orderedDeceased);
+  Object.assign(orderedDeceased, {
+    realm: 2, layer: 1, exp: PROTOTYPE_CONFIG.expThresholds[2], tags: [],
+    nativeJob: 0, nativeLegacyId: 44, nativeLegacyIdKnown: true,
+    apprenticeIds: [unknownLegacyCandidate.id, laterEligibleCandidate.id],
+  });
+  orderedDeceased.effects[0][9] = 100;
+  orderedCandidateState.nativeLegacyRecords = [{
+    id: 44,
+    cond: {
+      c0: Array(2).fill(1), c1: Array(8).fill(1), c2: Array(8).fill(1),
+      c3: Array(9).fill(1), c4: Array(6).fill(1),
+    },
+    effect: Array(NATIVE_PERSON_EFFECT_LENGTH).fill(0),
+  }];
+  Object.assign(unknownLegacyCandidate, { nativeLegacyId: -1, nativeLegacyIdKnown: false });
+  Object.assign(laterEligibleCandidate, { nativeLegacyId: -1, nativeLegacyIdKnown: true });
+  const orderedDeath = attemptBreakthrough(orderedCandidateState, orderedDeceased.id, 0, () => 0);
+  assert.equal(orderedDeath.deathSideEffects.legacyEffect.status, 'unknown-inheritance-outcome');
+  assert.deepEqual(orderedDeath.deathSideEffects.legacyEffect.unresolvedPersonIds, [unknownLegacyCandidate.id]);
+  assert.equal(laterEligibleCandidate.nativeLegacyId, -1,
+    'the legacy scan cannot skip an earlier unknown candidate and assign a later heir');
+  assert.equal(orderedCandidateState.nativeHistoryEvents.some((entry) => [17, 18].includes(entry.eventId)), false);
 });
 
 test('lvup consumes one local risk draw only after a successful breakthrough', () => {
@@ -3672,7 +4419,6 @@ test('breakthrough rejects invalid percentage rolls without changing the discipl
 test('advanceSeason stops the disciple tail when the automatic breakthrough roll is invalid', () => {
   const state = game();
   const person = state.disciples[0];
-  state.disciples = [person];
   person.exp = PROTOTYPE_CONFIG.expThresholds[0];
   const originalLayer = person.layer;
   const originalAge = person.age;
@@ -3696,6 +4442,89 @@ test('advanceSeason stops the disciple tail when the automatic breakthrough roll
     'the known experience prefix before lvup remains applied');
   assert.equal(person.age, originalAge, 'the unknown lvup branch does not run its mutually exclusive suffix');
   assert.equal(draws, 1, 'the invalid breakthrough gate runs before later adday RNG routes');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: person.id,
+    callSite: 'automatic-breakthrough-roll',
+    unresolvedStatus: 'unknown-rng',
+    consumedDraws: null,
+    drawCountUnknown: true,
+  });
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+});
+
+test('advanceSeason stops shared RNG after an automatic breakthrough uses incomplete native inputs', () => {
+  const state = game();
+  const person = state.disciples[0];
+  state.nativeSaveMaps = { ints: {} };
+  Object.assign(person, {
+    alive: true,
+    leave: false,
+    guest: false,
+    isPet: false,
+    realm: 0,
+    layer: 0,
+    nativeLevelL: 0,
+    nativeLevelS: 0,
+    exp: 1000,
+    tags: [],
+    nativeTagsKnown: false,
+  });
+  let draws = 0;
+
+  const result = nativeAdvanceSeason(state, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.nativeBreakthroughUnknowns[0].stage, 'automatic-breakthrough-native-inputs');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: person.id,
+    callSite: 'automatic-breakthrough-native-inputs',
+    unresolvedStatus: 'unknown-native-tags',
+    consumedDraws: 1,
+    drawCountUnknown: false,
+  });
+  assert.equal(draws, 1, 'the native input gate follows one valid breakthrough roll');
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+});
+
+test('advanceSeason stops after the no-partner pet precheck becomes unresolved', () => {
+  const state = game();
+  for (const person of state.disciples) {
+    markKnownNoPartner(person);
+    Object.assign(person, {
+      nativeTagsKnown: true,
+      tags: [],
+      nativeLevelL: 0,
+      linggenId: 0,
+      onevent: false,
+    });
+  }
+  const source = state.disciples[0];
+  source.nativeApprenticesKnown = false;
+  let draws = 0;
+
+  const result = advanceSeason(state, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  const unresolved = result.nativeAddayPetUnknowns.find(({ personId }) => personId === source.id);
+  assert.equal(unresolved?.status, 'unknown-native-adday-no-partner-route');
+  assert.equal(unresolved?.precheckStatus, 'unknown', 'event-121 precheck cannot resolve the apprentice list');
+  assert.equal(unresolved?.randomDraws, 0, 'the incomplete precheck returns before the no-partner RNG gates');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: source.id,
+    callSite: 'native-adday-pet-no-partner-route',
+    unresolvedStatus: 'unknown-no-partner-route',
+    consumedDraws: 0,
+    drawCountUnknown: true,
+  });
+  assert.equal(draws, 6, 'later roster entries do not consume the unresolved stream');
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
 });
 
 test('native person.lvup fails on an equal 100 roll and applies mapped failure resets', () => {
@@ -4618,6 +5447,9 @@ test('advanceSeason applies the native cday high-realm forced lvup and early-ret
   const makeHighRealmGuest = (nativeLevelL, nativeLevelS, overrides = {}) => {
     const state = game();
     const person = state.disciples[1];
+    // Exercise this person's cday before unrelated roster entries can create
+    // an unresolved shared-RNG prefix that correctly gates later cday/adday.
+    state.disciples = [person, ...state.disciples.filter((candidate) => candidate !== person)];
     Object.assign(person, {
       alive: true, guest: true, isPet: false, fly: false, leave: false,
       eventNum: 0, eventTime: 0,
@@ -4645,6 +5477,7 @@ test('advanceSeason applies the native cday high-realm forced lvup and early-ret
   assert.equal(forced.person.layer, 9);
   assert.equal(forced.person.nativeLvupTime, 0,
     'the native ascension store clears person.lvuptime at +0x168');
+  assert.equal(forced.person.nativeLvupTimeKnown, true);
   assert.equal(forced.person.alive, false);
   assert.equal(forced.person.fly, true);
   assert.equal(forced.person.exp, 36,
@@ -4668,6 +5501,7 @@ test('advanceSeason applies the native cday high-realm forced lvup and early-ret
     'the supplied roll is the pre-gate sample; accepted guest ascension draws no second Random.value');
   assert.equal(directAscension.person.exp, 36);
   assert.equal(directAscension.person.nativeLvupTime, 0);
+  assert.equal(directAscension.person.nativeLvupTimeKnown, true);
   assert.equal(directAscensionResult.nativeAscension.status, 'guest-early-return-mapped');
   assert.equal(directAscensionResult.deathRisk.checked, false,
     'the ascension branch consumes the death-risk sample without running the ordinary death comparison');
@@ -5226,6 +6060,29 @@ test('guard formation repair reads and updates the retained native money map', (
   assert.equal(roundTrip.maps.floats.get('money'), 0.75);
 });
 
+test('native guard defense ledger overrides a stale projection and defaults a missing key to zero', () => {
+  const state = game();
+  state.guardFormation = { level: 1, defense: 7 };
+  state.nativeFloats = null;
+  state.nativeSaveMaps = {
+    ints: { work01lv: 1 },
+    floats: { money: 2.75 },
+    flags: {},
+  };
+
+  assert.deepEqual(getGuardFormation(state), {
+    level: 1,
+    defense: 0,
+    maxDefense: 10,
+    missingDefense: 10,
+  }, 'native mydicint.get_Item returns zero for a missing def key');
+  assert.equal(getGuardFormationRepairPreview(state).repairAmount, 2,
+    'repair capacity is calculated from the native def default, not a stale local mirror');
+  assert.equal(repairGuardFormation(state).repaired, 2);
+  assert.equal(state.guardFormation.defense, 2);
+  assert.equal(state.nativeSaveMaps.ints.def, 2);
+});
+
 test('native max-attack formula follows the ARM64 data flow and breakthrough recalculates attack', () => {
   const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
   const formula = nativeCombatTreatmentEvidence.methods['person.getatkmax'].formula;
@@ -5434,11 +6291,32 @@ test('native cday partner bonus requires every root.checklive gate', () => {
   }
 });
 
+test('native cday partner gates use current lifecycle state instead of the imported snapshot', () => {
+  const { state, person, partner } = nativeExperiencePartnerFixture();
+  const rate = NATIVE_GAME_TABLES.lg_exp[person.linggenId];
+  const base = Math.fround(Math.fround(Math.fround(rate / 100) * 120) / 100);
+  partner.nativeImportedRecord = {
+    _live: true, ispet: false, _guest: false, _fly: false, _leave: false, onevent: false,
+  };
+
+  partner.guest = true;
+  assert.equal(calculateNativeExperienceSpeed(state, person), base,
+    'a mapped transition to guest state overrides the unchanged source snapshot');
+  partner.guest = false;
+  partner.alive = false;
+  assert.equal(calculateNativeExperienceSpeed(state, person), base,
+    'a mapped transition to dead state also overrides the unchanged source snapshot');
+});
+
 test('native cday experience remains unknown when partner checklive inputs are incomplete', () => {
   const unknownMarkers = [
     ['overview eligibility', { nativeOverviewEligibilityKnown: false }],
     ['live state', { nativeLiveKnown: false }],
     ['event state', { nativeOneventKnown: false }],
+    ['flying state', { nativeFlyKnown: false }],
+    ['guest state', { nativeGuestKnown: false }],
+    ['pet state', { nativeIsPetKnown: false }],
+    ['leave state', { nativeLeaveKnown: false }],
   ];
   for (const [label, change] of unknownMarkers) {
     const fixture = nativeExperiencePartnerFixture();
@@ -5485,6 +6363,7 @@ test('advanceSeason preserves unknown native experience and retains local-only e
 
   const localEarlyReturn = game();
   const earlyReturnPerson = localEarlyReturn.disciples[0];
+  setKnownNoopNativeEvent78Inputs(earlyReturnPerson);
   earlyReturnPerson.nativeEffectsKnown = false;
   earlyReturnPerson.age = 40;
   earlyReturnPerson.nativeAgeKnown = false;
@@ -5533,7 +6412,24 @@ test('fresh native founder with a selected sex uses constructor-known empty rela
   assert.deepEqual(result.cleanup, { enemiesRemoved: 0, refriendsRemoved: 0, friendsRemoved: 0 });
 });
 
-test('fresh native founder without selected sex fails closed at the event81 cleanup preflight', () => {
+test('event81 stops at cleanup when an otherwise known fresh founder has no selected sex', () => {
+  const state = createGame('原生新局事件81身份缺口', { initialTraits: [] });
+  const founder = state.disciples[0];
+  setKnownNoopNativeEvent78Inputs(founder);
+  let randomCalls = 0;
+
+  const result = gameApi.advanceNativeEvent81Proposal(
+    state, founder, state.disciples, () => { randomCalls += 1; return 0.99; },
+  );
+
+  assert.equal(founder.sexCode, null);
+  assert.equal(result.status, 'unknown-event81-cleanup-inputs');
+  assert.equal(result.randomDraws, 0);
+  assert.equal(randomCalls, 0, 'the unresolved identity data stops the event before its first selector draw');
+  assert.deepEqual(result.cleanup, { enemiesRemoved: 0, refriendsRemoved: 0, friendsRemoved: 0 });
+});
+
+test('fresh native founder without selected sex preserves cday estimates and stops at event81 cleanup', () => {
   const state = createGame('原生新局經驗', { initialTraits: [] });
   const founder = state.disciples[0];
   const expected = Math.fround(Math.fround(Math.fround(NATIVE_GAME_TABLES.lg_exp[6] / 100) * 120) / 100);
@@ -5549,7 +6445,7 @@ test('fresh native founder without selected sex fails closed at the event81 clea
     'the cday death-rate cache remains estimated while runtime fueffect is unverified');
   const event81Unknown = result.nativeEvent81ProposalUnknowns.find(({ personId }) => personId === founder.id);
   assert.equal(event81Unknown?.status, 'unknown-event81-cleanup-inputs',
-    'the direct createGame fixture omits identity selection, so it cannot claim complete relationship inputs');
+    'the constructor-known event-78 inputs pass; missing founder sex remains unresolved at event81 cleanup');
   assert.equal(founder.exp, expected,
     'the cday-derived experience update happens before the later unresolved event81 gate');
 });
@@ -5647,10 +6543,15 @@ test('root.ctoday charges lv_money before cday and updates nomoney from the mone
   tick.disciples.push(payer);
   const event = advanceSeason(tick, () => 0.99);
   const tickCharge = event.nativeCdayMoneyMaintenance.find(({ personId }) => personId === payer.id);
+  assert.equal(event.nativeAddayRngOrderStop?.callSite, 'adday-par0-relationships',
+    'the incomplete first-person par0 projection stops later RNG-dependent callbacks');
   assert.equal(tickCharge.status, 'paid',
-    'advanceSeason applies the fee during the cday/adday per-person pass');
+    'the later deterministic cday fee still applies before its RNG-dependent adday callback is skipped');
   assert.equal(tickCharge.remaining + tickCharge.fee, tickCharge.balance);
   assert.equal(payer.nomoney, false);
+  const skippedPayer = event.nativeAddayRngOrderSkippedPeople.find(({ personId }) => personId === payer.id);
+  assert.equal(skippedPayer?.status, 'adday-skipped-after-unresolved-shared-rng-prefix');
+  assert.equal(skippedPayer?.cdayMoneyStatus, 'paid');
 });
 
 test('native guest cultivation pays the cday fee once from the retained money balance', () => {
@@ -5698,6 +6599,103 @@ test('native imports with a missing _job retain unknown cday payment instead of 
   assert.equal(state.nativeFloats.money, 100,
     'native-map seasons do not apply the local prototype one-stone fallback');
   assert.equal(state.nativeSaveMaps.floats.money, 100);
+});
+
+test('root.ctoday does not estimate a fee when the native level input is unknown', () => {
+  const state = createGame('未知境界旬費測試', { initialTraits: [], founderSexCode: 3 });
+  const founder = state.disciples[0];
+  state.disciples = [founder];
+  state.sectMasterId = founder.id;
+  founder.job = 'cultivate';
+  founder.nativeJob = 0;
+  delete founder.nativeLevelL;
+  state.resources.stones = 5;
+
+  const result = advanceSeason(state, createNativeUnityRandom([1, 2, 3, 4]));
+
+  assert.deepEqual(result.nativeCdayMoneyMaintenance, [],
+    'an unindexable level is not reported as an exact native fee');
+  assert.deepEqual(result.nativeCdayMoneyUnknowns, [{
+    personId: founder.id,
+    status: 'unknown-native-level',
+    known: false,
+  }]);
+  assert.equal(state.resources.stones, 5,
+    'unknown native pricing does not debit a guessed one-stone fee');
+});
+
+test('advanceSeason stops at an unknown imported root.ctoday lifecycle gate', () => {
+  const state = createGame('原生人物旗標缺漏旬推進測試', { initialTraits: [], founderSexCode: 3 });
+  const founder = state.disciples[0];
+  state.disciples = [founder];
+  state.sectMasterId = founder.id;
+  Object.assign(founder, {
+    alive: true, isPet: false, guest: false, fly: false, leave: false,
+    job: 'cultivate', nativeJob: 0, nativeLevelL: 0, exp: 17,
+    nativeLiveKnown: false,
+    nativeOverviewEligibilityKnown: false,
+    nativeImportedRecord: {
+      _live: 2, ispet: 0, _guest: 0, _fly: 0, _leave: 0, _job: 0,
+    },
+  });
+  state.nativeImportMetadata = { sourceBuild: '1.368' };
+  state.nativeFloats = null;
+  state.nativeSaveMaps = { ints: {}, floats: { money: 100 }, flags: {} };
+  state.resources.stones = 0;
+
+  assert.equal(isNativeCheckliveEligible(founder, state), false,
+    'a truthy projection cannot turn malformed raw _live into a known checklive result');
+  const result = advanceSeason(state, () => 0.5);
+
+  assert.equal(founder.exp, 17,
+    'unknown native lifecycle input does not receive inferred cday/adday progression');
+  assert.equal(state.nativeSaveMaps.floats.money, 100,
+    'unknown native lifecycle input does not trigger a projected cday fee');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: founder.id,
+    callSite: 'root-ctoday-lifecycle-gates',
+    unresolvedStatus: 'unknown-native-ctoday-lifecycle-gate',
+    consumedDraws: null,
+    drawCountUnknown: true,
+  });
+  assert.equal(result.nativeAddayRngOrderSkippedPeople[0].lifecycleField, '_live');
+});
+
+test('root.ctoday skips leaveevent for a dead non-leaving person', () => {
+  const state = game();
+  const person = state.disciples[0];
+  state.disciples = [person];
+  state.sectMasterId = person.id;
+  Object.assign(person, {
+    alive: false, isPet: false, guest: false, fly: false, leave: false,
+    eventNum: 69, eventTime: 2,
+  });
+
+  const result = advanceSeason(state, () => 0.5);
+
+  assert.equal(person.eventTime, 2,
+    'root.ctoday advances a dead non-leaver without calling person.leaveevent');
+  assert.equal(result.nativeLeaveEventResolutions.some(({ personId }) => personId === person.id), false);
+});
+
+test('root.ctoday resolves dead non-leavers even when the irrelevant imported fly flag is unknown', () => {
+  const state = game();
+  const person = state.disciples[0];
+  state.disciples = [person];
+  state.sectMasterId = person.id;
+  Object.assign(person, {
+    alive: false, isPet: false, guest: false, fly: false, leave: false,
+    nativeLiveKnown: true, nativeOverviewEligibilityKnown: false,
+    nativeImportedRecord: { _live: 0, ispet: 0, _guest: 0, _leave: 0 },
+    eventNum: 69, eventTime: 2,
+  });
+
+  const result = advanceSeason(state, () => 0.5);
+
+  assert.equal(person.eventTime, 2,
+    'both possible _fly values bypass person.addday and leaveevent for this dead non-leaver');
+  assert.equal(result.nativeAddayRngOrderStop, null,
+    'an irrelevant unknown gate does not shift or stop the known shared RNG prefix');
 });
 
 test('root.ctoday checklive prepass retires a flying guest before cday maintenance', () => {
@@ -6166,6 +7164,38 @@ test('native addday auto-legacy gate preserves draw order and creates known reco
   assert.equal(isValidGameSave(state), true);
 });
 
+test('fifth-slot equipment with an unresolved native subtype stays unknown after equip and blocks auto-legacy', () => {
+  const state = game();
+  const person = state.disciples[0];
+  Object.assign(person, {
+    age: 18, nativeAgeKnown: true, nativeJob: 1,
+    tags: [2], nativeTagsKnown: true,
+    nativeLegacyId: -1, nativeLegacyIdKnown: true,
+    nativeLinggenDataKnown: true,
+    nativeEquipmentSlot4Known: true,
+    nativeEquipmentSlotsKnown: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(true),
+  });
+  const item = addNativeSoulTestGear(state, person);
+  item.nativeType1Known = false;
+  let draws = 0;
+
+  assert.equal(equipItem(state, person.id, item.id).ok, true);
+  assert.equal(person.nativeEquipmentSlotsKnown[4], true,
+    'the equipment ID and occupied slot remain known independently');
+  assert.equal(person.nativeEquipmentSlot4Known, false,
+    'equip does not overwrite a missing type1 source marker with an integer fallback');
+
+  const result = gameApi.advanceNativeAutoLegacyCreation(state, person, () => {
+    draws += 1;
+    return 0;
+  });
+  assert.equal(result.status, 'unknown-native-legacy-inputs');
+  assert.equal(result.reason, 'weapon-slot');
+  assert.equal(result.randomDraws, 1, 'the known trigger prefix is retained, then generation stops before subtype-dependent draws');
+  assert.equal(draws, 1);
+  assert.equal(state.nativeLegacyRecords.length, 0);
+});
+
 test('native addday auto-legacy rolls before job and sentinel checks and preserves unknown inputs', () => {
   const state = game();
   const person = state.disciples[0];
@@ -6628,6 +7658,8 @@ test('native marrow washing rebuilds known equipment and legacy effect vectors i
     attack: 0,
     hp: 0,
     nativeOwner: person.id,
+    mar: false,
+    nativeMarKnown: true,
     nativeConditionC1: equipmentConditionC1,
     nativeConditions: {
       c0: Array(2).fill(1),
@@ -7359,6 +8391,8 @@ test('native five equipment categories have independent slots, ownership, replac
     hp: 0,
     effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0),
     nativeOwner: -1,
+    mar: false,
+    nativeMarKnown: true,
   }));
   items[0].effects[8] = 0.75;
   items[4].effects[8] = 1.25;
@@ -7413,6 +8447,7 @@ test('native equipment effect tail scales by the matched active linggen conditio
       c4: Array(6).fill(1),
     },
     effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0),
+    mar: false,
   };
   item.effects[8] = 4;
   item.effects[9] = 10;
@@ -7423,6 +8458,13 @@ test('native equipment effect tail scales by the matched active linggen conditio
     'one of two active linggen flags satisfies cond.c1 == 2');
   assert.deepEqual(getNativeEquipmentEffectTotals(person, [item]).effects.slice(8), [2, 5, 1]);
   assert.equal(getNativeEquipmentEffectTotals(person, [item]).complete, true);
+
+  const unknownDamage = { ...item, id: 910, mar: false, nativeMarKnown: false };
+  const unknownDamageTotals = getNativeEquipmentEffectTotals(person, [unknownDamage]);
+  assert.equal(unknownDamageTotals.complete, false,
+    'an imported fallback mar flag leaves equipment-derived effects incomplete');
+  assert.equal(unknownDamageTotals.effects[8], 0,
+    'unknown damaged status does not contribute an invented undamaged effect');
   assert.equal(equipItem(state, person.id, item.id).ok, true);
   const equippedRate = breakthroughRate(state, person);
   assert.equal(equippedRate.additions.find(({ label }) => label === '法器突破機率').value, 2);
@@ -7746,17 +8788,22 @@ test('native addbookeff clears effect0 only when the complete empty collection i
   const state = game();
   const person = state.disciples[0];
   person.effects[0].fill(23);
+  person.nativeOnChange = false;
 
   const unknown = gameApi.refreshNativeBookEffectsForPerson(state, person);
   assert.equal(unknown.status, 'no-native-books');
   assert.deepEqual(person.effects[0], Array(NATIVE_PERSON_EFFECT_LENGTH).fill(23),
     'an absent or partial local projection must preserve effects whose source collection is unknown');
+  assert.equal(person.nativeOnChange, false,
+    'an unavailable book collection does not invent an addabookeff dirty write');
 
   state.nativeBookCollectionKnown = true;
   const empty = gameApi.refreshNativeBookEffectsForPerson(state, person);
   assert.equal(empty.status, 'applied');
   assert.deepEqual(person.effects[0], Array(NATIVE_PERSON_EFFECT_LENGTH).fill(0),
     'the imported complete empty dns.books collection follows addbookeff clear-first behavior');
+  assert.equal(person.nativeOnChange, false,
+    'an empty collection clears effect0 without a per-book addabookeff call');
   assert.equal(isValidGameSave(state), true);
   assert.equal(isValidGameSave({ ...state, nativeBookCollectionKnown: 'true' }), false,
     'collection completeness accepts only an explicit boolean');
@@ -8375,6 +9422,25 @@ test('repair costs are tiered native recipes and repair applies native damage fl
   const state = game();
   const item = state.equipment[0];
   item.mar = true;
+  item.nativeMarKnown = true;
+  item.nativeEquipmentLevelKnown = false;
+  assert.equal(canRepairEquipment(state, item.id).reason, 'unknown-level');
+  const unknownLevelRepair = repairEquipment(state, item.id);
+  assert.equal(unknownLevelRepair.ok, false);
+  assert.match(unknownLevelRepair.message, /階序未確認/);
+  item.nativeEquipmentLevelKnown = true;
+  item.mar = false;
+  item.nativeMarKnown = false;
+  const unknownDamagePreview = canRepairEquipment(state, item.id);
+  assert.equal(unknownDamagePreview.reason, 'unknown-condition');
+  const unknownDamageRepair = repairEquipment(state, item.id);
+  assert.equal(unknownDamageRepair.ok, false);
+  assert.match(unknownDamageRepair.message, /損傷狀態未確認/);
+  item.nativeMarKnown = true;
+  item.mar = true;
+  item.onchange = false;
+  item.soulb = false;
+  item.nativeSoulbKnown = false;
   state.resources.stones = 359;
   const before = structuredClone(state.resources);
   assert.equal(canRepairEquipment(state, item.id).ok, false);
@@ -8388,7 +9454,47 @@ test('repair costs are tiered native recipes and repair applies native damage fl
   assert.equal(repaired.ok, true);
   assert.equal(state.resources.stones, 0);
   assert.equal(item.mar, false);
-  assert.equal(item.soulb, true, 'native repair marks the soulb field true');
+  assert.equal(item.onchange, true, 'native repair marks the equipment row changed');
+  assert.equal(item.soulb, false, 'native repair does not write the separate soulb field');
+  assert.equal(item.nativeSoulbKnown, false, 'repair must not promote an unknown soulb fallback to known');
+  const dirtyFlagSave = game();
+  dirtyFlagSave.equipment[0].onchange = true;
+  assert.equal(isValidGameSave(dirtyFlagSave), true, 'the native equipment dirty flag remains a valid saved Boolean');
+  const malformedDirtyFlag = structuredClone(dirtyFlagSave);
+  malformedDirtyFlag.equipment[0].onchange = 'true';
+  assert.equal(isValidGameSave(malformedDirtyFlag), false, 'malformed native equipment dirty flags are rejected');
+});
+
+test('native equipment repair restores a repaired owned item into its empty live-owner slot', () => {
+  const state = game();
+  const person = state.disciples[0];
+  const item = state.equipment[0];
+  Object.assign(person, {
+    alive: true,
+    nativeLiveKnown: true,
+    equipmentIds: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(null),
+    nativeEquipmentSlotsKnown: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(true),
+    nativeOnChange: false,
+  });
+  Object.assign(item, {
+    categoryId: 0,
+    nativeOwner: person.id,
+    nativeOwnerKnown: true,
+    nativeEquipmentLevelKnown: true,
+    nativeMarKnown: true,
+    mar: true,
+    onchange: false,
+  });
+  state.resources.stones = 360;
+
+  const result = repairEquipment(state, item.id);
+
+  assert.equal(result.ok, true);
+  assert.equal(item.mar, false);
+  assert.equal(item.onchange, true);
+  assert.equal(item.nativeOwner, person.id, 'repair preserves the native owner ID');
+  assert.equal(person.equipmentIds[0], item.id, 'native repair restores the item only into its matching empty slot');
+  assert.equal(person.nativeOnChange, true, 'person.setequip marks the live person dirty');
 });
 
 test('successful breakthrough clears native progress and success-only pill state, then advances the layer', () => {
@@ -9674,7 +10780,7 @@ test('imported W6 cwtime reports completed progress separately from unknown equi
     work6tar0time2: worktime - 2.5,
   };
   state.nativeSaveMaps = {
-    flags: {}, floats0: {}, floats, helps: {},
+    flags: { work6build: true }, floats0: {}, floats, helps: {},
     ints: { work61lv: 1, work6tar0: 2, work6tar0lv: 1, work6tar0p0: 42, w6: 0 },
     sf: {},
   };
@@ -10128,6 +11234,9 @@ test('season assignment produces resources and slowly restores force only below 
   state.disciples[1].maxAttack = 32;
   state.disciples[1].hp = 91;
   const previousExp = state.disciples[0].exp;
+  // This recovery assertion targets disciple 2; keep the earlier ID-1 adday
+  // path known so its event-78 preflight does not stop the roster first.
+  setKnownNoopNativeEvent78Inputs(state.disciples[0]);
 
   const result = advanceSeason(state, () => 0.99);
 
@@ -10212,6 +11321,63 @@ test('native date mapping advances three xun per month and 36 xun per year; prot
   for (let tick = 9; tick < 36; tick += 1) advanceSeason(state, () => 0.99);
   assert.equal(currentSeasonLabel(state), '第 2 年 1 月上旬');
   assert.equal(state.season, 0);
+});
+
+test('BigInt-backed native calendar advances and browser JSON saves preserve every Int64 digit', () => {
+  const state = game();
+  const time = 9223372036854775707n;
+  const before = nativeInt64Calendar(time);
+  Object.assign(state, {
+    seasonCount: time,
+    year: before.year,
+    month: before.month,
+    xun: before.xun,
+    season: Math.floor((before.month - 1) / 3),
+    nativeYearCache: before.year,
+    nativeSaveMaps: {
+      ...(state.nativeSaveMaps ?? {}),
+      ints: { ...(state.nativeSaveMaps?.ints ?? {}), time, year: before.year },
+    },
+  });
+
+  const storageMap = new Map();
+  const storage = {
+    getItem: (key) => storageMap.get(key) ?? null,
+    setItem: (key, value) => storageMap.set(key, value),
+  };
+  assert.equal(isValidGameSave(state), true);
+  assert.equal(saveGame(state, storage), true);
+  const serialized = storageMap.get(SAVE_KEY);
+  assert.match(serialized, /"time":9223372036854775707/);
+  assert.equal(loadSavedGame(storage).seasonCount, time);
+  assert.equal(parseLosslessJson(serialized).nativeSaveMaps.ints.time, time);
+
+  const result = advanceSeason(state, () => 0.99);
+  const after = nativeInt64Calendar(time + 1n);
+  assert.equal(result.status, undefined);
+  assert.equal(state.seasonCount, time + 1n);
+  assert.equal(state.nativeSaveMaps.ints.time, time + 1n);
+  assert.equal(state.nativeYearCache, before.year,
+    'root.redate refreshes the cached year before root.adday increments time');
+  assert.equal(state.year, after.year);
+  assert.equal(isValidGameSave(state), true);
+
+  const maxTime = 9223372036854775807n;
+  const maxCalendar = nativeInt64Calendar(maxTime);
+  const maxState = game();
+  Object.assign(maxState, {
+    seasonCount: maxTime,
+    year: maxCalendar.year,
+    month: maxCalendar.month,
+    xun: maxCalendar.xun,
+    season: Math.floor((maxCalendar.month - 1) / 3),
+    nativeYearCache: maxCalendar.year,
+    nativeSaveMaps: { ints: { time: maxTime, year: maxCalendar.year } },
+  });
+  const originalMaxState = structuredClone(maxState);
+  assert.equal(advanceSeason(maxState, () => 0.99).status, 'unknown-native-time-overflow');
+  assert.deepEqual(maxState, originalMaxState,
+    'time overflow fails closed before any xun simulation mutates the save');
 });
 
 test('advanceSeason applies the saved native annual outer-disciple rate on the 36th xun and caps capacity', () => {
@@ -10390,6 +11556,7 @@ test('native longevity pill consumes stock, adds 100 years, and records personal
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: currentSeasonLabel(state),
+    nativeHistorySequence: 0,
     nativeYear: state.nativeYearCache,
     nativeYearKnown: true,
   }, 'person.addhistory captures root.ints["year"] into the history payload');
@@ -10474,6 +11641,7 @@ test('native longevity pill keeps event 93 for use and emits event 147 only for 
   for (const [index, disciple] of state.disciples.entries()) {
     Object.assign(disciple, {
       nativeRelationshipsKnown: true,
+      nativePartnerKnown: true,
       nativePar0Known: true,
       nativeEnemy0Known: true,
       sexCode: index % 2 === 0 ? 3 : 4,
@@ -10520,6 +11688,10 @@ test('native longevity pill keeps event 93 for use and emits event 147 only for 
     [state.nativeYearCache, 147, person.id, partner.id]);
   assert.deepEqual(partner.nativeHistoryEvents.at(-1).payload, [147, person.id, partner.id]);
   assert.equal(partner.nativeHistoryEvents.at(-1).nativeYear, state.nativeYearCache);
+  assert.deepEqual([
+    person.nativeHistoryEvents.at(-1).nativeHistorySequence,
+    partner.nativeHistoryEvents.at(-1).nativeHistorySequence,
+  ], [1, 2], 'personal event-147 rows retain native user-then-partner writer order');
   assert.equal(isValidGameSave(state), true);
 
   const storageValues = new Map();
@@ -10564,6 +11736,118 @@ test('native longevity pill skips related event 147 history for a reciprocal par
   assert.equal(isValidGameSave(state), true);
 });
 
+test('native longevity pill leaves partner relations unresolved when the replaced friend refriends list is unknown', () => {
+  const state = game();
+  const [person, partner, oldFriend] = state.disciples;
+  for (const disciple of state.disciples) markKnownNoPartner(disciple);
+  person.partnerId = partner.id;
+  partner.friends = [oldFriend.id];
+  oldFriend.refriends = [partner.id];
+  oldFriend.nativeRefriendsKnown = false;
+  state.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const result = gameApi.useLongevityPill(state, person.id);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.nativeRelationshipEffects.status, 'partial');
+  assert.equal(result.nativeRelationshipEffects.partnerReconciled, false);
+  assert.equal(person.partnerId, partner.id);
+  assert.deepEqual(partner.friends, [oldFriend.id]);
+  assert.deepEqual(oldFriend.refriends, [partner.id]);
+  assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+  assert.match(result.unresolvedEffects.join(' '), /old-friend-refriends-unknown/);
+});
+
+test('native longevity pill requires exact friend-list provenance before partner replacement', () => {
+  const state = game();
+  const [person, partner, oldFriend] = state.disciples;
+  for (const disciple of state.disciples) markKnownNoPartner(disciple);
+  person.partnerId = partner.id;
+  partner.friends = [oldFriend.id];
+  partner.nativeFriendsKnown = false;
+  oldFriend.refriends = [partner.id];
+  state.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const result = gameApi.useLongevityPill(state, person.id);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.nativeRelationshipEffects.status, 'partial');
+  assert.equal(result.nativeRelationshipEffects.partnerReconciled, false);
+  assert.deepEqual(partner.friends, [oldFriend.id]);
+  assert.deepEqual(oldFriend.refriends, [partner.id]);
+  assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+});
+
+test('native longevity pill leaves unknown refriends and callback inputs unresolved', () => {
+  const unknownSource = game();
+  const person = unknownSource.disciples[0];
+  for (const disciple of unknownSource.disciples) markKnownNoPartner(disciple);
+  person.partnerId = -1;
+  person.nativeRefriendsKnown = false;
+  unknownSource.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const sourceResult = gameApi.useLongevityPill(unknownSource, person.id);
+  assert.equal(sourceResult.nativeRelationshipEffects.status, 'partial');
+  assert.equal(sourceResult.nativeRelationshipEffects.refriendsReconciled, 0);
+  assert.deepEqual(unknownSource.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+
+  const unknownCandidate = game();
+  const [source, candidate] = unknownCandidate.disciples;
+  for (const disciple of unknownCandidate.disciples) markKnownNoPartner(disciple);
+  source.partnerId = -1;
+  source.refriends = [candidate.id];
+  candidate.nativeFriendsKnown = false;
+  unknownCandidate.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const candidateResult = gameApi.useLongevityPill(unknownCandidate, source.id);
+  assert.equal(candidateResult.nativeRelationshipEffects.status, 'partial');
+  assert.equal(candidateResult.nativeRelationshipEffects.refriendsReconciled, 0);
+  assert.deepEqual(candidate.friends, []);
+  assert.deepEqual(candidate.refriends, []);
+  assert.deepEqual(unknownCandidate.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+});
+
+test('native longevity pill requires known partner identity before selecting the partner branch', () => {
+  const state = game();
+  const person = state.disciples[0];
+  for (const disciple of state.disciples) markKnownNoPartner(disciple);
+  person.partnerId = -1;
+  person.nativePartnerKnown = false;
+  state.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const result = gameApi.useLongevityPill(state, person.id);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.nativeRelationshipEffects.status, 'partial');
+  assert.equal(result.nativeRelationshipEffects.partnerReconciled, false);
+  assert.equal(person.partnerId, -1);
+  assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+});
+
+test('native longevity pill preserves setfriends0 prefix when partner reciprocity is unknown', () => {
+  const state = game();
+  const [person, partner, oldFriend] = state.disciples;
+  for (const disciple of state.disciples) markKnownNoPartner(disciple);
+  person.partnerId = partner.id;
+  partner.partnerId = -1;
+  partner.nativePartnerKnown = false;
+  partner.friends = [oldFriend.id];
+  oldFriend.refriends = [partner.id];
+  state.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX] = 1;
+
+  const result = gameApi.useLongevityPill(state, person.id);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.nativeRelationshipEffects.status, 'partial');
+  assert.equal(result.nativeRelationshipEffects.partnerReconciled, true,
+    'the proven setfriends0 prefix still runs before the native reciprocal-partner branch');
+  assert.deepEqual(partner.friends, [person.id]);
+  assert.deepEqual(oldFriend.refriends, []);
+  assert.equal(person.partnerId, partner.id, 'unknown partner data cannot choose the nonreciprocal clearing branch');
+  assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [93]);
+  assert.match(result.unresolvedEffects.join(' '), /已保留前置 setfriends0 效果/);
+});
+
 test('native longevity pill captures the imported root.ints year before the prototype cache fallback', () => {
   const state = game();
   state.nativeYearCache = 8;
@@ -10606,6 +11890,7 @@ test('native sect-master lifespan revival consumes slot 1 and restores the mappe
   assert.equal(nativeMaximumAgeForDisciple(master), maximumAgeBefore + 100);
   assert.equal(state.resources.drugs[gameApi.NATIVE_LONGEVITY_PILL_INDEX], 0);
   assert.equal(master.nativeHistoryEvents.at(-1).eventId, 93);
+  assert.ok(Number.isSafeInteger(master.nativeHistoryEvents.at(-1).nativeHistorySequence));
   assert.equal(master.nativeHistoryEvents.at(-1).nativeYear, state.nativeYearCache);
   assert.equal(master.nativeHistoryEvents.at(-1).nativeYearKnown, true);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [93, master.id]);
@@ -11166,8 +12451,31 @@ test('native library writing completes at 360 xun and leaves incomplete author g
   assert.equal(Object.hasOwn(season.nativeBookWriting.technique, 'nativeBookRecord'), false);
   assert.equal(isValidGameSave(state), true);
   assert.equal(isValidGameSave({ ...state, bookWriterId: 999 }), false, 'the selected writer must exist in the saved roster');
-  assert.equal(isValidGameSave({ ...state, disciples: [{ ...writer, nativeBookWriteProgress: NATIVE_BOOK_WRITE_XUNS }, ...state.disciples.slice(1)] }), false,
-    'individual progress must remain below the completion threshold');
+  assert.equal(isValidGameSave({ ...state, disciples: [{ ...writer, nativeBookWriteProgress: NATIVE_BOOK_WRITE_XUNS }, ...state.disciples.slice(1)] }), true,
+    'the saved Int32 may already meet the native completion threshold');
+  assert.equal(isValidGameSave({ ...state, disciples: [{ ...writer, nativeBookWriteProgress: -1 }, ...state.disciples.slice(1)] }), true,
+    'negative counters are representable native Int32 values');
+  assert.equal(isValidGameSave({ ...state, disciples: [{ ...writer, nativeBookWriteProgress: 0x80000000 }, ...state.disciples.slice(1)] }), false,
+    'values outside the signed Int32 field are invalid');
+});
+
+test('native library writing preserves signed comparison and Int32 overflow behavior', () => {
+  const aboveThreshold = game();
+  const completedWriter = aboveThreshold.disciples[0];
+  completedWriter.nativeBookWriteProgress = NATIVE_BOOK_WRITE_XUNS;
+  assert.equal(setBookWriter(aboveThreshold, completedWriter.id).ok, true);
+  const completion = advanceSeason(aboveThreshold, () => 0.99).nativeBookWriting;
+  assert.equal(completion.status, 'completed', 'a counter already at the threshold completes after the native increment');
+  assert.equal(completedWriter.nativeBookWriteProgress, 0);
+
+  const overflow = game();
+  const overflowWriter = overflow.disciples[0];
+  overflowWriter.nativeBookWriteProgress = 0x7fffffff;
+  assert.equal(setBookWriter(overflow, overflowWriter.id).ok, true);
+  const tick = advanceSeason(overflow, () => 0.99).nativeBookWriting;
+  assert.equal(tick.status, 'writing');
+  assert.equal(tick.progress, -0x80000000, 'ADD W wraps the signed counter before the CMP W threshold branch');
+  assert.equal(isValidGameSave(overflow), true);
 });
 
 test('native event-12 book history is dated before addday crosses the year boundary', () => {
@@ -11451,6 +12759,33 @@ test('completed native book applies its partial condition/effect to known eligib
   const reloaded = loadSavedGame(storage);
   assert.deepEqual(reloaded.techniques.at(-1).nativeBookRecord, completed.technique.nativeBookRecord);
   assert.deepEqual(reloaded.techniques.at(-1).nativeEffectRecipients, completed.technique.nativeEffectRecipients);
+});
+
+test('native new-book distribution marks eligible recipients dirty even when ccond mismatches', () => {
+  const state = createGame('新書條件不符測試', { initialTraits: [] });
+  const [recipient] = state.disciples;
+  recipient.linggenId = 0;
+  recipient.nativeOnChange = false;
+  const beforeEffects = structuredClone(recipient.effects[0]);
+  const condition = {
+    c0: Array(2).fill(1),
+    c1: Array(8).fill(1),
+    c2: Array(8).fill(1),
+    c3: Array(9).fill(1),
+    c4: Array(6).fill(1),
+  };
+  condition.c2[1] = 2;
+
+  const result = nativeGameApi.applyNewNativeBookToEligibleDisciples(state, {
+    cond: condition,
+    effect: Array(NATIVE_PERSON_EFFECT_LENGTH).fill(4),
+  });
+
+  assert.deepEqual(result, { applied: 0, conditionMismatch: 1, unknown: 0 });
+  assert.equal(recipient.nativeOnChange, true,
+    'person.addabookeff sets onchange before checking whether the new book applies');
+  assert.deepEqual(recipient.effects[0], beforeEffects,
+    'a condition mismatch leaves the existing effect vector untouched');
 });
 
 test('merit upgrade is resource-gated and flows back into the recovered chance term', () => {
@@ -11882,6 +13217,11 @@ test('combat defeat applies tag-12 event 102 protection and native death handlin
   assert.deepEqual(master.nativeHistoryEvents.at(-1).payload, [102]);
   assert.equal(master.nativeHistoryEvents.at(-1).payloadOffset, 1);
   assert.deepEqual(master.nativeHistoryEvents.at(-1).nativeInputPayload, [1, 102]);
+  assert.equal(master.nativeHistoryEvents.at(-1).nativeYearKnown, true);
+  assert.equal(master.nativeHistoryEvents.at(-1).nativeYear, 1);
+  assert.ok(Number.isSafeInteger(master.nativeHistoryEvents.at(-1).nativeHistorySequence)
+    && master.nativeHistoryEvents.at(-1).nativeHistorySequence >= 0,
+  'combat event 102 joins the shared personal-history writer order');
   assert.equal(squadMember.alive, false);
   assert.equal(squadMember.attack, -18, 'person.dead marks the disciple dead without clamping the combat-written attack');
   assert.deepEqual(squadMember.nativeHistoryEvents.map(({ eventId }) => eventId), [2, 20],
@@ -11905,6 +13245,61 @@ test('combat defeat applies tag-12 event 102 protection and native death handlin
   assert.deepEqual(nativeDeadEffects.unresolvedLegacyPersonIds, []);
   assert.deepEqual(nativeDeadEffects.unresolvedRelationshipIds, []);
   assert.equal(isValidGameSave(state), true, 'combat death and tag-12 histories remain valid in saves');
+});
+
+test('validates the combat tag-12 event-102 payload while accepting payload-free legacy records', () => {
+  const record = {
+    eventId: 102,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+    payload: [102],
+    payloadOffset: 1,
+    nativeYearKnown: true,
+    nativeYear: 8,
+    nativeInputPayload: [8, 102],
+    nativeHistorySequence: 3,
+  };
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(record), true);
+  const legacyRecord = {
+    eventId: 102,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第9年2月中旬',
+  };
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(legacyRecord), true,
+    'older marker-only event-102 saves remain accepted');
+  const unknownYearRecord = {
+    ...record,
+    nativeYearKnown: false,
+    nativeYear: null,
+    nativeInputPayload: [0, 102],
+  };
+  assert.equal(gameApi.isValidNativePersonHistoryRecord(unknownYearRecord), true,
+    'an explicitly unknown native year uses the pinned zero input fallback');
+  const saveWith = (historyRecord) => {
+    const state = game();
+    state.disciples[0].nativeHistoryEvents = [structuredClone(historyRecord)];
+    return state;
+  };
+  assert.equal(isValidGameSave(saveWith(record)), true);
+  assert.equal(isValidGameSave(saveWith(legacyRecord)), true,
+    'payload-free legacy event-102 rows remain save-compatible');
+
+  for (const mutate of [
+    (invalid) => { invalid.payload = [102, 1]; invalid.nativeInputPayload = [8, 102, 1]; },
+    (invalid) => { invalid.payloadOffset = 0; },
+    (invalid) => { invalid.nativeInputPayload = [7, 102]; },
+    (invalid) => { invalid.nativeYearKnown = false; },
+    (invalid) => { invalid.nativeHistorySequence = -1; },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(gameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-102 payload metadata is rejected');
+    assert.equal(isValidGameSave(saveWith(invalid)), false,
+      'malformed event-102 metadata cannot enter a persisted game save');
+  }
 });
 
 test('combat defeat saturates out-of-range FCVTZS losses to signed Int32 bounds', () => {
@@ -12019,13 +13414,83 @@ test('v25 saves migrate while preserving the optional native dojob1 field', () =
     'loading from the v25 key persists the migrated save under the v26 key');
 });
 
+test('current saves migrate only the exact legacy event-47/48/49 duplicate-recipient payload', () => {
+  const oldSave = game();
+  const [source, recipient] = oldSave.disciples;
+  const oldRecord = {
+    eventId: 48,
+    relatedPersonId: recipient.id,
+    relationCode: 3,
+    sourcePersonId: source.id,
+    nativeYearKnown: true,
+    nativeYear: 10,
+    payloadOffset: 1,
+    nativeInputPayload: [10, 48, recipient.id, 3, source.id],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeHistorySequence: 0,
+    season: '第10年',
+  };
+  recipient.nativeHistoryEvents.push(oldRecord);
+  oldSave.nativeHistorySequenceNext = 1;
+  assert.equal(isValidGameSave(oldSave), false,
+    'the obsolete five-value personal input is not accepted as the current native schema');
+
+  const migrated = migrateGameSave(oldSave);
+
+  assert.deepEqual(migrated.disciples.find(({ id }) => id === recipient.id).nativeHistoryEvents.at(-1).nativeInputPayload,
+    [10, 48, 3, source.id]);
+  assert.equal(isValidGameSave(migrated), true);
+  assert.deepEqual(oldSave.disciples.find(({ id }) => id === recipient.id).nativeHistoryEvents.at(-1).nativeInputPayload,
+    [10, 48, recipient.id, 3, source.id], 'migration leaves the source object unchanged');
+
+  const inconsistentSave = structuredClone(oldSave);
+  inconsistentSave.disciples.find(({ id }) => id === recipient.id).nativeHistoryEvents.at(-1).nativeInputPayload[3] = 2;
+  assert.equal(migrateGameSave(inconsistentSave), null,
+    'mismatched legacy relation fields are rejected instead of guessed or rewritten');
+});
+
+test('current saves migrate the exact legacy event-70 zero year when a captured year is known', () => {
+  const oldSave = game();
+  const [source, candidate] = oldSave.disciples;
+  source.nativeHistoryEvents.push({
+    eventId: 70,
+    relatedPersonId: source.id,
+    payloadOffset: 1,
+    payload: [70, candidate.id, source.id],
+    nativeInputPayload: [0, 70, candidate.id, source.id],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 10,
+    nativeHistorySequence: 0,
+    season: '第10年',
+  });
+  oldSave.nativeHistorySequenceNext = 1;
+  assert.equal(isValidGameSave(oldSave), false,
+    'the old hard-coded zero input conflicts with a separately captured nonzero native year');
+
+  const migrated = migrateGameSave(oldSave);
+
+  assert.deepEqual(migrated.disciples.find(({ id }) => id === source.id).nativeHistoryEvents.at(-1).nativeInputPayload,
+    [10, 70, candidate.id, source.id]);
+  assert.equal(isValidGameSave(migrated), true);
+  assert.deepEqual(oldSave.disciples.find(({ id }) => id === source.id).nativeHistoryEvents.at(-1).nativeInputPayload,
+    [0, 70, candidate.id, source.id], 'migration leaves the old save object unchanged');
+
+  const inconsistentSave = structuredClone(oldSave);
+  inconsistentSave.disciples.find(({ id }) => id === source.id).nativeHistoryEvents.at(-1).nativeInputPayload[2] = source.id;
+  assert.equal(migrateGameSave(inconsistentSave), null,
+    'inconsistent event-70 IDs are rejected instead of being rewritten');
+});
+
 test('sect-master handover writes native role mappings and event 139 for a valid candidate', () => {
   const state = game();
   const oldMaster = state.disciples[0];
   const nextMaster = state.disciples[1];
   nextMaster.nativeJob = 20;
   state.nativeSaveMaps = {
-    ints: { job1: oldMaster.id, work2tar0boss: nextMaster.id },
+    ints: { job1: oldMaster.id, work2tar0boss: nextMaster.id, year: 8 },
     floats: {},
   };
 
@@ -12041,11 +13506,26 @@ test('sect-master handover writes native role mappings and event 139 for a valid
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [139, nextMaster.id]);
   assert.equal(nextMaster.nativeHistoryEvents.at(-1).eventId, 139);
   assert.deepEqual(nextMaster.nativeHistoryEvents.at(-1).payload, [139]);
+  assert.deepEqual(nextMaster.nativeHistoryEvents.at(-1).nativeInputPayload, [0, 139],
+    'the caller payload retains its pre-year-mutation marker while the archive row uses the captured year');
+  assert.equal(nextMaster.nativeHistoryEvents.at(-1).nativeYear, 8);
+  assert.equal(nextMaster.nativeHistoryEvents.at(-1).nativeYearKnown, true);
+  assert.equal(nextMaster.nativeHistoryEvents.at(-1).nativeHistorySequence, 0);
+  assert.equal(nextMaster.nativeRuntimeHistoryNonempty, true,
+    'a modeled personal history write records that the runtime history list is non-empty');
   assert.equal(isValidGameSave(state), true);
+
+  const persistedSnapshot = nativeGameApi.createGamePersistenceSnapshot(state);
+  const persistedNextMaster = persistedSnapshot.disciples.find(({ id }) => id === nextMaster.id);
+  assert.equal(Object.hasOwn(persistedNextMaster, 'nativeRuntimeHistoryNonempty'), false,
+    'a later local load must not treat archived history as a live runtime list');
+  assert.equal(persistedNextMaster.nativeHistoryEvents.length, 1,
+    'the personal archive row remains available to the local history view');
 
   assert.equal(gameApi.assignSectMaster(state, nextMaster.id), true,
     'the native callback has no identity short-circuit, so selecting the current leader still follows its event route');
   assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [139, 139]);
+  assert.equal(nextMaster.nativeHistoryEvents.at(-1).nativeHistorySequence, 1);
   assert.equal(state.nativeSaveMaps.ints.work2tar0boss, -1);
 });
 
@@ -12553,6 +14033,85 @@ test('native par0 processing applies reciprocal fallin gates and records a two-w
   assert.deepEqual(candidate.refriends, [source.id]);
 });
 
+test('native par0 processing reports an unknown checklive gate before relation rolls', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  source.par0 = candidate.id;
+  source.nativePar0Known = true;
+  candidate.nativeGuestKnown = false;
+  let draws = 0;
+
+  const result = processNativePar0RelationshipsForDisciple(state, source.id, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.deepEqual(result, {
+    status: 'unknown-inputs',
+    friendshipAdditions: 0,
+    relationshipStage: 'par0-checklive',
+    randomDraws: 0,
+    randomOrderKnown: false,
+    candidateId: candidate.id,
+    unknownField: 'guest',
+    reason: 'par0-checklive-guest',
+  });
+  assert.equal(draws, 0, 'the native checklive gate precedes both fallin relationship rolls');
+  assert.deepEqual(source.friends, []);
+  assert.deepEqual(candidate.friends, []);
+});
+
+test('native par0 processing does not treat an unknown source par0 field as no relationship', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  source.par0 = candidate.id;
+  source.nativePar0Known = false;
+  let draws = 0;
+
+  const result = processNativePar0RelationshipsForDisciple(state, source.id, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.deepEqual(result, {
+    status: 'unknown-inputs',
+    friendshipAdditions: 0,
+    relationshipStage: 'source-par0',
+    randomDraws: 0,
+    randomOrderKnown: false,
+    candidateId: candidate.id,
+    unknownField: 'par0',
+    reason: 'source-par0-unknown',
+  });
+  assert.equal(draws, 0);
+  assert.deepEqual(source.friends, []);
+  assert.deepEqual(candidate.friends, []);
+});
+
+test('advanceSeason stops the adday tail when par0 checklive is unknown', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  source.par0 = candidate.id;
+  source.nativePar0Known = true;
+  candidate.nativeGuestKnown = false;
+  const rng = () => 0.99;
+
+  const result = nativeAdvanceSeason(state, rng);
+
+  const unresolved = result.nativeAddayPar0RelationshipUnknowns.find(
+    ({ personId }) => personId === source.id,
+  );
+  assert.equal(unresolved?.reason, 'par0-checklive-guest');
+  assert.equal(result.nativeAddayRngOrderStop?.sourcePersonId, source.id);
+  assert.equal(result.nativeAddayRngOrderStop?.callSite, 'adday-par0-relationships');
+  assert.equal(result.nativeAddayRngOrderStop?.drawCountUnknown, true);
+  assert.equal(result.nativeAddayRngOrderSkippedPeople.some(
+    ({ personId }) => personId === candidate.id,
+  ), true);
+  assert.deepEqual(source.friends, []);
+  assert.deepEqual(candidate.friends, []);
+});
+
 test('native setfriends still adds the refriend direction when source friendship already exists', () => {
   const state = game();
   const [person, existingFriend] = state.disciples;
@@ -12636,6 +14195,8 @@ test('native fallin rejects same-sex and known shared-ancestor pairs before draw
     status: 'unknown-inputs',
     friendshipAdditions: 0,
     relationshipStage: 'candidate-to-source',
+    randomDraws: 0,
+    randomOrderKnown: false,
     reason: 'parent-record-or-age-data',
   }, 'an explicitly unknown ancestor age does not produce a confident lineage result');
   assert.equal(draws, 0);
@@ -12646,6 +14207,7 @@ test('native fallin reports incomplete relationship inputs instead of claiming a
   const [source, candidate] = state.disciples;
   source.sexCode = 3;
   source.par0 = candidate.id;
+  source.nativePar0Known = true;
   candidate.sexCode = 4;
   let draws = 0;
 
@@ -12658,6 +14220,8 @@ test('native fallin reports incomplete relationship inputs instead of claiming a
     status: 'unknown-inputs',
     friendshipAdditions: 0,
     relationshipStage: 'candidate-to-source',
+    randomDraws: 0,
+    randomOrderKnown: false,
     reason: 'source-relationship-inputs-unknown',
   });
   assert.equal(draws, 0);
@@ -12778,6 +14342,36 @@ test('expulsion is not applied when the event-selection tag list is incomplete',
   assert.deepEqual({ person, equipment: state.equipment, log: state.log }, before);
 });
 
+test('expulsion stops before state changes and RNG when the requested ID is duplicated', () => {
+  const state = game();
+  const person = state.disciples[1];
+  const duplicate = structuredClone(person);
+  state.disciples.push(duplicate);
+  const before = structuredClone({
+    disciples: state.disciples,
+    equipment: state.equipment,
+    nativeSaveMaps: state.nativeSaveMaps,
+    log: state.log,
+  });
+  let draws = 0;
+
+  const result = expelDisciple(state, person.id, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.equal(result.ok, false);
+  assert.equal(result.status, 'ambiguous-person-id');
+  assert.equal(result.matchingPeople, 2);
+  assert.equal(draws, 0);
+  assert.deepEqual({
+    disciples: state.disciples,
+    equipment: state.equipment,
+    nativeSaveMaps: state.nativeSaveMaps,
+    log: state.log,
+  }, before);
+});
+
 test('expulsion applies the recovered leave, guest, equipment, and work-state effects', () => {
   const state = game();
   const person = state.disciples[1];
@@ -12792,7 +14386,18 @@ test('expulsion applies the recovered leave, guest, equipment, and work-state ef
     id: 3, name: '青玉髮冠', kind: '髮冠', categoryId: 0, attack: 0, hp: 0,
     effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0), nativeOwner: person.id,
   });
+  state.equipment.push({
+    id: 4, name: '未佩法器', kind: '法器', categoryId: 4, attack: 0, hp: 0,
+    effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0), nativeOwner: person.id,
+    nativeOwnerKnown: true,
+  });
   person.equipmentIds[0] = 3;
+  for (const item of state.equipment) {
+    if (item.nativeOwner === undefined) {
+      item.nativeOwner = person.equipmentIds.includes(item.id) ? person.id : -1;
+      item.nativeOwnerKnown = true;
+    }
+  }
   person.attack = 1;
   person.sexCode = 4;
   person.friends = [friend.id];
@@ -12808,6 +14413,7 @@ test('expulsion applies the recovered leave, guest, equipment, and work-state ef
   const result = expelDisciple(state, person.id, () => 0.99);
 
   assert.equal(result.ok, true);
+  assert.equal(result.leavec0Result.status, 'applied-known-leavec0');
   assert.equal(person.leave, true);
   assert.equal(person.guest, true);
   assert.equal(person.nativeOnChange, true, 'native exile setters mark the changed person dirty');
@@ -12820,6 +14426,11 @@ test('expulsion applies the recovered leave, guest, equipment, and work-state ef
   assert.ok(state.equipment.some((item) => item.id === 1), 'the equipment record remains available for the history');
   assert.equal(getEquipmentOwner(state, state.equipment.find((item) => item.id === 1)), -2,
     'the native setter sentinel -2 is preserved rather than misrepresented as a returned inventory item');
+  const offSlotGear = state.equipment.find((item) => item.id === 4);
+  assert.equal(offSlotGear.nativeOwner, -1,
+    'leavec0 returns owned equipment outside the five slots to sect storage');
+  assert.equal(offSlotGear.nativeOwnerKnown, true);
+  assert.equal(offSlotGear.nativeOnChange, true);
   assert.equal(canRepairEquipment(state, 1).reason, 'no-owner');
   assert.equal(person.job, 'cultivate', 'expelled workers lose their active prototype assignment');
   assert.equal(person.nativeJob, 0, 'native encoded post/manager codes are cleared');
@@ -12845,6 +14456,29 @@ test('expulsion applies the recovered leave, guest, equipment, and work-state ef
     'unrecovered native day-event routes do not receive a fabricated seasonal log entry');
   assert.equal(state.log.length, logLengthAfterSeason, 'a rejected repeat expulsion does not add another entry');
   assert.equal(isValidGameSave(state), true, 'the leave state remains valid in the current save format');
+});
+
+test('expulsion does not guess leavec0 equipment ownership when a native slot is unknown', () => {
+  const state = game();
+  const person = state.disciples[1];
+  markCompleteNativeRelationships(person);
+  person.nativeEquipmentSlotsKnown[2] = false;
+  state.equipment.push({
+    id: 41, name: '歸屬待確認法器', kind: '法器', categoryId: 4, attack: 0, hp: 0,
+    effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0), nativeOwner: person.id,
+    nativeOwnerKnown: true,
+  });
+
+  const result = expelDisciple(state, person.id, () => 0.99);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.status, 'partial-leavec0');
+  assert.equal(result.leavec0Result.status, 'partial-leavec0');
+  assert.ok(result.leavec0Result.unresolvedEffects.includes('leavec0-equipment-slots-unknown'));
+  assert.ok(result.leavec0Result.unresolvedEffects.includes('leavec0-owner-slot-membership-unknown'));
+  assert.equal(state.equipment.find((item) => item.id === 41).nativeOwner, person.id,
+    'unknown slot membership must not be guessed as owner -2 or returned as owner -1');
+  assert.match(result.message, /裝備歸屬仍有未確認/);
 });
 
 test('expulsion preserves equipped references and effect vectors after leavec0 changes ownership', () => {
@@ -13082,6 +14716,75 @@ test('native expulsion uses checklive for child, apprentice, and reciprocal-frie
   assert.equal(oneventChild.feel, 20);
   assert.deepEqual(oneventChild.nativeHistoryEvents ?? [], []);
   assert.equal(isValidGameSave(state), true);
+});
+
+test('native expulsion stops its ordered relationship walk at unknown checklive data', () => {
+  const state = game();
+  const person = state.disciples[1];
+  const flyingChild = state.disciples[0];
+  const unknownChild = state.disciples[2];
+  const laterApprentice = structuredClone(flyingChild);
+  Object.assign(laterApprentice, {
+    id: 90,
+    name: '後續徒弟',
+    alive: true,
+    fly: false,
+    leave: false,
+    guest: false,
+    isPet: false,
+    onevent: false,
+    feel: 20,
+    nativeFlyKnown: true,
+    nativeOnChange: false,
+    nativeHistoryEvents: [],
+  });
+  state.disciples.push(laterApprentice);
+  markCompleteNativeRelationships(person);
+  Object.assign(person, {
+    partnerId: null,
+    masterId: -1,
+    fatherId: -1,
+    motherId: -1,
+    childrenIds: [flyingChild.id, unknownChild.id],
+    apprenticeIds: [laterApprentice.id],
+    refriends: [],
+  });
+  Object.assign(flyingChild, {
+    alive: true,
+    fly: true,
+    leave: false,
+    guest: false,
+    isPet: false,
+    onevent: false,
+    nativeFlyKnown: true,
+    nativeOnChange: false,
+  });
+  Object.assign(unknownChild, {
+    alive: false,
+    fly: false,
+    nativeFlyKnown: false,
+    nativeOnChange: false,
+  });
+  let draws = 0;
+
+  const result = expelDisciple(state, person.id, () => { draws += 1; return 0.99; });
+
+  assert.equal(result.status, 'partial-unknown-native-inputs');
+  assert.equal(result.unresolvedStage, 'exile-relationship-checklive');
+  assert.deepEqual(result.unresolvedEligibility, { personId: unknownChild.id, field: 'fly' });
+  assert.deepEqual(result.unresolvedRelationshipIds, [unknownChild.id]);
+  assert.deepEqual(result.relationEffects, []);
+  assert.equal(flyingChild.alive, false,
+    'the known flying-child checklive side effect is preserved before the unknown child');
+  assert.equal(flyingChild.nativeOnChange, true);
+  assert.equal(unknownChild.nativeOnChange, false);
+  assert.equal(laterApprentice.feel, 20,
+    'later apprentice relations are not processed after unknown child eligibility');
+  assert.deepEqual(laterApprentice.nativeHistoryEvents, []);
+  assert.equal(draws, 0, 'event and family branches do not draw after unresolved relationship control flow');
+  assert.equal(person.leave, true, 'the already completed deterministic expulsion prefix remains applied');
+  assert.equal(result.outcomeResult, null);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 105 || eventId === 106), false);
 });
 
 test('native expulsion uses the master apprentice index for its strict probability boundary', () => {
@@ -13504,6 +15207,21 @@ function makeNativeGuestPartnerEventState({ defense = 0, firstNativeJob = 0, eve
   source.sexCode = 4;
   source.friends = [firstCandidate.id];
   firstCandidate.nativeRelationshipsKnown = true;
+  firstCandidate.nativePartnerKnown = true;
+  firstCandidate.partnerId = -1;
+  firstCandidate.nativeMasterKnown = true;
+  firstCandidate.nativeEnemy0Known = true;
+  firstCandidate.nativeConstructorListsKnown = true;
+  firstCandidate.nativeFriendsKnown = true;
+  firstCandidate.nativeTagsKnown = true;
+  firstCandidate.nativeLevelL = 1;
+  firstCandidate.enemy0 = -1;
+  firstCandidate.masterId = -1;
+  firstCandidate.tags = [];
+  firstCandidate.friends = [];
+  firstCandidate.refriends = [];
+  firstCandidate.age = 14;
+  firstCandidate.nativeAgeKnown = true;
   firstCandidate.nativePar0Known = true;
   firstCandidate.nativeEnemy0Known = true;
   firstCandidate.nativePartner0Known = true;
@@ -13581,9 +15299,31 @@ test('event 63 keeps clearfriends removals before a later missing friend key', (
   assert.equal(isValidGameSave(state), true);
 });
 
+test('event 63 keeps ordered cleanup and stops later adday RNG at unknown first-friend checklive', () => {
+  const { state, source, firstCandidate } = makeNativeGuestPartnerEventState({ defense: 100 });
+  state.nativeSaveMaps = { ints: { work01lv: 4, def: 100 }, floats: {}, flags: {} };
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
+  firstCandidate.nativeGuestKnown = false;
+
+  const result = advanceSeason(state, () => 0.99);
+
+  const unresolved = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id);
+  assert.equal(unresolved?.status, 'expiry-effect-unresolved');
+  assert.equal(unresolved?.reason, 'candidate-checklive-guest');
+  assert.equal(unresolved?.unknownField, 'guest');
+  assert.equal(unresolved?.relationshipCleanup?.status, 'complete');
+  assert.equal(result.nativeAddayRngOrderStop?.callSite, 'event-63-expiry-unknown-order');
+  assert.equal(result.nativeAddayRngOrderStop?.drawCountUnknown, true,
+    'the native candidate may or may not pass checklive before the two attack-range draws');
+  assert.equal(state.guardFormation.defense, 100);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 63 || eventId === 64), false);
+  assert.ok(source.friends.includes(firstCandidate.id), 'the candidate remains the first selected friend');
+});
+
 test('a breach of the formation captures only friends[0] and records the partner0 departure', () => {
   const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
   state.nativeSaveMaps = { ints: { work01lv: 4, def: 2 }, floats: {}, flags: {} };
+  state.nativeFloats = { atk: 100 };
   const capturedGear = {
     id: 9001, name: '被擄弟子法器', kind: '靈器', categoryId: 4, nativeType1: 2,
     attack: 0, hp: 0, effects: Array(NATIVE_EQUIPMENT_EFFECT_LENGTH).fill(0),
@@ -13632,6 +15372,87 @@ test('a breach of the formation captures only friends[0] and records the partner
   assert.equal(isValidGameSave(state), true);
 });
 
+test('event 64 preserves capture effects and stops later RNG after an unresolved patrol-death prefix', () => {
+  const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
+  state.nativeSaveMaps = { ints: { work01lv: 4, def: 2 }, floats: {}, flags: {} };
+  state.nativeFloats = { atk: 100 };
+  source.attack = 100;
+  firstCandidate.nativeJob = -1;
+  firstCandidate.attack = 1;
+  spareCandidate.nativeGuestKnown = false;
+  let draws = 0;
+
+  const result = advanceSeason(state, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id);
+  assert.equal(expiry?.status, 'expiry-effect-unresolved');
+  assert.equal(expiry?.reason, 'patrol-injury-rng-order-unknown');
+  assert.equal(expiry?.outcome, 'captured');
+  assert.equal(expiry?.nativeInjuries?.status, 'partial-unknown-native-checklive');
+  assert.equal(expiry?.nativeInjuries?.unresolvedPersonId, spareCandidate.id);
+  assert.deepEqual(expiry?.nativeInjuries?.deaths, [firstCandidate.id]);
+  assert.equal(firstCandidate.attack, 0, 'a known patrol death before the unknown member is preserved');
+  assert.equal(firstCandidate.alive, false);
+  assert.equal(firstCandidate.leave, true);
+  assert.equal(firstCandidate.partner0, source.id);
+  assert.equal(firstCandidate.nativeLeaveEventScheduleStatus, 'unknown-after-patrol-injury-rng-order');
+  assert.deepEqual(state.nativeHistoryEvents.find(({ eventId }) => eventId === 64)?.payload,
+    [64, source.id, firstCandidate.id], 'the known event-64 capture history is retained');
+  assert.equal(result.nativeAddayRngOrderStop?.callSite, 'event-63-expiry-unknown-order');
+  assert.equal(result.nativeAddayRngOrderStop?.drawCountUnknown, true);
+  assert.ok(draws > 0);
+});
+
+test('event 63 reads missing native def as zero and stops after unknown patrol damage', () => {
+  const { state, source, firstCandidate } = makeNativeGuestPartnerEventState({ defense: 100 });
+  state.nativeSaveMaps = { ints: { work01lv: 4 } };
+  state.nativeFloats = null;
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.equal(state.guardFormation.defense, 0,
+    'root.checkprot treats the missing native def key as zero and resolves the breach');
+  assert.equal(state.nativeSaveMaps.ints.def, 0);
+  assert.equal(firstCandidate.alive, false);
+  assert.equal(source.eventNum, 63);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 64), true);
+  assert.equal(result.nativeAddayRngOrderStop?.callSite, 'event-63-expiry-unknown-order',
+    'unknown patrol damage must not reuse later adday RNG for leave-event or relation effects');
+});
+
+test('guest incident sect history captures root year before local calendar redraw', () => {
+  for (const [defense, expectedEventId] of [[100, 63], [0, 64]]) {
+    const { state } = makeNativeGuestPartnerEventState({ defense, eventTime: 1 });
+    state.nativeSaveMaps = { ints: { work01lv: 4, def: defense, year: 37 }, floats: {}, flags: {} };
+
+    advanceSeason(state, () => 0.99);
+
+    const record = state.nativeHistoryEvents.find(({ eventId }) => eventId === expectedEventId);
+    assert.equal(record?.nativeYear, 37);
+    assert.equal(record?.nativeYearKnown, true);
+    assert.equal(record?.season.startsWith('第 1 年'), true,
+      'the native cached year deliberately differs from the local calendar label');
+    assert.equal(isValidGameSave(state), true);
+
+    const invalidYearMarker = structuredClone(state);
+    const invalidRecord = invalidYearMarker.nativeHistoryEvents.find(({ eventId }) => eventId === expectedEventId);
+    invalidRecord.nativeYearKnown = false;
+    assert.equal(isValidGameSave(invalidYearMarker), false,
+      'native-year metadata must remain internally consistent in saved sect rows');
+
+    const legacyState = structuredClone(state);
+    const legacyRecord = legacyState.nativeHistoryEvents.find(({ eventId }) => eventId === expectedEventId);
+    delete legacyRecord.nativeYear;
+    delete legacyRecord.nativeYearKnown;
+    assert.equal(isValidGameSave(legacyState), true,
+      'older sect rows without a captured-year field remain loadable');
+  }
+});
+
 test('type-0 checkprot breach applies raw grass/rock losses with three non-rerolling attempts', () => {
   const state = game();
   state.nativeFloats = { atk: 80, grass0: 9, grass1: 5, rock0: 11, rock7: 1 };
@@ -13670,6 +15491,27 @@ test('type-0 checkprot breach applies raw grass/rock losses with three non-rerol
   assert.equal(result.directlyMappedBalancesApplied, true);
   assert.equal(state.resources.ore, 11, 'unselected rock0 balance remains unchanged');
   assert.equal(isValidGameSave(state), true);
+});
+
+test('annual type-0 checkprot uses native missing def default instead of a stale projection', () => {
+  const state = game();
+  setXunCount(state, NATIVE_XUNS_PER_YEAR);
+  setNativeFightTarget(state, 0, true);
+  state.guardFormation.defense = 100;
+  state.nativeSaveMaps = {
+    ints: { work01lv: 1 },
+    floats: { atk: 100, grass0: 10, grass1: 10, rock0: 10 },
+    flags: { fighttar0: true },
+  };
+  state.nativeFloats = { atk: 100, grass0: 10, grass1: 10, rock0: 10 };
+
+  const result = advanceNativeType0CheckprotEvent(state, () => 0);
+
+  assert.equal(result.status, 'breached');
+  assert.equal(result.defenseBefore, 0,
+    'root.checkprot reads the native dictionary zero default even when the local projection is stale');
+  assert.equal(state.guardFormation.defense, 0);
+  assert.equal(state.nativeSaveMaps.ints.def, 0);
 });
 
 test('type-0 checkprot loss rejects invalid raw Unity values before changing resource ledgers', () => {
@@ -13876,6 +15718,8 @@ test('root.addday type-0 gate, target switches, fightatk scaling, and protected 
 
   const integrated = game();
   setXunCount(integrated, NATIVE_XUNS_PER_YEAR - 1);
+  // Isolate the annual root.adday gate from earlier person.adday RNG routes.
+  integrated.disciples = [];
   const seasonResult = advanceSeason(integrated, () => 0.5);
   assert.equal(seasonResult.nativeDefenseIncident.status, 'not-triggered',
     'the 36th prototype xun reaches the annual gate, then the injected sample fails it');
@@ -13949,6 +15793,7 @@ test('type-1 checkprot breach injures live native job -1/1 members and records z
 
   const deathState = makeNativeGuestPartnerEventState({ defense: 2 });
   deathState.state.nativeFloats = {};
+  deathState.state.nativeYearCache = 8;
   deathState.firstCandidate.nativeJob = -1;
   advanceSeason(deathState.state, () => 0.99);
   assert.equal(deathState.firstCandidate.attack, 0,
@@ -13958,6 +15803,10 @@ test('type-1 checkprot breach injures live native job -1/1 members and records z
     [2, deathState.firstCandidate.id],
   ]);
   assert.ok(deathState.firstCandidate.nativeHistoryEvents.some((entry) => entry.eventId === 2));
+  const personalDeathHistory = deathState.firstCandidate.nativeHistoryEvents.find((entry) => entry.eventId === 2);
+  assert.deepEqual(personalDeathHistory.nativeInputPayload, [8, 2]);
+  assert.equal(personalDeathHistory.nativeYearKnown, true);
+  assert.ok(Number.isSafeInteger(personalDeathHistory.nativeHistorySequence));
   assert.equal(isValidGameSave(deathState.state), true, 'event-2 personal and sect history records validate');
 
   const unknownState = makeNativeGuestPartnerEventState({ defense: 2 });
@@ -13967,6 +15816,53 @@ test('type-1 checkprot breach injures live native job -1/1 members and records z
   assert.equal(unknownState.firstCandidate.attack, unknownAttack,
     'a missing native-float snapshot is kept unknown instead of treated as an empty dictionary');
   assert.equal(isValidGameSave(unknownState.state), true);
+});
+
+test('type-1 checkprot stops at unknown ordered checklive state and preserves only the known prefix', () => {
+  const state = game();
+  setXunCount(state, NATIVE_XUNS_PER_YEAR);
+  setNativeFightTarget(state, 0, true);
+  state.guardFormation.defense = 0;
+  state.nativeSaveMaps = { ints: { work01lv: 0, def: 0 }, floats: {}, flags: {} };
+  state.nativeFloats = { atk: 100 };
+  const [first, unknown, later] = state.disciples;
+  first.nativeJob = 1;
+  first.attack = 50;
+  unknown.nativeGuestKnown = false;
+  later.nativeJob = 1;
+  later.attack = 50;
+
+  const result = advanceNativeType0CheckprotEvent(state, () => 0);
+
+  assert.equal(result.status, 'breached');
+  assert.equal(result.patrolInjuries.status, 'partial-unknown-native-checklive');
+  assert.deepEqual(result.patrolInjuries.personIds, [first.id]);
+  assert.deepEqual(result.patrolInjuries.injured.map(({ personId }) => personId), [first.id]);
+  assert.equal(result.patrolInjuries.unresolvedPersonId, unknown.id);
+  assert.equal(result.patrolInjuries.unresolvedField, 'guest');
+  assert.equal(first.attack, 48, 'the fully known roster prefix keeps its proven injury');
+  assert.equal(later.attack, 50, 'a later person is not processed past the unknown checklive gate');
+
+  const unknownJobState = game();
+  setXunCount(unknownJobState, NATIVE_XUNS_PER_YEAR);
+  setNativeFightTarget(unknownJobState, 0, true);
+  unknownJobState.guardFormation.defense = 0;
+  unknownJobState.nativeFloats = { atk: 100 };
+  unknownJobState.disciples[0].nativeJob = null;
+  const unknownJobResult = advanceNativeType0CheckprotEvent(unknownJobState, () => 0);
+  assert.equal(unknownJobResult.patrolInjuries.status, 'partial-unknown-native-job');
+  assert.equal(unknownJobResult.patrolInjuries.unresolvedPersonId, unknownJobState.disciples[0].id);
+
+  const unknownFloatsState = game();
+  setXunCount(unknownFloatsState, NATIVE_XUNS_PER_YEAR);
+  setNativeFightTarget(unknownFloatsState, 0, true);
+  unknownFloatsState.guardFormation.defense = 0;
+  unknownFloatsState.nativeFloats = null;
+  unknownFloatsState.disciples[0].fly = true;
+  const unknownFloatsResult = advanceNativeType0CheckprotEvent(unknownFloatsState, () => 0);
+  assert.equal(unknownFloatsResult.patrolInjuries.status, 'unknown-native-floats');
+  assert.equal(unknownFloatsState.disciples[0].alive, true,
+    'an unknown damage snapshot does not run checklive side effects before the native roster loop');
 });
 
 test('person.deadfly clears five slots, transfers gear to the first checklive apprentice, and records 19/20', () => {
@@ -14020,6 +15916,9 @@ test('person.deadfly clears five slots, transfers gear to the first checklive ap
   assert.equal(isValidGameSave(noHeirCase.state), true);
 
   const unknownRosterCase = makeNativeGuestPartnerEventState({ defense: 0 });
+  unknownRosterCase.state.seasonCount = 360;
+  unknownRosterCase.state.nativeYearCache = 9;
+  unknownRosterCase.state.nativeSaveMaps = { ints: { time: 360, year: 10 }, floats: {} };
   unknownRosterCase.state.nativeFloats = {};
   unknownRosterCase.firstCandidate.nativeJob = -1;
   unknownRosterCase.firstCandidate.nativeRelationshipsKnown = false;
@@ -14035,6 +15934,39 @@ test('person.deadfly clears five slots, transfers gear to the first checklive ap
   assert.equal(unknownRosterCase.state.nativeHistoryEvents.some((entry) => [19, 20].includes(entry.eventId)
     && entry.relatedPersonId === unknownRosterCase.firstCandidate.id), false);
   assert.equal(isValidGameSave(unknownRosterCase.state), true);
+});
+
+test('person.deadfly stops heir selection at an apprentice with unknown checklive state', () => {
+  const state = game();
+  const [deceased, uncertainApprentice, laterApprentice] = state.disciples;
+  markCompleteNativeRelationships(deceased);
+  markCompleteNativeRelationships(uncertainApprentice);
+  markCompleteNativeRelationships(laterApprentice);
+  Object.assign(deceased, {
+    realm: 2,
+    layer: 1,
+    exp: PROTOTYPE_CONFIG.expThresholds[2],
+    nativeJob: 0,
+    nativeLegacyId: -1,
+    nativeLegacyIdKnown: true,
+    apprenticeIds: [uncertainApprentice.id, laterApprentice.id],
+  });
+  deceased.effects[0][9] = 100;
+  uncertainApprentice.nativeFlyKnown = false;
+  assert.equal(equipItem(state, deceased.id, 1).ok, true);
+
+  const result = attemptBreakthrough(state, deceased.id, 0, () => 0);
+  const gear = state.equipment.find(({ id }) => id === 1);
+
+  assert.equal(result.died, true);
+  assert.equal(result.deathSideEffects.equipmentEffect.status, 'unknown-native-heir-eligibility');
+  assert.deepEqual(result.deathSideEffects.unresolvedApprenticePersonIds, [uncertainApprentice.id]);
+  assert.equal(gear.nativeOwner, null);
+  assert.equal(gear.nativeOwnerKnown, false,
+    'unknown checklive data cannot be treated as rejection and transfer gear to a later apprentice');
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => [19, 20].includes(eventId)), false,
+    'the heir/no-heir history branch stays unresolved with the eligibility result');
+  assert.equal(laterApprentice.alive, true);
 });
 
 test('person.dead mirrors reladead RNG, captures the root year cache, and records event 47–49 history', () => {
@@ -14081,7 +16013,7 @@ test('person.dead mirrors reladead RNG, captures the root year cache, and record
   assert.equal(personalRelation.nativeYearKnown, true);
   assert.equal(personalRelation.payloadOffset, 1);
   assert.deepEqual(personalRelation.nativeInputPayload, [
-    10, 48, capturedYear.spareCandidate.id, 3, capturedYear.firstCandidate.id,
+    10, 48, 3, capturedYear.firstCandidate.id,
   ]);
   assert.equal(sectRelation.nativeYear, 10,
     'root.addhistorya formats the sect row synchronously against the same root year cache');
@@ -14096,6 +16028,11 @@ test('person.dead mirrors reladead RNG, captures the root year cache, and record
   }
   assert.equal(isValidGameSave(capturedYear.state), true,
     'year-prefixed personal relationship history passes save validation');
+  const malformedPersonalPayload = structuredClone(capturedYear.state);
+  malformedPersonalPayload.disciples.find(({ id }) => id === capturedYear.spareCandidate.id)
+    .nativeHistoryEvents.find((entry) => entry.eventId === 48).nativeInputPayload.splice(2, 0, capturedYear.spareCandidate.id);
+  assert.equal(isValidGameSave(malformedPersonalPayload), false,
+    'the personal native input payload must match [year, event, relation, source] without a duplicate recipient');
   const malformedCapture = structuredClone(capturedYear.state);
   malformedCapture.disciples.find(({ id }) => id === capturedYear.spareCandidate.id)
     .nativeHistoryEvents.find((entry) => entry.eventId === 48).nativeInputPayload[0] = 11;
@@ -14105,6 +16042,534 @@ test('person.dead mirrors reladead RNG, captures the root year cache, and record
   malformedSectYear.nativeHistoryEvents.find((entry) => entry.eventId === 48).nativeYear = 10.5;
   assert.equal(isValidGameSave(malformedSectYear), false,
     'sect related-death history years must be signed Int32 captures');
+});
+
+test('adday partner-breakthrough applies only after the recovered trigger prefix', () => {
+  const triggerMissState = game();
+  const triggerMissSource = triggerMissState.disciples[0];
+  triggerMissSource.nativeTagsKnown = true;
+  triggerMissSource.tags = [0, 9];
+  triggerMissSource.nativeAgeKnown = true;
+  triggerMissSource.age = 20;
+  const missRolls = [0.5, 0.0001, 0.5];
+  const triggerMiss = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    triggerMissState, triggerMissSource, () => missRolls.shift(),
+  );
+  assert.equal(triggerMiss.status, 'unknown-native-adday-partner-breakthrough-inputs');
+  assert.equal(triggerMiss.reason, 'high-rate-refriends-empty-or-extra-index');
+  assert.equal(triggerMiss.fallthroughReason, 'partner-breakthrough-trigger-miss');
+  assert.equal(triggerMiss.triggerThreshold, Math.fround(1 / 3600));
+  assert.equal(triggerMiss.denominator, 704.0000000037253 * 8.000000000465661,
+    'tag 0 selects the exact 704.0000000037253 denominator and tag 9 multiplies it by the recovered constant');
+  assert.equal(triggerMiss.threshold, 1 / (704.0000000037253 * 8.000000000465661));
+  assert.equal(triggerMiss.continuationRoll, Math.fround(0.0001));
+  assert.equal(triggerMiss.highRateRoute, true);
+  assert.equal(triggerMiss.randomDraws, 3);
+  assert.deepEqual(missRolls, []);
+  assert.equal(triggerMissSource.alive, true, 'unresolved fallthroughs do not apply companion deaths');
+  assert.deepEqual(triggerMissState.nativeHistoryEvents, []);
+
+  const lowLvupTimeState = game();
+  const lowLvupTimeSource = lowLvupTimeState.disciples[0];
+  lowLvupTimeSource.nativeTagsKnown = true;
+  lowLvupTimeSource.tags = [9];
+  lowLvupTimeSource.nativeAgeKnown = true;
+  lowLvupTimeSource.age = 14;
+  lowLvupTimeSource.nativeLvupTimeKnown = true;
+  lowLvupTimeSource.nativeLvupTime = 99;
+  const lowLvupRolls = [0, 0.5];
+  const lowLvupTime = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    lowLvupTimeState, lowLvupTimeSource, () => lowLvupRolls.shift(),
+  );
+  assert.equal(lowLvupTime.status, 'unknown-native-adday-partner-breakthrough-inputs');
+  assert.equal(lowLvupTime.fallthroughReason, 'source-lvuptime-gate-failed');
+  assert.equal(lowLvupTime.denominator, 3584.0000000037253 * 8.000000000465661,
+    'tag 9 without tag 0 multiplies the exact 3584.0000000037253 default denominator');
+  assert.equal(lowLvupTime.highRateRoute, false,
+    'an age below 15 falls through even when the following gift route is unresolved');
+  assert.equal(lowLvupTime.randomDraws, 2);
+  assert.equal(lowLvupTimeSource.alive, true);
+
+  const triggeredState = game();
+  const [source, partner] = triggeredState.disciples;
+  markCompleteNativeRelationships(source);
+  markCompleteNativeRelationships(partner);
+  Object.assign(source, {
+    age: 20,
+    nativeAgeKnown: true,
+    nativeLvupTime: 100,
+    nativeLvupTimeKnown: true,
+    nativeLevelL: 2,
+    nativeJob: 0,
+    nativeTagsKnown: true,
+    tags: [],
+    partnerId: partner.id,
+    nativePartnerKnown: true,
+  });
+  Object.assign(partner, {
+    age: 20,
+    nativeAgeKnown: true,
+    nativeLevelL: 1,
+    nativeJob: 0,
+    nativeTagsKnown: true,
+    tags: [],
+    nativePartnerKnown: true,
+    partnerId: -1,
+  });
+  const triggerRolls = [0, 0.5];
+  const applied = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    triggeredState, source, () => triggerRolls.shift(),
+  );
+  assert.equal(applied.status, 'applied');
+  assert.equal(applied.triggerRoll, 0);
+  assert.equal(applied.eventId, 92);
+  assert.equal(source.alive, false);
+  assert.equal(partner.alive, false);
+  assert.equal(isValidGameSave(triggeredState), true);
+});
+
+test('adday par0 gift prefix checks flag 30 and applies recovered ownership, fallin, and history effects', () => {
+  const prepare = () => {
+    const state = game();
+    const [source, recipient] = state.disciples;
+    Object.assign(source, {
+      tags: [], nativeTagsKnown: true,
+      nativeFlags: [30],
+      par0: recipient.id, nativePar0Known: true,
+      equipmentIds: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(null),
+      nativeEquipmentSlotsKnown: Array(NATIVE_EQUIPMENT_SLOT_COUNT).fill(true),
+    });
+    Object.assign(recipient, {
+      alive: true, fly: false, isPet: false, guest: false, leave: false, onevent: false,
+      nativeLiveKnown: true, nativeFlyKnown: true, nativeIsPetKnown: true,
+      nativeGuestKnown: true, nativeLeaveKnown: true, nativeOneventKnown: true,
+    });
+    state.nativeImportMetadata = { equipmentCollectionKnown: true };
+    return { state, source, recipient };
+  };
+  const sequence = (values) => {
+    let index = 0;
+    const rng = () => values[index++];
+    rng.drawCount = () => index;
+    return rng;
+  };
+
+  const noFlag = prepare();
+  noFlag.source.nativeFlags = [];
+  const noFlagRng = sequence([0.5, 0.5, 0.5]);
+  const flagMiss = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    noFlag.state, noFlag.source, noFlagRng,
+  );
+  assert.equal(flagMiss.reason, 'rare-refriend-gate-miss');
+  assert.equal(flagMiss.previousPrefixReason, 'par0-gift-flag-30-gate-miss');
+  assert.equal(flagMiss.randomDraws, 3, 'the 1/360000 gate follows the known event-179 gate miss');
+  assert.equal(flagMiss.gateThreshold, Math.fround(1 / 360000));
+  assert.equal(flagMiss.nextCallSite, '0x00B16244');
+  assert.equal(noFlagRng.drawCount(), 3);
+
+  const par0NotLive = prepare();
+  par0NotLive.recipient.alive = false;
+  const par0Rng = sequence([0.5, 0.5, 0.5]);
+  const checkLiveMiss = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    par0NotLive.state, par0NotLive.source, par0Rng,
+  );
+  assert.equal(checkLiveMiss.reason, 'rare-refriend-gate-miss');
+  assert.equal(checkLiveMiss.previousPrefixReason, 'par0-gift-checklive-gate-miss');
+  assert.equal(checkLiveMiss.randomDraws, 3);
+  assert.equal(checkLiveMiss.nextCallSite, '0x00B16244');
+  assert.equal(par0Rng.drawCount(), 3);
+
+  const rollMiss = prepare();
+  const rollMissRng = sequence([0.5, 0.5, 0.5, 0.5]);
+  const giftMiss = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    rollMiss.state, rollMiss.source, rollMissRng,
+  );
+  assert.equal(giftMiss.reason, 'rare-refriend-gate-miss');
+  assert.equal(giftMiss.previousPrefixReason, 'event-179-gift-roll-miss');
+  assert.equal(giftMiss.giftThreshold, Math.fround(1 / 3600));
+  assert.equal(giftMiss.nextCallSite, '0x00B16244');
+  assert.equal(giftMiss.randomDraws, 4, 'the 1/360000 gate follows the missed 1/3600 gift roll');
+  assert.equal(rollMissRng.drawCount(), 4);
+
+  const candidate = prepare();
+  candidate.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(candidate.source, {
+    sexCode: 3, tags: [], nativeTagsKnown: true,
+    par0: candidate.recipient.id, nativePar0Known: true,
+  });
+  Object.assign(candidate.recipient, { sexCode: 4, tags: [], nativeTagsKnown: true });
+  const item = {
+    id: 9100, nativeId: 47, name: '受贈法器', kind: EQUIPMENT_CATEGORIES[0].name,
+    attack: 0, hp: 0, categoryId: 0, nativeOwner: candidate.source.id,
+    nativeOwnerKnown: true, nativeMarKnown: true, mar: false,
+    nativeEquipmentType: 12, nativeEquipmentTypeKnown: true,
+    nativeConditions: {
+      c0: [1, 1], c1: Array(8).fill(1), c2: Array(8).fill(1),
+      c3: Array(9).fill(1), c4: Array(6).fill(1),
+    },
+  };
+  candidate.state.equipment.push(item);
+  const giftRng = sequence([0.5, 0.5, 0.0001, 0, 0, 0.5]);
+  const giftHit = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    candidate.state, candidate.source, giftRng,
+  );
+  assert.equal(giftHit.reason, 'rare-refriend-gate-miss');
+  assert.equal(giftHit.previousPrefixReason, 'event-179-continuation-unresolved-after-history');
+  assert.equal(giftHit.selectedNativeEquipmentId, item.nativeId);
+  assert.equal(giftHit.nextCallSite, '0x00B16244');
+  assert.equal(giftHit.randomDraws, 6, 'fallin draws precede the rare-refriend gate');
+  assert.equal(giftRng.drawCount(), 6);
+  assert.equal(item.nativeOwner, candidate.recipient.id);
+  assert.equal(item.nativeOwnerRaw, candidate.recipient.id);
+  assert.equal(item.nativeOwnerKnown, true);
+  assert.equal(item.onchange, true);
+  assert.deepEqual(giftHit.fallInResults.map(({ sourcePersonId, candidatePersonId, result }) => [sourcePersonId, candidatePersonId, result]), [
+    [candidate.recipient.id, candidate.source.id, true],
+    [candidate.source.id, candidate.recipient.id, true],
+  ]);
+  assert.deepEqual(candidate.source.friends, [candidate.recipient.id]);
+  assert.deepEqual(candidate.recipient.friends, [candidate.source.id]);
+  assert.deepEqual(candidate.source.refriends, [candidate.recipient.id]);
+  assert.deepEqual(candidate.recipient.refriends, [candidate.source.id]);
+  assert.equal(candidate.source.nativeOnChange, true);
+  assert.equal(candidate.recipient.nativeOnChange, true);
+  const expectedPayload = [179, candidate.source.id, candidate.recipient.id, item.nativeEquipmentType, item.nativeId];
+  assert.deepEqual(candidate.state.nativeHistoryEvents.map(({ payload }) => payload), [expectedPayload]);
+  assert.deepEqual(candidate.recipient.nativeHistoryEvents[0].payload, expectedPayload);
+  assert.deepEqual(candidate.source.nativeHistoryEvents[0].payload, expectedPayload);
+  assert.equal(candidate.state.nativeHistoryEvents[0].historyKind, 'native-adday-par0-gift');
+  assert.equal(nativeGameApi.isValidNativePersonHistoryRecord(candidate.recipient.nativeHistoryEvents[0]), true);
+  assert.equal(nativeGameApi.isValidNativePersonHistoryRecord(candidate.source.nativeHistoryEvents[0]), true);
+  assert.equal(isValidGameSave(candidate.state), true);
+
+  const normalizedJobMiss = prepare();
+  normalizedJobMiss.source.nativeFlags = [];
+  normalizedJobMiss.source.nativeJob = 1;
+  const normalizedJobRng = sequence([0.5, 0.5, 0.000001]);
+  const jobMiss = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    normalizedJobMiss.state, normalizedJobMiss.source, normalizedJobRng,
+  );
+  assert.equal(jobMiss.reason, 'rare-refriend-normalized-job-gate-miss');
+  assert.equal(jobMiss.normalizedJob, 1);
+  assert.equal(jobMiss.nextCallSite, '0x00B16244');
+  assert.equal(jobMiss.randomDraws, 3);
+  assert.equal(normalizedJobRng.drawCount(), 3);
+
+  const staleRefriend = prepare();
+  staleRefriend.source.nativeFlags = [];
+  staleRefriend.source.nativeJob = 0;
+  staleRefriend.source.refriends = [staleRefriend.recipient.id];
+  staleRefriend.source.nativeRefriendsKnown = true;
+  staleRefriend.recipient.friends = [];
+  staleRefriend.recipient.nativeFriendsKnown = true;
+  const staleRefriendRng = sequence([0.5, 0.5, 0.000001, 0.5]);
+  const staleRefriendResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    staleRefriend.state, staleRefriend.source, staleRefriendRng,
+  );
+  assert.equal(staleRefriendResult.reason, 'rare-refriend-no-live-candidate-continuation');
+  assert.equal(staleRefriendResult.nextCallSite, '0x00B16244');
+  assert.equal(staleRefriendResult.candidateId, staleRefriend.recipient.id);
+  assert.equal(staleRefriendResult.reciprocalFriend, false);
+  assert.equal(staleRefriendResult.candidateCheckLive, false);
+  assert.equal(staleRefriendResult.candidateCheckGuestLive, false);
+  assert.equal(staleRefriendResult.nativeListOperation, 'List<int>.Remove(candidate-id)');
+  assert.equal(staleRefriendResult.removedRefriendId, staleRefriend.recipient.id);
+  assert.deepEqual(staleRefriend.source.refriends, []);
+  assert.equal(staleRefriendResult.randomDraws, 4);
+  assert.equal(staleRefriendRng.drawCount(), 4);
+
+  const liveReciprocal = prepare();
+  liveReciprocal.state.disciples.forEach(markCompleteNativeRelationships);
+  liveReciprocal.source.nativeFlags = [];
+  liveReciprocal.source.nativeJob = 0;
+  liveReciprocal.source.refriends = [liveReciprocal.recipient.id];
+  liveReciprocal.source.nativeRefriendsKnown = true;
+  Object.assign(liveReciprocal.source, {
+    sexCode: 3, fami: 0, nativeFamiKnown: true,
+    friends: [], nativeFriendsKnown: true,
+  });
+  liveReciprocal.recipient.friends = [liveReciprocal.source.id];
+  liveReciprocal.recipient.nativeFriendsKnown = true;
+  Object.assign(liveReciprocal.recipient, {
+    sexCode: 4, fami: 7, nativeFamiKnown: true,
+    tags: [13], nativeTagsKnown: true,
+  });
+  const liveReciprocalRng = sequence([0.5, 0.5, 0.000001, 0.5]);
+  const liveReciprocalResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    liveReciprocal.state, liveReciprocal.source, liveReciprocalRng,
+  );
+  assert.equal(liveReciprocalResult.reason, 'rare-refriend-body-tail-unresolved');
+  assert.equal(liveReciprocalResult.nextCallSite, '0x00B16244');
+  assert.equal(liveReciprocalResult.reciprocalFriend, true);
+  assert.deepEqual(liveReciprocalResult.relationshipUpdate, {
+    status: 'applied',
+    route: 'family-7-tag-13-setfriends-candidate-to-source',
+    changed: false,
+  });
+  assert.deepEqual(liveReciprocalResult.candidateEvent66.payload,
+    [66, -1, liveReciprocal.source.id]);
+  assert.deepEqual(liveReciprocalResult.sourceEvent65.payload,
+    [65, -1, liveReciprocal.recipient.id]);
+  assert.deepEqual(liveReciprocalResult.sectEvent65.payload,
+    [65, liveReciprocal.source.id, -1, liveReciprocal.recipient.id]);
+  assert.equal(liveReciprocalResult.sourceEvent65.nativeHistorySequence,
+    liveReciprocalResult.candidateEvent66.nativeHistorySequence + 1);
+  assert.equal(liveReciprocalRng.drawCount(), 4,
+    'the family-7 tag-13 path reaches the unresolved tail without another random draw');
+  assert.equal(liveReciprocal.state.nativeHistoryEvents.at(-1).eventId, 65);
+  assert.equal(isValidGameSave(liveReciprocal.state), true,
+    'the new event 66 personal row and event 65 histories pass local save validation');
+
+  const guestReciprocal = prepare();
+  guestReciprocal.state.disciples.forEach(markCompleteNativeRelationships);
+  guestReciprocal.source.nativeFlags = [];
+  guestReciprocal.source.nativeJob = 0;
+  guestReciprocal.source.refriends = [guestReciprocal.recipient.id];
+  guestReciprocal.source.nativeRefriendsKnown = true;
+  Object.assign(guestReciprocal.source, {
+    sexCode: 3, fami: 0, nativeFamiKnown: true,
+    friends: [], nativeFriendsKnown: true,
+  });
+  guestReciprocal.recipient.friends = [guestReciprocal.source.id];
+  guestReciprocal.recipient.nativeFriendsKnown = true;
+  guestReciprocal.recipient.guest = true;
+  Object.assign(guestReciprocal.recipient, {
+    sexCode: 4, fami: 2, nativeFamiKnown: true,
+    tags: [], nativeTagsKnown: true,
+  });
+  const guestReciprocalRng = sequence([0.5, 0.5, 0.000001, 0.5, 0.5]);
+  const guestReciprocalResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    guestReciprocal.state, guestReciprocal.source, guestReciprocalRng,
+  );
+  assert.equal(guestReciprocalResult.reason, 'rare-refriend-body-tail-unresolved');
+  assert.equal(guestReciprocalResult.nextCallSite, '0x00B16244');
+  assert.equal(guestReciprocalResult.reciprocalFriend, true);
+  assert.equal(guestReciprocalResult.candidateCheckGuestLive, true);
+  assert.deepEqual(guestReciprocalResult.relationshipUpdate, {
+    status: 'not-applied',
+    route: 'non-family-7-setfriends0-source-to-candidate',
+    roll: Math.fround(0.5),
+    threshold: Math.fround(0.1),
+  });
+  assert.equal(guestReciprocalRng.drawCount(), 5,
+    'the non-family-7 empty-friends route consumes the native 10% draw');
+  assert.equal(guestReciprocalResult.candidateEvent66.personId, guestReciprocal.recipient.id);
+  assert.equal(isValidGameSave(guestReciprocal.state), true);
+
+  const nonFamily7Hit = prepare();
+  nonFamily7Hit.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(nonFamily7Hit.source, {
+    nativeFlags: [], nativeJob: 0, sexCode: 3, fami: 0, nativeFamiKnown: true,
+    refriends: [nonFamily7Hit.recipient.id], nativeRefriendsKnown: true,
+    friends: [], nativeFriendsKnown: true, tags: [], nativeTagsKnown: true,
+  });
+  Object.assign(nonFamily7Hit.recipient, {
+    sexCode: 4, fami: 2, nativeFamiKnown: true,
+    friends: [nonFamily7Hit.source.id], nativeFriendsKnown: true,
+    tags: [], nativeTagsKnown: true,
+  });
+  const nonFamily7Rng = sequence([0.5, 0.5, 0.000001, 0.5, 0.099]);
+  const nonFamily7Result = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    nonFamily7Hit.state, nonFamily7Hit.source, nonFamily7Rng,
+  );
+  assert.equal(nonFamily7Result.reason, 'rare-refriend-body-tail-unresolved');
+  assert.deepEqual(nonFamily7Result.relationshipUpdate, {
+    status: 'applied',
+    route: 'non-family-7-setfriends0-source-to-candidate',
+    changed: true,
+    roll: Math.fround(0.099),
+    threshold: Math.fround(0.1),
+  });
+  assert.deepEqual(nonFamily7Hit.source.friends, [nonFamily7Hit.recipient.id]);
+  assert.deepEqual(nonFamily7Hit.recipient.refriends, [nonFamily7Hit.source.id]);
+  assert.equal(nonFamily7Rng.drawCount(), 5);
+  assert.equal(isValidGameSave(nonFamily7Hit.state), true);
+
+  const selfCandidate = prepare();
+  selfCandidate.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(selfCandidate.source, {
+    nativeFlags: [], nativeJob: 0,
+    refriends: [selfCandidate.source.id], nativeRefriendsKnown: true,
+    friends: [selfCandidate.source.id], nativeFriendsKnown: true,
+  });
+  const selfCandidateRng = sequence([0.5, 0.5, 0.000001, 0.5, 0.25]);
+  const selfCandidateResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    selfCandidate.state, selfCandidate.source, selfCandidateRng,
+  );
+  assert.equal(selfCandidateResult.reason, 'rare-refriend-self-continuation-level-unknown');
+  assert.equal(selfCandidateResult.nextCallSite, '0x00B16250');
+  assert.equal(selfCandidateResult.firstContinuationSample, Math.fround(0.25));
+  assert.equal(selfCandidateResult.randomDraws, 5);
+  assert.equal(selfCandidateRng.drawCount(), 5,
+    'the native continuation takes its first Random.value before the missing _level_l blocks comparison');
+  assert.equal(selfCandidate.state.nativeHistoryEvents.length, 0,
+    'the unresolved continuation does not invent history writes');
+
+  const explicitlyUnknownSelfLevel = prepare();
+  explicitlyUnknownSelfLevel.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(explicitlyUnknownSelfLevel.source, {
+    nativeFlags: [], nativeJob: 0, nativeLevelL: 1, nativeLevelKnown: false,
+    refriends: [explicitlyUnknownSelfLevel.source.id], nativeRefriendsKnown: true,
+    friends: [explicitlyUnknownSelfLevel.source.id], nativeFriendsKnown: true,
+  });
+  const explicitlyUnknownLevelRng = sequence([0.5, 0.5, 0.000001, 0.5, 0.25]);
+  const explicitlyUnknownLevelResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    explicitlyUnknownSelfLevel.state, explicitlyUnknownSelfLevel.source, explicitlyUnknownLevelRng,
+  );
+  assert.equal(explicitlyUnknownLevelResult.reason, 'rare-refriend-self-continuation-level-unknown');
+  assert.equal(explicitlyUnknownLevelResult.nextCallSite, '0x00B16250');
+  assert.equal(explicitlyUnknownLevelResult.firstContinuationSample, Math.fround(0.25));
+  assert.equal(explicitlyUnknownLevelResult.randomDraws, 5);
+  assert.equal(explicitlyUnknownLevelRng.drawCount(), 5,
+    'an explicitly unknown level does not use its stale numeric _level_l value');
+
+  const knownSelfCandidate = prepare();
+  knownSelfCandidate.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(knownSelfCandidate.source, {
+    nativeFlags: [], nativeJob: 0, nativeLevelL: 0,
+    refriends: [knownSelfCandidate.source.id], nativeRefriendsKnown: true,
+    friends: [knownSelfCandidate.source.id], nativeFriendsKnown: true,
+  });
+  const firstGateHitRng = sequence([0.5, 0.5, 0.000001, 0.5, 0.0004]);
+  const firstGateHitResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    knownSelfCandidate.state, knownSelfCandidate.source, firstGateHitRng,
+  );
+  assert.equal(firstGateHitResult.reason, 'rare-refriend-self-continuation-tail-unresolved');
+  assert.equal(firstGateHitResult.nextCallSite, '0x00B16274');
+  assert.deepEqual(firstGateHitResult.continuationGates, [{
+    callSite: '0x00B1624C',
+    sample: Math.fround(0.0004),
+    threshold: 1 / 1800,
+    outcome: 'branch-not-taken',
+    nextCallSite: '0x00B16274',
+  }]);
+  assert.equal(firstGateHitResult.randomDraws, 5);
+  assert.equal(firstGateHitRng.drawCount(), 5,
+    'level 0 uses the #1 fixed-point SCVTF scale, yielding a 1/1800 first-gate threshold');
+
+  const knownLevelOne = prepare();
+  knownLevelOne.state.disciples.forEach(markCompleteNativeRelationships);
+  Object.assign(knownLevelOne.source, {
+    nativeFlags: [], nativeJob: 0, nativeLevelL: 1,
+    refriends: [knownLevelOne.source.id], nativeRefriendsKnown: true,
+    friends: [knownLevelOne.source.id], nativeFriendsKnown: true,
+  });
+  const levelOneThresholdSample = Math.fround(1 / 3600);
+  const levelOneRareThresholdSample = Math.fround(1 / 360000);
+  const allGatesMissRng = sequence([
+    0.5, 0.5, 0.000001, 0.5,
+    levelOneThresholdSample, levelOneThresholdSample, levelOneThresholdSample,
+    levelOneThresholdSample, levelOneRareThresholdSample,
+  ]);
+  const allGatesMissResult = nativeGameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    knownLevelOne.state, knownLevelOne.source, allGatesMissRng,
+  );
+  assert.equal(allGatesMissResult.reason, 'rare-refriend-self-continuation-tail-unresolved');
+  assert.equal(allGatesMissResult.nextCallSite, '0x00B181F0');
+  assert.deepEqual(allGatesMissResult.continuationGates.map(({ callSite, threshold, outcome, nextCallSite }) => ({
+    callSite, threshold, outcome, nextCallSite,
+  })), [
+    {
+      callSite: '0x00B1624C', threshold: 1 / 3600,
+      outcome: 'branch-taken', nextCallSite: '0x00B163D4',
+    },
+    {
+      callSite: '0x00B163D4', threshold: 1 / 3600,
+      outcome: 'branch-taken', nextCallSite: '0x00B166E0',
+    },
+    {
+      callSite: '0x00B166E0', threshold: levelOneThresholdSample,
+      outcome: 'branch-taken', nextCallSite: '0x00B178C8',
+    },
+    {
+      callSite: '0x00B178CC', threshold: levelOneThresholdSample,
+      outcome: 'branch-taken', nextCallSite: '0x00B17A44',
+    },
+    {
+      callSite: '0x00B17A48', threshold: levelOneRareThresholdSample,
+      outcome: 'branch-taken', nextCallSite: '0x00B181F0',
+    },
+  ]);
+  assert.equal(allGatesMissResult.randomDraws, 9);
+  assert.equal(allGatesMissRng.drawCount(), 9,
+    'each probability miss reaches the next statically pinned Random.value call');
+  assert.equal(knownLevelOne.state.nativeHistoryEvents.length, 0,
+    'the modeled gate misses do not invent downstream history effects');
+});
+
+test('adday high-rate refriends passes the selected index to List.Remove and stops at reciprocal routes', () => {
+  const prepare = ({ reciprocal = false } = {}) => {
+    const state = game();
+    const [source, candidate] = state.disciples;
+    Object.assign(source, {
+      tags: [0, 9],
+      nativeTagsKnown: true,
+      age: 20,
+      nativeAgeKnown: true,
+      refriends: [candidate.id],
+      nativeRefriendsKnown: true,
+    });
+    Object.assign(candidate, {
+      friends: reciprocal ? [source.id] : [],
+      nativeFriendsKnown: true,
+    });
+    return { state, source, candidate };
+  };
+
+  const { state, source, candidate } = prepare();
+  const pruneRolls = [0.5, 0, 0.75];
+  const pruned = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    state, source, () => pruneRolls.shift(),
+  );
+  assert.equal(pruned.status, 'refriend-removal-no-match');
+  assert.equal(pruned.reason, 'selected-refriend-is-not-a-reciprocal-friend');
+  assert.equal(pruned.callSite, '0x00B16000');
+  assert.equal(pruned.refriendIndex, 0);
+  assert.equal(pruned.removalValue, 0);
+  assert.equal(pruned.removedRefriendId, null);
+  assert.equal(pruned.removalIndex, null);
+  assert.equal(pruned.nativeListOperation, 'List<int>.Remove(selected-index-value)');
+  assert.equal(pruned.rangeUpperBound, Math.fround(Math.fround(2) + Math.fround(-0.01)));
+  assert.equal(pruned.randomDraws, 3);
+  assert.deepEqual(source.refriends, [candidate.id],
+    'List.Remove(0) leaves the refriends list unchanged when no person ID equals zero');
+  assert.deepEqual(candidate.friends, []);
+  assert.deepEqual(pruneRolls, []);
+
+  const middleState = game();
+  const [middleSource, firstRefriend, selectedRefriend] = middleState.disciples;
+  Object.assign(middleSource, { id: 40 });
+  Object.assign(firstRefriend, { id: 1 });
+  Object.assign(selectedRefriend, { id: 2 });
+  Object.assign(middleSource, {
+    tags: [0, 9], nativeTagsKnown: true, age: 20, nativeAgeKnown: true,
+    refriends: [firstRefriend.id, selectedRefriend.id], nativeRefriendsKnown: true,
+  });
+  Object.assign(selectedRefriend, { friends: [], nativeFriendsKnown: true });
+  const middleRolls = [0.5, 0, 0.5];
+  const selected = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    middleState, middleSource, () => middleRolls.shift(),
+  );
+  assert.equal(selected.status, 'refriend-entry-removed');
+  assert.equal(selected.refriendIndex, 1);
+  assert.equal(selected.removalValue, 1);
+  assert.equal(selected.removedRefriendId, firstRefriend.id);
+  assert.equal(selected.removalIndex, 0);
+  assert.deepEqual(middleSource.refriends, [selectedRefriend.id],
+    'List.Remove(1) removes the first entry whose person ID equals selected index 1');
+  assert.deepEqual(middleRolls, []);
+
+  const reciprocalState = prepare({ reciprocal: true });
+  const reciprocalRolls = [0.5, 0, 0.75];
+  const reciprocal = gameApi.advanceNativeAddayPartnerBreakthroughFromAdday(
+    reciprocalState.state, reciprocalState.source, () => reciprocalRolls.shift(),
+  );
+  assert.equal(reciprocal.status, 'unknown-native-adday-partner-breakthrough-inputs');
+  assert.equal(reciprocal.reason, 'high-rate-refriends-reciprocal-continuation');
+  assert.equal(reciprocal.randomDraws, 3);
+  assert.deepEqual(reciprocalState.source.refriends, [reciprocalState.candidate.id]);
+  assert.deepEqual(reciprocalState.candidate.friends, [reciprocalState.source.id]);
+  assert.deepEqual(reciprocalRolls, []);
 });
 
 test('person.dead fails closed on invalid relationship RNG and marks missing references partial', () => {
@@ -14182,20 +16647,76 @@ test('person.dead fails closed on invalid relationship RNG and marks missing ref
   assert.equal(isValidGameSave(missingRelationship.state), true);
 });
 
+test('person.dead stops ordered relationship effects at an unknown root.checklive input', () => {
+  const state = game();
+  const [deceased, uncertainApprentice, laterApprentice, partner] = state.disciples;
+  for (const person of [deceased, uncertainApprentice, laterApprentice, partner]) {
+    markCompleteNativeRelationships(person);
+  }
+  Object.assign(deceased, {
+    realm: 2,
+    layer: 1,
+    exp: PROTOTYPE_CONFIG.expThresholds[2],
+    tags: [],
+    nativeJob: 0,
+    partnerId: partner.id,
+    apprenticeIds: [uncertainApprentice.id, laterApprentice.id],
+  });
+  deceased.effects[0][9] = 100;
+  uncertainApprentice.nativeFlyKnown = false;
+  const beforeLaterFeel = laterApprentice.feel;
+  let draws = 0;
+
+  const result = attemptBreakthrough(state, deceased.id, 0, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.equal(result.died, true);
+  assert.equal(partner.feel, -10,
+    'the known partner effect before the uncertain apprentice is preserved');
+  assert.equal(laterApprentice.feel, beforeLaterFeel,
+    'the relationship walk does not skip an unknown checklive gate and continue to a later apprentice');
+  assert.equal(draws, 2,
+    'the death and known partner rolls occur, but no draw occurs after the unknown eligibility gate');
+  assert.equal(result.deathSideEffects.relationshipStatus, 'partial-unknown-relationships');
+  assert.deepEqual(result.deathSideEffects.unresolvedRelationshipIds, [uncertainApprentice.id]);
+  assert.deepEqual(result.deathSideEffects.unresolvedRelationshipEligibility, {
+    personId: uncertainApprentice.id,
+    field: 'fly',
+  });
+  assert.deepEqual(state.nativeHistoryEvents.filter(({ eventId }) => [47, 48, 49].includes(eventId))
+    .map(({ relatedPersonId }) => relatedPersonId), [partner.id]);
+  assert.equal(isValidGameSave(state), true);
+});
+
 test('event 64 applies the master event-68 penalty only below the native index probability', () => {
   const runCapture = (randomValue) => {
-    const { state, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 0 });
+    const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 0 });
+    state.nativeFloats = { atk: 100 };
+    moveGuestToXunStartForExpiryTest(state, source);
     firstCandidate.masterId = spareCandidate.id;
     spareCandidate.apprenticeIds = [99, firstCandidate.id];
     spareCandidate.nativeRelationshipsKnown = false;
     spareCandidate.nativeApprenticesKnown = true;
     spareCandidate.nativeConstructorListsKnown = false;
-    advanceSeason(state, () => randomValue);
+    let masterDraws = 0;
+    advanceSeason(state, () => {
+      if (firstCandidate.nativeHistoryEvents.some(({ eventId }) => eventId === 64)
+        && !state.log.some(({ title }) => title === '魔修擄人')) {
+        masterDraws += 1;
+        return randomValue;
+      }
+      return 0.99;
+    });
+    assert.equal(masterDraws, 1, 'the master roll follows event 64 before the capture finishes');
+    assert.deepEqual(state.nativeHistoryEvents.find(({ eventId }) => eventId === 64)?.payload,
+      [64, source.id, firstCandidate.id]);
+    assert.equal(firstCandidate.alive, false);
     return { state, firstCandidate, spareCandidate };
   };
 
   const boundary = runCapture(0.5);
-  assert.equal(boundary.firstCandidate.alive, false);
   assert.equal(boundary.spareCandidate.feel, 0, 'index 1 gives a strict 0.5 probability; an equal sample does not pass');
   assert.equal(boundary.state.nativeHistoryEvents.some((entry) => entry.eventId === 68), false);
 
@@ -14208,19 +16729,24 @@ test('event 64 applies the master event-68 penalty only below the native index p
 
 test('event 64 consumes the master roll when its apprentice list is unknown without inferring event 68', () => {
   const runCapture = (masterListKnown) => {
-    const { state, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
+    const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
+    state.nativeFloats = { atk: 100 };
     firstCandidate.masterId = spareCandidate.id;
     firstCandidate.fatherId = spareCandidate.id;
     firstCandidate.partnerId = state.disciples[2].id;
+    moveGuestToXunStartForExpiryTest(state, source);
     spareCandidate.apprenticeIds = [firstCandidate.id];
     if (!masterListKnown) {
       spareCandidate.nativeRelationshipsKnown = false;
       spareCandidate.nativeApprenticesKnown = false;
       spareCandidate.nativeConstructorListsKnown = false;
     }
-    let draws = 0;
+    const captureDraws = [];
     const rng = () => {
-      draws += 1;
+      if (firstCandidate.leave && !state.log.some(({ title }) => title === '魔修擄人')) {
+        const recorded64 = firstCandidate.nativeHistoryEvents.some(({ eventId }) => eventId === 64);
+        captureDraws.push(recorded64 ? 'master' : 'leave-event');
+      }
       return 0.99;
     };
     rng.rangeInt = (minInclusive, maxExclusive) => (
@@ -14228,7 +16754,10 @@ test('event 64 consumes the master roll when its apprentice list is unknown with
     );
 
     advanceSeason(state, rng);
-    return { state, firstCandidate, spareCandidate, draws };
+    assert.deepEqual(captureDraws, ['leave-event', 'master']);
+    assert.deepEqual(state.nativeHistoryEvents.find(({ eventId }) => eventId === 64)?.payload,
+      [64, source.id, firstCandidate.id]);
+    return { state, firstCandidate, spareCandidate };
   };
 
   const known = runCapture(true);
@@ -14238,25 +16767,29 @@ test('event 64 consumes the master roll when its apprentice list is unknown with
   assert.equal(unknown.firstCandidate.alive, false);
   assert.equal(known.spareCandidate.feel, -10, 'the known index zero gives probability one and applies event 68');
   assert.equal(unknown.spareCandidate.feel, 0, 'unknown list membership keeps the event-68 effect unresolved');
-  assert.equal(known.draws, unknown.draws,
-    'person.leavec consumes its master Random.value call in both known- and unknown-list cases');
-  assert.equal(unknown.draws, 6,
-    'both paths consume two event rolls, one leave-event roll, the master roll, and two later event rolls');
+  assert.deepEqual(known.state.nativeHistoryEvents.filter(({ eventId }) => eventId === 68).map(({ payload }) => payload),
+    [[68, known.firstCandidate.id, 4, known.spareCandidate.id]]);
   assert.equal(unknown.state.nativeHistoryEvents.some((entry) => entry.eventId === 68), false);
   assert.equal(isValidGameSave(known.state), true);
   assert.equal(isValidGameSave(unknown.state), true);
 });
 
 test('event 64 does not coerce an invalid master relationship RNG sample into an event-68 penalty', () => {
-  const { state, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
+  const { state, source, firstCandidate, spareCandidate } = makeNativeGuestPartnerEventState({ defense: 2 });
+  state.nativeFloats = { atk: 100 };
   firstCandidate.masterId = spareCandidate.id;
   firstCandidate.fatherId = spareCandidate.id;
   firstCandidate.partnerId = state.disciples[2].id;
+  moveGuestToXunStartForExpiryTest(state, source);
   spareCandidate.apprenticeIds = [firstCandidate.id];
-  let draws = 0;
+  const captureDraws = [];
   const rng = () => {
-    draws += 1;
-    return draws === 4 ? null : 0.99;
+    if (firstCandidate.leave && !state.log.some(({ title }) => title === '魔修擄人')) {
+      const recorded64 = firstCandidate.nativeHistoryEvents.some(({ eventId }) => eventId === 64);
+      captureDraws.push(recorded64 ? 'master' : 'leave-event');
+      if (recorded64) return null;
+    }
+    return 0.99;
   };
   rng.rangeInt = (minInclusive, maxExclusive) => (
     minInclusive < maxExclusive ? maxExclusive - 1 : minInclusive
@@ -14264,7 +16797,7 @@ test('event 64 does not coerce an invalid master relationship RNG sample into an
 
   advanceSeason(state, rng);
 
-  assert.equal(draws, 6, 'the invalid master draw stops relationship fallout but preserves later known event draws');
+  assert.deepEqual(captureDraws, ['leave-event', 'master']);
   assert.equal(firstCandidate.alive, false, 'event 64 capture effects before the relation roll remain applied');
   assert.equal(spareCandidate.feel, 0, 'null must not coerce to a low roll that penalizes the master');
   assert.equal(state.nativeHistoryEvents.some((entry) => entry.eventId === 68), false);
@@ -14647,8 +17180,7 @@ test('secret-realm deputy slots retain holes and enforce the native ten-slot lim
 });
 
 test('secret-realm xun simulation rolls each native reward row independently and labels Unity RNG as estimated', () => {
-  const state = game();
-  setExplorationLeader(state, 1);
+  const state = secretRealmRewardGame();
   state.resources.stones = 0;
   state.resources.herbs = 0;
   state.resources.ore = 0;
@@ -14678,7 +17210,7 @@ test('secret-realm xun simulation rolls each native reward row independently and
     'each native work2reward row gets its own Float Range sample');
   assert.equal(state.resources.herbs, 9, 'work2reward type 2 enters the grass0 balance');
   assert.equal(state.resources.ore, 9, 'work2reward type 10 enters the rock0 balance');
-  assert.deepEqual(state.resources.nativeItems, { 2: 9, 10: 9 },
+  assert.deepEqual(Object.fromEntries([2, 10].map((id) => [id, state.resources.nativeItems[id]])), { 2: 9, 10: 9 },
     'work2reward rows stay synchronized with the shared native item inventory');
   assert.equal(state.resources.stones, stonesBefore + 198);
   assert.match(state.log[0].body, /靈石 ×198、月下草 ×9、青玉 ×9/,
@@ -14688,8 +17220,7 @@ test('secret-realm xun simulation rolls each native reward row independently and
 
 test('secret-realm invalid reward RNG stays unknown without crediting a coerced amount', () => {
   const targetState = () => {
-    const state = game();
-    setExplorationLeader(state, 1);
+    const state = secretRealmRewardGame();
     state.resources.stones = 0;
     state.resources.herbs = 0;
     state.resources.ore = 0;
@@ -14896,8 +17427,7 @@ test('secret-realm rewards use the retained native float map when the projected 
 });
 
 test('secret-realm reward truncation follows native float32 operations at integer boundaries', () => {
-  const state = game();
-  setExplorationLeader(state, 1);
+  const state = secretRealmRewardGame();
   const statusBefore = getExplorationStatus(state);
   state.exploration.progressByTarget[statusBefore.target.id] = statusBefore.requiredProgress - statusBefore.efficiency;
   const result = advanceSeason(state, () => 0.87);
@@ -14911,8 +17441,7 @@ test('secret-realm reward truncation follows native float32 operations at intege
 });
 
 test('secret-realm completion resets excess progress and settles at most once per simulated update', () => {
-  const state = game();
-  setExplorationLeader(state, 1);
+  const state = secretRealmRewardGame();
   const before = getExplorationStatus(state);
   state.exploration.progressByTarget[before.target.id] = before.requiredProgress + (before.efficiency * 5);
 
@@ -15114,7 +17643,7 @@ test('v16 saves migrate duplicate assistant role codes into distinct available s
   assert.equal(JSON.parse(values.get(SAVE_KEY)).version, SAVE_VERSION);
 });
 
-test('native person.adday event-567 guest and B14344 creator paths stay independently mapped', () => {
+test('native B20144 guest creator and B14344 fallback remain separate mapped routes', () => {
   const nativePath = nativeLegacyCreationEvidence.person_id_allocation.direct_callers.person_addday_guest_creation_path;
   assert.equal(nativePath.call_site, '0x00B20144');
   assert.equal(nativePath.trigger.minimum_age_inclusive, NATIVE_ADDAY_GUEST_MIN_AGE);
@@ -15423,26 +17952,60 @@ test('native person.adday event-567 guest and B14344 creator paths stay independ
   invalidAppearance.disciples.at(-1).nativeAppearance.pop();
   assert.equal(isValidGameSave(invalidAppearance), false, 'the optional native appearance vector keeps its 22-slot shape');
 
-  const integrated = game();
-  integrated.disciples.forEach((disciple) => { disciple.age = 17; });
-  integrated.disciples[0].age = 18;
-  // Keep earlier per-person callbacks on their known leave path so the
-  // deterministic zero sample reaches the B20144 creator integration below.
-  integrated.disciples[0].leave = true;
-  const seasonResult = advanceSeason(integrated, () => 0);
-  assert.equal(seasonResult.nativeGuestCreations.length, 1);
-  assert.deepEqual(seasonResult.nativeGuestCreations[0], {
+  const { state: integrated, source: integratedSource } = prepareNativeAddayGuestCreatorSeason();
+  let creatorDraws = 0;
+  const integrationRng = () => {
+    const stack = new Error().stack ?? '';
+    if (stack.includes('createNativeAddayGuest')) {
+      creatorDraws += 1;
+      return 0;
+    }
+    return 0.99;
+  };
+  const seasonResult = advanceSeason(integrated, integrationRng);
+  assert.deepEqual(seasonResult.nativeGuestCreations, [{
     personId: 5,
-    sourcePersonId: 1,
+    sourcePersonId: integratedSource.id,
     eventNum: NATIVE_ADDAY_GUEST_EVENT,
     eventTime: 360,
     callSite: '0x00B20144',
+  }]);
+  assert.ok(creatorDraws > 0, 'the season callback reaches the B20144 creator');
+  const petRoute = seasonResult.nativeAddayPetUnknowns.find(
+    ({ personId }) => personId === integratedSource.id,
+  );
+  assert.equal(petRoute.status, 'other-partner-route-unresolved');
+  assert.equal(petRoute.reason, 'partner-sex-mismatch');
+  assert.equal(petRoute.partnerId, integrated.disciples[1].id);
+  assert.equal(petRoute.randomDraws, 0,
+    'the locally unresolved sex-mismatch route reaches B20144 without shifting the RNG stream');
+  const guest = integrated.disciples.find(({ id }) => id === seasonResult.nativeGuestCreations[0].personId);
+  assert.equal(guest.guest, true);
+  assert.equal(guest.eventNum, NATIVE_ADDAY_GUEST_EVENT);
+  const sourceHistory = [566, integratedSource.id, guest.nativeType1];
+  assert.deepEqual(integratedSource.nativeHistoryEvents.find(({ eventId }) => eventId === 566)?.payload, sourceHistory);
+  assert.deepEqual(integrated.nativeHistoryEvents.find(({ eventId }) => eventId === 566)?.payload, sourceHistory);
+  assert.deepEqual(guest.nativeHistoryEvents.find(({ eventId }) => eventId === 568)?.payload,
+    [568, guest.nativeType1, integratedSource.id]);
+  assert.deepEqual(seasonResult.nativeAddayRngOrderStop, {
+    sourcePersonId: integratedSource.id,
+    callSite: 'adday-partner-breakthrough',
+    unresolvedStatus: 'unknown-native-adday-partner-breakthrough-inputs',
+    consumedDraws: 3,
+    drawCountUnknown: false,
   });
-  assert.equal(integrated.disciples.at(-1).eventNum, NATIVE_ADDAY_GUEST_EVENT);
+  const continuation = seasonResult.nativeAddayPartnerBreakthroughUnknowns.find(
+    ({ personId }) => personId === integratedSource.id,
+  );
+  assert.equal(continuation?.reason, 'rare-refriend-gate-miss');
+  assert.equal(continuation?.nextCallSite, '0x00B16244');
+  assert.equal(continuation?.continuationStatus, 'unresolved');
+  assert.equal(continuation?.randomDraws, 3, 'the local simulation stops after this prefix');
   assert.equal(isValidGameSave(integrated), true);
+
 });
 
-test('native adday guest creator fails closed on invalid RNG and stops its later xun callbacks', () => {
+test('native adday guest creator fails closed on direct and season-integrated invalid RNG', () => {
   const state = game();
   const source = state.disciples[0];
   source.age = NATIVE_ADDAY_GUEST_MIN_AGE;
@@ -15483,27 +18046,41 @@ test('native adday guest creator fails closed on invalid RNG and stops its later
   assert.equal(invalidEventTimeRange.reason, 'adday-guest-event-time-range-int-result-invalid');
   assert.equal(state.disciples.length, initialPersonCount, 'unknown creator draws never append a person');
 
-  const integrated = game();
-  integrated.disciples.forEach((disciple) => { disciple.age = 17; });
-  integrated.disciples[0].age = NATIVE_ADDAY_GUEST_MIN_AGE;
-  // The leave callback has a known early return and keeps the scripted
-  // invalid sample inside the B20144 creator instead of event 30/31.
-  integrated.disciples[0].leave = true;
+  const { state: integrated, source: integratedSource } = prepareNativeAddayGuestCreatorSeason();
+  let creatorDraws = 0;
   let rawDraws = 0;
   const seasonRng = () => {
     rawDraws += 1;
-    return rawDraws === 8 ? null : 0;
+    const stack = new Error().stack ?? '';
+    if (stack.includes('createNativeAddayGuest')) {
+      creatorDraws += 1;
+      return creatorDraws === 28 ? null : 0;
+    }
+    return 0.99;
   };
-  seasonRng.rangeInt = (minInclusive) => minInclusive;
   const seasonResult = advanceSeason(integrated, seasonRng);
-
-  const unknownGuest = seasonResult.nativeAddayGuestUnknowns.find(({ sourcePersonId }) => sourcePersonId === 1);
+  const unknownGuest = seasonResult.nativeAddayGuestUnknowns.find(
+    ({ sourcePersonId }) => sourcePersonId === integratedSource.id,
+  );
   assert.equal(unknownGuest?.status, 'unknown-rng');
   assert.equal(unknownGuest?.reason, 'adday-guest-type1-random-value-out-of-range');
-  assert.equal(integrated.disciples.length, 4, 'the failed adday creator does not enter the roster');
-  assert.equal(seasonResult.nativeAddaySpouseRelationshipEvents.some(({ sourceId }) => sourceId === 1), false,
-    'later relationship draws are not invented after the invalid creator sample');
-  assert.equal(seasonResult.nativeAddaySpouseRelationshipUnknowns.some(({ personId }) => personId === 1), false);
+  assert.equal(integrated.disciples.length, 4, 'the failed season creator does not append a person');
+  assert.equal(creatorDraws, 28, 'the invalid sample is routed into the known creator draw slice');
+  assert.equal(seasonResult.nativeAddaySpouseRelationshipEvents.some(
+    ({ sourceId }) => sourceId === integratedSource.id,
+  ), false, 'later relationship work is skipped after the creator RNG becomes unknown');
+  assert.deepEqual(seasonResult.nativeAddayRngOrderStop, {
+    sourcePersonId: integratedSource.id,
+    callSite: 'B20144-adday-guest-creator',
+    unresolvedStatus: 'unknown-rng',
+    consumedDraws: 28,
+    drawCountUnknown: false,
+  });
+  assert.deepEqual(seasonResult.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    integrated.disciples.slice(1).filter(({ isPet }) => isPet !== true).map(({ id }) => id));
+  assert.equal(rawDraws > creatorDraws, true,
+    'the source reaches B20144 after consuming the known earlier-season prefix');
+
 });
 
 test('new adday people refresh the confirmed global native book collection', () => {
@@ -15543,6 +18120,7 @@ test('event 567 counts down, resolves creator state, applies feel and writes nat
   state.disciples.forEach((disciple) => { disciple.age = 17; });
   guest.eventTime = 2;
   state.disciples.push(guest);
+  state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
 
   let result = advanceSeason(state, () => 0.99);
   assert.equal(guest.eventTime, 1);
@@ -15606,6 +18184,10 @@ test('event 567 counts down, resolves creator state, applies feel and writes nat
   missingGuest.par0 = 999;
   missingGuest.eventTime = 1;
   missingSourceState.disciples.push(missingGuest);
+  missingSourceState.disciples = [
+    missingGuest,
+    ...missingSourceState.disciples.filter((person) => person !== missingGuest),
+  ];
   result = advanceSeason(missingSourceState, () => 0.99);
   assert.equal(missingGuest.eventTime, 7131, 'the missing-source continuation still runs root.guestevent and assigns its standard delay');
   assert.equal(missingGuest.eventNum, 0);
@@ -15625,8 +18207,9 @@ test('event 567 schedules event 179 only through the recovered guestevent gates'
   guest.age = 17;
   guest.eventTime = 1;
   state.disciples.push(guest);
-  // Three preceding live non-guest records consume six draws before this guest.
-  const rolls = [...Array(6).fill(0.99), 0.25, 0.5];
+  state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
+  // The expiring guest is first so the gate and selector samples are isolated.
+  const rolls = [0.25, 0.5];
 
   const result = advanceSeason(state, () => rolls.shift() ?? 0.99);
 
@@ -15644,10 +18227,44 @@ test('event 567 schedules event 179 only through the recovered guestevent gates'
     'the expiry record retains the timer value before root.guestevent replaces it');
 });
 
+test('event 567 stops later shared-RNG roster entries when root.guestevent target state is unknown', () => {
+  const state = game();
+  const source = state.disciples[0];
+  source.nativeOverviewEligibilityKnown = false;
+  const guest = createNativeAddayGuest(state, source, () => 0).person;
+  for (const person of state.disciples) person.age = 17;
+  Object.assign(guest, { age: 17, eventNum: NATIVE_ADDAY_GUEST_EVENT, eventTime: 1 });
+  state.disciples.push(guest);
+  state.disciples = [guest, source, ...state.disciples.filter((person) => person !== guest && person !== source)];
+  const draws = [];
+
+  const result = advanceSeason(state, () => {
+    draws.push(0.99);
+    return 0.99;
+  });
+
+  const [resolution] = result.nativeGuestEvent567Resolutions;
+  assert.equal(resolution.outcome, 'source-present');
+  assert.equal(resolution.guestEventFollowup.status, 'unknown-par0-target-state');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: guest.id,
+    callSite: 'guest-event-567-expiry-followup',
+    unresolvedStatus: 'unknown-par0-target-state',
+    consumedDraws: null,
+    drawCountUnknown: true,
+  });
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId),
+    state.disciples.slice(1).map(({ id }) => id));
+  assert.equal(draws.length, 0,
+    'a later roster must not use an RNG continuation whose follow-up gate is unresolved');
+  assert.equal(isValidGameSave(state), true);
+});
+
 test('root.guestevent applies the verified non-family selector, enemy-list checks, and delay draws', () => {
   const resolve = (selectorRoll, { enemies = [], enemiesKnown = true, fami = 17 } = {}) => {
-    const state = game();
+    const state = createGame('guestevent 非七門派測試', { initialTraits: [] });
     const source = state.disciples[0];
+    source.age = NATIVE_ADDAY_GUEST_MIN_AGE;
     source.fly = false;
     source.leave = true;
     const guest = createNativeAddayGuest(state, source, () => 0).person;
@@ -15659,9 +18276,9 @@ test('root.guestevent applies the verified non-family selector, enemy-list check
       nativeEnemyListKnown: enemiesKnown,
       enemies,
     });
-    state.disciples.push(guest);
-    // The two live non-guest callbacks consume four draws before root.guestevent.
-    const draws = [...Array(4).fill(0.99), selectorRoll, 0.5];
+    state.disciples = [guest, source];
+    // Run this expiry first so the test isolates the selector and delay gates.
+    const draws = [selectorRoll, 0.5];
     const observed = [];
     const result = advanceSeason(state, () => {
       if (draws.length > 0) {
@@ -15683,7 +18300,7 @@ test('root.guestevent applies the verified non-family selector, enemy-list check
     assert.equal(guest.eventTime, 3780, 'all non-null-list selector outcomes use Random.Range(360, 7200)');
     assert.equal(followup.eventNum, expectedEvent);
     assert.equal(followup.remainingGuestEventUnknown, expectedEvent !== 0);
-    assert.deepEqual(observed.slice(-2), [roll, 0.5], 'the selector draw precedes the standard delay draw');
+    assert.deepEqual(observed.slice(0, 2), [roll, 0.5], 'the selector draw precedes the standard delay draw');
   }
 
   const noEnemies = resolve(0.3, { enemies: [] });
@@ -15701,14 +18318,15 @@ test('root.guestevent applies the verified non-family selector, enemy-list check
 
 test('root.guestevent keeps the separate fami-7 thresholds, including event 63', () => {
   const resolve = (selectorRoll) => {
-    const state = game();
+    const state = createGame('guestevent 七門派測試', { initialTraits: [] });
     const source = state.disciples[0];
+    source.age = NATIVE_ADDAY_GUEST_MIN_AGE;
     source.leave = true;
     const guest = createNativeAddayGuest(state, source, () => 0).person;
     state.disciples.forEach((disciple) => { disciple.age = 17; });
     Object.assign(guest, { age: 17, eventTime: 1, fami: 7, enemies: [source.id] });
-    state.disciples.push(guest);
-    const draws = [...Array(4).fill(0.99), selectorRoll, 0.5];
+    state.disciples = [guest, source];
+    const draws = [selectorRoll, 0.5];
     const result = advanceSeason(state, () => draws.shift() ?? 0.99);
     return { guest, followup: result.nativeGuestEvent567Resolutions[0].guestEventFollowup };
   };
@@ -15747,7 +18365,8 @@ test('guest event 60 captures the prior root year cache at rollover before redat
     tags: [1],
   });
   state.disciples.push(guest);
-  const draws = [...Array(15).fill(0.99), 0.74, 0.5];
+  moveGuestToXunStartForExpiryTest(state, guest);
+  const draws = [0.74, 0.5];
 
   advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15775,10 +18394,10 @@ test('guest event 60 expires through its enemy gate, native history, job vacancy
     tags: [1],
   });
   state.disciples.push(guest);
+  moveGuestToXunStartForExpiryTest(state, guest);
   state.nativeSaveMaps = { ints: { work2boss: guest.id, year: 1, time: 0 }, floats: {} };
-  // The three live non-guest callbacks consume six draws before event 60's
-  // family-seven selector and standard [360, 7200) delay.
-  const draws = [...Array(6).fill(0.99), 0.74, 0.5];
+  // Isolate the expiry callback from unrelated, earlier adday RNG consumers.
+  const draws = [0.74, 0.5];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15841,7 +18460,8 @@ test('guest event 60 keeps jobs below code 2 and leaves its native reschedule vi
     tags: [1],
   });
   state.disciples.push(guest);
-  const draws = [...Array(6).fill(0.99), 0.3];
+  moveGuestToXunStartForExpiryTest(state, guest);
+  const draws = [0.3];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -15867,6 +18487,7 @@ test('guest event 60 preserves the native early return when enemy0 is not -1', (
   state.disciples.forEach((person) => { person.age = 17; });
   Object.assign(guest, { age: 17, enemy0: 8, eventNum: 60, eventTime: 1, fami: 17, nativeJob: 2, tags: [1] });
   state.disciples.push(guest);
+  moveGuestToXunStartForExpiryTest(state, guest);
 
   const result = advanceSeason(state, () => 0.99);
 
@@ -15886,6 +18507,39 @@ test('guest event 60 preserves the native early return when enemy0 is not -1', (
   assert.deepEqual(result.nativeGuestEvent60Resolutions, []);
 });
 
+test('guest event 60 does not treat an explicitly unknown enemy0 placeholder as the native -1 gate', () => {
+  const state = game();
+  const source = state.disciples[0];
+  const guest = createNativeAddayGuest(state, source, () => 0).person;
+  state.disciples.forEach((person) => { person.age = 17; });
+  Object.assign(guest, {
+    age: 17,
+    enemy0: -1,
+    nativeEnemy0Known: false,
+    eventNum: 60,
+    eventTime: 1,
+    fami: 17,
+    nativeJob: 0,
+    tags: [1],
+  });
+  state.disciples.push(guest);
+  moveGuestToXunStartForExpiryTest(state, guest);
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.deepEqual(result.nativeGuestUnresolvedEventExpirations, [{
+    personId: guest.id,
+    eventNum: 60,
+    eventTime: 0,
+    status: 'expiry-effect-unresolved',
+    reason: 'event60-enemy0-unknown',
+  }]);
+  assert.deepEqual(guest.tags, [1]);
+  assert.equal(guest.fami, 17);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 60), false);
+  assert.deepEqual(result.nativeGuestEvent60Resolutions, []);
+});
+
 test('guest event 60 leaves its expiry unresolved when required native person state is missing', () => {
   const state = game();
   const source = state.disciples[0];
@@ -15893,6 +18547,7 @@ test('guest event 60 leaves its expiry unresolved when required native person st
   state.disciples.forEach((person) => { person.age = 17; });
   Object.assign(guest, { age: 17, enemy0: -1, eventNum: 60, eventTime: 1, fami: null, nativeJob: 2, tags: [1] });
   state.disciples.push(guest);
+  moveGuestToXunStartForExpiryTest(state, guest);
 
   const result = advanceSeason(state, () => 0.99);
 
@@ -15929,6 +18584,7 @@ test('guest event 60 preserves tag, history and family writes before unknown nat
     tags: [1],
   });
   state.disciples.push(guest);
+  moveGuestToXunStartForExpiryTest(state, guest);
 
   const result = advanceSeason(state, () => 0.99);
 
@@ -15995,6 +18651,54 @@ test('guest event 61 preserves its enemy-pass draw before unknown persons0 input
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 61), false);
 });
 
+test('guest event 61 stops its enemy pass at an explicitly unknown checklive field', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 61;
+  actor.eventTime = 0;
+  actor.enemies = [target.id];
+  target.nativeImportedRecord = { id: target.id, _fly: false, ispet: false };
+  target.nativeOverviewEligibilityKnown = false;
+  target.nativeLiveKnown = false;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent61Expiry(
+    state, actor, [], () => { draws += 1; return 0.5; },
+  );
+
+  assert.equal(result.reason, 'event61-primary-checklive-state-unknown');
+  assert.equal(result.targetPersonId, target.id);
+  assert.equal(result.unknownField, 'alive');
+  assert.equal(result.randomDraws.length, 1, 'the enemy gate draw precedes root.checklive');
+  assert.equal(draws, 1, 'the scan stops before candidates or expiry follow-up');
+  assert.equal(target.alive, true);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 61), false);
+});
+
+test('guest event 61 stops the persons0 scan at unknown candidate checklive provenance', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 61;
+  actor.eventTime = 0;
+  actor.enemies = [];
+  target.nativeJob = 0;
+  target.nativeLevelL = 2;
+  target.nativeImportedRecord = { id: target.id };
+  target.nativeOverviewEligibilityKnown = false;
+  target.nativeFlyKnown = false;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent61Expiry(
+    state, actor, [target], () => { draws += 1; return 0.5; },
+  );
+
+  assert.equal(result.reason, 'event61-candidate-live-state-unknown');
+  assert.equal(result.candidateId, target.id);
+  assert.equal(result.unknownField, 'fly');
+  assert.deepEqual(result.selectedRandomDraws, []);
+  assert.equal(draws, 0, 'the candidate checklive gate precedes its selector roll');
+  assert.equal(actor.alive, true);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 61), false);
+});
+
 test('guest event 62 preserves checklive flying-death before a later unknown candidate', () => {
   const { state, actor, target, rescuer } = guestEvent56Fixture(3);
   actor.eventNum = 62;
@@ -16021,6 +18725,43 @@ test('guest event 62 preserves checklive flying-death before a later unknown can
   assert.equal(target.nativeOnChange, true);
   assert.deepEqual(state.nativeDeadPersonIds, [target.id]);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 62), false);
+});
+
+test('guest event 62 stops at each missing imported checklive flag', () => {
+  const missingFlags = [
+    ['_fly', 'fly'], ['_live', 'alive'], ['ispet', 'isPet'],
+    ['_leave', 'leave'], ['onevent', 'onevent'], ['_guest', 'guest'],
+  ];
+  const expectedFields = {
+    _fly: 'fly', _live: 'alive', ispet: 'isPet', _leave: 'leave', onevent: 'onevent', _guest: 'guest',
+  };
+
+  for (const [nativeField, unknownField] of missingFlags) {
+    const { state, actor, target } = guestEvent56Fixture(3);
+    actor.eventNum = 62;
+    actor.eventTime = 0;
+    const imported = {
+      _fly: false, _live: true, ispet: false, _leave: false, onevent: false, _guest: false,
+    };
+    delete imported[nativeField];
+    target.nativeImportedRecord = imported;
+    target.nativeOverviewEligibilityKnown = false;
+    if (nativeField === '_live') target.nativeLiveKnown = false;
+    if (nativeField === 'onevent') target.nativeOneventKnown = false;
+    let draws = 0;
+
+    const result = gameApi.advanceNativeGuestEvent62Expiry(
+      state, actor, [target], () => { draws += 1; return 0.5; },
+    );
+
+    assert.equal(result.status, 'expiry-effect-unresolved', nativeField);
+    assert.equal(result.reason, 'event62-candidate-live-state-unknown', nativeField);
+    assert.equal(result.unknownField, expectedFields[nativeField], nativeField);
+    assert.deepEqual(result.randomDraws, [], nativeField);
+    assert.equal(draws, 0, nativeField);
+    assert.equal(target.alive, true, nativeField);
+    assert.deepEqual(result.candidateLiveEffects, undefined, nativeField);
+  }
 });
 
 test('guest event 66 preserves the strict candidate miss and runs the non-seven event-179 followup', () => {
@@ -16106,7 +18847,7 @@ test('guest event 62 rejects a coercible non-number before applying enemy or his
 test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
   const state = game();
   const source = state.disciples[0];
-  source.leave = true;
+  for (const person of state.disciples) person.isPet = true;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((person) => { person.age = 17; });
   Object.assign(guest, {
@@ -16118,9 +18859,7 @@ test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
     nativeEnemyListKnown: true,
   });
   state.disciples.push(guest);
-  // The two earlier live non-guest callbacks consume four draws before the
-  // family-seven selector and standard delay.
-  const draws = [...Array(4).fill(0.99), 0.05, 0.5];
+  const draws = [0.05, 0.5];
 
   const result = advanceSeason(state, () => draws.shift() ?? 0.99);
 
@@ -16145,11 +18884,39 @@ test('event 57 expiry re-enters the family-7 root.guestevent selector', () => {
   assert.equal(isValidGameSave(state), true);
 });
 
+test('advanceSeason stops before event 57 processing when the local roster has duplicate person IDs', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  for (const person of state.disciples) person.isPet = true;
+  Object.assign(actor, { guest: true, isPet: false, eventNum: 57, eventTime: 1, fami: 4 });
+  const duplicate = {
+    ...structuredClone(actor),
+    guest: false,
+    isPet: true,
+    eventNum: 0,
+    eventTime: 0,
+    nativeHistoryEvents: [],
+  };
+  state.disciples.push(duplicate);
+  let draws = 0;
+  const before = structuredClone(state);
+
+  const result = advanceSeason(state, () => { draws += 1; return 0.99; });
+  assert.equal(result.status, 'unknown-person-roster');
+  assert.equal(result.reason, 'duplicate-or-invalid-native-person-ids');
+  assert.equal(actor.eventNum, 57);
+  assert.equal(actor.eventTime, 1,
+    'roster ambiguity stops before the event timer decrement');
+  assert.equal(draws, 0, 'ambiguous person identity stops before all xun RNG');
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.deepEqual(state, before,
+    'the global person-ID preflight leaves the duplicate-ID state untouched');
+});
+
 test('event 57 expiry uses the non-seven root.guestevent selector when the event-179 gate is unavailable', () => {
   const state = game();
   const source = state.disciples[0];
+  for (const person of state.disciples) person.isPet = true;
   source.fly = false;
-  source.leave = true;
   const guest = createNativeAddayGuest(state, source, () => 0).person;
   state.disciples.forEach((person) => { person.age = 17; });
   Object.assign(guest, { age: 17, eventNum: 57, eventTime: 1, fami: 4 });
@@ -16178,6 +18945,128 @@ test('event 57 expiry uses the non-seven root.guestevent selector when the event
   assert.equal(isValidGameSave(state), true);
 });
 
+test('event 57 expiry with an unknown guest selector stops later shared-RNG roster entries', () => {
+  const state = game();
+  const source = state.disciples[0];
+  const later = state.disciples[1];
+  for (const person of state.disciples) person.isPet = true;
+  const guest = createNativeAddayGuest(state, source, () => 0).person;
+  state.disciples.forEach((person) => { person.age = 17; });
+  Object.assign(guest, {
+    age: 17,
+    eventNum: 57,
+    eventTime: 1,
+    fami: 7,
+    enemies: [],
+    nativeEnemyListKnown: false,
+  });
+  later.isPet = false;
+  markCompleteNativeRelationships(later);
+  later.nativeLevelL = 1;
+  state.disciples = [source, guest, later];
+  const draws = [0.5, 0.99];
+
+  const result = advanceSeason(state, () => draws.shift() ?? 0.99);
+
+  assert.equal(result.nativeGuestEvent57Resolutions.length, 1);
+  assert.equal(result.nativeGuestEvent57Resolutions[0].status, 'effects-applied-schedule-unknown');
+  assert.equal(result.nativeGuestEvent57Resolutions[0].guestEventFollowup.status, 'unknown-enemy-list');
+  assert.equal(result.nativeAddayRngOrderStop.sourcePersonId, guest.id);
+  assert.equal(result.nativeAddayRngOrderStop.callSite, 'guest-event-57-expiry-followup');
+  assert.equal(result.nativeAddayRngOrderStop.unresolvedStatus, 'unknown-enemy-list');
+  assert.equal(result.nativeAddayRngOrderStop.drawCountUnknown, true);
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople, [{
+    personId: later.id,
+    sourcePersonId: guest.id,
+    callSite: 'guest-event-57-expiry-followup',
+    status: 'skipped-after-unresolved-shared-rng-prefix',
+  }]);
+  assert.deepEqual(draws, [0.99], 'the unresolved selector tail must not be fabricated');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('native event-57 sect history accepts only the six-slot writer schema', () => {
+  const state = game();
+  state.nativeHistoryEvents = [{
+    eventId: 57,
+    relatedPersonId: 2,
+    payload: [57, 2, 1, 3, 0, 31],
+    nativeYear: 8,
+    nativeYearKnown: true,
+    season: '第 8 年 3 月下旬',
+  }];
+  assert.equal(isValidGameSave(state), true);
+
+  for (const familyCode of [-1, 7]) {
+    const boundary = structuredClone(state);
+    boundary.nativeHistoryEvents[0].payload[2] = familyCode;
+    assert.equal(isValidGameSave(boundary), true, `native family code ${familyCode} is within the writer domain`);
+  }
+
+  for (const mutate of [
+    (record) => { record.relatedPersonId = 3; },
+    (record) => { record.payload[2] = -2; },
+    (record) => { record.payload[2] = 8; },
+    (record) => { record.payload[3] = -1; },
+    (record) => { record.payload[4] = -1; },
+    (record) => { record.payload[4] = 5; },
+    (record) => { record.payload[5] = -1; },
+    (record) => { record.payload.pop(); },
+    (record) => { record.nativeYearKnown = false; },
+  ]) {
+    const invalid = structuredClone(state);
+    mutate(invalid.nativeHistoryEvents[0]);
+    assert.equal(isValidGameSave(invalid), false, 'malformed event-57 sect rows are rejected');
+  }
+});
+
+test('native event-57 personal history accepts the imported six-slot schema', () => {
+  const record = {
+    eventId: 57,
+    namePersonId: 2,
+    familyCode: 1,
+    infoPersonId: 3,
+    equipmentCategoryId: 0,
+    equipmentId: 31,
+    payload: [57, 2, 1, 3, 0, 31],
+    payloadOffset: 1,
+    nativeInputPayload: [8, 57, 2, 1, 3, 0, 31],
+    nativeYear: 8,
+    nativeYearKnown: true,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第 8 年 3 月下旬',
+  };
+  assert.equal(nativeGameApi.isValidNativePersonHistoryRecord(record), true);
+  const savedState = game();
+  savedState.disciples[0].nativeHistoryEvents = [structuredClone(record)];
+  assert.equal(isValidGameSave(savedState), true,
+    'a decoded event-57 personal row must be accepted inside a game save');
+
+  for (const familyCode of [-1, 7]) {
+    const boundary = structuredClone(record);
+    boundary.familyCode = familyCode;
+    boundary.payload[2] = familyCode;
+    boundary.nativeInputPayload[3] = familyCode;
+    assert.equal(nativeGameApi.isValidNativePersonHistoryRecord(boundary), true,
+      `native family code ${familyCode} is within the writer domain`);
+  }
+
+  for (const mutate of [
+    (invalid) => { invalid.payload[2] = -2; invalid.nativeInputPayload[3] = -2; },
+    (invalid) => { invalid.payload[2] = 8; invalid.nativeInputPayload[3] = 8; },
+    (invalid) => { invalid.payload[3] = -1; invalid.nativeInputPayload[4] = -1; },
+    (invalid) => { invalid.payload[4] = 5; invalid.nativeInputPayload[5] = 5; },
+    (invalid) => { invalid.nativeInputPayload[0] = 7; },
+    (invalid) => { invalid.payload.pop(); },
+  ]) {
+    const invalid = structuredClone(record);
+    mutate(invalid);
+    assert.equal(nativeGameApi.isValidNativePersonHistoryRecord(invalid), false,
+      'malformed event-57 personal rows are rejected');
+  }
+});
+
 test('event 58 removes stale refriends, lowers the selected person feel and writes histories', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventNum = 58;
@@ -16197,11 +19086,62 @@ test('event 58 removes stale refriends, lowers the selected person feel and writ
   assert.equal(target.feel, 15);
   assert.deepEqual(result.history.payload, [58, target.id, actor.fami, actor.id]);
   assert.deepEqual(target.nativeHistoryEvents.at(-1).payload, [58, target.id, actor.fami, actor.id]);
+  assert.equal(target.nativeHistoryEvents.at(-1).nativeHistorySequence, 0,
+    'event-58 personal history receives a local append-order token');
+  assert.equal(state.nativeHistorySequenceNext, 1);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [58, target.id, actor.fami, actor.id]);
   assert.deepEqual(actor.refriends, [target.id]);
   assert.equal(calls, 3, 'the event-58 selection is followed by the non-seven selector and delay draws');
   assert.equal(isValidGameSave(state), true,
     'the generated personal and sect event-58 history records must survive save validation');
+});
+
+test('event 58 rejects a known pet before reading a later unknown leave flag', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id];
+  target.age = 17;
+  target.feel = 20;
+  target.friends = [actor.id];
+  target.nativeIsPetKnown = true;
+  target.isPet = true;
+  target.nativeLeaveKnown = false;
+  delete target.leave;
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'applied');
+  assert.equal(result.branch, 'selected-person-not-live');
+  assert.equal(result.selectedPersonId, target.id);
+  assert.equal(target.feel, 20);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.equal(calls, 3, 'the ineligible target reaches the shared guest-event follow-up');
+});
+
+test('event 58 preserves the flying-person set_live side effect before later unknown fields', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [target.id];
+  target.age = 17;
+  target.feel = 20;
+  target.friends = [actor.id];
+  target.nativeFlyKnown = true;
+  target.fly = true;
+  target.nativeIsPetKnown = false;
+  delete target.isPet;
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'applied');
+  assert.equal(result.branch, 'selected-person-not-live');
+  assert.equal(target.alive, false, 'root.checklive calls set_live(false) before later checks');
+  assert.equal(target.feel, 20);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.equal(calls, 3, 'the flying-person rejection reaches the shared guest-event follow-up');
 });
 
 test('event 58 leaves effects unresolved when the selected person age is explicitly unknown', () => {
@@ -16382,6 +19322,26 @@ test('event 58 takes the empty-refriends tail without requiring the actor friend
   assert.equal(calls, 2, 'the empty-refriends tail skips selection but re-enters root.guestevent');
 });
 
+test('event 58 does not treat a malformed imported refriends projection as a known empty list', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  actor.eventNum = 58;
+  actor.eventTime = 0;
+  actor.refriends = [];
+  actor.nativeRelationshipsKnown = false;
+  actor.nativeConstructorListsKnown = false;
+  actor.nativeRefriendsKnown = false;
+  actor.nativeImportedRecord = { refriends: [0x80000000] };
+  let calls = 0;
+
+  const result = gameApi.advanceNativeGuestEvent58Expiry(state, actor, () => { calls += 1; return 0; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event58-refriends-list-unknown');
+  assert.deepEqual(actor.refriends, []);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+  assert.equal(calls, 0, 'unknown native list provenance stops before selection and guest follow-up draws');
+});
+
 test('event 58 removes a nonreciprocal refriend before requiring the actor friends list', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.eventNum = 58;
@@ -16443,6 +19403,66 @@ test('advanceSeason dispatches guest event 58 expiry through the modeled handler
   assert.deepEqual(result.nativeGuestUnresolvedEventExpirations, []);
 });
 
+test('event 56 duplicate source identity preserves resolution state before any effects', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  actor.nativeGuestEvent56Resolved = true;
+  state.disciples.push(structuredClone(actor));
+  const before = structuredClone(state);
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.5;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-self-record-unknown');
+  assert.equal(draws, 0);
+  assert.deepEqual(state, before, 'the identity guard precedes the transient resolution marker and all game writes');
+});
+
+test('event 56 rejects a non-expired or unrelated source before clearing enemies', () => {
+  for (const mutation of [
+    (actor) => { actor.eventNum = 55; },
+    (actor) => { actor.eventTime = 1; },
+    (actor) => { actor.guest = false; },
+  ]) {
+    const { state, actor } = guestEvent56Fixture(3);
+    actor.nativeGuestEvent56Resolved = true;
+    mutation(actor);
+    const before = structuredClone(state);
+    let draws = 0;
+
+    const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+      draws += 1;
+      return 0.5;
+    });
+
+    assert.equal(result.status, 'expiry-effect-unresolved');
+    assert.equal(result.reason, 'event56-expiry-entry-state-unknown');
+    assert.equal(draws, 0);
+    assert.deepEqual(state, before, 'entry gates precede the marker reset and native clear-enemy pass');
+  }
+});
+
+test('event 56 does not read an invalid imported enemy list as known empty', () => {
+  const { state, actor } = guestEvent56Fixture(3);
+  actor.enemies = [];
+  actor.nativeRelationshipsKnown = false;
+  actor.nativeConstructorListsKnown = false;
+  actor.nativeEnemyListKnown = false;
+  actor.nativeImportedRecord = { enemy: [0x80000000] };
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => { draws += 1; return 0.5; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-enemy-list-unknown');
+  assert.deepEqual(actor.enemies, []);
+  assert.equal(draws, 0);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
 test('event 56 clears invalid enemy entries, chooses a target and applies the default injury history', () => {
   const { state, actor, target, rescuer } = guestEvent56Fixture(3);
   const dead = { ...target, id: 100, alive: false, tags: [], fami: 1 };
@@ -16464,6 +19484,11 @@ test('event 56 clears invalid enemy entries, chooses a target and applies the de
   assert.equal(target.nativeOnChange, true);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [56, target.id, 3, actor.id]);
   assert.equal(target.nativeHistoryEvents.at(-1).eventId, 56);
+  assert.equal(target.nativeHistoryEvents.at(-1).payloadOffset, 1);
+  assert.deepEqual(target.nativeHistoryEvents.at(-1).nativeInputPayload,
+    [target.nativeHistoryEvents.at(-1).nativeYear, 56, target.id, 3, actor.id]);
+  assert.equal(Number.isSafeInteger(target.nativeHistoryEvents.at(-1).nativeHistorySequence), true);
+  assert.equal(target.nativeHistoryEvents.at(-1).nativeYearKnown, true);
   assert.equal(calls, 3, 'fami below 4 skips compensation; the non-seven guestevent selector still draws');
   assert.equal(rescuer.fami, 5);
 });
@@ -16528,6 +19553,7 @@ test('event 56 throws a native missing-key error after preserving clearenemy rem
       alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
     });
   }
+  Object.assign(actor, { guest: true, eventNum: 56, eventTime: 0 });
   const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
   state.disciples.push(dead);
   actor.enemies = [dead.id, target.id, 999];
@@ -16602,6 +19628,53 @@ test('event 56 consumes enemy selection before stopping at an unknown actor leve
   assert.deepEqual(state.nativeHistoryEvents, []);
 });
 
+test('event 56 follows root.checklive rejection before reading selected enemy level', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.enemies = [target.id];
+  actor.nativeFlags = [];
+  Object.assign(target, { alive: true, fly: false, isPet: true, nativeIsPetKnown: true });
+  delete target.nativeLevelL;
+  const rng = () => 0.5;
+  rng.rangeInt = (minimum) => minimum;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, rng);
+
+  assert.equal(result.branch, 'selected-enemy-not-live');
+  assert.equal(result.status === 'expiry-effect-unresolved', false);
+  assert.equal(result.selectedEnemyId, target.id);
+  assert.equal(result.guestEventFollowup !== undefined, true);
+  assert.equal(target.attack, 40);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 56 stops at the first unknown root.checklive field before the level gate', () => {
+  const { state, actor, target } = guestEvent56Fixture(3);
+  actor.enemies = [target.id];
+  Object.assign(target, {
+    alive: true,
+    fly: false,
+    nativeFlyKnown: true,
+    nativeLiveKnown: true,
+    nativeIsPetKnown: false,
+  });
+  delete target.isPet;
+  delete target.nativeLevelL;
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent56Expiry(state, actor, () => {
+    draws += 1;
+    return 0.5;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event56-selected-enemy-live-state-unknown');
+  assert.equal(result.unknownField, 'isPet');
+  assert.equal(result.selectedEnemyId, target.id);
+  assert.equal(draws, 1, 'the enemy index draw precedes root.checklive and the level gate');
+  assert.equal(actor.nativeGuestEvent56Resolved, false);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
 test('event 56 completes rescuer draws before stopping at an unknown actor family', () => {
   const { state, actor, target, rescuer } = guestEvent56Fixture(3);
   actor.enemies = [target.id];
@@ -16630,6 +19703,7 @@ test('event 56 throws the native missing-key type when complete dictionary prove
       alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
     });
   }
+  Object.assign(actor, { guest: true, eventNum: 56, eventTime: 0 });
   const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
   state.disciples.push(dead);
   actor.enemies = [dead.id, 999];
@@ -16677,6 +19751,7 @@ test('event 56 keeps a missing selected enemy unresolved when import rejected pe
       alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
     });
   }
+  Object.assign(actor, { guest: true, eventNum: 56, eventTime: 0 });
   const dead = { ...target, id: state.disciples.length, alive: false, tags: [], fami: 1 };
   state.disciples.push(dead);
   actor.enemies = [dead.id, 999];
@@ -16836,11 +19911,17 @@ test('event 55 tag-13 expiry selects a random surviving friend, gifts equipment 
   assert.equal(result.autoEquipped, true);
   assert.equal(target.friends.includes(actor.id), true);
   assert.equal(actor.refriends.includes(target.id), true);
-  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, creator.id);
+  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, target.id);
   assert.deepEqual(target.nativeHistoryEvents.at(-2).payload,
     [NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, actor.id, creator.id, result.equipment.categoryId, result.equipment.id]);
   assert.deepEqual(target.nativeHistoryEvents.at(-1).payload,
     [55, actor.fami, actor.id, target.id, result.equipment.categoryId, result.equipment.id]);
+  assert.equal(target.nativeHistoryEvents.at(-1).payloadOffset, 1);
+  assert.deepEqual(target.nativeHistoryEvents.at(-1).nativeInputPayload,
+    [target.nativeHistoryEvents.at(-1).nativeYear, 55, actor.fami, actor.id, target.id,
+      result.equipment.categoryId, result.equipment.id]);
+  assert.equal(Number.isSafeInteger(target.nativeHistoryEvents.at(-1).nativeHistorySequence), true);
+  assert.equal(target.nativeHistoryEvents.at(-1).nativeYearKnown, true);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -16875,11 +19956,12 @@ test('event 55 without tag 13 uses the first surviving friend and records the eq
   }
   actor.sexCode = 3;
   target.sexCode = 4;
-  Object.assign(actor, { guest: true, par0: creator.id, friends: [target.id], eventNum: 55, eventTime: 0 });
+  Object.assign(actor, {
+    guest: true, par0: creator.id, friends: [target.id], eventNum: 55, eventTime: 0, nativeFlags: [],
+  });
   Object.assign(target, {
     equipmentIds: Array(5).fill(null),
     nativeEquipmentSlotsKnown: Array(5).fill(true),
-    nativeFlags: [],
   });
   state.nativeHistoryEvents = [];
   const draws = [0.3, 0.9, 0.9];
@@ -16893,8 +19975,149 @@ test('event 55 without tag 13 uses the first surviving friend and records the eq
   assert.equal(result.draws[0].name, 'reciprocal-friend-roll', 'the direct first-friend branch skips the candidate-index draw');
   assert.equal(result.relationshipCleanup.status, 'applied-known-inputs');
   assert.equal(state.nativeHistoryEvents.at(-1).eventId, 55);
-  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, creator.id);
+  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, target.id);
   assert.equal(isValidGameSave(state), true);
+});
+
+test('event 55 does not turn unknown first-friend checklive provenance into a no-candidate follow-up', () => {
+  const state = game();
+  const [actor, target] = state.disciples;
+  for (const person of [actor, target]) {
+    Object.assign(person, {
+      alive: true,
+      fly: false,
+      isPet: false,
+      leave: false,
+      onevent: false,
+      guest: false,
+      fami: 2,
+      nativeLevelL: 1,
+      tags: [],
+      friends: [],
+      refriends: [],
+      enemies: [],
+      nativeRelationshipsKnown: true,
+      nativePar0Known: true,
+      nativeEnemy0Known: true,
+      nativeEnemyListKnown: true,
+      fatherId: -1,
+      motherId: -1,
+      partner0: -1,
+      enemy0: -1,
+      childrenIds: [],
+      nativeHistoryEvents: [],
+    });
+  }
+  actor.sexCode = 3;
+  target.sexCode = 4;
+  target.nativeIsPetKnown = false;
+  Object.assign(actor, { guest: true, par0: -1, friends: [target.id], eventNum: 55, eventTime: 0 });
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => {
+    draws += 1;
+    return 0.9;
+  });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event55-selected-person-checklive-unknown');
+  assert.equal(result.targetId, target.id);
+  assert.equal(result.unknownField, 'isPet');
+  assert.equal(draws, 0, 'the unknown checklive gate stops before relationship, reward, and follow-up RNG');
+  assert.equal(target.alive, true);
+  assert.equal(target.nativeHistoryEvents.length, 0);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 55), false);
+});
+
+test('event 55 preserves its mapped gift/history path when setfriends0 old-friend provenance is unknown', () => {
+  const state = game();
+  const [actor, target, creator, oldFriend] = state.disciples;
+  for (const [index, person] of state.disciples.entries()) {
+    Object.assign(person, {
+      alive: true,
+      fly: false,
+      isPet: false,
+      leave: false,
+      onevent: false,
+      guest: false,
+      fami: 2,
+      nativeLevelL: 1,
+      tags: [],
+      friends: [],
+      refriends: [],
+      enemies: [],
+      nativeRelationshipsKnown: true,
+      nativePar0Known: true,
+      nativeEnemy0Known: true,
+      nativeEnemyListKnown: true,
+      nativeFriendsKnown: true,
+      nativeRefriendsKnown: true,
+      nativeFlags: [],
+      fatherId: -1,
+      motherId: -1,
+      partner0: -1,
+      enemy0: -1,
+      childrenIds: [],
+      nativeHistoryEvents: [],
+      sexCode: index === 0 ? 3 : 4,
+    });
+  }
+  Object.assign(actor, {
+    guest: true, fami: 3, par0: creator.id, friends: [target.id], eventNum: 55, eventTime: 0,
+  });
+  target.friends = [oldFriend.id];
+  oldFriend.refriends = [target.id];
+  oldFriend.nativeRefriendsKnown = false;
+  target.equipmentIds = Array(5).fill(null);
+  target.nativeEquipmentSlotsKnown = Array(5).fill(true);
+  state.nativeHistoryEvents = [];
+
+  const draws = [0.9, 0.001, 0.9];
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => draws.shift() ?? 0.9);
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event55-setfriends0-inputs-unknown');
+  assert.equal(result.randomOrderKnown, true,
+    'the mapped item, history, and guest follow-up tail still consumes its known random sequence');
+  assert.deepEqual(result.relationshipMutation, {
+    method: 'setfriends0', status: 'old-friend-refriends-unknown',
+  });
+  assert.equal(result.equipment?.id !== undefined, true, 'later mapped item creation continues');
+  assert.equal(result.histories?.event55Payload?.[0], 55, 'the native gift history follows the known RNG tail');
+  assert.deepEqual(target.friends, [oldFriend.id], 'unknown reciprocal data cannot authorize replacing the first friend');
+  assert.deepEqual(oldFriend.refriends, [target.id]);
+  assert.equal(state.nativeHistoryEvents.at(-1).eventId, 55);
+});
+
+test('advanceSeason stops the shared RNG stream after an unresolved event-55 prefix', () => {
+  const state = game();
+  const [actor, target] = state.disciples;
+  for (const person of state.disciples) {
+    markKnownNoPartner(person);
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false, age: 17,
+    });
+  }
+  Object.assign(actor, {
+    guest: true, fami: 2, par0: -1, sexCode: 3, friends: [target.id],
+    eventNum: 55, eventTime: 1,
+  });
+  Object.assign(target, { guest: false, fami: 2, sexCode: 4 });
+  delete actor.nativeLevelL;
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === actor.id);
+
+  assert.equal(expiry?.reason, 'event55-source-level-unknown');
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: actor.id,
+    callSite: 'guest-event-55-expiry-prefix',
+    unresolvedStatus: 'expiry-effect-unresolved',
+    consumedDraws: null,
+    drawCountUnknown: true,
+  });
+  assert.ok(result.nativeAddayRngOrderSkippedPeople.some(({ personId }) => personId === target.id),
+    'later residents cannot reuse the stream after event 55 stopped before its mapped gift tail');
 });
 
 test('event 55 clearfriends keeps its ordered cleanup prefix before a missing person key', () => {
@@ -16966,6 +20189,89 @@ test('event 55 clearfriends keeps its ordered cleanup prefix before a missing pe
   assert.equal(completeDraws, 0, 'the native exception occurs before event-55 selection RNG');
 });
 
+test('event 55 stops clearfriends at explicitly unknown source enemy0 before selection', () => {
+  const state = game();
+  const [actor, target] = state.disciples;
+  for (const [index, person] of [actor, target].entries()) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+      fami: index === 0 ? 3 : 7, sexCode: index === 0 ? 3 : 4,
+      friends: index === 0 ? [target.id] : [], refriends: [], enemies: [], childrenIds: [],
+      fatherId: -1, motherId: -1, partner0: -1,
+      nativeRelationshipsKnown: true, nativePartner0Known: true,
+      nativeEnemy0Known: true, enemy0: -1,
+      nativeEnemyListKnown: true, tags: [], nativeFlags: [], nativeHistoryEvents: [],
+    });
+  }
+  Object.assign(actor, {
+    guest: true, par0: -1, nativeLevelL: 1, eventNum: 55, eventTime: 0,
+    nativeEnemy0Known: false,
+  });
+  state.nativeHistoryEvents = [];
+  let draws = 0;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => { draws += 1; return 0.9; });
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event55-clearfriends-inputs-unknown');
+  assert.deepEqual(result.relationshipCleanup, {
+    status: 'unknown-inputs', reason: 'source-enemy0-unknown', friendsRemoved: 0,
+  });
+  assert.deepEqual(actor.friends, [target.id]);
+  assert.equal(draws, 0);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+});
+
+test('event 55 clearfriends does not decide removals from unknown native live or kin fields', () => {
+  const cases = [
+    {
+      name: 'live', reason: 'friend-live-state-unknown',
+      setup: (actor, target) => { target.alive = false; target.nativeLiveKnown = false; },
+    },
+    {
+      name: 'father', reason: 'source-father-state-unknown',
+      setup: (actor) => { actor.nativeFatherKnown = false; },
+    },
+    {
+      name: 'mother', reason: 'source-mother-state-unknown',
+      setup: (actor) => { actor.nativeMotherKnown = false; },
+    },
+    {
+      name: 'children', reason: 'source-children-state-unknown',
+      setup: (actor) => { actor.nativeChildrenKnown = false; },
+    },
+  ];
+  for (const scenario of cases) {
+    const state = game();
+    const [actor, target] = state.disciples;
+    Object.assign(actor, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: true,
+      fami: 3, sexCode: 3, friends: [target.id], refriends: [], enemies: [],
+      fatherId: -1, motherId: -1, childrenIds: [], enemy0: -1,
+      nativeRelationshipsKnown: true, nativeEnemy0Known: true,
+      nativeFatherKnown: true, nativeMotherKnown: true, nativeChildrenKnown: true,
+      nativeEnemyListKnown: true, nativeFlags: [], tags: [], par0: -1,
+      nativeLevelL: 1, eventNum: 55, eventTime: 0,
+    });
+    Object.assign(target, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false,
+      fami: 2, sexCode: 4, partner0: -1, nativePartner0Known: true,
+      friends: [], refriends: [], enemies: [], tags: [],
+    });
+    scenario.setup(actor, target);
+    let draws = 0;
+
+    const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => { draws += 1; return 0.9; });
+
+    assert.equal(result.status, 'expiry-effect-unresolved', scenario.name);
+    assert.equal(result.reason, 'event55-clearfriends-inputs-unknown', scenario.name);
+    assert.equal(result.relationshipCleanup.reason, scenario.reason, scenario.name);
+    assert.deepEqual(actor.friends, [target.id], `${scenario.name} keeps the unresolved entry`);
+    assert.equal(draws, 0, `${scenario.name} stops before event selection`);
+    assert.deepEqual(state.nativeHistoryEvents, []);
+  }
+});
+
 test('event 55 cleans an emptying friend list before discovering the RNG source is unavailable', () => {
   const { state, actor, target } = guestEvent56Fixture(3);
   actor.guest = true;
@@ -17007,8 +20313,10 @@ test('event 55 empty-friend fallback does not pre-read actor tags before its per
   assert.equal(result.candidateSearch.status, 'no-candidate');
   assert.equal(result.relationshipCleanup.friendsRemoved, 1);
   assert.deepEqual(actor.friends, []);
-  assert.equal(result.status, 'effects-applied-schedule-unknown',
+  assert.equal(result.status, 'native-no-candidate',
     'the empty-friend fallback uses candidate tags and reaches the actor guestevent tail');
+  assert.equal(result.guestEventFollowup.status, 'scheduled-no-event',
+    'the explicit test integer-range adapter completes the root.guestevent tail');
 });
 
 test('event 55 with no friends searches persons0 in order, applies the tag-0 threshold and records the gift', () => {
@@ -17092,7 +20400,7 @@ test('event 55 with no friends searches persons0 in order, applies the tag-0 thr
   assert.equal(result.candidateSearch.nativeDictionaryOrderParityKnown, false);
   assert.equal(result.relationshipCleanup.status, 'applied-known-inputs');
   assert.equal(state.nativeHistoryEvents.at(-1).eventId, 55);
-  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, creator.id);
+  assert.equal(state.equipment.find((item) => item.id === result.equipment.id).nativeOwner, target.id);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -17218,6 +20526,87 @@ test('event 55 tag-13 extra index searches persons0 and accepts an untagged cand
   assert.equal(state.nativeHistoryEvents.at(-1).eventId, 55);
 });
 
+test('event 55 candidate scan preserves root.checklive fly prefix and defers refriends reads', () => {
+  const state = game();
+  const [actor, candidate] = state.disciples;
+  Object.assign(actor, {
+    guest: true,
+    par0: -1,
+    nativePar0Known: true,
+    fami: 2,
+    nativeFlags: [],
+    tags: [],
+    friends: [],
+    eventNum: 55,
+    eventTime: 0,
+    nativeRelationshipsKnown: false,
+    nativeConstructorListsKnown: false,
+    nativeImportedRecord: { friends: [] },
+  });
+  delete actor.refriends;
+  Object.assign(candidate, {
+    fly: true,
+    nativeFlyKnown: true,
+    nativeLiveKnown: false,
+    nativeIsPetKnown: false,
+    nativeLeaveKnown: false,
+    nativeOneventKnown: false,
+    nativeGuestKnown: false,
+  });
+  for (const field of ['alive', 'isPet', 'leave', 'onevent', 'guest']) delete candidate[field];
+  const rng = () => 0.99;
+  rng.rangeInt = (minimum) => minimum;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, rng, [candidate]);
+
+  assert.equal(result.candidateSearch.status, 'no-candidate');
+  assert.equal(result.status, 'native-no-candidate');
+  assert.equal(candidate.alive, false,
+    'root.checklive calls set_live(false) for a flying candidate before later flags are read');
+  assert.equal(candidate.nativeLiveKnown, true);
+  assert.equal(candidate.nativeOnChange, true);
+  assert.ok(state.nativeDeadPersonIds.includes(candidate.id),
+    'the flying prefix enqueues the mapped dead-person ID');
+  assert.equal(result.guestEventFollowup.scheduled, false);
+});
+
+test('event 55 candidate scan checks pet before live, matching root.checklive field order', () => {
+  const state = game();
+  const [actor, candidate] = state.disciples;
+  Object.assign(actor, {
+    guest: true,
+    par0: -1,
+    nativePar0Known: true,
+    fami: 2,
+    nativeFlags: [],
+    tags: [],
+    friends: [],
+    eventNum: 55,
+    eventTime: 0,
+    nativeRelationshipsKnown: false,
+    nativeConstructorListsKnown: false,
+    nativeImportedRecord: { friends: [] },
+  });
+  delete actor.refriends;
+  Object.assign(candidate, {
+    fly: false,
+    nativeFlyKnown: true,
+    alive: false,
+    nativeLiveKnown: true,
+    nativeIsPetKnown: false,
+  });
+  delete candidate.isPet;
+
+  const result = gameApi.advanceNativeGuestEvent55Expiry(state, actor, () => 0.99, [candidate]);
+
+  assert.equal(result.status, 'expiry-effect-unresolved');
+  assert.equal(result.reason, 'event55-candidate-live-state-unknown');
+  assert.equal(result.candidateSearch.reason, 'candidate-live-state-unknown');
+  assert.equal(result.candidateSearch.field, 'isPet',
+    'the native helper reads ispet before it reads _live');
+  assert.equal(result.draws.length, 1, 'the known candidate-index draw is retained');
+});
+
 test('event 55 cannot resolve the candidate search when the persons0 roster is absent', () => {
   const state = game();
   const actor = state.disciples[0];
@@ -17329,6 +20718,16 @@ test('advanceSeason dispatches event 55 with its xun-start persons0 candidate ro
       fami: 0,
       tags: [],
       sexCode: index === 0 ? 3 : 4,
+      nativeRelationshipsKnown: true,
+      nativePartnerKnown: true,
+      partnerId: -1,
+      masterId: -1,
+      nativeLevelL: 1,
+      enemy0: -1,
+      nativePar0Known: true,
+      nativeEnemy0Known: true,
+      nativePartner0Known: true,
+      partner0: -1,
     });
   });
   const importedPersonIdsInOrder = state.disciples.map(({ id }) => id);
@@ -17631,6 +21030,7 @@ test('unresolved root.guestevent timers count down only on guests and stop at a 
   Object.assign(guest, { eventNum: 54, eventTime: 2 });
   Object.assign(source, { eventNum: 54, eventTime: 2 });
   state.disciples.push(guest);
+  state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
 
   let result = advanceSeason(state, () => 0.99);
   assert.equal(guest.eventTime, 1);
@@ -17664,6 +21064,7 @@ test('event 34 reports native early-return gates and leaves other event-34 expir
     state.disciples.push(guest);
     return guest;
   });
+  state.disciples = [...guests, ...state.disciples.filter((person) => !guests.includes(person))];
   // The constructor knows these new lists are empty; this scenario specifically
   // exercises an imported guest whose relationship collections are unresolved.
   guests[2].nativeConstructorListsKnown = false;
@@ -17694,10 +21095,8 @@ test('event 34 reports native early-return gates and leaves other event-34 expir
 test('event 34 resolves a known reciprocal refriend into a saved proposal and applies event 35', () => {
   const { state, source, candidate } = prepareEvent34KnownScenario();
   candidate.fami = source.fami;
-  source.alive = false;
-  source.leave = true;
-  // Let the expiring guest resolve before this roster reaches the candidate's
-  // own adday clearfriends pass, which removes dead friend IDs in native order.
+  // Keep this guest live so root.ctoday dispatches its event-34 expiry. Place
+  // it before the candidate's own adday clearfriends pass.
   state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
   source.nativeOnChange = false;
   candidate.nativeOnChange = false;
@@ -17733,6 +21132,7 @@ test('event 34 resolves a known reciprocal refriend into a saved proposal and ap
 
   source.nativeOnChange = false;
   candidate.nativeOnChange = false;
+  state.nativeSaveMaps = { ints: { year: 5 } };
   const resolution = resolveNativeGuestRelationshipProposal(
     state, 'accept', withExplicitTestIntegerRange(() => 0.99),
   );
@@ -17768,7 +21168,10 @@ test('event 34 resolves a known reciprocal refriend into a saved proposal and ap
     eventId: 35,
     payloadOffset: 1,
     payload: [35, source.id],
-    nativeInputPayload: [0, 35, source.id],
+    nativeInputPayload: [5, 35, source.id],
+    nativeYear: 5,
+    nativeYearKnown: true,
+    nativeHistorySequence: 0,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: currentSeasonLabel(state),
@@ -17777,12 +21180,94 @@ test('event 34 resolves a known reciprocal refriend into a saved proposal and ap
     eventId: 37,
     payloadOffset: 1,
     payload: [37, source.age, candidate.id],
-    nativeInputPayload: [0, 37, source.age, candidate.id],
+    nativeInputPayload: [5, 37, source.age, candidate.id],
+    nativeYear: 5,
+    nativeYearKnown: true,
+    nativeHistorySequence: 1,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: currentSeasonLabel(state),
   });
+  assert.equal(state.nativeHistorySequenceNext, 2,
+    'event-35 then event-37 preserves native personal-history call order');
   assert.equal(isValidGameSave(state), true);
+
+  const legacyHistorySave = structuredClone(state);
+  delete legacyHistorySave.nativeHistorySequenceNext;
+  let legacyRelationshipRows = 0;
+  for (const person of legacyHistorySave.disciples) {
+    for (const history of person.nativeHistoryEvents ?? []) {
+      if (![35, 37].includes(history.eventId)) continue;
+      history.nativeInputPayload[0] = 0;
+      delete history.nativeYear;
+      delete history.nativeYearKnown;
+      delete history.nativeHistorySequence;
+      legacyRelationshipRows += 1;
+    }
+  }
+  assert.equal(legacyRelationshipRows, 2);
+  assert.equal(isValidGameSave(legacyHistorySave), true,
+    'older zero-year event-35/37 saves without ordering metadata remain readable');
+});
+
+test('event 34 preserves the refriend when the selected candidate friend list is unknown', () => {
+  const { state, source, candidate } = prepareEvent34KnownScenario();
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
+  candidate.friends = [];
+  candidate.nativeRelationshipsKnown = false;
+  candidate.nativeConstructorListsKnown = false;
+  candidate.nativeFriendsKnown = false;
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id);
+
+  assert.equal(expiry?.candidateResolution?.status, 'unknown-inputs');
+  assert.equal(expiry?.candidateResolution?.reason, 'selected-candidate-friends-unknown');
+  assert.equal(expiry?.candidateResolution?.route, 'refriends');
+  assert.deepEqual(source.refriends, [candidate.id], 'an unknown reciprocal list must not drive Remove');
+  assert.deepEqual(candidate.friends, []);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeGuestRelationshipProposals, []);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 34 does not fall back to later candidates when selected refriend checklive is unknown', () => {
+  const { state, source, candidate } = prepareEvent34KnownScenario();
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
+  candidate.nativeFlyKnown = false;
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id);
+
+  assert.equal(expiry?.candidateResolution?.status, 'unknown-inputs');
+  assert.equal(expiry?.candidateResolution?.reason, 'selected-candidate-checklive-unknown');
+  assert.equal(expiry?.candidateResolution?.route, 'refriends');
+  assert.equal(expiry?.candidateResolution?.unknownField, 'fly');
+  assert.deepEqual(source.refriends, [candidate.id], 'the unknown selected route does not enter fallback removal');
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeGuestRelationshipProposals, []);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 34 requires exact reciprocal refriends provenance before setfriends0 removal', () => {
+  const { state, source, candidate } = prepareEvent34KnownScenario();
+  const oldFriend = state.disciples[3];
+  state.disciples = [source, ...state.disciples.filter((person) => person !== source)];
+  candidate.friends = [oldFriend.id, source.id];
+  oldFriend.nativeRefriendsKnown = false;
+
+  const result = advanceSeason(state, () => 0.99);
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ personId }) => personId === source.id);
+
+  assert.equal(expiry?.candidateResolution?.status, 'unknown-inputs');
+  assert.equal(expiry?.candidateResolution?.reason, 'candidate-old-friend-refriends-unknown');
+  assert.deepEqual(oldFriend.refriends, []);
+  assert.deepEqual(source.refriends, [candidate.id]);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeGuestRelationshipProposals, []);
 });
 
 test('event 34 rejects malformed refriend Float Range results without creating a proposal', () => {
@@ -17971,6 +21456,7 @@ test('event 36 refusal applies the mapped feel loss and guestevent selector', ()
   state.pendingNativeGuestRelationshipProposals.push({
     eventId: 34, sourceId: source.id, candidateId: candidate.id,
   });
+  state.nativeSaveMaps = { ints: { year: 6 } };
 
   const resolution = resolveNativeGuestRelationshipProposal(
     state, 'decline', withExplicitTestIntegerRange(() => 0.99),
@@ -17998,7 +21484,13 @@ test('event 36 refusal applies the mapped feel loss and guestevent selector', ()
     eventId: 36,
     payloadOffset: 1,
     payload: [36, source.id],
-    nativeInputPayload: [0, 36, source.id],
+    nativeInputPayload: [6, 36, source.id],
+    nativeYear: 6,
+    nativeYearKnown: true,
+    nativeHistorySequence: 0,
+    nativeYear: 6,
+    nativeYearKnown: true,
+    nativeHistorySequence: 0,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: currentSeasonLabel(state),
@@ -18026,6 +21518,7 @@ test('event 78 acceptance applies the mapped partnership, intake, and personal/s
   state.pendingNativeRelationshipProposals.push({
     eventId: 78, sourceId: source.id, familyCode: 1, candidateId: candidate.id,
   });
+  state.nativeSaveMaps = { ints: { year: 8 } };
   assert.equal(isValidGameSave(state), true, 'event 78 decisions survive save validation');
 
   const result = resolveNativeRelationshipProposal(state, 'accept');
@@ -18060,6 +21553,12 @@ test('event 78 acceptance applies the mapped partnership, intake, and personal/s
   });
   assert.deepEqual(source.nativeHistoryEvents.at(-1).payload, [78, 1, candidate.id]);
   assert.deepEqual(candidate.nativeHistoryEvents.at(-1).payload, [80, candidate.age, source.id]);
+  assert.deepEqual(source.nativeHistoryEvents.at(-1).nativeInputPayload, [8, 78, 1, candidate.id]);
+  assert.deepEqual(candidate.nativeHistoryEvents.at(-1).nativeInputPayload, [8, 80, candidate.age, source.id]);
+  assert.deepEqual([
+    source.nativeHistoryEvents.at(-1).nativeHistorySequence,
+    candidate.nativeHistoryEvents.at(-1).nativeHistorySequence,
+  ], [0, 1]);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -18075,6 +21574,7 @@ test('event 79 refusal lowers both feelings, clears both flags, and does not cre
   state.pendingNativeRelationshipProposals.push({
     eventId: 78, sourceId: source.id, familyCode: -1, candidateId: candidate.id,
   });
+  state.nativeSaveMaps = { ints: { year: 9 } };
   assert.equal(isValidGameSave(state), true, 'native guest family sentinel -1 is valid');
 
   const result = resolveNativeRelationshipProposal(state, 'decline');
@@ -18093,6 +21593,8 @@ test('event 79 refusal lowers both feelings, clears both flags, and does not cre
   assert.equal(candidate.onevent, false);
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [79, source.id, -1, candidate.id]);
   assert.deepEqual(source.nativeHistoryEvents.at(-1).payload, [79, -1, candidate.id]);
+  assert.deepEqual(source.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 79, -1, candidate.id]);
+  assert.equal(source.nativeHistoryEvents.at(-1).nativeHistorySequence, 0);
   assert.equal(candidate.nativeHistoryEvents.length, 0);
   assert.equal(isValidGameSave(state), true);
 });
@@ -18137,6 +21639,207 @@ test('event 145 acceptance forms the pair, writes both histories, and runs weddi
   assert.equal(isValidGameSave(state), true);
 });
 
+test('native event histories reject array values outside signed Int32', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  source.onevent = true;
+  candidate.onevent = true;
+  state.pendingNativeRelationshipProposals.push({
+    eventId: 145, sourceId: source.id, candidateId: candidate.id,
+  });
+  assert.equal(resolveNativeRelationshipProposal(state, 'accept', withExplicitTestIntegerRange(() => 0.9)).ok, true);
+  assert.equal(isValidGameSave(state), true);
+
+  const invalidCases = [
+    {
+      label: 'personal payload',
+      mutate(copy) {
+        const record = copy.disciples[0].nativeHistoryEvents.at(-1);
+        record.payload[2] = 0x80000000;
+        record.nativeInputPayload[3] = 0x80000000;
+      },
+    },
+    {
+      label: 'sect payload',
+      mutate(copy) { copy.nativeHistoryEvents.at(-1).payload[2] = 0x80000000; },
+    },
+  ];
+  for (const { label, mutate } of invalidCases) {
+    const malformed = structuredClone(state);
+    mutate(malformed);
+    assert.equal(isValidGameSave(malformed), false, `${label} must remain within native Int32`);
+  }
+});
+
+test('save validation bounds native disciple IDs to nonnegative signed Int32', () => {
+  const saveWithDiscipleId = (id) => {
+    const state = createGame('人物 ID Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0].id = id;
+    state.sectMasterId = id;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithDiscipleId(0)), true,
+    'zero is a valid native person ID');
+  assert.equal(isValidGameSave(saveWithDiscipleId(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable');
+  assert.equal(isValidGameSave(saveWithDiscipleId(-1)), false,
+    'negative sentinel values cannot be used as real person IDs');
+  assert.equal(isValidGameSave(saveWithDiscipleId(0x80000000)), false,
+    'person IDs cannot exceed the native signed Int32 maximum');
+});
+
+test('save validation bounds native tag values to signed Int32', () => {
+  const saveWithTags = (tags) => {
+    const state = createGame('人物特質 Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0].tags = tags;
+    state.disciples[0].nativeTagsKnown = true;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithTags([-0x80000000, 0x7fffffff])), true,
+    'the native signed Int32 endpoints remain representable');
+  assert.equal(isValidGameSave(saveWithTags([0x80000000])), false,
+    'a tag value cannot exceed the native signed Int32 maximum');
+  assert.equal(isValidGameSave(saveWithTags([-0x80000001])), false,
+    'a tag value cannot fall below the native signed Int32 minimum');
+});
+
+test('save validation bounds playable ages to nonnegative signed Int32', () => {
+  const saveWithAge = (age) => {
+    const state = createGame('人物年齡 Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0].age = age;
+    delete state.disciples[0].nativeAgeKnown;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithAge(0)), true,
+    'zero remains a valid local age');
+  assert.equal(isValidGameSave(saveWithAge(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable');
+  assert.equal(isValidGameSave(saveWithAge(0x80000000)), false,
+    'an age cannot exceed the native signed Int32 maximum');
+});
+
+test('save validation bounds projected native family codes to signed Int32', () => {
+  const saveWithFamily = (fami) => {
+    const state = createGame('人物家族 Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0].fami = fami;
+    delete state.disciples[0].nativeFamiKnown;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithFamily(-0x80000000)), true,
+    'the signed Int32 minimum remains representable');
+  assert.equal(isValidGameSave(saveWithFamily(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable');
+  assert.equal(isValidGameSave(saveWithFamily(0x80000000)), false,
+    'family codes cannot exceed signed Int32');
+  assert.equal(isValidGameSave(saveWithFamily(-0x80000001)), false,
+    'family codes cannot fall below signed Int32');
+});
+
+test('save validation bounds native appearance vectors to signed Int32', () => {
+  const saveWithAppearanceValue = (value) => {
+    const state = createGame('人物外觀 Int32 邊界測試', { initialTraits: [] });
+    const person = state.disciples[0];
+    const appearance = Array(22).fill(0);
+    appearance[0] = person.id;
+    appearance[1] = 3;
+    appearance[5] = value;
+    person.nativeAppearance = appearance;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithAppearanceValue(-0x80000000)), true,
+    'the signed Int32 minimum remains representable');
+  assert.equal(isValidGameSave(saveWithAppearanceValue(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable');
+  assert.equal(isValidGameSave(saveWithAppearanceValue(0x80000000)), false,
+    'appearance values cannot exceed the native signed Int32 maximum');
+  assert.equal(isValidGameSave(saveWithAppearanceValue(-0x80000001)), false,
+    'appearance values cannot fall below the native signed Int32 minimum');
+});
+
+test('save validation bounds native equipment owner snapshots to signed Int32', () => {
+  const saveWithOwner = (nativeOwner, nativeOwnerRaw) => {
+    const state = createGame('法器持有人 Int32 邊界測試', { initialTraits: [] });
+    state.equipment.push({
+      id: 900, name: '持有人邊界測試法器', kind: 'test', attack: 0, hp: 0,
+      nativeOwner, nativeOwnerKnown: true,
+      ...(nativeOwnerRaw === undefined ? {} : { nativeOwnerRaw }),
+    });
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithOwner(-2)), true,
+    'native unassigned owner sentinel -2 remains representable');
+  assert.equal(isValidGameSave(saveWithOwner(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable');
+  assert.equal(isValidGameSave(saveWithOwner(0x80000000)), false,
+    'native equipment owners cannot exceed signed Int32');
+  assert.equal(isValidGameSave(saveWithOwner(-1, 0x80000000)), false,
+    'a captured source owner cannot exceed signed Int32');
+});
+
+test('save validation bounds native feel and dan scalars to signed Int32', () => {
+  const saveWithScalar = (field, value) => {
+    const state = createGame('人物數值 Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0][field] = value;
+    return state;
+  };
+
+  for (const field of ['feel', 'dan']) {
+    assert.equal(isValidGameSave(saveWithScalar(field, -0x80000000)), true,
+      `${field} accepts the signed Int32 minimum`);
+    assert.equal(isValidGameSave(saveWithScalar(field, 0x7fffffff)), true,
+      `${field} accepts the signed Int32 maximum`);
+    assert.equal(isValidGameSave(saveWithScalar(field, 0x80000000)), false,
+      `${field} rejects values above the signed Int32 maximum`);
+    assert.equal(isValidGameSave(saveWithScalar(field, -0x80000001)), false,
+      `${field} rejects values below the signed Int32 minimum`);
+  }
+});
+
+test('save validation bounds projected native attack scalars to Int32', () => {
+  const saveWithScalar = (field, value) => {
+    const state = createGame('原生攻擊 Int32 邊界測試', { initialTraits: [] });
+    const person = state.disciples[0];
+    person[field] = value;
+    if (field === 'attack') person.maxAttack = 0x7fffffff;
+    delete person.nativeCombatStatsInitialized;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithScalar('attack', -0x80000000)), true,
+    'the signed Int32 minimum is representable for native attack');
+  assert.equal(isValidGameSave(saveWithScalar('attack', 0x7fffffff)), true,
+    'the signed Int32 maximum is representable for native attack');
+  assert.equal(isValidGameSave(saveWithScalar('attack', 0x80000000)), false,
+    'native attack cannot exceed signed Int32');
+  assert.equal(isValidGameSave(saveWithScalar('attack', 1.5)), false,
+    'native attack cannot be fractional');
+  assert.equal(isValidGameSave(saveWithScalar('maxAttack', 0x7fffffff)), true,
+    'the signed Int32 maximum is representable for native attack cap');
+  assert.equal(isValidGameSave(saveWithScalar('maxAttack', 0x80000000)), false,
+    'native attack cap cannot exceed signed Int32');
+  assert.equal(isValidGameSave(saveWithScalar('maxAttack', 1.5)), false,
+    'native attack cap cannot be fractional');
+});
+
+test('save validation bounds projected native job codes to signed Int32', () => {
+  const saveWithNativeJob = (nativeJob) => {
+    const state = createGame('原生職務 Int32 邊界測試', { initialTraits: [] });
+    state.disciples[0].nativeJob = nativeJob;
+    return state;
+  };
+
+  assert.equal(isValidGameSave(saveWithNativeJob(0x7fffffff)), true,
+    'the signed Int32 maximum remains representable as an unknown native job code');
+  assert.equal(isValidGameSave(saveWithNativeJob(0x80000000)), false,
+    'a native job code cannot exceed its serialized Int32 field');
+});
+
 test('event 81 and event 113 entry gates keep explicitly unknown source ages unresolved', () => {
   for (const eventId of [81, 113]) {
     const state = game();
@@ -18157,6 +21860,28 @@ test('event 81 and event 113 entry gates keep explicitly unknown source ages unr
     assert.equal(source.onevent, false);
     assert.deepEqual(state.pendingNativeRelationshipProposals, []);
   }
+});
+
+test('event81 stops before cleanup and RNG when the source ID is duplicated in the roster', () => {
+  const state = game();
+  const source = state.disciples[0];
+  const duplicate = structuredClone(source);
+  state.disciples.push(duplicate);
+  const before = [source.enemies, source.refriends, source.friends].map((list) => [...list]);
+  let calls = 0;
+
+  const result = gameApi.advanceNativeEvent81Proposal(
+    state, source, state.disciples, () => { calls += 1; return 0; },
+  );
+
+  assert.equal(result.status, 'unknown-event81-source-record');
+  assert.equal(result.reason, 'duplicate-person-id');
+  assert.equal(result.matchingSources, 2);
+  assert.equal(result.randomDraws, 0);
+  assert.equal(calls, 0);
+  assert.deepEqual([source.enemies, source.refriends, source.friends], before,
+    'ambiguous source identity stops before relation cleanup');
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
 });
 
 test('event 118 leaves a pair unresolved when the selected apprentice age is explicitly unknown', () => {
@@ -18319,6 +22044,8 @@ test('event 145 wedding transfers the first eligible master item and keeps famil
   const created = gameApi.createEquipment(state, 0, 0, () => 0.5);
   assert.equal(created.ok, true);
   const item = created.item;
+  item.nativeEquipmentType = 23;
+  item.nativeEquipmentTypeKnown = true;
   item.nativeOwner = master.id;
   item.nativeOwnerKnown = true;
   master.equipmentIds[0] = item.id;
@@ -18334,7 +22061,7 @@ test('event 145 wedding transfers the first eligible master item and keeps famil
   assert.equal(item.nativeOwner, source.id);
   assert.equal(item.onchange, true);
   assert.deepEqual(master.friends, []);
-  const itemType = item.type ?? item.categoryId;
+  const itemType = item.nativeEquipmentType;
   assert.ok(master.nativeHistoryEvents.some(({ eventId, payload }) => eventId === 151
     && payload[1] === master.id && payload[2] === source.id && payload[3] === itemType && payload[4] === item.level));
   assert.ok(source.nativeHistoryEvents.some(({ eventId, payload }) => eventId === 151
@@ -18345,6 +22072,53 @@ test('event 145 wedding transfers the first eligible master item and keeps famil
   assert.deepEqual(source.nativeHistoryEvents.at(-1).payload, [157, candidate.fami, candidate.id, source.id]);
   assert.ok(state.nativeHistoryEvents.some(({ eventId, payload }) => eventId === 157
     && payload[1] === candidate.fami && payload[2] === candidate.id && payload[3] === source.id));
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 145 wedding leaves equipment untouched when native damage state is unknown', () => {
+  const state = game();
+  const [source, candidate, master] = state.disciples;
+  for (const person of [source, candidate, master]) {
+    const family = person.fami;
+    markCompleteNativeRelationships(person);
+    person.fami = family;
+  }
+  source.onevent = true;
+  candidate.onevent = true;
+  source.nativeRelationshipsKnown = true;
+  source.masterId = master.id;
+  source.refriends = [candidate.id];
+  master.nativeRelationshipsKnown = true;
+  master.friends = [source.id];
+  candidate.nativeRelationshipsKnown = true;
+  candidate.masterId = -1;
+  candidate.guest = true;
+  candidate.fami = 4;
+  candidate.refriends = [];
+  state.resources.stones = 500;
+  const created = gameApi.createEquipment(state, 0, 0, () => 0.5);
+  assert.equal(created.ok, true);
+  const item = created.item;
+  item.nativeOwner = master.id;
+  item.nativeOwnerKnown = true;
+  item.nativeMarKnown = false;
+  master.equipmentIds[0] = item.id;
+  state.pendingNativeRelationshipProposals.push({
+    eventId: 145, sourceId: source.id, candidateId: candidate.id,
+  });
+
+  const result = resolveNativeRelationshipProposal(
+    state, 'accept', withExplicitTestIntegerRange(() => 0.1),
+  );
+
+  assert.equal(result.ok, true, 'the marriage callback completes independently of its partial wedding tail');
+  assert.equal(item.nativeOwner, master.id);
+  assert.equal(item.onchange, false);
+  assert.equal(result.weddingEffects.source.complete, false);
+  assert.ok(result.weddingEffects.source.familyEquipment.skippedSources
+    .some(({ reason }) => reason === 'unknown-equipment-owner-or-mar'));
+  assert.equal([...master.nativeHistoryEvents, ...source.nativeHistoryEvents]
+    .some(({ eventId }) => eventId === 151), false);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -18431,7 +22205,7 @@ test('event 146 refusal lowers both feelings and records the refusal without wed
   assert.equal(isValidGameSave(state), true);
 });
 
-test('event 78 adday trigger uses the recovered tag gate and schedules a reciprocal refriend', () => {
+test('event 78 with tag 13 stays unresolved while the native proposal threshold value is unknown', () => {
   const state = game();
   const [source, candidate] = state.disciples;
   for (const person of [source, candidate]) {
@@ -18465,16 +22239,189 @@ test('event 78 adday trigger uses the recovered tag gate and schedules a recipro
   const rolls = [0.5, 0.05];
   const result = advanceNativeRelationshipProposalEvent78(state, source, () => rolls.shift());
 
-  assert.equal(result.status, 'scheduled');
-  assert.equal(result.proposalThreshold, 0.1);
+  assert.equal(result.status, 'unknown-tag13-proposal-threshold');
+  assert.equal(result.reason, 'native-D9-reaching-definition-unresolved-at-0x00B18474');
+  assert.equal(result.proposalThreshold, null);
   assert.equal(result.randomDraws, 2);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event78 stops before RNG or prompt writes when the source ID is duplicated', () => {
+  const state = game();
+  const source = state.disciples[0];
+  state.disciples.push(structuredClone(source));
+  let draws = 0;
+
+  const result = advanceNativeRelationshipProposalEvent78(state, source, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.equal(result.status, 'unknown-source-record');
+  assert.equal(result.reason, 'duplicate-person-id');
+  assert.equal(result.matchingSources, 2);
+  assert.equal(result.randomDraws, 0);
+  assert.equal(draws, 0);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, [],
+    'identity is checked before a proposal is enqueued');
+  assert.equal(source.onevent, false);
+});
+
+test('event 78 uses its field-level source inputs when unrelated relationship fields are unknown', () => {
+  const state = createGame('事件78欄位級已知性', { initialTraits: [] });
+  const source = state.disciples[0];
+  source.nativeRelationshipsKnown = false;
+  assert.equal(source.nativeConstructorListsKnown, true);
+  let draws = 0;
+
+  const knownPrefix = advanceNativeRelationshipProposalEvent78(state, source, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(knownPrefix.status, 'trigger-gate-missed');
+  assert.equal(knownPrefix.randomDraws, 2);
+  assert.equal(draws, 2, 'the mapped event-78 gates run with their exact constructor-backed fields');
+
+  source.nativeMasterKnown = false;
+  draws = 0;
+  const missingMaster = advanceNativeRelationshipProposalEvent78(state, source, () => {
+    draws += 1;
+    return 0.99;
+  });
+  assert.equal(missingMaster.status, 'unknown-source-state');
+  assert.equal(missingMaster.randomDraws, 0);
+  assert.equal(draws, 0, 'an unknown master field still stops before the event-78 random prefix');
+});
+
+test('event 78 candidate scan uses exact fields when the relationship snapshot is incomplete', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  Object.assign(source, {
+    nativeRelationshipsKnown: false,
+    nativePartnerKnown: true, partnerId: -1,
+    nativeMasterKnown: true, masterId: -1,
+    nativeLevelL: 2,
+    nativeEnemy0Known: true, enemy0: -1,
+    nativeTagsKnown: true, tags: [],
+    nativeFriendsKnown: true, friends: [candidate.id],
+    nativeRefriendsKnown: true, refriends: [candidate.id],
+    nativeGuestKnown: true, guest: false,
+    nativeOneventKnown: true, onevent: false,
+  });
+  Object.assign(candidate, {
+    nativeRelationshipsKnown: false,
+    nativePartnerKnown: true, partnerId: -1,
+    nativeAgeKnown: true, age: 20,
+    nativeMasterKnown: true, masterId: -1,
+    nativeFamiKnown: true, fami: 1,
+    nativeTagsKnown: true, tags: [],
+    nativeGuestKnown: true, guest: false,
+    nativeOneventKnown: true, onevent: false,
+  });
+
+  const rolls = [0.5, 0];
+  const result = advanceNativeRelationshipProposalEvent78(state, source, () => rolls.shift());
+
+  assert.equal(result.status, 'scheduled');
+  assert.equal(result.randomDraws, 2);
+  assert.equal(result.familyCode, 1);
   assert.deepEqual(result.payload, [78, source.id, 1, candidate.id]);
   assert.equal(source.onevent, true);
   assert.equal(candidate.onevent, true);
   assert.deepEqual(state.pendingNativeRelationshipProposals, [{
     eventId: 78, sourceId: source.id, familyCode: 1, candidateId: candidate.id, nativePromptOrder: 1,
   }]);
-  assert.equal(isValidGameSave(state), true);
+
+  state.pendingNativeRelationshipProposals = [];
+  source.onevent = false;
+  candidate.onevent = false;
+  candidate.nativeRelationshipsKnown = true;
+  candidate.nativeFamiKnown = false;
+  const unknownFamiRolls = [0.5, 0];
+  const unknownFami = advanceNativeRelationshipProposalEvent78(
+    state, source, () => unknownFamiRolls.shift(),
+  );
+  assert.equal(unknownFami.status, 'unknown-candidate-state');
+  assert.equal(unknownFami.randomDraws, 2);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+
+  candidate.nativeFamiKnown = true;
+  candidate.nativeMasterKnown = false;
+  const unknownMasterRolls = [0.5, 0];
+  const unknownMaster = advanceNativeRelationshipProposalEvent78(
+    state, source, () => unknownMasterRolls.shift(),
+  );
+  assert.equal(unknownMaster.status, 'unknown-candidate-state');
+  assert.equal(unknownMaster.randomDraws, 2);
+
+  candidate.nativeMasterKnown = true;
+  candidate.nativeGuestKnown = false;
+  const unknownCandidateGuestRolls = [0.5, 0];
+  const unknownCandidateGuest = advanceNativeRelationshipProposalEvent78(
+    state, source, () => unknownCandidateGuestRolls.shift(),
+  );
+  assert.equal(unknownCandidateGuest.status, 'unknown-candidate-state');
+  assert.equal(unknownCandidateGuest.randomDraws, 2);
+
+  source.nativeGuestKnown = false;
+  let sourceGuestDraws = 0;
+  const unknownSourceGuest = advanceNativeRelationshipProposalEvent78(state, source, () => {
+    sourceGuestDraws += 1;
+    return 0;
+  });
+  assert.equal(unknownSourceGuest.status, 'unknown-source-state');
+  assert.equal(unknownSourceGuest.reason, 'guest');
+  assert.equal(unknownSourceGuest.randomDraws, 0);
+  assert.equal(sourceGuestDraws, 0);
+});
+
+test('event 78 stops before scheduling when the candidate ID is duplicated', () => {
+  const state = game();
+  const [source, candidate] = state.disciples;
+  Object.assign(source, {
+    nativeRelationshipsKnown: false,
+    nativePartnerKnown: true, partnerId: -1,
+    nativeMasterKnown: true, masterId: -1,
+    nativeLevelL: 2,
+    nativeEnemy0Known: true, enemy0: -1,
+    nativeTagsKnown: true, tags: [],
+    nativeFriendsKnown: true, friends: [candidate.id],
+    nativeRefriendsKnown: true, refriends: [candidate.id],
+    nativeGuestKnown: true, guest: false,
+    nativeOneventKnown: true, onevent: false,
+  });
+  Object.assign(candidate, {
+    nativePartnerKnown: true, partnerId: -1,
+    nativeAgeKnown: true, age: 20,
+    nativeMasterKnown: true, masterId: -1,
+    nativeFamiKnown: true, fami: 1,
+    nativeTagsKnown: true, tags: [],
+    nativeGuestKnown: true, guest: false,
+    nativeOneventKnown: true, onevent: false,
+  });
+  state.disciples.push(structuredClone(candidate));
+
+  const rolls = [0.5, 0];
+  let draws = 0;
+  const result = advanceNativeRelationshipProposalEvent78(state, source, () => {
+    draws += 1;
+    return rolls.shift();
+  });
+
+  assert.equal(result.status, 'unknown-friend-candidate');
+  assert.equal(result.reason, 'duplicate-person-id');
+  assert.equal(result.matchingCandidates, 2);
+  assert.equal(result.randomDraws, 2);
+  assert.equal(draws, 2);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
 });
 
 test('event 78 rejects invalid raw Random.value samples without clamping or coercion', () => {
@@ -18556,7 +22503,7 @@ test('event 78 eligibility reads partnerId and leaves partner0 independent', () 
     enemy0: 0,
     partner0: -1,
     masterId: -1,
-    tags: [13],
+    tags: [],
     friends: [candidate.id],
     refriends: [candidate.id],
   });
@@ -18581,7 +22528,7 @@ test('event 78 eligibility reads partnerId and leaves partner0 independent', () 
   source.partnerId = null;
   source.partner0 = candidate.id;
   candidate.partner0 = source.id;
-  const rolls = [0.5, 0.05];
+  const rolls = [0.5, 0.0001];
   const scheduled = advanceNativeRelationshipProposalEvent78(state, source, () => rolls.shift());
   assert.equal(scheduled.status, 'scheduled', 'partner0 values do not override an unpartnered native partnerId');
 
@@ -18590,14 +22537,14 @@ test('event 78 eligibility reads partnerId and leaves partner0 independent', () 
   candidate.onevent = false;
   candidate.partnerId = source.id;
   candidate.partner0 = -1;
-  const candidateRolls = [0.5, 0.05];
+  const candidateRolls = [0.5, 0.0001];
   const rejectedCandidate = advanceNativeRelationshipProposalEvent78(state, source, () => candidateRolls.shift());
   assert.equal(rejectedCandidate.status, 'no-eligible-friend-candidate',
     'candidate partnerId excludes the candidate even when partner0 is -1');
 
   candidate.partnerId = null;
   candidate.nativeAgeKnown = false;
-  const unknownAgeRolls = [0.5, 0.05];
+  const unknownAgeRolls = [0.5, 0.0001];
   const unknownAgeCandidate = advanceNativeRelationshipProposalEvent78(state, source, () => unknownAgeRolls.shift());
   assert.equal(unknownAgeCandidate.status, 'unknown-candidate-state',
     'a friend with explicitly unknown age stays unresolved before the age-15 gate');
@@ -18722,7 +22669,7 @@ test('event 78 adday trigger applies the recovered 90% gate to a direct master p
   source.enemy0 = 0;
   source.partner0 = -1;
   source.masterId = candidate.id;
-  source.tags = [13];
+  source.tags = [];
   source.friends = [candidate.id];
   source.refriends = [candidate.id];
   candidate.partner0 = -1;
@@ -18732,14 +22679,14 @@ test('event 78 adday trigger applies the recovered 90% gate to a direct master p
   candidate.tags = [];
   candidate.guest = false;
 
-  const miss = [0.5, 0.05, 0.9];
+  const miss = [0.5, 0.0001, 0.9];
   const missed = advanceNativeRelationshipProposalEvent78(state, source, () => miss.shift());
   assert.equal(missed.status, 'no-eligible-friend-candidate');
   assert.equal(missed.randomDraws, 3);
 
   source.onevent = false;
   candidate.onevent = false;
-  const pass = [0.5, 0.05, 0.899];
+  const pass = [0.5, 0.0001, 0.899];
   const scheduled = advanceNativeRelationshipProposalEvent78(state, source, () => pass.shift());
   assert.equal(scheduled.status, 'scheduled');
   assert.equal(scheduled.randomDraws, 3);
@@ -18787,7 +22734,7 @@ function prepareNativeAddayReplacementSpousePair(state, sourceSexCode, oldPartne
   return { source, candidate, oldPartner };
 }
 
-test('adday event 142 transfers the first uniquely eligible free item and writes both personal histories', () => {
+test('adday event 142 stops before a possible gift when its native threshold is unresolved', () => {
   const state = game();
   const [source, recipient, oldPartner] = state.disciples;
   for (const person of [source, recipient, oldPartner]) {
@@ -18846,15 +22793,31 @@ test('adday event 142 transfers the first uniquely eligible free item and writes
   const draws = [0, 0.05];
   const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
 
-  assert.equal(result.status, 'gifted');
-  assert.equal(result.randomDraws, 2, 'the guaranteed setfriends branch does not consume the later one-percent roll');
-  assert.equal(result.recipientId, recipient.id);
-  assert.equal(item.nativeOwner, recipient.id);
-  assert.equal(item.onchange, true);
-  assert.deepEqual(source.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 142, source.id, recipient.id, 0, 77]);
-  assert.deepEqual(recipient.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 142, source.id, recipient.id, 0, 77]);
+  assert.equal(result.status, 'unknown-native-adday-spouse-event');
+  assert.equal(result.reason, 'event-142-threshold-reaching-definition-unresolved-at-0x00B1EF20');
+  assert.equal(result.eventId, 142);
+  assert.equal(result.randomDraws, 1);
+  assert.deepEqual(draws, [0.05], 'the unresolved gate stops before friendship draws or event 145');
+  assert.equal(item.nativeOwner, source.id, 'the possible gift is not transferred speculatively');
+  assert.equal(item.onchange, false);
+  assert.equal(source.nativeHistoryEvents.length, 0);
+  assert.equal(recipient.nativeHistoryEvents.length, 0);
+  assert.deepEqual(state.nativeHistoryEvents, []);
   assert.deepEqual(source.friends, [recipient.id]);
-  assert.ok(recipient.friends.includes(source.id));
+  assert.deepEqual(recipient.friends, []);
+  assert.equal(isValidGameSave(state), true);
+
+  item.nativeMarKnown = false;
+  const unknownMarDraws = [0, 0.05];
+  const unknownMarResult = gameApi.advanceNativeAddaySpouseRelationshipEvents(
+    state, source, () => unknownMarDraws.shift(),
+  );
+  assert.equal(unknownMarResult.status, 'unknown-native-adday-spouse-event');
+  assert.equal(unknownMarResult.reason, 'equipment-mar-0',
+    'an imported safe false projection is not enough to select a possible gift');
+  assert.equal(unknownMarResult.randomDraws, 1);
+  assert.deepEqual(unknownMarDraws, [0.05], 'unknown equipment damage stops before unresolved gate work');
+  assert.equal(item.nativeOwner, source.id);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -18874,6 +22837,8 @@ test('adday event 142 and 145 reject invalid raw Random.value samples', () => {
 
     const event145State = game();
     const event145Source = event145State.disciples[0];
+    event145Source.nativePartnerKnown = true;
+    event145Source.partnerId = -1;
     const event145Rolls = [0.5, invalidSample];
     const event145 = gameApi.advanceNativeAddaySpouseRelationshipEvents(
       event145State, event145Source, () => event145Rolls.shift(),
@@ -18885,9 +22850,24 @@ test('adday event 142 and 145 reject invalid raw Random.value samples', () => {
     assert.equal(event145Source.onevent, false);
     assert.deepEqual(event145State.nativeHistoryEvents, []);
   }
+
+  const noPairState = game();
+  const noPairSource = noPairState.disciples[0];
+  noPairSource.nativePartnerKnown = true;
+  noPairSource.partnerId = -1;
+  const noPairRolls = [0.5, 0.5];
+  const noPairResult = gameApi.advanceNativeAddaySpouseRelationshipEvents(
+    noPairState, noPairSource, () => noPairRolls.shift(),
+  );
+  assert.equal(noPairResult.status, 'not-eligible');
+  assert.equal(noPairResult.eventId, 145);
+  assert.equal(noPairResult.reason, 'source-has-no-partner');
+  assert.equal(noPairResult.randomDraws, 2, 'proven no-effect paths retain both native gate draws');
+  assert.deepEqual(noPairRolls, []);
+  assert.deepEqual(noPairState.nativeHistoryEvents, []);
 });
 
-test('adday event 145 consumes the preceding 1-in-360 gate and queues the native participant order', () => {
+test('adday event 145 stops before a proposal when its native threshold is unresolved', () => {
   const state = game();
   const [source, candidate, oldPartner] = state.disciples;
   for (const person of [source, candidate, oldPartner]) {
@@ -18930,17 +22910,62 @@ test('adday event 145 consumes the preceding 1-in-360 gate and queues the native
   const draws = [0.9, 0.0001, 0.5];
   const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
 
-  assert.equal(result.status, 'scheduled');
-  assert.equal(result.randomDraws, 3);
-  assert.deepEqual(state.pendingNativeRelationshipProposals, [{
-    eventId: 145,
-    sourceId: candidate.id,
-    candidateId: source.id,
-    nativePromptOrder: 1,
-  }]);
-  assert.equal(source.onevent, true);
-  assert.equal(candidate.onevent, true);
+  assert.equal(result.status, 'unknown-native-adday-spouse-event');
+  assert.equal(result.reason, 'event-145-threshold-reaching-definition-unresolved-at-0x00B1F1CC');
+  assert.equal(result.eventId, 145);
+  assert.equal(result.randomDraws, 2);
+  assert.deepEqual(draws, [0.5], 'the possible proposal outcome draw is not consumed speculatively');
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.equal(state.nativeHistoryEvents.length, 0);
   assert.equal(isValidGameSave(state), true);
+});
+
+test('adday event 142/145 use known friend lists when broader relationship snapshots are incomplete', () => {
+  const state = game();
+  const { source, candidate } = prepareNativeAddayReplacementSpousePair(state, 3, 100);
+  source.nativeRelationshipsKnown = false;
+  candidate.nativeRelationshipsKnown = false;
+
+  const draws = [0.9, 0.0001];
+  const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
+
+  assert.equal(result.status, 'unknown-native-adday-spouse-event');
+  assert.equal(result.reason, 'event-145-threshold-reaching-definition-unresolved-at-0x00B1F1CC');
+  assert.equal(result.eventId, 145);
+  assert.equal(result.randomDraws, 2);
+  assert.deepEqual(draws, []);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+  assert.deepEqual(state.nativeHistoryEvents, []);
+
+  const unknownSourceState = game();
+  const unknownSourcePair = prepareNativeAddayReplacementSpousePair(unknownSourceState, 3, 100);
+  unknownSourcePair.source.nativeRelationshipsKnown = false;
+  unknownSourcePair.source.nativeFriendsKnown = false;
+  const unknownSource = gameApi.advanceNativeAddaySpouseRelationshipEvents(
+    unknownSourceState, unknownSourcePair.source, () => 0.9,
+  );
+  assert.equal(unknownSource.status, 'unknown-native-adday-spouse-event');
+  assert.equal(unknownSource.reason, 'source-friends');
+  assert.equal(unknownSource.eventId, 142);
+  assert.equal(unknownSource.randomDraws, 1);
+
+  const unknownCandidateState = game();
+  const unknownCandidatePair = prepareNativeAddayReplacementSpousePair(unknownCandidateState, 3, 100);
+  unknownCandidatePair.source.nativeRelationshipsKnown = false;
+  unknownCandidatePair.candidate.nativeRelationshipsKnown = false;
+  unknownCandidatePair.candidate.nativeFriendsKnown = false;
+  const unknownCandidateRolls = [0.9, 0.0001];
+  const unknownCandidate = gameApi.advanceNativeAddaySpouseRelationshipEvents(
+    unknownCandidateState, unknownCandidatePair.source, () => unknownCandidateRolls.shift(),
+  );
+  assert.equal(unknownCandidate.status, 'unknown-native-adday-spouse-event');
+  assert.equal(unknownCandidate.reason, 'candidate-friends');
+  assert.equal(unknownCandidate.eventId, 145);
+  assert.equal(unknownCandidate.randomDraws, 2);
 });
 
 test('adday event 145 rejects a candidate by person.partner even when _partner0 is unpartnered', () => {
@@ -18952,10 +22977,12 @@ test('adday event 145 rejects a candidate by person.partner even when _partner0 
   const draws = [0.9, 0.0001, 0.5];
   const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
 
-  assert.equal(result.status, 'not-eligible');
+  assert.equal(result.status, 'unknown-native-adday-spouse-event');
+  assert.equal(result.reason, 'event-145-threshold-reaching-definition-unresolved-at-0x00B1F1CC');
   assert.equal(result.eventId, 145);
-  assert.equal(result.reason, 'candidate-already-partnered');
-  assert.equal(result.randomDraws, 3);
+  assert.equal(result.randomDraws, 2);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
 });
 
 test('adday event 145 does not infer the source partner from _partner0 when person.partner is unknown', () => {
@@ -18970,162 +22997,256 @@ test('adday event 145 does not infer the source partner from _partner0 when pers
 
   assert.equal(result.status, 'unknown-native-adday-spouse-event');
   assert.equal(result.reason, 'source-partner');
-  assert.equal(result.eventId, 145);
-  assert.equal(result.randomDraws, 2);
+  assert.equal(result.eventId, 142);
+  assert.equal(result.randomDraws, 1);
 });
 
-test('adday event 144 applies its recovered replacement-spouse result on both native alternate routes', () => {
-  for (const scenario of [
-    { oldPartnerMasterId: 100, outcomeRoll: 0.099, route: 'outcome-below-0.1' },
-    { oldPartnerMasterId: -1, outcomeRoll: 0.5, route: 'old-partner-master-minus-one' },
-  ]) {
+test('adday event 143/144 routes remain unapplied behind the unresolved event-145 threshold', () => {
+  for (const sexCode of [3, 4]) {
     const state = game();
-    const { source, candidate } = prepareNativeAddayReplacementSpousePair(state, 4, scenario.oldPartnerMasterId);
-    const draws = [0.9, 0.0001, scenario.outcomeRoll];
+    const { source, candidate } = prepareNativeAddayReplacementSpousePair(state, sexCode, 100);
+    const sourceTags = [...source.tags];
+    const sourceFriends = [...source.friends];
+    const candidateFriends = [...candidate.friends];
+    const candidateEnemies = [...candidate.enemies];
+    const draws = [0.9, 0.0001, 0.05];
+
     const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
 
-    assert.equal(result.status, 'alternate-applied');
-    assert.equal(result.eventId, 144);
-    assert.equal(result.route, scenario.route);
-    assert.equal(result.presentationStatus, 'event144-personal-and-sect-chronicle-renderers-mapped');
-    assert.equal(result.randomDraws, 3);
-    assert.deepEqual(candidate.friends, [], 'X20.defriends(X19.id) removes the candidate-side friend entry');
-    assert.deepEqual(source.refriends, [], 'defriends removes X20 from the source refriends list');
-    assert.deepEqual(candidate.enemies, [source.id], 'the native branch adds the source to X20.enemy');
-    assert.deepEqual(candidate.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 144, candidate.id, source.id]);
-    assert.deepEqual(source.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 144, candidate.id, source.id]);
-    assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [144, candidate.id, source.id]);
+    assert.equal(result.status, 'unknown-native-adday-spouse-event');
+    assert.equal(result.reason, 'event-145-threshold-reaching-definition-unresolved-at-0x00B1F1CC');
+    assert.equal(result.eventId, 145);
+    assert.equal(result.randomDraws, 2);
+    assert.deepEqual(draws, [0.05], 'the event-143/144 outcome draw is not consumed speculatively');
+    assert.deepEqual(source.tags, sourceTags);
+    assert.deepEqual(source.friends, sourceFriends);
+    assert.equal(source.guest, false);
+    assert.equal(source.leave, false);
+    assert.equal(source.fami, 2);
+    assert.equal(candidate.alive, true);
+    assert.deepEqual(candidate.friends, candidateFriends);
+    assert.deepEqual(candidate.enemies, candidateEnemies);
+    assert.equal(source.nativeHistoryEvents.length, 0);
+    assert.equal(candidate.nativeHistoryEvents.length, 0);
+    assert.deepEqual(state.nativeHistoryEvents, []);
+    assert.deepEqual(state.pendingNativeRelationshipProposals, []);
     assert.equal(isValidGameSave(state), true);
   }
 });
 
-test('adday event 143 applies recovered guest and leave effects with an explicit opaque event-83 reference', () => {
-  for (const scenario of [
-    { oldPartnerMasterId: 100, outcomeRoll: 0.05, route: 'outcome-below-0.1' },
-    { oldPartnerMasterId: -1, outcomeRoll: 0.5, route: 'old-partner-master-minus-one' },
+test('advanceSeason stops later roster draws after an unresolved spouse adday gate', () => {
+  for (const [invalidAt, reason, consumedDraws] of [
+    [10, 'event-142-gate-roll', 1],
+    [11, 'event-145-gate-roll', 2],
   ]) {
     const state = game();
-    const { source, candidate } = prepareNativeAddayReplacementSpousePair(
-      state, 3, scenario.oldPartnerMasterId,
-    );
-    const relative = state.disciples[3];
-    markCompleteNativeRelationships(relative);
-    Object.assign(source, {
-      tags: [15], fami: 2,
-      nativeEquipmentSlotsKnown: [true, true, true, true, true],
+    for (const [index, person] of state.disciples.entries()) {
+      Object.assign(person, {
+        age: 18,
+        nativeAgeKnown: true,
+        nativeLevelL: person.realm,
+        nativeTagsKnown: true,
+        tags: [],
+        nativeRelationshipsKnown: true,
+        nativePartnerKnown: true,
+        partnerId: -1,
+        nativePartner0Known: true,
+        partner0: -1,
+        nativePar0Known: true,
+        par0: -1,
+        nativeEnemy0Known: true,
+        enemy0: -1,
+        nativeEnemyListKnown: true,
+        enemies: [],
+        nativeMasterKnown: true,
+        masterId: -1,
+        nativeFatherKnown: true,
+        fatherId: -1,
+        nativeMotherKnown: true,
+        motherId: -1,
+        nativeChildrenKnown: true,
+        childrenIds: [],
+        nativeApprenticesKnown: true,
+        apprenticeIds: [],
+        nativeFriendsKnown: true,
+        friends: [],
+        refriends: [],
+        nativePetIdKnown: true,
+        nativePetId: -1,
+        nativeFlags: [],
+        sexCode: index % 2 === 0 ? 3 : 4,
+        onevent: false,
+        leave: false,
+        guest: false,
+        isPet: false,
+        fly: false,
+        nativeJob: 1,
+        linggenId: 6,
+      });
+    }
+    const [source, candidate] = state.disciples;
+    // The opposite-sex partner route returns before pet draws, allowing the
+    // scripted invalid value to land in the later 142/145 spouse gates.
+    source.partnerId = candidate.id;
+    candidate.partnerId = source.id;
+    const laterRosterIds = state.disciples.slice(1)
+      .filter(({ isPet }) => isPet !== true)
+      .map(({ id }) => id);
+    let rawDraws = 0;
+    const seasonRng = () => {
+      rawDraws += 1;
+      return rawDraws === invalidAt ? null : 0.99;
+    };
+    seasonRng.rangeInt = (minInclusive) => minInclusive;
+
+    const result = advanceSeason(state, seasonRng);
+    const unknown = result.nativeAddaySpouseRelationshipUnknowns
+      .find(({ personId }) => personId === source.id);
+
+    assert.equal(unknown?.status, 'unknown-native-adday-spouse-event');
+    assert.equal(unknown?.reason, reason);
+    assert.deepEqual(result.nativeAddayRngOrderStop, {
+      sourcePersonId: source.id,
+      callSite: 'adday-spouse-relationship',
+      unresolvedStatus: 'unknown-native-adday-spouse-event',
+      consumedDraws,
+      drawCountUnknown: false,
     });
-    const gear = addNativeSoulTestGear(state, source, { nativeId: 3501 });
-    gear.nativeOwnerKnown = true;
-    Object.assign(candidate, {
+    assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId), laterRosterIds);
+    assert.equal(rawDraws, invalidAt, 'later roster entries do not draw from the unresolved stream');
+  }
+});
+
+function prepareAdvanceSeasonEvent143Fixture() {
+  const state = game();
+  state.disciples = state.disciples.slice(0, 3);
+  state.nextDiscipleId = 4;
+  for (const [index, person] of state.disciples.entries()) {
+    Object.assign(person, {
+      age: 18,
+      nativeAgeKnown: true,
+      nativeLevelL: 2,
+      nativeTagsKnown: true,
+      tags: [],
+      nativeRelationshipsKnown: true,
+      nativePartnerKnown: true,
+      partnerId: -1,
+      nativePartner0Known: true,
+      partner0: -1,
+      nativePar0Known: true,
+      par0: -1,
+      nativeEnemy0Known: true,
+      enemy0: -1,
+      nativeEnemyListKnown: true,
+      enemies: [],
+      nativeMasterKnown: true,
       masterId: -1,
-      fatherId: relative.id,
+      nativeFatherKnown: true,
+      fatherId: -1,
+      nativeMotherKnown: true,
       motherId: -1,
+      nativeChildrenKnown: true,
       childrenIds: [],
+      nativeApprenticesKnown: true,
       apprenticeIds: [],
+      nativeFriendsKnown: true,
+      friends: [],
       refriends: [],
-    });
-    Object.assign(relative, {
-      alive: true,
+      nativePetIdKnown: true,
+      nativePetId: -1,
+      nativeFlags: [],
+      sexCode: index === 0 ? 3 : 4,
+      onevent: false,
       leave: false,
       guest: false,
       isPet: false,
+      fly: false,
+      nativeJob: 1,
+      linggenId: 6,
+      nativeOverviewEligibilityKnown: true,
+      nativeAppearance: Array(22).fill(0),
+      nativeEquipmentSlotsKnown: [true, true, true, true, true],
+      equipmentIds: [null, null, null, null, null],
+      fami: 2,
       feel: 100,
-      nativeRelationshipsKnown: true,
     });
-    const draws = [0.9, 0.0001, scenario.outcomeRoll, 0.05, 0.5, 0.95];
-
-    const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => draws.shift());
-
-    assert.equal(result.status, 'unknown-native-adday-spouse-event-partial');
-    assert.equal(result.eventId, 143);
-    assert.equal(result.route, scenario.route);
-    assert.equal(result.presentationStatus,
-      'event83-and-143-personal-and-sect-renderers-mapped;W22-runtime-low-word-unknown');
-    assert.equal(result.randomDraws, 6);
-    assert.ok(result.unresolvedEffects.includes('event-83-W22-runtime-low-word-ASLR-value'));
-    assert.deepEqual(candidate.friends, []);
-    assert.deepEqual(source.refriends, []);
-    assert.deepEqual(candidate.enemies, [source.id]);
-    assert.deepEqual(source.tags, [15, 15], 'native addtag appends without checking for an existing tag');
-    assert.equal(source.fami, 7);
-    assert.equal(source.guest, true);
-    assert.equal(source.leave, true);
-    assert.equal(source.nativeOnChange, true, 'native setter calls mark the source record changed');
-    assert.equal(source.eventNum, 61);
-    assert.equal(gear.nativeOwner, -2, 'leavec0 releases each equipped source item');
-    assert.equal(candidate.alive, false);
-    assert.equal(candidate.leave, true);
-    assert.equal(candidate.partner0, source.id);
-    assert.equal(candidate.nativeOnChange, true, 'set_live/set_leave/set_partner0 mark the candidate changed');
-    assert.deepEqual(state.nativeDeadPersonIds, [candidate.id],
-      'set_live(false) queues this person while dns.onload is false');
-    assert.deepEqual(result.event83History.payload, [83, source.id, -0x80000000]);
-    assert.deepEqual(result.event83History.personalHistoryOwners, [candidate.id, source.id]);
-    assert.equal(result.event83History.nativeNameReferenceValueKnown, false);
-    assert.deepEqual(candidate.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 83, source.id, -0x80000000]);
-    assert.deepEqual(source.nativeHistoryEvents.at(-1).nativeInputPayload, [9, 83, source.id, -0x80000000]);
-    assert.equal(candidate.nativeHistoryEvents.at(-1).nativeOpaqueNameReference.preferredSlotVa, '0x1e34008');
-    assert.equal(candidate.nativeHistoryEvents.at(-1).nativeOpaqueNameReference.valueKnown, false);
-    assert.equal(relative.feel, 90);
-    assert.equal(relative.nativeOnChange, true);
-    assert.equal(relative.nativeHistoryEvents.at(-1).eventId, 68);
-    assert.equal(relative.nativeHistoryEvents.at(-1).relationCode, 5);
-    assert.equal(relative.nativeHistoryEvents.at(-1).sourcePersonId, candidate.id);
-    assert.deepEqual(source.nativeHistoryEvents.at(-2).nativeInputPayload, [9, 143, candidate.id, source.id]);
-    assert.deepEqual(candidate.nativeHistoryEvents.at(-2).nativeInputPayload, [9, 143, candidate.id, source.id]);
-    assert.deepEqual(state.nativeHistoryEvents.map(({ eventId }) => eventId), [143, 83, 68]);
-    assert.deepEqual(state.nativeHistoryEvents[1].payload, [83, source.id, -0x80000000]);
-    assert.equal(isValidGameSave(state), true);
   }
+  const [source, candidate, oldPartner] = state.disciples;
+  source.partnerId = oldPartner.id;
+  source.partner0 = oldPartner.id;
+  source.friends = [candidate.id];
+  source.refriends = [candidate.id];
+  source.nativeAppearance[5] = 3;
+  source.tags = [15];
+  candidate.partnerId = -1;
+  candidate.friends = [source.id];
+  candidate.nativeAppearance[5] = 3;
+  oldPartner.alive = false;
+  oldPartner.partner0 = source.id;
+  oldPartner.partnerId = source.id;
+  oldPartner.masterId = -1;
+  oldPartner.sexCode = 3;
+  oldPartner.nativeAppearance[5] = 3;
+  return { state, source, candidate, oldPartner };
+}
+
+test('advanceSeason stops later roster draws after an event 143 RNG-order gap', () => {
+  const { state, source, candidate, oldPartner } = prepareAdvanceSeasonEvent143Fixture();
+
+  let rawDraws = 0;
+  let invalidDraw = null;
+  const seasonRng = () => {
+    rawDraws += 1;
+    if (source.guest === true && invalidDraw === null) {
+      invalidDraw = rawDraws;
+      return null;
+    }
+    return 0.99;
+  };
+  seasonRng.rangeInt = (minInclusive) => minInclusive;
+
+  const result = advanceSeason(state, seasonRng);
+  const unresolved = result.nativeAddaySpouseRelationshipUnknowns
+    .find(({ personId }) => personId === source.id);
+
+  assert.equal(unresolved?.status, 'unknown-native-adday-spouse-event-partial');
+  assert.equal(unresolved?.eventId, 143);
+  assert.ok(unresolved.unresolvedEffects.includes('guestevent-enemy-list-rng-order'));
+  assert.deepEqual(result.nativeAddayRngOrderStop, {
+    sourcePersonId: source.id,
+    callSite: 'event113-event143-unresolved-rng-tail',
+    unresolvedStatus: 'unknown-native-adday-spouse-event-partial',
+    consumedDraws: unresolved.randomDraws,
+    drawCountUnknown: false,
+  });
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ personId }) => personId), [candidate.id],
+    'the dead non-leaving old partner takes root.ctoday advance-only and has no later adday RNG to skip');
+  assert.equal(rawDraws, invalidDraw, 'later roster entries cannot draw after the unresolved event-143 tail');
 });
 
-test('adday event 143 fails closed at the leavec master RNG draw after preserving the known prefix', () => {
-  const state = game();
-  const { source, candidate } = prepareNativeAddayReplacementSpousePair(state, 3, 100);
-  const master = state.disciples[3];
-  markCompleteNativeRelationships(master);
-  Object.assign(source, {
-    tags: [15], fami: 2,
-    nativeEquipmentSlotsKnown: [true, true, true, true, true],
-  });
-  const gear = addNativeSoulTestGear(state, source, { nativeId: 3502 });
-  gear.nativeOwnerKnown = true;
-  Object.assign(candidate, {
-    masterId: master.id,
-    fatherId: master.id,
-    motherId: -1,
-    childrenIds: [],
-    apprenticeIds: [],
-    refriends: [],
-  });
-  Object.assign(master, {
-    alive: true, leave: false, guest: false, isPet: false,
-    feel: 100, nativeRelationshipsKnown: false, nativeApprenticesKnown: true,
-    nativeConstructorListsKnown: false, apprenticeIds: [candidate.id],
-  });
-  const draws = [0.9, 0.0001, 0.05, 0.05, 0.5, 0.95, null];
-  let drawCount = 0;
+test('advanceSeason keeps later roster draws when event 143 only lacks the event-83 opaque value', () => {
+  const { state, source } = prepareAdvanceSeasonEvent143Fixture();
+  let rawDraws = 0;
+  const seasonRng = () => {
+    rawDraws += 1;
+    return 0.99;
+  };
+  seasonRng.rangeInt = (minInclusive) => minInclusive;
 
-  const result = gameApi.advanceNativeAddaySpouseRelationshipEvents(state, source, () => {
-    drawCount += 1;
-    return draws.shift();
-  });
+  const result = advanceSeason(state, seasonRng);
+  const unresolved = result.nativeAddaySpouseRelationshipUnknowns
+    .find(({ personId }) => personId === source.id);
 
-  assert.equal(result.status, 'unknown-native-adday-spouse-event-partial');
-  assert.equal(result.eventId, 143);
-  assert.equal(drawCount, 7, 'the seventh sample is the leavec master-probability draw');
-  assert.equal(result.relationshipEffects.status, 'unknown-rng');
-  assert.equal(result.relationshipEffects.randomStage, 'master-relationship');
-  assert.deepEqual(result.relationshipEffects.unresolvedRelationshipIds, [master.id]);
-  assert.ok(result.unresolvedEffects.includes('leavec-master-relationship-rng-unknown'));
-  assert.equal(master.feel, 100, 'null does not fabricate an event-68 master penalty');
-  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 68), false,
-    'the invalid master sample stops before applying the master or later father relation');
-  assert.equal(gear.nativeOwner, -2, 'the preceding leavec0 gear transfer remains applied');
-  assert.equal(isValidGameSave(state), true);
+  assert.equal(unresolved?.status, 'unknown-native-adday-spouse-event-partial');
+  assert.equal(unresolved?.eventId, 143);
+  assert.deepEqual(unresolved?.unresolvedEffects, ['event-83-W22-runtime-low-word-ASLR-value']);
+  assert.equal(result.nativeAddayRngOrderStop, null,
+    'the opaque history value does not make the shared RNG order unknown');
+  assert.ok(rawDraws > unresolved.randomDraws,
+    'the later roster continues after the known RNG tail is fully consumed');
 });
 
-test('advanceSeason schedules a saved event-78 proposal for a fully known native friend pair', () => {
+test('advanceSeason stops adday after the unresolved tag-13 event-78 threshold', () => {
   const state = game();
   const [source, candidate] = state.disciples;
   for (const [index, person] of [source, candidate].entries()) {
@@ -19146,14 +23267,37 @@ test('advanceSeason schedules a saved event-78 proposal for a fully known native
   candidate.tags = [];
   candidate.guest = false;
 
-  const result = advanceSeason(state, () => 0.05);
+  let rawDraws = 0;
+  const result = advanceSeason(state, () => { rawDraws += 1; return 0.05; });
 
-  assert.equal(result.nativeRelationshipProposalEvents.length, 1);
-  assert.deepEqual(state.pendingNativeRelationshipProposals, [{
-    eventId: 78, sourceId: source.id, familyCode: 1, candidateId: candidate.id, nativePromptOrder: 1,
-  }]);
-  assert.equal(source.onevent, true);
-  assert.equal(candidate.onevent, true);
+  assert.deepEqual(result.nativeRelationshipProposalEvents, []);
+  assert.equal(result.nativeRelationshipProposalUnknowns.length, 1);
+  assert.equal(result.nativeRelationshipProposalUnknowns[0].status, 'unknown-tag13-proposal-threshold');
+  assert.deepEqual(result.nativeEvent81ProposalEvents, []);
+  assert.deepEqual(result.nativeEvent81ProposalUnknowns, []);
+  assert.equal(result.nativeAddayRngOrderStop.callSite, 'event78-relationship-proposal');
+  assert.equal(result.nativeAddayRngOrderStop.consumedDraws, 2);
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map((entry) => ({
+    personId: entry.personId,
+    sourcePersonId: entry.sourcePersonId,
+    callSite: entry.callSite,
+    status: entry.status,
+  })), state.disciples
+    .filter(({ id }) => id !== source.id)
+    .map(({ id }) => ({
+      personId: id,
+      sourcePersonId: source.id,
+      callSite: 'event78-relationship-proposal',
+      status: 'adday-skipped-after-unresolved-shared-rng-prefix',
+    })), 'all later adday callbacks remain skipped');
+  assert.equal(rawDraws, 8,
+    'the six earlier xun draws and the two source gates are the full observed prefix');
+  assert.deepEqual(result.nativeAddayRngOrderSkippedPeople.map(({ cdayMoneyStatus }) => cdayMoneyStatus),
+    ['job-exempt', 'unknown-native-level', 'job-exempt'],
+    'later cday money checks are represented separately from skipped adday callbacks');
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+  assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -19167,7 +23311,7 @@ test('advanceSeason applies shared family-7 event 122/123 effects and returns be
     state.disciples = [source, familySevenFriend];
     markKnownNoPartner(source);
     Object.assign(source, {
-      fly: true,
+      fly: false,
       feel: 100,
       nativeLevelL: 2,
       nativeAppearance: Array(22).fill(0),
@@ -19186,15 +23330,19 @@ test('advanceSeason applies shared family-7 event 122/123 effects and returns be
       eventNum: 0,
       eventTime: 0,
     });
-    let draws = 0;
-    const rolls = [0, sideEventRoll, 0.2, 0.2, 0.2];
+    let event78Draws = 0;
 
     const result = advanceSeason(state, () => {
-      draws += 1;
-      return rolls.shift() ?? 0.2;
+      const stack = new Error().stack ?? '';
+      if (stack.includes('advanceNativeRelationshipProposalEvent78')) {
+        event78Draws += 1;
+        return event78Draws === 1 ? 0 : sideEventRoll;
+      }
+      return 0.99;
     });
 
-    assert.equal(draws, 2, 'the family-7 event consumes two draws then returns before later adday paths');
+    assert.equal(event78Draws, 2,
+      'earlier adday gates miss, then the family-7 event consumes its two draws and returns');
     assert.equal(result.nativeAddayNoPartnerEvents.length, 1);
     const familyEvent = result.nativeAddayNoPartnerEvents[0];
     assert.equal(familyEvent.status, `applied-event-${eventId}`);
@@ -19295,6 +23443,7 @@ test('event 34 preserves source-side defriends before reciprocal refriends data 
   const [benefactor, candidate] = state.disciples;
   const guest = createNativeAddayGuest(state, benefactor, () => 0).person;
   state.disciples.push(guest);
+  state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
   for (const person of [guest, benefactor]) {
     markCompleteNativeRelationships(person);
     person.sexCode = person.id === guest.id ? 3 : 3;
@@ -19481,7 +23630,13 @@ test('event 179 uses one level roll, preserves occupied gear slots, and validate
       occupiedGearId = existingGear.id;
     }
     state.disciples.push(guest);
-    const rolls = [...Array(6).fill(0.99), levelRoll, ...Array(240).fill(0.99)];
+    // The season integration reaches the guest expiry only after ordinary
+    // roster callbacks. Give each callback the level snapshot those native
+    // gates require instead of letting an unknown level stop the shared RNG.
+    state.disciples.forEach((person) => { person.nativeLevelL ??= person.realm; });
+    // Earlier source/person callbacks consume this known 24-draw prefix before
+    // the guest's event-179 equipment-level roll is reached.
+    const rolls = [...Array(24).fill(0.99), levelRoll, ...Array(240).fill(0.99)];
     const result = advanceSeason(state, () => rolls.shift() ?? 0.99);
     return { state, source, guest, occupiedGearId, resolution: result.nativeGuestEvent179Resolutions[0] };
   };
@@ -19522,6 +23677,8 @@ test('native fallin preserves prior links and reports malformed RNG instead of c
     status: 'unknown-rng',
     friendshipAdditions: 0,
     relationshipStage: 'candidate-to-source',
+    randomDraws: 1,
+    randomOrderKnown: false,
     reason: 'random-value-out-of-range',
     invalidRandomValue: '0.5',
   });
@@ -19582,6 +23739,9 @@ test('event 179 stops gift history and follow-up after unknown fallin, level, or
     assert.equal(state.equipment.length, originalEquipmentCount, 'invalid generation must not append an item');
     assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 179), false,
       'an unknown reward must not write gift history');
+    assert.equal(result.nativeAddayRngOrderStop.sourcePersonId, guest.id);
+    assert.equal(result.nativeAddayRngOrderStop.callSite, 'guest-event-179-expiry');
+    assert.equal(result.nativeAddayRngOrderStop.drawCountUnknown, true);
     if (scenario.additions > 0) {
       assert.deepEqual(source.friends, [guest.id], 'a known earlier relationship effect is retained');
     } else {
@@ -19608,6 +23768,7 @@ test('event 179 stops gift history and follow-up after unknown fallin, level, or
   assert.equal(state.equipment.length, initialEquipmentCount);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 179), false);
   assert.deepEqual(source.friends, []);
+  assert.equal(result.nativeAddayRngOrderStop.callSite, 'guest-event-179-expiry');
 });
 
 test('event 567 applies the native -10 feel branch and distinct 571/572 history IDs', () => {
@@ -19623,7 +23784,7 @@ test('event 567 applies the native -10 feel branch and distinct 571/572 history 
     guest.feel = 25;
     guest.eventTime = 1;
     state.disciples.forEach((disciple) => { disciple.age = 17; });
-    state.disciples.push(guest);
+    state.disciples = [guest, ...state.disciples.filter((person) => person !== guest)];
     const resolutionSeason = currentSeasonLabel(state);
 
     const result = advanceSeason(state, () => 0.99);

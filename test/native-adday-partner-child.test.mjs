@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, createNativeAddayPartnerChild } from '../src/game.mjs';
+import {
+  createGame,
+  createNativeAddayPartnerChild,
+  isValidNativePersonHistoryRecord,
+} from '../src/game.mjs';
 
 function eligiblePartnerChildState() {
   const game = createGame('伴侶生後代測試');
@@ -9,8 +13,16 @@ function eligiblePartnerChildState() {
   Object.assign(source, {
     alive: true,
     guest: false,
+    isPet: false,
     leave: false,
     fly: false,
+    onevent: false,
+    nativeLiveKnown: true,
+    nativeOneventKnown: true,
+    nativeIsPetKnown: true,
+    nativeGuestKnown: true,
+    nativeFlyKnown: true,
+    nativeLeaveKnown: true,
     nativeLevelL: 1,
     linggenId: 4,
     sexCode: 3,
@@ -28,6 +40,13 @@ function eligiblePartnerChildState() {
     guest: false,
     leave: false,
     fly: false,
+    onevent: false,
+    nativeLiveKnown: true,
+    nativeOneventKnown: true,
+    nativeIsPetKnown: true,
+    nativeGuestKnown: true,
+    nativeFlyKnown: true,
+    nativeLeaveKnown: true,
     nativeLevelL: 2,
     linggenId: 3,
     sexCode: 4,
@@ -113,6 +132,19 @@ test('person.addday partner-child branch gates and links a partial newborn to bo
   assert.equal(faces.get(result.person.id), result.person.nativeAppearance);
   assert.equal(result.person.nativeFaceSaveQueued, true);
   assert.ok(game.disciples.includes(result.person));
+
+  const personalHistories = [
+    source.nativeHistoryEvents.at(-1),
+    partner.nativeHistoryEvents.at(-1),
+    result.person.nativeHistoryEvents.at(-1),
+  ];
+  assert.deepEqual(personalHistories.map(({ payload }) => payload), [
+    [88, partner.id, result.person.id],
+    [88, source.id, result.person.id],
+    [87],
+  ]);
+  assert.ok(personalHistories.every(isValidNativePersonHistoryRecord),
+    'the two event-88 parent rows and compact event-87 child row must validate for local saves');
 });
 
 test('partner-child chance and child-count gates stop before creating records', () => {

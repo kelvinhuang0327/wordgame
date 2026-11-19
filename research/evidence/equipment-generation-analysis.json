@@ -178,13 +178,13 @@
       "src/game.mjs",
       "src/main.mjs"
     ],
-    "behavior": "Uses the native category table, localized labels, effect count and candidate IDs, the 11-slot myobj.effect vector, recovered base values, level multiplier, per-draw hundredth truncation, reconstructed eight-entry cond.c1 generation, and native breakthrough/cultivation/attack effect labels. Repair uses the native repaircost rows, verifies all resource balances before debit, clears the mar damage flag, and sets the native soulb flag after a successful repair.",
+    "behavior": "Uses the native category table, localized labels, effect count and candidate IDs, the 11-slot myobj.effect vector, recovered base values, level multiplier, per-draw hundredth truncation, reconstructed eight-entry cond.c1 generation, and native breakthrough/cultivation/attack effect labels. Repair uses the native repaircost rows, verifies all resource balances before debit, clears the mar damage flag, and sets equip.onchange; it does not write equip.soulb. For a live owner with an empty matching category slot, root.repair calls person.setequip(type, id), which writes the slot and rebuilds equipment/legacy effects.",
     "deterministic_test": "test/game.test.mjs: native equipment categories and randomized effect values follow recovered tables"
   },
   "remaining_unknowns": [
     "The meaning and non-generation read/write paths of equip.facekey/equip.facevalue remain unresolved; they are separate List<String>/List<Int32> fields and are not the myobj.effect vector generated here.",
     "UnityEngine.Random state and exact float sampling distribution are not reproduced by the JavaScript prototype.",
-    "The exact native subtype-selection source and complete equip.initname output template have not been recovered; generated display names are labeled estimates.",
+    "The root.ctypes constructor values, category index read, and float-to-Int32 truncation are statically recovered in native-createquip-cttypes-analysis.json; whether scene loading overrides those constructor defaults remains unresolved in native-createquip-cttypes-load-analysis.json. The equip.get_name/equip.initname name template, two Random.Range(int,int) calls over 93 suffix indices, and conditional soulname write are statically recovered in native-equip-get-name-analysis.json. Concrete generated output remains conditional on unresolved Unity RNG state and any effective cttypes override.",
     "Localized names support effect IDs, and person.cday write sites for effects 9 and 10 are mapped to _lvupdrate and _work[2]. The effect-10 multiplier is reproduced and displayed; native work-type 2 is localized as 秘境探索, and root selection/preview/target-speed methods read the indexed _work rate. The local v19 prototype has a playable team/progress/completion slice; exact native pacing and reward settlement remain unresolved. Consumers for effects 4–7 are not yet verified.",
     "No controlled original-app crafting input/output comparison was available; Frida attach was denied and the selected REA decompiler providers are unavailable.",
     "The native gameplay path that sets mar and the exact eligibility/display flow for repair have not been compared at runtime."
@@ -235,11 +235,19 @@
         ]
       ]
     },
+    "field_layout": {
+      "equip.onchange_offset": "0x28",
+      "equip.soulb_offset": "0x29",
+      "equip.mar_offset": "0x40",
+      "source": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs"
+    },
     "state_writes": {
       "mar_false_store_va": "0x00B9A6D0",
-      "soulb_true_store_va": "0x00B9A6D8",
+      "onchange_true_store_va": "0x00B9A6D8",
+      "soulb_written_by_repair": false,
+      "owner_slot_restore_call": "person.setequip(type, id) @ 0x00B3F4B0 when owner is live and person.equip[type] == -1",
       "persistence_and_ui_refresh_follow": true
     },
-    "confidence": "derived from native method disassembly and the recovered repaircost table; not a controlled runtime observation"
+    "confidence": "field writes are derived from the same-build equip declaration and root.repair disassembly; behavior was not controlled-runtime observed"
   }
 }

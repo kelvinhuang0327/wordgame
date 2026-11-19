@@ -88,6 +88,28 @@ function event51Rng() {
   return nativeCreationRng(0.1);
 }
 
+test('automatic recruitment stops before RNG when the caller ID is duplicated in the local roster', () => {
+  const { game, caller, persons0 } = eligibleRouteState();
+  const duplicate = structuredClone(caller);
+  game.disciples.push(duplicate);
+  const beforePersonIds = game.disciples.map(({ id }) => id);
+  const beforeEquipmentCount = game.equipment.length;
+  let draws = 0;
+
+  const result = createNativeAutoRecruitment(game, caller, persons0, () => {
+    draws += 1;
+    return 0;
+  });
+
+  assert.equal(result.status, 'unknown-caller-identity');
+  assert.equal(result.reason, 'duplicate-person-id');
+  assert.equal(result.matchingCallers, 2);
+  assert.equal(draws, 0, 'ambiguous identity is detected before native RNG gates');
+  assert.deepEqual(game.disciples.map(({ id }) => id), beforePersonIds);
+  assert.equal(game.equipment.length, beforeEquipmentCount);
+  assert.deepEqual(game.pendingNativeAutoRecruitments, []);
+});
+
 test('automatic recruitment preserves strict chance gates and counts live apprentices through checklive', () => {
   const { game, caller, persons0 } = eligibleRouteState();
   const exactChance = createNativeAutoRecruitment(game, caller, persons0, () => NATIVE_AUTO_RECRUITMENT_CHANCE);
@@ -470,6 +492,7 @@ test('event51 proposal persists and acceptance applies the mapped event52 state 
     payloadOffset: 1,
     payload: [52, caller.id, offer.person.id],
     nativeInputPayload: [1, 52, caller.id, offer.person.id],
+    nativeHistorySequence: 0,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: caller.nativeHistoryEvents.at(-1).season,
@@ -481,12 +504,15 @@ test('event51 proposal persists and acceptance applies the mapped event52 state 
     payloadOffset: 1,
     payload: [51, offer.person.age, caller.id],
     nativeInputPayload: [1, 51, offer.person.age, caller.id],
+    nativeHistorySequence: 1,
     nativeTimeValue: null,
     nativeTimeKnown: false,
     season: offer.person.nativeHistoryEvents.at(-1).season,
     nativeYear: 1,
     nativeYearKnown: true,
   });
+  assert.equal(game.nativeHistorySequenceNext, 2,
+    'the accepted event-52 then event-51 rows share one append-order sequence');
   assert.equal(isValidGameSave(game), true);
 
   const malformedHistorySave = structuredClone(game);
@@ -607,6 +633,27 @@ test('event51 acceptance with an unknown apprentice list leaves the prompt untou
   assert.deepEqual(game.nativeHistoryEvents, []);
 });
 
+test('event51 acceptance with unknown age preserves the prompt instead of writing placeholder age history', () => {
+  const { game, caller, persons0 } = eligibleRouteState();
+  const offer = createNativeAutoRecruitment(game, caller, persons0, event51Rng());
+  game.disciples.push(offer.person);
+  offer.person.nativeAgeKnown = false;
+  const before = structuredClone({
+    caller,
+    person: offer.person,
+    pending: game.pendingNativeAutoRecruitments,
+    history: game.nativeHistoryEvents,
+  });
+
+  const result = resolveNativeEvent51Proposal(game, 'accept');
+
+  assert.deepEqual(result, { ok: false, status: 'event-person-age-unknown' });
+  assert.deepEqual(caller, before.caller);
+  assert.deepEqual(offer.person, before.person);
+  assert.deepEqual(game.pendingNativeAutoRecruitments, before.pending);
+  assert.deepEqual(game.nativeHistoryEvents, before.history);
+});
+
 test('event51 decision histories serialize the save-map year cache, not the display calendar', () => {
   const { game, caller, persons0 } = eligibleRouteState();
   game.year = 11;
@@ -624,6 +671,8 @@ test('event51 decision histories serialize the save-map year cache, not the disp
   assert.equal(personalHistory.nativeYear, 10);
   assert.equal(personalHistory.nativeYearKnown, true);
   assert.deepEqual(personalHistory.nativeInputPayload, [10, 53, caller.id, offer.person.id]);
+  assert.equal(personalHistory.nativeHistorySequence, 0,
+    'the decline callback assigns an ordering token to its caller-owned event-53 row');
 });
 
 test('event164 offer can be saved and accepted with mapped master, apprentice, and history updates', () => {
@@ -701,4 +750,65 @@ test('event164 decline creates a live guest and records event166 without accepti
   assert.deepEqual(game.nativeHistoryEvents.map(({ eventId }) => eventId), [166]);
   assert.equal(resolved.targetId, target.id);
   assert.equal(isValidGameSave(game), true);
+});
+
+test('event164 personal and sect histories reject payload values outside native Int32', () => {
+  const resolveOffer = (decision) => {
+    const state = eligibleRouteState();
+    const offer = createNativeAutoRecruitment(state.game, state.caller, state.persons0, offerRng());
+    state.game.disciples.push(offer.person);
+    resolveNativeAutoRecruitment(state.game, decision, decision === 'decline' ? () => 0.5 : undefined);
+    assert.equal(isValidGameSave(state.game), true);
+    return { ...state, offer };
+  };
+  const accepted = resolveOffer('accept');
+  const declined = resolveOffer('decline');
+  const invalid = (source, ownerId, eventId, payloadIndex, store) => {
+    const state = structuredClone(source.game);
+    const owner = state.disciples.find(({ id }) => id === ownerId);
+    const record = owner.nativeHistoryEvents.find(({ eventId: id }) => id === eventId);
+    assert.ok(record, `personal event ${eventId} exists`);
+    if (store === 'personal') record.payload[payloadIndex] = 0x80000000;
+    else {
+      const sectRecord = state.nativeHistoryEvents.find(({ eventId: id }) => id === eventId);
+      assert.ok(sectRecord, `sect event ${eventId} exists`);
+      sectRecord.payload[payloadIndex] = 0x80000000;
+    }
+    return state;
+  };
+
+  for (const { source, eventId, ownerId, payloadIndex, store } of [
+    { source: accepted, eventId: 165, ownerId: accepted.caller.id, payloadIndex: 1, store: 'personal' },
+    { source: accepted, eventId: 165, ownerId: accepted.caller.id, payloadIndex: 1, store: 'sect' },
+    { source: declined, eventId: 166, ownerId: declined.caller.id, payloadIndex: 1, store: 'personal' },
+    { source: declined, eventId: 166, ownerId: declined.caller.id, payloadIndex: 1, store: 'sect' },
+    { source: accepted, eventId: 167, ownerId: accepted.offer.person.id, payloadIndex: 1, store: 'personal' },
+    { source: accepted, eventId: 167, ownerId: accepted.offer.person.id, payloadIndex: 1, store: 'sect' },
+    { source: accepted, eventId: 167, ownerId: accepted.offer.person.id, payloadIndex: 2, store: 'personal' },
+    { source: accepted, eventId: 167, ownerId: accepted.offer.person.id, payloadIndex: 2, store: 'sect' },
+  ]) {
+    assert.equal(isValidGameSave(invalid(source, ownerId, eventId, payloadIndex, store)), false,
+      `event ${eventId} ${store} payload rejects an out-of-range native Int32`);
+  }
+});
+
+test('event164 acceptance with unknown age preserves the prompt instead of writing placeholder age history', () => {
+  const { game, caller, persons0 } = eligibleRouteState();
+  const offer = createNativeAutoRecruitment(game, caller, persons0, offerRng());
+  game.disciples.push(offer.person);
+  offer.person.nativeAgeKnown = false;
+  const before = structuredClone({
+    caller,
+    person: offer.person,
+    pending: game.pendingNativeAutoRecruitments,
+    history: game.nativeHistoryEvents,
+  });
+
+  const result = resolveNativeAutoRecruitment(game, 'accept');
+
+  assert.deepEqual(result, { ok: false, status: 'event-person-age-unknown' });
+  assert.deepEqual(caller, before.caller);
+  assert.deepEqual(offer.person, before.person);
+  assert.deepEqual(game.pendingNativeAutoRecruitments, before.pending);
+  assert.deepEqual(game.nativeHistoryEvents, before.history);
 });

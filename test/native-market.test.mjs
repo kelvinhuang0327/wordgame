@@ -286,3 +286,62 @@ test('fresh-game market uses prototype resources and rejects invalid material or
   assert.equal(tradeNativeMarketResource(game, 'grass', 0, 'buy', 0).reason, 'invalid-request');
   assert.equal(tradeNativeMarketResource(game, 'grass', 0, 'barter', 1).reason, 'invalid-request');
 });
+
+test('maximum rock7 purchase uses the same Float32 debit as settlement', () => {
+  for (const [money, expectedAmount, debit] of [
+    [17_200_000_000, 42, 16_800_000_000],
+    [17_200_001_023, 42, 16_800_000_000],
+    [17_200_001_024, 43, 17_200_001_024],
+    [17_999_998_976, 45, 17_999_998_976], // rounded down from 18 billion
+  ]) {
+    const game = createGame('市場精度測試');
+    game.nativeFloats = { money, rock7: 0 };
+    game.nativeSaveMaps = { floats: { ...game.nativeFloats } };
+    assert.equal(getNativeMarketPreview(game, 'rock', 7).maxBuyAmount, expectedAmount);
+    const result = tradeNativeMarketResource(game, 'rock', 7, 'buy', 0x7fffffff);
+    assert.equal(result.amount, expectedAmount);
+    assert.equal(result.total, debit);
+    assert.deepEqual(game.nativeFloats, { money: money - debit, rock7: expectedAmount });
+    assert.deepEqual(game.nativeSaveMaps.floats, game.nativeFloats);
+    assert.equal(game.resources.stones, money - debit);
+    assert.equal(game.resources.nativeItems[17], expectedAmount);
+  }
+});
+
+test('market accepts a buy independently of an unknown Int64 sale bonus', () => {
+  const game = createGame('市場功德精度測試');
+  const gd11 = 9_007_199_254_740_992n;
+  game.nativeSaveMaps = { sf: { gd11 }, floats: { money: 100.5, grass0: 1 } };
+  game.nativeFloats = null;
+  const quote = getNativeMarketPreview(game, 'grass', 0);
+  assert.equal(quote.maxBuyAmount, 2);
+  assert.equal(quote.sellUnitPrice, null);
+  assert.equal(quote.maxSellAmount, 0);
+  const before = structuredClone(game);
+  assert.equal(tradeNativeMarketResource(game, 'grass', 0, 'sell').reason, 'unknown-sale-bonus-level');
+  assert.deepEqual(game, before);
+  const trade = tradeNativeMarketResource(game, 'grass', 0, 'buy');
+  assert.equal(trade.total, 40);
+  assert.deepEqual(game.nativeFloats, { money: 60.5, grass0: 2 });
+  assert.deepEqual(game.nativeSaveMaps.floats, game.nativeFloats);
+  assert.equal(game.resources.herbs, 2);
+  assert.equal(game.resources.nativeItems[2], 2);
+  assert.equal(game.resources.stones, 60.5);
+  assert.equal(game.nativeSaveMaps.sf.gd11, gd11);
+});
+
+test('overflow price and insufficient funds or stock reject before ledger hydration or writes', () => {
+  for (const live of [true, false]) {
+    const game = createGame('市場拒絕交易測試');
+    game.nativeSaveMaps = { sf: { gd11: 900 }, floats: { money: 100, rock7: 1 } };
+    game.nativeFloats = live ? { ...game.nativeSaveMaps.floats } : null;
+    const before = structuredClone(game);
+    const quote = getNativeMarketPreview(game, 'rock', 7);
+    assert.equal(quote.sellUnitPrice, null);
+    assert.equal(quote.maxSellAmount, 0);
+    assert.equal(tradeNativeMarketResource(game, 'rock', 7, 'sell').reason, 'sale-price-out-of-range');
+    assert.equal(tradeNativeMarketResource(game, 'rock', 7, 'buy').reason, 'insufficient-money');
+    assert.equal(tradeNativeMarketResource(game, 'grass', 0, 'sell').reason, 'insufficient-material');
+    assert.deepEqual(game, before);
+  }
+});

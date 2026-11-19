@@ -26,8 +26,8 @@ OUTPUT = ROOT / "research/evidence/native-unity-rng-initialization-analysis.json
 
 EXPECTED = {
     FRAMEWORK: "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
-    BOUNDARY: "12dff49c992a53357e35d157229e23fdf0e6450c0c7f38dfa1b509e9c8474743",
-    RNG_MODULE: "3913b8a01a489225f498e609cac0c5c2175d465510e437fea0c7363ea1dcbb10",
+    BOUNDARY: "56e6a73bed6d6367ef33c759d50ed52b4673bdbeff6f1d8a5ce8819b768136d4",
+    RNG_MODULE: "fe874a7b5e969776d14ff37c48f8bbc205488f1378ded58b87de50f669a7c7da",
     METADATA: "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
 }
 EXPECTED_CORPORA = {
@@ -95,6 +95,15 @@ def test_branch_target(address: int, word: int) -> int:
     imm = (word >> 5) & 0x3FFF
     if imm & (1 << 13):
         imm -= 1 << 14
+    return address + (imm << 2)
+
+
+def conditional_branch_target(address: int, word: int) -> int:
+    if word & 0xFF000010 != 0x54000000:
+        raise ValueError(f"expected B.cond at 0x{address:X}, got 0x{word:08X}")
+    imm = (word >> 5) & 0x7FFFF
+    if imm & (1 << 18):
+        imm -= 1 << 19
     return address + (imm << 2)
 
 
@@ -182,14 +191,14 @@ def verify_entropy_failure_fallback(binary: bytes) -> dict[str, Any]:
     calls = {
         0x17AD2C: (0x208174, "gettimeofday-derived time helper"),
         0x17AD34: (0x812510, "clock reading helper"),
-        0x17AD6C: (0x59E540, "opaque seed-material helper"),
+        0x17AD6C: (0x59E540, "SpookyHash V2 string hash"),
         0x17AD7C: (0x213628, "two-word XOR helper"),
         0x17AD90: (0x197E98C, "OSAtomicAdd32Barrier"),
         0x17AD9C: (0x197F6AC, "getpid"),
         0x17ADA8: (0x69A270, "opaque environment/string helper"),
-        0x17ADC8: (0x59E540, "opaque seed-material helper"),
+        0x17ADC8: (0x59E540, "SpookyHash V2 environment-string hash"),
         0x17ADDC: (0x213628, "two-word XOR helper"),
-        0x17ADF8: (0x59E540, "final opaque seed-material helper"),
+        0x17ADF8: (0x59E540, "final SpookyHash V2 state hash"),
     }
     observed_calls = []
     for address, (expected_target, role) in calls.items():
@@ -217,6 +226,51 @@ def verify_entropy_failure_fallback(binary: bytes) -> dict[str, Any]:
     ]:
         require_word(binary, address, expected)
 
+    # 0x59E540 matches Unity's SpookyHash V2 Hash128 entry. Inputs shorter
+    # than 192 bytes tail-branch to the short path; longer inputs use 96-byte
+    # blocks with the 0xDEADBEEFDEADBEEF state constant. The seed-material
+    # strings and final tuple are then reconstructed from their call sites.
+    short_limit = conditional_branch_target(0x59E574, u32(binary, 0x59E574))
+    short_path = b_target(0x59E5AC, u32(binary, 0x59E5AC))
+    if short_limit != 0x59E5B0 or short_path != 0x59E200:
+        raise RuntimeError("native SpookyHash V2 short/long dispatch changed")
+    for address, expected in [
+        (0x59E570, 0xF102FC3F),  # CMP X1, #0xBF
+        (0x59E574, 0x540001E8),  # B.HI 0x59E5B0; 192-byte long-input boundary
+        (0x59E5AC, 0x17FFFF15),  # B 0x59E200 short-input implementation
+        (0x59E5B0, 0xD297DDED),  # MOV X13, #0xDEADBEEFDEADBEEF (low half)
+        (0x59E5C0, 0xF9400053),  # LDR X19, [X2] (seed/output word 1)
+        (0x59E5C4, 0xF9400064),  # LDR X4, [X3] (seed/output word 2)
+        (0x59E714, 0x91018129),  # ADD X9, X9, #0x60 (96-byte block stride)
+        (0x59E200, 0xD297DDEB),  # short-hash constant setup
+        (0x59E210, 0x9240102D),  # AND X13, X1, #0x1F (short tail length)
+        (0x59E214, 0xF9400049),  # LDR X9, [X2] (seed/output word 1)
+        (0x59E218, 0xF9400068),  # LDR X8, [X3] (seed/output word 2)
+        (0x59E224, 0x927BE82A),  # AND X10, X1, #~0x1F (32-byte short blocks)
+    ]:
+        require_word(binary, address, expected)
+
+    global_string_slot = adrp_add_target(
+        0x17AD3C, u32(binary, 0x17AD3C), u32(binary, 0x17AD40),
+    )
+    atomic_counter_slot = adrp_add_target(
+        0x17AD84, u32(binary, 0x17AD84), u32(binary, 0x17AD88),
+    )
+    if global_string_slot != 0x1CFC150 or atomic_counter_slot != 0x1DEA69C:
+        raise RuntimeError("fallback string/counter globals changed")
+    for address, expected in [
+        (0x17AD54, 0xA901FFFF),  # zero both SpookyHash seeds before first string hash
+        (0x17ADB8, 0xA901FFFF),  # zero both seeds before environment string hash
+        (0x17ADE4, 0xA901FFFF),  # zero both seeds before final material hash
+        (0x17ADF4, 0x52800601),  # MOV W1, #0x30: final input length = 48 bytes
+        (0x17AE00, 0xA9002668),  # copy the 16-byte hash output into RNG state
+    ]:
+        require_word(binary, address, expected)
+    if bl_target(0x17AD4C, u32(binary, 0x17AD4C)) != 0x1980060:
+        raise RuntimeError("first fallback string no longer uses strlen")
+    if bl_target(0x17ADB0, u32(binary, 0x17ADB0)) != 0x1980060:
+        raise RuntimeError("second fallback string no longer uses strlen")
+
     anchors = [
         raw_anchor(binary, 0x17AD28, "entropy-success skips fallback", f"TBNZ W0, #0 -> 0x{success_target:08X}; zero falls through to fallback"),
         *[
@@ -230,10 +284,22 @@ def verify_entropy_failure_fallback(binary: bytes) -> dict[str, Any]:
         raw_anchor(binary, 0x21362C, "XOR helper combines two 64-bit words"),
         raw_anchor(binary, 0x17ADF4, "final helper receives 0x30 in W1"),
         raw_anchor(binary, 0x17AE00, "final helper output copied as 16-byte state"),
+        raw_anchor(binary, 0x59E570, "SpookyHash V2 short/long length compare"),
+        raw_anchor(binary, 0x59E574, "SpookyHash V2 192-byte branch", f"B.HI 0x{short_limit:08X}"),
+        raw_anchor(binary, 0x59E5AC, "SpookyHash V2 short-input branch", f"B 0x{short_path:08X}"),
+        raw_anchor(binary, 0x59E5B0, "SpookyHash V2 0xDEADBEEF state constant"),
+        raw_anchor(binary, 0x59E714, "SpookyHash V2 96-byte long block stride"),
+        raw_anchor(binary, 0x59E200, "SpookyHash V2 short-hash entry"),
+        raw_anchor(binary, 0x59E210, "SpookyHash V2 short-tail length mask"),
+        raw_anchor(binary, 0x17AD3C, "fallback identity-string pointer slot", f"ADRP/ADD -> 0x{global_string_slot:08X}"),
+        raw_anchor(binary, 0x17AD84, "fallback atomic-counter slot", f"ADRP/ADD -> 0x{atomic_counter_slot:08X}"),
+        raw_anchor(binary, 0x17AD54, "zero first string-hash seed words"),
+        raw_anchor(binary, 0x17ADB8, "zero second string-hash seed words"),
+        raw_anchor(binary, 0x17ADE4, "zero final seed-hash seed words"),
     ]
     return {
         "summary": {
-            "status": "PASS_HASH_PINNED_ENTROPY_FAILURE_FALLBACK_PARTIALLY_MAPPED",
+            "status": "PASS_HASH_PINNED_ENTROPY_FAILURE_FALLBACK_TRANSFORM_MAPPED",
             "entry_condition": "The 16-byte OS entropy helper returns false; the branch at 0x17AD28 then falls through into the fallback block.",
             "entropy_failure_conditions": [
                 "/dev/urandom and the fallback /dev/random open both fail.",
@@ -246,9 +312,32 @@ def verify_entropy_failure_fallback(binary: bytes) -> dict[str, Any]:
                 "getpid result",
                 "opaque helper output from 0x0069A270",
             ],
-            "observed_transform": "The fallback calls helper 0x0059E540 on seed material, calls helper 0x00213628 twice (each loads two 64-bit words and XORs them), then calls 0x0059E540 with W1=0x30; the caller copies 16 output bytes into the state buffer at 0x0017AE00.",
-            "semantic_limit": "The exact 0x0059E540 transform and resulting four state words are not identified; this evidence does not claim an exact fallback-state implementation.",
+            "observed_transform": "Helper 0x0059E540 is the installed Unity SpookyHash V2 Hash128 path. Each input string is hashed with both 64-bit seed words initialized to zero; helper 0x00213628 XOR-folds each 128-bit string hash to one 64-bit word. The final zero-seeded 128-bit hash consumes exactly 48 bytes: gettimeofday-derived time, clock_gettime_nsec_np result, first string hash XOR, sign-extended OSAtomicAdd32Barrier result, sign-extended getpid result, second string hash XOR. Its two little-endian 64-bit outputs are copied as the four uint32 RNG state words at 0x0017AE00.",
+            "hash_helper": {
+                "algorithm": "SpookyHash V2 Hash128",
+                "entry_va": "0x0059E540",
+                "short_input_path": "length <= 191 bytes branches to 0x0059E200; short path processes 32-byte chunks and the remaining tail",
+                "long_input_path": "length >= 192 bytes uses 96-byte blocks and the 0xDEADBEEFDEADBEEF state constant",
+                "classification_evidence": "hash-pinned ARM64 threshold, short-path branch, block stride, and constant match the Unity SpookyHash V2 implementation; this identifies the shipped helper, not startup execution",
+                "string_inputs": [
+                    {"source": "pointer loaded from global slot 0x01CFC150", "length": "strlen", "seed_words": [0, 0], "fold": "XOR of the two uint64 output words"},
+                    {"source": "pointer returned by helper 0x0069A270", "length": "strlen", "seed_words": [0, 0], "fold": "XOR of the two uint64 output words"}
+                ],
+                "final_material": [
+                    {"byte_offset": 0, "byte_length": 8, "value": "gettimeofday-derived time helper 0x00208174 result"},
+                    {"byte_offset": 8, "byte_length": 8, "value": "clock helper 0x00812510 result"},
+                    {"byte_offset": 16, "byte_length": 8, "value": "first string's SpookyHash output words XORed together"},
+                    {"byte_offset": 24, "byte_length": 8, "value": "sign-extended OSAtomicAdd32Barrier result"},
+                    {"byte_offset": 32, "byte_length": 8, "value": "sign-extended getpid result"},
+                    {"byte_offset": 40, "byte_length": 8, "value": "second string's SpookyHash output words XORed together"}
+                ],
+                "final_material_bytes": 48,
+                "seed_words_for_final_hash": [0, 0],
+                "state_output_bytes": 16
+            },
+            "semantic_limit": "The deterministic transform and input layout are mapped, but runtime string contents, time/clock readings, counter value, PID, and whether the fallback path executed are not observed; no concrete fallback RNG state is claimed.",
             "calls": observed_calls,
+            "global_slots": {"identity_string_pointer": f"0x{global_string_slot:08X}", "atomic_counter": f"0x{atomic_counter_slot:08X}"},
         },
         "raw_instruction_anchors": anchors,
     }
@@ -390,7 +479,7 @@ def main() -> int:
                 {"from": "native internal-call registration", "to": f"get_value core 0x{native_getter:08X} and float Range core 0x{native_range:08X}", "evidence": "hash-pinned boundary evidence; wrappers route by resolver names"},
             ],
             "os_entropy_requested": {"status": "CONFIRMED_IN_CONSTRUCTOR_CODE; CONSTRUCTOR_INVOCATION_BY_INITIALIZER_HELPER_UNCONFIRMED", "requested_bytes": 16, "devices": entropy_devices, "read_wrapper_va": f"0x{read_target:08X}", "close_wrapper_va": f"0x{close_target:08X}", "qualification": "the request and branch code are present in the constructor's helper path; static evidence does not resolve whether 0x2040EC invokes the passed constructor"},
-            "seed_created": {"status": "CONFIRMED_ONLY_IF_CONSTRUCTOR_PATH_RUNS_AND_READ_RETURNS_EXACTLY_16", "condition": "read return value == 16", "mechanism": "the four-word bootstrap buffer is overwritten by the OS bytes; helper returns a success flag", "fallback": "the failure path and its time/clock/counter/PID inputs are pinned; exact seed mixing remains unresolved"},
+            "seed_created": {"status": "CONFIRMED_ONLY_IF_CONSTRUCTOR_PATH_RUNS_AND_READ_RETURNS_EXACTLY_16", "condition": "read return value == 16", "mechanism": "the four-word bootstrap buffer is overwritten by the OS bytes; helper returns a success flag", "fallback": "the failure path, SpookyHash V2 transform, and input layout are hash-pinned; concrete runtime inputs and startup execution remain unobserved"},
             "fallback_seed_generation": fallback["summary"],
             "unity_random_state_write": {"status": "CONFIRMED_IN_CONSTRUCTOR_SUCCESS_PATH; STARTUP_EXECUTION_UNCONFIRMED", "mechanism": "state helper initializes a four-word buffer, constructor copies it to state object, then stores the object pointer at global slot 0x0204DB88", "write_anchors": ["0x0017AC6C", "0x0017AC74"], "state_setter_api": "no managed InitState/state accessor/setter reference in bounded managed corpus"},
             "first_random_consumption": {"status": "UNCONFIRMED", "candidate": managed["candidate"], "limit": "static caller/order evidence does not order Unity lifecycle callbacks, scene callbacks, coroutines, or user-triggered events; no claim about the process's first RNG draw"},
@@ -400,7 +489,7 @@ def main() -> int:
         "unconfirmed": [
             "whether helper 0x2040EC invokes the constructor pointer passed from initializer function 0x17AE34, and the initializer table entry's execution/order in a particular app process",
             "the actual OS entropy bytes and concrete process-start Random state",
-            "the exact fallback transform and resulting four state words when either open fails or read is not exactly 16 bytes",
+            "runtime fallback string contents, time/clock/counter/PID values, and resulting four state words",
             "the first runtime Random call across Unity lifecycle and user interaction paths",
             "full gameplay sequence equivalence to the JavaScript prototype",
         ],
@@ -415,8 +504,8 @@ def main() -> int:
                 {"evidence_id": "ev_0ce789298f1d7a21ef3b742641a1d0560e9e78e937e8a08b6b0da56c03bd7d56", "artifact": "UnityFramework", "result": "REA GNU objdump symbol-scoped request rejected by installed Apple objdump (`--disassemble=0x17ac24` unsupported); nonzero exit, not used as evidence of absence"},
                 {"evidence_id": "ev_1e21c9ccaee698caa7b9a67536a6871a41126908054d35ff7386079d361038fd", "artifact": "UnityFramework + global-metadata.dat", "result": "REA IL2CPP linker observed unsupported Mach-O chained pointer encoding; partial observation only"},
             ],
-            "deep_provider_availability": {"ghidra": "unavailable: JDK ownership probe timed out", "hopper": "unavailable: launcher missing", "ida": "unavailable: not configured", "kuna": "unavailable: not configured"},
-            "raw_word_source": "hash-pinned UnityFramework bytes; VA=file offset for __TEXT because REA reports vmaddr=0/fileoff=0",
+            "deep_provider_availability": {"ghidra": "REA Ghidra 12.1.4 accepted the hash-pinned target; function analysis and procedure-info requests exceeded the Codex client 300-second deadline and yielded no REA Evidence; no Ghidra output is used here", "hopper": "unavailable: launcher missing", "ida": "unavailable: not configured", "kuna": "unavailable: not configured"},
+            "raw_word_source": "hash-pinned UnityFramework bytes; VA=file offset for __TEXT because REA reports vmaddr=0/fileoff=0; instruction spellings independently inspected with Apple otool",
         },
         "source_tool_output_sha256": {
             "sources": {},

@@ -18,6 +18,7 @@ from extract_static_game_data import (
     macho_segments,
 )
 from analyze_native_person_history_formatter import decode_halfword, decode_string_literal_handle
+from analyze_native_adday_pet_generation import adday_d9_control_flow_evidence
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -301,9 +302,21 @@ def main() -> None:
         if actual_word != expected_word:
             raise ValueError(f"event 78 trigger instruction changed at {pc:#x}: {actual_word:#010x}")
 
-    tag13_threshold = read_double_from_adrp(binary, segments, 0x00B138C4, 0x00B138C8, 0x9C8)
+    tag13_d9_reaching_load = read_double_from_adrp(binary, segments, 0x00B0DEC0, 0x00B0DEC4, 0x530)
+    tag13_d9_observed_non_reaching_load = read_double_from_adrp(
+        binary, segments, 0x00B138C4, 0x00B138C8, 0x9C8,
+    )
     default_threshold = read_double_from_adrp(binary, segments, 0x00B0DDDC, 0x00B0DDE0, 0x520)
-    if tag13_threshold["float64"] != 0.1 or default_threshold["float64"] != 1 / 3600:
+    d9_control_flow = adday_d9_control_flow_evidence(person, binary, segments)
+    if tag13_d9_reaching_load["float64"] != 1 / 36000:
+        raise ValueError("event 78 explicit tag-13 D9 reaching load changed")
+    if tag13_d9_observed_non_reaching_load["float64"] != 0.1:
+        raise ValueError("event 78 observed non-reaching D9 load changed")
+    if d9_control_flow["reaching_definitions"] != ["0xb0dec4", "METHOD_ENTRY"]:
+        raise ValueError("event 78 tag-13 D9 reaching definitions changed")
+    if "0xb138c8" not in d9_control_flow["non_reaching_load_sites"]:
+        raise ValueError("event 78 D9=0.1 load unexpectedly reaches the proposal comparison")
+    if default_threshold["float64"] != 1 / 3600:
         raise ValueError("event 78 trigger threshold constants changed")
     if branch_target(binary, segments, 0x00B18414) != 0x016E6848:
         raise ValueError("event 78 first Unity Random.value call changed")
@@ -350,7 +363,7 @@ def main() -> None:
         "first_gate": {
             "person_partner_offset": "0xA4",
             "random_threshold": default_threshold,
-            "comparison": "Random.value < 1/3600 enters the neighboring tag-7 side scan; equality or greater skips it.",
+            "comparison": "Random.value < 1/3600 enters the neighboring family-7 friend scan; equality or greater skips it.",
             "side_scan": "When source.friends is nonempty and enemy0 == -1, branch 0x00B18440 enters the ordered scan at 0x00B18A30. The first family-7 friend branches at 0x00B18AB8 into the same event-122/123 effects at 0x00B18C34; no match resumes the ordinary event-78 gate at 0x00B18444.",
         },
         "family_7_neighbor_effects": {
@@ -381,9 +394,19 @@ def main() -> None:
         },
         "proposal_gate": {
             "tag_field_offset": "0xC0",
-            "tag_13_threshold": tag13_threshold,
+            "tag_13_threshold": {
+                "status": "UNRESOLVED_REACHING_DEFINITION",
+                "selected_register": "D9",
+                "comparison_va": "0x00B18474",
+                "effective_float64": None,
+                "explicit_reaching_load": tag13_d9_reaching_load,
+                "observed_non_reaching_load": tag13_d9_observed_non_reaching_load,
+                "reaching_definitions": d9_control_flow["reaching_definitions"],
+                "non_reaching_load_sites": d9_control_flow["non_reaching_load_sites"],
+                "control_flow_evidence": d9_control_flow,
+            },
             "otherwise_threshold": default_threshold,
-            "comparison": "Random.value < (tag13 ? 0.1 : 1/3600); the event roll occurs before the tag-14, friends-count, and level checks.",
+            "comparison": "When tag 13 is present, the selector chooses D9 but its effective value is unresolved at 0x00B18474; D9=1/36000 at 0x00B0DEC4 and METHOD_ENTRY reach that selector, while D9=0.1 at 0x00B138C8 does not. Without tag 13, D10=1/3600 is selected. The event roll occurs before the tag-14, friends-count, and level checks.",
             "other_source_requirements": ["partner == -1", "no tag 14", "friends.Count >= 1", "_level_l >= 2"],
         },
         "candidate_scan": {
@@ -853,11 +876,12 @@ def main() -> None:
         "event78_trigger": event78_trigger_report,
         "limitations": [
             "This static report proves events 35/37/78/79/80 output segment order, event 80's event-78 accepted-path writer payload, and the person.adday event-78 trigger/candidate gates; it does not establish exact on-screen line wrapping or persons_log/person.history binding.",
+            "The tag-13 proposal threshold remains unresolved: the pinned adday CFG leaves METHOD_ENTRY as a reaching D9 definition at 0x00B18474, and the separate D9=0.1 load does not reach that selector.",
             "The event-78 family-7 neighbor scan now maps to the shared event-122/123 feel, history, defriends, and early-return code block. Exact global Unity Random state, original countdown/timeout choice, and controlled original-app output parity remain unresolved.",
         ],
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("PASS: relationship histories 35/37/78/79/80, event-80 writer payload, event-78 trigger gates, and candidate scan recovered")
+    print("PASS: relationship histories 35/37/78/79/80 and event-78 trigger/candidate flow; tag-13 D9 threshold remains explicitly unresolved")
 
 
 if __name__ == "__main__":

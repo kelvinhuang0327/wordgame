@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { createCipheriv } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { createCipheriv, createHash } from 'node:crypto';
+import { once } from 'node:events';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 
@@ -15,6 +20,10 @@ import {
   summarizeNativeSaveJson,
 } from '../scripts/native_save_format.mjs';
 import { createNativeSaveExport, zipNativeSaveFiles } from '../scripts/native_save_export.mjs';
+import { setGameSpeed } from '../src/game.mjs';
+import { projectNativeDeadPersonArchive } from '../src/native-archive-view.mjs';
+import { NATIVE_INT64_MAX, parseLosslessJson, stringifyLosslessJson } from '../src/native-int64.mjs';
+import { beautifyNativePersonAppearance, generateNativePersonAppearance } from '../src/native-person-appearance.mjs';
 
 const APP_UUID = 'ab12345678-90ab-cdef-1234-567890abcdef';
 const DES_KEY = Buffer.from(APP_UUID.slice(2, 10), 'ascii');
@@ -81,6 +90,32 @@ test('aligns native key and value envelopes by their shared list index', () => {
     ['money', 45.5],
     ['sect', 'Cloud Hall'],
   ]);
+});
+
+test('keeps signed Int64 map values exact across native directory decode and encode', () => {
+  const keys = encryptFixture('{"re":["time","writer","minimum","maximum"]}');
+  const values = encryptFixture('{"re":[9007199254740993,-9223372036854775808,-9223372036854775808,9223372036854775807]}');
+  const sfKeys = encryptFixture('{"re":["longSetting"]}');
+  const sfValues = encryptFixture('{"re":[9007199254740993]}');
+  const decoded = decodeNativeSaveDirectory({
+    'ints_key.sa': keys, 'ints_value.sa': values,
+    'sf_key.sa': sfKeys, 'sf_value.sa': sfValues,
+  }, APP_UUID);
+  assert.deepEqual([...decoded.maps.ints], [
+    ['time', 9007199254740993n],
+    ['writer', -9223372036854775808n],
+    ['minimum', -9223372036854775808n],
+    ['maximum', 9223372036854775807n],
+  ]);
+  assert.deepEqual([...decoded.maps.sf], [['longSetting', 9007199254740993n]]);
+
+  const files = encodeNativeSaveDirectory(decoded, APP_UUID);
+  const plaintext = decryptNativeSavePayload(files.get('ints_value.sa'), APP_UUID);
+  assert.equal(plaintext, '{"re":[9007199254740993,-9223372036854775808,-9223372036854775808,9223372036854775807]}');
+  assert.equal(decryptNativeSavePayload(files.get('sf_value.sa'), APP_UUID), '{"re":[9007199254740993]}');
+  const redecoded = decodeNativeSaveDirectory(files, APP_UUID);
+  assert.deepEqual([...redecoded.maps.ints], [...decoded.maps.ints]);
+  assert.deepEqual([...redecoded.maps.sf], [...decoded.maps.sf]);
 });
 
 test('rejects malformed native payloads and mismatched key/value arrays', () => {
@@ -207,4 +242,145 @@ test('rejects lossy table values, mismatched encoding metadata, and unsupported 
 test('rejects an incomplete encrypted map pair and malformed plaintext table', () => {
   assert.throws(() => decodeNativeSaveDirectory({ 'ints_key.sa': encryptFixture('{"re":[]}') }, APP_UUID), /pair is incomplete/);
   assert.throws(() => decodeNativeSaveTable('{"re":[}', 'broken.sa'), /not a JSON value/);
+});
+
+function saveRoundTripFixture() {
+  const person = {
+    id: 0, namel: '測試', namef: '', _level_l: 0, _level_s: 0, _linggen: 2, _job: 1, _sex: 3,
+    _atk: 9, atkmax: 12, _exp: 4, _feel: 1, _age: 25, _agecount: 40, _agedrug: 0, _dan: 1,
+    _fami: -1, _eventtime: 0, eventnum: 0, _live: true, type1: 2,
+    _effect0: Array(11).fill(0), _effect1: Array(11).fill(0), _effect2: Array(11).fill(0),
+    equip: [-1, -1, -1, -1, -1], unmapped: { label: '保留', indices: [1, 2] },
+  };
+  const face = beautifyNativePersonAppearance(generateNativePersonAppearance(3, 0, (minimum) => minimum));
+  const emptyTable = decodeNativeSaveTable('');
+  const tables = {
+    livepersons_n_value: decodeNativeSaveTable(JSON.stringify({ re: [JSON.stringify(person)] })),
+    deadpersons_n_value: emptyTable,
+    persons_face: decodeNativeSaveTable(`${JSON.stringify(JSON.stringify({ re: face }))},`),
+    persons_log: emptyTable,
+    books_n_value: emptyTable,
+    legacys_n_value: emptyTable,
+    ...Object.fromEntries(Array.from({ length: 5 }, (_, index) => [`equips${index}_n_value`, emptyTable])),
+  };
+  const maps = {
+    flags: {}, floats0: { kept: 1.5 }, floats: {}, helps: {},
+    ints: { time: 40, job1: 0, unmappedInt64: NATIVE_INT64_MAX }, sf: { gamespeed: 2 },
+  };
+  return { face, files: encodeNativeSaveDirectory({ tables, maps }, APP_UUID) };
+}
+
+async function nativeSaveServer(t, directory) {
+  const child = spawn(process.execPath, ['scripts/serve_game.mjs'], {
+    cwd: new URL('..', import.meta.url),
+    env: { ...process.env, PORT: '0', NATIVE_SAVE_DIRECTORY: directory, NATIVE_SAVE_UUID: APP_UUID },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const exit = once(child, 'exit');
+  t.after(async () => {
+    child.kill();
+    await exit;
+  });
+  const baseUrl = await Promise.race([
+    once(child.stdout, 'data').then(([message]) => message.toString().match(/http:\/\/127\.0\.0\.1:\d+/)?.[0]),
+    exit.then(([code]) => { throw new Error(`Native save server exited before listening: ${code}`); }),
+  ]);
+  assert.ok(baseUrl, 'native save server returned its listening address');
+  return (action, body) => fetch(`${baseUrl}/api/native-save/${action}`, {
+    method: 'POST',
+    headers: { Origin: baseUrl, 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : stringifyLosslessJson(body),
+  });
+}
+
+async function writeSaveDirectory(directory, files) {
+  await mkdir(directory);
+  await Promise.all([...files].map(([name, contents]) => writeFile(path.join(directory, name), contents)));
+}
+
+async function saveDirectoryHashes(directory) {
+  return Object.fromEntries(await Promise.all((await readdir(directory)).sort().map(async (name) => [
+    name, createHash('sha256').update(await readFile(path.join(directory, name))).digest('hex'),
+  ])));
+}
+
+test('round-trips projected .sa ZIPs through the local import and export endpoints', async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), 'wordgame-save-roundtrip-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cases = [
+    { name: 'blank person face', blankFace: true },
+    { name: 'absent floats0 pair', absentFloats0: true },
+    { name: 'invalid projected _dan', invalidDan: true },
+    { name: 'complete source' },
+    { name: 'incomplete floats0 pair', incompleteFloats0: true },
+  ];
+
+  for (const [index, scenario] of cases.entries()) {
+    await t.test(scenario.name, async (subtest) => {
+      const { files, face } = saveRoundTripFixture();
+      if (scenario.blankFace) files.set('persons_face.sa', '\n');
+      if (scenario.absentFloats0) files.delete('floats0_key.sa');
+      if (scenario.absentFloats0 || scenario.incompleteFloats0) files.delete('floats0_value.sa');
+      const source = path.join(root, `source-${index}`);
+      await writeSaveDirectory(source, files);
+      const sourceHashes = await saveDirectoryHashes(source);
+      subtest.after(async () => assert.deepEqual(await saveDirectoryHashes(source), sourceHashes));
+      const request = await nativeSaveServer(subtest, source);
+      const imported = await request('import');
+      subtest.diagnostic(`source import HTTP ${imported.status}`);
+      if (scenario.incompleteFloats0) {
+        assert.equal(imported.status, 503);
+        return;
+      }
+      assert.equal(imported.status, 200);
+      const { game, archive } = parseLosslessJson(await imported.text());
+      assert.equal(game.gameSpeedIndex, 2);
+      assert.equal(setGameSpeed(game, 1), true);
+      const projection = projectNativeDeadPersonArchive(archive, game);
+      assert.equal(projection.skippedPersonFaceIds.size, 0);
+      if (scenario.invalidDan) projection.archive.livepersons_n_value.records[0]._dan = '1';
+      const exported = await request('export', { tables: projection.archive, maps: game.nativeSaveMaps });
+      subtest.diagnostic(`ZIP export HTTP ${exported.status}`);
+      let reimported;
+      let extractedFiles;
+      if (exported.ok) {
+        assert.equal(exported.headers.get('Content-Type'), 'application/zip');
+        extractedFiles = readZipEntries(Buffer.from(await exported.arrayBuffer()));
+        const extracted = path.join(root, `extracted-${index}`);
+        await writeSaveDirectory(extracted, extractedFiles);
+        const reimport = await nativeSaveServer(subtest, extracted);
+        reimported = await reimport('import');
+        subtest.diagnostic(`ZIP reimport HTTP ${reimported.status}`);
+      }
+      if (scenario.invalidDan) {
+        assert.equal(exported.ok, false);
+        assert.match(exported.headers.get('Content-Type'), /^application\/json\b/);
+        return;
+      }
+      assert.equal(exported.status, 200);
+      assert.equal(reimported.status, 200);
+      const restored = parseLosslessJson(await reimported.text());
+      assert.equal(restored.game.gameSpeedIndex, 1);
+      assert.equal(restored.game.nativeSaveMaps.ints.unmappedInt64, NATIVE_INT64_MAX);
+      assert.equal(restored.archive.livepersons_n_value.format, archive.livepersons_n_value.format);
+      assert.deepEqual(restored.archive.livepersons_n_value.recordEncodings, archive.livepersons_n_value.recordEncodings);
+      assert.deepEqual(restored.archive.livepersons_n_value.records[0].unmapped, archive.livepersons_n_value.records[0].unmapped);
+      if (scenario.blankFace) {
+        assert.equal(restored.game.disciples[0].nativeAppearance, undefined);
+        assert.deepEqual(restored.archive.persons_face.records, ['']);
+        assert.deepEqual(restored.archive.persons_face.recordEncodings, ['json-value']);
+      } else {
+        assert.deepEqual(restored.game.disciples[0].nativeAppearance, face);
+      }
+      assert.equal(extractedFiles.has('floats0_key.sa'), !scenario.absentFloats0);
+      assert.equal(extractedFiles.has('floats0_value.sa'), !scenario.absentFloats0);
+      assert.deepEqual(restored.game.nativeSaveMaps.floats0, scenario.absentFloats0 ? {} : { kept: 1.5 });
+      if (scenario.absentFloats0) {
+        const altered = await request('export', {
+          tables: projection.archive, maps: { ...game.nativeSaveMaps, floats0: { unexpected: 1 } },
+        });
+        assert.equal(altered.status, 503, 'a nonempty map cannot replace the absent source pair');
+      }
+    });
+  }
 });

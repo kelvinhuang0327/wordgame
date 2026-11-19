@@ -1,7 +1,6 @@
 import {
-  allocateNativePersonIdFromSet, createGame, isValidGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_BOOK_WRITE_XUNS, NATIVE_FIGHT_TARGET_COUNT,
+  allocateNativePersonIdFromSet, createGame, isValidGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_FIGHT_TARGET_COUNT,
   NATIVE_PERSON_LIMIT,
-  NATIVE_XUNS_PER_YEAR,
   NATIVE_EQUIPMENT_SLOT_COUNT, refreshNativeBookEffectsForPerson,
   isValidNativeEquipmentFaceVector, isValidNativePersonHistoryRecord,
 } from './game.mjs';
@@ -11,13 +10,20 @@ import {
 } from './data.mjs';
 import { getNativeJobRole, isNativePeakMasterCode, decodeNativeWorkRoleCode } from './native-roles.mjs';
 import { nativeArchiveHistoryHeader, nativeArchivePersonalHistoryRecord } from './native-archive-view.mjs';
+import { isNativeInt64, nativeInt64BigInt, nativeInt64Calendar } from './native-int64.mjs';
 
 const CONDITION_LENGTHS = [2, 8, 8, 9, 6];
 const CONDITION_KEYS = ['c0', 'c1', 'c2', 'c3', 'c4'];
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isFinite = (value) => typeof value === 'number' && Number.isFinite(value);
+const isFiniteSingle = (value) => isFinite(value) && Number.isFinite(Math.fround(value));
 const isInt32 = (value) => Number.isInteger(value) && value >= -0x80000000 && value <= 0x7fffffff;
+const isNativeBoolean = (value) => typeof value === 'boolean' || value === 0 || value === 1;
 const integerOr = (value, fallback) => Number.isInteger(value) ? value : fallback;
+const nativeRelationshipIdOr = (value) => isInt32(value) && value >= -1 ? value : -1;
+const nativePersonIdList = (value) => Array.isArray(value)
+  ? value.filter((id) => isInt32(id) && id >= 0)
+  : [];
 const boundedInteger = (value, min, max, fallback) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
 const nonnegative = (value) => isFinite(value) ? Math.max(0, value) : 0;
 const NATIVE_RELATIONSHIP_ID_FIELDS = Object.freeze(['par0', '_partner0', 'master', 'father', 'mother', 'partner', 'enemy0']);
@@ -49,6 +55,8 @@ function nativeAppearanceByPersonId(decoded) {
   let duplicateRowsCollapsed = 0;
   let invalidRowsSkipped = 0;
   for (const row of rows) {
+    // A saved JsonUtility.ToJson(null) result carries no appearance or ID.
+    if (row === '') continue;
     const vector = row?.re;
     if (vector == null) {
       const error = new TypeError('Native persons_face row has no appearance vector.');
@@ -100,9 +108,9 @@ function mapObject(map) {
 
 function nativeWritingProgress(source) {
   // A missing serialized Int32 has its native zero default. Present counters
-  // outside the ordinary between-ticks range cannot be projected losslessly.
+  // retain their complete signed Int32 domain, including out-of-threshold values.
   const progress = source._writenum === undefined ? 0 : source._writenum;
-  if (!Number.isInteger(progress) || progress < 0 || progress >= NATIVE_BOOK_WRITE_XUNS) {
+  if (!isInt32(progress)) {
     throw new TypeError(`Native person ${source.id} writing progress is outside the supported range.`);
   }
   return progress;
@@ -124,8 +132,8 @@ function nativeConditions(source) {
 }
 
 function effectVector(source, label) {
-  if (!Array.isArray(source) || source.length !== 11 || !source.every(isFinite)) {
-    throw new TypeError(`Native ${label} effect vector must contain eleven finite values.`);
+  if (!Array.isArray(source) || source.length !== 11 || !source.every(isFiniteSingle)) {
+    throw new TypeError(`Native ${label} effect vector must contain eleven finite Single values.`);
   }
   return [...source];
 }
@@ -185,7 +193,7 @@ function importEquipment(decoded, peopleRecords) {
     allCounts.push(rows.length);
     const itemsByNativeId = new Map();
     for (const item of rows) {
-      if (!Number.isInteger(item?.id)) {
+      if (!isInt32(item?.id) || item.id < 0) {
         invalidRows += 1;
         continue;
       }
@@ -203,13 +211,19 @@ function importEquipment(decoded, peopleRecords) {
     const localId = index + 1;
     sourceIdToLocalId.set(`${categoryId}:${item.id}`, localId);
     const category = EQUIPMENT_CATEGORIES[categoryId];
-    const rawType = integerOr(item.type1, 0);
-    const subtypeId = Math.max(0, Math.min(category.subtypes.length - 1, rawType));
-    const rawLevel = integerOr(item.level, 0);
-    const level = boundedInteger(rawLevel, 0, EQUIPMENT_TIERS.length - 1, 0);
+    const nativeEquipmentTypeKnown = isInt32(item.type);
+    const nativeType1Known = isInt32(item.type1) && item.type1 >= 0 && item.type1 < category.subtypes.length;
+    const nativeEquipmentLevelKnown = isInt32(item.level) && item.level >= 0 && item.level < EQUIPMENT_TIERS.length;
+    const subtypeId = nativeType1Known ? item.type1 : 0;
+    const level = nativeEquipmentLevelKnown ? item.level : 0;
     const effects = effectVector(item.effect, `equipment ${categoryId}`);
     const cond = nativeConditions(item.cond);
-    const rawOwner = integerOr(item._owner, -1);
+    const nativeMakerKnown = isInt32(item.maker);
+    const nativeFaceKeyKnown = Array.isArray(item.facekey)
+      && item.facekey.every((value) => typeof value === 'string');
+    const nativeFaceValueKnown = Array.isArray(item.facevalue)
+      && item.facevalue.every(isInt32);
+    const rawOwnerKnown = isInt32(item._owner) && item._owner >= -2;
     return {
       id: localId,
       name: typeof item._name === 'string' && item._name.trim() ? item._name : `原生法器 #${item.id}`,
@@ -225,22 +239,31 @@ function importEquipment(decoded, peopleRecords) {
       tier: EQUIPMENT_TIERS[level],
       categoryId,
       subtypeId,
-      nativeType1: boundedInteger(rawType, 0, 5, undefined),
+      ...(nativeEquipmentTypeKnown ? { nativeEquipmentType: item.type } : {}),
+      nativeEquipmentTypeKnown,
+      ...(nativeType1Known ? { nativeType1: item.type1 } : {}),
+      nativeType1Known,
       forgeLevel: level,
       level,
+      nativeEquipmentLevelKnown,
       nativeId: item.id,
-      maker: integerOr(item.maker, -1),
+      maker: nativeMakerKnown ? item.maker : -1,
+      nativeMakerKnown,
       nativeConditionC1: cond.c1,
       nativeConditions: cond,
-      nativeOwner: rawOwner >= -2 ? rawOwner : -1,
-      nativeOwnerRaw: rawOwner,
-      nativeOwnerKnown: true,
-      mar: Boolean(item.mar),
+      nativeOwner: rawOwnerKnown ? item._owner : null,
+      nativeOwnerRaw: isInt32(item._owner) ? item._owner : null,
+      nativeOwnerKnown: rawOwnerKnown,
+      mar: typeof item.mar === 'boolean' ? item.mar : false,
       nativeMarKnown: typeof item.mar === 'boolean',
-      soulb: Boolean(item.soulb),
-      soul: integerOr(item.soul, 0),
-      facekey: Array.isArray(item.facekey) ? [...item.facekey] : [],
-      facevalue: Array.isArray(item.facevalue) ? [...item.facevalue] : [],
+      soulb: typeof item.soulb === 'boolean' ? item.soulb : false,
+      nativeSoulbKnown: typeof item.soulb === 'boolean',
+      soul: isInt32(item.soul) && item.soul >= 0 ? item.soul : 0,
+      nativeSoulKnown: isInt32(item.soul) && item.soul >= 0,
+      facekey: nativeFaceKeyKnown ? [...item.facekey] : [],
+      nativeFaceKeyKnown,
+      facevalue: nativeFaceValueKnown ? [...item.facevalue] : [],
+      nativeFaceValueKnown,
     };
   });
 
@@ -315,13 +338,15 @@ function importBooks(decoded) {
   const rows = records(decoded, 'books_n_value');
   const booksByNativeId = new Map();
   for (const book of rows) {
-    if (!Number.isInteger(book?.id) || book.id < 0) throw new TypeError('Native book record has an invalid ID.');
+    if (!isInt32(book?.id) || book.id < 0) throw new TypeError('Native book record has an invalid ID.');
     // root.loadgame writes each saved book into dns.books through the same
     // dictionary indexer used for equipment. Repeated IDs replace the earlier
     // value; addbookeff must see only that final record, not both serialized rows.
     booksByNativeId.set(book.id, book);
   }
   return [...booksByNativeId.values()].map((book) => {
+    const authorId = book.author === undefined ? -1 : book.author;
+    if (!isInt32(authorId) || authorId < -1) throw new TypeError('Native book author ID is invalid.');
     const effect = effectVector(book.effect, 'book');
     return {
       id: book.id,
@@ -331,7 +356,7 @@ function importBooks(decoded) {
       description: '原生條件與 11 格效果索引已匯入，條件相符時依原生流程重算人物效果；索引名稱尚未逐項還原。',
       nativeImportedRecord: {
         nativeId: book.id,
-        authorId: integerOr(book.author, -1),
+        authorId,
         conditions: nativeConditions(book.cond),
         effect,
       },
@@ -342,11 +367,14 @@ function importBooks(decoded) {
 function importLegacyRecords(decoded) {
   const rows = records(decoded, 'legacys_n_value');
   const legaciesByNativeId = new Map();
-  rows.forEach((legacy, index) => {
+  rows.forEach((legacy) => {
     // root.loadgame assigns legacies into dns.legacys by ID. Keep malformed
     // rows distinct for the existing projection path, while valid repeated
     // IDs follow Dictionary.set_Item's last-write-wins behavior.
-    const key = Number.isInteger(legacy?.id) ? `id:${legacy.id}` : `row:${index}`;
+    if (!isInt32(legacy?.id) || legacy.id < 0) {
+      throw new TypeError('Native legacy record has an invalid ID.');
+    }
+    const key = `id:${legacy.id}`;
     legaciesByNativeId.set(key, legacy);
   });
   return {
@@ -373,7 +401,7 @@ function hasKnownNativeEquipmentSlot4(source, equipmentByNativeId, equipmentByLo
   // The ccond evidence reads the fifth equipped object's Int32 at +0x30.
   // type1 is the best-supported field mapping for that offset; its product-level
   // meaning remains inferred and is not used in the UI label.
-  return Number.isInteger(equipment?.nativeType1);
+  return equipment?.nativeType1Known !== false && Number.isInteger(equipment?.nativeType1);
 }
 
 function knownNativeEquipmentSlots(source, equipmentByNativeId) {
@@ -408,17 +436,32 @@ function refreshImportedNativeBookEffects(people, game) {
 }
 
 function validLivePersonRecord(person) {
-  if (!isObject(person) || !Number.isInteger(person.id) || !Number.isInteger(person._level_l)
+  if (!isObject(person) || !isInt32(person.id) || person.id < 0 || !Number.isInteger(person._level_l)
     || !Number.isInteger(person._level_s) || !Number.isInteger(person._linggen)
-    || !Number.isInteger(person._job) || !Number.isInteger(person._sex)) return false;
+    || !isInt32(person._job) || !isInt32(person._sex)
+    || !Number.isInteger(person.type1) || person.type1 < 0 || person.type1 > 8) return false;
+  if (['namel', 'namef'].some((field) => Object.hasOwn(person, field)
+    && person[field] !== null && typeof person[field] !== 'string')) return false;
+  if (['nomoney', 'born', '_onstar', '_live', 'ispet', '_guest', '_fly', '_leave', 'onevent']
+    .some((field) => Object.hasOwn(person, field)
+    && !isNativeBoolean(person[field]))) return false;
   if (person._level_l < 0 || person._level_l >= REALMS.length
     || person._level_s < 0 || person._level_s >= (REALM_STAGES[person._level_l]?.length ?? 0)
     || person._linggen < 0 || person._linggen >= LINGGEN_GRADES.length) return false;
-  return ['_atk', 'atkmax', '_exp', '_feel', '_age', '_agecount', '_agedrug', '_dan', '_eventtime', 'eventnum']
-    .every((key) => isFinite(person[key]));
+  if (!['_atk', 'atkmax', '_feel', '_dan', '_agedrug', '_fami', '_eventtime', 'eventnum']
+    .every((key) => isInt32(person[key]))) return false;
+  if (person._eventtime < 0 || person.eventnum < -1 || person.atkmax < 0
+    || (person.atkmax === 0 && person._atk !== 0)) return false;
+  return isFiniteSingle(person._exp)
+    && ['_age', '_agecount'].every((key) => Number.isFinite(person[key]));
 }
 
-function nativeLoadRepairPlan(importedPersonIdsInOrder, allSourceRowsLive) {
+function nativeLoadRepairPlan(
+  importedPersonIdsInOrder,
+  allDictionaryRowsLive,
+  nonLiveSourceIds = [],
+  sourceRosterPersonIdsInOrder = importedPersonIdsInOrder,
+) {
   if (!Array.isArray(importedPersonIdsInOrder) || importedPersonIdsInOrder.length === 0) {
     throw new TypeError('Native load repair requires at least one imported person.');
   }
@@ -457,19 +500,30 @@ function nativeLoadRepairPlan(importedPersonIdsInOrder, allSourceRowsLive) {
     currentIds.add(targetId);
   }
 
+  const localOnlyIdSet = new Set(nonLiveSourceIds);
+  const conflictingLocalOnlyIds = [...new Set([...missingTargetIds, ...creatorIdsInOrder])]
+    .filter((id) => localOnlyIdSet.has(id));
+  const canModelRepair = allDictionaryRowsLive === true && conflictingLocalOnlyIds.length === 0;
   return {
     status: missingTargetIds.length === 0
       ? 'not-required'
-      : allSourceRowsLive ? 'pending' : 'unresolved',
-    ...(missingTargetIds.length > 0 && !allSourceRowsLive
-      ? { reason: 'source-live-person-rows-not-proven-live' }
+      : canModelRepair ? 'pending' : 'unresolved',
+    ...(missingTargetIds.length > 0 && !canModelRepair
+      ? {
+        reason: conflictingLocalOnlyIds.length > 0
+          ? 'sparse-repair-ID-conflicts-with-local-nonlive-record'
+          : 'source-live-person-rows-not-proven-live',
+        ...(conflictingLocalOnlyIds.length > 0 ? { conflictingLocalOnlyIds } : {}),
+      }
       : {}),
     build: '1.368/4',
     creatorType: 3,
     creatorLevel: 1,
     maxExistingPersonId,
     sourcePersonIdsInOrder: [...importedPersonIdsInOrder],
-    allSourceRowsLive: allSourceRowsLive === true,
+    sourceRosterPersonIdsInOrder: [...sourceRosterPersonIdsInOrder],
+    nonLiveSourceIds: [...nonLiveSourceIds],
+    allSourceRowsLive: allDictionaryRowsLive === true,
     missingTargetIds,
     creatorIdsInOrder,
     expectedDictionaryIdsInOrder: [...importedPersonIdsInOrder, ...missingTargetIds],
@@ -483,6 +537,17 @@ export function convertNativeSaveToGame(decoded) {
   const deadPeople = records(decoded, 'deadpersons_n_value');
   const validPeopleRows = rawPeople.filter(validLivePersonRecord);
   if (validPeopleRows.length !== rawPeople.length) throw new TypeError('Native live-person table contains unsupported records.');
+  const liveStateBySourceId = new Map();
+  const mixedLiveStateDuplicateIds = new Set();
+  for (const person of validPeopleRows) {
+    const isLive = person._live === true || person._live === 1;
+    const previousLiveState = liveStateBySourceId.get(person.id);
+    if (previousLiveState !== undefined && previousLiveState !== isLive) {
+      mixedLiveStateDuplicateIds.add(person.id);
+    } else {
+      liveStateBySourceId.set(person.id, isLive);
+    }
+  }
   const peopleByNativeId = new Map();
   for (const person of validPeopleRows) {
     // root.loadgame writes live-person records into dns.persons by person ID
@@ -492,18 +557,54 @@ export function convertNativeSaveToGame(decoded) {
   }
   const importPeople = [...peopleByNativeId.values()];
   const duplicateLivePersonRowsCollapsed = validPeopleRows.length - importPeople.length;
-  const importedPersonIdsInOrder = importPeople.map(({ id }) => id);
-  const loadRepairPlan = nativeLoadRepairPlan(
-    importedPersonIdsInOrder,
-    validPeopleRows.every((person) => person._live === true),
-  );
+  // root.cutperson routes `_live == true` rows into livepersonstring and
+  // routes `_live == false` rows into deadpersonstring. root.loadgame builds
+  // dns.persons, the source for persons0, from the former dictionary only.
+  // Preserve the table's relative order while projecting just those keys.
+  const dictionaryPeople = importPeople.filter((person) => person._live === true || person._live === 1);
+  const importedPersonIdsInOrder = dictionaryPeople.map(({ id }) => id);
+  const nonLiveSourceIds = importPeople
+    .filter((person) => person._live === false || person._live === 0)
+    .map(({ id }) => id);
+  const sourceRosterPersonIdsInOrder = importPeople.map(({ id }) => id);
+  let loadRepairPlan = dictionaryPeople.length > 0
+    ? nativeLoadRepairPlan(
+      importedPersonIdsInOrder,
+      dictionaryPeople.every((person) => person._live === true || person._live === 1),
+      nonLiveSourceIds,
+      sourceRosterPersonIdsInOrder,
+    )
+    : {
+      status: 'unresolved',
+      reason: 'native-live-person-dictionary-empty',
+      build: '1.368/4',
+      creatorType: 3,
+      creatorLevel: 1,
+      maxExistingPersonId: null,
+      sourcePersonIdsInOrder: [],
+      sourceRosterPersonIdsInOrder,
+      nonLiveSourceIds,
+      allSourceRowsLive: false,
+      missingTargetIds: [],
+      creatorIdsInOrder: [],
+      expectedDictionaryIdsInOrder: [],
+      creatorFieldParity: 'not-applicable',
+    };
+  if (mixedLiveStateDuplicateIds.size > 0) {
+    loadRepairPlan = {
+      ...loadRepairPlan,
+      status: 'unresolved',
+      reason: 'duplicate-person-id-crosses-live-dictionary-boundary',
+      mixedLiveStateDuplicateIds: [...mixedLiveStateDuplicateIds],
+    };
+  }
   const importedPersonIdSet = new Set(importedPersonIdsInOrder);
   // Native Dictionary.set_Item uses TryInsert(OverwriteExisting). When a
   // repeated ID is found, the pinned target-build path replaces that existing
   // Entry's value in place; it does not allocate a new Entry slot. Map.set has
   // the same first-slot/last-value behavior, so repeated rows do not invalidate
   // enumeration provenance when the unique live IDs are dense and skip repair.
-  const denseZeroBasedLivePersonIds = validPeopleRows.every((person) => person._live === true)
+  const denseZeroBasedLivePersonIds = mixedLiveStateDuplicateIds.size === 0
     && importedPersonIdsInOrder.length > 0
     && importedPersonIdSet.size === importedPersonIdsInOrder.length
     && importedPersonIdsInOrder.every((id) => Number.isInteger(id)
@@ -516,15 +617,22 @@ export function convertNativeSaveToGame(decoded) {
       build: '1.368/4',
       reason: 'dense-zero-based-live-person-ids-skip-load-repair',
       importedPersonIdsInOrder,
+      sourceRosterPersonIdsInOrder,
+      nonLiveSourceIds,
     }
     : {
       status: 'unknown',
       build: '1.368/4',
-      reason: duplicateLivePersonRowsCollapsed > 0
-        ? 'duplicate-live-person-rows'
-        : validPeopleRows.some((person) => person._live !== true)
-          ? 'live-person-table-contains-non-live-record'
-          : 'person-ids-not-dense-zero-based',
+      reason: mixedLiveStateDuplicateIds.size > 0
+        ? 'duplicate-person-id-crosses-live-dictionary-boundary'
+        : loadRepairPlan.status === 'unresolved'
+          ? loadRepairPlan.reason
+          : 'live-dictionary-ids-not-dense-zero-based',
+      sourceRosterPersonIdsInOrder,
+      nonLiveSourceIds,
+      ...(mixedLiveStateDuplicateIds.size > 0
+        ? { mixedLiveStateDuplicateIds: [...mixedLiveStateDuplicateIds] }
+        : {}),
     };
   if (importPeople.length === 0 || importPeople.length > NATIVE_PERSON_LIMIT) throw new RangeError('Native live-person count is outside the supported import range.');
 
@@ -565,12 +673,27 @@ export function convertNativeSaveToGame(decoded) {
         : null;
     });
     const nativeEquipmentSlot4Known = hasKnownNativeEquipmentSlot4(source, equipmentByNativeId, equipmentByLocalId);
-    const maxAttack = Math.max(1, Number(source.atkmax) || 1);
+    const nativeLinggenWorkKnown = Array.isArray(source._lg_work)
+      && source._lg_work.length === 8 && source._lg_work.every(isInt32);
+    const nativeWorkVectorKnown = Array.isArray(source._work)
+      && source._work.length === 8 && source._work.every(isFiniteSingle);
+    const nativeAgeKnown = isInt32(source._age) && source._age >= 0;
+    const nativePersonFaceKeyKnown = Array.isArray(source.facekey)
+      && source.facekey.every((value) => typeof value === 'string');
+    const nativePersonFaceValueKnown = Array.isArray(source.facevalue)
+      && source.facevalue.every(isInt32);
     const attack = Number(source._atk) || 0;
-    const eventTime = boundedInteger(source._eventtime, 0, 0x7fffffff, 0);
-    // person..ctor uses -1 for an unscheduled event. Preserve that sentinel
-    // when importing native saves instead of normalizing it to event 0.
-    const eventNum = boundedInteger(source.eventnum, -1, 0x7fffffff, -1);
+    // person..ctor leaves both combat fields at zero until the first cday
+    // getatkmax write. Preserve that exact pre-initialized phase on import.
+    const nativeCombatStatsUninitialized = source.atkmax === 0 && source._atk === 0;
+    const maxAttack = nativeCombatStatsUninitialized
+      ? 0 : Math.max(1, Number(source.atkmax) || 1);
+    // The source field is signed Int32. Preserve negative native timer values
+    // instead of silently normalizing them to the local zero fallback.
+    const eventTime = source._eventtime;
+    // person..ctor uses -1 for an unscheduled event. Preserve the whole signed
+    // Int32 source domain instead of normalizing other negative values.
+    const eventNum = source.eventnum;
     const person = {
       id,
       name: displayName(source, id),
@@ -598,23 +721,38 @@ export function convertNativeSaveToGame(decoded) {
       alive: Boolean(source._live),
       nativeLiveKnown: typeof source._live === 'boolean' || source._live === 0 || source._live === 1,
       nativeOneventKnown: typeof source.onevent === 'boolean' || source.onevent === 0 || source.onevent === 1,
+      nativeIsPetKnown: isNativeBoolean(source.ispet),
+      nativeGuestKnown: isNativeBoolean(source._guest),
+      nativeFlyKnown: isNativeBoolean(source._fly),
+      nativeLeaveKnown: isNativeBoolean(source._leave),
       nativeOverviewEligibilityKnown: ['_live', 'ispet', '_guest', '_fly', '_leave']
         .every((field) => typeof source[field] === 'boolean' || source[field] === 0 || source[field] === 1),
       nomoney: Boolean(source.nomoney),
-      age: Math.max(0, Math.trunc(source._age)),
+      // The local display model must not expose values that cannot exist in
+      // the native Int32 field (including positive overflow) as a real age.
+      // Keep the untouched source row in nativeImportedRecord and mark it
+      // unknown so native age-gated paths stop safely.
+      age: nativeAgeKnown ? source._age : 0,
+      nativeAgeKnown,
       agecount: boundedInteger(source._agecount, 0, 0x7fffffff, NATIVE_AGE_TICKS_PER_YEAR),
-      agedrug: boundedInteger(source._agedrug, 0, 0x7fffffff, 0),
+      // Keep the local constructor fallback from masquerading as the imported
+      // native counter when the serialized value is malformed.
+      nativeAgeCounterKnown: isInt32(source._agecount) && source._agecount >= 0,
+      // The mapped age formula consumes this source Int32 directly. Keep a
+      // signed value instead of replacing a negative serialized value with 0.
+      agedrug: source._agedrug,
       eventTime,
       eventNum,
       attack,
       maxAttack,
       nativeMaxAttackExact: true,
+      ...(nativeCombatStatsUninitialized ? { nativeCombatStatsInitialized: false } : {}),
       hp: maxAttack,
       maxHp: maxAttack,
       injury: attack < maxAttack ? 1 : 0,
       dan: Number(source._dan),
-      partnerId: Number.isInteger(source.partner) && source.partner >= 0 ? source.partner : null,
-      nativePartnerKnown: Number.isInteger(source.partner),
+      partnerId: isInt32(source.partner) && source.partner >= 0 ? source.partner : null,
+      nativePartnerKnown: isInt32(source.partner) && source.partner >= -1,
       // Do not turn omitted or malformed relationship collections into known
       // empty lists. Several native rules (including live-apprentice caps and
       // death/exile fallout) branch on this completeness marker.
@@ -628,25 +766,34 @@ export function convertNativeSaveToGame(decoded) {
       nativeChildrenKnown: Array.isArray(source.children)
         && source.children.every((id) => isInt32(id) && id >= 0),
       nativeMasterKnown: isInt32(source.master) && source.master >= -1,
+      nativeFatherKnown: isInt32(source.father) && source.father >= -1,
+      nativeMotherKnown: isInt32(source.mother) && source.mother >= -1,
       sexCode,
       nativeSexCode: source._sex,
-      par0: integerOr(source.par0, -1),
-      partner0: integerOr(source._partner0, -1),
+      nativeSexKnown: sexCode !== null,
+      par0: nativeRelationshipIdOr(source.par0),
+      partner0: nativeRelationshipIdOr(source._partner0),
       nativePartner0Known: isInt32(source._partner0) && source._partner0 >= -1,
-      masterId: integerOr(source.master, -1),
-      fatherId: integerOr(source.father, -1),
-      motherId: integerOr(source.mother, -1),
-      childrenIds: Array.isArray(source.children) ? source.children.filter((value) => Number.isInteger(value) && value >= 0) : [],
-      enemy0: integerOr(source.enemy0, -1),
-      fami: Number.isInteger(source._fami) ? source._fami : null,
-      friends: Array.isArray(source.friends) ? source.friends.filter((value) => Number.isInteger(value) && value >= 0) : [],
+      masterId: nativeRelationshipIdOr(source.master),
+      fatherId: nativeRelationshipIdOr(source.father),
+      motherId: nativeRelationshipIdOr(source.mother),
+      childrenIds: nativePersonIdList(source.children),
+      enemy0: nativeRelationshipIdOr(source.enemy0),
+      fami: source._fami,
+      // The live-person row validator requires this native Int32 source field.
+      nativeFamiKnown: true,
+      friends: nativePersonIdList(source.friends),
       nativeFriendsKnown: Array.isArray(source.friends)
         && source.friends.every((value) => isInt32(value) && value >= 0),
-      refriends: Array.isArray(source.refriends) ? source.refriends.filter((value) => Number.isInteger(value) && value >= 0) : [],
-      enemies: Array.isArray(source.enemy) ? source.enemy.filter((value) => Number.isInteger(value) && value >= 0) : [],
+      refriends: nativePersonIdList(source.refriends),
+      nativeRefriendsKnown: Array.isArray(source.refriends)
+        && source.refriends.every((value) => isInt32(value) && value >= 0),
+      enemies: nativePersonIdList(source.enemy),
       nativeEnemyListKnown: Array.isArray(source.enemy)
         && source.enemy.every((value) => isInt32(value) && value >= 0),
-      apprenticeIds: Array.isArray(source.apprentices) ? source.apprentices.filter((value) => Number.isInteger(value) && value >= 0) : [],
+      ...(Array.isArray(source.enemy) ? { nativeEnemyListPresent: true }
+        : source.enemy === null ? { nativeEnemyListPresent: false } : {}),
+      apprenticeIds: nativePersonIdList(source.apprentices),
       effects: nativeEffects,
       equipmentIds,
       techniqueId: null,
@@ -654,10 +801,11 @@ export function convertNativeSaveToGame(decoded) {
       nativeHistoryEvents: [],
       legacyPassed: false,
       legacy: [],
-      nativeLegacyId: integerOr(source._legacy, -1),
-      nativeLegacyIdKnown: Number.isInteger(source._legacy),
+      nativeLegacyId: isInt32(source._legacy) && source._legacy >= -1 ? source._legacy : -1,
+      nativeLegacyIdKnown: isInt32(source._legacy) && source._legacy >= -1,
       nativeEffectsKnown: true,
-      nativeNameParts: { namel: String(source.namel ?? ''), namef: String(source.namef ?? '') },
+      ...(typeof source.namel === 'string' && typeof source.namef === 'string'
+        ? { nativeNameParts: { namel: source.namel, namef: source.namef } } : {}),
       nativeLinggenFlags: lgs,
       nativeLinggenDataKnown,
       // A missing serialized flags list is not proof that the person has no
@@ -665,28 +813,36 @@ export function convertNativeSaveToGame(decoded) {
       ...(Array.isArray(source.flags) && source.flags.every(isInt32) ? { nativeFlags: [...source.flags] } : {}),
       nativeLevelL: source._level_l,
       nativeLevelS: source._level_s,
-      ...(isFinite(source._lvupsrate) ? { nativeLvupsrate: source._lvupsrate } : {}),
+      // validLivePersonRecord admits only in-range integer native levels.
+      nativeLevelKnown: true,
+      ...(isFiniteSingle(source._lvupsrate) ? { nativeLvupsrate: source._lvupsrate } : {}),
       nativeType1: boundedInteger(source.type1, 0, 8, 0),
-      nativeFaceKey: Array.isArray(source.facekey) ? [...source.facekey] : [],
-      nativeFaceValue: Array.isArray(source.facevalue) ? [...source.facevalue] : [],
-      ...(isFinite(source._expspeed) ? { nativeExpSpeed: source._expspeed } : {}),
-      nativeLvupTime: integerOr(source.lvuptime, 0),
-      nativeWork: Array.isArray(source._work) ? [...source._work] : [],
-      nativeLinggenWork: Array.isArray(source._lg_work) ? [...source._lg_work] : [],
+      nativeFaceKey: nativePersonFaceKeyKnown ? [...source.facekey] : [],
+      nativePersonFaceKeyKnown,
+      nativeFaceValue: nativePersonFaceValueKnown ? [...source.facevalue] : [],
+      nativePersonFaceValueKnown,
+      ...(isFiniteSingle(source._expspeed) ? { nativeExpSpeed: source._expspeed } : {}),
+      nativeLvupTime: isInt32(source.lvuptime) ? source.lvuptime : 0,
+      nativeLvupTimeKnown: isInt32(source.lvuptime),
+      nativeWork: nativeWorkVectorKnown ? [...source._work] : [],
+      nativeWorkVectorKnown,
+      nativeLinggenWork: nativeLinggenWorkKnown ? [...source._lg_work] : [],
+      nativeLinggenWorkKnown,
       // A serialized empty list proves the author has no saved native books.
       // An absent field leaves the historical count unknown; do not turn it
       // into a known zero that can incorrectly pass the writer-limit gate.
       ...(Array.isArray(source.books) && source.books.every((id) => isInt32(id) && id >= 0)
         ? { nativeBookIds: [...source.books] } : {}),
       nativeBorn: Boolean(source.born),
+      nativeBornKnown: isNativeBoolean(source.born),
       // Retain the exact source row so later local death-cache writes can
       // project confirmed fields back into the native archive view.
       nativeImportedRecord: JSON.parse(JSON.stringify(source)),
       ...(typeof source.onchange === 'boolean' ? { nativeOnChange: source.onchange } : {}),
       ...(typeof source.dojob1 === 'boolean' ? { nativeDojob1: source.dojob1 } : {}),
       nativeOnStar: Boolean(source._onstar),
-      nativePetId: integerOr(source._pet, 0),
-      nativePetIdKnown: Number.isInteger(source._pet),
+      nativePetId: isInt32(source._pet) ? source._pet : 0,
+      nativePetIdKnown: isInt32(source._pet),
       ...(appearancesByPersonId.has(id) ? {
         nativeAppearance: [...appearancesByPersonId.get(id)],
         nativeFaceSaveQueued: true,
@@ -729,10 +885,16 @@ export function convertNativeSaveToGame(decoded) {
   const floats = nativeMaps.floats;
   if (!Object.values(floats).every(isFinite)) throw new TypeError('Native float map contains non-finite values.');
   const ints = nativeMaps.ints;
-  const time = Math.max(0, integerOr(ints.time, 0));
-  const year = Math.floor(time / NATIVE_XUNS_PER_YEAR) + 1;
-  const month = Math.floor((time % 36) / 3) + 1;
-  const xun = (time % 3) + 1;
+  if (Object.hasOwn(ints, 'work01lv')
+    && (!Number.isInteger(ints.work01lv) || ints.work01lv < 0 || ints.work01lv >= NATIVE_GAME_TABLES.protdef.length)) {
+    throw new TypeError('Native guard formation level is unsupported.');
+  }
+  if (!Object.values(ints).every(isNativeInt64)) {
+    throw new TypeError('Native integer map contains a value outside the exact JavaScript integer range.');
+  }
+  const exactTime = nativeInt64BigInt(Object.hasOwn(ints, 'time') ? ints.time : 0);
+  const calendar = nativeInt64Calendar(exactTime < 0n ? 0n : exactTime);
+  const { time, year, month, xun } = calendar;
   const sectMasterId = Number.isInteger(ints.job1) && ids.has(ints.job1)
     ? ints.job1
     : (people.find((person) => person.nativeJob === 1)?.id ?? people[0].id);
@@ -780,19 +942,20 @@ export function convertNativeSaveToGame(decoded) {
   // existing selection is restored directly, without rerunning picker gates.
   const writerKeyPresent = Object.hasOwn(ints, 'writer');
   const sourceWriterValue = writerKeyPresent ? ints.writer : 0;
-  if (!Number.isSafeInteger(sourceWriterValue)) throw new TypeError('Native writer reference is not an exact supported integer.');
-  const requestedPersonId = sourceWriterValue === -1 ? null : sourceWriterValue | 0;
+  const sourceWriterInt64 = nativeInt64BigInt(sourceWriterValue);
+  if (sourceWriterInt64 === null) throw new TypeError('Native writer reference is not an exact supported integer.');
+  const requestedPersonId = sourceWriterInt64 === -1n ? null : Number(BigInt.asIntN(32, sourceWriterInt64));
   const restoredWriter = requestedPersonId === null ? null : people.find((person) => person.id === requestedPersonId);
   game.bookWriterId = restoredWriter?.id ?? null;
   const bookWriting = {
-    status: sourceWriterValue === -1 ? 'paused' : restoredWriter ? 'restored' : 'unresolved-writer',
+    status: sourceWriterInt64 === -1n ? 'paused' : restoredWriter ? 'restored' : 'unresolved-writer',
     writerKeyPresent,
     sourceWriterValue,
     requestedPersonId,
     writerId: game.bookWriterId,
     writerName: restoredWriter?.name ?? null,
     progressRecords: people.length,
-    progressingPeople: people.filter((person) => person.nativeBookWriteProgress > 0).length,
+    progressingPeople: people.filter((person) => person.nativeBookWriteProgress !== 0).length,
     defaultedProgressRecords: importPeople.filter((source) => source._writenum === undefined).length,
   };
   game.year = year;

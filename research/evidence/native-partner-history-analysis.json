@@ -874,7 +874,7 @@
         "raw_bytes": "dfbc9a785634323f",
         "float64": 0.0002777777777777778
       },
-      "comparison": "Random.value < 1/3600 enters the neighboring tag-7 side scan; equality or greater skips it.",
+      "comparison": "Random.value < 1/3600 enters the neighboring family-7 friend scan; equality or greater skips it.",
       "side_scan": "When source.friends is nonempty and enemy0 == -1, branch 0x00B18440 enters the ordered scan at 0x00B18A30. The first family-7 friend branches at 0x00B18AB8 into the same event-122/123 effects at 0x00B18C34; no match resumes the ordinary event-78 gate at 0x00B18444."
     },
     "family_7_neighbor_effects": {
@@ -906,12 +906,75 @@
     "proposal_gate": {
       "tag_field_offset": "0xC0",
       "tag_13_threshold": {
-        "adrp_instruction_va": "0xb138c4",
-        "load_instruction_va": "0xb138c8",
-        "resolved_page_va": "0x1a3c000",
-        "constant_va": "0x1a3c9c8",
-        "raw_bytes": "9a9999999999b93f",
-        "float64": 0.1
+        "status": "UNRESOLVED_REACHING_DEFINITION",
+        "selected_register": "D9",
+        "comparison_va": "0x00B18474",
+        "effective_float64": null,
+        "explicit_reaching_load": {
+          "adrp_instruction_va": "0xb0dec0",
+          "load_instruction_va": "0xb0dec4",
+          "resolved_page_va": "0x1a9a000",
+          "constant_va": "0x1a9a530",
+          "raw_bytes": "322e915a8a20fd3e",
+          "float64": 2.777777777777778e-05
+        },
+        "observed_non_reaching_load": {
+          "adrp_instruction_va": "0xb138c4",
+          "load_instruction_va": "0xb138c8",
+          "resolved_page_va": "0x1a3c000",
+          "constant_va": "0x1a3c9c8",
+          "raw_bytes": "9a9999999999b93f",
+          "float64": 0.1
+        },
+        "reaching_definitions": [
+          "0xb0dec4",
+          "METHOD_ENTRY"
+        ],
+        "non_reaching_load_sites": [
+          "0xb138c8"
+        ],
+        "control_flow_evidence": {
+          "method_entry_va": "0xb0cda8",
+          "selector_va": "0xb18474",
+          "reachable_instruction_count": 26265,
+          "type_switch": {
+            "dispatch_va": "0xb0d96c",
+            "table_va": "0x1a9a570",
+            "relative_target_base_va": "0xb0d37c",
+            "index_range": [
+              0,
+              145
+            ],
+            "entry_count": 146,
+            "unique_reachable_targets": 16,
+            "table_sha256": "980e8409fa30432dfc65eba93beb5c87ba7efec6e6fc80635c65f80888b26746"
+          },
+          "d9_write_sites": [
+            {
+              "va": "0xb0d398",
+              "instruction": "LDP D9, D8, [X31 + 0x20]",
+              "reaches_selector": false
+            },
+            {
+              "va": "0xb0dec4",
+              "instruction": "LDR D9, [X8 + 0x530]",
+              "reaches_selector": true
+            },
+            {
+              "va": "0xb138c8",
+              "instruction": "LDR D9, [X8 + 0x9C8]",
+              "reaches_selector": false
+            }
+          ],
+          "reaching_definitions": [
+            "0xb0dec4",
+            "METHOD_ENTRY"
+          ],
+          "non_reaching_load_sites": [
+            "0xb138c8"
+          ],
+          "entry_value_condition": "At the selector, tag-13 lookup nonzero selects D9; zero selects D10. The static CFG retains METHOD_ENTRY as a reaching D9 value, so the tag-13 condition on that path still needs semantic proof."
+        }
       },
       "otherwise_threshold": {
         "adrp_instruction_va": "0xb0dddc",
@@ -921,7 +984,7 @@
         "raw_bytes": "dfbc9a785634323f",
         "float64": 0.0002777777777777778
       },
-      "comparison": "Random.value < (tag13 ? 0.1 : 1/3600); the event roll occurs before the tag-14, friends-count, and level checks.",
+      "comparison": "When tag 13 is present, the selector chooses D9 but its effective value is unresolved at 0x00B18474; D9=1/36000 at 0x00B0DEC4 and METHOD_ENTRY reach that selector, while D9=0.1 at 0x00B138C8 does not. Without tag 13, D10=1/3600 is selected. The event roll occurs before the tag-14, friends-count, and level checks.",
       "other_source_requirements": [
         "partner == -1",
         "no tag 14",
@@ -1001,6 +1064,7 @@
   },
   "limitations": [
     "This static report proves events 35/37/78/79/80 output segment order, event 80's event-78 accepted-path writer payload, and the person.adday event-78 trigger/candidate gates; it does not establish exact on-screen line wrapping or persons_log/person.history binding.",
+    "The tag-13 proposal threshold remains unresolved: the pinned adday CFG leaves METHOD_ENTRY as a reaching D9 definition at 0x00B18474, and the separate D9=0.1 load does not reach that selector.",
     "The event-78 family-7 neighbor scan now maps to the shared event-122/123 feel, history, defriends, and early-return code block. Exact global Unity Random state, original countdown/timeout choice, and controlled original-app output parity remain unresolved."
   ]
 }

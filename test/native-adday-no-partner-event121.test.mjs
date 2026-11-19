@@ -96,6 +96,46 @@ test('event 121 accepts independently known apprentice and friend lists when oth
   assert.deepEqual(source.nativeHistoryEvents[0].payload, [121, source.id, apprentice.id]);
 });
 
+test('event 121 stops at an apprentice with unknown checklive state and preserves the known prefix', () => {
+  const { game, source, apprentice } = noPartnerEventFixture();
+  const unresolvedApprentice = {
+    ...apprentice,
+    id: 3,
+    name: '生命旗標未知的弟子',
+    alive: false,
+    nativeFlyKnown: false,
+  };
+  apprentice.fly = true;
+  apprentice.nativeFlyKnown = true;
+  apprentice.nativeOnChange = false;
+  source.apprenticeIds.push(unresolvedApprentice.id);
+  game.disciples.push(unresolvedApprentice);
+  let draws = 0;
+
+  const result = createNativeAddayPet(game, source, () => {
+    draws += 1;
+    return 0.99;
+  });
+
+  assert.equal(result.status, 'pet-route-not-reached');
+  assert.equal(result.reason, 'no-partner-id');
+  assert.equal(result.noPartnerPrecheck.status, 'unknown');
+  assert.equal(result.noPartnerPrecheck.reason, 'apprentice-checklive');
+  assert.deepEqual(result.noPartnerPrecheck.unresolvedEligibility, {
+    personId: unresolvedApprentice.id,
+    field: 'fly',
+  });
+  assert.equal(result.randomDraws, 0);
+  assert.equal(draws, 0);
+  assert.equal(apprentice.alive, false,
+    'the known flying apprentice is processed before the later unresolved candidate');
+  assert.equal(apprentice.nativeOnChange, true);
+  assert.equal(unresolvedApprentice.alive, false);
+  assert.equal(source.feel, 50);
+  assert.deepEqual(source.nativeHistoryEvents, []);
+  assert.deepEqual(game.nativeHistoryEvents, []);
+});
+
 test('no-partner route stops before the guest when the pet-gate flag input is unknown', () => {
   const game = createGame('未知分支', { initialTraits: [] });
   const source = game.disciples[0];
@@ -155,6 +195,36 @@ test('advanceSeason applies event 121 and returns before the per-person adday re
   Object.assign(apprentice, {
     id: 2,
     name: '弟子',
+    alive: true,
+    isPet: false,
+    guest: false,
+    fly: false,
+    leave: false,
+    onevent: false,
+    sexCode: 4,
+    partner0: -1,
+    partnerId: -1,
+    nativeRelationshipsKnown: true,
+    nativePartnerKnown: true,
+    nativePartner0Known: true,
+    nativePar0Known: true,
+    nativeEnemy0Known: true,
+    nativeMasterKnown: true,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeChildrenKnown: true,
+    nativeApprenticesKnown: true,
+    nativeFriendsKnown: true,
+    nativeEnemyListKnown: true,
+    nativeLiveKnown: true,
+    nativeOneventKnown: true,
+    nativeIsPetKnown: true,
+    nativeGuestKnown: true,
+    nativeFlyKnown: true,
+    nativeLeaveKnown: true,
+    nativeLevelL: 2,
+    nativeJob: 0,
+    tags: [],
     nativeHistoryEvents: [],
     friends: [],
     apprenticeIds: [],

@@ -27,7 +27,7 @@ EXPECTED_SHA256 = {
     "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
     "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
     "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
-    "guest_dispatch": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b",
+    "guest_dispatch": "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922",
 }
 OUTPUT = PROJECT / "research/evidence/native-guest-event60-expiry-analysis.json"
 PROTOTYPE_FILES = {

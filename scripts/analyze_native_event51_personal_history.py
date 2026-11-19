@@ -39,7 +39,7 @@ EXPECTED_HASHES = {
     INFOHISTORY_ISIL: "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
     PERSON_CS: "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7",
     RESOURCES: "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
-    CALLBACK_REPORT: "5f16b73bf1dd10f863534e91206f0b3402920ff615c929b12e78d7606593448f",
+    CALLBACK_REPORT: "edd47e7602d967e72fe8fd89febe3fb8a3e07e941fc7d8c890cee90319f9ade6",
     YEAR_REPORT: "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
     EVENT59_YEAR_REPORT: "86f8c15e009c1d3a9ad63c71fc22e472b9501cfe0a55edb62dda06e85cbfb7a8",
     SLICE: "e10d9a16e51855b4c009afa26a8575b8abe6adc2f3939098cb90ca244ee5c8db",
@@ -122,7 +122,8 @@ def main() -> None:
     if "root.doevent(Int32[])" not in callback_info.get("handler", ""):
         raise ValueError("event51 decline no longer dispatches through root.doevent")
     for anchor in (
-        "const yearCapture = [51, 52, 53].includes(eventId) ? captureNativeHistoryYear(game) : null;",
+        "const yearCapture = [35, 36, 37, 51, 52, 53, 70, 78, 79, 80,",
+        "const nativeHistorySequence = [35, 36, 37, 51, 52, 53, 70, 78, 79, 80,",
         "nativeInputPayload: [yearCapture?.nativeYearKnown ? yearCapture.nativeYear : 0, ...payload]",
     ):
         if anchor not in game_source:

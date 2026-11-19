@@ -349,10 +349,10 @@ def main() -> None:
         },
         "prototype_contract": {
             "event70_candidate_source": "caller-supplied persons0 array",
-            "order_used": "provided array order; marked equivalent to native Entry[] slot order for an all-live import whose unique IDs are dense 0..N-1, including repeated rows whose existing Entry value is overwritten in place, followed by unchanged prefix order and sequential append-only IDs",
+            "order_used": "provided array order; marked equivalent to native Entry[] slot order for dense live IDs 0..N-1 or an exact applied sparse-load-repair plan, with imported non-live IDs retained only in the local roster when they do not collide with repair targets or temporary creator IDs; repeated live rows overwrite values in their first key slot",
             "missing_snapshot": "returns event70-expiry-unresolved without drawing RNG",
-            "proof_guard": "importer collapses repeated live IDs using first slot and last value, records the unique all-live key order only when those keys are 0..N-1, and advanceSeason rechecks that prefix, sequential appended IDs, and exact persons0 eligibility projection",
-            "otherwise": "sparse IDs, any non-live import row, deleted/reused IDs, reordered roster state, or mismatching persons0 projection keep native slot parity unknown",
+            "proof_guard": "importer projects only _live rows into the native live dictionary order, keeps non-live source IDs separately, rejects live/dead duplicate IDs and sparse-repair ID collisions, and game consumers recheck exact source-roster membership, repair chronology, later insertion history, and persons0 eligibility projection",
+            "otherwise": "cross-boundary duplicate IDs, sparse repairs colliding with local-only non-live IDs, deleted/reused IDs, arbitrary dictionary mutation, reordered roster state, or mismatching persons0 projection keep native slot parity unknown",
         },
         "conditional_reconstruction": {
             "save_writer": "root.qsavegame enumerates dns.persons, filters live rows, and inserts the serialized rows into a dictionary; the native Dictionary enumerator walks backing Entry[] indexes ascending",
@@ -363,7 +363,7 @@ def main() -> None:
             "scope": "conditional static inference for an import/rebuild with no intervening dictionary removal or ID reuse; not a reconstruction of arbitrary historical Dictionary slots",
         },
         "limitations": [
-            "The dense all-live inference, including repeated rows with overwrite-in-place semantics, does not cover arbitrary in-session Remove/reinsert history. Sparse-ID load repair invokes root.creatperson and rekeys generated people; the resulting person fields, RNG consumption, and Dictionary slot history are not reconstructed from save rows alone.",
+            "The dense live-key inference, including repeated rows with overwrite-in-place semantics, and exact sparse repair plans with non-colliding local-only non-live IDs do not cover arbitrary in-session Remove/reinsert history. Sparse-ID load repair invokes root.creatperson and rekeys generated people; the local model reconstructs only mapped fields and the supported Entry chronology, while generated secondary fields and full RNG consumption remain partial.",
             "Unity global random-stream parity and original-app event-70 replay remain unverified.",
             "The separate event-70 personal-history year/text path remains partial.",
         ],

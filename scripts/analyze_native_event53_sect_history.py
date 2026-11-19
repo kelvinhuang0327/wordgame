@@ -17,7 +17,6 @@ METADATA = Path("/Applications/建立门派.app/Wrapper/ProductName.app/Data/Man
 HISTORY_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt"
 ROOT_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt"
 PERSONAL_REPORT = PROJECT / "research/evidence/native-event53-personal-history-analysis.json"
-RESOURCE_REPORT = PROJECT / "research/evidence/native-history-text-resources-analysis.json"
 REA_SLICE = PROJECT / ".research-cache/rea-focus/history-event53-sect-formatter-ad2114.bin"
 REA_BUNDLE = PROJECT / ".research-cache/rea-focus/history-event53-sect-rea-evidence.json"
 OUTPUT = PROJECT / "research/evidence/native-event53-sect-history-analysis.json"
@@ -27,8 +26,7 @@ EXPECTED_HASHES = {
     METADATA: "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
     HISTORY_ISIL: "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
     ROOT_ISIL: "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
-    PERSONAL_REPORT: "9d27c1db50d8f70aa5702c492781064a8f741e557fe1faed2515e16b88b11277",
-    RESOURCE_REPORT: "0ce94a5ece43f2ab2bf11265330ff085049a13ae016f705dbda0806d7710ba8e",
+    PERSONAL_REPORT: "8f15136f5531dcc4e2a0759e3ce3e8e35b43c95cccefc9d0e3c2e5d2c546b54e",
     REA_SLICE: "a3676797fbd7df7cdf6d9586e5f65cee1caf56c60f8d838e463d156151f74af1",
     REA_BUNDLE: "063a8c1b5779284e14cbafc1b776ab48a6fae4338ee6c40fa660acbc305fbd49",
 }
@@ -90,7 +88,6 @@ def main() -> None:
     history = method_body(HISTORY_ISIL.read_text(encoding="utf-8"), "System.String[] re(System.Int32[] list)")
     root_addhistorya = method_body(ROOT_ISIL.read_text(encoding="utf-8"), "System.Void addhistorya(System.Int32[] list)")
     personal = json.loads(PERSONAL_REPORT.read_text(encoding="utf-8"))
-    resources = json.loads(RESOURCE_REPORT.read_text(encoding="utf-8"))
     bundle = json.loads(REA_BUNDLE.read_text(encoding="utf-8"))
 
     if len(binary) < TABLE_ENTRY_OFFSET + 2:
@@ -136,7 +133,6 @@ def main() -> None:
         or writer.get("callback_payload") != [53, "callerPersonId", "createdPersonId"]
         or writer.get("sect_history_call_sites") != ["0x00BD89EC -> root.addhistorya", "0x00BD9E38 -> root.addhistorya"]):
         raise ValueError("the event-53 callback payload or sect writer call sites changed")
-    shared = resources.get("shared_history_format_resources", {})
     localized = personal.get("formatter", {}).get("resource_bindings", {})
     for key, text in {
         "event0": "第",

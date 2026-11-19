@@ -14,13 +14,25 @@ APP = Path("/Applications/建立门派.app/Wrapper/ProductName.app")
 UNITY = APP / "Frameworks/UnityFramework.framework/UnityFramework"
 METADATA = APP / "Data/Managed/Metadata/global-metadata.dat"
 PERSON_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt"
+ROOT_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt"
 OUTPUT = PROJECT / "research/evidence/native-guest-event55-expiry-analysis.json"
 
 EXPECTED_HASHES = {
     UNITY: "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
     METADATA: "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
     PERSON_ISIL: "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    ROOT_ISIL: "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
 }
+
+CHECKLIVE_ANCHORS = (
+    "0x00B7288C LDRB W8, [X19 + 0x68]",
+    "0x00B728A4 BL 0xB3F0C0",
+    "0x00B728A8 LDRB W8, [X19 + 0x78]",
+    "0x00B728B0 LDRB W8, [X19 + 0x60]",
+    "0x00B728BC LDRB W8, [X19 + 0x136]",
+    "0x00B728C4 LDRB W8, [X19 + 0x13C]",
+    "0x00B728CC LDRB W8, [X19 + 0x158]",
+)
 
 ISIL_ANCHORS = (
     "0x00B0F8E8 MOV X0, X19",
@@ -100,12 +112,16 @@ def main() -> None:
     isil = PERSON_ISIL.read_text(encoding="utf-8")
     for anchor in ISIL_ANCHORS:
         require(anchor in isil, f"event-55 IL anchor changed or missing: {anchor}")
+    root_isil = ROOT_ISIL.read_text(encoding="utf-8")
+    for anchor in CHECKLIVE_ANCHORS:
+        require(anchor in root_isil, f"root.checklive field-order anchor changed or missing: {anchor}")
 
     report = {
         "status": "PASS_HASH_PINNED_EVENT55_FRIEND_AND_PERSONS0_CANDIDATE_SEARCH",
         "target_sha256": hashes[label(UNITY)],
         "metadata_sha256": hashes[label(METADATA)],
         "person_isil_sha256": hashes[label(PERSON_ISIL)],
+        "root_isil_sha256": hashes[label(ROOT_ISIL)],
         "handler": {
             "method": "person.addday",
             "entry_block": "0x00B0F8E8",
@@ -139,6 +155,14 @@ def main() -> None:
                     "candidate.get_sex() must differ from source.get_sex()",
                     "source.friends must not contain candidateId",
                 ],
+                "root_checklive_field_order": [
+                    "read _fly (+0x68); if true call person.set_live(false) and return ineligible",
+                    "read ispet (+0x78); if true return ineligible",
+                    "read _live (+0x60); require true",
+                    "read _leave (+0x136); require false",
+                    "read onevent (+0x13C); require false",
+                    "read _guest (+0x158); require false",
+                ],
                 "acceptance": {
                     "tag_0": 0.5,
                     "otherwise_tag_9": 0.01,
@@ -157,6 +181,7 @@ def main() -> None:
                 "tag-13 random selection of an existing cleaned friend",
                 "non-tag-13 first-friend route",
                 "empty-friend and tag-13 extra-index persons0 scanning with live/refriends/opposite-sex/friends filters and tag-dependent strict acceptance rolls",
+                "candidate lifecycle reads follow root.checklive's ordered short-circuit prefix, including its flying-person set_live(false) side effect",
                 "candidate-scan exhaustion and the source guestevent follow-up when its inputs are known",
                 "shared live-check, relationship, equipment gift, and event-55 history path when required state is known",
             ],

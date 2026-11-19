@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { createGame, SAVE_KEY } from '../src/game.mjs';
 
 const handlers = new Map();
+const documentHandlers = new Map();
+let nativeArchiveReadCount = 0;
 let downloadedBlob = null;
 let failNextDatabaseWrite = false;
 const app = {
@@ -75,6 +77,7 @@ const database = {
         const store = requestedName ?? name;
         return {
           get(key) {
+            if (store === 'native-archive') nativeArchiveReadCount += 1;
             const request = { result: storeValues.get(store) ?? null };
             queueMicrotask(() => request.onsuccess?.());
             return request;
@@ -120,7 +123,7 @@ globalThis.document = {
     if (selector === '#toast') return toast;
     return null;
   },
-  addEventListener() {},
+  addEventListener(type, handler) { documentHandlers.set(type, handler); },
 };
 globalThis.URL.createObjectURL = (blob) => {
   downloadedBlob = blob;
@@ -263,15 +266,39 @@ test('shows a local death as an appended archive projection and removes it from 
     layer: 2,
     nativeOnStar: false,
     nativeImportedRecord: structuredClone(archive.livepersons_n_value.records.find(({ id }) => id === 999)),
-    nativeHistoryEvents: [{
-      eventId: 48,
-      relationCode: 3,
-      sourcePersonId: 888,
-      nativeTimeValue: null,
-      nativeTimeKnown: false,
-      season: '第 1 年 1 月上旬',
-    }],
+    nativeHistoryEvents: [
+      {
+        eventId: 48,
+        relatedPersonId: 999,
+        relationCode: 3,
+        sourcePersonId: 888,
+        nativeYearKnown: true,
+        nativeYear: 1234,
+        payloadOffset: 1,
+        nativeInputPayload: [1234, 48, 3, 888],
+        nativeHistorySequence: 0,
+        nativeTimeValue: null,
+        nativeTimeKnown: false,
+        season: '第 1 年 1 月上旬',
+      },
+      {
+        eventId: 47,
+        relatedPersonId: 999,
+        relationCode: 3,
+        sourcePersonId: 888,
+        nativeYearKnown: true,
+        nativeYear: 1234,
+        payloadOffset: 1,
+        nativeInputPayload: [1234, 47, 3, 888],
+        nativeHistorySequence: 1,
+        nativeTimeValue: null,
+        nativeTimeKnown: false,
+        season: '第 1 年 1 月上旬',
+      },
+    ],
   };
+  archive.persons_log.format = 're-envelope';
+  archive.persons_log.recordEncodings = archive.persons_log.records.map(() => 'json-string');
   game.disciples.push(localDeath);
   game.disciples.push(relationshipRecipient);
   game.equipment.push({
@@ -397,6 +424,14 @@ test('shows a local death as an appended archive projection and removes it from 
       'the newly written death snapshot becomes the next local archive baseline');
     assert.equal(flushedArchive.persons_face.records.length, 1,
       'the newly written face row becomes the next local archive baseline');
+    assert.equal(flushedArchive.persons_log.records.length, 12,
+      'the two newly projected personal-history rows become part of the archive baseline');
+    assert.equal(flushedGame.disciples.find(({ id }) => id === 999)
+      .nativeHistoryEvents.find(({ eventId }) => eventId === 48).nativeImportedArchiveRowIndex, 10,
+    'the first writer-order row stays visible locally but is marked archived');
+    assert.equal(flushedGame.disciples.find(({ id }) => id === 999)
+      .nativeHistoryEvents.find(({ eventId }) => eventId === 47).nativeImportedArchiveRowIndex, 11,
+    'the next writer-order row receives the next archive index');
 
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
   } finally {
@@ -406,7 +441,13 @@ test('shows a local death as an appended archive projection and removes it from 
     're-exporting without new queue entries does not append the same death snapshot again');
   assert.equal(exportRequest.tables.persons_face.records.length, 1,
     're-exporting without new face entries does not duplicate the flushed face row');
+  assert.equal(exportRequest.tables.persons_log.records.length, 12,
+    're-exporting without new personal events does not append the same history rows again');
   assert.equal(exportRequest.tables.deadpersons_n_value.records.at(-1).equip.join(','), '-1,-1,-1,-1,-1');
+  assert.deepEqual(exportRequest.tables.persons_log.records.slice(-2).map(({ re }) => re), [
+    [999, 1234, 48, 3, 888],
+    [999, 1234, 47, 3, 888],
+  ], 'the confirmed relationship-history rows are included in native writer order');
   assert.deepEqual(exportRequest.maps, {});
   assert.equal(await downloadedBlob.text(), 'zip-content');
   assert.match(toast.textContent, /30 個原生 \.sa 檔案的 ZIP/);
@@ -502,6 +543,7 @@ test('blocks native ZIP export when known equipment slots lack native source row
 
 test('renders the REA-verified event-71 personal-history child name in the archive UI', async () => {
   const archived = JSON.parse(storeValues.get('native-archive').serialized);
+  const event71Index = archived.persons_log.records.length;
   archived.persons_log.records.push({ re: [777, 1234, 71, 777, 999] });
   archived.persons_log.records.push({ re: [999, 1234, 87, 2, 777] });
   storeValues.set('native-archive', { version: 1, serialized: JSON.stringify(archived) });
@@ -509,14 +551,14 @@ test('renders the REA-verified event-71 personal-history child name in the archi
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'disciples' } }) } });
   await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-archive-open', view: 'history' } }) } });
-  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-archive-select', index: '10' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-archive-select', index: String(event71Index) } }) } });
 
   assert.match(app.innerHTML, /第1234年 失踪多年之後，突然回到了宗門並產下一子新弟子/);
   assert.match(app.innerHTML, /person\.history formatter 輸入：\[1234, 71, 777, 999\]/);
   assert.match(app.innerHTML, /eventt710/);
   assert.match(app.innerHTML, /事件 71 個人記事第二段以 info\{list\[3\]\} 查詢子嗣姓名/);
 
-  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-archive-select', index: '11' } }) } });
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-archive-select', index: String(event71Index + 1) } }) } });
   assert.match(app.innerHTML, /原生記事列・人物 ID #999/);
   assert.match(app.innerHTML, /person\.history formatter 輸入：\[1234, 87, 2, 777\]/);
   assert.match(app.innerHTML, /第1234年 在宗門內出生/);
@@ -541,4 +583,492 @@ test('renders the REA-verified event-70 personal-history names and captured year
   assert.match(app.innerHTML, /個人 formatter 已確認資源鍵 6 個/);
   assert.match(app.innerHTML, /事件 70 個人記事以 list\[2\] 組成候選弟子姓名/);
   assert.match(app.innerHTML, /事件 70 個人記事以 list\[3\] 組成原離宗弟子姓名/);
+});
+
+test('removes replaced and expired JSON backup actions without losing keyboard focus', async () => {
+  const originalSavedGame = storeValues.get('saves');
+  const originalArchive = storeValues.get('native-archive');
+  const originalFetch = globalThis.fetch;
+  const originalSetItem = globalThis.localStorage.setItem;
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalClearTimeout = globalThis.clearTimeout;
+  const originalGetComputedStyle = globalThis.getComputedStyle;
+  const originalActiveElement = Object.getOwnPropertyDescriptor(document, 'activeElement');
+  const originalCreateElement = document.createElement;
+  const originalQuerySelector = document.querySelector;
+  const originalToastText = Object.getOwnPropertyDescriptor(toast, 'textContent');
+  const originalToastQuery = Object.getOwnPropertyDescriptor(toast, 'querySelector');
+  const originalToastAppend = Object.getOwnPropertyDescriptor(toast, 'append');
+  const originalToastChildren = Object.getOwnPropertyDescriptor(toast, 'children');
+  const originalToastClassName = toast.className;
+  const originalToastTextValue = toast.textContent;
+  const originalToastMethodNames = Object.getOwnPropertyNames(toast);
+  const timers = [];
+  const children = [];
+  const body = {};
+  const settingsControl = {
+    disabled: false,
+    getClientRects: () => [{}],
+    focus: () => { document.activeElement = settingsControl; },
+  };
+  const externalControl = {};
+
+  Object.defineProperty(toast, 'textContent', {
+    configurable: true,
+    get: () => toastText,
+    set: (value) => {
+      toastText = String(value);
+      children.length = 0;
+      if (document.activeElement?.className === 'toast__action') document.activeElement = body;
+    },
+  });
+  let toastText = originalToastTextValue;
+  Object.defineProperty(toast, 'children', { configurable: true, value: children });
+  toast.querySelector = (selector) => selector === '.toast__action'
+    ? children.find((child) => child.className === 'toast__action') ?? null
+    : null;
+  toast.append = (...nodes) => { children.push(...nodes.filter((node) => typeof node === 'object')); };
+  document.createElement = (tag) => tag === 'button' ? {
+    className: '',
+    disabled: false,
+    remove() {
+      const index = children.indexOf(this);
+      if (index >= 0) children.splice(index, 1);
+      if (document.activeElement === this) document.activeElement = body;
+    },
+    addEventListener() {},
+    focus() { document.activeElement = this; },
+  } : originalCreateElement(tag);
+  document.querySelector = (selector) => {
+    if (selector === '[data-action="native-save-zip-export"]') return settingsControl;
+    if (selector === '[data-tab="settings"]') return settingsControl;
+    return originalQuerySelector(selector);
+  };
+  document.activeElement = body;
+  globalThis.getComputedStyle = () => ({ visibility: 'visible' });
+  globalThis.setTimeout = (callback, delay) => {
+    const timer = { callback, delay, cleared: false };
+    timers.push(timer);
+    return timer;
+  };
+  globalThis.clearTimeout = (timer) => {
+    if (timer && typeof timer === 'object' && 'callback' in timer) timer.cleared = true;
+    else originalClearTimeout(timer);
+  };
+
+  const archiveWithFaceTable = JSON.parse(originalArchive.serialized);
+  archiveWithFaceTable.persons_face = {
+    format: 'bare-json-sequence', records: [{ re: [888, 4] }], recordEncodings: ['unknown'],
+  };
+  const scenarioGame = createGame('備份提示焦點測試');
+  scenarioGame.nativeImportMetadata = { archiveStored: true, deadPeopleAvailable: 1, historyRecordsAvailable: 1 };
+  for (const person of scenarioGame.disciples) {
+    const source = { id: person.id, _live: true, equip: [-1, -1, -1, -1, -1] };
+    person.nativeImportedRecord = { ...source };
+  }
+  scenarioGame.nativeFaceSaveQueue = [{
+    personId: 888,
+    serializationStatus: 'unresolved-native-face-vector-json',
+    rawVector: [888, 4],
+  }];
+  storeValues.set('saves', { ...originalSavedGame, serialized: JSON.stringify(scenarioGame) });
+  storeValues.set('native-archive', { ...originalArchive, serialized: JSON.stringify(archiveWithFaceTable) });
+  let exportRequests = 0;
+  globalThis.fetch = async () => { exportRequests += 1; throw new Error('ZIP POST is forbidden in this guard test'); };
+
+  try {
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'save' } }) } });
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+    const firstAction = toast.querySelector('.toast__action');
+    assert.ok(firstAction, `the visible warning includes the JSON backup action: ${toast.textContent}`);
+    assert.match(toast.className, /toast--visible/);
+    assert.equal(exportRequests, 0, 'the blocked export does not POST to the ZIP endpoint');
+
+    firstAction.focus();
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+    const replacementAction = toast.querySelector('.toast__action');
+    assert.ok(replacementAction, 'the replacement warning can show a fresh backup action');
+    assert.equal(children.includes(firstAction), false, 'replacing the message removes the old action');
+    assert.equal(document.activeElement, settingsControl,
+      'replacing a focused action returns focus to the visible export setting');
+    assert.equal(exportRequests, 0, 'replacing the warning still makes no ZIP POST');
+
+    document.activeElement = externalControl;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+    const expiringAction = toast.querySelector('.toast__action');
+    assert.ok(expiringAction, 'a new visible warning includes its backup action');
+    assert.equal(document.activeElement, externalControl,
+      'replacing a message does not steal focus from another control');
+    const expiryTimer = timers.at(-1);
+    assert.equal(expiryTimer.delay, 10000, 'the actionable warning uses its configured lifetime');
+
+    expiringAction.focus();
+    expiryTimer.callback();
+    assert.equal(children.includes(expiringAction), false, 'expiry removes the stale backup action');
+    assert.equal(toast.className, 'toast', 'expiry hides the warning');
+    assert.equal(document.activeElement, settingsControl,
+      'expiry returns focus only when it was on the expiring action');
+    assert.equal(exportRequests, 0, 'expiry and focus recovery do not POST a ZIP');
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.localStorage.setItem = originalSetItem;
+    globalThis.setTimeout = originalSetTimeout;
+    globalThis.clearTimeout = originalClearTimeout;
+    if (originalGetComputedStyle === undefined) delete globalThis.getComputedStyle;
+    else globalThis.getComputedStyle = originalGetComputedStyle;
+    document.createElement = originalCreateElement;
+    document.querySelector = originalQuerySelector;
+    if (originalActiveElement === undefined) delete document.activeElement;
+    else Object.defineProperty(document, 'activeElement', originalActiveElement);
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    toast.className = originalToastClassName;
+    for (const name of Object.getOwnPropertyNames(toast)) {
+      if (!originalToastMethodNames.includes(name)) delete toast[name];
+    }
+    for (const [name, descriptor] of [
+      ['textContent', originalToastText],
+      ['querySelector', originalToastQuery],
+      ['append', originalToastAppend],
+      ['children', originalToastChildren],
+    ]) {
+      if (descriptor) Object.defineProperty(toast, name, descriptor);
+      else delete toast[name];
+    }
+    if (originalToastText?.writable) toast.textContent = originalToastTextValue;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+test('offers a JSON game-save backup when ZIP preflight skips event-55 local equipment', async () => {
+  const originalSavedGame = storeValues.get('saves');
+  const originalArchive = storeValues.get('native-archive');
+  const originalFetch = globalThis.fetch;
+  const originalGetItem = globalThis.localStorage.getItem;
+  const originalCreateElement = document.createElement;
+  const originalToastText = Object.getOwnPropertyDescriptor(toast, 'textContent');
+  const originalToastQuery = Object.getOwnPropertyDescriptor(toast, 'querySelector');
+  const originalToastAppend = Object.getOwnPropertyDescriptor(toast, 'append');
+  const originalToastClassName = toast.className;
+  const originalToastTextValue = toast.textContent;
+  const originalToastMethodNames = Object.getOwnPropertyNames(toast);
+  let activeAction = null;
+  let exportRequests = 0;
+  const scenarioGame = createGame('event55 JSON 備份測試');
+  scenarioGame.nativeImportMetadata = { archiveStored: true, deadPeopleAvailable: 1, historyRecordsAvailable: 1 };
+  const actor = scenarioGame.disciples[1];
+  const target = scenarioGame.disciples[0];
+  for (const person of [actor, target]) {
+    Object.assign(person, {
+      alive: true, fly: false, isPet: false, leave: false, onevent: false, guest: false, fami: 2,
+      nativeLevelL: 1, tags: [], friends: [], refriends: [], enemies: [], nativeRelationshipsKnown: true,
+      nativePar0Known: true, nativeEnemy0Known: true, nativeEnemyListKnown: true, nativeFriendsKnown: true,
+      nativeRefriendsKnown: true, nativeTagsKnown: true, nativeFamiKnown: true, nativeFatherKnown: true,
+      nativeMotherKnown: true, nativePartner0Known: true, nativeLiveKnown: true, nativeFlyKnown: true,
+      nativeIsPetKnown: true, nativeLeaveKnown: true, nativeOneventKnown: true, nativeGuestKnown: true,
+      nativeFlags: [], fatherId: -1, motherId: -1, partner0: -1, enemy0: -1, childrenIds: [],
+      nativeHistoryEvents: [],
+    });
+  }
+  actor.sexCode = 3;
+  target.sexCode = 4;
+  Object.assign(actor, { guest: true, fami: 3, par0: target.id, tags: [13], friends: [target.id], eventNum: 55, eventTime: 0 });
+  Object.assign(target, { fami: 2, equipmentIds: Array(5).fill(null), nativeEquipmentSlotsKnown: Array(5).fill(true) });
+  scenarioGame.nativeHistoryEvents = [];
+  scenarioGame.nativeSaveMaps = { ints: { time: 288, job1: 0, year: 9 }, flags: {}, floats: {}, helps: {} };
+  const draws = [0.4, 0.05, 0.3];
+  const rng = () => draws.shift() ?? 0.9;
+  rng.rangeInt = (minInclusive, maxExclusive) => {
+    if (minInclusive === maxExclusive) return minInclusive;
+    const width = Math.abs(maxExclusive - minInclusive);
+    const offset = Math.floor(Math.min(rng(), 1 - Number.EPSILON) * width);
+    return minInclusive < maxExclusive ? minInclusive + offset : minInclusive - offset;
+  };
+  const { advanceNativeGuestEvent55Expiry, isValidGameSave } = await import('../src/game.mjs');
+  const produced = advanceNativeGuestEvent55Expiry(scenarioGame, actor, rng);
+  assert.equal(produced.status, 'applied', `the actual event55 producer creates this local equipment/history case: ${JSON.stringify(produced)}`);
+  target.nativeHistoryEvents = target.nativeHistoryEvents.filter(({ eventId }) => eventId !== 179);
+  for (const person of scenarioGame.disciples) {
+    const source = archive.livepersons_n_value.records.find(({ id }) => id === person.id);
+    person.nativeImportedRecord = source
+      ? structuredClone(source)
+      : { id: person.id, _live: true, equip: [-1, -1, -1, -1, -1] };
+  }
+  assert.ok(target.nativeHistoryEvents.some(({ eventId }) => eventId === 55));
+  assert.ok(isValidGameSave(scenarioGame), 'the synthetic producer output is a valid save fixture');
+  storeValues.set('saves', { ...originalSavedGame, serialized: JSON.stringify(scenarioGame) });
+  globalThis.localStorage.getItem = () => null;
+
+  Object.defineProperty(toast, 'textContent', {
+    configurable: true,
+    get: () => toastText,
+    set: (value) => { toastText = String(value); activeAction = null; },
+  });
+  let toastText = originalToastTextValue;
+  toast.querySelector = (selector) => selector === '.toast__action' ? activeAction : null;
+  toast.append = (...nodes) => { activeAction = nodes.find((node) => node?.className === 'toast__action') ?? null; };
+  document.createElement = (tag) => tag === 'button' ? {
+    className: '',
+    addEventListener(type, listener) { if (type === 'click') this.onClick = listener; },
+    click() { return this.onClick?.(); },
+  } : originalCreateElement(tag);
+  globalThis.fetch = async () => { exportRequests += 1; throw new Error('ZIP POST must be blocked by preflight'); };
+
+  try {
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+    const beforePreflightSaved = structuredClone(storeValues.get('saves'));
+    const beforePreflightArchive = structuredClone(storeValues.get('native-archive'));
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'native-save-zip-export' } }) } });
+    assert.equal(exportRequests, 0, `the failed ZIP preflight sends no export POST: ${toast.textContent}`);
+    assert.match(toast.textContent, /現存人物裝備槽 1 項/);
+    assert.equal(activeAction?.textContent, '下載 JSON 備份', 'the general projection guard offers a JSON save backup');
+    await activeAction.click();
+
+    assert.ok(downloadedBlob, 'activating the backup action creates one JSON download');
+    const backup = JSON.parse(await downloadedBlob.text());
+    assert.ok(backup.disciples.find(({ id }) => id === target.id)?.nativeHistoryEvents?.some(({ eventId }) => eventId === 55),
+      'the downloaded JSON retains event55 history');
+    const backedUpGear = backup.equipment.find(({ id }) => id === 20000);
+    assert.ok(backedUpGear && (!Object.hasOwn(backedUpGear, 'nativeId') || backedUpGear.nativeId === null),
+      'the downloaded JSON retains local equipment without inventing a native identity');
+    assert.equal(exportRequests, 0, 'downloading JSON does not retry the ZIP POST');
+    assert.deepEqual(storeValues.get('saves'), beforePreflightSaved, 'the ZIP guard and JSON action do not mutate the original IndexedDB game row');
+    assert.deepEqual(storeValues.get('native-archive'), beforePreflightArchive, 'the ZIP guard and JSON action do not mutate the original IndexedDB archive row');
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.localStorage.getItem = originalGetItem;
+    document.createElement = originalCreateElement;
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    toast.className = originalToastClassName;
+    for (const name of Object.getOwnPropertyNames(toast)) {
+      if (!originalToastMethodNames.includes(name)) delete toast[name];
+    }
+    for (const [name, descriptor] of [['textContent', originalToastText], ['querySelector', originalToastQuery], ['append', originalToastAppend]]) {
+      if (descriptor) Object.defineProperty(toast, name, descriptor);
+      else delete toast[name];
+    }
+    if (originalToastText?.writable) toast.textContent = originalToastTextValue;
+    activeAction = null;
+    downloadedBlob = null;
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
+  }
+});
+
+for (const scenario of [
+  {
+    name: 'missing archive',
+    warning: /找不到原生資料封存，請重新匯入原生存檔/,
+    configure: () => null,
+  },
+  {
+    name: 'partial sparse-load repair',
+    warning: /1 位稀疏載入修復人物只有部分候選列/,
+    configure(scenarioGame, sourceArchive) {
+      const person = scenarioGame.disciples[1];
+      delete person.nativeImportedRecord;
+      Object.assign(person, {
+        nativeCreationCoverage: 'partial-root-loadgame-creatperson-repair',
+        nativeLiveKnown: true,
+        nativeOnChange: true,
+        nativeSexKnown: true,
+        nativeSexCode: 3,
+        sexCode: 3,
+        nativeLevelKnown: true,
+        nativeLevelL: 0,
+        nativeLevelS: 0,
+        nativeLinggenDataKnown: true,
+        linggenId: 4,
+        nativeLinggenFlags: [false, true, false, false, false, false, false, false],
+        nativeTagsKnown: true,
+        nativeNameParts: { namel: '測', namef: '試' },
+        nativeFamiKnown: true,
+        fami: 0,
+      });
+      sourceArchive.livepersons_n_value.records = sourceArchive.livepersons_n_value.records
+        .filter((row) => row.id !== person.id);
+      sourceArchive.livepersons_n_value.recordEncodings = sourceArchive.livepersons_n_value.records.map(() => 'json-string');
+      return sourceArchive;
+    },
+  },
+  {
+    name: 'missing live and queued dead source rows',
+    warning: /1 位現存人物、1 位新逝人物缺少可信的原生來源列/,
+    configure(scenarioGame, sourceArchive) {
+      const [, livePerson, deadPerson] = scenarioGame.disciples;
+      delete livePerson.nativeImportedRecord;
+      delete deadPerson.nativeImportedRecord;
+      deadPerson.alive = false;
+      scenarioGame.nativeDeadPersonIds = [deadPerson.id];
+      return sourceArchive;
+    },
+  },
+]) {
+  test(`offers JSON backup at early ZIP refusal: ${scenario.name}`, async () => {
+    const originalSavedGame = storeValues.get('saves');
+    const originalArchive = storeValues.get('native-archive');
+    const originalFetch = globalThis.fetch;
+    const originalGetItem = globalThis.localStorage.getItem;
+    const originalCreateElement = document.createElement;
+    const originalToastProperties = Object.getOwnPropertyDescriptors(toast);
+    const originalDownloadedBlob = downloadedBlob;
+    const downloads = [];
+    let activeAction = null;
+    let fetchCount = 0;
+
+    const scenarioGame = createGame(`early ZIP refusal: ${scenario.name}`);
+    scenarioGame.nativeImportMetadata = { archiveStored: true };
+    const sourceRows = scenarioGame.disciples.map((person) => {
+      const row = { id: person.id, _live: true, equip: [-1, -1, -1, -1, -1] };
+      person.nativeImportedRecord = { ...row };
+      return row;
+    });
+    const sourceArchive = scenario.configure(scenarioGame, {
+      livepersons_n_value: {
+        format: 're-envelope', records: sourceRows, recordEncodings: sourceRows.map(() => 'json-string'),
+      },
+      deadpersons_n_value: { format: 're-envelope', records: [], recordEncodings: [] },
+    });
+    const { isValidGameSave } = await import('../src/game.mjs');
+    assert.ok(isValidGameSave(scenarioGame), 'each synthetic fixture is a valid local save');
+
+    storeValues.set('saves', { ...originalSavedGame, savedAt: 11, serialized: JSON.stringify(scenarioGame) });
+    if (sourceArchive) {
+      storeValues.set('native-archive', { version: 1, savedAt: 22, serialized: JSON.stringify(sourceArchive) });
+    } else {
+      storeValues.delete('native-archive');
+    }
+    globalThis.localStorage.getItem = () => null;
+    globalThis.fetch = async () => {
+      fetchCount += 1;
+      throw new Error('ZIP preflight must not reach the export endpoint');
+    };
+    let toastMessage = toast.textContent;
+    Object.defineProperty(toast, 'textContent', {
+      configurable: true,
+      get: () => toastMessage,
+      set: (message) => { toastMessage = String(message); activeAction = null; },
+    });
+    toast.querySelector = (selector) => selector === '.toast__action' ? activeAction : null;
+    toast.append = (...nodes) => { activeAction = nodes.find((node) => node?.className === 'toast__action') ?? null; };
+    document.createElement = (tag) => {
+      if (tag === 'button') return {
+        addEventListener(type, listener) { if (type === 'click') this.onClick = listener; },
+        click() { return this.onClick?.(); },
+      };
+      if (tag === 'a') return { click() { downloads.push({ filename: this.download, blob: downloadedBlob }); } };
+      return originalCreateElement(tag);
+    };
+
+    const click = (action) => handlers.get('click')({ target: { closest: () => ({ dataset: { action } }) } });
+    try {
+      await click('reload');
+      const beforePreflight = structuredClone([...storeValues.entries()]);
+      await click('native-save-zip-export');
+      assert.match(toast.className, /toast--warning/);
+      assert.match(toast.textContent, scenario.warning);
+      assert.equal(fetchCount, 0, 'the refusal does not reach the ZIP endpoint');
+      assert.equal(downloads.length, 0, 'the refusal itself does not download a file');
+      assert.equal(activeAction?.textContent, '下載 JSON 備份', 'the early refusal offers a JSON backup');
+      await activeAction.click();
+
+      assert.equal(downloads.length, 1, 'the backup action downloads exactly one file');
+      const [{ filename, blob }] = downloads;
+      assert.equal(filename, `${scenarioGame.sectName}-save.json`);
+      assert.equal(blob.type, 'application/json');
+      const backup = JSON.parse(await blob.text());
+      assert.ok(isValidGameSave(backup), 'the JSON is valid as a local game save');
+      assert.equal(backup.sectName, scenarioGame.sectName);
+      assert.deepEqual(backup.disciples.map(({ id, alive, nativeCreationCoverage }) => ({ id, alive, nativeCreationCoverage })),
+        scenarioGame.disciples.map(({ id, alive, nativeCreationCoverage }) => ({ id, alive, nativeCreationCoverage })));
+      assert.deepEqual(backup.nativeDeadPersonIds ?? [], scenarioGame.nativeDeadPersonIds ?? []);
+      assert.equal(fetchCount, 0, 'downloading the JSON does not retry ZIP');
+      assert.deepEqual([...storeValues.entries()], beforePreflight,
+        'refusing ZIP and downloading JSON leave both IndexedDB records and their savedAt unchanged');
+    } finally {
+      globalThis.fetch = originalFetch;
+      globalThis.localStorage.getItem = originalGetItem;
+      document.createElement = originalCreateElement;
+      downloadedBlob = originalDownloadedBlob;
+      storeValues.set('saves', originalSavedGame);
+      storeValues.set('native-archive', originalArchive);
+      for (const key of Object.getOwnPropertyNames(toast)) {
+        if (!Object.hasOwn(originalToastProperties, key)) delete toast[key];
+      }
+      Object.defineProperties(toast, originalToastProperties);
+      await click('reload');
+    }
+  });
+}
+
+test('regular JSON import remains unpaired across reload and cannot read, browse, or export the old native archive', async () => {
+  const originalSavedGame = storeValues.get('saves');
+  const originalArchive = storeValues.get('native-archive');
+  const originalCreateElement = document.createElement;
+  const originalDownloadedBlob = downloadedBlob;
+  const downloads = [];
+  const archiveBefore = structuredClone(originalArchive);
+  const archiveSerializedHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(originalArchive.serialized));
+  const archiveHash = Buffer.from(archiveSerializedHash).toString('hex');
+  const bSave = createGame('JSON 匯入 B');
+  bSave.nativeImportMetadata = { archiveStored: true, deadPeopleAvailable: 1 };
+  const click = (action, attributes = {}) => handlers.get('click')({
+    target: { closest: () => ({ dataset: { action, ...attributes } }) },
+  });
+
+  document.createElement = (tag) => tag === 'a'
+    ? { click() { downloads.push({ filename: this.download, blob: downloadedBlob }); } }
+    : originalCreateElement(tag);
+  try {
+    for (const pairingClaim of ['paired', { archiveId: 'stale-A', archiveStored: true }]) {
+      const maliciousB = structuredClone(bSave);
+      maliciousB.nativeArchiveBinding = pairingClaim;
+      const input = {
+        id: 'import-save',
+        files: [{ text: async () => JSON.stringify(maliciousB) }],
+        value: 'b-save.json',
+      };
+      await documentHandlers.get('change')({ target: input });
+      assert.equal(input.value, '', 'the file picker resets after import');
+      const storedGame = JSON.parse(storeValues.get('saves').serialized);
+      assert.equal(storedGame.sectName, 'JSON 匯入 B');
+      assert.equal(storedGame.nativeArchiveBinding, 'unpaired', 'an imported pairing claim is always overridden');
+      assert.equal(storedGame.nativeImportMetadata.archiveStored, false, 'stale archiveStored is also overridden');
+      assert.deepEqual(storeValues.get('native-archive'), archiveBefore,
+        'normal JSON import leaves A archive record and savedAt untouched');
+    }
+
+    await click('reload');
+    await click('tab', { tab: 'settings' });
+    assert.match(app.innerHTML, /一般 JSON 匯入・原生封存未配對/);
+    assert.doesNotMatch(app.innerHTML, /data-action="native-save-zip-export"/,
+      'settings do not offer archive export from an unpaired save');
+    nativeArchiveReadCount = 0;
+    await click('native-archive-open', { view: 'history' });
+    assert.match(app.innerHTML, /尚未與本機原生封存配對/);
+    assert.doesNotMatch(app.innerHTML, /玄鈴/, 'the old A archive is not displayed beside B');
+    await click('native-archive-export');
+    await click('native-save-zip-export');
+    assert.equal(nativeArchiveReadCount, 0, 'archive browse and both export actions do not read the old A archive');
+    assert.equal(downloads.length, 0, 'unpaired archive JSON and ZIP actions do not download');
+    assert.deepEqual(storeValues.get('native-archive'), archiveBefore,
+      'browse refusal and export refusals do not mutate A archive bytes or timestamp');
+    assert.equal(Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(storeValues.get('native-archive').serialized))).toString('hex'), archiveHash);
+
+    await click('export');
+    assert.equal(downloads.length, 1, 'the regular playable-save JSON backup remains available');
+    assert.match(downloads[0].filename, /-save\.json$/);
+    const gameBackup = JSON.parse(await downloads[0].blob.text());
+    assert.equal(gameBackup.sectName, 'JSON 匯入 B');
+    assert.equal(gameBackup.nativeArchiveBinding, 'unpaired');
+    assert.deepEqual(storeValues.get('native-archive'), archiveBefore);
+  } finally {
+    document.createElement = originalCreateElement;
+    downloadedBlob = originalDownloadedBlob;
+    storeValues.set('saves', originalSavedGame);
+    storeValues.set('native-archive', originalArchive);
+    nativeArchiveReadCount = 0;
+    await click('reload');
+  }
 });

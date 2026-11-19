@@ -11,18 +11,20 @@ import {
   unequipItem, unlockNativeWorkBuilding, upgradeNativeMainPeak, getNativeWorkBuildingUpgrade, upgradeNativeWorkBuilding, unlockNativeWorkMaterial, usePill, useLongevityPill, reviveSectMasterWithLongevityPill, nativeMaximumAgeForDisciple, getNativeKnownAge, getNativeDrugCount, isNativeDrugInventoryKnown, setNativeW2SlotRole,
   NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, healDisciple,
   NATIVE_ROOT_GUESTEVENT_UNRESOLVED_EVENT_IDS,
-  NATIVE_LONGEVITY_PILL_INDEX, NATIVE_BOOK_WRITE_XUNS, NATIVE_BOOK_WRITTEN_EVENT, refreshNativeBookEffectsForPerson,
+  NATIVE_LONGEVITY_PILL_INDEX, NATIVE_BOOK_WRITE_XUNS, NATIVE_BOOK_WRITTEN_EVENT, refreshNativePersonEffectVectors,
   createGamePersistenceSnapshot,
   saveNewGameSnapshotAsync, loadNewGameSnapshotAsync, hasNewGameSnapshotAsync, clearNewGameSnapshotAsync,
   resolveNativeAutoRecruitment,
   resolveNativeEvent51Proposal,
   resolveNativeGuestRelationshipProposal,
   resolveNativeRelationshipProposal,
+  resolveNativeCtodayPersonRoute,
 } from './game.mjs';
 import { getNativeGongdeFacilityStatus, getNativeMarketPreview, getNativeMarketSaleBonusUpgradeStatus, sellNativeEquipment, tradeNativeMarketResource, upgradeNativeGongdeFacility, upgradeNativeMarketSaleBonus } from './game.mjs';
 import { decodeNativeWorkRoleCode, getNativeJobRole, nativeJobCodeForAction, NATIVE_PEAK_MASTER_CODES } from './native-roles.mjs';
 import { updateNativeWaimenSpeed } from './native-overview-ledgers.mjs';
 import { getNativeProtectionPopulationCap } from './game.mjs';
+import { isNativeInt64, nativeInt64BigInt, parseLosslessJson, stringifyLosslessJson } from './native-int64.mjs';
 import { getNativeUnityRandom, nativeUnityRandom } from './native-unity-rng.mjs';
 import { nativePersonFaceLayers } from './native-person-face-renderer.mjs';
 import { generateNativePersonAppearance, NATIVE_PERSON_FACE_TABLES } from './native-person-appearance.mjs';
@@ -68,6 +70,7 @@ import {
   nativeSectGuestCreationConflictDisplay,
   nativeSectGuestDepartureDisplay,
   nativeSectGuestEvent56Display,
+  nativeSectEvent57Display,
   nativeSectGuestEvent58Display,
   nativeSectGuestEvent59Display,
   nativeSectGuestEvent60Display,
@@ -194,6 +197,15 @@ function persistGame(source = game, nativeArchive = null) {
   return saveQueue;
 }
 
+function nativeArchiveIsUnpaired() {
+  return game?.nativeArchiveBinding === 'unpaired';
+}
+
+function announceUnpairedNativeArchive(includeGameBackup = false) {
+  const message = '此遊戲由一般 JSON 匯入，尚未與本機原生封存配對。為避免混用另一份存檔的資料，原生封存瀏覽與匯出已停用；請正式匯入對應的原生存檔。';
+  announce(message, 'warning', includeGameBackup ? { label: '下載 JSON 備份', onClick: exportSave } : null);
+}
+
 function withNativeLoadEvent178(loadedGame) {
   if (!loadedGame) return loadedGame;
   // root.addhistorya event 178 is the fresh-cycle welcome row. A reload must
@@ -242,14 +254,22 @@ const expThresholdLabel = (value) => Number.isFinite(value) ? fmt(value) : '未�
 const fmtEffect = (value) => Number(Number(value).toFixed(2)).toString();
 const fmtNativeRate = (value) => new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 6 }).format(Number(value) || 0);
 const nativeCdayMaintenanceLabel = (person) => {
-  if (person?.isPet === true || person?.fly === true) return '本旬不收旬費';
+  const cdayRoute = resolveNativeCtodayPersonRoute(person);
+  if (cdayRoute.status === 'unknown') return '旬費未知';
+  if (!['guest', 'resident'].includes(cdayRoute.status)) return '本旬不收旬費';
+  const importedRow = person?.nativeImportedRecord && typeof person.nativeImportedRecord === 'object'
+    ? person.nativeImportedRecord : null;
+  const importedNativeJob = Number.isInteger(importedRow?._job) ? importedRow._job : null;
   const nativeJob = Number.isInteger(person?.nativeJob)
     ? person.nativeJob
-    : nativeJobCodeForAction(person?.job);
+    : importedRow && importedNativeJob === null
+      ? null
+      : importedNativeJob ?? nativeJobCodeForAction(person?.job);
   if (!Number.isInteger(nativeJob)) return '旬費未知';
   if (nativeJob >= 1) return '免收旬費';
   const fees = NATIVE_STATIC_FIELD_CANDIDATES.unmappedArrays.lv_money.values;
   const nativeLevel = person?.nativeLevelL;
+  if (person?.nativeLevelKnown === false) return '旬費未知';
   const fee = Number.isInteger(nativeLevel) ? fees[nativeLevel] : null;
   return Number.isFinite(fee) ? `旬費 ${fmtNativeRate(fee)} 靈石/旬` : '旬費未知';
 };
@@ -416,12 +436,41 @@ const personColor = (person) => ['rose', 'green', 'blue'].includes(person?.color
 const realmName = (person) => REALMS[person?.realm] ?? '飛升';
 const layerName = (person) => REALM_STAGES[person?.realm]?.[person?.layer] ?? '境界未知';
 
-function announce(message, kind = 'info') {
+function focusVisibleSettingsControl() {
+  const target = [
+    document.querySelector('[data-action="native-save-zip-export"]'),
+    document.querySelector('[data-tab="settings"]'),
+  ].find((element) => element && !element.disabled
+    && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+  target?.focus({ preventScroll: true });
+}
+
+function announce(message, kind = 'info', action = null) {
   if (!message) return;
+  const previousAction = toast.querySelector?.('.toast__action') ?? null;
+  const previousActionHadFocus = Boolean(previousAction && document.activeElement === previousAction);
+  if (previousActionHadFocus) focusVisibleSettingsControl();
   toast.textContent = message;
-  toast.className = `toast toast--visible toast--${kind}`;
+  const canRenderAction = action && typeof toast.append === 'function' && typeof document.createElement === 'function';
+  if (canRenderAction) {
+    const button = document.createElement('button');
+    button.className = 'toast__action';
+    button.type = 'button';
+    button.textContent = action.label;
+    button.addEventListener('click', action.onClick, { once: true });
+    toast.append(' ', button);
+  } else if (action) {
+    toast.textContent = `${message} ${action.label}`;
+  }
+  toast.className = `toast toast--visible toast--${kind}${action ? ' toast--action' : ''}`;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3300);
+  toastTimer = setTimeout(() => {
+    const expiredAction = toast.querySelector?.('.toast__action') ?? null;
+    const expiredActionHadFocus = Boolean(expiredAction && document.activeElement === expiredAction);
+    expiredAction?.remove();
+    toast.className = 'toast';
+    if (expiredActionHadFocus) focusVisibleSettingsControl();
+  }, action ? 10000 : 3300);
 }
 
 function commit(message, kind = 'success') {
@@ -526,7 +575,12 @@ function processPendingSeasonAdvance() {
     const awardText = awardedNames.length > 0
       ? `新增 ${awardedNames.join('、')}`
       : '本次沒有新的里程碑法器';
-    updates.push(`${progress.personName}突破後，天梯修復進度 ${progress.currentProgress}→${progress.effectiveProgress}/100；${awardText}。金裝原生佩戴條件尚未還原，效果仍按估算處理`);
+    const awardConditionText = awardedNames.length > 0
+      ? progress.conditionPayloadStatus === 'known-unconstrained-constructor-defaults'
+        ? '；新增金裝的原生佩戴條件已確認為無限制'
+        : '；新增金裝的原生佩戴條件尚未解析'
+      : '';
+    updates.push(`${progress.personName}突破後，天梯修復進度 ${progress.currentProgress}→${progress.effectiveProgress}/100；${awardText}${awardConditionText}`);
   }
   if (newGuestCount > 0) updates.push(`新增 ${newGuestCount} 位待處理訪客（原生事件 567）`);
   if (fallbackGuestCount > 0) updates.push(`原生事件 54 路徑新增 ${fallbackGuestCount} 位客卿訪客`);
@@ -707,7 +761,7 @@ function avatarHtml(person, size = 'normal', { fami = Number.isInteger(person?.f
   let portrait = null;
   if (Array.isArray(person?.nativeAppearance)) {
     try {
-      const face = nativePersonFaceLayers(person.nativeAppearance, person.age, {
+      const face = nativePersonFaceLayers(person.nativeAppearance, getNativeKnownAge(person), {
         allowMissingCloth: person.allowMissingCloth === true,
         fami,
       });
@@ -789,7 +843,7 @@ function hasNewGameSnapshotLocally() {
   try {
     const raw = globalThis.localStorage?.getItem(NATIVE_NEWGAME_SNAPSHOT_KEY);
     if (!raw) return false;
-    const parsed = JSON.parse(raw);
+    const parsed = parseLosslessJson(raw);
     if (parsed?.persistenceStore === 'indexeddb') return false;
     return Boolean(migrateGameSave(parsed));
   } catch {
@@ -942,6 +996,9 @@ function nativeOverviewSectHistoryDisplay(record) {
     case 56:
       display = nativeSectGuestEvent56Display(record, { people });
       break;
+    case 57:
+      display = nativeSectEvent57Display(record, { people, equipment: game.equipment });
+      break;
     case 58:
       display = nativeSectGuestEvent58Display(record, { people });
       break;
@@ -1014,7 +1071,7 @@ function nativeOverviewSectHistoryDisplay(record) {
       display = nativeSectDaoPactBetrayalDisplay(record, { people });
       break;
     case 178:
-      if (Number.isSafeInteger(record.nativeYear)) {
+      if (isNativeInt64(record.nativeYear)) {
         display = {
           eventId: 178,
           segments: [`第${record.nativeYear}年 `, '宗門繼續開始了運轉'],
@@ -1316,16 +1373,28 @@ function nativeChampionshipModal() {
   if (!nativeChampionshipDialogOpen) return '';
   const candidates = getNativeChampionshipPrizeCandidates(game);
   if (!candidates.some((item) => item.id === nativeChampionshipPrizeId)) nativeChampionshipPrizeId = null;
+  const knownPrizeLevel = (item) => {
+    if (!item || item.nativeEquipmentLevelKnown === false) return null;
+    const level = Number.isInteger(item.forgeLevel) ? item.forgeLevel : item.level;
+    return Number.isInteger(level) && level >= 0 && level < EQUIPMENT_TIERS.length ? level : null;
+  };
   const prizeRows = candidates.map((item) => {
     const selected = item.id === nativeChampionshipPrizeId;
-    const level = Number.isInteger(item.forgeLevel) ? item.forgeLevel : item.level;
-    const details = [item.tier, item.kind, item.subtype].filter(Boolean).map(escapeHtml).join('・');
+    const level = knownPrizeLevel(item);
+    const levelKnown = level !== null;
+    const subtype = item.nativeType1Known === false ? '類型未解析' : item.subtype;
+    const details = [levelKnown ? item.tier : '階序未解析', item.kind, subtype].filter(Boolean).map(escapeHtml).join('・');
     return `<button class="native-championship-prize ${selected ? 'is-selected' : ''}" type="button" data-action="championship-prize-select" data-equipment="${item.id}" aria-pressed="${selected}"><span class="native-championship-prize__icon">${item.kind === '武器' ? '⚔' : '◇'}</span><span><b>${escapeHtml(item.name)}</b><small>${details}${Number.isInteger(level) ? `・階序 ${level}` : ''}${item.mar ? '・破損' : ''}</small></span><span class="native-championship-prize__check" aria-hidden="true">${selected ? '✓' : ''}</span></button>`;
   }).join('');
   const selectedPrize = candidates.find((item) => item.id === nativeChampionshipPrizeId);
-  const selectedText = selectedPrize ? `目前選擇：${escapeHtml(selectedPrize.name)}。` : '請從宗門庫房選擇一件法器。';
+  const selectedPrizeReady = knownPrizeLevel(selectedPrize) !== null;
+  const selectedText = selectedPrize
+    ? selectedPrizeReady
+      ? `目前選擇：${escapeHtml(selectedPrize.name)}。`
+      : `目前選擇：${escapeHtml(selectedPrize.name)}；階序未解析，暫時無法開始大比。`
+    : '請從宗門庫房選擇一件法器。';
   const emptyText = candidates.length ? '' : '<p class="native-championship-prize-empty">沒有持有人為 -1 且未損壞的庫房法器；目前不會虛構獎品。</p>';
-  return `<div class="native-choice-modal native-championship-modal"><button class="native-choice-backdrop" data-action="championship-cancel" aria-label="取消選擇大比獎品"></button><section class="native-choice-panel native-championship-panel" role="dialog" aria-modal="true" aria-labelledby="native-championship-title"><div><span class="sidebar-eyebrow">原生 root.showchampion・setequipbts(type=3)</span><h2 id="native-championship-title">選擇大比獎品</h2><p>原生 help_champion 說明大比需以法器作為獎品，法器等級會影響甄選弟子的素質。原生清單涵蓋五類法器，僅列持有人為 -1 且未損壞的庫房法器。</p><div class="native-championship-prize-list" role="group" aria-label="宗門大比獎品">${prizeRows || emptyText}</div><small>${selectedText} 原生候選排序、入場後的法器移轉時機、對手、賽程與勝負尚未完整還原；選擇本身不會消耗法器。</small></div><footer class="native-championship-actions"><button class="button button--quiet" data-action="championship-cancel">取消</button><button class="button button--gold" data-action="championship-accept" ${selectedPrize ? '' : 'disabled'}>舉辦</button></footer></section></div>`;
+  return `<div class="native-choice-modal native-championship-modal"><button class="native-choice-backdrop" data-action="championship-cancel" aria-label="取消選擇大比獎品"></button><section class="native-choice-panel native-championship-panel" role="dialog" aria-modal="true" aria-labelledby="native-championship-title"><div><span class="sidebar-eyebrow">原生 root.showchampion・setequipbts(type=3)</span><h2 id="native-championship-title">選擇大比獎品</h2><p>原生 help_champion 說明大比需以法器作為獎品，法器等級會影響甄選弟子的素質。原生清單涵蓋五類法器，僅列持有人為 -1 且未損壞的庫房法器。</p><div class="native-championship-prize-list" role="group" aria-label="宗門大比獎品">${prizeRows || emptyText}</div><small>${selectedText} 原生候選排序、入場後的法器移轉時機、對手、賽程與勝負尚未完整還原；選擇本身不會消耗法器。</small></div><footer class="native-championship-actions"><button class="button button--quiet" data-action="championship-cancel">取消</button><button class="button button--gold" data-action="championship-accept" ${selectedPrizeReady ? '' : 'disabled'}>舉辦</button></footer></section></div>`;
 }
 
 function nativeChampionshipGateExplanation(gate) {
@@ -1358,6 +1427,8 @@ function nativeChampionshipCandidatePanel(event = game?.pendingNativeChampionshi
   if (!event) return '';
   const candidate = getDisciple(game, event.candidateId);
   if (!candidate) return '';
+  const candidateAge = getNativeKnownAge(candidate);
+  const candidateAgeLabel = candidateAge === null ? '年齡未知' : `${candidateAge} 歲`;
   const eligibility = getNativeChampionshipMasterEligibility(game, candidate);
   const decisionRecorded = event.stage === 'dischampion-unmodeled' || event.stage === 'resolved-partial';
   const selectedMaster = eligibility.candidates.find(({ id }) => id === event.masterId);
@@ -1365,9 +1436,13 @@ function nativeChampionshipCandidatePanel(event = game?.pendingNativeChampionshi
   const unresolved = eligibility.unresolvedMasterIds.length
     ? `另有 ${eligibility.unresolvedMasterIds.length} 位人物因年齡、原生等級或師徒名冊資料不足而未列入。`
     : '';
-  const rowLimitNote = eligibility.pickerRowLimitReached
-    ? `原生師父名冊已達 ${eligibility.pickerRowLimit} 列上限；字典排序仍未確認。`
-    : '';
+  const rowLimitNote = eligibility.candidateSetUnknownDueToOrder
+    ? `原生字典順序未證實，且可能影響 ${eligibility.pickerRowLimit} 列上限；暫不列出推測的師父名單。`
+    : !eligibility.nativeDictionaryOrderKnown
+      ? '目前按本機名冊順序列出已知候選；原生字典順序未證實，結果仍屬部分重現。'
+      : eligibility.pickerRowLimitReached
+        ? `原生師父名冊已達 ${eligibility.pickerRowLimit} 列上限。`
+        : '';
   const empty = eligibility.candidates.length
     ? '' : '<p class="native-championship-prize-empty">目前沒有可確認符合條件的師父；完整原生 setjobbts 名冊列舉尚未還原。</p>';
   const selectionStatus = decisionRecorded && event.decision === 'no-master'
@@ -1398,7 +1473,7 @@ function nativeChampionshipCandidatePanel(event = game?.pendingNativeChampionshi
   const finishButton = decisionRecorded
     ? '<button class="button button--quiet" type="button" disabled>甄選已完成・部分效果仍待確認</button>'
     : `<button class="button button--gold" type="button" data-action="championship-finish" data-candidate="${candidate.id}">完成甄選</button>`;
-  return `<article class="target-detail native-championship-entered" role="status"><span class="eyebrow">大比候選人</span><div class="native-championship-candidate"><span>${avatarHtml(candidate, 'small')}</span><div><h3>${escapeHtml(candidate.name)}</h3><p>${escapeHtml(realmName(candidate))}・${escapeHtml(layerName(candidate))}・${candidate.age} 歲・${escapeHtml(candidate.linggen ?? '靈根未解析')}</p><small>獎品法器已準備；新弟子的部分人物資料與效果仍待確認。</small></div></div><h3>${decisionRecorded ? '甄選決定' : '選擇師父'}</h3><p>${selectionStatus}</p><div class="native-championship-master-list" role="group" aria-label="大比候選師父">${rows || empty}</div><small>${decisionStatus}</small><div class="native-championship-actions">${finishButton}</div></article>`;
+  return `<article class="target-detail native-championship-entered" role="status"><span class="eyebrow">大比候選人</span><div class="native-championship-candidate"><span>${avatarHtml(candidate, 'small')}</span><div><h3>${escapeHtml(candidate.name)}</h3><p>${escapeHtml(realmName(candidate))}・${escapeHtml(layerName(candidate))}・${candidateAgeLabel}・${escapeHtml(candidate.linggen ?? '靈根未解析')}</p><small>獎品法器已準備；新弟子的部分人物資料與效果仍待確認。</small></div></div><h3>${decisionRecorded ? '甄選決定' : '選擇師父'}</h3><p>${selectionStatus}</p><div class="native-championship-master-list" role="group" aria-label="大比候選師父">${rows || empty}</div><small>${decisionStatus}</small><div class="native-championship-actions">${finishButton}</div></article>`;
 }
 
 function nativeChampionshipNoMasterAskModal() {
@@ -1686,8 +1761,12 @@ function resolveNativeAutoRecruitmentChoice(outcome) {
     }
   } else if (result.status === 'event-person-tags-unknown') {
     announce('新弟子的原生特質清單不完整，無法安全套用拒絕結果；事件仍待處理。', 'warning');
+  } else if (result.status === 'event-relationship-state-unknown') {
+    announce('雙方的關係資料不完整，無法處理這次拒絕。拜師事件仍待處理。', 'warning');
   } else if (result.status === 'event-master-roster-unknown') {
     announce('師父的原生弟子名冊不完整，無法安全完成收徒；事件仍待處理。', 'warning');
+  } else if (result.status === 'event-person-age-unknown') {
+    announce('新弟子的原生年齡未解析，無法安全寫入年齡記事；事件仍待處理。', 'warning');
   } else announce('此事件已失效，請重新讀取門派狀態。', 'warning');
 }
 
@@ -1762,6 +1841,13 @@ async function openNativeArchive(view = 'deadPeople') {
   nativeArchivePageIndex = 0;
   nativeArchiveSelectedIndex = null;
   secondaryRoute = 'native-archive';
+  if (nativeArchiveIsUnpaired()) {
+    nativeArchiveCache = null;
+    nativeArchiveLoading = false;
+    render();
+    announceUnpairedNativeArchive();
+    return;
+  }
   render();
   if (nativeArchiveCache || nativeArchiveLoading) return;
   nativeArchiveLoading = true;
@@ -1834,9 +1920,10 @@ function overviewMasterPanel() {
   const nativeExperienceSpeed = Number.isFinite(master.nativeExpSpeed)
     ? master.nativeExpSpeed
     : null;
+  const nativeExperienceSpeedEstimated = master.nativeExpSpeedProjectionKnown === false;
   const nativeExperienceSpeedDisplay = nativeExperienceSpeed === null
     ? ''
-    : `<small class="home-master-overview__exp-speed" data-native-experience-speed="${nativeExperienceSpeed}" aria-label="每旬修為增量 ${nativeExperienceSpeed.toFixed(2)}">+${nativeExperienceSpeed.toFixed(2)}</small>`;
+    : `<small class="home-master-overview__exp-speed" data-native-experience-speed="${nativeExperienceSpeed}" aria-label="每旬修為增量 ${nativeExperienceSpeed.toFixed(2)}${nativeExperienceSpeedEstimated ? '（估算）' : ''}">+${nativeExperienceSpeed.toFixed(2)}${nativeExperienceSpeedEstimated ? '・估算' : ''}</small>`;
   return `<section class="panel home-master-overview" aria-label="掌門近況">
     <div class="home-master-overview__heading"><h2>${escapeHtml(role)}</h2><span>${escapeHtml(master.name)}</span></div>
     <div class="home-master-overview__portrait">${avatarHtml(master, 'detail')}</div>
@@ -1941,11 +2028,11 @@ function nativeMarketRow(item) {
   if (!quote.ok) {
     return `<article class="native-market-row"><span class="native-market-row__name"><i>${item.group === 'grass' ? '❋' : '⬡'}</i><b>${escapeHtml(item.label)}</b></span><span class="native-market-row__unavailable">原生帳本資料未確認</span></article>`;
   }
-  const sellPrice = Number.isFinite(quote.sellUnitPrice) ? fmt(quote.sellUnitPrice) : '—';
+  const sellPrice = quote.sellUnavailableReason ? '賣價未確認' : `賣出 ${fmt(quote.sellUnitPrice)} 靈石／份`;
   return `<article class="native-market-row">
     <span class="native-market-row__name"><i>${item.group === 'grass' ? '❋' : '⬡'}</i><b>${escapeHtml(item.label)}</b><small>${item.ledgerKey}</small></span>
-    <span class="native-market-row__stock">庫存 <b>${fmt(quote.materialBalance)}</b><small>份</small></span>
-    <span class="native-market-row__prices"><small>買入 ${fmt(quote.buyUnitPrice)} 靈石／份</small><small>賣出 ${sellPrice} 靈石／份</small></span>
+    <span class="native-market-row__stock">庫存 <b>${fmtNativeRate(quote.materialBalance)}</b><small>份</small></span>
+    <span class="native-market-row__prices"><small>買入 ${fmt(quote.buyUnitPrice)} 靈石／份</small><small>${sellPrice}</small></span>
     <span class="native-market-row__actions"><button class="button button--quiet button--small" data-action="native-market-trade" data-direction="buy" data-group="${item.group}" data-index="${item.index}" data-amount="${nativeMarketAmount}" ${quote.maxBuyAmount > 0 ? '' : 'disabled'}>買入</button><button class="button button--quiet button--small" data-action="native-market-trade" data-direction="sell" data-group="${item.group}" data-index="${item.index}" data-amount="${nativeMarketAmount}" ${quote.maxSellAmount > 0 ? '' : 'disabled'}>賣出</button></span>
   </article>`;
 }
@@ -1985,13 +2072,24 @@ function nativeShopTitlePanel() {
   </section>`;
 }
 
+function restoreNativeMarketTradeFocus(button) {
+  const { direction, group, index } = button.dataset;
+  const tradeButton = app.querySelector(
+    `[data-action="native-market-trade"][data-direction="${direction}"][data-group="${group}"][data-index="${index}"]`,
+  );
+  const focusTarget = tradeButton && !tradeButton.disabled
+    ? tradeButton
+    : app.querySelector('.native-market-hero h1');
+  focusTarget?.focus({ preventScroll: true });
+}
+
 function marketPage() {
   const grass = NATIVE_MARKET_CATALOG.filter((item) => item.group === 'grass');
   const rock = NATIVE_MARKET_CATALOG.filter((item) => item.group === 'rock');
   const quantities = [[1, '1'], [10, '10'], [100, '100'], [1000, '1,000'], [0x7fffffff, '最大']];
   const moneyQuote = getNativeMarketPreview(game, 'grass', 0);
   const moneyBalance = moneyQuote.ok ? moneyQuote.moneyBalance : game.resources.stones;
-  return `<div class="page-stack"><section class="panel native-market-hero"><div><span class="eyebrow">root.showsale・原生資源交換</span><h1>百寶閣</h1><p>以靈石交換靈草與靈材。買入金額受靈石餘額限制；賣出數量受持有量限制。</p></div><div class="native-market-currency"><small>可用靈石</small><b>${fmt(moneyBalance)}</b></div></section>
+  return `<div class="page-stack"><section class="panel native-market-hero"><div><span class="eyebrow">root.showsale・原生資源交換</span><h1 tabindex="-1">百寶閣</h1><p>以靈石交換靈草與靈材。買入金額受靈石餘額限制；賣出數量受持有量限制。</p></div><div class="native-market-currency"><small>可用靈石</small><b>${fmtNativeRate(moneyBalance)}</b></div></section>
     <section class="panel native-market-quantity"><div><b>交易數量</b><small>「最大」依原生帳本自動買入可負擔數量或賣出全部庫存。</small></div><div class="speed-options" role="group" aria-label="百寶閣交易數量">${quantities.map(([amount, label]) => `<button class="speed-option ${nativeMarketAmount === amount ? 'is-selected' : ''}" data-action="native-market-amount" data-amount="${amount}" aria-pressed="${nativeMarketAmount === amount}"><b>${label}</b><small>${amount === 0x7fffffff ? '自動上限' : '份'}</small></button>`).join('')}</div></section>
     <div class="native-market-groups"><section class="panel native-market-panel"><div class="panel-heading"><div><span class="eyebrow">grass0–grass7</span><h2>靈草</h2></div><span class="soft-count">8 種</span></div><div class="native-market-list">${grass.map(nativeMarketRow).join('')}</div></section>
     <section class="panel native-market-panel"><div class="panel-heading"><div><span class="eyebrow">rock0–rock7</span><h2>靈材</h2></div><span class="soft-count">8 種</span></div><div class="native-market-list">${rock.map(nativeMarketRow).join('')}</div></section></div>
@@ -2028,6 +2126,8 @@ function equippedSoulProgressRow(gears) {
       ? '器魂已覺醒・效果向量 ×3'
       : soul.reason === 'native-soulb-source'
         ? '原生 soulb 已設定・來源未解析'
+        : soul.reason === 'native-soulb-state'
+          ? '原生 soulb 狀態未還原'
         : '器魂欄位未解析';
   return `<div class="detail-current detail-current--equipment-soul" data-native-equipped-soul="${gear.id}"><span><i class="field-dot field-dot--gold"></i> 第五格法器・${escapeHtml(gear.name)}</span><b>${escapeHtml(status)}</b></div>`;
 }
@@ -2035,8 +2135,11 @@ function equippedSoulProgressRow(gears) {
 function equipmentStorageRow(item) {
   const repair = canRepairEquipment(game, item.id);
   const sale = getNativeEquipmentSalePreview(game, item.id);
-  const recipe = getRepairRecipe(item.forgeLevel ?? item.level ?? 0);
-  const repairCost = recipe?.costs.map(({ resourceId, amount }) => `${nativeResourceLabel(resourceId)} ×${fmt(amount)}`).join('・') ?? '配方未知';
+  const marKnown = item.nativeMarKnown !== false && typeof item.mar === 'boolean';
+  const levelKnown = item.nativeEquipmentLevelKnown !== false && Number.isInteger(item.level);
+  const recipe = levelKnown ? getRepairRecipe(item.forgeLevel ?? item.level) : null;
+  const repairCost = !levelKnown ? '階序未解析' : recipe?.costs.map(({ resourceId, amount }) => `${nativeResourceLabel(resourceId)} ×${fmt(amount)}`).join('・') ?? '配方未知';
+  const subtype = item.nativeType1Known === false ? '類型未解析' : item.subtype;
   const soul = getNativeEquipmentSoulProgress(item);
   const soulFace = nativeEquipmentSoulFace(item);
   const soulStatus = soul.status === 'progress'
@@ -2045,13 +2148,21 @@ function equipmentStorageRow(item) {
       ? `<small class="equipment-soul" data-native-soul-awakened="${item.id}">器魂已覺醒・效果 ×3</small>`
       : soul.reason === 'native-soulb-source'
         ? `<small class="equipment-soul" data-native-soul-unknown="${item.id}">原生 soulb 已設定・來源未解析</small>`
+      : soul.reason === 'native-soulb-state'
+        ? `<small class="equipment-soul" data-native-soul-unknown="${item.id}">原生 soulb 狀態未還原</small>`
         : soul.status === 'unknown'
           ? `<small class="equipment-soul" data-native-soul-unknown="${item.id}">器魂欄位未解析</small>`
           : '';
   const conditionStatus = item.nativeConditionsStatus === 'unknown'
     ? `<small class="equipment-condition-unknown" data-native-equipment-condition-unknown="${item.id}">原生佩戴條件尚未還原；效果目前按估算處理</small>`
     : '';
-  return `<article class="equipment-row"><span class="equipment-row__icon">${item.kind === '武器' ? '⚔' : '◇'}</span><span><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.tier)}・${escapeHtml(item.kind)}${item.subtype ? `・${escapeHtml(item.subtype)}` : ''}${item.mar ? '・破損' : ''}</small>${conditionStatus}${soulStatus}${sale.ok ? `<small data-native-sale-estimate="${item.id}">原生回收估價：${fmt(sale.amount)} 靈石${sale.damaged ? '（破損半價）' : ''}</small>` : ''}</span><span class="equipment-stats">${escapeHtml(equipmentEffectText(item))}</span>${soulFace ? `<button class="button button--quiet button--small equipment-soul-face-action" data-action="native-equipment-soul-face-open" data-category="${soulFace.categoryId}" data-native-id="${soulFace.nativeId}" aria-label="查看${escapeHtml(item.name)}魂相">魂相</button>` : ''}${item.mar ? `<span class="equipment-repair"><small>修理消耗：${escapeHtml(repairCost)}</small><button class="button button--quiet button--small" data-action="repair-gear" data-equipment="${item.id}" ${repair.ok ? '' : 'disabled'}>修復法器</button></span>` : ''}</article>`;
+  const marStatus = marKnown ? (item.mar ? '・破損' : '') : '・損傷狀態未確認';
+  const repairAction = !marKnown
+    ? `<small data-native-equipment-damage-unknown="${item.id}">原生損傷狀態尚未確認</small>`
+    : item.mar
+      ? `<span class="equipment-repair"><small>修理消耗：${escapeHtml(repairCost)}</small><button class="button button--quiet button--small" data-action="repair-gear" data-equipment="${item.id}" ${repair.ok ? '' : 'disabled'}>修復法器</button></span>`
+      : '';
+  return `<article class="equipment-row"><span class="equipment-row__icon">${item.kind === '武器' ? '⚔' : '◇'}</span><span><b>${escapeHtml(item.name)}</b><small>${escapeHtml(levelKnown ? item.tier : '階序未解析')}・${escapeHtml(item.kind)}${subtype ? `・${escapeHtml(subtype)}` : ''}${marStatus}</small>${conditionStatus}${soulStatus}${repairAction}${sale.ok ? `<small data-native-sale-estimate="${item.id}">原生回收估價：${fmt(sale.amount)} 靈石${sale.damaged ? '（破損半價）' : ''}</small>` : ''}</span><span class="equipment-stats">${escapeHtml(equipmentEffectText(item))}</span>${soulFace ? `<button class="button button--quiet button--small equipment-soul-face-action" data-action="native-equipment-soul-face-open" data-category="${soulFace.categoryId}" data-native-id="${soulFace.nativeId}" aria-label="查看${escapeHtml(item.name)}魂相">魂相</button>` : ''}</article>`;
 }
 
 const EQUIPMENT_INVENTORY_PAGE_SIZE = 50;
@@ -2091,8 +2202,9 @@ function nativePersonHistoryCenturyStart(person, currentYear) {
     latestYear = record?.nativeYearKnown === true && Number.isSafeInteger(record.nativeYear)
       ? record.nativeYear : null;
   }
-  const year = Number.isSafeInteger(latestYear) ? latestYear : currentYear;
-  return Math.floor(year / 100) * 100;
+  const year = Number.isSafeInteger(latestYear) ? BigInt(latestYear) : nativeInt64BigInt(currentYear);
+  if (year === null) return 0n;
+  return (year / 100n) * 100n;
 }
 
 function nativePersonHistoryRecordYear(record) {
@@ -2189,17 +2301,17 @@ function discipleDetail(person) {
   const nativeBookWritingEvent = latestWrittenBook
     ? `<div class="detail-current" data-native-written-book="${latestWrittenBook.bookId}"><span><i class="field-dot field-dot--gold"></i> 撰寫了</span><span>${escapeHtml(writtenBookName)}</span></div>`
     : '';
-  const currentNativeYear = Number.isSafeInteger(game.nativeSaveMaps?.ints?.year)
+  const currentNativeYear = isNativeInt64(game.nativeSaveMaps?.ints?.year)
     ? game.nativeSaveMaps.ints.year
-    : Number.isSafeInteger(game.nativeYearCache) ? game.nativeYearCache : game.year;
+    : isNativeInt64(game.nativeYearCache) ? game.nativeYearCache : game.year;
   const nativeHistoryCenturyStart = nativePersonHistoryCenturyStart(person, currentNativeYear);
   const nativePersonalHistory = [...(person.nativeHistoryEvents ?? [])]
     // root.showinfohis filters every row into the latest source year's century.
     // Keep undated rows in the raw archive, but don't leak them into this view.
     .filter((record) => {
       const year = nativePersonHistoryRecordYear(record);
-      return year !== null && year >= nativeHistoryCenturyStart
-        && year < nativeHistoryCenturyStart + 100;
+      return year !== null && BigInt(year) >= nativeHistoryCenturyStart
+        && BigInt(year) < nativeHistoryCenturyStart + 100n;
     })
     .map((record) => nativePersonHistoryDisplay(record, {
       people: game.disciples,
@@ -2301,13 +2413,17 @@ function nativePersonPalettePreview() {
   if (!Array.isArray(person?.nativeAppearance)) {
     return `<section class="panel native-person-palette-live-preview"><div><span class="eyebrow">即時肖像預覽</span><h2>目前沒有可預覽的原生臉型</h2><p>選取含 22 槽外觀向量的弟子後，這裡會依原生膚色與瞳色槽位呈現預覽。</p></div></section>`;
   }
+  const age = getNativeKnownAge(person);
+  if (age === null) {
+    return `<section class="panel native-person-palette-live-preview"><div><span class="eyebrow">即時肖像預覽</span><h2>${escapeHtml(person.name)}・年齡未知</h2><p>原生臉型會依年齡選擇兒童或成人樣式；年齡尚未解析，因此暫不推定肖像分支。</p></div></section>`;
+  }
   try {
     const previewAppearance = ['bodycolor', 'eyecolor'].reduce((appearance, kind) => {
       const { index } = nativeSavedPersonColor(kind, game.nativeSaveMaps);
       return nativePersonAppearanceWithColorPalette(kind, appearance, index);
     }, person.nativeAppearance);
     const previewPerson = { ...person, nativeAppearance: previewAppearance };
-    const face = nativePersonFaceLayers(previewAppearance, person.age);
+    const face = nativePersonFaceLayers(previewAppearance, age);
     return `<section class="panel native-person-palette-live-preview" data-preview-bodycolor-index="${face.paletteIndices.bodycolor}" data-preview-eyecolor-index="${face.paletteIndices.eyecolor}"><div><span class="eyebrow">即時肖像預覽</span><h2>${escapeHtml(person.name)}</h2><p>預覽同一張臉套用目前色票；此預覽不會改動弟子外觀。</p></div>${avatarHtml(previewPerson, 'portrait')}</section>`;
   } catch {
     return `<section class="panel native-person-palette-live-preview"><div><span class="eyebrow">即時肖像預覽</span><h2>目前臉型資料無法預覽</h2><p>此弟子的外觀向量不符合已還原的 22 槽格式。</p></div></section>`;
@@ -2502,7 +2618,11 @@ function productionPage() {
     const button = status.known
       ? `<button class="button button--gold button--small" data-action="${action}"${actionAttribute}${status.canUpgrade ? '' : ' disabled aria-disabled="true"'}>升級${facilityName}・${fmtNativeRate(status.cost)} 功德</button>`
       : '';
-    const unavailable = status.known ? '' : '<p>原生 sf 帳本未載入或等級值無法安全讀取；升級狀態未知。</p>';
+    const unavailable = !status.known
+      ? '<p>原生 sf 帳本未載入或等級值無法安全讀取；升級狀態未知。</p>'
+      : status.reason === 'native-root-effect-local-override'
+        ? '<p>本機舊版突破估算覆蓋原生 rootEffect；gd0–gd10 升級暫停。鑒寶堂 gd11 不受此限制。</p>'
+        : '';
     const effectText = status.known
       ? isSaleBonus
         ? `目前第 ${fmtNativeRate(status.level)} 階・素材賣價加成 +${fmtNativeRate(status.currentEffectPercent)}%・功德 ${fmtNativeRate(status.balance)}`
@@ -3033,6 +3153,30 @@ function bookWriterOption(person, retained = false) {
   return `<option value="${person.id}" ${game.bookWriterId === person.id ? 'selected' : ''} ${retained ? 'disabled' : ''}>${retained ? '既有派遣・' : ''}${escapeHtml(person.name)}・${escapeHtml(realmName(person))}（已累積 ${person.nativeBookWriteProgress}/360 旬・${capacityText}）</option>`;
 }
 
+function breakthroughMeritPanelMarkup() {
+  const hasNativeMeritState = (game.nativeSaveMaps && typeof game.nativeSaveMaps === 'object')
+    || (game.nativeImportMetadata && typeof game.nativeImportMetadata === 'object');
+  if (!hasNativeMeritState) {
+    return `<section class="panel merit-panel"><div class="merit-panel__icon">✹</div><div class="merit-panel__content"><span class="eyebrow">輪迴功德台</span><h2>突破護持・第 ${game.meritLevels.breakthrough} 階</h2><p>每次升級，宗門弟子突破成功率增加 1%。新輪迴中可保留設施等級。</p><small>下一階消耗：${5 + game.meritLevels.breakthrough * 5} 點功德</small></div><div class="merit-panel__action"><b>${fmt(game.resources.merit)}<i> 功德</i></b><button class="button button--gold button--small" data-action="upgrade-merit">升級 <span>→</span></button></div></section>`;
+  }
+
+  const status = getNativeGongdeFacilityStatus(game, 8);
+  const legacyOverride = game.nativeRootEffectFormulaBlocked === true;
+  const known = status.known === true;
+  const disabled = !known || !status.canUpgrade || legacyOverride;
+  const effectDescription = known
+    ? `目前第 ${fmtNativeRate(status.level)} 階・突破成功率增加 ${fmtNativeRate(status.currentEffectPercent)}%・功德 ${fmtNativeRate(status.balance)}`
+    : '原生 sf 功德帳本未載入或等級值無效；升級狀態未知。';
+  const nextLevel = known ? `突破護持・第 ${fmtNativeRate(status.level)} 階` : '突破護持・等級未知';
+  const nextCost = known ? `下一階消耗：${fmtNativeRate(status.cost)} 點功德` : '下一階消耗未知';
+  const balance = known ? fmtNativeRate(status.balance) : '未知';
+  const buttonText = known ? `升級冥思閣・${fmtNativeRate(status.cost)} 功德` : '原生帳本未載入';
+  const note = legacyOverride
+    ? '<small>本機舊版突破估算仍覆蓋原生效果；升級已停用以避免帳本不一致。</small>'
+    : '<small>依原生 sf.gd8 升級；rootEffect 於下一次已處理旬更新。</small>';
+  return `<section class="panel merit-panel" data-native-upgrade-key="gd8"><div class="merit-panel__icon">✹</div><div class="merit-panel__content"><span class="eyebrow">原生冥思閣・gd8</span><h2>${nextLevel}</h2><p>${effectDescription}</p><small>${nextCost}</small>${note}</div><div class="merit-panel__action"><b>${balance}<i> 功德</i></b><button class="button button--gold button--small" data-action="upgrade-merit"${disabled ? ' disabled aria-disabled="true"' : ''}>${buttonText}</button></div></section>`;
+}
+
 function libraryPage() {
   const mentors = game.disciples.filter((item) => item.alive && !item.leave && item.realm >= 1 && !item.legacyPassed);
   const heirs = game.disciples.filter((item) => item.alive && !item.leave);
@@ -3041,11 +3185,12 @@ function libraryPage() {
   const retainedWriter = writer && !writers.some((person) => person.id === writer.id);
   const retainedWriterOption = retainedWriter ? bookWriterOption(writer, true) : '';
   const progress = writer?.nativeBookWriteProgress ?? 0;
-  const remainingXuns = Math.max(0, 360 - progress);
+  const remainingXuns = Math.max(1, 360 - progress);
+  const progressBarValue = Math.max(0, Math.min(360, progress));
   return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">道統延續</span><h1>功法與傳承</h1><p>派遣內門弟子常駐藏書閣撰寫功法；成書後依原生條件惠及宗門弟子。</p></div><div class="page-title__actions"><button class="button button--quiet button--small" data-action="tab" data-tab="market">前往百寶閣 <span>→</span></button><div class="page-title__badge"><span>藏經閣卷目</span><b>${game.techniques.length}<i> 卷</i></b></div></div></div>
-    <div class="library-grid"><section class="panel library-panel"><div class="panel-heading"><div><span class="eyebrow">典籍珍藏</span><h2>藏書閣</h2></div><span class="soft-count">撰寫需 10 年</span></div><div class="book-writer-control"><label class="field-label" for="library-writer">常駐撰寫者</label><select id="library-writer" class="select-control" data-book-writer><option value="-1" ${game.bookWriterId === null ? 'selected' : ''}>不派遣（暫停撰寫，保留所有進度）</option>${retainedWriterOption}${writers.map((person) => bookWriterOption(person)).join('')}</select>${writer ? `<div class="book-writing-status"><div><b>${escapeHtml(writer.name)}正在撰寫</b><span>${progress} / 360 旬・尚餘 ${remainingXuns} 旬</span></div><progress max="360" value="${progress}" aria-label="功法撰寫進度"></progress></div>` : '<p class="library-footnote">目前無人撰寫；更換撰寫者不會清除任何人的進度。</p>'}</div><div class="technique-list">${game.techniques.map((technique) => `<article class="technique-card ${technique.nativeWritten ? 'technique-card--written' : ''}"><span class="technique-card__seal">經</span><div><b>${escapeHtml(technique.name)}</b><small>${escapeHtml(technique.description)}</small><span>${technique.nativeImportedRecord ? '原生存檔典籍・匯入時依全域條件重算；效果索引未命名' : technique.nativeWritten ? escapeHtml(nativeBookDetails(technique)) : `原型估算卷目・修煉效率 +${Math.round(technique.cultivation * 100)}%・突破效果 +${technique.effects.reduce((a, b) => a + b, 0)}%`}</span></div></article>`).join('')}</div></section>
+    <div class="library-grid"><section class="panel library-panel"><div class="panel-heading"><div><span class="eyebrow">典籍珍藏</span><h2>藏書閣</h2></div><span class="soft-count">撰寫需 10 年</span></div><div class="book-writer-control"><label class="field-label" for="library-writer">常駐撰寫者</label><select id="library-writer" class="select-control" data-book-writer><option value="-1" ${game.bookWriterId === null ? 'selected' : ''}>不派遣（暫停撰寫，保留所有進度）</option>${retainedWriterOption}${writers.map((person) => bookWriterOption(person)).join('')}</select>${writer ? `<div class="book-writing-status"><div><b>${escapeHtml(writer.name)}正在撰寫</b><span>${progress} / 360 旬・尚餘 ${remainingXuns} 旬</span></div><progress max="360" value="${progressBarValue}" aria-label="功法撰寫進度"></progress></div>` : '<p class="library-footnote">目前無人撰寫；更換撰寫者不會清除任何人的進度。</p>'}</div><div class="technique-list">${game.techniques.map((technique) => `<article class="technique-card ${technique.nativeWritten ? 'technique-card--written' : ''}"><span class="technique-card__seal">經</span><div><b>${escapeHtml(technique.name)}</b><small>${escapeHtml(technique.description)}</small><span>${technique.nativeImportedRecord ? '原生存檔典籍・匯入時依全域條件重算；效果索引未命名' : technique.nativeWritten ? escapeHtml(nativeBookDetails(technique)) : `原型估算卷目・修煉效率 +${Math.round(technique.cultivation * 100)}%・突破效果 +${technique.effects.reduce((a, b) => a + b, 0)}%`}</span></div></article>`).join('')}</div></section>
       <section class="panel legacy-panel"><div class="panel-heading"><div><span class="eyebrow">師承與衣缽</span><h2>修行傳承</h2></div><span class="legacy-symbol">∞</span></div><p>築基以上的弟子可將心得傳給門中後輩，增進其心境與突破效果。</p><form id="legacy-form" class="legacy-form"><label>傳承者<select class="select-control" name="mentor">${mentors.map((item) => `<option value="${item.id}">${escapeHtml(item.name)}・${escapeHtml(realmName(item))}</option>`).join('')}</select></label><span class="legacy-arrow">→</span><label>承接弟子<select class="select-control" name="heir">${heirs.map((item) => `<option value="${item.id}">${escapeHtml(item.name)}・${escapeHtml(realmName(item))}</option>`).join('')}</select></label><button class="button button--quiet button--wide" type="submit" ${mentors.length ? '' : 'disabled'}>託付衣缽 <span>→</span></button></form><div class="legacy-footnote">傳承會記入宗門記事，並保存在存檔中。</div></section>
-      <section class="panel merit-panel"><div class="merit-panel__icon">✹</div><div class="merit-panel__content"><span class="eyebrow">輪迴功德台</span><h2>突破護持・第 ${game.meritLevels.breakthrough} 階</h2><p>每次升級，宗門弟子突破成功率增加 1%。新輪迴中可保留設施等級。</p><small>下一階消耗：${5 + game.meritLevels.breakthrough * 5} 點功德</small></div><div class="merit-panel__action"><b>${fmt(game.resources.merit)}<i> 功德</i></b><button class="button button--gold button--small" data-action="upgrade-merit">升級 <span>→</span></button></div></section>
+      ${breakthroughMeritPanelMarkup()}
       <section class="panel equipment-panel"><div class="panel-heading"><div><span class="eyebrow">宗門庫房</span><h2>法器清單</h2></div><button class="button button--quiet button--small" data-action="craft-gear" data-level="0">隨機打造階序 0 法器 <span>＋</span></button></div><div class="equipment-list">${equipmentInventoryHtml()}</div><p class="equipment-footnote">選擇弟子名冊中的弟子，即可為其更換法器；解除所屬的法器不列入庫房。</p></section></div>
     <p class="prototype-note"><span>i</span> 已還原 360 旬撰寫週期、條件槽生成路徑、單一效果槽抽樣、書名卷號與境界著作上限；作者 _level_l（+0xD8）欄位讀取及乘入效果公式已由雜湊固定的 ARM64／IL2CPP 資料確認。Unity 隨機狀態、原作生成結果及部分作者欄位仍待核實。</p></div>`;
 }
@@ -3128,6 +3273,9 @@ function nativeArchiveHistoryDisplay(record, context) {
 }
 
 function nativeArchivePage() {
+  if (nativeArchiveIsUnpaired()) {
+    return '<div class="page-stack"><div class="page-title"><div><span class="eyebrow">原生封存未配對</span><h1>原生封存查閱</h1><p>此遊戲由一般 JSON 匯入，尚未與本機原生封存配對。</p></div><button class="button button--quiet" data-action="native-archive-close">返回 <span>↩</span></button></div><section class="panel empty-panel">為避免混用另一份存檔的資料，此頁不讀取或顯示本機原生封存。請正式匯入與目前遊戲相符的原生存檔。</section></div>';
+  }
   if (nativeArchiveLoading) {
     return '<div class="page-stack"><div class="page-title"><div><span class="eyebrow">唯讀原生資料</span><h1>原生封存查閱</h1><p>正在從此瀏覽器的 IndexedDB 載入本機封存。</p></div></div><section class="panel empty-panel">載入 18 張原生表格…</section></div>';
   }
@@ -3230,7 +3378,7 @@ function nativeArchivePage() {
   const limitation = view.view === 'deadPeople'
     ? `逝者原始欄位可查閱；本機現存人物與死亡投影涵蓋來源欄位完整時已確認的 _exp、境界、層級、攻擊、心情、職業與存活狀態，以及死亡佇列中的 onchange、五個 equip 空槽與可確認的裝備持有人轉交；關係變更、其他副作用與原生歷史時間仍未映射。${skippedProjectionNote}`
     : 'person.addhistory 到 persons_log.sa 的序列化鏈已確認；已確認欄位與資源的個人記事會重建文字，其餘列保留原始 payload。事件前年份刷新順序與原生版面仍待還原。';
-  if (historyDisplayContext?.archiveNameCacheDirty) {
+  if (historyDisplayContext?.archiveNameCacheDirty && !nativeArchiveIsUnpaired()) {
     historyDisplayContext.archiveNameCacheDirty = false;
     void persistGame(game, nativeArchiveCache);
   }
@@ -3284,7 +3432,7 @@ function chroniclePage() {
     .map((entry) => nativeSectGuestDepartureDisplay(entry, { people: game.disciples }))
     .filter(Boolean);
   const nativeGuestDepartureHistory = nativeGuestDepartureEntries.length
-    ? `<section class="panel native-chronicle-panel"><div class="panel-heading"><div><span class="eyebrow">原生事件 63／64</span><h2>魔修闖山與弟子被擄</h2></div><span class="soft-count">${fmt(nativeGuestDepartureEntries.length)} 則</span></div><div class="native-chronicle-list">${nativeGuestDepartureEntries.map((entry) => `<article class="native-chronicle-entry" data-native-sect-history="${entry.eventId}"><time>本機推演日期・${escapeHtml(entry.capturedSeason || '日期未知')}</time><p class="native-chronicle-entry__text">${renderNativeHistorySegments(entry)}</p></article>`).join('')}</div><p class="prototype-note"><span>i</span>事件 63／64 依原生五段／七段順序顯示；來源人物使用 info 姓名欄位並提供本機詳情入口，目標使用 name token 並保留 on-star。64 會再次輸出被擄弟子姓名；原生點擊後面板與版面仍未確認。年份採本機事件日曆，原生 root.ints["year"] 刷新時序仍未知。</p></section>`
+    ? `<section class="panel native-chronicle-panel"><div class="panel-heading"><div><span class="eyebrow">原生事件 63／64</span><h2>魔修闖山與弟子被擄</h2></div><span class="soft-count">${fmt(nativeGuestDepartureEntries.length)} 則</span></div><div class="native-chronicle-list">${nativeGuestDepartureEntries.map((entry) => `<article class="native-chronicle-entry" data-native-sect-history="${entry.eventId}"><time>本機推演日期・${escapeHtml(entry.capturedSeason || '日期未知')}</time><p class="native-chronicle-entry__text">${renderNativeHistorySegments(entry)}</p></article>`).join('')}</div><p class="prototype-note"><span>i</span>事件 63／64 依原生五段／七段順序顯示；來源人物使用 info 姓名欄位並提供本機詳情入口，目標使用 name token 並保留 on-star。64 會再次輸出被擄弟子姓名。有快照時優先採 root.ints["year"]，舊記事保留本機日期回退；快取刷新時序、原生點擊後面板與版面仍待對照。</p></section>`
     : '';
   const nativeGuestCreationConflictEntries = (game.nativeHistoryEvents ?? [])
     .filter((entry) => entry?.eventId === 54)
@@ -3339,6 +3487,15 @@ function chroniclePage() {
     .filter(Boolean);
   const nativeGuestEvent56History = nativeGuestEvent56Entries.length
     ? `<section class="panel native-chronicle-panel"><div class="panel-heading"><div><span class="eyebrow">原生事件 56</span><h2>客卿遭設計陷害</h2></div><span class="soft-count">${fmt(nativeGuestEvent56Entries.length)} 則</span></div><div class="native-chronicle-list">${nativeGuestEvent56Entries.map((entry) => `<article class="native-chronicle-entry" data-native-sect-history="56"><time>本機推演日期・${escapeHtml(entry.capturedSeason || '日期未知')}</time><p class="native-chronicle-entry__text">${renderNativeHistorySegments(entry)}</p></article>`).join('')}</div><p class="prototype-note"><span>i</span>事件 56 的五段順序、受害者 name token、陷害者 info token 與家族文句依固定版 ARM64 分派及本機化資源重建；原生記事頁的年份刷新時點、換行與點擊面板仍未比對。</p></section>`
+    : '';
+  const nativeGuestEvent57Entries = (game.nativeHistoryEvents ?? [])
+    .filter((entry) => entry?.eventId === 57)
+    .slice(-20)
+    .reverse()
+    .map((entry) => nativeSectEvent57Display(entry, { people: game.disciples, equipment: game.equipment }))
+    .filter(Boolean);
+  const nativeGuestEvent57History = nativeGuestEvent57Entries.length
+    ? `<section class="panel native-chronicle-panel"><div class="panel-heading"><div><span class="eyebrow">原生事件 57</span><h2>贈送法寶記事</h2></div><span class="soft-count">${fmt(nativeGuestEvent57Entries.length)} 則</span></div><div class="native-chronicle-list">${nativeGuestEvent57Entries.map((entry) => `<article class="native-chronicle-entry" data-native-sect-history="57"><time>本機推演日期・${escapeHtml(entry.capturedSeason || '日期未知')}</time><p class="native-chronicle-entry__text">${renderNativeHistorySegments(entry)}</p></article>`).join('')}</div><p class="prototype-note"><span>i</span>六格 formatter 與資源索引依固定版 history.re、person.adday 寫入及繁中資源重建；寫入觸發條件與原生記事頁排版仍待對照。</p></section>`
     : '';
   const nativeGuestEvent58Entries = (game.nativeHistoryEvents ?? [])
     .filter((entry) => entry?.eventId === 58)
@@ -3549,7 +3706,7 @@ function chroniclePage() {
   const nativeEvent115History = nativeEvent115Entries.length
     ? `<section class="panel native-chronicle-panel"><div class="panel-heading"><div><span class="eyebrow">原生事件 115</span><h2>靈寵相關記事</h2></div><span class="soft-count">${fmt(nativeEvent115Entries.length)} 則</span></div><div class="native-chronicle-list">${nativeEvent115Entries.map((entry) => `<article class="native-chronicle-entry" data-native-sect-history="115"><time>本機推演日期・${escapeHtml(entry.capturedSeason || '日期未知')}</time><p class="native-chronicle-entry__text">${renderNativeHistorySegments(entry)}</p></article>`).join('')}</div><p class="prototype-note"><span>i</span>事件 115 的七段記事及三個繁中資源鍵依固定版本 ARM64 與資源資料確認；原 App 的換行、刷新時點與觸發實例仍待受控比對。</p></section>`
     : '';
-  return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">雲棲宗史冊</span><h1>宗門記事</h1><p>記錄突破、討伐、傳承，以及每一旬的山門日常。</p></div><div class="page-title__actions"><div class="page-title__badge"><span>記事總數</span><b>${game.log.length}<i> 則</i></b></div>${nativeArchiveOpenButton('history', `查閱原生記事 ${fmt(archiveCount)} 筆`)}</div></div>${nativeCombatAndBreakthroughHistory}${nativeGuestDepartureHistory}${nativeGuestCreationConflictHistory}${nativeGuestEvent56History}${nativeGuestEvent58History}${nativeGuestEvent59History}${nativeGuestEvent60History}${nativeGuestEvent61Or62History}${nativeGuestEvent65History}${nativeSectEvent83History}${nativePetUnrequitedLoveHistory}${nativeReplacementSpouseHistory}${nativeDaoPactBetrayalHistory}${nativeMarriageOutcomeHistory}${nativeEvent67History}${nativeExileReturnHistory}${nativeLostDiscipleReturnHistory}${nativeRelatedDeathHistory}${nativeDeathFlyHistory}${nativeJobVacancyHistory}${nativeLifespanPillHistory}${nativeBreakthroughSurvivalHistory}${nativeExileOutcomeHistory}${nativeBookHistory}${nativeChampionshipCandidateHistory}${nativeChampionshipNoMasterHistory}${nativeChampionshipGiftHistory}${nativeAutoRecruitmentAcceptanceHistory}${nativeAutoRecruitmentDeclineHistory}${nativePetMarrowHistory}${nativeEvent115History}<section class="panel chronicle-panel"><div class="chronicle-timeline">${game.log.map((entry, index) => `<article class="chronicle-entry"><div class="chronicle-entry__rail"><i class="chronicle-entry__dot chronicle-entry__dot--${escapeHtml(entry.kind)}"></i>${index < game.log.length - 1 ? '<span></span>' : ''}</div><div class="chronicle-entry__body"><time>${escapeHtml(entry.season)}</time><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.body)}</p></div></article>`).join('')}</div></section><p class="prototype-note"><span>i</span>本機事件敘述仍未逐項對照原作；未還原的原生記事保留唯讀封存，可由上方按鈕查閱原始欄位。</p></div>`;
+  return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">雲棲宗史冊</span><h1>宗門記事</h1><p>記錄突破、討伐、傳承，以及每一旬的山門日常。</p></div><div class="page-title__actions"><div class="page-title__badge"><span>記事總數</span><b>${game.log.length}<i> 則</i></b></div>${nativeArchiveOpenButton('history', `查閱原生記事 ${fmt(archiveCount)} 筆`)}</div></div>${nativeCombatAndBreakthroughHistory}${nativeGuestDepartureHistory}${nativeGuestCreationConflictHistory}${nativeGuestEvent56History}${nativeGuestEvent57History}${nativeGuestEvent58History}${nativeGuestEvent59History}${nativeGuestEvent60History}${nativeGuestEvent61Or62History}${nativeGuestEvent65History}${nativeSectEvent83History}${nativePetUnrequitedLoveHistory}${nativeReplacementSpouseHistory}${nativeDaoPactBetrayalHistory}${nativeMarriageOutcomeHistory}${nativeEvent67History}${nativeExileReturnHistory}${nativeLostDiscipleReturnHistory}${nativeRelatedDeathHistory}${nativeDeathFlyHistory}${nativeJobVacancyHistory}${nativeLifespanPillHistory}${nativeBreakthroughSurvivalHistory}${nativeExileOutcomeHistory}${nativeBookHistory}${nativeChampionshipCandidateHistory}${nativeChampionshipNoMasterHistory}${nativeChampionshipGiftHistory}${nativeAutoRecruitmentAcceptanceHistory}${nativeAutoRecruitmentDeclineHistory}${nativePetMarrowHistory}${nativeEvent115History}<section class="panel chronicle-panel"><div class="chronicle-timeline">${game.log.map((entry, index) => `<article class="chronicle-entry"><div class="chronicle-entry__rail"><i class="chronicle-entry__dot chronicle-entry__dot--${escapeHtml(entry.kind)}"></i>${index < game.log.length - 1 ? '<span></span>' : ''}</div><div class="chronicle-entry__body"><time>${escapeHtml(entry.season)}</time><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.body)}</p></div></article>`).join('')}</div></section><p class="prototype-note"><span>i</span>本機事件敘述仍未逐項對照原作；未還原的原生記事保留唯讀封存，可由上方按鈕查閱原始欄位。</p></div>`;
 }
 
 function nativeImportPanel() {
@@ -3562,7 +3719,9 @@ function nativeImportPanel() {
     : repairBlocked
       ? '<div><b>缺號補建</b><span>來源人物列未能確認全為在籍人物，無法安全重現原生載入</span></div>'
       : '';
-  const archiveStatus = current?.archiveStored ? '原始表已封存・存檔未含宗門近況' : current ? '玩法資料已匯入・宗門近況未載入' : '尚未匯入';
+  const archiveStatus = game?.nativeArchiveBinding === 'unpaired'
+    ? '一般 JSON 匯入・原生封存未配對'
+    : current?.archiveStored ? '原始表已封存・存檔未含宗門近況' : current ? '玩法資料已匯入・宗門近況未載入' : '尚未匯入';
   const duplicateInfo = report?.equipmentDuplicateRowsCollapsed
     ? ` 原生法器表有 ${fmt(report.equipmentDuplicateRowsCollapsed)} 筆重複 ID，會依載入時字典覆寫順序合併。`
     : '';
@@ -3614,21 +3773,30 @@ function nativeImportConfirmationModal() {
 function settingsPage() {
   const autoSaveIndex = getNativeAutoSaveIntervalIndex(game);
   const autoSelectMode = getNativeAutoSelectMode(game);
-  return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">本機資料</span><h1>設置與存檔</h1><p>管理目前瀏覽器中的門派進度，或匯出檔案以備份與轉移。</p></div><div class="page-title__badge"><span>儲存位置</span><b>此瀏覽器</b></div></div>
-    <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">推演節奏</span><h2>時間速度</h2></div><span class="speed-current">目前：${escapeHtml(gameSpeedText())}</span></div><p class="settings-panel__intro">原作會依所選速度輪詢一次旬推演旗標；推演一旬後會自動停止。選擇速度只影響下一次時間檢查。</p><div class="speed-options" role="group" aria-label="推演速度">${NATIVE_GAME_SPEEDS.map((speed) => `<button class="speed-option ${getGameSpeedIndex(game) === speed.index ? 'is-selected' : ''}" data-action="game-speed" data-speed="${speed.index}" aria-pressed="${getGameSpeedIndex(game) === speed.index}"><b>${speed.label}</b><small>${speed.waitSeconds} 秒</small></button>`).join('')}</div><small class="speed-note">原作新局預設「普通」；四種速度對應 0.5、1、2、4 秒。</small><small class="speed-note">startgame9 與 newgame 兩條新局候選路徑都會經 startgame 重建時間字典；缺鍵回傳 0，因此日期初值推得「第 1 年 1 月上旬」。場景進入回呼仍未映射。</small></section>
-    <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">原生存檔設定</span><h2>存檔時間</h2></div><span class="speed-current">${autoSaveIndex === null ? '原生索引未解析' : `目前：${escapeHtml(getNativeAutoSaveInterval(game).displayLabel)}`}</span></div><p class="settings-panel__intro">原作以 savetime 選項設定 savegameloop 倒數；每年推演 36 次，倒數在 root.dayevent 呼叫時遞減，歸零後排入快速存檔。</p><div class="speed-options" role="group" aria-label="存檔時間">${NATIVE_AUTO_SAVE_INTERVALS.map((interval) => `<button class="speed-option ${autoSaveIndex === interval.index ? 'is-selected' : ''}" data-action="native-autosave-interval" data-index="${interval.index}" aria-pressed="${autoSaveIndex === interval.index}"><b>${interval.displayLabel}</b><small>${interval.dayEventCalls} 次推演</small></button>`).join('')}</div><small class="speed-note">新局預設索引 1，即每5年（180次 root.dayevent 呼叫）。此原型仍在每次狀態變化後儲存瀏覽器存檔；此選項還原原生設定與匯入值。</small></section>
-    <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">原生彈框設定</span><h2>自動選擇</h2></div><span class="speed-current">${autoSelectMode === NATIVE_AUTOSELECT_MODE.countdown ? `目前：${NATIVE_RELATIONSHIP_CHOICE_COUNTDOWN_SECONDS} 秒後拒絕` : '目前：立即拒絕'}</span></div><p class="settings-panel__intro">原生 helpconfig6 說明彈框選項會在一分鐘後自動選擇拒絕。原生倒數顯示在「否」選項旁；另一路徑會立即呼叫拒絕回呼。</p><div class="speed-options" role="group" aria-label="原生彈框自動選擇">${[
-      { mode: NATIVE_AUTOSELECT_MODE.countdown, label: `${NATIVE_RELATIONSHIP_CHOICE_COUNTDOWN_SECONDS} 秒後拒絕`, detail: '顯示逐秒倒數' },
-      { mode: NATIVE_AUTOSELECT_MODE.immediate, label: '立即拒絕', detail: '不等待倒數' },
-    ].map(({ mode, label, detail }) => `<button class="speed-option ${autoSelectMode === mode ? 'is-selected' : ''}" data-action="native-autoselect-mode" data-mode="${mode}" aria-pressed="${autoSelectMode === mode}"><b>${label}</b><small>${detail}</small></button>`).join('')}</div><small class="speed-note">新局的原生 ints["autoselect"] 預設為 1（立即拒絕）；值 0 對應 60 秒倒數。</small></section>
-    <section class="panel settings-panel"><div class="panel-heading"><div><span class="eyebrow">進度管理</span><h2>存檔操作</h2></div></div><div class="settings-actions">
-      <article class="settings-action"><span class="settings-action__icon">▣</span><div><h3>儲存進度</h3><p>將目前門派狀態儲存在此瀏覽器。</p></div><button class="button button--small button--gold" data-action="save">儲存</button></article>
+  const preferenceOptions = (selectedIndex) => ['開', '關'].map((option, index) => {
+    const pressed = selectedIndex === index;
+    return `<button class="speed-option ${pressed ? 'is-selected' : ''}" type="button" data-action="native-autoselect-mode" data-mode="${index === 0 ? NATIVE_AUTOSELECT_MODE.immediate : NATIVE_AUTOSELECT_MODE.countdown}" aria-pressed="${pressed}"><b>${option}</b></button>`;
+  }).join('');
+  const unsupportedOptions = (options) => options.map((option) => `<button class="speed-option" type="button" disabled aria-disabled="true"><b>${option}</b></button>`).join('');
+  return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">遊戲選項</span><h1>設置</h1><p>調整目前可用的遊戲偏好；本機存檔與轉移工具位於下方。</p></div></div>
+    <section class="panel native-settings-panel" aria-label="遊戲設置">
+      <div class="native-setting-row"><div class="native-setting-label"><b>帳號</b><small>帳號識別與雲端同步尚未映射</small></div><div class="native-setting-control"><div class="native-setting-options native-setting-options--toggle" role="group" aria-label="帳號資料"><button class="speed-option" type="button" disabled aria-disabled="true"><b>綁定帳號</b></button><button class="speed-option" type="button" disabled aria-disabled="true"><b>繼承帳號</b></button></div></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>語言</b><small>目前介面為繁體中文</small></div><div class="native-setting-control native-setting-control--language"><button class="speed-option" type="button" disabled aria-disabled="true"><b>繁體中文</b></button><small class="native-setting-unavailable">語言切換尚未映射</small></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>音樂</b></div><div class="native-setting-control"><div class="native-setting-options" role="group" aria-label="音樂">${unsupportedOptions(['開', '關'])}</div><small class="native-setting-unavailable">尚未映射</small></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>音效</b></div><div class="native-setting-control"><div class="native-setting-options" role="group" aria-label="音效">${unsupportedOptions(['開', '關'])}</div><small class="native-setting-unavailable">尚未映射</small></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>速度</b></div><div class="native-setting-control"><div class="native-setting-options" role="group" aria-label="推演速度">${NATIVE_GAME_SPEEDS.map((speed) => `<button class="speed-option ${getGameSpeedIndex(game) === speed.index ? 'is-selected' : ''}" type="button" data-action="game-speed" data-speed="${speed.index}" aria-pressed="${getGameSpeedIndex(game) === speed.index}" title="${speed.waitSeconds} 秒"><b>${speed.label}</b></button>`).join('')}</div></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>存檔時間</b><small>本機進度仍會隨操作保存</small></div><div class="native-setting-control"><div class="native-setting-options" role="group" aria-label="存檔時間">${NATIVE_AUTO_SAVE_INTERVALS.map((interval) => `<button class="speed-option ${autoSaveIndex === interval.index ? 'is-selected' : ''}" type="button" data-action="native-autosave-interval" data-index="${interval.index}" aria-pressed="${autoSaveIndex === interval.index}"><b>${interval.displayLabel}</b></button>`).join('')}</div></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>手動存檔</b><small>保存到此瀏覽器</small></div><div class="native-setting-control"><button class="button button--gold native-manual-save" type="button" data-action="save">手動存檔</button></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>自動選擇</b><small>關閉時，符合條件的提示框會在 60 秒後選擇拒絕</small></div><div class="native-setting-control"><div class="native-setting-options native-setting-options--toggle" role="group" aria-label="自動選擇">${preferenceOptions(autoSelectMode === NATIVE_AUTOSELECT_MODE.immediate ? 0 : 1)}</div></div></div>
+      <div class="native-setting-row"><div class="native-setting-label"><b>螢幕顯示</b></div><div class="native-setting-control"><div class="native-setting-options native-setting-options--toggle" role="group" aria-label="螢幕顯示方向">${unsupportedOptions(['橫', '豎'])}</div><small class="native-setting-unavailable">方向切換尚未映射</small></div></div>
+    </section>
+    <p class="settings-disclosure">存檔間隔會保存為設定值；本機版的遊戲進度仍會在狀態變更時保存到瀏覽器。</p>
+    <details class="panel settings-panel local-save-tools"><summary><span><span class="eyebrow">瀏覽器資料</span><b>本機存檔與匯入</b></span><span class="local-save-tools__hint">展開工具</span></summary><div class="local-save-tools__body"><section class="settings-panel"><div class="panel-heading"><div><span class="eyebrow">進度管理</span><h2>存檔操作</h2></div></div><div class="settings-actions">
       <article class="settings-action"><span class="settings-action__icon">↻</span><div><h3>讀取本機存檔</h3><p>以最近一次儲存的進度取代目前狀態。</p></div><button class="button button--small" data-action="reload">讀取</button></article>
       <article class="settings-action"><span class="settings-action__icon">⇩</span><div><h3>匯出存檔</h3><p>下載 JSON 備份，可在其他瀏覽器匯入。</p></div><button class="button button--small" data-action="export">匯出</button></article>
       <article class="settings-action"><span class="settings-action__icon">⇧</span><div><h3>匯入存檔</h3><p>從有效的門派 JSON 存檔載入進度。</p></div><button class="button button--small" data-action="import">選擇檔案</button></article>
       <article class="settings-action"><span class="settings-action__icon">✦</span><div><h3>建立新門派</h3><p>目前門派會先封存；建立新局前仍可從起始畫面繼續原有進度。</p></div><button class="button button--small" data-action="new-game-start">建立</button></article>
-    </div><input id="import-save" type="file" accept="application/json,.json" hidden /></section>${nativeImportPanel()}
-    <p class="prototype-note"><span>i</span>存檔資料只存於本機瀏覽器，不會上傳伺服器。</p></div>`;
+    </div><input id="import-save" type="file" accept="application/json,.json" hidden /></section>${nativeImportPanel()}<p class="prototype-note"><span>i</span>存檔資料只存於本機瀏覽器，不會上傳伺服器。</p></div></details></div>`;
 }
 
 function render() {
@@ -3679,7 +3847,7 @@ function finishAction(result, successMessage) {
 }
 
 function exportSave() {
-  const blob = new Blob([JSON.stringify(createGamePersistenceSnapshot(game), null, 2)], { type: 'application/json' });
+  const blob = new Blob([stringifyLosslessJson(createGamePersistenceSnapshot(game), 2)], { type: 'application/json' });
   const link = document.createElement('a');
   const url = URL.createObjectURL(blob);
   link.href = url;
@@ -3690,6 +3858,10 @@ function exportSave() {
 }
 
 async function exportNativeArchive() {
+  if (nativeArchiveIsUnpaired()) {
+    announceUnpairedNativeArchive();
+    return;
+  }
   const sourceArchive = await loadNativeSaveArchiveAsync();
   if (!sourceArchive) {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
@@ -3700,14 +3872,14 @@ async function exportNativeArchive() {
     projectedLivePersonIds, projectedPartialLivePersonIds, skippedLivePersonIds,
     projectedLiveEquipmentSlotIds, skippedLiveEquipmentSlotIds,
     projectedEquipmentSlotIds, skippedEquipmentSlotIds,
-    projectedEquipmentOwnerKeys, skippedEquipmentOwnerKeys,
+    projectedEquipmentOwnerKeys, skippedEquipmentOwnerKeys, projectedEquipmentRepairKeys,
     projectedNewEquipmentKeys, skippedNewEquipmentKeys,
     projectedEquipmentFaceKeys, skippedEquipmentFaceKeys,
     projectedDeathRelationPersonIds, skippedDeathRelationPersonIds,
     projectedPersonalHistoryRows, skippedPersonalHistoryRows,
     projectedPersonFaceIds, skippedPersonFaceIds,
   } = projectNativeDeadPersonArchive(sourceArchive, game);
-  const blob = new Blob([JSON.stringify(archive)], { type: 'application/json' });
+  const blob = new Blob([stringifyLosslessJson(archive)], { type: 'application/json' });
   const link = document.createElement('a');
   const url = URL.createObjectURL(blob);
   link.href = url;
@@ -3716,8 +3888,8 @@ async function exportNativeArchive() {
   setTimeout(() => URL.revokeObjectURL(url), 0);
   announce(projectedIds.size || projectedLivePersonIds.size || projectedPartialLivePersonIds.size || projectedDeathRelationPersonIds.size
     || projectedNewEquipmentKeys.size || projectedEquipmentFaceKeys.size || projectedPersonalHistoryRows.size
-    || projectedPersonFaceIds.size
-    ? `原生資料封存 JSON 已匯出：${projectedLivePersonIds.size} 筆現存人物欄位、${projectedPartialLivePersonIds.size} 筆稀疏載入修復人物的部分候選列、${projectedLiveEquipmentSlotIds.size} 位現存人物有裝備槽投影、${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量、${projectedIds.size} 筆死亡列、${projectedEquipmentSlotIds.size} 位死亡人物空槽、${projectedEquipmentOwnerKeys.size} 件法器持有人及 ${projectedDeathRelationPersonIds.size} 位死亡關係對象欄位已投影；另有 ${projectedPersonalHistoryRows.size} 筆個人記事列已投影。${skippedNewEquipmentKeys.size ? `另有 ${skippedNewEquipmentKeys.size} 件新造法器缺少完整欄位或來源表，未投影。` : ''}${skippedEquipmentFaceKeys.size ? `另有 ${skippedEquipmentFaceKeys.size} 組法器外觀向量缺少可信來源或資料表，未投影。` : ''}${skippedPersonFaceIds.size ? `另有 ${skippedPersonFaceIds.size} 筆人物外觀因格式、向量或 ID 未確認而略過。` : ''}${skippedLivePersonIds.size || skippedIds.size ? `另有 ${skippedLivePersonIds.size} 筆現存人物與 ${skippedIds.size} 筆死亡 ID 缺少原生來源列未投影。` : ''}${skippedLiveEquipmentSlotIds.size || skippedEquipmentSlotIds.size || skippedEquipmentOwnerKeys.size || skippedDeathRelationPersonIds.size ? `另有 ${skippedLiveEquipmentSlotIds.size} 位現存人物與 ${skippedEquipmentSlotIds.size} 位死亡人物的裝備槽、${skippedEquipmentOwnerKeys.size} 件法器持有人及 ${skippedDeathRelationPersonIds.size} 位關係對象因來源欄位不完整而保留原值。` : ''}${skippedPersonalHistoryRows.size ? `另有 ${skippedPersonalHistoryRows.size} 筆個人記事因排序、年份、欄位或 persons_log 格式未確認而略過。` : ''}${projectedPartialLivePersonIds.size ? '部分候選列只含已確認欄位。' : ''}此 JSON 並非可直接還原到原 App 的原生存檔。`
+    || projectedPersonFaceIds.size || projectedEquipmentRepairKeys.size
+    ? `原生資料封存 JSON 已匯出：${projectedLivePersonIds.size} 筆現存人物欄位、${projectedPartialLivePersonIds.size} 筆稀疏載入修復人物的部分候選列、${projectedLiveEquipmentSlotIds.size} 位現存人物有裝備槽投影、${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentRepairKeys.size} 件已修復法器狀態、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量、${projectedIds.size} 筆死亡列、${projectedEquipmentSlotIds.size} 位死亡人物空槽、${projectedEquipmentOwnerKeys.size} 件法器持有人及 ${projectedDeathRelationPersonIds.size} 位死亡關係對象欄位已投影；另有 ${projectedPersonalHistoryRows.size} 筆個人記事列已投影。${skippedNewEquipmentKeys.size ? `另有 ${skippedNewEquipmentKeys.size} 件新造法器缺少完整欄位或來源表，未投影。` : ''}${skippedEquipmentFaceKeys.size ? `另有 ${skippedEquipmentFaceKeys.size} 組法器外觀向量缺少可信來源或資料表，未投影。` : ''}${skippedPersonFaceIds.size ? `另有 ${skippedPersonFaceIds.size} 筆人物外觀因格式、向量或 ID 未確認而略過。` : ''}${skippedLivePersonIds.size || skippedIds.size ? `另有 ${skippedLivePersonIds.size} 筆現存人物與 ${skippedIds.size} 筆死亡 ID 缺少原生來源列未投影。` : ''}${skippedLiveEquipmentSlotIds.size || skippedEquipmentSlotIds.size || skippedEquipmentOwnerKeys.size || skippedDeathRelationPersonIds.size ? `另有 ${skippedLiveEquipmentSlotIds.size} 位現存人物與 ${skippedEquipmentSlotIds.size} 位死亡人物的裝備槽、${skippedEquipmentOwnerKeys.size} 件法器持有人及 ${skippedDeathRelationPersonIds.size} 位關係對象因來源欄位不完整而保留原值。` : ''}${skippedPersonalHistoryRows.size ? `另有 ${skippedPersonalHistoryRows.size} 筆個人記事因排序、年份、欄位或 persons_log 格式未確認而略過。` : ''}${projectedPartialLivePersonIds.size ? '部分候選列只含已確認欄位。' : ''}此 JSON 並非可直接還原到原 App 的原生存檔。`
     : skippedIds.size || skippedLivePersonIds.size || skippedLiveEquipmentSlotIds.size || skippedEquipmentOwnerKeys.size
       || skippedNewEquipmentKeys.size || skippedEquipmentFaceKeys.size || skippedPersonalHistoryRows.size || skippedPersonFaceIds.size
       ? `原生資料封存 JSON 已匯出，但 ${skippedLivePersonIds.size} 筆現存人物、${skippedIds.size} 筆本機死亡 ID、${skippedLiveEquipmentSlotIds.size} 位現存人物的裝備槽、${skippedNewEquipmentKeys.size} 件新造法器、${skippedEquipmentFaceKeys.size} 組法器外觀、${skippedPersonFaceIds.size} 筆人物外觀或 ${skippedPersonalHistoryRows.size} 筆個人記事缺少足夠原生來源資料，未投影。此 JSON 並非可直接還原到原 App 的原生存檔。`
@@ -3725,14 +3897,23 @@ async function exportNativeArchive() {
 }
 
 async function exportNativeSaveZip() {
+  if (nativeArchiveIsUnpaired()) {
+    announceUnpairedNativeArchive(true);
+    return;
+  }
   const sourceArchive = await loadNativeSaveArchiveAsync();
   if (!sourceArchive) {
-    announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
+    announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning', {
+      label: '下載 JSON 備份', onClick: exportSave,
+    });
     return;
   }
   const exportGame = structuredClone(game);
+  const sourcePersonalHistoryCount = Array.isArray(sourceArchive?.persons_log?.records)
+    ? sourceArchive.persons_log.records.length : 0;
   const {
     archive, projectedNewEquipmentKeys, skippedNewEquipmentKeys,
+    projectedEquipmentRepairKeys,
     projectedEquipmentFaceKeys, skippedEquipmentFaceKeys,
     projectedPersonalHistoryRows, skippedPersonalHistoryRows,
     projectedPersonFaceIds, skippedPersonFaceIds,
@@ -3741,11 +3922,15 @@ async function exportNativeSaveZip() {
     skippedEquipmentOwnerKeys, skippedDeathRelationPersonIds,
   } = projectNativeDeadPersonArchive(sourceArchive, exportGame);
   if (projectedPartialLivePersonIds.size > 0) {
-    announce(`原生存檔 ZIP 未匯出：${projectedPartialLivePersonIds.size} 位稀疏載入修復人物只有部分候選列，建立器的其他欄位仍未確認。請保留目前本機進度；目前尚不支援把這些部分人物列寫回原生格式。`, 'warning');
+    announce(`原生存檔 ZIP 未匯出：${projectedPartialLivePersonIds.size} 位稀疏載入修復人物只有部分候選列，建立器的其他欄位仍未確認。請保留目前本機進度；目前尚不支援把這些部分人物列寫回原生格式。`, 'warning', {
+      label: '下載 JSON 備份', onClick: exportSave,
+    });
     return;
   }
   if (skippedLivePersonIds.size > 0 || skippedIds.size > 0) {
-    announce(`原生存檔 ZIP 未匯出：${skippedLivePersonIds.size} 位現存人物、${skippedIds.size} 位新逝人物缺少可信的原生來源列，匯出會漏掉人物資料。請保留目前本機進度；目前尚不支援把這些人物列寫回原生格式。`, 'warning');
+    announce(`原生存檔 ZIP 未匯出：${skippedLivePersonIds.size} 位現存人物、${skippedIds.size} 位新逝人物缺少可信的原生來源列，匯出會漏掉人物資料。請保留目前本機進度；目前尚不支援把這些人物列寫回原生格式。`, 'warning', {
+      label: '下載 JSON 備份', onClick: exportSave,
+    });
     return;
   }
   const skippedProjectionCounts = [
@@ -3760,11 +3945,15 @@ async function exportNativeSaveZip() {
   if (skippedProjectionCounts.length > 0) {
     const skippedSummary = skippedProjectionCounts
       .map(([label, count]) => `${label} ${count} 項`).join('、');
-    announce(`原生存檔 ZIP 未匯出：${skippedSummary}缺少可信資料，匯出會漏掉本機變更。請保留目前本機進度，並先補齊原生來源資料。`, 'warning');
+    announce(`原生存檔 ZIP 未匯出：${skippedSummary}缺少可信資料，匯出會漏掉本機變更。請保留目前本機進度，並先補齊原生來源資料。`, 'warning', {
+      label: '下載 JSON 備份', onClick: exportSave,
+    });
     return;
   }
   if (skippedPersonFaceIds.size > 0) {
-    announce(`原生存檔 ZIP 未匯出：${skippedPersonFaceIds.size} 筆已排入的人物外觀無法依已確認的資料表格式與向量投影；匯出會漏掉外觀變更。請保留目前本機進度，並先確認 persons_face 來源表與佇列資料。`, 'warning');
+    announce(`原生存檔 ZIP 未匯出：${skippedPersonFaceIds.size} 筆已排入的人物外觀無法依已確認的資料表格式與向量投影；匯出會漏掉外觀變更。請保留目前本機進度。`, 'warning', {
+      label: '下載 JSON 備份', onClick: exportSave,
+    });
     return;
   }
 
@@ -3783,7 +3972,7 @@ async function exportNativeSaveZip() {
     const response = await fetch('/api/native-save/export', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tables: archive, maps: exportGame.nativeSaveMaps ?? {} }),
+      body: stringifyLosslessJson({ tables: archive, maps: exportGame.nativeSaveMaps ?? {} }),
     });
     if (!response.ok) {
       const result = await response.json().catch(() => ({}));
@@ -3816,6 +4005,24 @@ async function exportNativeSaveZip() {
         person.nativeFaceSaveQueued = pendingFacePersonIds.has(person.id);
       }
     }
+    // qsavegame clears dns.saveinfolog after appending its rows to
+    // persons_log.sa. Keep local history events for the Chronicle, but mark
+    // only rows projected by this successful export as already archived.
+    for (const [rowOffset, key] of [...projectedPersonalHistoryRows].entries()) {
+      const [personIndex, eventIndex] = key.split(':').map(Number);
+      const exportedPerson = exportGame.disciples?.[personIndex];
+      const exportedEvent = exportedPerson?.nativeHistoryEvents?.[eventIndex];
+      if (!exportedPerson || !Number.isInteger(exportedEvent?.nativeHistorySequence)) continue;
+      const flushedPerson = flushedGame.disciples?.find(({ id }) => id === exportedPerson.id);
+      const flushedEvent = flushedPerson?.nativeHistoryEvents?.find((event) => (
+        event?.eventId === exportedEvent.eventId
+        && event.nativeHistorySequence === exportedEvent.nativeHistorySequence
+        && JSON.stringify(event.nativeInputPayload) === JSON.stringify(exportedEvent.nativeInputPayload)
+      ));
+      if (flushedEvent) {
+        flushedEvent.nativeImportedArchiveRowIndex = sourcePersonalHistoryCount + rowOffset;
+      }
+    }
     if (!await persistGame(flushedGame, archive)) {
       announce('ZIP 已匯出，但瀏覽器未能同步本機封存與存檔佇列；目前進度保留，待存佇列仍在。', 'warning');
       return;
@@ -3825,7 +4032,7 @@ async function exportNativeSaveZip() {
     render();
 
     const fileCount = Number(response.headers.get('X-Native-Save-File-Count')) || 0;
-    announce(`已匯出 ${fileCount} 個原生 .sa 檔案的 ZIP，包含 ${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量與 ${projectedPersonalHistoryRows.size} 筆個人記事列${skippedNewEquipmentKeys.size || skippedEquipmentFaceKeys.size || skippedPersonFaceIds.size || skippedPersonalHistoryRows.size ? `；另有 ${skippedNewEquipmentKeys.size} 件法器列、${skippedEquipmentFaceKeys.size} 組法器外觀、${skippedPersonFaceIds.size} 筆人物外觀及 ${skippedPersonalHistoryRows.size} 筆記事因順序、欄位或來源表不完整而略過` : ''}。本機封存與已寫入佇列已同步；內容尚未由原 App 載入驗收，匯出未修改 App Documents。`);
+    announce(`已匯出 ${fileCount} 個原生 .sa 檔案的 ZIP，包含 ${projectedNewEquipmentKeys.size} 件新造法器列、${projectedEquipmentRepairKeys.size} 件已修復法器狀態、${projectedEquipmentFaceKeys.size} 組法器外觀向量、${projectedPersonFaceIds.size} 筆人物外觀向量與 ${projectedPersonalHistoryRows.size} 筆個人記事列${skippedNewEquipmentKeys.size || skippedEquipmentFaceKeys.size || skippedPersonFaceIds.size || skippedPersonalHistoryRows.size ? `；另有 ${skippedNewEquipmentKeys.size} 件法器列、${skippedEquipmentFaceKeys.size} 組法器外觀、${skippedPersonFaceIds.size} 筆人物外觀及 ${skippedPersonalHistoryRows.size} 筆記事因順序、欄位或來源表不完整而略過` : ''}。本機封存與已寫入佇列已同步；內容尚未由原 App 載入驗收，匯出未修改 App Documents。`);
   } catch (error) {
     announce(error instanceof Error ? error.message : '原生存檔 ZIP 匯出失敗。', 'warning');
   } finally {
@@ -4510,11 +4717,20 @@ app.addEventListener('click', async (event) => {
   } else if (action === 'select-person') {
     selectedId = Number(button.dataset.id);
     const selectedPerson = getDisciple(game, selectedId);
-    const previousBookEffects = Array.isArray(selectedPerson?.effects?.[0]) ? [...selectedPerson.effects[0]] : null;
-    const bookRefresh = selectedPerson ? refreshNativeBookEffectsForPerson(game, selectedPerson) : null;
-    if (bookRefresh?.status === 'applied' && previousBookEffects
-      && previousBookEffects.some((value, index) => value !== selectedPerson.effects[0][index])) {
-      await persistGame(game);
+    if (selectedPerson?.nativeRuntimeHistoryNonempty === true) {
+      const previousEffects = Array.isArray(selectedPerson.effects)
+        ? selectedPerson.effects.map((effect) => Array.isArray(effect) ? [...effect] : null)
+        : null;
+      const previousNativeOnChange = selectedPerson.nativeOnChange;
+      refreshNativePersonEffectVectors(game, selectedPerson);
+      const effectsChanged = previousEffects?.some((previousVector, vectorIndex) => {
+        const nextVector = selectedPerson.effects?.[vectorIndex];
+        if (!Array.isArray(previousVector) || !Array.isArray(nextVector)) return previousVector !== nextVector;
+        return previousVector.length !== nextVector.length
+          || previousVector.some((value, index) => value !== nextVector[index]);
+      }) ?? false;
+      const dirtyFlagChanged = selectedPerson.nativeOnChange !== previousNativeOnChange;
+      if (effectsChanged || dirtyFlagChanged) await persistGame(game);
     }
     if (selectedPerson?.alive && !selectedPerson.leave) {
       const activeIndex = game.disciples.filter((person) => person.alive && !person.leave).findIndex((person) => person.id === selectedId);
@@ -4540,7 +4756,7 @@ app.addEventListener('click', async (event) => {
     const index = Number(button.dataset.index);
     if (setNativeAutoSaveInterval(game, index)) {
       const interval = getNativeAutoSaveInterval(game);
-      commit(`存檔時間已設為${interval.displayLabel}（${interval.dayEventCalls} 次 root.dayevent 處理）。`);
+      commit(`存檔時間已設為${interval.displayLabel}。`);
     } else announce('無法設定原生自動存檔週期。', 'warning');
   } else if (action === 'native-autoselect-mode') {
     const mode = Number(button.dataset.mode);
@@ -4699,13 +4915,17 @@ app.addEventListener('click', async (event) => {
       render();
     }
   } else if (action === 'native-market-trade') {
-    finishAction(tradeNativeMarketResource(
+    const result = tradeNativeMarketResource(
       game,
       button.dataset.group,
       Number(button.dataset.index),
       button.dataset.direction,
       Number(button.dataset.amount),
-    ));
+    );
+    if (result.ok) {
+      commit(result.message);
+      if (event.detail === 0) restoreNativeMarketTradeFocus(button);
+    } else announce(result.message, 'warning');
   } else if (action === 'sell-equipment') {
     finishAction(sellNativeEquipment(game, button.dataset.equipment));
   } else if (action === 'upgrade-guard') {
@@ -4771,7 +4991,9 @@ app.addEventListener('click', async (event) => {
     render();
     try {
       const response = await fetch('/api/native-save/import', { method: 'POST', cache: 'no-store' });
-      const payload = await response.json();
+      const payload = typeof response.text === 'function'
+        ? parseLosslessJson(await response.text())
+        : await response.json();
       if (!response.ok || !isValidGameSave(payload.game)) throw new Error(payload.message ?? 'Native import response is invalid.');
 
       let repairResult = { status: 'not-required', game: payload.game, rngStateAfter: null };
@@ -4797,6 +5019,7 @@ app.addEventListener('click', async (event) => {
         ...(payload.game.nativeImportMetadata ?? {}),
         archiveStored: Boolean(payload.archive),
       };
+      payload.game.nativeArchiveBinding = payload.archive ? 'paired' : 'unpaired';
       payload.report = { ...payload.report, ...payload.game.nativeImportMetadata };
       const stored = await persistGame(payload.game, payload.archive ?? null);
       if (!stored) throw new Error('The browser could not store the imported save.');
@@ -4848,8 +5071,15 @@ document.addEventListener('change', async (event) => {
   if (nativeImportBusy) return;
   if (event.target.id !== 'import-save' || !event.target.files?.[0]) return;
   try {
-    const imported = migrateGameSave(JSON.parse(await event.target.files[0].text()));
+    const imported = migrateGameSave(parseLosslessJson(await event.target.files[0].text()));
     if (!imported || !isValidGameSave(imported)) throw new Error('save shape mismatch');
+    // A playable JSON file does not prove that this browser's separate native
+    // archive belongs to it. Override any imported pairing claim and persist
+    // this refusal state without replacing the existing archive record.
+    imported.nativeArchiveBinding = 'unpaired';
+    if (imported.nativeImportMetadata && typeof imported.nativeImportMetadata === 'object') {
+      imported.nativeImportMetadata = { ...imported.nativeImportMetadata, archiveStored: false };
+    }
     const stored = await persistGame(imported);
     if (!stored) throw new Error('browser storage unavailable');
     game = imported;

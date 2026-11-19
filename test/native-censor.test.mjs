@@ -7,6 +7,8 @@ import { NATIVE_CENSOR_REPLACEMENT, NATIVE_CENSOR_TERMS } from '../src/native-ce
 test('keeps the recovered term inventory and replacement token available for evidence checks', () => {
   assert.equal(NATIVE_CENSOR_TERMS.length, 326);
   assert.equal(new Set(NATIVE_CENSOR_TERMS).size, 303);
+  assert.ok(NATIVE_CENSOR_TERMS.every((term) => typeof term === 'string' && term.length > 0),
+    'the native String.Replace oldValue is never empty for the pinned root.censor term list');
   assert.equal(NATIVE_CENSOR_REPLACEMENT, '***');
 });
 

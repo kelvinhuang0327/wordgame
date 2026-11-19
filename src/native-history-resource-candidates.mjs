@@ -431,6 +431,33 @@ export const NATIVE_HISTORY_RESOURCE_CANDIDATES = Object.freeze({
       "text": "設計陷害，身受重傷"
     }
   ]),
+  "57": freezeRows([
+    {
+      "key": "event0",
+      "role": "shared-calendar-year-prefix",
+      "text": "第"
+    },
+    {
+      "key": "event1",
+      "role": "shared-calendar-year-unit",
+      "text": "年 "
+    },
+    {
+      "key": "eventt570",
+      "variant": 0,
+      "text": "被"
+    },
+    {
+      "key": "eventt571",
+      "variant": 1,
+      "text": "設計陷害，裝備法寶"
+    },
+    {
+      "key": "eventt572",
+      "variant": 2,
+      "text": "因擋下致命一擊而損毀"
+    }
+  ]),
   "58": freezeRows([
     {
       "key": "eventt580",
@@ -1143,6 +1170,18 @@ export const NATIVE_HISTORY_RESOURCE_CANDIDATES = Object.freeze({
       "text": "掌門阻止了他們結為道侶的請求，兩人心中鬱壘，突破機率減少5%"
     }
   ]),
+  "147": freezeRows([
+    {
+      "key": "eventt1470",
+      "variant": 0,
+      "text": "從長久的沉眠中醒來，發現自己的道侶"
+    },
+    {
+      "key": "eventt1471",
+      "variant": 1,
+      "text": "已經另覓他人，一番傷心之後決定放手，去尋找屬於自己的人生"
+    }
+  ]),
   "148": freezeRows([
     {
       "key": "eventt1480",
@@ -1153,6 +1192,13 @@ export const NATIVE_HISTORY_RESOURCE_CANDIDATES = Object.freeze({
       "key": "eventt1481",
       "variant": 1,
       "text": "多年來的溫柔小意都只是在將其當做替身，憤懣至極，怒而斬斷道侶契約"
+    }
+  ]),
+  "179": freezeRows([
+    {
+      "key": "eventt1790",
+      "variant": 0,
+      "text": "贈送了恩人"
     }
   ]),
   "563": freezeRows([
@@ -1193,4 +1239,4 @@ export const NATIVE_HISTORY_RESOURCE_CANDIDATES = Object.freeze({
   ]),
 });
 
-export const NATIVE_HISTORY_SHARED_RESOURCES = Object.freeze({"colorred": "<color=#FF8D8D>", "color": "</color>", "de": "的", "fami": "出身 ", "money": "靈石", "wan": "萬", "fami0": "異界", "fami1": "鄉野農民", "fami2": "修真世家", "fami3": "皇室", "fami4": "妙音門", "fami5": "萬劍山", "fami6": "星機閣", "fami7": "魔域", "fami10": "合歡宗", "fami12": "藥王谷", "fami16": "大自在殿", "fami17": "十萬大山", "jobt0": "遊歷", "jobt1": "遊歷", "jobt2": "秘境探索", "jobt3": "種藥", "jobt4": "採掘", "jobt5": "煉丹", "jobt6": "煉器", "level_l-1": "隕落", "level_l0": "練氣", "level_l1": "築基", "level_l2": "金丹", "level_l3": "元嬰", "level_l4": "出竅", "level_l5": "分神", "level_l6": "合體", "level_l7": "渡劫", "level_l8": "大乘", "level_l9": "飛升", "level_s00": "初階", "level_s01": "二階", "level_s02": "三階", "level_s03": "四階", "level_s04": "五階", "level_s05": "六階", "level_s06": "七階", "level_s07": "八階", "level_s08": "九階", "level_s09": "大圓滿", "level_s10": "前期", "level_s11": "中期", "level_s12": "後期", "level_s13": "大圓滿", "stype70": "小貓", "stype71": "小狗", "stype72": "小狐狸", "stype73": "小老虎", "stype74": "小熊", "stype75": "小豹子", "stype76": "小兔子", "stype77": "小蛇", "stype78": "小鹿"});
+export const NATIVE_HISTORY_SHARED_RESOURCES = Object.freeze({"colorred": "<color=#FF8D8D>", "color": "</color>", "de": "的", "fami": "出身 ", "money": "靈石", "wan": "萬", "fami0": "異界", "fami1": "鄉野農民", "fami2": "修真世家", "fami3": "皇室", "fami4": "妙音門", "fami5": "萬劍山", "fami6": "星機閣", "fami7": "魔域", "fami10": "合歡宗", "fami12": "藥王谷", "fami16": "大自在殿", "fami17": "十萬大山", "relation-1": "心愛之人", "relation0": "師尊", "relation1": "父親", "relation2": "母親", "relation3": "道侶", "relation4": "弟子", "relation5": "子嗣", "jobt0": "遊歷", "jobt1": "遊歷", "jobt2": "秘境探索", "jobt3": "種藥", "jobt4": "採掘", "jobt5": "煉丹", "jobt6": "煉器", "level_l-1": "隕落", "level_l0": "練氣", "level_l1": "築基", "level_l2": "金丹", "level_l3": "元嬰", "level_l4": "出竅", "level_l5": "分神", "level_l6": "合體", "level_l7": "渡劫", "level_l8": "大乘", "level_l9": "飛升", "level_s00": "初階", "level_s01": "二階", "level_s02": "三階", "level_s03": "四階", "level_s04": "五階", "level_s05": "六階", "level_s06": "七階", "level_s07": "八階", "level_s08": "九階", "level_s09": "大圓滿", "level_s10": "前期", "level_s11": "中期", "level_s12": "後期", "level_s13": "大圓滿", "stype70": "小貓", "stype71": "小狗", "stype72": "小狐狸", "stype73": "小老虎", "stype74": "小熊", "stype75": "小豹子", "stype76": "小兔子", "stype77": "小蛇", "stype78": "小鹿"});

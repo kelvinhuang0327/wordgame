@@ -42,8 +42,8 @@ EXPECTED_HASHES = {
     ROOT_ISIL: "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
     INFOHISTORY_ISIL: "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
     RESOURCES: "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
-    CALLBACK_REPORT: "5f16b73bf1dd10f863534e91206f0b3402920ff615c929b12e78d7606593448f",
-    EVENT51_PERSONAL_REPORT: "832fb5aa8da5ccf0fc2cbe65271e710fd009ad56ce304c8e2644f3667df42ff1",
+    CALLBACK_REPORT: "edd47e7602d967e72fe8fd89febe3fb8a3e07e941fc7d8c890cee90319f9ade6",
+    EVENT51_PERSONAL_REPORT: "0d7d3f8a43276319eb8ef5dbdc0c7a4e6a1fbd584c558eca38c3560840b44d48",
     TOKEN_REPORT: "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
     REA_SLICE: "9968dafd6bdc18e1607af3bd697bb9e4b3d9b8409d51aa10d307401adbec2d27",
     REA_BUNDLE: "4897921958ad9aa55fde77724be5eb0351be9c79a3ba6f71d82def806d8b02a9",
@@ -225,7 +225,7 @@ def main() -> None:
                     for fragment in ("Reads person.namel", "root.censor")),
             "event-53 dynamic info/name token behavior changed")
 
-    require("appendNativeRelationshipPersonalHistory(game, caller, callbackEventId, person.id, [caller.id]);"
+    require("appendNativeRelationshipPersonalHistory(game, caller, 53, person.id, [caller.id]);"
             in game_source,
             "the event-53 personal-history writer is not integrated into the decline callback")
     require("53: 2," in archive_source and "if (eventCode === 53)" in archive_source

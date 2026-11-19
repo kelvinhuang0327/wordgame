@@ -21,6 +21,7 @@ import {
   nativeSectGuestEvent60Display,
   nativeSectGuestEvent56Display,
   nativeSectGuestEvent58Display,
+  nativeSectEvent57Display,
   nativeSectEvent67MissingPersonDisplay,
   nativeSectEvent69ReturnDisplay,
   nativeSectEvent83Display,
@@ -35,7 +36,10 @@ import {
   nativeSectBreakthroughSurvivalDisplay,
   nativeSectExileOutcomeDisplay,
 } from '../src/native-history-display.mjs';
-import { NATIVE_HISTORY_RESOURCE_CANDIDATES } from '../src/native-history-resource-candidates.mjs';
+import {
+  NATIVE_HISTORY_RESOURCE_CANDIDATES,
+  NATIVE_HISTORY_SHARED_RESOURCES,
+} from '../src/native-history-resource-candidates.mjs';
 import { nativeArchiveHistoryHeader, nativeArchivePersonalHistoryRecord } from '../src/native-archive-view.mjs';
 import { ENEMIES, NATIVE_GAME_TABLES, NATIVE_RESOURCE_LABELS } from '../src/data.mjs';
 
@@ -324,6 +328,70 @@ test('decodes and renders native event-142 equipment-gift personal history in na
   }), null, 'a guessed local name must not stand in for native equip.get_name');
   assert.equal(nativeArchivePersonalHistoryRecord({ re: [10, 8, 142, 10, 11, 5, 42] }), null,
     'the native equipment category is limited to dictionaries 0 through 4');
+});
+
+test('decodes and renders ordinary adday event-179 gifts in native segment order', () => {
+  const raw = { re: [11, 8, 179, 10, 11, 3, 42] };
+  const record = nativeArchivePersonalHistoryRecord(raw);
+  assert.deepEqual(record, {
+    eventId: 179,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第8年',
+    nativeYearKnown: true,
+    nativeYear: 8,
+    historyPersonId: 11,
+    sourcePersonId: 10,
+    recipientPersonId: 11,
+    equipmentType: 3,
+    equipmentCategoryId: 3,
+    equipmentId: 42,
+    payload: [179, 10, 11, 3, 42],
+    payloadOffset: 1,
+    nativeInputPayload: [8, 179, 10, 11, 3, 42],
+  });
+  assert.deepEqual(nativeArchiveHistoryHeader(raw)?.personalFormatterResourceBindings.map(({ key }) => key), [
+    'event0', 'event1', 'name', 'eventt1790', 'name', 'equip',
+  ]);
+
+  const people = [
+    { id: 10, namel: '青', namef: '松', nativeOnStar: true },
+    { id: 11, namel: '白', namef: '露' },
+  ];
+  const equipment = [{ categoryId: 3, nativeId: 42, nativeName: '流雲玉佩', nativeNameKnown: true }];
+  const display = nativePersonHistoryDisplay(record, { people, equipment });
+  const giftText = NATIVE_HISTORY_RESOURCE_CANDIDATES['179'].find(({ key }) => key === 'eventt1790').text;
+  assert.deepEqual(display?.segments, ['第8年 ', '青松★', giftText, '白露', '流雲玉佩']);
+  assert.equal(display?.text, `第8年 青松★${giftText}白露流雲玉佩`);
+  assert.equal(display?.sourcePersonId, 10);
+  assert.equal(display?.recipientPersonId, 11);
+  assert.equal(display?.equipmentType, 3);
+  assert.equal(display?.equipmentId, 42);
+  assert.equal(display?.equipmentName, '流雲玉佩');
+  assert.equal(display?.yearSource, 'native-root-ints-year-cache');
+
+  const generatedRecord = {
+    ...record,
+    historyKind: 'native-adday-par0-gift',
+    nativeYearKnown: true,
+    nativeYear: 8,
+    season: '第8年3月中旬',
+  };
+  assert.deepEqual(nativePersonHistoryDisplay(generatedRecord, { people, equipment })?.segments, display?.segments,
+    'model-generated personal rows use the same verified native formatter');
+
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [12, 8, 179, 10, 11, 3, 42] }), null,
+    'native rows must belong to the source or recipient');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [11, 8, 179, 10, 11, 5, 42] }), null,
+    'equipment type is limited to the five native equipment dictionaries');
+  assert.equal(nativePersonHistoryDisplay({
+    ...record,
+    nativeInputPayload: [7, ...record.payload],
+  }, { equipment }), null,
+  'formatter input year must match the captured native year');
+  assert.equal(nativePersonHistoryDisplay(record, {
+    equipment: [{ categoryId: 3, nativeId: 42, name: 'unverified local fallback' }],
+  }), null, 'a guessed local name cannot stand in for equip.get_name');
 });
 
 test('decodes and renders native event-55 guest equipment gift history in native segment order', () => {
@@ -1229,6 +1297,68 @@ test('renders the verified seven-segment event-58 unrequited-love sect history',
     'family metadata must agree with the native payload');
   assert.equal(nativeSectGuestEvent58Display({ ...record, payload: [58, selectedPerson.id, 4, expiringPerson.id, 99] }), null,
     'event 58 requires its four-field native payload');
+});
+
+test('renders the six native event-57 sect slots and rejects malformed equipment references', () => {
+  const infoPerson = { id: 1, nativeNameParts: { namel: '林', namef: '知微' } };
+  const namedPerson = { id: 3, nativeNameParts: { namel: '沈', namef: '長青' }, nativeOnStar: true };
+  const equipment = { categoryId: 0, nativeId: 31, _name: '霜華劍' };
+  const record = {
+    eventId: 57,
+    relatedPersonId: 2,
+    payload: [57, 2, infoPerson.id, namedPerson.id, equipment.categoryId, equipment.nativeId],
+    nativeYear: 8,
+    nativeYearKnown: true,
+    season: '第 8 年 3 月下旬',
+  };
+
+  const display = nativeSectEvent57Display(record, {
+    people: [infoPerson, namedPerson],
+    equipment: [equipment],
+  });
+  assert.deepEqual(display?.segments, [
+    '第8年 修真世家的',
+    '林知微',
+    '對',
+    '沈長青★',
+    '心生好感，贈送了法寶',
+    '霜華劍',
+  ]);
+  assert.equal(display?.text, display?.segments.join(''));
+  assert.deepEqual(display?.nativeOutputSegments, display?.segments);
+  assert.equal(display?.resourceKey,
+    "event0 + root.ints['year'] + event1 + fami{2} + de + info{1} + eventt550 + name{3} + eventt551 + equip0_31");
+  assert.equal(display?.infoPersonResolved, true);
+  assert.equal(display?.namePersonResolved, true);
+  assert.equal(display?.equipmentResolved, true);
+  assert.equal(display?.yearSource, 'native-root-ints-year-cache');
+
+  for (const familyCode of [-1, 7]) {
+    const boundary = nativeSectEvent57Display({ ...record, payload: [57, 2, familyCode, 3, 0, 31] }, {
+      people: [infoPerson, namedPerson], equipment: [equipment],
+    });
+    assert.ok(boundary, `native family code ${familyCode} is within the writer domain`);
+  }
+
+  assert.equal(nativeSectEvent57Display({ ...record, relatedPersonId: 99 }, {
+    people: [infoPerson, namedPerson], equipment: [equipment],
+  }), null, 'related-person metadata must agree with payload[1]');
+  for (const invalidFamilyCode of [-2, 8]) {
+    assert.equal(nativeSectEvent57Display({
+      ...record, payload: [57, 2, invalidFamilyCode, 3, 0, 31],
+    }, { people: [infoPerson, namedPerson], equipment: [equipment] }), null,
+    'family codes outside the pinned writer domain stay unresolved');
+  }
+  assert.equal(nativeSectEvent57Display({
+    ...record, payload: [57, 2, 1, -1, 0, 31],
+  }, { people: [infoPerson, namedPerson], equipment: [equipment] }), null,
+  'negative person IDs stay unresolved');
+  assert.equal(nativeSectEvent57Display({ ...record, payload: [57, 2, 1, 3, 5, 31] }, {
+    people: [infoPerson, namedPerson], equipment: [equipment],
+  }), null, 'equipment categories outside the five native slots stay unresolved');
+  assert.equal(nativeSectEvent57Display(record, {
+    people: [infoPerson, namedPerson], equipment: [equipment, { ...equipment }],
+  }), null, 'ambiguous equipment identity must not render a guessed name');
 });
 
 test('renders the verified five-segment event-58 unrequited-love personal history', () => {
@@ -2178,7 +2308,7 @@ test('reconstructs sect related-death events 47/48/49 with both people and five 
     ]);
     assert.equal(result?.text, `第8年 因道侶青蘅★隕落，沈令儀${phrases.get(eventId)}`);
     assert.equal(result?.resourceKey,
-      `event0 + captured-year(8) + event1 + eventt470 + relation3 + name{7} + eventt471 + name{8} + ${tailKey}`);
+      `event0 + captured-year(8) + event1 + eventt470 + root.helps.re['relation3'] + name{7} + eventt471 + name{8} + ${tailKey}`);
     assert.equal(result?.deceasedPersonResolved, true);
     assert.equal(result?.relatedPersonResolved, true);
   }
@@ -2195,6 +2325,22 @@ test('reconstructs sect related-death events 47/48/49 with both people and five 
   }, { people });
   assert.equal(cachedYear?.text, '第10年 因道侶青蘅★隕落，沈令儀心境動搖，修為掉落一個小境界');
   assert.equal(cachedYear?.yearSource, 'native-root-ints-year-cache');
+
+  for (const relationCode of [-1, 0, 1, 2, 3, 4, 5]) {
+    const relation = NATIVE_HISTORY_SHARED_RESOURCES[`relation${relationCode}`];
+    assert.equal(typeof relation, 'string', `native relation resource ${relationCode} is present`);
+    const labeled = nativeSectRelatedDeathDisplay({
+      eventId: 47,
+      relatedPersonId: 8,
+      relationCode,
+      sourcePersonId: 7,
+      payload: [47, 8, relationCode, 7],
+      season: '第 8 年 3 月下旬',
+    }, { people });
+    assert.equal(labeled?.relation, relation);
+    assert.equal(labeled?.segments[0], `第8年 因${relation}`);
+    assert.match(labeled?.resourceKey ?? '', new RegExp(`root\\.helps\\.re\\['relation${relationCode}'\\]`));
+  }
 });
 
 test('rejects malformed sect related-death payloads and keeps missing name tokens empty', () => {
@@ -2208,6 +2354,7 @@ test('rejects malformed sect related-death payloads and keeps missing name token
   };
   assert.equal(nativeSectRelatedDeathDisplay({ ...record, payload: [47, 8, 3] }), null);
   assert.equal(nativeSectRelatedDeathDisplay({ ...record, payload: [47, 8, 99, 7] }), null);
+  assert.equal(nativeSectRelatedDeathDisplay({ ...record, payload: [47, 8, 6, 7], relationCode: 6 }), null);
   assert.equal(nativeSectRelatedDeathDisplay({ ...record, sourcePersonId: 9 }), null);
   assert.equal(nativeSectRelatedDeathDisplay({ ...record, season: '日期未知' }), null);
   assert.equal(nativeSectRelatedDeathDisplay({ ...record, nativeYear: 8.5, nativeYearKnown: true }), null);
@@ -2240,6 +2387,22 @@ test('reconstructs guest incident event 63 with info source token and five nativ
     'event0 + captured-year(8) + event1 + eventt630 + info{3} + eventt631 + name{1} + eventt632');
   assert.equal(result?.sourcePersonResolved, true);
   assert.equal(result?.targetPersonResolved, true);
+
+  const nativeYearResult = nativeSectGuestDepartureDisplay({
+    eventId: 63,
+    relatedPersonId: target.id,
+    sourcePersonId: source.id,
+    targetPersonId: target.id,
+    payload: [63, source.id, target.id],
+    nativeYear: 37,
+    nativeYearKnown: true,
+    season: '第 8 年 2 月中旬',
+  }, { people: [source, target] });
+  assert.equal(nativeYearResult?.segments[0], '第37年 魔修',
+    'a captured native root year takes precedence over the local season label');
+  assert.equal(nativeYearResult?.yearSource, 'native-root-ints-year-cache');
+  assert.equal(nativeYearResult?.resourceKey,
+    "event0 + root.ints['year'] + event1 + eventt630 + info{3} + eventt631 + name{1} + eventt632");
 });
 
 test('reconstructs guest capture event 64 with seven segments and a repeated target name', () => {
@@ -2536,6 +2699,13 @@ test('renders relationship proposal histories 78/79 using the native payload and
     nativeTimeKnown: false,
     season,
   }, { people: [partner] });
+  const refusedWithoutFamily = nativePersonHistoryDisplay({
+    eventId: 79,
+    payload: [79, -1, 12],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season,
+  }, { people: [partner] });
 
   assert.deepEqual(accepted?.segments, [
     '第8年 和出身 鄉野農民的',
@@ -2556,6 +2726,16 @@ test('renders relationship proposal histories 78/79 using the native payload and
   assert.equal(refused?.resourceKey,
     'event0 + captured-year(8) + event1 + eventt780 + fami + fami1 + de + name{12} + ieventt790');
   assert.equal(refused?.eventId, 79);
+
+  assert.deepEqual(refusedWithoutFamily?.segments, [
+    '第8年 和',
+    '青蘅★',
+    '日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%',
+  ]);
+  assert.equal(refusedWithoutFamily?.resourceKey,
+    'event0 + captured-year(8) + event1 + eventt780 + name{12} + ieventt790');
+  assert.equal(refusedWithoutFamily?.familyCode, -1);
+  assert.equal(refusedWithoutFamily?.familyName, null);
 });
 
 test('keeps malformed relationship proposal histories unresolved', () => {
@@ -2569,7 +2749,7 @@ test('keeps malformed relationship proposal histories unresolved', () => {
   assert.equal(nativePersonHistoryDisplay({ ...base, payload: [78, 1] }), null);
   assert.equal(nativePersonHistoryDisplay({ ...base, payload: [78, -1, 12] }), null);
   assert.equal(nativePersonHistoryDisplay({ ...base, payload: [78, 1, 12, 0] }), null);
-  assert.equal(nativePersonHistoryDisplay({ ...base, payload: [79, 1, 12] }), null);
+  assert.equal(nativePersonHistoryDisplay({ ...base, eventId: 79, payload: [79, -2, 12] }), null);
   assert.equal(nativePersonHistoryDisplay({ ...base, season: '日期未知' }), null);
   assert.equal(nativePersonHistoryDisplay({ ...base, nativeTimeKnown: true }), null);
   assert.equal(nativePersonHistoryDisplay({ ...base, eventId: 79, payload: [79, 99, 12] }), null,
@@ -2651,17 +2831,31 @@ test('renders event 119 history with the informant and punished disciple in nati
 
 test('pins event 78 family-7 neighbor to the shared event 122/123 effects', () => {
   const partnerRoute = nativePartnerHistoryEvidence.event78_trigger;
+  const proposalGate = partnerRoute.proposal_gate;
   const effects = partnerRoute.family_7_neighbor_effects;
   const petRoute = nativeAddayPetGenerationEvidence.analysis.no_partner_upstream_schedule
     .family_seven_friend_events_122_123;
+  const selectedGates = nativeAddayPetGenerationEvidence.analysis.no_partner_upstream_schedule.selected_gate_chain;
+  const neighborGateRoute = selectedGates[0].low_roll_side_route;
+  const proposalThresholdEvidence = selectedGates[1].threshold_register_values;
 
   assert.equal(partnerRoute.first_gate.random_threshold.float64, 1 / 3600);
+  assert.match(partnerRoute.first_gate.comparison, /neighboring family-7 friend scan/);
   assert.match(partnerRoute.first_gate.side_scan, /enemy0 == -1/);
   assert.equal(partnerRoute.partner_projection.native_primary_field, 'person.partner');
   assert.equal(partnerRoute.partner_projection.prototype_field, 'partnerId');
   assert.equal(partnerRoute.partner_projection.separate_native_field, 'person._partner0');
   assert.equal(partnerRoute.partner_projection.partner0_is_an_event78_eligibility_gate, false);
   assert.equal(partnerRoute.candidate_scan.partner_field_offset, '0xA4');
+  assert.equal(proposalGate.tag_13_threshold.status, 'UNRESOLVED_REACHING_DEFINITION');
+  assert.equal(proposalGate.tag_13_threshold.effective_float64, null);
+  assert.deepEqual(proposalGate.tag_13_threshold.reaching_definitions, ['0xb0dec4', 'METHOD_ENTRY']);
+  assert.ok(proposalGate.tag_13_threshold.non_reaching_load_sites.includes('0xb138c8'));
+  assert.equal(proposalGate.tag_13_threshold.explicit_reaching_load.float64, 1 / 36000);
+  assert.equal(proposalGate.tag_13_threshold.observed_non_reaching_load.float64, 0.1);
+  assert.equal(proposalGate.otherwise_threshold.float64, 1 / 3600);
+  assert.match(proposalThresholdEvidence, /METHOD_ENTRY both reach the selector/);
+  assert.match(proposalThresholdEvidence, /0x00B138C8 is non-reaching/);
   assert.equal(effects.shared_entry_va, '0x00B18C34');
   assert.equal(effects.below_threshold.event_id, 122);
   assert.equal(effects.below_threshold.feel_delta, -5);
@@ -2673,6 +2867,8 @@ test('pins event 78 family-7 neighbor to the shared event 122/123 effects', () =
   assert.equal(petRoute.event78_neighbor_entry.enemy0_equal_minus_one_branch_va, '0x00B18440');
   assert.equal(petRoute.event78_neighbor_entry.family_match_branch_va, '0x00B18AB8');
   assert.equal(petRoute.event78_neighbor_entry.shared_event122_123_effect_entry_va, effects.shared_entry_va);
+  assert.match(neighborGateRoute, /source\.enemy0 == -1/);
+  assert.doesNotMatch(neighborGateRoute, /source\.enemy0 != -1/);
 });
 
 test('keeps event 80 malformed age payloads and missing sect names unresolved', () => {

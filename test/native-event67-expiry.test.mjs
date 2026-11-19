@@ -118,6 +118,10 @@ test('event 67 expiry departs the eligible first friend and records native state
   const personalEvent67 = candidate.nativeHistoryEvents.find(({ eventId }) => eventId === 67);
   const sectEvent67 = state.nativeHistoryEvents.find(({ eventId }) => eventId === 67);
   assert.deepEqual(personalEvent67?.payload, [67]);
+  assert.ok(Number.isSafeInteger(personalEvent67?.nativeHistorySequence),
+    'the native personal row needs an order token for archive export');
+  assert.deepEqual(personalEvent67?.nativeInputPayload, [personalEvent67?.nativeYear, 67],
+    'person.addhistory prefixes the captured native year to event 67');
   assert.deepEqual(sectEvent67?.payload, [67, candidate.id]);
   assert.ok(state.nativeHistoryEvents.findIndex(({ eventId }) => eventId === 67)
     < state.nativeHistoryEvents.findIndex(({ eventId }) => eventId === 74),
@@ -180,6 +184,36 @@ test('event 67 preserves relationship effects before invalid master RNG and leav
   assert.deepEqual(expiry.candidateResolution.relationshipEffects.unresolvedRelationshipIds, [master.id]);
   assert.ok(expiry.candidateResolution.unresolvedEffects.includes('leavec-master-relationship-rng-unknown'));
   assert.equal(expiry.guestEventFollowup.status, 'not-scheduled-rng-order-unknown');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 preserves leavec effects before unknown checklive and stops follow-up RNG', () => {
+  const { state, candidate } = event67Fixture();
+  const [knownChild, , laterApprentice] = state.disciples;
+  const unknownChild = structuredClone(laterApprentice);
+  unknownChild.id = state.nextDiscipleId++;
+  unknownChild.name = '未知生死欄位的子女';
+  state.disciples.push(unknownChild);
+  knownChild.fatherId = candidate.id;
+  candidate.childrenIds = [knownChild.id, unknownChild.id];
+  candidate.apprenticeIds = [laterApprentice.id];
+  unknownChild.nativeFlyKnown = false;
+
+  const result = advanceSeason(state, () => 0.99);
+  const [expiry] = result.nativeGuestEvent67Resolutions;
+  assert.ok(expiry, JSON.stringify(result));
+  const relationshipEffects = expiry.candidateResolution.relationshipEffects;
+
+  assert.equal(knownChild.feel, -10, 'the known child relation before the unknown child is preserved');
+  assert.equal(laterApprentice.feel, 0, 'leavec stops before later apprentice relations');
+  assert.equal(relationshipEffects.status, 'unknown-checklive');
+  assert.deepEqual(relationshipEffects.unresolvedEligibility, {
+    personId: unknownChild.id,
+    field: 'fly',
+  });
+  assert.equal(expiry.status, 'effects-applied-schedule-unknown');
+  assert.equal(expiry.guestEventFollowup.status, 'not-scheduled-rng-order-unknown');
+  assert.ok(expiry.candidateResolution.unresolvedEffects.includes('leavec-or-leaveevent-rng-order-unknown'));
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -260,6 +294,28 @@ test('event 67 expiry fails closed without mutating when the first friend record
       && expiry.reason === 'event67-clearfriends-inputs-unknown'
   )));
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 keeps a first friend with unknown checklive provenance unresolved', () => {
+  const { state, actor, candidate } = event67Fixture();
+  const unresolvedFriend = structuredClone(candidate);
+  unresolvedFriend.id = state.nextDiscipleId++;
+  unresolvedFriend.name = '首位朋友的生死欄位未知';
+  unresolvedFriend.nativeFlyKnown = false;
+  state.disciples.push(unresolvedFriend);
+  actor.friends = [unresolvedFriend.id];
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const expiry = result.nativeGuestUnresolvedEventExpirations.find(({ eventNum }) => eventNum === 67);
+
+  assert.equal(expiry?.reason, 'event67-first-friend-checklive-unknown');
+  assert.equal(expiry?.candidateId, unresolvedFriend.id);
+  assert.equal(expiry?.unknownField, 'fly');
+  assert.equal(unresolvedFriend.alive, true, 'unknown fly provenance does not invent a departure');
+  assert.equal(unresolvedFriend.leave, false);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
+  assert.equal(expiry?.guestEventFollowup, undefined, 'the unknown gate stops before follow-up scheduling');
   assert.equal(isValidGameSave(state), true);
 });
 

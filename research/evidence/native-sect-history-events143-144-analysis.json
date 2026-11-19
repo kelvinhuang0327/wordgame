@@ -15,6 +15,37 @@
     "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
   },
   "writers": {
+    "personal_history": {
+      "143": [
+        {
+          "owner": "source",
+          "person_register": "X19",
+          "receiver_instruction": "0x00B21BE4 MOV X0, X19",
+          "addhistory_call_instruction": "0x00B21BEC BL 0xB452A4"
+        },
+        {
+          "owner": "candidate",
+          "person_register": "X20",
+          "receiver_instruction": "0x00B21C38 MOV X0, X20",
+          "addhistory_call_instruction": "0x00B21C40 BL 0xB452A4"
+        }
+      ],
+      "144": [
+        {
+          "owner": "source",
+          "person_register": "X19",
+          "receiver_instruction": "0x00B21F68 MOV X0, X19",
+          "addhistory_call_instruction": "0x00B21F70 BL 0xB452A4"
+        },
+        {
+          "owner": "candidate",
+          "person_register": "X20",
+          "receiver_instruction": "0x00B21FBC MOV X0, X20",
+          "addhistory_call_instruction": "0x00B21FC4 BL 0xB452A4"
+        }
+      ]
+    },
+    "personal_history_order": "source X19 then candidate X20 for both event 143 and event 144",
     "event143": {
       "writer_method": "person.addday()",
       "row": [
