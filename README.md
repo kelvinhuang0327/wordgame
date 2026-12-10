@@ -16,7 +16,8 @@ prototype for 建立门派」（套件名稱 `sect-recreation-research`，`priva
 | `test/` | Node 內建 test runner 測試（`*.test.mjs`，另有 `test/helpers/`） |
 | `scripts/` | 本機伺服器、研究/分析與驗證腳本（Node `.mjs`、Python、shell 混雜） |
 | `research/` | 研究文件與證據資料 |
-| `replica-unknowns.md` | 大型（約 2.4 MB）待確認事項/證據彙整檔；格式與消費者未完全盤點，勿直接手改或搬移，先見 `docs/replica-unknowns-template.md` |
+| `replica-unknowns.md` | 大型（約 2.4 MB）待確認事項/證據彙整檔（內容實為 JSON）；索引與拆解見 `docs/replica-unknowns-index.md`，勿直接手改或搬移 |
+| `docs/app-research-boundary.md` | app（`index.html`/`src/`）與 research 的邊界與判定原則 |
 | `requirements-research.txt` / `.lock` | Python 研究環境依賴（目前直接依賴為 UnityPy） |
 | `c__DisplayClass80_0.cs` | 根目錄的 0-byte 檔案，來源未明、待維護者查核；本文件不判定其用途，也未刪除它 |
 
