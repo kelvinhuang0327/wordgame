@@ -159,7 +159,7 @@ function makeDisciple({ id, name, realm = 0, layer = 0, exp = 0, linggen, lingge
     ...(typeof nativeDojob1 === 'boolean' ? { nativeDojob1 } : {}),
     ...(nativeNameParts ? { nativeNameParts: { namel: nativeNameParts.namel, namef: nativeNameParts.namef } } : {}),
     ...(Array.isArray(nativeAppearance) ? { nativeAppearance: [...nativeAppearance] } : {}),
-    guest, isPet, leave, onevent, age, agecount, agedrug,
+    guest, isPet, leave, onevent, fly: false, age, agecount, agedrug,
     eventTime, eventNum,
     attack, maxAttack: attack, hp: maxHp, maxHp, injury: 0, dan: 0, partnerId,
     nativeRelationshipsKnown: false, nativePartnerKnown: false,

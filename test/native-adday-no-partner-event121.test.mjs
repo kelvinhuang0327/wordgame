@@ -196,7 +196,10 @@ test('advanceSeason applies event 121 and returns before the per-person adday re
     nativeHistoryEvents: [],
   });
   source.nativeAppearance = nativeFace(source, 3);
-  apprentice.nativeAppearance = nativeFace(apprentice, 3);
+  // Native friends are opposite-sex only: clearfriends prunes same-sex
+  // entries before event 121, so the friend-apprentice must be sexCode 4.
+  apprentice.sexCode = 4;
+  apprentice.nativeAppearance = nativeFace(apprentice, 4);
   const expBefore = source.exp;
 
   const result = advanceSeason(state, () => 0.99);

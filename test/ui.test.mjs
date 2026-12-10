@@ -5589,7 +5589,7 @@ test('keeps a generic guestevent expiry visible after its unresolved timer reach
   }
 });
 
-test('shows event 57 as a resolved family-seven gate miss after expiry', async () => {
+test('event 57 expiry re-enters guestevent and clears the stale gate-miss label', async () => {
   const fixture = createGame('事件 57 家族門檻顯示測試宗門');
   markNativeApprenticeListsKnownForFixture(fixture);
   const source = fixture.disciples[0];
@@ -5609,8 +5609,14 @@ test('shows event 57 as a resolved family-seven gate miss after expiry', async (
   try {
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'next-season' } }) } });
     await new Promise((resolve) => setTimeout(resolve, 600));
-    assert.match(app.innerHTML, /原生事件 57・客卿後續選擇/);
-    assert.match(app.innerHTML, /已到期・七家門派條件未達，後續分支停止/);
+    // Non-seven event 57 re-enters root.guestevent; the 0.99 selector roll
+    // reschedules as no-event (eventNum 0) with the standard delay, so the
+    // expired event-57 gate-miss label must not linger in the detail view.
+    const guest = JSON.parse(saved).disciples.find(({ id }) => id === created.person.id);
+    assert.equal(guest.eventNum, 0);
+    assert.equal(guest.eventTime, 7131);
+    assert.doesNotMatch(app.innerHTML, /原生事件 57・客卿後續選擇/);
+    assert.doesNotMatch(app.innerHTML, /已到期・七家門派條件未達，後續分支停止/);
     assert.doesNotMatch(app.innerHTML, /已到期・效果待解析/);
   } finally {
     restoreNativeRandom();
