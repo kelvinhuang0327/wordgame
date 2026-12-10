@@ -13,7 +13,8 @@
     "dns_isil": "d362da024e739ea2559401d63797b98e1a07838a9ed7f2ed066d91023c1dfc28",
     "mylist_isil": "498f23f867c0a5cef789826e6291db6932d245483281c3ebea1dbff8518b977b",
     "dns_cs": "12a9d625c4496cd472ea7f28a9444352dac3072ff4d0cdc227d52cdc1e859701",
-    "mylist_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5"
+    "mylist_cs": "384e1e48a2f9a05b1b085a9c5d6f58c21685bc0839331dffa088c4db05baabb5",
+    "person_cs": "19f07966fdad16e525b055bd70fd3dbd3425c3a1326b7f3ee42a631c3a674ab7"
   },
   "raw_instruction_words": {
     "0x0173EC80": "0x52800001",
@@ -70,6 +71,32 @@
     "conclusion": "The root.loadgame coroutine creates and inserts repaired people before its later personsface lookup and savenewface call. A missing target-ID key for a repaired person therefore follows the pinned null-to-empty-string queue path.",
     "scope": "Pinned same-build instruction order; it does not establish original-app archive acceptance or other runtime writers."
   },
+  "person_custom_face_lists": {
+    "fields": {
+      "facekey": {
+        "declaration": "public List<String> facekey; //Field offset: 0x30",
+        "offset": "0x30"
+      },
+      "facevalue": {
+        "declaration": "public List<Int32> facevalue; //Field offset: 0x38",
+        "offset": "0x38"
+      }
+    },
+    "post_repair_call": {
+      "caller": "root.loadgame() / <loadgame>d__46.MoveNext()",
+      "callsite": "0x00C07640",
+      "receiver": "dns.root0 is restored into X0 at 0x00C07638",
+      "argument": "The Dictionary.TryGetValue Int32[] out-vector is loaded into X1 at 0x00C07634; no person reference is passed to savenewface.",
+      "callee_signature": "root.savenewface(System.Int32[] face)",
+      "callee_effect": "The pinned body serializes the supplied vector with JsonUtility.ToJson and appends the resulting String to dns.saveface.re.",
+      "person_custom_list_direct_accesses": {
+        "facekey": [],
+        "facevalue": []
+      },
+      "conclusion": "This mapped post-repair face-save call has no direct access to person.facekey (+0x30) or person.facevalue (+0x38); it supports preserving their constructor-empty state across this queueing step."
+    },
+    "scope": "This closes only the direct access gap for the mapped savenewface queue call. It does not exclude unexpanded helper effects, indirect/reflection writes elsewhere, other runtime writers, or prove original-app archive acceptance."
+  },
   "queue_initialization": {
     "static_field": "dns.saveface",
     "static_field_offset": "0xA8",
@@ -81,6 +108,106 @@
     "inner_list_field": "mylist<T>.re at managed offset 0x0 (native object displacement +0x10)",
     "inner_list_constructor_callsite": "0x00DAA66C",
     "conclusion": "The pinned dns static constructor creates the mylist<String> saveface wrapper and its List<String> re field. This closes the missing static-initialization evidence gap for the pinned build; it does not prove original-app archive acceptance or exclude runtime queue replacement/mutation outside the separately pinned qsavegame append/clear path."
+  },
+  "savenewface_direct_callsite_census": {
+    "scanned_directory": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp",
+    "file_count": 161,
+    "file_manifest_sha256": "b39363e62eb9b7ecbc3cdf43cef313bd1a9f60b5ffb6c86a49799431a6d1c3fe",
+    "matched_instruction": "Call root.savenewface, X0, X1",
+    "callsite_count": 15,
+    "callsites": [
+      {
+        "file": "person.txt",
+        "method": "System.Void leaveevent()",
+        "il_instruction_index": 399,
+        "source_line": 15814
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 364,
+        "source_line": 50527
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 7056,
+        "source_line": 57219
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 7826,
+        "source_line": 57989
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 8460,
+        "source_line": 58623
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 9423,
+        "source_line": 59586
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 9923,
+        "source_line": 60086
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 11881,
+        "source_line": 62044
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 12733,
+        "source_line": 62896
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 14216,
+        "source_line": 64379
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 17651,
+        "source_line": 67814
+      },
+      {
+        "file": "person.txt",
+        "method": "System.Void addday()",
+        "il_instruction_index": 21796,
+        "source_line": 71959
+      },
+      {
+        "file": "root.txt",
+        "method": "System.Void disstartgame()",
+        "il_instruction_index": 465,
+        "source_line": 29807
+      },
+      {
+        "file": "root.txt",
+        "method": "System.Void dischampion()",
+        "il_instruction_index": 171,
+        "source_line": 88066
+      },
+      {
+        "file": "root_NestedType__loadgame_d__46.txt",
+        "method": "System.Boolean MoveNext()",
+        "il_instruction_index": 9535,
+        "source_line": 21530
+      }
+    ],
+    "scope": "Direct statically named calls in the pinned Assembly-CSharp ISIL text dump; this does not find reflection, indirect/delegate dispatch, or other-assembly references."
   },
   "limitations": [
     "The static path establishes the returned literal and enqueue call, not whether an original-app save containing an empty persons_face row reloads successfully.",

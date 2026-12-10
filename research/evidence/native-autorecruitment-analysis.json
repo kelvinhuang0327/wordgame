@@ -3176,7 +3176,7 @@
           ]
         },
         "source_report": "research/evidence/native-legacy-creation-analysis.json",
-        "source_report_sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b"
+        "source_report_sha256": "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922"
       },
       "type_to_native_slot_mapping": {
         "status": "PASS_HASH_PINNED_TYPE_TO_NATIVE_SLOT_DATAFLOW",
@@ -3371,7 +3371,7 @@
         },
         {
           "path": "research/evidence/native-legacy-creation-analysis.json",
-          "sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b"
+          "sha256": "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922"
         }
       ],
       "remaining": [

@@ -1,6 +1,6 @@
 {
   "status": "PASS_HASH_PINNED_NATIVE_AUTOSAVE_SELECTOR_AND_COUNTDOWN",
-  "date": "2026-10-26",
+  "date": "2026-11-14",
   "target": {
     "bundle_id": "com.hydrozoa.bac",
     "version": "1.368",
@@ -13,7 +13,7 @@
     "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
     "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
     "static_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
-    "fresh_start_analysis": "537dd8c99af5406d757dc797ab4b3a4afdff201e3dfdc3ab1a4f1ec35b0c5fba",
+    "fresh_start_analysis": "9a01cb3a6fea25d65e8e5b5c413e5277170323893d043c60b93fc32d2dba95bf",
     "game_types": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
     "traditional_chinese_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
   },
@@ -71,8 +71,69 @@
     "selected_value_use": "loads dns.savetime[index] into the root countdown when the countdown is nonpositive",
     "per_invocation_behavior": "decrements a positive countdown once; when nonpositive, creates and schedules the qsavegame0 coroutine, then decrements the reloaded interval",
     "dayevent_callers_verified": [
-      "root.mainloop0"
+      "root.dischoosejob1(System.Int32 n)",
+      "root.doevent(System.Int32[] temp)",
+      "root.mainloop0()",
+      "root.useitem2(System.String text)",
+      "root.useitemv(System.Int32 p0n, System.Int32 num)",
+      "root_NestedType___c__DisplayClass431_0.<gameend>b__0()",
+      "root_NestedType__loadsceen_d__326.MoveNext()"
     ],
+    "dayevent_direct_call_site_count": 8,
+    "dayevent_direct_call_sites": [
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void dayevent()",
+        "instruction_index": 334,
+        "recursive": true
+      },
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void dischoosejob1(System.Int32 n)",
+        "instruction_index": 352,
+        "recursive": false
+      },
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void doevent(System.Int32[] temp)",
+        "instruction_index": 3531,
+        "recursive": false
+      },
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void mainloop0()",
+        "instruction_index": 143,
+        "recursive": false
+      },
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void useitem2(System.String text)",
+        "instruction_index": 449,
+        "recursive": false
+      },
+      {
+        "source_file": "root.txt",
+        "method_signature": "System.Void useitemv(System.Int32 p0n, System.Int32 num)",
+        "instruction_index": 312,
+        "recursive": false
+      },
+      {
+        "source_file": "root_NestedType___c__DisplayClass431_0.txt",
+        "method_signature": "System.Void <gameend>b__0()",
+        "instruction_index": 84,
+        "recursive": false
+      },
+      {
+        "source_file": "root_NestedType__loadsceen_d__326.txt",
+        "method_signature": "System.Boolean MoveNext()",
+        "instruction_index": 126,
+        "recursive": false
+      }
+    ],
+    "dayevent_caller_corpus": {
+      "file_count": 161,
+      "sha256": "92c2ea663d7cf1c9598e26fefe333076a4b33e975b7415daa9713ff5d49103bf"
+    },
     "settings_refresh_option_count": 4,
     "control_flow_checks": {
       "save_loop_reads_dns_savetime_array": true,
@@ -106,7 +167,7 @@
     }
   },
   "prototype_boundary": {
-    "setting_stored_as": "nativeAutoSaveIntervalIndex plus nativeSaveMaps.sf.savetime; settings callbacks write root.sf when available and use ints only for legacy int-only maps, preserving any existing ints.savetime value",
+    "setting_stored_as": "nativeAutoSaveIntervalIndex plus nativeSaveMaps.sf.savetime; existing ints.savetime is kept as a compatibility mirror",
     "browser_persistence": "prototype persists browser state after each state change",
     "native_disk_save_timing_recreated": false
   },

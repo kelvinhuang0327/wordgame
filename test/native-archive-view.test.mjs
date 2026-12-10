@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   attemptBreakthrough, createGame, createNativeChampionshipCandidate as nativeCreateNativeChampionshipCandidate, resolveNativeChampionshipDecision,
-  refreshNativeLinggenWork, resolveNativeRelationshipProposal, sellNativeEquipment, usePill,
+  isValidNativePersonHistoryRecord, refreshNativeLinggenWork, resolveNativeRelationshipProposal, sellNativeEquipment, usePill,
 } from '../src/game.mjs';
 import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
@@ -204,6 +204,40 @@ test('native archive projects confirmed living-person scalars into a copied JSON
   const roundTrip = decodeNativeSaveDirectory(encoded, 'ab12345678-90ab-cdef-1234-567890abcdef');
   assert.equal(roundTrip.tables.livepersons_n_value.records[0]._lvupsrate, Math.fround(37.123456789));
   assert.equal(roundTrip.tables.livepersons_n_value.recordEncodings[0], 'json-string');
+});
+
+test('native archive projects only a provenance-confirmed _lvupdrate cache', () => {
+  const sourceRow = {
+    id: 20, _live: true, onchange: false, _lvupdrate: 6.5,
+  };
+  const archive = {
+    livepersons_n_value: {
+      format: 're-envelope', records: [sourceRow], recordEncodings: ['json-string'],
+    },
+    deadpersons_n_value: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const confirmed = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [],
+    disciples: [{
+      id: 20, alive: true, nativeLvupdrate: 2.25, nativeLvupdrateKnown: true,
+      nativeOnChange: false, nativeImportedRecord: { ...sourceRow },
+    }],
+  });
+  assert.equal(confirmed.archive.livepersons_n_value.records[0]._lvupdrate, 2.25);
+  assert.equal(confirmed.archive.livepersons_n_value.records[0].onchange, true,
+    'a confirmed cache update follows the cday dirty-row behavior');
+  assert.equal(sourceRow._lvupdrate, 6.5, 'projection leaves the source archive row unchanged');
+
+  const unconfirmed = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [],
+    disciples: [{
+      id: 20, alive: true, nativeLvupdrate: 2.25, nativeLvupdrateKnown: false,
+      nativeOnChange: false, nativeImportedRecord: { ...sourceRow },
+    }],
+  });
+  assert.equal(unconfirmed.archive.livepersons_n_value.records[0]._lvupdrate, 6.5,
+    'an estimated or otherwise unconfirmed cache keeps its original native value');
+  assert.equal(unconfirmed.archive.livepersons_n_value.records[0].onchange, false);
 });
 
 test('native archive projects only known person.partner changes and preserves source rows on codec round-trip', () => {
@@ -492,6 +526,36 @@ test('native equipment sale owner -2 survives projection and native table round-
   assert.equal(roundTrip.tables.equips0_n_value.recordEncodings[0], 'json-string');
 });
 
+test('native archive projects repaired imported equipment damage and dirty flags without changing soulb', () => {
+  const sourceRow = { id: 903, _owner: -1, mar: true, onchange: false, soulb: false, revision: 'source' };
+  const archive = {
+    deadpersons_n_value: { format: 'bare-json-sequence', records: [], recordEncodings: [] },
+    equips0_n_value: {
+      format: 'bare-json-sequence', records: [sourceRow], recordEncodings: ['json-string'],
+    },
+  };
+  const projection = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [],
+    disciples: [],
+    equipment: [{
+      id: 903, categoryId: 0, nativeId: 903, mar: false, nativeMarKnown: true,
+      onchange: true, soulb: false, nativeSoulbKnown: false,
+    }],
+  });
+
+  assert.deepEqual([...projection.projectedEquipmentRepairKeys], ['0:903']);
+  assert.deepEqual(projection.archive.equips0_n_value.records[0], {
+    id: 903, _owner: -1, mar: false, onchange: true, soulb: false, revision: 'source',
+  });
+  assert.deepEqual(sourceRow, { id: 903, _owner: -1, mar: true, onchange: false, soulb: false, revision: 'source' },
+    'the source archive remains unchanged');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.equips0_n_value.records[0], projection.archive.equips0_n_value.records[0]);
+  assert.equal(roundTrip.tables.equips0_n_value.recordEncodings[0], 'json-string');
+});
+
 test('native tianti gold equipment is projected with ctor defaults and survives native table round-trip', () => {
   const game = createGame('天梯法器投影測試');
   const person = game.disciples[0];
@@ -567,7 +631,7 @@ test('native archive appends fully mapped generated equipment and writes its liv
     },
     facekey: [], facevalue: [],
   };
-  const projection = projectNativeDeadPersonArchive(archive, {
+  const mappedGame = {
     nativeDeadPersonIds: [],
     disciples: [{
       id: 20, alive: true, nativeImportedRecord: { ...sourcePerson },
@@ -576,7 +640,8 @@ test('native archive appends fully mapped generated equipment and writes its liv
     }],
     equipment: [item],
     nativeEquipmentFacesByCategory: { '2': { '10003': equipmentFaceVector(10003) } },
-  });
+  };
+  const projection = projectNativeDeadPersonArchive(archive, mappedGame);
 
   assert.deepEqual([...projection.projectedNewEquipmentKeys], ['2:10003']);
   assert.deepEqual([...projection.skippedNewEquipmentKeys], []);
@@ -604,6 +669,51 @@ test('native archive appends fully mapped generated equipment and writes its liv
   assert.deepEqual(archive.equips2_n_value.records, [sourceGear], 'source archive rows remain unchanged');
   assert.deepEqual(archive.equips2_face.records, [{ re: equipmentFaceVector(22) }], 'source face rows remain unchanged');
 
+  const secondProjection = projectNativeDeadPersonArchive(projection.archive, mappedGame);
+  assert.deepEqual([...secondProjection.projectedNewEquipmentKeys], [],
+    'an exact row already appended by the previous projection is not appended a second time');
+  assert.deepEqual([...secondProjection.skippedNewEquipmentKeys], [],
+    'a uniquely matching source row is not reported as an ID collision');
+  assert.deepEqual(secondProjection.archive.equips2_n_value.records, projection.archive.equips2_n_value.records);
+  assert.deepEqual(secondProjection.archive.livepersons_n_value.records[0].equip, [-1, -1, 10003, -1, -1]);
+
+  const reorderKeysRecursively = (value) => {
+    if (Array.isArray(value)) return value.map(reorderKeysRecursively);
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value).reverse()
+      .map(([key, nested]) => [key, reorderKeysRecursively(nested)]));
+  };
+  const reorderedArchive = structuredClone(projection.archive);
+  reorderedArchive.equips2_n_value.records[1] = reorderKeysRecursively(
+    reorderedArchive.equips2_n_value.records[1],
+  );
+  const reorderedProjection = projectNativeDeadPersonArchive(reorderedArchive, mappedGame);
+  assert.deepEqual([...reorderedProjection.skippedNewEquipmentKeys], [],
+    'object key order does not change full-record equality');
+  assert.deepEqual(reorderedProjection.archive.equips2_n_value.records, reorderedArchive.equips2_n_value.records);
+
+  const unknownEncodingArchive = structuredClone(projection.archive);
+  unknownEncodingArchive.equips2_n_value.recordEncodings[1] = 'json-value';
+  const unknownEncodingProjection = projectNativeDeadPersonArchive(unknownEncodingArchive, mappedGame);
+  assert.deepEqual([...unknownEncodingProjection.projectedNewEquipmentKeys], []);
+  assert.deepEqual([...unknownEncodingProjection.skippedNewEquipmentKeys], ['2:10003'],
+    'an unsupported source row encoding remains fail-closed');
+
+  const duplicateSourceArchive = structuredClone(projection.archive);
+  duplicateSourceArchive.equips2_n_value.records.push(structuredClone(row));
+  duplicateSourceArchive.equips2_n_value.recordEncodings.push('json-string');
+  const duplicateSourceProjection = projectNativeDeadPersonArchive(duplicateSourceArchive, mappedGame);
+  assert.deepEqual([...duplicateSourceProjection.projectedNewEquipmentKeys], []);
+  assert.deepEqual([...duplicateSourceProjection.skippedNewEquipmentKeys], ['2:10003'],
+    'duplicate source IDs are not considered an unambiguous prior projection');
+
+  const duplicateCandidateProjection = projectNativeDeadPersonArchive(archive, {
+    ...mappedGame, equipment: [item, { ...item, id: 32 }],
+  });
+  assert.deepEqual([...duplicateCandidateProjection.projectedNewEquipmentKeys], []);
+  assert.deepEqual([...duplicateCandidateProjection.skippedNewEquipmentKeys], ['2:10003'],
+    'duplicate generated candidates remain fail-closed');
+
   const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
   const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
   assert.deepEqual(roundTrip.tables.livepersons_n_value.records[0].equip, [-1, -1, 10003, -1, -1]);
@@ -611,6 +721,32 @@ test('native archive appends fully mapped generated equipment and writes its liv
   assert.equal(roundTrip.tables.equips2_n_value.recordEncodings[1], 'json-string');
   assert.deepEqual(roundTrip.tables.equips2_face.records[1], { re: equipmentFaceVector(10003) });
   assert.equal(roundTrip.tables.equips2_face.recordEncodings[1], 'json-string');
+
+  const unknownDamageProjection = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [], disciples: [],
+    equipment: [{ ...item, id: 32, nativeId: 10004, nativeMarKnown: false }],
+    nativeEquipmentFacesByCategory: { '2': { '10004': equipmentFaceVector(10004) } },
+  });
+  assert.deepEqual([...unknownDamageProjection.projectedNewEquipmentKeys], []);
+  assert.deepEqual([...unknownDamageProjection.skippedNewEquipmentKeys], ['2:10004'],
+    'an explicit unknown mar marker blocks native equipment row synthesis');
+
+  const unknownSoulProjection = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [], disciples: [],
+    equipment: [
+      { ...item, id: 33, nativeId: 10005, nativeSoulKnown: false },
+      { ...item, id: 34, nativeId: 10006, nativeSoulbKnown: false },
+    ],
+    nativeEquipmentFacesByCategory: {
+      '2': {
+        '10005': equipmentFaceVector(10005),
+        '10006': equipmentFaceVector(10006),
+      },
+    },
+  });
+  assert.deepEqual([...unknownSoulProjection.projectedNewEquipmentKeys], []);
+  assert.deepEqual([...unknownSoulProjection.skippedNewEquipmentKeys], ['2:10005', '2:10006'],
+    'explicit unknown soul/soulb markers block native equipment row synthesis');
 });
 
 test('native archive updates every consistent duplicate face row when a soul portrait changes', () => {
@@ -878,6 +1014,39 @@ test('native archive skips generated equipment when its field projection is inco
   assert.deepEqual(projection.archive.equips0_n_value.records, [{ id: 10 }]);
   assert.deepEqual(projection.archive.equips0_face.records, [{ re: equipmentFaceVector(10) }]);
   assert.equal(archive.equips0_n_value.records.length, 1);
+});
+
+test('native archive skips generated equipment when imported level or subtype certainty is false', () => {
+  const archive = {
+    deadpersons_n_value: { records: [] },
+    equips0_n_value: { records: [{ id: 10 }], recordEncodings: ['json-string'] },
+    equips0_face: { records: [{ re: equipmentFaceVector(10) }], recordEncodings: ['json-string'] },
+  };
+  const completeGear = {
+    id: 11, nativeId: 10001, nativeSaveRecordProjectable: true,
+    categoryId: 0, nativeType1: 0, nativeType1Known: true,
+    level: 1, nativeEquipmentLevelKnown: true, maker: 20, nativeOwner: -1,
+    name: '完整投影測試法器', soulname: '測試', soul: 0,
+    onchange: false, soulb: false, tempcan: false, mar: false,
+    nativeMarKnown: true, nativeSoulKnown: true, nativeSoulbKnown: true,
+    effects: Array(11).fill(0), facekey: [], facevalue: [],
+    nativeConditions: {
+      c0: [1, 1], c1: Array(8).fill(1), c2: Array(8).fill(1),
+      c3: Array(9).fill(1), c4: Array(6).fill(1),
+    },
+  };
+
+  for (const unknownField of ['nativeEquipmentLevelKnown', 'nativeType1Known']) {
+    const item = { ...completeGear, [unknownField]: false };
+    const projection = projectNativeDeadPersonArchive(archive, {
+      nativeDeadPersonIds: [], disciples: [], equipment: [item],
+      nativeEquipmentFacesByCategory: { '0': { '10001': equipmentFaceVector(10001) } },
+    });
+    assert.deepEqual([...projection.projectedNewEquipmentKeys], [], `${unknownField}: item row is not serialized`);
+    assert.deepEqual([...projection.skippedNewEquipmentKeys], ['0:10001'], `${unknownField}: uncertainty is surfaced`);
+    assert.deepEqual([...projection.skippedEquipmentFaceKeys], [],
+      `${unknownField}: a face row is not considered until its generated gear row is projectable`);
+  }
 });
 
 test('live equipment projection preserves unknown or malformed native slots', () => {
@@ -1237,6 +1406,34 @@ test('native archive projection writes known flags, book IDs, and writer progres
   assert.deepEqual(roundTrip.tables.deadpersons_n_value.records, [expectedDead]);
 });
 
+test('native archive projection preserves signed Int32 writer progress across its full range', () => {
+  const sourceRows = [
+    { id: 40, _live: true, _writenum: 359, onchange: false },
+    { id: 41, _live: true, _writenum: 0, onchange: false },
+    { id: 42, _live: true, _writenum: 0, onchange: false },
+    { id: 43, _live: true, _writenum: 0, onchange: false },
+  ];
+  const projection = projectNativeDeadPersonArchive({
+    livepersons_n_value: { records: sourceRows },
+    deadpersons_n_value: { records: [] },
+  }, {
+    nativeDeadPersonIds: [],
+    disciples: [
+      { id: 40, alive: true, nativeBookWriteProgress: 360, nativeOnChange: false, nativeImportedRecord: { ...sourceRows[0] } },
+      { id: 41, alive: true, nativeBookWriteProgress: -1, nativeOnChange: false, nativeImportedRecord: { ...sourceRows[1] } },
+      { id: 42, alive: true, nativeBookWriteProgress: -0x80000000, nativeOnChange: false, nativeImportedRecord: { ...sourceRows[2] } },
+      { id: 43, alive: true, nativeBookWriteProgress: 0x7fffffff, nativeOnChange: false, nativeImportedRecord: { ...sourceRows[3] } },
+    ],
+    equipment: [],
+  });
+  assert.deepEqual(projection.archive.livepersons_n_value.records, [
+    { ...sourceRows[0], _writenum: 360, onchange: true },
+    { ...sourceRows[1], _writenum: -1, onchange: true },
+    { ...sourceRows[2], _writenum: -0x80000000, onchange: true },
+    { ...sourceRows[3], _writenum: 0x7fffffff, onchange: true },
+  ]);
+});
+
 test('native flag changes set the live person dirty bit in archive projection', () => {
   const sourceRow = {
     id: 33, _live: true, flags: [1], books: [7], onchange: false,
@@ -1514,7 +1711,7 @@ test('native live-person archive projection preserves unknown or invalid relatio
     'unknown and invalid inputs leave the source archive untouched');
 });
 
-test('native archive exports a partial candidate row for a mapped sparse-load repair person', () => {
+test('native archive exports partial sparse-repair rows for live and queued dead persons', () => {
   const sourceRow = { id: 0, _live: true, _level_l: 1, _level_s: 0, _linggen: 6, _job: 1, _sex: 3 };
   const archive = {
     livepersons_n_value: {
@@ -1615,8 +1812,9 @@ test('native archive exports a partial candidate row for a mapped sparse-load re
     nativeCreationCoverage: 'partial-root-loadgame-creatperson-repair',
   };
 
-  const projection = projectNativeDeadPersonArchive(archive, { nativeDeadPersonIds: [], disciples: [
-    { id: 0, alive: true, nativeImportedRecord: sourceRow }, person,
+  const deadPerson = { ...person, id: 3, alive: false };
+  const projection = projectNativeDeadPersonArchive(archive, { nativeDeadPersonIds: [3], disciples: [
+    { id: 0, alive: true, nativeImportedRecord: sourceRow }, person, deadPerson,
   ] });
 
   assert.deepEqual([...projection.projectedPartialLivePersonIds], [2]);
@@ -1655,6 +1853,20 @@ test('native archive exports a partial candidate row for a mapped sparse-load re
     'runtime person.history is not serialized in the observed native person-row schema');
   assert.deepEqual(projection.archive.livepersons_n_value.recordEncodings, ['json-string', 'json-string']);
   assert.deepEqual(archive.livepersons_n_value.records, [sourceRow], 'projection keeps source rows immutable');
+  assert.deepEqual([...projection.projectedIds], [3]);
+  assert.deepEqual(projection.archive.deadpersons_n_value.records, [{
+    ...projection.archive.livepersons_n_value.records[1], id: 3, _live: false,
+  }], 'a constructor-proven sparse-repair person can produce its queued death snapshot');
+  assert.deepEqual(projection.archive.deadpersons_n_value.recordEncodings, ['json-string']);
+
+  const unprovenDeadPerson = {
+    ...deadPerson, id: 4, nativeCreationCoverage: 'partial-adday-fallback-guest-route',
+  };
+  const unresolvedDeath = projectNativeDeadPersonArchive(archive, {
+    nativeDeadPersonIds: [4], disciples: [unprovenDeadPerson],
+  });
+  assert.deepEqual([...unresolvedDeath.skippedIds], [4],
+    'other partially modeled creator routes remain skipped without a native source row');
 
   const candidateFiles = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} },
     'ab12345678-90ab-cdef-1234-567890abcdef');
@@ -1663,6 +1875,9 @@ test('native archive exports a partial candidate row for a mapped sparse-load re
   const roundTrippedCandidate = candidateRoundTrip.tables.livepersons_n_value.records.find(({ id }) => id === 2);
   assert.deepEqual(Object.keys(roundTrippedCandidate), Object.keys(projection.archive.livepersons_n_value.records[1]),
     'the local native-directory codec preserves candidate field order');
+  assert.deepEqual(candidateRoundTrip.tables.deadpersons_n_value.records[0],
+    projection.archive.deadpersons_n_value.records[0],
+    'the codec preserves the sparse queued death snapshot and its mapped native fields');
   assert.deepEqual(roundTrippedCandidate.equip, Array(5).fill(-1),
     'constructor-empty equipment IDs survive the local native-directory codec round-trip');
   assert.deepEqual(roundTrippedCandidate.facekey, []);
@@ -1726,8 +1941,8 @@ test('native archive exports a partial candidate row for a mapped sparse-load re
     .find(({ id }) => id === 2);
   assert.equal(Object.hasOwn(personWithRecordedHistoryCandidate, 'history'), false,
     'constructor-empty history is not projected after a personal event has been recorded');
-  assert.equal(Object.hasOwn(personWithRecordedHistoryCandidate, '_history'), false,
-    'constructor-empty history cache is not projected after a personal event has been recorded');
+  assert.deepEqual(personWithRecordedHistoryCandidate._history, [],
+    'personal events are stored in runtime history/persons_log and do not populate the constructor-empty cache');
 
   const unknownHistoryContainers = { ...person, nativeHistoryContainersKnown: false };
   const unknownHistoryProjection = projectNativeDeadPersonArchive(archive, {
@@ -1902,6 +2117,62 @@ test('local death projection removes dead IDs from the live roster and appends s
   assert.equal(originalEquipmentRows[1]._owner, 4, 'source equipment rows remain unchanged');
 });
 
+test('native archive appends a fresh death snapshot when the same person dies in a later save cycle', () => {
+  const sourceRow = {
+    id: 44, namel: '玄', namef: '月', _live: true, _age: 31, equip: [-1, -1, -1, -1, -1],
+  };
+  const initialArchive = {
+    livepersons_n_value: {
+      format: 're-envelope', records: [{ ...sourceRow }], recordEncodings: ['json-string'],
+    },
+    deadpersons_n_value: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const person = {
+    id: 44,
+    alive: false,
+    age: 31,
+    nativeImportedRecord: { ...sourceRow },
+  };
+
+  const firstDeath = projectNativeDeadPersonArchive(initialArchive, {
+    nativeDeadPersonIds: [44],
+    disciples: [person],
+    equipment: [],
+  });
+  assert.equal(firstDeath.archive.deadpersons_n_value.records.length, 1);
+  assert.deepEqual(firstDeath.archive.livepersons_n_value.records, []);
+
+  // A successful qsavegame flush advances the archive baseline and clears the
+  // transient queue. The person is later revived, saved live, and dies again.
+  const revivedArchive = structuredClone(firstDeath.archive);
+  revivedArchive.livepersons_n_value.records.push({ ...sourceRow, _live: true });
+  revivedArchive.livepersons_n_value.recordEncodings.push('json-string');
+  const laterDeath = projectNativeDeadPersonArchive(revivedArchive, {
+    nativeDeadPersonIds: [44],
+    disciples: [{ ...person, age: 35 }],
+    equipment: [],
+  });
+
+  assert.equal(laterDeath.archive.deadpersons_n_value.records.length, 2,
+    'a prior flushed snapshot remains and one new snapshot is appended for the later queue');
+  assert.deepEqual(laterDeath.archive.deadpersons_n_value.records.map(({ id, _age }) => [id, _age]), [
+    [44, 31], [44, 35],
+  ]);
+  assert.deepEqual(laterDeath.archive.deadpersons_n_value.recordEncodings, ['json-string', 'json-string'],
+    'each append keeps the native JSON-string encoding aligned with its snapshot');
+  const files = encodeNativeSaveDirectory(
+    { tables: laterDeath.archive, maps: {} },
+    'ab12345678-90ab-cdef-1234-567890abcdef',
+  );
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.deadpersons_n_value.records, laterDeath.archive.deadpersons_n_value.records,
+    'both death snapshots survive a native directory codec round-trip');
+  assert.deepEqual(firstDeath.archive.deadpersons_n_value.records.map(({ _age }) => _age), [31],
+    'the second cycle does not rewrite the previously flushed snapshot');
+  assert.deepEqual(initialArchive.deadpersons_n_value.records, [],
+    'both projection cycles leave the original imported archive unchanged');
+});
+
 test('a revived person still queued for death keeps its live row and pending death snapshot', () => {
   const sourceLiveRow = { id: 12, _live: false, onchange: false, _age: 31 };
   const archive = {
@@ -1927,6 +2198,46 @@ test('a revived person still queued for death keeps its live row and pending dea
     { id: 12, _live: true, onchange: true, _age: 31 },
   ]);
   assert.equal(sourceLiveRow._live, false, 'projection keeps the imported live row immutable');
+});
+
+test('repeated equipment projection preserves onchange after the local snapshot stays false', () => {
+  const archive = {
+    livepersons_n_value: { records: [
+      { id: 20, _live: true, onchange: false, equip: [-1, -1, -1, -1, -1] },
+      { id: 21, _live: true, onchange: false },
+      { id: 22, _live: true },
+    ] },
+    equips0_n_value: { records: [{ id: 51, _owner: 20 }] },
+  };
+  const staleLocalPerson = {
+    id: 20,
+    alive: true,
+    nativeOnChange: false,
+    nativeImportedRecord: { id: 20, _live: true, onchange: false, equip: [-1, -1, -1, -1, -1] },
+    equipmentIds: [501, null, null, null, null],
+    nativeEquipmentSlotsKnown: [true, true, true, true, true],
+  };
+  const game = {
+    disciples: [
+      staleLocalPerson,
+      { id: 21, alive: true, nativeOnChange: false, nativeImportedRecord: { id: 21, _live: true, onchange: false } },
+      { id: 22, alive: true, nativeOnChange: false, nativeImportedRecord: { id: 22, _live: true } },
+    ],
+    equipment: [{ id: 501, categoryId: 0, nativeId: 51, nativeOwner: 20 }],
+  };
+
+  const first = projectNativeDeadPersonArchive(archive, game);
+  assert.deepEqual(first.archive.livepersons_n_value.records[0], {
+    id: 20, _live: true, onchange: true, equip: [51, -1, -1, -1, -1],
+  }, 'the first equipment setter marks the native row dirty');
+
+  const second = projectNativeDeadPersonArchive(first.archive, game);
+  assert.equal(second.archive.livepersons_n_value.records[0].onchange, true,
+    'the next projection does not clear the imported dirty bit from a stale local false');
+  assert.equal(second.archive.livepersons_n_value.records[1].onchange, false,
+    'an unchanged false control remains false');
+  assert.equal(Object.hasOwn(second.archive.livepersons_n_value.records[2], 'onchange'), false,
+    'a missing source dirty bit is not fabricated');
 });
 
 test('a queued set-live transition preserves equipment when deadfly did not clear the local slots', () => {
@@ -2098,6 +2409,24 @@ test('native history header follows the recovered person.id/year/event layout an
 
 test('native archive adapter maps only the confirmed personal-history tail layouts', () => {
   const base = { nativeTimeValue: null, nativeTimeKnown: false, season: '第20年' };
+  const event57 = nativeArchivePersonalHistoryRecord({ re: [777, 20, 57, 2, -1, 3, 0, 31] });
+  assert.deepEqual(event57, {
+    ...base,
+    eventId: 57,
+    nativeYearKnown: true,
+    nativeYear: 20,
+    namePersonId: 2,
+    familyCode: -1,
+    infoPersonId: 3,
+    equipmentCategoryId: 0,
+    equipmentId: 31,
+    payload: [57, 2, -1, 3, 0, 31],
+    payloadOffset: 1,
+    nativeInputPayload: [20, 57, 2, -1, 3, 0, 31],
+  });
+  assert.equal(isValidNativePersonHistoryRecord(event57), true,
+    'decoded event-57 personal rows must remain saveable');
+
   assert.deepEqual(nativeArchivePersonalHistoryRecord({ re: [777, 20, 51, 24, 5] }), {
     ...base,
     eventId: 51,
@@ -2109,7 +2438,7 @@ test('native archive adapter maps only the confirmed personal-history tail layou
     payloadOffset: 1,
     nativeInputPayload: [20, 51, 24, 5],
   });
-  assert.deepEqual(nativeArchivePersonalHistoryRecord({ re: [777, 20, 52, 5, 91] }), {
+  assert.deepEqual(nativeArchivePersonalHistoryRecord({ re: [5, 20, 52, 5, 91] }), {
     ...base,
     eventId: 52,
     nativeYearKnown: true,
@@ -2133,6 +2462,12 @@ test('native archive adapter maps only the confirmed personal-history tail layou
   }, 'event 53 maps caller and created-person IDs from the native decline row');
   assert.equal(nativeArchivePersonalHistoryRecord({ re: [777, 20, 53, 5, 91] }), null,
     'event 53 row owner must match the callback caller who receives the personal history');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [5, 20, 51, 24, 5] }), null,
+    'event 51 row owner is the newcomer and cannot also be the caller');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [777, 20, 52, 5, 91] }), null,
+    'event 52 row owner must match the callback caller');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [5, 20, 53, 5, 5] }), null,
+    'event 53 rejects a caller repeated as the created-person ID');
   assert.deepEqual(nativeArchivePersonalHistoryRecord({ re: [777, 20, 71, 777, 91] }), {
     ...base,
     eventId: 71,
@@ -2293,6 +2628,18 @@ test('native archive adapter maps only the confirmed personal-history tail layou
     ...base, eventId: 36, nativeYearKnown: true, nativeYear: 20, relatedPersonId: 42,
     payload: [36, 42], payloadOffset: 1, nativeInputPayload: [20, 36, 42],
   });
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [42, 20, 35, 42] }), null,
+    'event 35 partner cannot be the personal-history owner');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [42, 20, 36, 42] }), null,
+    'event 36 related person cannot be the personal-history owner');
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [42, 20, 37, 18, 42] }), null,
+    'event 37 partner cannot be the personal-history owner');
+  assert.ok(nativeArchivePersonalHistoryRecord({ re: [4, 20, 79, -1, 7] }),
+    'event 79 preserves the native no-family sentinel in its saved row');
+  assert.deepEqual(nativeArchiveHistoryHeader({ re: [4, 20, 79, -1, 7] })
+    .personalFormatterResourceBindings.map(({ key }) => key), [
+    'event0', 'event1', 'eventt780', 'fami', 'de', 'name', 'ieventt790',
+  ]);
   assert.deepEqual(nativeArchiveHistoryHeader({ re: [777, 20, 36, 42] })
     .personalFormatterResourceBindings.map(({ key }) => key), [
     'event0', 'event1', 'eventt340', 'fami', 'de', 'info', 'eventt360',
@@ -2383,6 +2730,26 @@ test('native archive adapter maps only the confirmed personal-history tail layou
     'event 59 with an unsupported compensation flag remains raw');
 });
 
+test('event 66 personal-history adapter retains the adday writer payload', () => {
+  const adapted = nativeArchivePersonalHistoryRecord({ re: [2, 20, 66, -1, 1] });
+  assert.deepEqual(adapted, {
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第20年',
+    eventId: 66,
+    nativeYearKnown: true,
+    nativeYear: 20,
+    historyPersonId: 2,
+    sourcePersonId: 1,
+    payload: [66, -1, 1],
+    payloadOffset: 1,
+    nativeInputPayload: [20, 66, -1, 1],
+  });
+  assert.equal(isValidNativePersonHistoryRecord(adapted), true);
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [1, 20, 66, -1, 1] }), null,
+    'a personal event 66 cannot refer back to its own history owner');
+});
+
 test('renders event-58 personal history from its imported persons_log row', () => {
   const row = { re: [41, 20, 58, 41, 4, 42] };
   const adapted = nativeArchivePersonalHistoryRecord(row);
@@ -2421,6 +2788,122 @@ test('renders death-fly events 19/20 with the native year from persons_log', () 
   assert.deepEqual(event20Row.re, [7, 20, 20], 'adapting the archive row is read-only');
 });
 
+test('native archive exports death-fly events 19/20 to the deceased owner in sequence order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const deceasedHistory = {
+    eventId: 19,
+    payload: [19, 15],
+    payloadOffset: 1,
+    nativeInputPayload: [20, 19, 15],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 20,
+    nativeHistorySequence: 3,
+    relatedPersonId: 8,
+    heirPersonId: 15,
+    season: '第20年',
+  };
+  const noHeirHistory = {
+    eventId: 20,
+    payload: [20],
+    payloadOffset: 1,
+    nativeInputPayload: [20, 20],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 20,
+    nativeHistorySequence: 4,
+    relatedPersonId: 9,
+    season: '第20年',
+  };
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 9, nativeHistoryEvents: [noHeirHistory] },
+      { id: 8, nativeHistoryEvents: [deceasedHistory] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [8, 20, 19, 15] },
+    { re: [9, 20, 20] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.deepEqual(decoded.map(({ eventId, nativeYear, payload }) => [eventId, nativeYear, payload]), [
+    [19, 20, [19, 15]],
+    [20, 20, [20]],
+  ]);
+  assert.equal(nativePersonHistoryDisplay(decoded[0], {
+    people: [{ id: 15, namel: '明', namef: '夜' }],
+  })?.text, '第20年 儲物袋裡的法寶被傳給了他的首徒明夜');
+  assert.equal(nativePersonHistoryDisplay(decoded[1])?.text,
+    '第20年 由於沒有弟子，儲物袋的法寶被送入宗門公庫');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports breakthrough events 21/22 in sequence and renders the saved payload', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, level, stage, sequence) => ({
+    eventId,
+    payload: [eventId, level, stage],
+    payloadOffset: 1,
+    nativeInputPayload: [12, eventId, level, stage],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 12,
+    nativeHistorySequence: sequence,
+    nativeLevel: level,
+    nativeStage: stage,
+    season: '第12年',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{ id: 33, nativeHistoryEvents: [
+      history(22, 2, 1, 9),
+      history(21, 1, 2, 8),
+    ] }],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [33, 12, 21, 1, 2] },
+    { re: [33, 12, 22, 2, 1] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:1', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.deepEqual(decoded.map((record) => [record.eventId, record.nativeYear, record.nativeInputPayload]), [
+    [21, 12, [12, 21, 1, 2]],
+    [22, 12, [12, 22, 2, 1]],
+  ]);
+  assert.deepEqual(decoded.map((record) => nativePersonHistoryDisplay(record)?.text), [
+    '第12年 衝擊築基三階失敗',
+    '第12年 成功突破到金丹中期',
+  ]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
 test('renders imported personal histories from their saved native year across supported event branches', () => {
   const people = [{ id: 8, namel: '明', namef: '夜' }];
   const legacies = [{ id: 41, name: '金拂塵法' }];
@@ -2429,9 +2912,9 @@ test('renders imported personal histories from their saved native year across su
     { eventId: 7, row: { re: [8, 20, 7, 8, 41] } },
     { eventId: 17, row: { re: [8, 20, 17, 8, 41] } },
     { eventId: 18, row: { re: [8, 20, 18, 41] } },
-    { eventId: 78, row: { re: [8, 20, 78, 4, 8] } },
-    { eventId: 79, row: { re: [8, 20, 79, 4, 8] } },
-    { eventId: 80, row: { re: [8, 20, 80, 30, 8] } },
+    { eventId: 78, row: { re: [7, 20, 78, 4, 8] } },
+    { eventId: 79, row: { re: [7, 20, 79, 4, 8] } },
+    { eventId: 80, row: { re: [7, 20, 80, 30, 8] } },
     { eventId: 139, row: { re: [8, 20, 139] } },
   ];
 
@@ -2511,6 +2994,57 @@ test('native archive adapter decodes event-143/144 replacement-spouse history ro
     'the candidate and source must be distinct people');
   assert.equal(nativeArchivePersonalHistoryRecord({ re: [31, 20, 143, -1, 22] }), null,
     'negative participant IDs remain uninterpreted');
+});
+
+test('native archive exports personal death and legacy events 2, 17, 7, and 18 in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, payload, sequence, extra) => ({
+    eventId,
+    ...extra,
+    nativeYearKnown: true,
+    nativeYear: 35,
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [35, ...payload],
+    nativeHistorySequence: sequence,
+  });
+  const heirHistory = history(7, [7, 10, 41], 5, { sourcePersonId: 10, legacyId: 41 });
+  const deceasedHistory = history(17, [17, 20, 41], 4, { heirPersonId: 20, legacyId: 41 });
+  const noHeirHistory = history(18, [18, 42], 6, { legacyId: 42 });
+  const deathHistory = history(2, [2], 3, { relatedPersonId: 9 });
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [heirHistory] },
+      { id: 10, nativeHistoryEvents: [deceasedHistory] },
+      { id: 30, nativeHistoryEvents: [noHeirHistory] },
+      { id: 9, nativeHistoryEvents: [deathHistory] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [9, 35, 2] },
+    { re: [10, 35, 17, 20, 41] },
+    { re: [20, 35, 7, 10, 41] },
+    { re: [30, 35, 18, 42] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['3:0', '1:0', '0:0', '2:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  assert.deepEqual(projection.archive.persons_log.records.map((row) =>
+    nativeArchivePersonalHistoryRecord(row)?.eventId), [2, 17, 7, 18]);
+  assert.deepEqual(archive.persons_log.records, [], 'projection does not mutate the imported archive');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+
+  const invalidProjection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{ id: 10, nativeHistoryEvents: [{ ...deceasedHistory, nativeHistorySequence: 7, heirPersonId: 99 }] }],
+  });
+  assert.deepEqual(invalidProjection.archive.persons_log.records, [],
+    'conflicting owner metadata is not projected');
+  assert.deepEqual([...invalidProjection.skippedPersonalHistoryRows], ['0:0']);
 });
 
 test('native event-59 personal formatter bindings include its verified dynamic and optional resources', () => {
@@ -2624,6 +3158,47 @@ test('native archive appends fully mapped exile relationship history in persiste
   assert.deepEqual(roundTrip.tables.persons_log.recordEncodings, ['json-string', 'json-string', 'json-string']);
 });
 
+test('native archive appends ordinary adday event-179 gift rows for par0 then source', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const payload = [179, 10, 20, 12, 47];
+  const event = (historyPersonId, nativeHistorySequence) => ({
+    eventId: 179,
+    historyKind: 'native-adday-par0-gift',
+    historyPersonId,
+    sourcePersonId: 10,
+    recipientPersonId: 20,
+    equipmentType: 12,
+    equipmentId: 47,
+    payloadOffset: 1,
+    payload: [...payload],
+    nativeInputPayload: [43, ...payload],
+    nativeYearKnown: true,
+    nativeYear: 43,
+    nativeHistorySequence,
+  });
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [event(20, 8)] },
+      { id: 10, nativeHistoryEvents: [event(10, 9)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 43, 179, 10, 20, 12, 47] },
+    { re: [10, 43, 179, 10, 20, 12, 47] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  assert.deepEqual(archive.persons_log.records, [], 'projection leaves the imported history table unchanged');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.recordEncodings, ['json-string', 'json-string']);
+});
+
 test('native archive exports accepted-birth personal event 71 and formatted event 87 rows in writer order', () => {
   const archive = {
     persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
@@ -2658,6 +3233,75 @@ test('native archive exports accepted-birth personal event 71 and formatted even
   assert.equal(nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[1])?.eventId, 87,
     'the child record retains the formatter-confirmed event 87 schema');
   assert.deepEqual(archive.persons_log.records, [], 'projection does not modify the imported table');
+});
+
+test('native archive exports compact event 87 and both event 88 owners, rejecting owner metadata conflicts', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (ownerId, eventId, payload, sequence, extra = {}) => ({
+    eventId,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第43年',
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    payload,
+    nativeInputPayload: [43, ...payload],
+    nativeHistorySequence: sequence,
+    historyPersonId: ownerId,
+    ...extra,
+  });
+  const childBirth = history(20, 87, [87], 8, { childPersonId: 20 });
+  const sourceHistory = history(10, 88, [88, 11, 20], 9, {
+    relatedPersonId: 11, sourcePersonId: 10, partnerPersonId: 11, childPersonId: 20,
+  });
+  const partnerHistory = history(11, 88, [88, 10, 20], 10, {
+    relatedPersonId: 10, sourcePersonId: 10, partnerPersonId: 11, childPersonId: 20,
+  });
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [childBirth] },
+      { id: 10, nativeHistoryEvents: [sourceHistory] },
+      { id: 11, nativeHistoryEvents: [partnerHistory] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 43, 87] },
+    { re: [10, 43, 88, 11, 20] },
+    { re: [11, 43, 88, 10, 20] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0', '2:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  for (const row of projection.archive.persons_log.records) {
+    assert.equal(isValidNativePersonHistoryRecord(nativeArchivePersonalHistoryRecord(row)), true);
+  }
+  const sourceDisplay = nativePersonHistoryDisplay(
+    nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[1]),
+    { people: [{ id: 11, name: '伴侶甲' }, { id: 20, name: '子女乙' }] },
+  );
+  assert.equal(sourceDisplay?.eventId, 88);
+  assert.match(sourceDisplay?.text ?? '', /伴侶甲.*子女乙/);
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+
+  const invalidProjection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [
+        history(99, 87, [87], 11, { childPersonId: 20 }),
+        history(20, 87, [87], 13, { childPersonId: 99 }),
+      ] },
+      { id: 10, nativeHistoryEvents: [history(99, 88, [88, 11, 20], 12, {
+        relatedPersonId: 11, sourcePersonId: 10, partnerPersonId: 11, childPersonId: 20,
+      })] },
+    ],
+  });
+  assert.deepEqual(invalidProjection.archive.persons_log.records, []);
+  assert.deepEqual([...invalidProjection.projectedPersonalHistoryRows], []);
+  assert.deepEqual([...invalidProjection.skippedPersonalHistoryRows], ['0:0', '0:1', '1:0']);
 });
 
 test('native archive exports and decodes the no-partner event-121 personal history row', () => {
@@ -2695,6 +3339,1492 @@ test('native archive exports and decodes the no-partner event-121 personal histo
   const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
   assert.deepEqual(roundTrip.tables.persons_log.records, [{ re: [10, 43, 121, 10, 20] }]);
   assert.equal(nativeArchivePersonalHistoryRecord(roundTrip.tables.persons_log.records[0])?.eventId, 121);
+});
+
+test('native archive exports event-112 and event-115 personal history in recorded order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event115 = {
+    eventId: 115,
+    relatedPersonId: 30,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    payload: [115, -1, 30],
+    nativeInputPayload: [43, 115, -1, 30],
+    nativeHistorySequence: 7,
+  };
+  const event112 = {
+    eventId: 112,
+    relatedPersonId: 10,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    payload: [112, 10, 20],
+    nativeInputPayload: [43, 112, 10, 20],
+    nativeHistorySequence: 6,
+  };
+  const invalidEvent115 = {
+    ...event115,
+    payload: [115, -2, 31],
+    nativeInputPayload: [43, 115, -2, 31],
+    relatedPersonId: 31,
+    nativeHistorySequence: 8,
+  };
+  const invalidEvent112 = {
+    ...event112,
+    relatedPersonId: 10,
+    nativeHistorySequence: 9,
+  };
+
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 30, nativeHistoryEvents: [event115] },
+      { id: 10, nativeHistoryEvents: [event112] },
+      { id: 31, nativeHistoryEvents: [invalidEvent115] },
+      { id: 11, nativeHistoryEvents: [invalidEvent112] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [10, 43, 112, 10, 20] },
+    { re: [30, 43, 115, -1, 30] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0']);
+  const decoded112 = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(decoded112?.ownerPersonId, 10);
+  assert.equal(decoded112?.petId, 20);
+  const decoded115 = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[1]);
+  assert.equal(decoded115?.petId, -1);
+  assert.equal(decoded115?.partnerPersonId, 30);
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the imported archive table');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [112, 115]);
+});
+
+test('native archive exports event-110 and event-111 personal history in recorded order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event110 = {
+    eventId: 110,
+    relatedPersonId: 20,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    payload: [110, 20],
+    nativeInputPayload: [43, 110, 20],
+    nativeHistorySequence: 4,
+  };
+  const event111 = {
+    eventId: 111,
+    relatedPersonId: 30,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    payload: [111, -1, 30],
+    nativeInputPayload: [43, 111, -1, 30],
+    nativeHistorySequence: 5,
+  };
+  const invalidOwner = {
+    ...event110,
+    relatedPersonId: 21,
+    nativeHistorySequence: 6,
+  };
+  const invalidPet = {
+    ...event111,
+    payload: [111, -2, 31],
+    nativeInputPayload: [43, 111, -2, 31],
+    relatedPersonId: 31,
+    nativeHistorySequence: 7,
+  };
+  const missingSequence = { ...event110 };
+  delete missingSequence.nativeHistorySequence;
+  missingSequence.payload = [110, 22];
+  missingSequence.nativeInputPayload = [43, 110, 22];
+  missingSequence.relatedPersonId = 22;
+  const unknownYear = { ...event111, nativeYearKnown: false, nativeHistorySequence: 8 };
+
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 30, nativeHistoryEvents: [event111] },
+      { id: 20, nativeHistoryEvents: [event110] },
+      { id: 21, nativeHistoryEvents: [invalidOwner] },
+      { id: 31, nativeHistoryEvents: [invalidPet] },
+      { id: 22, nativeHistoryEvents: [missingSequence] },
+      { id: 32, nativeHistoryEvents: [unknownYear] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 43, 110, 20] },
+    { re: [30, 43, 111, -1, 30] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0', '5:0']);
+  assert.equal(nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0])?.relatedPersonId, 20);
+  const decoded111 = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[1]);
+  assert.equal(decoded111?.relatedPersonId, 30);
+  assert.equal(decoded111?.petId, -1, 'the native sentinel pet ID remains valid');
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the input archive table');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [110, 111]);
+});
+
+test('native archive exports mapped event-68 relationship history and rejects invalid relation codes', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event68 = {
+    eventId: 68,
+    relationCode: 3,
+    sourcePersonId: 10,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    nativeInputPayload: [43, 68, 3, 10],
+    nativeHistorySequence: 5,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    season: '第43年',
+  };
+  const invalidEvent68 = {
+    ...event68,
+    relationCode: 6,
+    nativeInputPayload: [43, 68, 6, 10],
+    nativeHistorySequence: 6,
+  };
+
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [event68] },
+      { id: 21, nativeHistoryEvents: [invalidEvent68] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 43, 68, 3, 10] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0']);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(decoded?.relationCode, 3);
+  assert.equal(decoded?.sourcePersonId, 10);
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, [{ re: [20, 43, 68, 3, 10] }]);
+  assert.equal(nativeArchivePersonalHistoryRecord(roundTrip.tables.persons_log.records[0])?.relationCode, 3);
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the input archive');
+});
+
+test('native archive exports death-related personal events 47, 48, and 49 in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event = (eventId, ownerId, relationCode, sourcePersonId, sequence, overrides = {}) => ({
+    eventId,
+    relatedPersonId: ownerId,
+    relationCode,
+    sourcePersonId,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    payloadOffset: 1,
+    nativeInputPayload: [43, eventId, relationCode, sourcePersonId],
+    nativeHistorySequence: sequence,
+    ...overrides,
+  });
+  const events = [
+    event(49, 32, 5, 10, 9),
+    event(47, 30, 3, 10, 7),
+    event(48, 31, -1, 10, 8),
+    event(47, 33, 3, 10, 10, { relatedPersonId: 32 }),
+    event(48, 34, 6, 10, 11),
+    event(49, 35, 5, -1, 12),
+  ];
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: events.map((history, index) => ({
+      id: [32, 30, 31, 33, 34, 35][index],
+      nativeHistoryEvents: [history],
+    })),
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [30, 43, 47, 3, 10] },
+    { re: [31, 43, 48, -1, 10] },
+    { re: [32, 43, 49, 5, 10] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '2:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['3:0', '4:0', '5:0']);
+  for (const [index, eventId] of [47, 48, 49].entries()) {
+    const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[index]);
+    assert.equal(decoded?.eventId, eventId);
+    assert.equal(decoded?.relationCode, [3, -1, 5][index]);
+    assert.equal(decoded?.sourcePersonId, 10);
+    const display = nativePersonHistoryDisplay(decoded, {
+      people: [{ id: 10, name: '故人' }],
+      includeYearPrefix: true,
+    });
+    assert.equal(display?.eventId, eventId);
+    assert.equal(display?.sourcePersonResolved, true);
+    assert.equal(display?.nativeOutputSegments[1], '故人');
+    assert.match(display?.text ?? '', /^第43年 因/);
+  }
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [47, 48, 49]);
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the input archive');
+});
+
+test('native archive exports event-70 return history with captured year and writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event70 = (sourcePersonId, candidatePersonId, nativeYear, nativeHistorySequence, overrides = {}) => ({
+    eventId: 70,
+    relatedPersonId: sourcePersonId,
+    payloadOffset: 1,
+    payload: [70, candidatePersonId, sourcePersonId],
+    nativeInputPayload: [nativeYear, 70, candidatePersonId, sourcePersonId],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear,
+    nativeHistorySequence,
+    season: `第${nativeYear}年`,
+    ...overrides,
+  });
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 10, nativeHistoryEvents: [event70(10, 20, 10, 9)] },
+      { id: 12, nativeHistoryEvents: [event70(12, 21, 9, 8)] },
+      { id: 30, nativeHistoryEvents: [event70(30, 31, 8, 10, { relatedPersonId: 31 })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [12, 9, 70, 21, 12] },
+    { re: [10, 10, 70, 20, 10] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.deepEqual(decoded.map(({ nativeInputPayload }) => nativeInputPayload), [
+    [9, 70, 21, 12], [10, 70, 20, 10],
+  ]);
+  assert.equal(isValidNativePersonHistoryRecord(decoded[0]), true,
+    'the imported archive adapter keeps its native history-owner/candidate roles save-valid');
+  const display = nativePersonHistoryDisplay(decoded[1], {
+    people: [{ id: 20, name: '候選門人' }, { id: 10, name: '歸返門人' }],
+    includeYearPrefix: true,
+  });
+  assert.equal(display?.eventId, 70);
+  assert.deepEqual(display?.nativeOutputSegments.slice(0, 2), ['第10年 ', '候選門人']);
+  assert.equal(display?.nativeOutputSegments[3], '歸返門人');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [70, 70]);
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the imported archive');
+});
+
+test('native archive exports event-69 return history with the native year prefix', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const event69 = (nativeYear, nativeHistorySequence, overrides = {}) => ({
+    eventId: 69,
+    payloadOffset: 1,
+    payload: [69],
+    nativeInputPayload: [nativeYear, 69],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear,
+    nativeHistorySequence,
+    season: `第${nativeYear}年`,
+    ...overrides,
+  });
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [event69(9, 4)] },
+      { id: 10, nativeHistoryEvents: [event69(8, 3)] },
+      { id: 30, nativeHistoryEvents: [event69(7, 5, { nativeInputPayload: [0, 69] })] },
+      { id: 40, nativeHistoryEvents: [event69(6, undefined)] },
+      { id: 50, nativeHistoryEvents: [event69(5, 6, { nativeYearKnown: false })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [10, 8, 69] },
+    { re: [20, 9, 69] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+  assert.deepEqual(decoded.map(({ nativeInputPayload, nativeYear }) => [nativeInputPayload, nativeYear]), [
+    [[8, 69], 8],
+    [[9, 69], 9],
+  ]);
+  assert.equal(nativeArchivePersonalHistoryRecord({ re: [10, 0x80000000, 69] }), null,
+    'native event-69 years are signed Int32 values');
+  assert.match(nativePersonHistoryDisplay(decoded[0])?.text ?? '', /^第8年 /);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [69, 69]);
+  assert.deepEqual(archive.persons_log.records, [], 'projection preserves the imported archive');
+});
+
+test('native archive exports auto-recruitment personal events 51, 52, and 53 in callback order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, payload, nativeYear, nativeHistorySequence) => ({
+    eventId,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [nativeYear, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear,
+    nativeHistorySequence,
+    season: `第${nativeYear}年`,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 4, nativeHistoryEvents: [
+        history(52, [52, 4, 7], 43, 8),
+        history(53, [53, 4, 9], 44, 10),
+        history(52, [52, 5, 10], 44, 11),
+      ] },
+      { id: 7, nativeHistoryEvents: [history(51, [51, 22, 4], 43, 9)] },
+      { id: 5, nativeHistoryEvents: [history(51, [51, 18, 5], 43, 12)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [4, 43, 52, 4, 7] },
+    { re: [7, 43, 51, 22, 4] },
+    { re: [4, 44, 53, 4, 9] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0', '0:1']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['0:2', '2:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.deepEqual(decoded.map(({ eventId, nativeYear, payload }) => [eventId, nativeYear, payload]), [
+    [52, 43, [52, 4, 7]],
+    [51, 43, [51, 22, 4]],
+    [53, 44, [53, 4, 9]],
+  ]);
+
+  const people = [
+    { id: 4, name: '恩人甲' },
+    { id: 7, name: '新門人乙' },
+    { id: 9, name: '被拒丙' },
+  ];
+  const displays = decoded.map((record) => nativePersonHistoryDisplay(record, { people, includeYearPrefix: true }));
+  assert.equal(displays[0]?.eventId, 52);
+  assert.ok(displays[0]?.nativeOutputSegments.includes('新門人乙'));
+  assert.ok(displays[0]?.nativeOutputSegments.includes('恩人甲'));
+  assert.equal(displays[1]?.eventId, 51);
+  assert.equal(displays[1]?.callerPersonResolved, true);
+  assert.ok(displays[1]?.nativeOutputSegments.includes('恩人甲'));
+  assert.equal(displays[2]?.eventId, 53);
+  assert.equal(displays[2]?.createdPersonResolved, true);
+  assert.equal(displays[2]?.callerPersonResolved, true);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [52, 51, 53]);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-58 personal history only for its selected-person owner', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const record = (sequence, overrides = {}) => ({
+    eventId: 58,
+    payload: [58, 41, 4, 42],
+    payloadOffset: 1,
+    nativeInputPayload: [7, 58, 41, 4, 42],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 7,
+    nativeHistorySequence: sequence,
+    season: '第8年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 41, nativeHistoryEvents: [record(3)] },
+      { id: 42, nativeHistoryEvents: [record(4, {
+        payload: [58, 41, 4, 42],
+        nativeInputPayload: [7, 58, 41, 4, 42],
+      })] },
+      { id: 43, nativeHistoryEvents: [record(undefined, {
+        payload: [58, 43, 5, 42],
+        nativeInputPayload: [7, 58, 43, 5, 42],
+      })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [41, 7, 58, 41, 4, 42] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0']);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.deepEqual(decoded?.nativeInputPayload, [7, 58, 41, 4, 42]);
+  assert.equal(decoded?.selectedPersonId, 41);
+  assert.equal(decoded?.expiringPersonId, 42);
+  const display = nativePersonHistoryDisplay(decoded, {
+    people: [{ id: 41, name: '雲青' }, { id: 42, name: '陸知遠' }],
+  });
+  assert.equal(display?.selectedPersonResolved, true);
+  assert.equal(display?.expiringPersonResolved, true);
+  assert.deepEqual(display?.segments.slice(1, 4), ['雲青', '對妙音門的', '陸知遠']);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.equal(nativeArchivePersonalHistoryRecord(roundTrip.tables.persons_log.records[0])?.eventId, 58);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports lifespan-pill event 93 to the owning person in sequence order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, overrides = {}) => ({
+    eventId: 93,
+    payload: [93],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 93],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 41, nativeHistoryEvents: [history(4)] },
+      { id: 42, nativeHistoryEvents: [history(3)] },
+      { id: 43, nativeHistoryEvents: [history(undefined)] },
+      { id: 44, nativeHistoryEvents: [history(5, { payload: [93, 1], nativeInputPayload: [9, 93, 1] })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [42, 9, 93] },
+    { re: [41, 9, 93] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => record?.nativeYear === 9
+    && JSON.stringify(record.nativeInputPayload) === JSON.stringify([9, 93])
+    && isValidNativePersonHistoryRecord(record)));
+  assert.equal(nativePersonHistoryDisplay(decoded[0], { people: [{ id: 42, name: '掌門' }] })?.eventId, 93);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports tag-12 survival event 97 with its captured year and unique writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, overrides = {}) => ({
+    eventId: 97,
+    payload: [97],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 97],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 41, nativeHistoryEvents: [history(4)] },
+      { id: 42, nativeHistoryEvents: [history(3)] },
+      { id: 43, nativeHistoryEvents: [history(5, { nativeHistorySequence: undefined })] },
+      { id: 44, nativeHistoryEvents: [history(6, { nativeYearKnown: false, nativeYear: null })] },
+      { id: 45, nativeHistoryEvents: [history(7, { payload: [97, 1], nativeInputPayload: [9, 97, 1] })] },
+      { id: 46, nativeHistoryEvents: [history(8)] },
+      { id: 47, nativeHistoryEvents: [history(8)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [42, 9, 97] },
+    { re: [41, 9, 97] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0', '5:0', '6:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => record?.eventId === 97
+    && record.nativeYear === 9
+    && JSON.stringify(record.nativeInputPayload) === JSON.stringify([9, 97])
+    && isValidNativePersonHistoryRecord(record)));
+  const display = nativePersonHistoryDisplay(decoded[0], { people: [{ id: 42, name: '渡劫弟子' }] });
+  assert.equal(display?.eventId, 97);
+  assert.equal(display?.text, '渡劫失敗，險些身死，幸好提前做足了準備，重傷保命');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports combat tag-12 event 102 with its writer sequence and captured year', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, overrides = {}) => ({
+    eventId: 102,
+    payload: [102],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 102],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 41, nativeHistoryEvents: [history(4)] },
+      { id: 42, nativeHistoryEvents: [history(3)] },
+      { id: 43, nativeHistoryEvents: [history(undefined)] },
+      { id: 44, nativeHistoryEvents: [history(6, { nativeYearKnown: false, nativeYear: null })] },
+      { id: 45, nativeHistoryEvents: [history(7, { payload: [102, 1], nativeInputPayload: [9, 102, 1] })] },
+      { id: 46, nativeHistoryEvents: [history(8)] },
+      { id: 47, nativeHistoryEvents: [history(8)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [42, 9, 102] },
+    { re: [41, 9, 102] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0', '5:0', '6:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => record?.eventId === 102
+    && record.nativeYearKnown === true
+    && record.nativeYear === 9
+    && JSON.stringify(record.nativeInputPayload) === JSON.stringify([9, 102])
+    && isValidNativePersonHistoryRecord(record)));
+  assert.equal(nativePersonHistoryDisplay(decoded[0])?.text,
+    '第9年 在剿除魔修時險些被魔修殺死，幸好早做準備，重傷逃出');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-54 creation-conflict history for its source owner', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sourcePersonId, sequence, familyCode = 5) => ({
+    eventId: 54,
+    payload: [54, familyCode, 20],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 54, familyCode, 20],
+    sourcePersonId,
+    createdPersonId: 20,
+    familyCode,
+    personId: 20,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 10, nativeHistoryEvents: [history(10, 4)] },
+      { id: 12, nativeHistoryEvents: [history(10, 5)] },
+      { id: 13, nativeHistoryEvents: [history(13, undefined)] },
+      { id: 14, nativeHistoryEvents: [history(14, 6, 7)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [{ re: [10, 9, 54, 5, 20] }]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0', '3:0']);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(isValidNativePersonHistoryRecord(decoded), true);
+  const display = nativePersonHistoryDisplay(decoded, { people: [{ id: 20, name: '新客' }] });
+  assert.equal(display?.eventId, 54);
+  assert.equal(display?.personId, 20);
+  assert.equal(display?.familyCode, 5);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-56 injury history for its victim owner', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, payload = [56, 20, 5, 10]) => ({
+    eventId: 56,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [9, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [history(4)] },
+      { id: 21, nativeHistoryEvents: [history(5)] },
+      { id: 22, nativeHistoryEvents: [history(undefined)] },
+      { id: 23, nativeHistoryEvents: [history(6, [56, 20, 8, 10])] },
+      { id: 24, nativeHistoryEvents: [history(7, [56, 24, 5, 24])] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [{ re: [20, 9, 56, 20, 5, 10] }]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0', '3:0', '4:0']);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(isValidNativePersonHistoryRecord(decoded), true);
+  const display = nativePersonHistoryDisplay(decoded, {
+    people: [{ id: 20, name: '受傷者' }, { id: 10, name: '攻擊者' }],
+  });
+  assert.equal(display?.eventId, 56);
+  assert.equal(display?.victimPersonId, 20);
+  assert.equal(display?.attackerPersonId, 10);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-57 personal history by receiver owner and sequence', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, payload) => ({
+    eventId: 57,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [9, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 43, nativeHistoryEvents: [history(5, [57, 43, 7, 41, 4, 9])] },
+      { id: 41, nativeHistoryEvents: [history(4, [57, 42, -1, 2, 0, 31])] },
+      { id: 44, nativeHistoryEvents: [history(undefined, [57, 44, 1, 5, 0, 31])] },
+      { id: 45, nativeHistoryEvents: [history(6, [57, 45, 8, 5, 0, 31])] },
+      { id: 46, nativeHistoryEvents: [history(7, [57, 46, 1, -1, 0, 31])] },
+      { id: 47, nativeHistoryEvents: [history(8, [57, 47, 1, 5, 0, 31])] },
+      { id: 48, nativeHistoryEvents: [history(8, [57, 48, 1, 5, 0, 31])] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [41, 9, 57, 42, -1, 2, 0, 31] },
+    { re: [43, 9, 57, 43, 7, 41, 4, 9] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0', '5:0', '6:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+  assert.deepEqual(decoded.map(({ namePersonId, familyCode, infoPersonId, equipmentCategoryId, equipmentId }) => (
+    [namePersonId, familyCode, infoPersonId, equipmentCategoryId, equipmentId]
+  )), [
+    [42, -1, 2, 0, 31],
+    [43, 7, 41, 4, 9],
+  ]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive decodes and renders event-67 personal history from its year-prefixed row', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, overrides = {}) => ({
+    eventId: 67,
+    payload: [67],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 67],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 21, nativeHistoryEvents: [history(4)] },
+      { id: 22, nativeHistoryEvents: [history(undefined)] },
+      { id: 23, nativeHistoryEvents: [history(5, {
+        payload: [67, 1], nativeInputPayload: [9, 67, 1],
+      })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [{ re: [21, 9, 67] }]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0']);
+  assert.equal(isValidNativePersonHistoryRecord(history(4)), true);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(decoded?.historyPersonId, 21);
+  assert.deepEqual(decoded?.nativeInputPayload, [9, 67]);
+  const display = nativePersonHistoryDisplay(decoded);
+  assert.equal(display?.text, '第9年 在外遊歷時不知所蹤，宗門內魂燈未滅，想來至少尚在人間');
+  assert.deepEqual(display?.nativeOutputSegments, [display?.text]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-59 personal history to the selected friend owner', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = {
+    eventId: 59,
+    payloadOffset: 1,
+    payload: [59, 4, 10, 20, 120, 0],
+    nativeInputPayload: [35, 59, 4, 10, 20, 120, 0],
+    nativeYearKnown: true,
+    nativeYear: 35,
+    nativeHistorySequence: 8,
+    sourcePersonId: 10,
+    targetPersonId: 20,
+    relatedPersonId: 20,
+    fami: 4,
+    compensationAmount: 120,
+    compensationDisplayFlag: 0,
+  };
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{ id: 20, nativeHistoryEvents: [history] }],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 35, 59, 4, 10, 20, 120, 0] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  assert.equal(nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0])?.eventId, 59);
+
+  const invalidProjection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{ id: 21, nativeHistoryEvents: [{ ...history, targetPersonId: 21, relatedPersonId: 21 }] }],
+  });
+  assert.deepEqual(invalidProjection.archive.persons_log.records, []);
+  assert.deepEqual([...invalidProjection.skippedPersonalHistoryRows], ['0:0']);
+});
+
+test('native archive exports event-143/144 personal history in source-then-candidate writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, sequence) => ({
+    eventId,
+    payload: [eventId, 22, 11],
+    payloadOffset: 1,
+    nativeInputPayload: [9, eventId, 22, 11],
+    candidatePersonId: 22,
+    sourcePersonId: 11,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 11, nativeHistoryEvents: [history(143, 0), history(144, 2)] },
+      { id: 22, nativeHistoryEvents: [history(143, 1), history(144, 3)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [11, 9, 143, 22, 11] },
+    { re: [22, 9, 143, 22, 11] },
+    { re: [11, 9, 144, 22, 11] },
+    { re: [22, 9, 144, 22, 11] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0', '0:1', '1:1']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-91/92 partner-breakthrough personal history in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, tagId, sequence) => ({
+    eventId,
+    payload: [eventId, 11, tagId, 22],
+    payloadOffset: 1,
+    nativeInputPayload: [9, eventId, 11, tagId, 22],
+    sourcePersonId: 11,
+    partnerPersonId: 22,
+    tagId,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 11, nativeHistoryEvents: [history(91, 18, 0), history(92, 17, 2)] },
+      { id: 22, nativeHistoryEvents: [history(91, 18, 1), history(92, 17, 3)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [11, 9, 91, 11, 18, 22] },
+    { re: [22, 9, 91, 11, 18, 22] },
+    { re: [11, 9, 92, 11, 17, 22] },
+    { re: [22, 9, 92, 11, 17, 22] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0', '0:1', '1:1']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-55 equipment gift history for its recipient owner', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, payload = [55, 5, 10, 20, 2, 42]) => ({
+    eventId: 55,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [9, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 20, nativeHistoryEvents: [history(4)] },
+      { id: 21, nativeHistoryEvents: [history(5)] },
+      { id: 22, nativeHistoryEvents: [history(undefined)] },
+      { id: 23, nativeHistoryEvents: [history(6, [55, 8, 10, 20, 2, 42])] },
+      { id: 24, nativeHistoryEvents: [history(7, [55, -1, 10, 24, 5, 42])] },
+      { id: 25, nativeHistoryEvents: [history(8, [55, 5, 25, 25, 2, 42])] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [{ re: [20, 9, 55, 5, 10, 20, 2, 42] }]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0', '3:0', '4:0', '5:0']);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(isValidNativePersonHistoryRecord(decoded), true);
+  const display = nativePersonHistoryDisplay(decoded, {
+    people: [{ id: 10, name: '贈送者' }, { id: 20, name: '受贈者' }],
+    equipment: [{ categoryId: 2, nativeId: 42, _name: '法寶' }],
+  });
+  assert.equal(display?.eventId, 55);
+  assert.equal(display?.infoPersonId, 10);
+  assert.equal(display?.namePersonId, 20);
+  assert.equal(display?.equipmentId, 42);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive skips event-55 history that references local equipment without a native row', () => {
+  const item = { id: 20000, categoryId: 0, nativeId: null, name: '合成贈禮' };
+  const event = {
+    eventId: 55,
+    payload: [55, 5, 10, 20, 0, item.id],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 55, 5, 10, 20, 0, item.id],
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: 4,
+  };
+  const archive = {
+    livepersons_n_value: {
+      format: 'bare-json-sequence',
+      records: [{ id: 20, _live: true, equip: [-1, -1, -1, -1, -1] }],
+      recordEncodings: ['json-string'],
+    },
+    deadpersons_n_value: { format: 'bare-json-sequence', records: [], recordEncodings: [] },
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+    equips0_n_value: {
+      format: 'bare-json-sequence', records: [{ id: 77, _owner: -1 }], recordEncodings: ['json-string'],
+    },
+  };
+  const sourceArchive = structuredClone(archive);
+  const sourceItem = structuredClone(item);
+  const sourceEvent = structuredClone(event);
+  const game = {
+    disciples: [{
+      id: 20,
+      alive: true,
+      nativeImportedRecord: { id: 20, _live: true, equip: [-1, -1, -1, -1, -1] },
+      equipmentIds: [null, null, null, null, null],
+      nativeEquipmentSlotsKnown: [true, true, true, true, true],
+      nativeHistoryEvents: [event],
+    }],
+    equipment: [item],
+  };
+
+  const projection = projectNativeDeadPersonArchive(archive, game);
+
+  assert.deepEqual(projection.archive.persons_log.records, [], 'do not append a reference without its native equipment row');
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], []);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual(game.equipment[0], sourceItem, 'the local equipment remains available in the local game state');
+  assert.deepEqual(game.disciples[0].nativeHistoryEvents[0], sourceEvent, 'the local event55 history remains available');
+  assert.deepEqual(archive, sourceArchive, 'projection does not mutate the source archive');
+});
+
+test('native archive maps event-55 local equipment references only through a projected native row', () => {
+  const sourcePerson = { id: 20, _live: true, equip: [-1, -1, -1, -1, -1] };
+  const item = {
+    id: 31, nativeId: 10003, nativeSaveRecordProjectable: true,
+    categoryId: 2, nativeType1: 3, level: 1, maker: 20, nativeOwner: 20,
+    name: '宙階鞋·青雲', soulname: '雲', soul: 0,
+    onchange: false, soulb: false, tempcan: false, mar: false,
+    effects: [0, 0, 2, 3, 0, 0, 0, 0, 0.5, -0.05, 1],
+    nativeConditions: {
+      c0: [1, 1], c1: [2, 2, 1, 1, 1, 1, 1, 1],
+      c2: Array(8).fill(1), c3: Array(9).fill(1), c4: Array(6).fill(1),
+    },
+    facekey: [], facevalue: [],
+  };
+  const event = {
+    eventId: 55,
+    payload: [55, 5, 10, 20, 2, item.id],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 55, 5, 10, 20, 2, item.id],
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: 4,
+  };
+  const archive = {
+    livepersons_n_value: {
+      format: 'bare-json-sequence', records: [sourcePerson], recordEncodings: ['json-string'],
+    },
+    deadpersons_n_value: { format: 'bare-json-sequence', records: [], recordEncodings: [] },
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+    equips2_n_value: {
+      format: 'bare-json-sequence', records: [{ id: 22, _owner: -1 }], recordEncodings: ['json-string'],
+    },
+    equips2_face: {
+      format: 'bare-json-sequence', records: [{ re: equipmentFaceVector(22) }], recordEncodings: ['json-string'],
+    },
+  };
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{
+      id: 20,
+      alive: true,
+      nativeImportedRecord: { ...sourcePerson },
+      equipmentIds: [null, null, item.id, null, null],
+      nativeEquipmentSlotsKnown: [false, false, true, false, false],
+      nativeHistoryEvents: [event],
+    }],
+    equipment: [item],
+  });
+
+  assert.deepEqual([...projection.projectedNewEquipmentKeys], ['2:10003']);
+  assert.deepEqual([...projection.skippedNewEquipmentKeys], []);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  assert.equal(projection.archive.equips2_n_value.records[1].id, 10003,
+    'the native equipment row is exported under its authoritative ID');
+  assert.deepEqual(projection.archive.livepersons_n_value.records[0].equip, [-1, -1, 10003, -1, -1]);
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 9, 55, 5, 10, 20, 2, 10003] },
+  ], 'event55 points at the same native equipment row, not the local runtime ID');
+});
+
+test('native archive exports event-65 rescued-person history in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const record = (sequence, payload = [65, 4, 42]) => ({
+    eventId: 65,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [7, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 7,
+    nativeHistorySequence: sequence,
+    season: '第8年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 41, nativeHistoryEvents: [record(5)] },
+      { id: 42, nativeHistoryEvents: [record(6)] },
+      { id: 43, nativeHistoryEvents: [record(undefined, [65, -1, 42])] },
+      { id: 44, nativeHistoryEvents: [record(4, [65, -1, 42])] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [44, 7, 65, -1, 42] },
+    { re: [41, 7, 65, 4, 42] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['3:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:0', '2:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)),
+    'both family branches produce history records accepted by native save import');
+  assert.deepEqual(decoded.map(({ eventId, historyPersonId, familyCode, rescuedById }) => (
+    [eventId, historyPersonId, familyCode, rescuedById]
+  )), [
+    [65, 44, -1, 42],
+    [65, 41, 4, 42],
+  ]);
+  const display = nativePersonHistoryDisplay(decoded[1], {
+    people: [{ id: 41, name: '受救者' }, { id: 42, name: '救援者' }],
+  });
+  assert.equal(display?.rescuedById, 42);
+  assert.equal(display?.rescuedByResolved, true);
+  assert.ok(display?.nativeOutputSegments.includes('救援者'));
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports adday event-66 personal history with its mapped writer payload', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const sourceArchive = structuredClone(archive);
+  const event66 = {
+    eventId: 66,
+    payload: [66, -1, 1],
+    payloadOffset: 1,
+    nativeInputPayload: [7, 66, -1, 1],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 7,
+    nativeHistorySequence: 10,
+    historyPersonId: 2,
+    sourcePersonId: 1,
+    season: '第8年2月中旬',
+  };
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [{ id: 2, nativeHistoryEvents: [event66] }],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [{ re: [2, 7, 66, -1, 1] }]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], []);
+  const decoded = nativeArchivePersonalHistoryRecord(projection.archive.persons_log.records[0]);
+  assert.equal(isValidNativePersonHistoryRecord(decoded), true);
+  assert.deepEqual(decoded.nativeInputPayload, [7, 66, -1, 1]);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive retains raw lifespan-pill relationship event 147 rows in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence) => ({
+    eventId: 147,
+    payload: [147, 10, 20],
+    payloadOffset: 1,
+    nativeInputPayload: [43, 147, 10, 20],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    nativeHistorySequence: sequence,
+    season: '第44年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 10, nativeHistoryEvents: [history(8)] },
+      { id: 20, nativeHistoryEvents: [history(9)] },
+      { id: 21, nativeHistoryEvents: [history(10)] },
+      { id: 22, nativeHistoryEvents: [history(undefined)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [10, 43, 147, 10, 20] },
+    { re: [20, 43, 147, 10, 20] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+  assert.deepEqual(decoded.map(({ eventId, historyPersonId, relatedPersonId, pillUserId, partnerId }) => (
+    [eventId, historyPersonId, relatedPersonId, pillUserId, partnerId]
+  )), [
+    [147, 10, 20, 10, 20],
+    [147, 20, 10, 10, 20],
+  ]);
+  const display = nativePersonHistoryDisplay(decoded[0], {
+    people: [{ id: 10, name: '服藥者' }, { id: 20, name: '道侶' }],
+  });
+  assert.deepEqual(display?.nativeOutputSegments, [
+    '第43年 ',
+    '服藥者',
+    '從長久的沉眠中醒來，發現自己的道侶',
+    '道侶',
+    '已經另覓他人，一番傷心之後決定放手，去尋找屬於自己的人生',
+  ]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive projects event-139 handover history using the captured archive year', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence, overrides = {}) => ({
+    eventId: 139,
+    payload: [139],
+    payloadOffset: 1,
+    nativeInputPayload: [0, 139],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 10, nativeHistoryEvents: [history(4)] },
+      { id: 20, nativeHistoryEvents: [history(3)] },
+      { id: 30, nativeHistoryEvents: [history(undefined)] },
+      { id: 40, nativeHistoryEvents: [history(6, { nativeYearKnown: false, nativeYear: null })] },
+      { id: 50, nativeHistoryEvents: [history(7, { nativeInputPayload: [0, 138] })] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [20, 9, 139] },
+    { re: [10, 9, 139] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0', '4:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => record?.eventId === 139 && record.nativeYear === 9));
+  assert.equal(nativePersonHistoryDisplay(decoded[0])?.text, '第9年 成為新的掌門');
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports event-142 equipment-gift histories in source-then-recipient order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (sequence) => ({
+    eventId: 142,
+    payload: [142, 10, 11, 3, 42],
+    payloadOffset: 1,
+    nativeInputPayload: [9, 142, 10, 11, 3, 42],
+    sourcePersonId: 10,
+    recipientPersonId: 11,
+    equipmentCategoryId: 3,
+    equipmentId: 42,
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 9,
+    nativeHistorySequence: sequence,
+    season: '第10年2月中旬',
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 11, nativeHistoryEvents: [history(8)] },
+      { id: 10, nativeHistoryEvents: [history(7)] },
+      { id: 12, nativeHistoryEvents: [history(9)] },
+      { id: 13, nativeHistoryEvents: [history(undefined)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [10, 9, 142, 10, 11, 3, 42] },
+    { re: [11, 9, 142, 10, 11, 3, 42] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['1:0', '0:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['2:0', '3:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => nativeArchivePersonalHistoryRecord(row));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+  assert.deepEqual(decoded.map(({ sourcePersonId, recipientPersonId, equipmentCategoryId, equipmentId }) => (
+    [sourcePersonId, recipientPersonId, equipmentCategoryId, equipmentId]
+  )), [[10, 11, 3, 42], [10, 11, 3, 42]]);
+  const display = nativePersonHistoryDisplay(decoded[0], {
+    people: [
+      { id: 10, namel: '青', namef: '松', nativeOnStar: true },
+      { id: 11, namel: '白', namef: '露' },
+    ],
+    equipment: [{ categoryId: 3, nativeId: 42, nativeName: '流雲玉佩', nativeNameKnown: true }],
+  });
+  assert.deepEqual(display?.segments, [
+    '第9年 ', '青松★', '對', '白露', '體貼入微關懷備至，贈送了法寶', '流雲玉佩',
+  ]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports both event-148 personal histories in native writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (historyPersonId, sequence, overrides = {}) => ({
+    eventId: 148,
+    payload: [148, 10, 20],
+    payloadOffset: 1,
+    nativeInputPayload: [43, 148, 10, 20],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear: 43,
+    nativeHistorySequence: sequence,
+    historyPersonId,
+    sourcePersonId: 10,
+    candidatePersonId: 20,
+    season: '第44年2月中旬',
+    ...overrides,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 10, nativeHistoryEvents: [history(10, 7)] },
+      { id: 20, nativeHistoryEvents: [history(20, 8), history(20, undefined)] },
+      { id: 21, nativeHistoryEvents: [history(21, 9)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [10, 43, 148, 10, 20] },
+    { re: [20, 43, 148, 10, 20] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], ['0:0', '1:0']);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:1', '2:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.ok(decoded.every((record) => isValidNativePersonHistoryRecord(record)));
+  assert.deepEqual(decoded.map(({ historyPersonId, sourcePersonId, candidatePersonId }) => (
+    [historyPersonId, sourcePersonId, candidatePersonId]
+  )), [
+    [10, 10, 20],
+    [20, 10, 20],
+  ]);
+  const personal = nativePersonHistoryDisplay(decoded[1], {
+    people: [{ id: 10, namel: '雲', namef: '青', name: '雲青' }, { id: 20, namel: '月', namef: '白', name: '月白' }],
+  });
+  assert.equal(personal?.eventId, 148);
+  assert.equal(personal?.sourcePersonId, 10);
+  assert.equal(personal?.candidatePersonId, 20);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
+});
+
+test('native archive exports relationship callback histories 35–37 and 78–80 in writer order', () => {
+  const archive = {
+    persons_log: { format: 're-envelope', records: [], recordEncodings: [] },
+  };
+  const history = (eventId, payload, nativeYear, nativeHistorySequence) => ({
+    eventId,
+    payload,
+    payloadOffset: 1,
+    nativeInputPayload: [nativeYear, ...payload],
+    nativeTimeValue: null,
+    nativeTimeKnown: false,
+    nativeYearKnown: true,
+    nativeYear,
+    nativeHistorySequence,
+    season: `第${nativeYear}年`,
+  });
+  const sourceArchive = structuredClone(archive);
+  const projection = projectNativeDeadPersonArchive(archive, {
+    disciples: [
+      { id: 4, nativeHistoryEvents: [
+        history(35, [35, 7], 8, 20),
+        history(36, [36, 7], 9, 22),
+        history(78, [78, 5, 7], 10, 23),
+        history(79, [79, -1, 7], 11, 25),
+      ] },
+      { id: 7, fami: 5, nativeHistoryEvents: [
+        history(37, [37, 18, 4], 8, 21),
+        history(80, [80, 18, 4], 10, 24),
+        history(80, [80, 18, 7], 12, 26),
+      ] },
+      { id: 9, nativeHistoryEvents: [history(37, [37, 18, 8], 12, undefined)] },
+    ],
+  });
+
+  assert.deepEqual(projection.archive.persons_log.records, [
+    { re: [4, 8, 35, 7] },
+    { re: [7, 8, 37, 18, 4] },
+    { re: [4, 9, 36, 7] },
+    { re: [4, 10, 78, 5, 7] },
+    { re: [7, 10, 80, 18, 4] },
+    { re: [4, 11, 79, -1, 7] },
+  ]);
+  assert.deepEqual([...projection.projectedPersonalHistoryRows], [
+    '0:0', '1:0', '0:1', '0:2', '1:1', '0:3',
+  ]);
+  assert.deepEqual([...projection.skippedPersonalHistoryRows], ['1:2', '2:0']);
+  const decoded = projection.archive.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)
+  ));
+  assert.deepEqual(decoded.map(({ eventId, nativeYear }) => [eventId, nativeYear]), [
+    [35, 8], [37, 8], [36, 9], [78, 10], [80, 10], [79, 11],
+  ]);
+  const people = [
+    { id: 4, name: '掌門甲', fami: 4 },
+    { id: 7, name: '客卿乙', fami: 5 },
+  ];
+  for (const index of [0, 1, 2, 3, 4]) {
+    assert.equal(nativePersonHistoryDisplay(decoded[index], { people, sectName: '雲棲宗' })?.eventId,
+      decoded[index].eventId);
+  }
+  const event79NoFamilyDisplay = nativePersonHistoryDisplay(decoded[5], { people, sectName: '雲棲宗' });
+  assert.equal(event79NoFamilyDisplay?.eventId, 79,
+    'the confirmed no-family formatter branch is available without a family-name resource');
+  assert.deepEqual(event79NoFamilyDisplay?.nativeOutputSegments, [
+    '第11年 和',
+    '客卿乙',
+    '日久生情，意欲結為道侶，卻為掌門所阻，心中鬱結，突破機率減少5%',
+  ]);
+
+  const files = encodeNativeSaveDirectory({ tables: projection.archive, maps: {} }, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  const roundTrip = decodeNativeSaveDirectory(files, 'ab12345678-90ab-cdef-1234-567890abcdef');
+  assert.deepEqual(roundTrip.tables.persons_log.records, projection.archive.persons_log.records);
+  assert.deepEqual(roundTrip.tables.persons_log.records.map((row) => (
+    nativeArchivePersonalHistoryRecord(row)?.eventId
+  )), [35, 37, 36, 78, 80, 79]);
+  assert.deepEqual(archive, sourceArchive, 'projection keeps the source archive immutable');
 });
 
 test('native archive exports and decodes family-7 adday events 122 and 123 in history order', () => {

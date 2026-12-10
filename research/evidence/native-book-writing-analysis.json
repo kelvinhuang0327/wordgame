@@ -101,7 +101,14 @@
     }
   ],
   "native_save_projection": {
-    "progress": "person._writenum is Int32 at +0xF0; its getter and setter access the same field used by ccrect1. The importer retains every ordinary 0..359 counter, including paused people's progress; an omitted primitive defaults to zero and is counted in the report. Unsupported present counters are rejected rather than reset.",
+    "progress": "person._writenum is signed Int32 at +0xF0; its getter and setter access the same field used by ccrect1. Import, save validation, and archive projection preserve the full signed Int32 domain, including negative and out-of-threshold counters; an omitted primitive defaults to zero and is counted in the report. Non-Int32 present counters are rejected rather than reset. ccrect1 increments with W-width wrap, then completes when the updated signed value is >= dns.writetime (360).",
+    "prototype_source_contracts": {
+      "signed_int32_increment": true,
+      "signed_int32_save_validation": true,
+      "signed_int32_import": true,
+      "signed_int32_archive_projection": true,
+      "threshold_display_has_next_tick": true
+    },
     "selected_writer": "root.ints['writer'] is read through mydicint.get_Item (Int64). Full Int64 -1 pauses; otherwise the low signed Int32 selects the person dictionary key. A missing mydicint key returns zero. Existing resolvable selections are restored directly without reapplying showchoosewriter gates. Unresolved keys stay in nativeSaveMaps and are disclosed in the import report, without selecting another author.",
     "tick_boundary": "For a still-resolvable selected author, ccrect1 increments the counter without a checklive call. New selection continues to use the picker gate. Whole death/leave caller paths and dictionary membership changes are not inferred from this method alone."
   },
@@ -197,7 +204,7 @@
       ],
       "prototype_source": {
         "path": "src/game.mjs",
-        "sha256": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda"
+        "sha256": "3e2e5a3adf3a1dea2a3a59a1e24e39616eb91ba0c8d24057addb4a0198579406"
       },
       "interpretation": "root.ctoday calls ccrect1 before checklive and per-person cday/adday. The prototype now completes event 12 after ccrect0 settlement and before its per-person pass, then refreshes the year cache before incrementing the xun counter."
     },
@@ -319,40 +326,48 @@
   ],
   "prototype": {
     "cday_cache_refresh_order": {
-      "person_loop": 10161,
-      "cday_gate": 11439,
-      "success_rate_cache": 12790,
-      "death_rate_cache": 13002,
-      "experience_rate_cache": 13351,
-      "adday_experience_use": 39221
+      "person_loop": 10887,
+      "cday_gate": 14443,
+      "success_rate_cache": 16689,
+      "death_rate_cache": 16901,
+      "experience_rate_cache": 17250,
+      "adday_experience_use": 19982
     },
-    "progress_model": "One still-resolvable selected author gains one saved progress unit per xun; switching and pausing retain each person's progress. Native import preserves _writenum and the writer key; the UI displays a retained selection even when it no longer qualifies as a new candidate.",
+    "progress_model": "One still-resolvable selected author gains one signed Int32 progress unit per xun with W-width wrap before the signed >=360 completion comparison; switching and pausing retain each person's progress. Native import preserves _writenum and the writer key; the UI displays the signed value, clamps only the progress bar, and reports at least one xun until the next threshold check.",
     "writer_selection_model": "The prototype applies root.checklive and, when nativeLevelL and nativeBookIds are known, the strict per-level book-count gate. Native import preserves an explicit empty person.books list as a known zero count and leaves an omitted books field unknown; it does not infer historical counts or native levels from prototype realms.",
     "completion_model": "At 360 xun the counter resets, content is generated, the new ID is appended to a known nativeBookIds list, and sect/personal event-12 payloads are recorded before per-person cday/adday processing and before the calendar counter advances. The prototype records the completion xun before its calendar increment; reaching the per-level limit stops dispatch. Exact title/volume rules are covered by native-book-generation-analysis.json; Unity RNG and inferred effect scaling remain disclosed.",
     "implementation_sources": [
       {
         "path": "src/native-save-import.mjs",
-        "sha256": "9255db18959b1a3bdb4350e8205a0e0170feb134cba46a6030b708a751129182"
+        "sha256": "be6944849f32e6349f3db16854048479c7c2022cb66e3387286da37bce74d582"
+      },
+      {
+        "path": "src/native-archive-view.mjs",
+        "sha256": "c4e617acffbece32616d5015bb503ab715bce526de7c092e9a89487e9bd4e605"
       },
       {
         "path": "src/game.mjs",
-        "sha256": "90f6e39c62d1ab96093b1a956a74a009de071b25001380e886d9e43f3336efda"
+        "sha256": "3e2e5a3adf3a1dea2a3a59a1e24e39616eb91ba0c8d24057addb4a0198579406"
       },
       {
         "path": "src/main.mjs",
-        "sha256": "c5c0b640c6292f9bd5880b3a554a217ba10dd908b765a827802291f561acd671"
+        "sha256": "c2ad610ea3a67f112d78ea31d922ab16216a38f9ad3c35547bc35817bbbdb94a"
       },
       {
         "path": "test/native-save-import.test.mjs",
-        "sha256": "b831b5e307aff3b1cb5b93b3ee132f58fd55520c22c0f8df09be63d5d44a7758"
+        "sha256": "cef8217645a539ba115720d1d220154ada1e95df0562bd322564342d40db766e"
+      },
+      {
+        "path": "test/native-archive-view.test.mjs",
+        "sha256": "167e88222d80a3ce7efa995084bd4eab6008e2e87c9462d26ff24e701fc91b27"
       },
       {
         "path": "test/game.test.mjs",
-        "sha256": "334a850fd34c7fed18739fee4ef634c12f738cda992e22dec064f036b9c8e505"
+        "sha256": "d80f174a6ca2512ab21bb45d66930c884560fff3e108ab40675f6896f86d0a4a"
       },
       {
         "path": "test/ui.test.mjs",
-        "sha256": "4a92ba8690cf591c74a1bb037cbbc10f9fc826254bea865de1819fa53454f7e4"
+        "sha256": "29e3efbb2878c18ffe9d852ffc74d9a78e9b8eb4e97d633d618ccd8582d84297"
       }
     ]
   },

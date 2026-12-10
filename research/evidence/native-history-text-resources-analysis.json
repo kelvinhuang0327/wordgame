@@ -26,7 +26,7 @@
     "text_asset_name": "af",
     "export_file": "research/private/samples/resources.assets-40-af.json",
     "export_sha256": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
-    "event_text_candidate_count": 198,
+    "event_text_candidate_count": 206,
     "event_ids_with_candidates": [
       1,
       2,
@@ -57,6 +57,7 @@
       54,
       55,
       56,
+      57,
       58,
       59,
       60,
@@ -107,7 +108,9 @@
       144,
       145,
       146,
+      147,
       148,
+      179,
       563,
       565
     ],
@@ -141,6 +144,7 @@
       "54": 2,
       "55": 2,
       "56": 2,
+      "57": 5,
       "58": 3,
       "59": 3,
       "60": 2,
@@ -190,7 +194,9 @@
       "144": 1,
       "145": 4,
       "146": 1,
+      "147": 2,
       "148": 2,
+      "179": 1,
       "563": 1,
       "565": 3,
       "70": 2
@@ -714,6 +720,41 @@
         "variant": 1,
         "text_length": 9,
         "text_sha256": "637a6d6d12472dc314e5c728d9a867d4fe969e4448418c053da0942da3b0a90c"
+      },
+      {
+        "event_id": 57,
+        "key": "eventt570",
+        "variant": 0,
+        "text_length": 1,
+        "text_sha256": "47cc8021ca224d8df11e7a63708695a3ed61c7696b4378f5aaedabbdd5beb030"
+      },
+      {
+        "event_id": 57,
+        "key": "eventt571",
+        "variant": 1,
+        "text_length": 9,
+        "text_sha256": "b908d6a2e71b94797e4bdbc3d25bb63d6d59162e05c3ef36bc66187157c43f16"
+      },
+      {
+        "event_id": 57,
+        "key": "eventt572",
+        "variant": 2,
+        "text_length": 10,
+        "text_sha256": "221c60bfe749babda463fbb51b6d8b49732a06702521e03c3619712bf292fde6"
+      },
+      {
+        "event_id": 57,
+        "key": "event0",
+        "role": "shared-calendar-year-prefix",
+        "text_length": 1,
+        "text_sha256": "af50a0fe2a50a3d15556402bca1851972ab7e544877f8404070f044ba8a33285"
+      },
+      {
+        "event_id": 57,
+        "key": "event1",
+        "role": "shared-calendar-year-unit",
+        "text_length": 2,
+        "text_sha256": "48dab2ab707aae5e911fef341e0150de508c3b3fee25cdcfb24f193f43cb3aca"
       },
       {
         "event_id": 58,
@@ -1542,6 +1583,20 @@
         "text_sha256": "8956e7d9aad3dd2af6b591cb145a51300799c65160ab8a28285d6251e988b68a"
       },
       {
+        "event_id": 147,
+        "key": "eventt1470",
+        "variant": 0,
+        "text_length": 17,
+        "text_sha256": "1350d4535cecd0a3637a35e18d5540fe1d8a1dbbc5c2f06faf7c2e6a7690d754"
+      },
+      {
+        "event_id": 147,
+        "key": "eventt1471",
+        "variant": 1,
+        "text_length": 28,
+        "text_sha256": "d46ddc8eb824ba3ea5b4f82c0f12bc0a74210c93db53d6f9d03112dced8c4352"
+      },
+      {
         "event_id": 148,
         "key": "eventt1480",
         "variant": 0,
@@ -1554,6 +1609,13 @@
         "variant": 1,
         "text_length": 32,
         "text_sha256": "98cd38ee64b83d976a8951d1674d05eab9b85f2482a6ff93be4a1a0a726d13bd"
+      },
+      {
+        "event_id": 179,
+        "key": "eventt1790",
+        "variant": 0,
+        "text_length": 5,
+        "text_sha256": "055881472e121bfe8e2f8e805c5219d53a1021c7b759c230d4ecf22a200222fa"
       },
       {
         "event_id": 563,
@@ -2871,7 +2933,7 @@
         "return_shape": {
           "allocated_string_array_length": 5,
           "segments": [
-            "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+            "event0 + root.ints['year'].ToString() + event1 + eventt470 + root.helps.re['relation' + list[2].ToString()]",
             "name{list[3]} (deceased person)",
             "eventt471",
             "name{list[1]} (affected related person)",
@@ -3043,6 +3105,75 @@
           "4": "弟子",
           "5": "子嗣"
         },
+        "relation_resource_lookup": {
+          "input_payload_index": 2,
+          "input_value": "list[2]",
+          "key_expression": "relation + list[2].ToString()",
+          "root_resource_path": "root.helps.re",
+          "dictionary_key_pattern": "relation{list[2].ToString()}",
+          "intermediate_relation_array_index": 4,
+          "outer_joined_display_segment_index": 0,
+          "call_sites": {
+            "root_load": "0xad5858",
+            "int_to_string": "0xad586c",
+            "key_concat": "0xad5884",
+            "dictionary_get": "0xad589c",
+            "output_store": "0xad58ac"
+          },
+          "calls": {
+            "int_to_string": {
+              "call_site_va": "0xad586c",
+              "call_target_va": "0xf5955c",
+              "instruction_word": "0x94120f3c"
+            },
+            "key_concat": {
+              "call_site_va": "0xad5884",
+              "call_target_va": "0xdf466c",
+              "instruction_word": "0x940c7b7a"
+            },
+            "dictionary_get": {
+              "call_site_va": "0xad589c",
+              "call_target_va": "0xcc027c",
+              "instruction_word": "0x9407aa78"
+            },
+            "output_store": {
+              "call_site_va": "0xad58ac",
+              "call_target_va": "0x9465bc",
+              "instruction_word": "0x97f9c344"
+            }
+          },
+          "resource_values_by_relation_code": {
+            "-1": {
+              "key": "relation-1",
+              "localized_text": "心愛之人"
+            },
+            "0": {
+              "key": "relation0",
+              "localized_text": "師尊"
+            },
+            "1": {
+              "key": "relation1",
+              "localized_text": "父親"
+            },
+            "2": {
+              "key": "relation2",
+              "localized_text": "母親"
+            },
+            "3": {
+              "key": "relation3",
+              "localized_text": "道侶"
+            },
+            "4": {
+              "key": "relation4",
+              "localized_text": "弟子"
+            },
+            "5": {
+              "key": "relation5",
+              "localized_text": "子嗣"
+            }
+          },
+          "cross_check": "The resource TextAsset values equal the corresponding hash-pinned personal formatter labels."
+        },
         "name_token_resolution_evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
         "raw_arm64_instruction_words": {
           "0xad5728": "0xf0009af3",
@@ -3062,8 +3193,7 @@
         },
         "basis": "hash-pinned primary history.re jump-table entry, five output stores, payload index loads, person.reladead sect-writer schema, and corresponding localized personal formatter branches",
         "limitations": [
-          "The localized StringLiteral slots and handles used by each sect event branch are independently mapped; a separate relation-token resolver path in root.showtextwithbt is not pinned in the current token report.",
-          "Relation labels are cross-checked against the corresponding hash-pinned personal formatter mapping; this does not establish the sect path's downstream relation-token consumer.",
+          "The direct relation{code} lookup through root.helps.re is pinned for codes -1 through 5; behavior for other codes is outside the observed writer domain.",
           "The formatter reads root.ints['year'] at call time; the prototype uses its captured local year because native refresh timing remains unresolved.",
           "The separate sect-history (history.re) writer-to-archive save path, controlled original-app output, and final wrapping/layout remain unresolved."
         ]
@@ -3083,7 +3213,7 @@
         "return_shape": {
           "allocated_string_array_length": 5,
           "segments": [
-            "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+            "event0 + root.ints['year'].ToString() + event1 + eventt470 + root.helps.re['relation' + list[2].ToString()]",
             "name{list[3]} (deceased person)",
             "eventt471",
             "name{list[1]} (affected related person)",
@@ -3255,6 +3385,75 @@
           "4": "弟子",
           "5": "子嗣"
         },
+        "relation_resource_lookup": {
+          "input_payload_index": 2,
+          "input_value": "list[2]",
+          "key_expression": "relation + list[2].ToString()",
+          "root_resource_path": "root.helps.re",
+          "dictionary_key_pattern": "relation{list[2].ToString()}",
+          "intermediate_relation_array_index": 4,
+          "outer_joined_display_segment_index": 0,
+          "call_sites": {
+            "root_load": "0xad6290",
+            "int_to_string": "0xad62a4",
+            "key_concat": "0xad62bc",
+            "dictionary_get": "0xad62d4",
+            "output_store": "0xad62e4"
+          },
+          "calls": {
+            "int_to_string": {
+              "call_site_va": "0xad62a4",
+              "call_target_va": "0xf5955c",
+              "instruction_word": "0x94120cae"
+            },
+            "key_concat": {
+              "call_site_va": "0xad62bc",
+              "call_target_va": "0xdf466c",
+              "instruction_word": "0x940c78ec"
+            },
+            "dictionary_get": {
+              "call_site_va": "0xad62d4",
+              "call_target_va": "0xcc027c",
+              "instruction_word": "0x9407a7ea"
+            },
+            "output_store": {
+              "call_site_va": "0xad62e4",
+              "call_target_va": "0x9465bc",
+              "instruction_word": "0x97f9c0b6"
+            }
+          },
+          "resource_values_by_relation_code": {
+            "-1": {
+              "key": "relation-1",
+              "localized_text": "心愛之人"
+            },
+            "0": {
+              "key": "relation0",
+              "localized_text": "師尊"
+            },
+            "1": {
+              "key": "relation1",
+              "localized_text": "父親"
+            },
+            "2": {
+              "key": "relation2",
+              "localized_text": "母親"
+            },
+            "3": {
+              "key": "relation3",
+              "localized_text": "道侶"
+            },
+            "4": {
+              "key": "relation4",
+              "localized_text": "弟子"
+            },
+            "5": {
+              "key": "relation5",
+              "localized_text": "子嗣"
+            }
+          },
+          "cross_check": "The resource TextAsset values equal the corresponding hash-pinned personal formatter labels."
+        },
         "name_token_resolution_evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
         "raw_arm64_instruction_words": {
           "0xad6160": "0xd0009af3",
@@ -3274,8 +3473,7 @@
         },
         "basis": "hash-pinned primary history.re jump-table entry, five output stores, payload index loads, person.reladead sect-writer schema, and corresponding localized personal formatter branches",
         "limitations": [
-          "The localized StringLiteral slots and handles used by each sect event branch are independently mapped; a separate relation-token resolver path in root.showtextwithbt is not pinned in the current token report.",
-          "Relation labels are cross-checked against the corresponding hash-pinned personal formatter mapping; this does not establish the sect path's downstream relation-token consumer.",
+          "The direct relation{code} lookup through root.helps.re is pinned for codes -1 through 5; behavior for other codes is outside the observed writer domain.",
           "The formatter reads root.ints['year'] at call time; the prototype uses its captured local year because native refresh timing remains unresolved.",
           "The separate sect-history (history.re) writer-to-archive save path, controlled original-app output, and final wrapping/layout remain unresolved."
         ]
@@ -3295,7 +3493,7 @@
         "return_shape": {
           "allocated_string_array_length": 5,
           "segments": [
-            "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+            "event0 + root.ints['year'].ToString() + event1 + eventt470 + root.helps.re['relation' + list[2].ToString()]",
             "name{list[3]} (deceased person)",
             "eventt471",
             "name{list[1]} (affected related person)",
@@ -3467,6 +3665,75 @@
           "4": "弟子",
           "5": "子嗣"
         },
+        "relation_resource_lookup": {
+          "input_payload_index": 2,
+          "input_value": "list[2]",
+          "key_expression": "relation + list[2].ToString()",
+          "root_resource_path": "root.helps.re",
+          "dictionary_key_pattern": "relation{list[2].ToString()}",
+          "intermediate_relation_array_index": 4,
+          "outer_joined_display_segment_index": 0,
+          "call_sites": {
+            "root_load": "0xad8b08",
+            "int_to_string": "0xad8b1c",
+            "key_concat": "0xad8b34",
+            "dictionary_get": "0xad8b4c",
+            "output_store": "0xad8b5c"
+          },
+          "calls": {
+            "int_to_string": {
+              "call_site_va": "0xad8b1c",
+              "call_target_va": "0xf5955c",
+              "instruction_word": "0x94120290"
+            },
+            "key_concat": {
+              "call_site_va": "0xad8b34",
+              "call_target_va": "0xdf466c",
+              "instruction_word": "0x940c6ece"
+            },
+            "dictionary_get": {
+              "call_site_va": "0xad8b4c",
+              "call_target_va": "0xcc027c",
+              "instruction_word": "0x94079dcc"
+            },
+            "output_store": {
+              "call_site_va": "0xad8b5c",
+              "call_target_va": "0x9465bc",
+              "instruction_word": "0x97f9b698"
+            }
+          },
+          "resource_values_by_relation_code": {
+            "-1": {
+              "key": "relation-1",
+              "localized_text": "心愛之人"
+            },
+            "0": {
+              "key": "relation0",
+              "localized_text": "師尊"
+            },
+            "1": {
+              "key": "relation1",
+              "localized_text": "父親"
+            },
+            "2": {
+              "key": "relation2",
+              "localized_text": "母親"
+            },
+            "3": {
+              "key": "relation3",
+              "localized_text": "道侶"
+            },
+            "4": {
+              "key": "relation4",
+              "localized_text": "弟子"
+            },
+            "5": {
+              "key": "relation5",
+              "localized_text": "子嗣"
+            }
+          },
+          "cross_check": "The resource TextAsset values equal the corresponding hash-pinned personal formatter labels."
+        },
         "name_token_resolution_evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
         "raw_arm64_instruction_words": {
           "0xad89d8": "0x90009af3",
@@ -3486,8 +3753,7 @@
         },
         "basis": "hash-pinned primary history.re jump-table entry, five output stores, payload index loads, person.reladead sect-writer schema, and corresponding localized personal formatter branches",
         "limitations": [
-          "The localized StringLiteral slots and handles used by each sect event branch are independently mapped; a separate relation-token resolver path in root.showtextwithbt is not pinned in the current token report.",
-          "Relation labels are cross-checked against the corresponding hash-pinned personal formatter mapping; this does not establish the sect path's downstream relation-token consumer.",
+          "The direct relation{code} lookup through root.helps.re is pinned for codes -1 through 5; behavior for other codes is outside the observed writer domain.",
           "The formatter reads root.ints['year'] at call time; the prototype uses its captured local year because native refresh timing remains unresolved.",
           "The separate sect-history (history.re) writer-to-archive save path, controlled original-app output, and final wrapping/layout remain unresolved."
         ]
@@ -3503,8 +3769,8 @@
       "5": "子嗣"
     },
     "limitations": [
-      "Each branch's five-slot output order, payload name indexes, localized StringLiteral slots/handles, and relation/name token-prefix handles are instruction-pinned.",
-      "The direct relation-token consumer, separate sect-history archive destination, native year refresh timing, and controlled original-app visual output remain unknown."
+      "Each branch's five-slot output order, payload name indexes, localized StringLiteral slots/handles, relation/name token-prefix handles, and direct root.helps.re relation lookup are instruction-pinned.",
+      "The separate sect-history archive destination, native year refresh timing, and controlled original-app visual output remain unknown."
     ]
   },
   "native_sect_guest_departure_history_events63_64": {
@@ -4075,7 +4341,7 @@
   },
   "native_sect_guest_event60_history": {
     "report": "research/evidence/native-guest-event60-history-analysis.json",
-    "report_sha256": "96a29b8dd5b70ace8e7c3218b45d1e673d3dbad954e7d45990902d7f4d480a18",
+    "report_sha256": "88b961e317b5bf5e88ca2954ed04324523adb0900cb08a704679b85d4363dccd",
     "writer_and_formatter": {
       "payload": "[60, fami-before-change, personId]",
       "outer_segment_count": 3,
@@ -4361,7 +4627,7 @@
   },
   "native_guest_event34_relationship_prompt": {
     "report": "research/evidence/native-legacy-creation-analysis.json",
-    "report_sha256": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b",
+    "report_sha256": "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922",
     "writer_and_prompt": {
       "string_array_length": 4,
       "resource_keys": [
@@ -4438,7 +4704,7 @@
   "native_death_fly_history_events_19_20": {
     "method": "history.re(System.Int32[] list)",
     "writer_evidence_report": "research/evidence/native-person-death-analysis.json",
-    "writer_evidence_sha256": "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+    "writer_evidence_sha256": "b35e3084105892a821d74e870f7c6f3fd9ef323673adf133a449ba31a53d36d1",
     "events": {
       "19": {
         "event_id": 19,
@@ -5152,7 +5418,7 @@
     ],
     "writer_method": "person.lvup tag-12 survival -> root.addhistorya(System.Int32[])",
     "writer_evidence_report": "research/evidence/native-person-death-analysis.json",
-    "writer_evidence_sha256": "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+    "writer_evidence_sha256": "b35e3084105892a821d74e870f7c6f3fd9ef323673adf133a449ba31a53d36d1",
     "name_token_resolution_evidence_report": "research/evidence/native-history-token-resolution-analysis.json",
     "name_token_resolution_evidence_sha256": "3492368dbd67c24f7a0907f722e61fe5591fcd176e3ca24c20769d56cf3804b2",
     "return_shape": {
@@ -5846,7 +6112,7 @@
   },
   "native_personal_history_event80": {
     "report": "research/evidence/native-partner-history-analysis.json",
-    "report_sha256": "d2e4a1012517155a059269eafe65a3ecd2a646a137ef173cac5db578d48e3ee8",
+    "report_sha256": "dcceff2255168de51271b45c11b6d78151b65523691b57ab0db0a3bcc2ce5a26",
     "year_prefix_evidence": {
       "report": "research/evidence/native-person-history-year-analysis.json",
       "report_sha256": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
@@ -6834,7 +7100,7 @@
   },
   "native_personal_history_event53": {
     "report": "research/evidence/native-event53-personal-history-analysis.json",
-    "report_sha256": "9d27c1db50d8f70aa5702c492781064a8f741e557fe1faed2515e16b88b11277",
+    "report_sha256": "8f15136f5531dcc4e2a0759e3ce3e8e35b43c95cccefc9d0e3c2e5d2c546b54e",
     "writer": {
       "callback_event_id": 53,
       "callback_payload": [
@@ -8410,7 +8676,7 @@
   },
   "native_sect_history_events143_144": {
     "report": "research/evidence/native-sect-history-events143-144-analysis.json",
-    "report_sha256": "9bad34521a9b3ea439c923da1df83b83b74b380b6116b9f47773dd38f2703a47",
+    "report_sha256": "8ad602f06b973101f766215b4b7fe6c9eddcceab58cedc26c87b48f1e65b8fa6",
     "dispatch": {
       "first_range_branch_target": "0xae1b74",
       "second_table_va": "0x1a9a050",
@@ -8434,6 +8700,37 @@
       }
     },
     "writers": {
+      "personal_history": {
+        "143": [
+          {
+            "owner": "source",
+            "person_register": "X19",
+            "receiver_instruction": "0x00B21BE4 MOV X0, X19",
+            "addhistory_call_instruction": "0x00B21BEC BL 0xB452A4"
+          },
+          {
+            "owner": "candidate",
+            "person_register": "X20",
+            "receiver_instruction": "0x00B21C38 MOV X0, X20",
+            "addhistory_call_instruction": "0x00B21C40 BL 0xB452A4"
+          }
+        ],
+        "144": [
+          {
+            "owner": "source",
+            "person_register": "X19",
+            "receiver_instruction": "0x00B21F68 MOV X0, X19",
+            "addhistory_call_instruction": "0x00B21F70 BL 0xB452A4"
+          },
+          {
+            "owner": "candidate",
+            "person_register": "X20",
+            "receiver_instruction": "0x00B21FBC MOV X0, X20",
+            "addhistory_call_instruction": "0x00B21FC4 BL 0xB452A4"
+          }
+        ]
+      },
+      "personal_history_order": "source X19 then candidate X20 for both event 143 and event 144",
       "event143": {
         "writer_method": "person.addday()",
         "row": [
@@ -8971,6 +9268,34 @@
       "text": "十萬大山",
       "role": "hash-pinned shared native history resource text"
     },
+    "relation-1": {
+      "text": "心愛之人",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation0": {
+      "text": "師尊",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation1": {
+      "text": "父親",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation2": {
+      "text": "母親",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation3": {
+      "text": "道侶",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation4": {
+      "text": "弟子",
+      "role": "hash-pinned shared native history resource text"
+    },
+    "relation5": {
+      "text": "子嗣",
+      "role": "hash-pinned shared native history resource text"
+    },
     "jobt0": {
       "text": "遊歷",
       "role": "hash-pinned shared native history resource text"
@@ -9261,6 +9586,9 @@
       "native-guest-event56-history-analysis.json",
       "native-event56-personal-history-analysis.json"
     ],
+    "57": [
+      "native-event57-personal-history-analysis.json"
+    ],
     "58": [
       "native-event58-personal-history-analysis.json"
     ],
@@ -9377,6 +9705,10 @@
     "148": [
       "native-sect-history-event148-analysis.json"
     ],
+    "179": [
+      "native-defense-incident-callpaths.txt",
+      "native-social-gift-disassembly.txt"
+    ],
     "563": [
       "native-event119-branch-analysis.json"
     ],
@@ -9396,11 +9728,12 @@
     ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
     ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs": "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
     ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
-    "research/evidence/native-person-death-analysis.json": "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicstring.cs": "7c3968ff8af6dd874cdd60b6dcecfb83f8b60da344f68deb81e1948e6a2d912e",
+    "research/evidence/native-person-death-analysis.json": "b35e3084105892a821d74e870f7c6f3fd9ef323673adf133a449ba31a53d36d1",
     "research/evidence/native-guest-departure-analysis.json": "fc0073ccc07cc02fd4bbec6bae7313743692d3ed3940dcd237e9e91394c94bbe",
     "research/evidence/native-person-history-formatter-analysis.json": "d024f287fc328a3211b7ba6a339e2493bee6757e2a8ca66881067c8191f5fd49",
-    "research/evidence/native-partner-history-analysis.json": "d2e4a1012517155a059269eafe65a3ecd2a646a137ef173cac5db578d48e3ee8",
-    "research/evidence/native-event36-personal-history-analysis.json": "b601546d478a68d2d278ba95e4b3f120db9eed7642c89cf72ba591f6c84ff718",
+    "research/evidence/native-partner-history-analysis.json": "dcceff2255168de51271b45c11b6d78151b65523691b57ab0db0a3bcc2ce5a26",
+    "research/evidence/native-event36-personal-history-analysis.json": "cbf66609a5807e1871afa46913b68327dcb359843ad7a7ee5303efa1b2ed7629",
     "research/evidence/native-person-history-year-analysis.json": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
     "research/evidence/native-time-loop-analysis.json": "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
     "research/evidence/native-lifespan-pill-analysis.json": "c66eb026b5c6f4c1ca3895604f8bce2bd189b6881791fb80dfa0ea3841c8aa96",
@@ -9408,24 +9741,24 @@
     "research/evidence/native-exile-outcome-analysis.json": "bda7e3bbff4855bc77aeb6427a1a48191d150121765cfcc44e6aede69adfbe31",
     "research/evidence/native-sect-master-handover-analysis.json": "f0a4c47f2e6a461e232f0150ccc6adb7a482e952fab47dfcdf059bd228b9c5f1",
     "research/evidence/native-itemtohome-callers-analysis.json": "c0611d5ea52098468a5c15a669b4ddfe4b32576b264a5f8ad2cc05cef2741e0c",
-    "research/evidence/native-championship-candidate-flow-analysis.json": "c317c43b440dd68ae2030d0df720558de15da3441a7f072d971545c85e0efcc6",
+    "research/evidence/native-championship-candidate-flow-analysis.json": "1d57b15f7b954f8078b4e94f1f3b6bcf180378a7bc510c43d8c650f138fb73e4",
     "research/evidence/native-adday-partner-history-formatter-analysis.json": "232b3ae52bfbf268caae5f83efae4da69941453bec2cb6de6c5155676eb14b6e",
     "research/evidence/native-person-adday-second-lvup-analysis.json": "aa97067bf71e75ad152057babae775efdf71ebc8a160ae8e6adef4e740c16186",
-    "research/evidence/native-guest-event60-history-analysis.json": "96a29b8dd5b70ace8e7c3218b45d1e673d3dbad954e7d45990902d7f4d480a18",
+    "research/evidence/native-guest-event60-history-analysis.json": "88b961e317b5bf5e88ca2954ed04324523adb0900cb08a704679b85d4363dccd",
     "research/evidence/native-guest-event56-history-analysis.json": "21946aad34c7394f53a5e3b7789d59593a636e9c507c7e415bf95dd2ff6f5f22",
     "research/evidence/native-event54-personal-history-analysis.json": "c3f4bef4961ba2b2f53c6c5e324a50edaf172337c2cd7affb41835f6a004cd0f",
     "research/evidence/native-event55-personal-history-analysis.json": "c10fe8f4f12293774273fb0110cb9a7aec07a7432179a39dff69a5412079d57b",
     "research/evidence/native-event56-personal-history-analysis.json": "802208406f8a0d1b26ca1c264b8fb036ecc031e0aa3722394fd85c3d23b8287a",
     "research/evidence/native-event58-personal-history-analysis.json": "f12e70cdfa362f5e2c19103715f110c351f9ab5995a421ceb9bc41280a5a1c1c",
-    "research/evidence/native-legacy-creation-analysis.json": "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b",
+    "research/evidence/native-legacy-creation-analysis.json": "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922",
     "research/evidence/native-person-wedding-family-tail-20261030.md": "6a2f169eb1995179ac0cd5bbbffa1a81cc1c0d9d0a7a4c1a72cd621dda76edaf",
     "research/evidence/native-event83-personal-history-analysis.json": "7ee557a5feabb48c5c993ac2886f990270dc76f4315d0d624d6b31f6f1c8ecac",
     "research/evidence/native-adday-companion-history-analysis.json": "02d829fe54a11ffbff1b0baeff97bd65dbc1dc004ca533a9f5119c453417ebb9",
-    "research/evidence/native-sect-history-events143-144-analysis.json": "9bad34521a9b3ea439c923da1df83b83b74b380b6116b9f47773dd38f2703a47",
+    "research/evidence/native-sect-history-events143-144-analysis.json": "8ad602f06b973101f766215b4b7fe6c9eddcceab58cedc26c87b48f1e65b8fa6",
     "research/evidence/native-sect-history-events145-146-analysis.json": "c21637e06335b35ca53f8e6e660401830925db3fbf20c8c20b3e41bb9f513149",
     "research/evidence/native-sect-history-event148-analysis.json": "fd9559c12adfe90103bb8cf1264253adda7abb3ae707a33f7ca0702ced5f35ca",
     "research/evidence/native-event69-leave-history-analysis.json": "b17ca0ea17b6aec6ab42d1d9826291d19005329a877f47d794dede64b84e4f3c",
-    "research/evidence/native-adday-pet-generation-analysis.json": "7f3edeb00aac4c3a8dc918567287adfc50f66a92e32c8a0716bc0e2196d4845d"
+    "research/evidence/native-adday-pet-generation-analysis.json": "b2ba7f0143920d0cfecd1202f2e2b626f51bf9247df6b08a2364a6c14821979c"
   },
   "limitations": [
     "Resource-key candidates follow the naming patterns eventt + known event ID + one decimal variant digit, including observed i-prefixed event-18 variants; except for branches with separate branch-level bindings, the inventory alone does not prove which suffix history.re selects. Event 1's writer and branch are mapped, but its complete history.re segment order is not yet confirmed.",

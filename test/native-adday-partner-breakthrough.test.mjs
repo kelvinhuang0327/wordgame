@@ -24,7 +24,14 @@ function preparePair() {
       guest: false,
       isPet: false,
       leave: false,
+      fly: false,
       onevent: false,
+      nativeLiveKnown: true,
+      nativeOneventKnown: true,
+      nativeIsPetKnown: true,
+      nativeGuestKnown: true,
+      nativeFlyKnown: true,
+      nativeLeaveKnown: true,
       nativeJob: 0,
       linggenId: 0,
       exp: 0,
@@ -34,6 +41,7 @@ function preparePair() {
       tags: [],
       nativeTagsKnown: true,
       nativeRelationshipsKnown: true,
+      nativeFlags: [],
       nativePartnerKnown: true,
       nativePartner0Known: true,
       nativePar0Known: true,
@@ -64,7 +72,9 @@ function preparePair() {
     sexCode: 4,
     age: 41,
     nativeLvupsrate: 46.25,
-    nativeImportedRecord: { id: source.id, _lvupsrate: 46.25, tags: [], apprentices: [] },
+    nativeImportedRecord: {
+      id: source.id, _lvupsrate: 46.25, tags: [], apprentices: [], friends: [], refriends: [], enemies: [],
+    },
     partner0: partner.id,
     partnerId: partner.id,
   });
@@ -139,6 +149,11 @@ test('event 91 tags by sex, forces lvup rate to 100, then follows the native par
     assert.equal(history.partnerPersonId, partner.id);
     assert.equal(Object.hasOwn(history, 'age'), false);
   }
+  const sourceHistory = source.nativeHistoryEvents.find(({ eventId }) => eventId === 91);
+  const partnerHistory = partner.nativeHistoryEvents.find(({ eventId }) => eventId === 91);
+  assert.ok(Number.isSafeInteger(sourceHistory.nativeHistorySequence));
+  assert.equal(partnerHistory.nativeHistorySequence, sourceHistory.nativeHistorySequence + 1,
+    'personal addhistory order is source, then partner, with sect history between');
   assert.deepEqual(game.nativeHistoryEvents.find(({ eventId }) => eventId === 91), {
     eventId: 91,
     relatedPersonId: source.id,
@@ -176,7 +191,9 @@ test('event 91 tags by sex, forces lvup rate to 100, then follows the native par
     skippedPersonId: source.id,
     affectedPersonIds: [],
     unresolvedPersonIds: [],
+    encounteredUnknownEnemyList: false,
     stoppedAtUnknownEnemyList: false,
+    stoppedAtUnknownEligibility: false,
   });
   assert.deepEqual(source.enemies, [], 'relasetenemy does not fabricate a reciprocal enemy relationship');
   assert.deepEqual(partner.enemies, []);
@@ -197,6 +214,12 @@ test('relasetenemy removes the killer from the dead partner’s live relatives i
     relative.onevent = false;
     relative.fly = false;
     relative.nativeOnChange = false;
+    relative.nativeLiveKnown = true;
+    relative.nativeOneventKnown = true;
+    relative.nativeIsPetKnown = true;
+    relative.nativeGuestKnown = true;
+    relative.nativeFlyKnown = true;
+    relative.nativeLeaveKnown = true;
     relative.nativeRelationshipsKnown = true;
     relative.nativeEnemyListKnown = true;
     relative.masterId = -1;
@@ -205,7 +228,7 @@ test('relasetenemy removes the killer from the dead partner’s live relatives i
     relative.partnerId = null;
     relative.childrenIds = [];
     relative.apprenticeIds = [];
-    relative.enemies = [source.id, 999999];
+    relative.enemies = [source.id, source.id, 999999];
     relative.friends = [];
     relative.refriends = [];
     relative.nativeHistoryEvents = [];
@@ -231,11 +254,185 @@ test('relasetenemy removes the killer from the dead partner’s live relatives i
   assert.deepEqual(result.relasetenemy.affectedPersonIds,
     [master.id, father.id, mother.id, apprentice.id, child.id]);
   for (const relative of [master, father, mother, apprentice, child]) {
-    assert.deepEqual(relative.enemies, [999999], `${relative.name} loses only the passed person ID`);
+    assert.deepEqual(relative.enemies, [source.id, 999999],
+      `${relative.name} loses only one matching ID, as List<int>.Remove does`);
     assert.equal(relative.nativeOnChange, true);
   }
   assert.deepEqual(source.enemies, [], 'the native method mutates relatives’ enemy lists, not the killer’s');
   assert.deepEqual(partner.enemies, []);
+});
+
+test('relasetenemy marks an unknown relative changed and continues to later known relatives', () => {
+  const { game, source, partner } = preparePair();
+  const addRelative = (name) => {
+    const relative = structuredClone(source);
+    relative.id = Math.max(...game.disciples.map(({ id }) => id)) + 1;
+    relative.name = name;
+    relative.alive = true;
+    relative.guest = false;
+    relative.isPet = false;
+    relative.leave = false;
+    relative.onevent = false;
+    relative.fly = false;
+    relative.nativeOnChange = false;
+    relative.nativeLiveKnown = true;
+    relative.nativeOneventKnown = true;
+    relative.nativeIsPetKnown = true;
+    relative.nativeGuestKnown = true;
+    relative.nativeFlyKnown = true;
+    relative.nativeLeaveKnown = true;
+    relative.nativeRelationshipsKnown = true;
+    relative.nativeEnemyListKnown = true;
+    relative.masterId = -1;
+    relative.fatherId = -1;
+    relative.motherId = -1;
+    relative.partnerId = null;
+    relative.childrenIds = [];
+    relative.apprenticeIds = [];
+    relative.enemies = [source.id, 999999];
+    relative.friends = [];
+    relative.refriends = [];
+    relative.nativeHistoryEvents = [];
+    game.disciples.push(relative);
+    return relative;
+  };
+  const unknownMaster = addRelative('資料不完整的師父');
+  const knownFather = addRelative('已知父親');
+  unknownMaster.nativeEnemyListKnown = false;
+  unknownMaster.nativeEnemyListPresent = true;
+  partner.masterId = unknownMaster.id;
+  partner.fatherId = knownFather.id;
+  const unknownEnemySnapshot = [...unknownMaster.enemies];
+
+  const result = advanceNativeAddayPartnerBreakthrough(game, source, sequence([0.3]));
+
+  assert.equal(result.eventId, 92);
+  assert.equal(result.nativeRelasetenemyStatus, 'partial-unknown-native-enemy-lists');
+  assert.deepEqual(result.relasetenemy.unresolvedPersonIds, [unknownMaster.id]);
+  assert.deepEqual(result.relasetenemy.affectedPersonIds, [unknownMaster.id, knownFather.id]);
+  assert.equal(result.relasetenemy.encounteredUnknownEnemyList, true);
+  assert.equal(result.relasetenemy.stoppedAtUnknownEnemyList, false);
+  assert.equal(unknownMaster.nativeOnChange, true,
+    'the native method marks a visited relative changed independently of Remove result');
+  assert.deepEqual(unknownMaster.enemies, unknownEnemySnapshot,
+    'the unknown local list remains untouched');
+  assert.deepEqual(knownFather.enemies, [999999],
+    'a previous unknown list does not prevent later known native candidates from being processed');
+  assert.equal(knownFather.nativeOnChange, true);
+});
+
+test('relasetenemy stops when a live relative’s native enemy-list object is known null', () => {
+  const { game, source, partner } = preparePair();
+  const addRelative = (name) => {
+    const relative = structuredClone(source);
+    relative.id = Math.max(...game.disciples.map(({ id }) => id)) + 1;
+    relative.name = name;
+    relative.alive = true;
+    relative.guest = false;
+    relative.isPet = false;
+    relative.leave = false;
+    relative.onevent = false;
+    relative.fly = false;
+    relative.nativeOnChange = false;
+    relative.nativeLiveKnown = true;
+    relative.nativeOneventKnown = true;
+    relative.nativeIsPetKnown = true;
+    relative.nativeGuestKnown = true;
+    relative.nativeFlyKnown = true;
+    relative.nativeLeaveKnown = true;
+    relative.nativeRelationshipsKnown = true;
+    relative.nativeEnemyListKnown = true;
+    relative.nativeEnemyListPresent = true;
+    relative.masterId = -1;
+    relative.fatherId = -1;
+    relative.motherId = -1;
+    relative.partnerId = null;
+    relative.childrenIds = [];
+    relative.apprenticeIds = [];
+    relative.enemies = [source.id, 999999];
+    relative.friends = [];
+    relative.refriends = [];
+    relative.nativeHistoryEvents = [];
+    game.disciples.push(relative);
+    return relative;
+  };
+  const nullMaster = addRelative('清單為 null 的師父');
+  const laterFather = addRelative('後續父親');
+  nullMaster.nativeEnemyListKnown = false;
+  nullMaster.nativeEnemyListPresent = false;
+  partner.masterId = nullMaster.id;
+  partner.fatherId = laterFather.id;
+
+  const result = advanceNativeAddayPartnerBreakthrough(game, source, sequence([0.3]));
+
+  assert.equal(result.eventId, 92);
+  assert.equal(result.nativeRelasetenemyStatus, 'partial-unknown-native-enemy-lists');
+  assert.equal(result.relasetenemy.encounteredUnknownEnemyList, true);
+  assert.equal(result.relasetenemy.stoppedAtUnknownEnemyList, true);
+  assert.deepEqual(result.relasetenemy.unresolvedPersonIds, [nullMaster.id]);
+  assert.deepEqual(result.relasetenemy.affectedPersonIds, []);
+  assert.deepEqual(nullMaster.enemies, [source.id, 999999]);
+  assert.deepEqual(laterFather.enemies, [source.id, 999999],
+    'a null List causes the native helper to return before later relation fields');
+});
+
+test('relasetenemy stops before later relatives when root.checklive input is unknown', () => {
+  const { game, source, partner } = preparePair();
+  const addRelative = (name, alive) => {
+    const relative = structuredClone(source);
+    relative.id = Math.max(...game.disciples.map(({ id }) => id)) + 1;
+    relative.name = name;
+    relative.alive = alive;
+    relative.guest = false;
+    relative.isPet = false;
+    relative.leave = false;
+    relative.onevent = false;
+    relative.fly = false;
+    relative.nativeOnChange = false;
+    relative.nativeLiveKnown = true;
+    relative.nativeOneventKnown = true;
+    relative.nativeIsPetKnown = true;
+    relative.nativeGuestKnown = true;
+    relative.nativeFlyKnown = true;
+    relative.nativeLeaveKnown = true;
+    relative.nativeRelationshipsKnown = true;
+    relative.nativeEnemyListKnown = true;
+    relative.masterId = -1;
+    relative.fatherId = -1;
+    relative.motherId = -1;
+    relative.partnerId = null;
+    relative.childrenIds = [];
+    relative.apprenticeIds = [];
+    relative.enemies = [source.id, 999999];
+    relative.friends = [];
+    relative.refriends = [];
+    relative.nativeHistoryEvents = [];
+    game.disciples.push(relative);
+    return relative;
+  };
+  const unknownMaster = addRelative('生命旗標未知的師父', false);
+  const laterFather = addRelative('後續父親', true);
+  unknownMaster.nativeFlyKnown = false;
+  partner.masterId = unknownMaster.id;
+  partner.fatherId = laterFather.id;
+  const beforeUnknownMasterEnemies = [...unknownMaster.enemies];
+
+  const result = advanceNativeAddayPartnerBreakthrough(game, source, sequence([0.3]));
+
+  assert.equal(result.eventId, 92);
+  assert.equal(result.nativeRelasetenemyStatus, 'partial-unknown-native-checklive');
+  assert.deepEqual(result.relasetenemy.unresolvedPersonIds, [unknownMaster.id]);
+  assert.deepEqual(result.relasetenemy.affectedPersonIds, []);
+  assert.equal(result.relasetenemy.encounteredUnknownEnemyList, false);
+  assert.equal(result.relasetenemy.stoppedAtUnknownEnemyList, false);
+  assert.equal(result.relasetenemy.stoppedAtUnknownEligibility, true);
+  assert.deepEqual(result.relasetenemy.unresolvedEligibility, {
+    personId: unknownMaster.id,
+    field: 'fly',
+  });
+  assert.deepEqual(unknownMaster.enemies, beforeUnknownMasterEnemies);
+  assert.deepEqual(laterFather.enemies, [source.id, 999999],
+    'unknown checklive data prevents enemy removal from later relatives');
 });
 
 test('event 92 begins at the strict 0.3 boundary, skips lvup, and calls dead(-1) for both people', () => {
@@ -261,6 +458,11 @@ test('event 92 begins at the strict 0.3 boundary, skips lvup, and calls dead(-1)
     [92, source.id, 17, partner.id]);
   assert.deepEqual(partner.nativeHistoryEvents.find(({ eventId }) => eventId === 92).payload,
     [92, source.id, 17, partner.id]);
+  const sourceHistory = source.nativeHistoryEvents.find(({ eventId }) => eventId === 92);
+  const partnerHistory = partner.nativeHistoryEvents.find(({ eventId }) => eventId === 92);
+  assert.ok(Number.isSafeInteger(sourceHistory.nativeHistorySequence));
+  assert.equal(partnerHistory.nativeHistorySequence, sourceHistory.nativeHistorySequence + 1,
+    'personal addhistory order is source, then partner, with sect history between');
   assert.deepEqual(game.nativeHistoryEvents.find(({ eventId }) => eventId === 92).payload,
     [92, source.id, 17, partner.id]);
   const personal = source.nativeHistoryEvents.find(({ eventId }) => eventId === 92);
@@ -273,7 +475,7 @@ test('event 92 begins at the strict 0.3 boundary, skips lvup, and calls dead(-1)
   assert.equal(rng.drawCount(), 1, 'the event-92 branch does not call person.lvup');
 });
 
-test('advanceSeason interleaves a source adday before the next person cday', () => {
+test('advanceSeason preserves the cday prefix and stops at unresolved rare-refriend continuation', () => {
   const { game, source, partner } = preparePair();
   game.disciples = [source, partner];
   source.nativeJob = 30;
@@ -286,14 +488,18 @@ test('advanceSeason interleaves a source adday before the next person cday', () 
 
   const result = advanceSeason(game, rng);
 
-  const event92 = result.nativeAddayPartnerBreakthroughEvents.find(({ personId }) => personId === source.id);
-  assert.equal(event92?.eventId, 92, 'the first person reaches the mapped adday partner-breakthrough branch');
-  assert.equal(source.alive, false);
-  assert.equal(partner.alive, false);
+  const unresolved = result.nativeAddayPartnerBreakthroughUnknowns.find(
+    ({ nextCallSite }) => nextCallSite === '0x00B16244',
+  );
+  assert.equal(unresolved?.reason, 'rare-refriend-gate-miss');
+  assert.equal(unresolved?.continuationStatus, 'unresolved');
+  assert.equal(result.nativeAddayPartnerBreakthroughEvents.length, 0,
+    'the mapped event-91/92 body is not reached through an unresolved adday continuation');
+  assert.equal(source.alive, true);
+  assert.equal(partner.alive, true);
   const cdayPersonIds = result.nativeCdayPathResults.map(({ personId }) => personId);
-  assert.ok(cdayPersonIds.includes(source.id), 'the source cday runs before its adday branch');
-  assert.equal(cdayPersonIds.includes(partner.id), false,
-    'source adday kills the next roster member before its cday; a roster-wide cday pass would include it');
+  assert.ok(cdayPersonIds.includes(source.id));
+  assert.ok(cdayPersonIds.includes(partner.id));
   assert.ok(drawCount > 0, 'the shared RNG stream advances through the native cday/adday route');
 });
 
@@ -346,18 +552,38 @@ test('native job, tag, live, and relative-level gates miss without drawing RNG',
   }
 });
 
-test('advanceSeason wires the eligible partner event after the mapped proposal-event pass', () => {
+test('unknown partner checklive reports its field before tag mutation or event RNG', () => {
+  const { game, source, partner } = preparePair();
+  partner.nativeGuestKnown = false;
+  const rng = sequence([0]);
+
+  const result = advanceNativeAddayPartnerBreakthrough(game, source, rng);
+
+  assert.equal(result.status, 'unknown-native-adday-partner-breakthrough-inputs');
+  assert.equal(result.reason, 'partner-checklive-guest');
+  assert.equal(result.partnerId, partner.id);
+  assert.equal(result.unknownField, 'guest');
+  assert.equal(result.randomOrderKnown, false);
+  assert.deepEqual(source.tags, [], 'the source tag write follows the native partner checklive gate');
+  assert.equal(rng.drawCount(), 0, 'the event roll follows the native partner checklive gate');
+});
+
+test('advanceSeason does not dispatch the mapped partner event across unresolved adday code', () => {
   const { game, source, partner } = preparePair();
   game.disciples = [source, partner];
   source.nativeJob = 30;
+  partner.nativeJob = 30;
 
   const result = advanceSeason(game, () => 0.99);
 
-  assert.equal(result.nativeAddayPartnerBreakthroughEvents.length, 1);
-  assert.equal(result.nativeAddayPartnerBreakthroughEvents[0].eventId, 92);
-  assert.equal(source.alive, false);
-  assert.equal(partner.alive, false);
-  assert.equal(game.log.some(({ title }) => title === '神志漸回自斷心脈'), true);
+  const unresolved = result.nativeAddayPartnerBreakthroughUnknowns.find(
+    ({ nextCallSite }) => nextCallSite === '0x00B16244',
+  );
+  assert.equal(unresolved?.continuationStatus, 'unresolved');
+  assert.equal(result.nativeAddayPartnerBreakthroughEvents.length, 0);
+  assert.equal(source.alive, true);
+  assert.equal(partner.alive, true);
+  assert.equal(game.log.some(({ title }) => title === '神志漸回自斷心脈'), false);
 });
 
 test('the special rate override does not relax ordinary breakthrough eligibility', () => {

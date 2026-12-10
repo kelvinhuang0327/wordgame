@@ -6,7 +6,7 @@ Replica matrix row 10, imported-save `root.cwtime(6)` settlement. This increment
 
 ## Native evidence
 
-The pinned build 1.368/4 analysis at `research/evidence/native-work-equipment-creation-analysis.json` maps the W6 completion call to `root.createquip(level, work6tar{slot}p0, -1)`, the native maker key, category-scoped ID allocation, stock ownership, equipment-panel refresh, and event-11 payload. The pinned `createquip` RNG analysis records eight direct Random call sites and explicitly leaves transitive RNG consumption, `cttypes` load-time replacement, and end-to-end parity unresolved.
+The pinned build 1.368/4 analysis at `research/evidence/native-work-equipment-creation-analysis.json` maps the W6 completion call to `root.createquip(level, work6tar{slot}p0, -1)`, the native maker key, category-scoped ID allocation, stock ownership, equipment-panel refresh, and event-11 payload. The pinned `createquip` RNG analysis records eight direct Random call sites and leaves transitive RNG consumption and end-to-end parity unresolved. Follow-up static analyses now recover the `root.cttypes` constructor values/category indexing/truncation (`research/evidence/native-createquip-cttypes-analysis.json`) and the `equip.get_name`/`equip.initname` name template and suffix-index calls (`research/evidence/native-equip-get-name-analysis.json`). Scene-load replacement of `cttypes` remains unresolved (`research/evidence/native-createquip-cttypes-load-analysis.json`).
 
 ## Change
 
@@ -22,4 +22,4 @@ The pinned build 1.368/4 analysis at `research/evidence/native-work-equipment-cr
 
 ## Remaining gap
 
-Exact W6 category/subtype/effect/condition/name output, original Unity RNG state and cross-system call order, any scene-load override of `root.cttypes`, wall-clock settlement timing, visible inventory conversion, and original-app save/reload behavior remain unresolved. Row 10 remains partial.
+Concrete W6 category/subtype/effect/condition/name output, original Unity RNG state and cross-system call order, any scene-load override of `root.cttypes`, wall-clock settlement timing, visible inventory conversion, and original-app save/reload behavior remain unresolved. The static name format and constructor-default subtype domain are recovered; the generated sample still depends on Unity RNG and the effective `cttypes` value. Row 10 remains partial.

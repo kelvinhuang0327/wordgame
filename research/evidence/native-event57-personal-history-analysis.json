@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HASH_PINNED_EVENT57_PERSONAL_HISTORY_FORMATTER",
+  "target": {
+    "application": "建立門派",
+    "version": "1.368",
+    "build": "4",
+    "unityframework_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e"
+  },
+  "personal_formatter": {
+    "method": "infohistory.re(System.Int32[] list)",
+    "dispatch_table_va": "0x1a9a3ba",
+    "entry_va": "0x1a9a428",
+    "dispatch_halfword": "0x402",
+    "branch_base_va": "0xaf1734",
+    "branch_target_va": "0xaf273c",
+    "input_layout": [
+      "list[0]: year written by person.addhistory",
+      "list[1]: event ID 57",
+      "list[2]: name token person ID",
+      "list[3]: family code, with -1 sentinel",
+      "list[4]: info token person ID",
+      "list[5]: equipment category ID",
+      "list[6]: equipment ID"
+    ],
+    "ordered_output_segments": [
+      "event0 + list[0].ToString() + event1",
+      "name{list[2]}",
+      "eventt570 + (fami{list[3]} + de when list[3] != -1)",
+      "info{list[4]}",
+      "eventt571",
+      "equip{list[5]}_{list[6]}",
+      "eventt572"
+    ],
+    "resource_bindings": {
+      "event0": {
+        "slot_va": "0x1e6af30",
+        "literal_index": 9620,
+        "instruction_sites": [
+          "0xaf277c",
+          "0xaf2780"
+        ],
+        "usage": "localized-resource-key"
+      },
+      "event1": {
+        "slot_va": "0x1e6af40",
+        "literal_index": 9622,
+        "instruction_sites": [
+          "0xaf27c8",
+          "0xaf27cc"
+        ],
+        "usage": "localized-resource-key"
+      },
+      "name": {
+        "slot_va": "0x1e6e478",
+        "literal_index": 11325,
+        "instruction_sites": [
+          "0xaf2824",
+          "0xaf2828"
+        ],
+        "usage": "dynamic-reference-token-prefix"
+      },
+      "eventt570": {
+        "slot_va": "0x1e6b708",
+        "literal_index": 9871,
+        "instruction_sites": [
+          "0xaf2884",
+          "0xaf2888"
+        ],
+        "usage": "localized-resource-key"
+      },
+      "fami": {
+        "slot_va": "0x1e6bd40",
+        "literal_index": 10070,
+        "instruction_sites": [
+          "0xaf28c8",
+          "0xaf28cc"
+        ],
+        "usage": "dynamic-reference-token-prefix"
+      },
+      "de": {
+        "slot_va": "0x1e6a4f0",
+        "literal_index": 9292,
+        "instruction_sites": [
+          "0xaf2908",
+          "0xaf290c"
+        ],
+        "usage": "localized-resource-key"
+      },
+      "info": {
+        "slot_va": "0x1e6cf80",
+        "literal_index": 10654,
+        "instruction_sites": [
+          "0xaf2960",
+          "0xaf2964"
+        ],
+        "usage": "dynamic-reference-token-prefix"
+      },
+      "eventt571": {
+        "slot_va": "0x1e6b710",
+        "literal_index": 9872,
+        "instruction_sites": [
+          "0xaf9860",
+          "0xaf9864"
+        ],
+        "usage": "localized-resource-key"
+      },
+      "equip": {
+        "slot_va": "0x1e6ace8",
+        "literal_index": 9547,
+        "instruction_sites": [
+          "0xaf98c0",
+          "0xaf98c4"
+        ],
+        "usage": "dynamic-reference-token-prefix"
+      },
+      "underscore": {
+        "slot_va": "0x1e681c0",
+        "literal_index": 8166,
+        "instruction_sites": [
+          "0xaf98cc",
+          "0xaf98d0"
+        ],
+        "usage": "separator"
+      },
+      "eventt572": {
+        "slot_va": "0x1e6b738",
+        "literal_index": 9877,
+        "instruction_sites": [
+          "0xaf9904",
+          "0xaf9908"
+        ],
+        "usage": "localized-resource-key"
+      }
+    },
+    "localized_text": {
+      "eventt570": "被",
+      "eventt571": "設計陷害，裝備法寶",
+      "eventt572": "因擋下致命一擊而損毀"
+    },
+    "family_sentinel_branch": {
+      "load_pc": "0xaf2858",
+      "comparison": "list[3] + 1 == 0",
+      "sentinel": -1,
+      "sentinel_path": "stores eventt570 directly at output index 2, omitting fami and de"
+    },
+    "raw_arm64_words": {
+      "0xaf1734": "0xf0009a08",
+      "0xaf1738": "0x91094108",
+      "0xaf2858": "0xb842cec9",
+      "0xaf2864": "0x3100053f",
+      "0xaf2868": "0x54037b00",
+      "0xaf98e0": "0x940c1d3a",
+      "0xaf98ec": "0x528000a1",
+      "0xaf9924": "0x528000c1"
+    }
+  },
+  "person_adday_personal_writers": [
+    {
+      "event_id_store_pc": "0xb13074",
+      "array_length": 7,
+      "addhistory_call_pc": "0xb130d4",
+      "addhistory_owner_register": "X21"
+    },
+    {
+      "event_id_store_pc": "0xb1b424",
+      "array_length": 7,
+      "addhistory_call_pc": "0xb1b4ac",
+      "addhistory_owner_register": "X21"
+    },
+    {
+      "event_id_store_pc": "0xb1b4e0",
+      "array_length": 7,
+      "addhistory_call_pc": "0xb1b568",
+      "addhistory_owner_register": "X19"
+    }
+  ],
+  "sect_writer_boundary": {
+    "observed_event57_sites": [
+      "0xb13100",
+      "0xb1b5a4"
+    ],
+    "addhistorya_call_sites": [
+      "0xb13164",
+      "0xb1b630"
+    ],
+    "status": "separate from the personal-history formatter and not modeled here"
+  },
+  "saved_row_schema": {
+    "source": "research/evidence/native-person-history-year-analysis.json",
+    "source_sha256": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+    "persons_log_shape": "[ownerPersonId, nativeYear, 57, namePersonId, familyCode, infoPersonId, equipmentCategoryId, equipmentId]",
+    "archive_payload_after_header": "[57, namePersonId, familyCode, infoPersonId, equipmentCategoryId, equipmentId]"
+  },
+  "expiry_route_separation": {
+    "expiry_handler_va": "0xb0febc",
+    "shared_tail_va": "0xb12df4",
+    "history_write_in_expiry_handler": false,
+    "source": "research/evidence/native-guest-event57-expiry-disassembly.txt",
+    "source_sha256": "00cdca59998fcb946d21cfeaa73b73491110b61e29edd73dd84004eef7dde290"
+  },
+  "source_hashes": {
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+    "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
+    ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+    "research/evidence/native-person-history-year-analysis.json": "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
+    "research/evidence/native-guest-event57-expiry-disassembly.txt": "00cdca59998fcb946d21cfeaa73b73491110b61e29edd73dd84004eef7dde290",
+    "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad"
+  },
+  "limitations": [
+    "The formatter mapping is static evidence; the original app was not operated and display parity is not claimed.",
+    "The three personal writer clusters are identified, but their trigger-to-prototype relationships and all runtime owner values are not established.",
+    "The separate sect-history event-57 formatter and save lifecycle remain unresolved.",
+    "The prototype renderer only emits an equipment name when the referenced item has a uniquely resolvable saved name; otherwise it fails closed."
+  ]
+}

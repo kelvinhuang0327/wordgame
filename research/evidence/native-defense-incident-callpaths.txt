@@ -248,11 +248,22 @@ both directions. If the caller entered `person.addday` through the same type1
 The surrounding path first checks current tags 4, 12, and 13 and, when none are
 present, examines a live current.partner. A partner with neither tag 4 nor 12,
 job other than 1, and level_l less than or equal to the current person diverts
-to 0x00B216C0. At 0x00B13DF4, tag 0 selects denominator 720 instead of 3600;
-tag 9 multiplies that denominator by 10. When the resulting first random sample
-is below its reciprocal and current age is at least 15, control diverts to
-0x00B14AF4; otherwise it reaches the flag-30/par0 gift check. The full behavior
-of the 0x00B216C0 diversion and refriends path is not yet integrated.
+to 0x00B216C0. At 0x00B13DF4, `Contains(0)` selects D1, whose MOVZ/MOVK bit
+pattern decodes to 704.0000000037253; when tag 0 is absent, D0 decodes to
+3584.0000000037253. Tag 9 multiplies the selected denominator by the
+instruction-list constant 8.000000000465661. The earlier 720/3600 and factor-
+of-10 summaries were incorrect. When the resulting first random sample is
+below its reciprocal and current age is at least 15, control diverts to
+0x00B14AF4; otherwise it reaches the flag-30/par0 gift check. At 0x00B14AF4,
+the method selects an index from current.refriends using Random.Range(0,
+Count + 1.0f - 0.01f), truncates it, and diverts indices at or beyond Count to
+0x00B153A4. For an in-range ID it resolves the person and checks whether that
+person's friends list contains the current ID. A miss calls
+List<int>.Remove(item) at 0x00B16000, passing the selected index value held in
+W21; it removes the first current.refriends value equal to that index, when
+present, then returns through the 0x00B0D37C epilogue. It does not use
+RemoveAt(index). The reciprocal-friend continuation at 0x00B14BD4 and the
+other 0x00B153A4 routes remain unresolved.
 
 After an equip is returned, `person.addday` records event type 179 with the
 current and par0 IDs plus equip.type and equip.id in root history and both
@@ -281,8 +292,18 @@ unknown native call gate is not wired into routine xun processing.
 
 The new-guest event's complete type1 outcomes, `root.freeequip`'s within-category
 enumeration order, timing relative to the native daily person iteration, the
-0x00B216C0 diversion, the complete `refriends` schedule, and Unity's runtime
-random stream remain unresolved. The inner `person.ccond` criteria are only
+remaining `refriends` routes, and Unity's runtime random stream remain
+unresolved. The prototype applies the recovered 1/3600 trigger, lvuptime,
+level, job, tag, and live-partner gates before the mapped 0x00B216C0 body. Its
+known fallthrough computes the exact tag-0/tag-9 denominator (704.0000000037253
+or 3584.0000000037253, then the recovered 8.000000000465661 multiplier). The
+age-15 high-rate branch models `List<int>.Remove(selected-index-value)` when
+the candidate's known friends list lacks the source ID; empty/extra indices,
+missing records or lists, and the reciprocal-friend route remain unresolved.
+The ordinary flag-30/par0 gift route now models the unique known equipment
+owner transfer, both fallin calls, history rows, and adjacent rare-refriend
+prefix when inputs are complete; later adday bodies remain unresolved at their
+recorded branch boundaries. The inner `person.ccond` criteria are only
 partially mapped. This is static binary evidence plus local prototype tests,
 not an original-app runtime comparison. The type-0 raw-key loss formula is now
 connected to root.addday for annual boundaries, enabled targets, and known

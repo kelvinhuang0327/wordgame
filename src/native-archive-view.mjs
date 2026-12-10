@@ -3,9 +3,9 @@ import {
   NATIVE_HISTORY_SHARED_RESOURCES,
 } from './native-history-resource-candidates.mjs';
 import { NATIVE_PERSON_FACE_TABLES } from './native-person-appearance.mjs';
+import { NATIVE_FAMILY_NAMES } from './data.mjs';
 
 export const NATIVE_ARCHIVE_PAGE_SIZE = 50;
-const NATIVE_BOOK_WRITE_XUNS = 360;
 const NATIVE_PERSON_EQUIPMENT_SLOT_COUNT = 5;
 
 // These keys are confirmed in infohistory.re branch bodies. person.addhistory
@@ -45,6 +45,20 @@ const PERSONAL_FORMATTER_RESOURCE_KEYS = Object.freeze({
     Object.freeze({ key: 'de', condition: '事件 56 個人記事家族尾字' }),
     Object.freeze({ key: 'info', condition: '事件 56 以 list[4] 組成攻擊者姓名', dynamicToken: true }),
     Object.freeze({ key: 'eventt561', condition: '事件 56 個人記事受傷結果尾句' }),
+  ]),
+  // Hash-pinned infohistory.re event-57 formatter. The rows use the same
+  // seven-value writer input; the last two values resolve equip{type}_{id}.
+  57: Object.freeze([
+    Object.freeze({ key: 'event0', condition: '事件 57 個人記事年份前綴' }),
+    Object.freeze({ key: 'event1', condition: '事件 57 個人記事年份單位' }),
+    Object.freeze({ key: 'name', condition: '事件 57 以 list[2] 組成姓名', dynamicToken: true }),
+    Object.freeze({ key: 'eventt570', condition: '事件 57 受陷害起句' }),
+    Object.freeze({ key: 'fami', condition: '事件 57 在 list[3] 不為 -1 時組成 fami{家族碼}', dynamicToken: true }),
+    Object.freeze({ key: 'de', condition: '事件 57 在 list[3] 不為 -1 時讀取的家族稱屬助詞' }),
+    Object.freeze({ key: 'info', condition: '事件 57 以 list[4] 組成 info{人物 ID}', dynamicToken: true }),
+    Object.freeze({ key: 'eventt571', condition: '事件 57 法寶受損前因' }),
+    Object.freeze({ key: 'equip', condition: '事件 57 以 list[5]、list[6] 組成 equip{類別}_{法寶 ID}', dynamicToken: true }),
+    Object.freeze({ key: 'eventt572', condition: '事件 57 法寶受損結果' }),
   ]),
   29: Object.freeze([
     Object.freeze({ key: 'event0', condition: '事件 29 個人記事年份前綴' }),
@@ -249,6 +263,9 @@ const PERSONAL_FORMATTER_RESOURCE_KEYS = Object.freeze({
     Object.freeze({ key: 'event0', condition: '事件 79 分支無條件讀取的年份前綴' }),
     Object.freeze({ key: 'event1', condition: '事件 79 分支無條件讀取的年份單位' }),
     Object.freeze({ key: 'eventt780', condition: '事件 79 分支無條件讀取的道侶記事前綴' }),
+    Object.freeze({ key: 'fami', condition: '事件 79 在 list[2] 不為 -1 時組成 fami{家族碼}', dynamicToken: true }),
+    Object.freeze({ key: 'de', condition: '事件 79 在 list[2] 不為 -1 時讀取家族稱屬助詞' }),
+    Object.freeze({ key: 'name', condition: '事件 79 以 list[3] 組成伴侶姓名', dynamicToken: true }),
     Object.freeze({ key: 'ieventt790', condition: '事件 79 分支輸出陣列第三段的拒絕結果尾句' }),
   ]),
   80: Object.freeze([
@@ -313,6 +330,11 @@ const PERSONAL_FORMATTER_RESOURCE_KEYS = Object.freeze({
     Object.freeze({ key: 'event1', condition: '事件 68 分支無條件讀取的年份單位' }),
     Object.freeze({ key: 'eventt680', condition: '事件 68 分支無條件讀取的關係前綴' }),
     Object.freeze({ key: 'eventt681', condition: '事件 68 輸入長度至少 3 時讀取' }),
+  ]),
+  67: Object.freeze([
+    Object.freeze({ key: 'event0', condition: '事件 67 個人記事年份前綴' }),
+    Object.freeze({ key: 'event1', condition: '事件 67 個人記事年份單位' }),
+    Object.freeze({ key: 'eventt670', condition: '事件 67 唯一輸出段的失蹤記事文案' }),
   ]),
   93: Object.freeze([
     Object.freeze({ key: 'event0', condition: '事件 93 個人記事中的年份前綴' }),
@@ -517,6 +539,17 @@ const PERSONAL_FORMATTER_RESOURCE_KEYS = Object.freeze({
     Object.freeze({ key: 'eventt1421', condition: '事件 142 輸出第五段的贈送法器敘述' }),
     Object.freeze({ key: 'equip', condition: '事件 142 以 list[4]、list[5] 組成 equip{類別}_{法器 ID}', dynamicToken: true }),
   ]),
+  // Hash-pinned infohistory.re event-179 branch 0x00B01E60 emits the five
+  // formatter slots [date, name{list[2]}, eventt1790, name{list[3]},
+  // equip{list[4]}_{list[5]}].
+  179: Object.freeze([
+    Object.freeze({ key: 'event0', condition: '事件 179 分支讀取的年份前綴' }),
+    Object.freeze({ key: 'event1', condition: '事件 179 分支讀取的年份單位' }),
+    Object.freeze({ key: 'name', condition: '事件 179 以 list[2] 組成來源人物姓名', dynamicToken: true }),
+    Object.freeze({ key: 'eventt1790', condition: '事件 179 輸出第三段的贈送恩人文案' }),
+    Object.freeze({ key: 'name', condition: '事件 179 以 list[3] 組成收受人物姓名', dynamicToken: true }),
+    Object.freeze({ key: 'equip', condition: '事件 179 以 list[4]、list[5] 組成 equip{類別}_{法器 ID}', dynamicToken: true }),
+  ]),
   143: Object.freeze([
     Object.freeze({ key: 'event0', condition: '事件 143 分支無條件讀取的年份前綴' }),
     Object.freeze({ key: 'event1', condition: '事件 143 分支無條件讀取的年份單位' }),
@@ -532,6 +565,14 @@ const PERSONAL_FORMATTER_RESOURCE_KEYS = Object.freeze({
     Object.freeze({ key: 'eventt1430', condition: '事件 144 輸出第二段的「被」' }),
     Object.freeze({ key: 'name', condition: '事件 144 以 list[3] 組成來源人物姓名', dynamicToken: true }),
     Object.freeze({ key: 'eventt1440', condition: '事件 144 輸出第四段的亡夫替身敘述' }),
+  ]),
+  147: Object.freeze([
+    Object.freeze({ key: 'event0', condition: '事件 147 分支無條件讀取的年份前綴' }),
+    Object.freeze({ key: 'event1', condition: '事件 147 分支無條件讀取的年份單位' }),
+    Object.freeze({ key: 'name', condition: '事件 147 以 list[2] 組成服藥者姓名', dynamicToken: true }),
+    Object.freeze({ key: 'eventt1470', condition: '事件 147 輸出第三段的甦醒與道侶描述' }),
+    Object.freeze({ key: 'name', condition: '事件 147 以 list[3] 組成道侶姓名', dynamicToken: true }),
+    Object.freeze({ key: 'eventt1471', condition: '事件 147 輸出第五段的放手與尋求人生描述' }),
   ]),
   148: Object.freeze([
     Object.freeze({ key: 'event0', condition: '事件 148 分支無條件讀取的年份前綴' }),
@@ -759,8 +800,7 @@ function projectNativePersonScalars(source, person, {
   const copyWritingProgress = (localValue) => {
     const hasSourceValue = Object.hasOwn(source, '_writenum');
     const sourceValue = hasSourceValue ? source._writenum : 0;
-    if (!nativeInt32(sourceValue) || sourceValue < 0 || sourceValue >= NATIVE_BOOK_WRITE_XUNS
-      || !nativeInt32(localValue) || localValue < 0 || localValue >= NATIVE_BOOK_WRITE_XUNS) return false;
+    if (!nativeInt32(sourceValue) || !nativeInt32(localValue)) return false;
     if (sourceValue === localValue) return false;
     // The importer applies the native Int32 default of zero to an omitted
     // counter. Preserve omission while it remains zero, but serialize a later
@@ -815,6 +855,10 @@ function projectNativePersonScalars(source, person, {
     }
   }
   copyFloat32('_lvupsrate', person.nativeLvupsrate, true);
+  // person.cday marks the person row dirty before refreshing this cache.
+  if (person.nativeLvupdrateKnown === true) {
+    copyFloat32('_lvupdrate', person.nativeLvupdrate, true);
+  }
   copyInt32('_level_l', person.nativeLevelL, true);
   copyInt32('_level_s', person.nativeLevelS, true);
   copyInt32('lvuptime', person.nativeLvupTime);
@@ -829,7 +873,7 @@ function projectNativePersonScalars(source, person, {
   copyInt32('_fami', person.fami, true);
   copyNonnegativeInt32('_age', person.age, true);
   copyNonnegativeInt32('_agecount', person.agecount, true);
-  copyNonnegativeInt32('_agedrug', person.agedrug, true);
+  copyInt32('_agedrug', person.agedrug, true);
   copyNonnegativeInt32('_eventtime', person.eventTime, true);
   copyInt32('eventnum', person.eventNum);
   if (!partnerSetterTargetAmbiguous && person.nativePartnerKnown === true && Object.hasOwn(source, 'partner')
@@ -889,9 +933,12 @@ function projectNativePersonScalars(source, person, {
   copyBoolean('ispet', person.isPet);
   copyBoolean('onevent', person.onevent);
   copyBoolean('nomoney', person.nomoney);
-  copyBoolean('onchange', person.nativeOnChange);
+  // Imported dirty bits are authoritative when already set. Some local game
+  // snapshots keep nativeOnChange=false after an export, so blindly copying
+  // that stale scalar would erase a setter side effect from the archive.
+  copyBoolean('onchange', source.onchange === true || person.nativeOnChange);
   copyBoolean('_onstar', person.nativeOnStar);
-  copyBoolean('born', person.nativeBorn);
+  if (person.nativeBornKnown !== false) copyBoolean('born', person.nativeBorn);
   copyBoolean('dojob1', person.nativeDojob1);
   // person.set_fami and the mapped relation setters mark onchange. Preserve
   // that side effect when exact family or relation fields change in a copy.
@@ -965,7 +1012,9 @@ const NATIVE_EQUIPMENT_SUBTYPE_LIMITS = Object.freeze([4, 4, 4, 4, 6]);
 
 /** Build a complete equip row only for generated gear with explicit native defaults. */
 function projectNativeGeneratedEquipmentRecord(item) {
-  if (item?.nativeSaveRecordProjectable !== true
+  if (item?.nativeSaveRecordProjectable !== true || item?.nativeMarKnown === false
+    || item?.nativeSoulKnown === false || item?.nativeSoulbKnown === false
+    || item?.nativeType1Known === false || item?.nativeEquipmentLevelKnown === false
     || !nativeInt32(item.categoryId) || item.categoryId < 0 || item.categoryId >= 5
     || !nativeInt32(item.nativeId) || item.nativeId < 0
     || !nativeInt32(item.nativeType1) || item.nativeType1 < 0 || item.nativeType1 >= NATIVE_EQUIPMENT_SUBTYPE_LIMITS[item.categoryId]
@@ -1003,6 +1052,21 @@ function projectNativeGeneratedEquipmentRecord(item) {
     facekey: [...item.facekey],
     facevalue: [...item.facevalue],
   };
+}
+
+function sameNativeEquipmentRecord(left, right) {
+  if (Object.is(left, right)) return true;
+  if (left === null || right === null || typeof left !== typeof right) return false;
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return Array.isArray(left) && Array.isArray(right) && left.length === right.length
+      && left.every((value, index) => sameNativeEquipmentRecord(value, right[index]));
+  }
+  if (typeof left !== 'object') return false;
+  const leftKeys = Object.keys(left);
+  const rightKeys = Object.keys(right);
+  return leftKeys.length === rightKeys.length
+    && leftKeys.every((key) => Object.hasOwn(right, key)
+      && sameNativeEquipmentRecord(left[key], right[key]));
 }
 
 const NATIVE_STORED_EQUIPMENT_FACE_FIXED_VALUES = Object.freeze({
@@ -1061,7 +1125,7 @@ function orderNativePersonRecordFields(record) {
   return ordered;
 }
 
-function sparseLoadRepairPersonCandidateRecord(person) {
+function sparseLoadRepairPersonCandidateRecord(person, { includeDeadSnapshot = false } = {}) {
   const nameParts = person?.nativeNameParts;
   const tags = person?.tags;
   const linggenFlags = person?.nativeLinggenFlags;
@@ -1099,8 +1163,9 @@ function sparseLoadRepairPersonCandidateRecord(person) {
     && Array.isArray(person.nativeFaceValue) && person.nativeFaceValue.every(nativeInt32)
     && person.nativeFaceKey.length === person.nativeFaceValue.length;
   const partnerId = person?.partnerId === null ? -1 : person?.partnerId;
+  const knownLiveValue = person?.alive === true || (includeDeadSnapshot && person?.alive === false);
   if (person?.nativeCreationCoverage !== 'partial-root-loadgame-creatperson-repair'
-    || person.alive !== true || person.nativeLiveKnown !== true
+    || !knownLiveValue || person.nativeLiveKnown !== true
     || person.nativeOnChange !== true || person.nativeSexKnown !== true || person.sexCode !== 3
     || person.nativeLevelKnown !== true || person.nativeLevelL !== 0 || person.nativeLevelS !== 0
     || person.nativeLinggenDataKnown !== true || !nativeInt32(person.linggenId) || person.linggenId < 0
@@ -1119,7 +1184,7 @@ function sparseLoadRepairPersonCandidateRecord(person) {
     id: person.id,
     namel: nameParts.namel,
     namef: nameParts.namef,
-    _live: true,
+    _live: person.alive,
     onchange: true,
     _sex: person.sexCode,
     _level_l: person.nativeLevelL,
@@ -1168,8 +1233,9 @@ function sparseLoadRepairPersonCandidateRecord(person) {
     // empty flags list and has no addflag/list-store in its mapped helpers.
     ...(Array.isArray(person.nativeFlags) && person.nativeFlags.every(nativeInt32)
       ? { flags: [...person.nativeFlags] } : {}),
-    // person..ctor creates empty facekey/facevalue lists; on the mapped sparse
-    // repair route, scanned creator/helpers do not mutate either custom list.
+    // person..ctor creates empty facekey/facevalue lists; the mapped sparse
+    // repair creator/helpers and post-repair savenewface queue path have no
+    // direct access to these lists. Other indirect/later writers remain unknown.
     // They are separate from persons_face appearance vectors.
     ...(constructorFaceListsKnown ? {
       facekey: [...person.nativeFaceKey],
@@ -1183,11 +1249,12 @@ function sparseLoadRepairPersonCandidateRecord(person) {
     // person.history is a runtime List<Int32[]>; it is absent from every
     // live-person JSON row in the observed same-build native save. Its event
     // payloads use persons_log.sa, so never add a history key to this row.
-    // The separate _history string cache is serialized, but later cache
-    // population for repaired people remains unproven.
-    ...(person.nativeHistoryContainersKnown === true
-      && Array.isArray(person.nativeHistoryEvents) && person.nativeHistoryEvents.length === 0
-      ? { _history: [] } : {}),
+    // Same-build Cpp2IL Assembly-CSharp source has no direct _history access
+    // outside its declaration. Personal events append to runtime history at
+    // +0x50 and persons_log, so a constructor-known fresh cache stays empty.
+    // Imported non-empty caches and reflection/other-assembly writers remain
+    // outside this candidate's provenance.
+    ...(person.nativeHistoryContainersKnown === true ? { _history: [] } : {}),
     // These remaining constructor/creator values are emitted only when their
     // current native provenance is independently known. Their absence keeps
     // the row explicitly partial instead of guessing secondary creator data.
@@ -1204,7 +1271,8 @@ function sparseLoadRepairPersonCandidateRecord(person) {
       ? { _pet: person.nativePetId } : {}),
     ...(person.nativeLegacyIdKnown === true && nativeInt32(person.nativeLegacyId) && person.nativeLegacyId >= -1
       ? { _legacy: person.nativeLegacyId } : {}),
-    ...(person.nativeBorn === true || person.nativeBorn === false ? { born: person.nativeBorn } : {}),
+    ...(person.nativeBornKnown !== false
+      && (person.nativeBorn === true || person.nativeBorn === false) ? { born: person.nativeBorn } : {}),
     ...(nativeInt32(person.nativeLvupTime) ? { lvuptime: person.nativeLvupTime } : {}),
     ...(person.nativeExpSpeedProjectionKnown === true && nativeFloat32(person.nativeExpSpeed)
       ? { _expspeed: Math.fround(person.nativeExpSpeed) } : {}),
@@ -1222,8 +1290,7 @@ function sparseLoadRepairPersonCandidateRecord(person) {
       _work: [...person.nativeWork],
       _lg_work: [...person.nativeLinggenWork],
     } : {}),
-    ...(nativeInt32(person.nativeBookWriteProgress) && person.nativeBookWriteProgress >= 0
-      && person.nativeBookWriteProgress < NATIVE_BOOK_WRITE_XUNS
+    ...(nativeInt32(person.nativeBookWriteProgress)
       ? { _writenum: person.nativeBookWriteProgress } : {}),
     ...(Array.isArray(person.nativeBookIds) && person.nativeBookIds.every(nativeInt32)
       ? { books: [...person.nativeBookIds] } : {}),
@@ -1270,6 +1337,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
   const skippedEquipmentSlotIds = new Set();
   const projectedEquipmentOwnerKeys = new Set();
   const skippedEquipmentOwnerKeys = new Set();
+  const projectedEquipmentRepairKeys = new Set();
   const projectedDeathRelationPersonIds = new Set();
   const skippedDeathRelationPersonIds = new Set();
   const projectedPersonalHistoryRows = new Set();
@@ -1290,6 +1358,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
     skippedEquipmentSlotIds,
     projectedEquipmentOwnerKeys,
     skippedEquipmentOwnerKeys,
+    projectedEquipmentRepairKeys,
     projectedDeathRelationPersonIds,
     skippedDeathRelationPersonIds,
     projectedPersonalHistoryRows,
@@ -1326,6 +1395,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
   const skippedEquipmentFaceKeys = new Set();
   const projectedDeadRecordEncodings = sourceDeadRecordEncodings;
   const effectiveEquipmentRowsByKey = new Map();
+  const sourceEquipmentRowCountsByKey = new Map();
   const effectiveOwnedRowsByPersonId = new Map();
   for (let categoryId = 0; categoryId < 5; categoryId += 1) {
     const tableName = `equips${categoryId}_n_value`;
@@ -1337,12 +1407,18 @@ export function projectNativeDeadPersonArchive(archive, game) {
     });
     for (const [nativeId, index] of lastIndexById) {
       const row = sourceRows[index];
+      const key = `${categoryId}:${nativeId}`;
       const source = { categoryId, nativeId, tableName, index, row };
-      effectiveEquipmentRowsByKey.set(`${categoryId}:${nativeId}`, source);
+      effectiveEquipmentRowsByKey.set(key, source);
       if (!Number.isInteger(row?._owner) || row._owner < 0) continue;
       const ownedRows = effectiveOwnedRowsByPersonId.get(row._owner) ?? [];
       ownedRows.push(source);
       effectiveOwnedRowsByPersonId.set(row._owner, ownedRows);
+    }
+    for (const row of sourceRows) {
+      if (!Number.isInteger(row?.id) || row.id < 0) continue;
+      const key = `${categoryId}:${row.id}`;
+      sourceEquipmentRowCountsByKey.set(key, (sourceEquipmentRowCountsByKey.get(key) ?? 0) + 1);
     }
   }
 
@@ -1368,8 +1444,18 @@ export function projectNativeDeadPersonArchive(archive, game) {
     const validEncodingSource = Array.isArray(sourceTable?.records)
       && Array.isArray(encodings) && encodings.length === sourceTable.records.length
       && encodings.length > 0 && encodings.every((encoding) => encoding === 'json-string');
-    if (!row || candidateCounts.get(key) !== 1 || effectiveEquipmentRowsByKey.has(key)
-      || !validEncodingSource) {
+    if (!row || candidateCounts.get(key) !== 1 || !validEncodingSource) {
+      skippedNewEquipmentKeys.add(key);
+      continue;
+    }
+    const existing = effectiveEquipmentRowsByKey.get(key);
+    if (existing) {
+      const isExactUniqueSourceRow = sourceEquipmentRowCountsByKey.get(key) === 1
+        && existing.categoryId === item.categoryId
+        && existing.nativeId === item.nativeId
+        && existing.tableName === tableName
+        && sameNativeEquipmentRecord(existing.row, row);
+      if (isExactUniqueSourceRow) continue;
       skippedNewEquipmentKeys.add(key);
       continue;
     }
@@ -1628,7 +1714,13 @@ export function projectNativeDeadPersonArchive(archive, game) {
 
   for (const id of queuedIds) {
     const person = peopleById.get(id);
-    const source = person?.nativeImportedRecord;
+    let source = person?.nativeImportedRecord;
+    if (!source || source.id !== id) {
+      // root.qsavegame serializes the queued dns.persons object itself. For
+      // the narrow loadgame repair route, reuse the same provenance-gated
+      // partial row builder used by the live roster projection.
+      source = sparseLoadRepairPersonCandidateRecord(person, { includeDeadSnapshot: true });
+    }
     if (!source || source.id !== id) {
       skippedIds.add(id);
       continue;
@@ -1657,7 +1749,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
     const projected = {
       ...equipmentProjection.record,
       _live: Boolean(person.alive),
-      onchange: scalarProjection.nativeSetterChanged
+      onchange: scalarProjection.nativeSetterChanged || source.onchange === true
         ? true
         : typeof person.nativeOnChange === 'boolean' ? person.nativeOnChange : true,
     };
@@ -1714,6 +1806,31 @@ export function projectNativeDeadPersonArchive(archive, game) {
     }
     projectedTable.records[source.index] = { ...source.row, _owner: item.nativeOwner };
     projectedEquipmentOwnerKeys.add(key);
+  }
+
+  // root.repair clears equip.mar and writes equip.onchange=true. When the
+  // imported item's known damage flag has changed from the effective source
+  // row's true value to false, project those exact writes into a copied row.
+  // Do not touch soulb: the same-build field declaration places it at +0x29,
+  // while repair's +0x28 store is equip.onchange.
+  for (const item of equipmentByNativeKey.values()) {
+    if (item.nativeMarKnown !== true || item.mar !== false) continue;
+    const key = `${item.categoryId}:${item.nativeId}`;
+    const source = effectiveEquipmentRowsByKey.get(key);
+    if (!source || source.row?.mar !== true) continue;
+    let projectedTable = projectedEquipmentTables.get(source.tableName);
+    if (!projectedTable) {
+      const sourceTable = archive[source.tableName];
+      projectedTable = { ...sourceTable, records: [...sourceTable.records] };
+      projectedEquipmentTables.set(source.tableName, projectedTable);
+    }
+    const currentRow = projectedTable.records[source.index];
+    projectedTable.records[source.index] = {
+      ...currentRow,
+      mar: false,
+      onchange: true,
+    };
+    projectedEquipmentRepairKeys.add(key);
   }
 
   // person.reladead writes only _feel for events 48/49, _level_s for event
@@ -1795,7 +1912,10 @@ export function projectNativeDeadPersonArchive(archive, game) {
   for (const [personIndex, person] of (Array.isArray(game?.disciples) ? game.disciples : []).entries()) {
     if (!nativeInt32(person?.id) || person.id < 0 || !Array.isArray(person.nativeHistoryEvents)) continue;
     for (const [eventIndex, event] of person.nativeHistoryEvents.entries()) {
-      if (![71, 87, 88, 117, 118, 119, 121, 122, 123, 125, 138, 103, 104, 107, 108, 109].includes(event?.eventId)) continue;
+      if (![35, 36, 37, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 65, 66, 67, 68, 69, 70, 71, 78, 79, 80, 91, 92, 93, 179,
+        87, 88, 112, 115, 117, 118, 119, 121, 122, 123, 125, 138, 139, 142, 143, 144, 147, 148,
+        2, 7, 17, 18, 19, 20, 21, 22, 59, 97, 102, 103, 104, 107, 108, 109, 110, 111]
+        .includes(event?.eventId)) continue;
       // Imported rows already exist in the retained native archive. Only
       // append new local events; duplicating imported rows changes native order.
       if (Number.isSafeInteger(event.nativeImportedArchiveRowIndex)
@@ -1818,12 +1938,289 @@ export function projectNativeDeadPersonArchive(archive, game) {
         && (event.eventId === 103 || event.eventId === 104
           ? event.payload[1] !== event.payload[2] && [event.payload[1], event.payload[2]].includes(person.id)
           : event.eventId === 107 || event.payload[1] === person.id);
-      const validExilePayload = commonValid && event.eventId === 125
+      const validAddayPar0GiftPayload = commonValid && event.eventId === 179
+        && event.historyKind === 'native-adday-par0-gift'
+        && nativePayload.length === 6
+        && Array.isArray(event.payload) && event.payload.length === 5
+        && event.payload.every(nativeInt32) && event.payload[0] === 179
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && nativeInt32(event.recipientPersonId) && event.recipientPersonId >= 0
+        && event.sourcePersonId !== event.recipientPersonId
+        && event.payload[1] === event.sourcePersonId
+        && event.payload[2] === event.recipientPersonId
+        && nativeInt32(event.equipmentType) && event.payload[3] === event.equipmentType
+        && nativeInt32(event.equipmentId) && event.equipmentId >= 0
+        && event.payload[4] === event.equipmentId
+        && (person.id === event.sourcePersonId || person.id === event.recipientPersonId)
+        && event.historyPersonId === person.id
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validRelationshipDeparturePayload = commonValid && [68, 125].includes(event.eventId)
         && nativePayload.length === 4
         && nativeInt32(event.relationCode) && [-1, 0, 1, 2, 3, 4, 5].includes(event.relationCode)
         && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
-        && nativePayload[1] === 125
+        && nativePayload[1] === event.eventId
         && nativePayload[2] === event.relationCode && nativePayload[3] === event.sourcePersonId;
+      const validDeathRelationshipPayload = commonValid && [47, 48, 49].includes(event.eventId)
+        && nativePayload.length === 4
+        && nativeInt32(event.relatedPersonId) && event.relatedPersonId === person.id
+        && nativeInt32(event.relationCode) && [-1, 0, 1, 2, 3, 4, 5].includes(event.relationCode)
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && nativePayload[1] === event.eventId
+        && nativePayload[2] === event.relationCode && nativePayload[3] === event.sourcePersonId;
+      const validAutoRecruitmentPersonalPayload = commonValid && [51, 52, 53].includes(event.eventId)
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === event.eventId
+        && event.payload[1] >= 0 && event.payload[2] >= 0
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index])
+        && (event.eventId === 51
+          ? event.payload[2] !== person.id
+          : event.payload[1] === person.id && event.payload[2] !== person.id);
+      const validRelationshipCallbackPersonalPayload = commonValid
+        && [35, 36, 37, 78, 79, 80].includes(event.eventId)
+        && nativePayload.length === event.payload?.length + 1
+        && Array.isArray(event.payload) && event.payload.every(nativeInt32)
+        && event.payload[0] === event.eventId
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index])
+        && ([35, 36].includes(event.eventId)
+          ? event.payload.length === 2 && event.payload[1] >= 0 && event.payload[1] !== person.id
+          : [37, 80].includes(event.eventId)
+            ? event.payload.length === 3 && event.payload[1] >= 0
+              && event.payload[2] >= 0 && event.payload[2] !== person.id
+            : event.payload.length === 3
+              && (event.payload[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, event.payload[1]))
+              && event.payload[2] >= 0 && event.payload[2] !== person.id);
+      const validEvent58Payload = commonValid && event.eventId === 58
+        && nativePayload.length === 5
+        && Array.isArray(event.payload) && event.payload.length === 4
+        && event.payload.every(nativeInt32) && event.payload[0] === 58
+        && event.payload[1] === person.id
+        && event.payload[2] >= 0 && event.payload[2] <= 7
+        && event.payload[3] >= 0
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent65Payload = commonValid && event.eventId === 65
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 65
+        && (event.payload[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, event.payload[1]))
+        && event.payload[2] >= 0 && event.payload[2] !== person.id
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent66Payload = commonValid && event.eventId === 66
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 66
+        && event.payload[1] === -1 && event.payload[2] >= 0 && event.payload[2] !== person.id
+        && event.historyPersonId === person.id && event.sourcePersonId === event.payload[2]
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent69Payload = commonValid && event.eventId === 69
+        && nativePayload.length === 2
+        && Array.isArray(event.payload) && event.payload.length === 1
+        && event.payload[0] === 69 && nativePayload[1] === 69;
+      const validEvent67Payload = commonValid && event.eventId === 67
+        && nativePayload.length === 2
+        && Array.isArray(event.payload) && event.payload.length === 1
+        && event.payload[0] === 67 && nativePayload[1] === 67;
+      const validEvent54Payload = commonValid && event.eventId === 54
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 54
+        && event.payload[1] >= 4 && event.payload[1] <= 6
+        && event.payload[2] >= 0 && event.payload[2] !== person.id
+        && event.sourcePersonId === person.id
+        && event.createdPersonId === event.payload[2]
+        && event.familyCode === event.payload[1]
+        && event.personId === event.payload[2]
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent56Payload = commonValid && event.eventId === 56
+        && nativePayload.length === 5
+        && Array.isArray(event.payload) && event.payload.length === 4
+        && event.payload.every(nativeInt32) && event.payload[0] === 56
+        && event.payload[1] === person.id && event.payload[1] >= 0
+        && event.payload[2] >= 0 && event.payload[2] <= 7
+        && event.payload[3] >= 0 && event.payload[3] !== person.id
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent57Payload = commonValid && event.eventId === 57
+        && nativePayload.length === 7
+        && Array.isArray(event.payload) && event.payload.length === 6
+        && event.payload.every(nativeInt32) && event.payload[0] === 57
+        && event.payload[1] >= 0
+        && (event.payload[2] === -1 || (event.payload[2] >= 0 && event.payload[2] <= 7))
+        && event.payload[3] >= 0
+        && event.payload[4] >= 0 && event.payload[4] < NATIVE_PERSON_EQUIPMENT_SLOT_COUNT
+        && event.payload[5] >= 0
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent55Payload = commonValid && event.eventId === 55
+        && nativePayload.length === 7
+        && Array.isArray(event.payload) && event.payload.length === 6
+        && event.payload.every(nativeInt32) && event.payload[0] === 55
+        && (event.payload[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, event.payload[1]))
+        && event.payload[2] >= 0 && event.payload[3] === person.id
+        && event.payload[2] !== person.id
+        && event.payload[4] >= 0 && event.payload[4] < NATIVE_PERSON_EQUIPMENT_SLOT_COUNT
+        && event.payload[5] >= 0
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      // Event 55 stores an equipment reference in persons_log. If that ID is
+      // a local equipment object, it must resolve to a category-matched native
+      // row before the history can be exported. Generated items may use a
+      // different local ID, so rewrite the payload only when the projected
+      // native row proves the mapping. Never infer a native ID from the local
+      // one. Rows with no matching local object retain the imported/native
+      // reference behavior used by older archive-only callers.
+      let event55EquipmentReferenceValid = true;
+      let projectedNativePayload = nativePayload;
+      if (validEvent55Payload) {
+        const localEquipment = equipmentByLocalId.get(event.payload[5]);
+        if (localEquipment) {
+          const categoryId = event.payload[4];
+          const nativeId = localEquipment.nativeId;
+          const nativeKey = `${categoryId}:${nativeId}`;
+          const nativeRow = effectiveEquipmentRowsByKey.get(nativeKey);
+          event55EquipmentReferenceValid = localEquipment.categoryId === categoryId
+            && nativeInt32(nativeId) && nativeId >= 0
+            && nativeRow?.categoryId === categoryId && nativeRow.nativeId === nativeId;
+          if (event55EquipmentReferenceValid) {
+            projectedNativePayload = [...nativePayload];
+            projectedNativePayload[projectedNativePayload.length - 1] = nativeId;
+          }
+        }
+      }
+      const validEvent93Payload = commonValid && event.eventId === 93
+        && nativePayload.length === 2
+        && Array.isArray(event.payload) && event.payload.length === 1
+        && event.payload[0] === 93 && nativePayload[1] === 93;
+      const validLegacyHistoryPayload = commonValid && [7, 17, 18].includes(event.eventId)
+        && Array.isArray(event.payload)
+        && event.payload.every(nativeInt32)
+        && event.payload[0] === event.eventId
+        && nativePayload.length === event.payload.length + 1
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index])
+        && (event.eventId === 7
+          ? event.payload.length === 3 && event.payload[1] >= 0 && event.payload[2] >= 0
+            && nativeInt32(event.sourcePersonId) && event.sourcePersonId === event.payload[1]
+            && event.legacyId === event.payload[2] && event.sourcePersonId !== person.id
+          : event.eventId === 17
+            ? event.payload.length === 3 && event.payload[1] >= 0 && event.payload[2] >= 0
+              && nativeInt32(event.heirPersonId) && event.heirPersonId === event.payload[1]
+              && event.legacyId === event.payload[2] && event.heirPersonId !== person.id
+            : event.payload.length === 2 && event.payload[1] >= 0
+              && event.legacyId === event.payload[1]);
+      const validEvent59Payload = commonValid && event.eventId === 59
+        && nativePayload.length === 7
+        && Array.isArray(event.payload) && event.payload.length === 6
+        && event.payload.every(nativeInt32) && event.payload[0] === 59
+        && (event.payload[1] === -1 || Object.hasOwn(NATIVE_FAMILY_NAMES, event.payload[1]))
+        && event.payload[2] >= 0 && event.payload[3] === person.id
+        && event.payload[2] !== event.payload[3]
+        && event.payload[4] >= 0 && (event.payload[5] === 0 || event.payload[5] === 1)
+        && event.sourcePersonId === event.payload[2]
+        && event.targetPersonId === person.id
+        && event.relatedPersonId === person.id
+        && event.fami === event.payload[1]
+        && event.compensationAmount === event.payload[4]
+        && event.compensationDisplayFlag === event.payload[5]
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validLvupHistoryPayload = commonValid && [21, 22].includes(event.eventId)
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === event.eventId
+        && event.payload[1] >= 0 && event.payload[2] >= 0
+        && event.nativeLevel === event.payload[1]
+        && event.nativeStage === event.payload[2]
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validTag12SurvivalPayload = commonValid && [97, 102].includes(event.eventId)
+        && nativePayload.length === 2
+        && Array.isArray(event.payload) && event.payload.length === 1
+        && event.payload[0] === event.eventId && nativePayload[1] === event.eventId;
+      const validDeathFlyHistoryPayload = commonValid && [19, 20].includes(event.eventId)
+        && Array.isArray(event.payload)
+        && event.payload.every(nativeInt32)
+        && event.payload[0] === event.eventId
+        && nativePayload.length === event.payload.length + 1
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index])
+        && nativeInt32(event.relatedPersonId) && event.relatedPersonId === person.id
+        && (event.eventId === 19
+          ? event.payload.length === 2 && event.payload[1] >= 0 && event.payload[1] !== person.id
+            && nativeInt32(event.heirPersonId) && event.heirPersonId === event.payload[1]
+          : event.payload.length === 1 && event.heirPersonId === undefined);
+      const validEvent2Payload = commonValid && event.eventId === 2
+        && nativePayload.length === 2
+        && Array.isArray(event.payload) && event.payload.length === 1
+        && event.payload[0] === 2 && nativePayload[1] === 2
+        && event.relatedPersonId === person.id;
+      const validEvent139Payload = event.eventId === 139
+        && event.nativeYearKnown === true && nativeInt32(event.nativeYear)
+        && event.payloadOffset === 1
+        && Array.isArray(event.payload) && event.payload.length === 1 && event.payload[0] === 139
+        && Array.isArray(nativePayload) && nativePayload.length === 2
+        && nativePayload.every(nativeInt32) && nativePayload[0] === 0 && nativePayload[1] === 139
+        && Number.isSafeInteger(event.nativeHistorySequence) && event.nativeHistorySequence >= 0;
+      const validEvent142Payload = commonValid && event.eventId === 142
+        && nativePayload.length === 6
+        && Array.isArray(event.payload) && event.payload.length === 5
+        && event.payload.every(nativeInt32) && event.payload[0] === 142
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && nativeInt32(event.recipientPersonId) && event.recipientPersonId >= 0
+        && event.sourcePersonId !== event.recipientPersonId
+        && event.payload[1] === event.sourcePersonId
+        && event.payload[2] === event.recipientPersonId
+        && (person.id === event.sourcePersonId || person.id === event.recipientPersonId)
+        && nativeInt32(event.equipmentCategoryId)
+        && event.equipmentCategoryId >= 0 && event.equipmentCategoryId < NATIVE_PERSON_EQUIPMENT_SLOT_COUNT
+        && event.payload[3] === event.equipmentCategoryId
+        && nativeInt32(event.equipmentId) && event.equipmentId >= 0
+        && event.payload[4] === event.equipmentId
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validPartnerBreakthroughPayload = commonValid && [91, 92].includes(event.eventId)
+        && nativePayload.length === 5
+        && Array.isArray(event.payload) && event.payload.length === 4
+        && event.payload.every(nativeInt32) && event.payload[0] === event.eventId
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && nativeInt32(event.partnerPersonId) && event.partnerPersonId >= 0
+        && event.sourcePersonId !== event.partnerPersonId
+        && event.payload[1] === event.sourcePersonId
+        && (event.payload[2] === 17 || event.payload[2] === 18)
+        && event.tagId === event.payload[2]
+        && event.payload[3] === event.partnerPersonId
+        && (person.id === event.sourcePersonId || person.id === event.partnerPersonId)
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent147Payload = commonValid && event.eventId === 147
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 147
+        && event.payload[1] >= 0 && event.payload[2] >= 0
+        && event.payload[1] !== event.payload[2]
+        && (person.id === event.payload[1] || person.id === event.payload[2])
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent148Payload = commonValid && event.eventId === 148
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 148
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && nativeInt32(event.candidatePersonId) && event.candidatePersonId >= 0
+        && event.sourcePersonId !== event.candidatePersonId
+        && event.payload[1] === event.sourcePersonId
+        && event.payload[2] === event.candidatePersonId
+        && (person.id === event.sourcePersonId || person.id === event.candidatePersonId)
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validReplacementSpousePayload = commonValid && [143, 144].includes(event.eventId)
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === event.eventId
+        && nativeInt32(event.candidatePersonId) && event.candidatePersonId >= 0
+        && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
+        && event.candidatePersonId !== event.sourcePersonId
+        && event.payload[1] === event.candidatePersonId
+        && event.payload[2] === event.sourcePersonId
+        && (person.id === event.candidatePersonId || person.id === event.sourcePersonId)
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
+      const validEvent70Payload = commonValid && event.eventId === 70
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 70
+        && event.payload[1] >= 0 && event.payload[2] === person.id
+        && event.relatedPersonId === person.id
+        && event.payload[1] !== person.id
+        && nativePayload.slice(1).every((value, index) => value === event.payload[index]);
       const validBirthPayload = commonValid && (event.eventId === 71 || event.eventId === 87)
         && nativePayload.length === 4
         && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
@@ -1838,9 +2235,13 @@ export function projectNativeDeadPersonArchive(archive, game) {
             && event.payload[2] === event.childPersonId
           : person.id === event.childPersonId
             && event.payload[0] === 87 && event.payload[1] === 2
-            && event.payload[2] === event.sourcePersonId);
+            && event.payload[2] === event.sourcePersonId)
+        && (event.historyPersonId === undefined || event.historyPersonId === person.id);
       const validAddayPartnerChildBirthPayload = commonValid && event.eventId === 87
         && nativePayload.length === 2
+        && nativeInt32(person.id) && person.id >= 0
+        && (event.historyPersonId === undefined || event.historyPersonId === person.id)
+        && (event.childPersonId === undefined || event.childPersonId === person.id)
         && Array.isArray(event.payload) && event.payload.length === 1
         && event.payload[0] === 87 && nativePayload[1] === 87;
       const validAddayPartnerParentHistoryPayload = commonValid && event.eventId === 88
@@ -1851,8 +2252,12 @@ export function projectNativeDeadPersonArchive(archive, game) {
         && nativeInt32(event.sourcePersonId) && event.sourcePersonId >= 0
         && nativeInt32(event.partnerPersonId) && event.partnerPersonId >= 0
         && nativeInt32(event.childPersonId) && event.childPersonId >= 0
+        && event.sourcePersonId !== event.partnerPersonId
+        && event.sourcePersonId !== event.childPersonId
+        && event.partnerPersonId !== event.childPersonId
         && ((person.id === event.sourcePersonId && event.payload[1] === event.partnerPersonId)
           || (person.id === event.partnerPersonId && event.payload[1] === event.sourcePersonId))
+        && (event.historyPersonId === undefined || event.historyPersonId === person.id)
         && event.payload[2] === event.childPersonId;
       const validEvent121Payload = commonValid && event.eventId === 121
         && nativePayload.length === 4
@@ -1862,6 +2267,37 @@ export function projectNativeDeadPersonArchive(archive, game) {
         && event.payload[1] === person.id && event.payload[2] >= 0
         && nativePayload[1] === 121 && nativePayload[2] === person.id
         && nativePayload[3] === event.payload[2];
+      const validEvent110Payload = commonValid && event.eventId === 110
+        && nativePayload.length === 3
+        && Array.isArray(event.payload) && event.payload.length === 2
+        && event.payload.every(nativeInt32) && event.payload[0] === 110
+        && event.payload[1] === person.id && person.id >= 0
+        && event.relatedPersonId === person.id
+        && nativePayload[1] === 110 && nativePayload[2] === person.id;
+      const validEvent111Payload = commonValid && event.eventId === 111
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 111
+        && event.payload[1] >= -1 && event.payload[2] === person.id && person.id >= 0
+        && event.relatedPersonId === person.id
+        && nativePayload[1] === 111 && nativePayload[2] === event.payload[1]
+        && nativePayload[3] === person.id;
+      const validEvent112Payload = commonValid && event.eventId === 112
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 112
+        && event.payload[1] === person.id && event.payload[2] >= 0
+        && event.relatedPersonId === person.id
+        && nativePayload[1] === 112 && nativePayload[2] === person.id
+        && nativePayload[3] === event.payload[2];
+      const validEvent115Payload = commonValid && event.eventId === 115
+        && nativePayload.length === 4
+        && Array.isArray(event.payload) && event.payload.length === 3
+        && event.payload.every(nativeInt32) && event.payload[0] === 115
+        && event.payload[1] >= -1 && event.payload[2] === person.id
+        && event.relatedPersonId === person.id
+        && nativePayload[1] === 115 && nativePayload[2] === event.payload[1]
+        && nativePayload[3] === person.id;
       const validFamilySevenAddayPayload = commonValid && [122, 123].includes(event.eventId)
         && nativePayload.length === 4
         && Array.isArray(event.payload) && event.payload.length === 3
@@ -1896,18 +2332,26 @@ export function projectNativeDeadPersonArchive(archive, game) {
         && event.payload[1] >= -1 && event.payload[2] === person.id
         && nativePayload[1] === event.eventId
         && nativePayload[2] === event.payload[1] && nativePayload[3] === person.id;
-      const validNativePayload = commonValid
-        && (validExilePayload || validBirthPayload || validAddayPartnerChildBirthPayload
+      const validNativePayload = validEvent139Payload || (commonValid
+        && (validRelationshipDeparturePayload || validDeathRelationshipPayload || validAutoRecruitmentPersonalPayload
+          || validRelationshipCallbackPersonalPayload
+          || validEvent54Payload || (validEvent55Payload && event55EquipmentReferenceValid) || validEvent56Payload || validEvent57Payload || validEvent58Payload || validEvent65Payload || validEvent66Payload || validEvent69Payload || validEvent70Payload || validEvent93Payload
+          || validPartnerBreakthroughPayload || validEvent142Payload || validEvent147Payload || validEvent148Payload || validReplacementSpousePayload || validEvent67Payload
+          || validLegacyHistoryPayload || validEvent2Payload || validEvent59Payload || validLvupHistoryPayload
+          || validTag12SurvivalPayload || validDeathFlyHistoryPayload
+          || validBirthPayload || validAddayPartnerChildBirthPayload
           || validAddayPartnerParentHistoryPayload || validEvent121Payload
-          || validFamilySevenAddayPayload || validEvent117138Payload || validEvent118Payload || validEvent119Payload
-          || validAddayPayload);
+          || validEvent110Payload || validEvent111Payload || validEvent112Payload || validEvent115Payload || validFamilySevenAddayPayload
+          || validEvent117138Payload || validEvent118Payload || validEvent119Payload
+          || validAddayPar0GiftPayload
+          || validAddayPayload));
       const key = `${personIndex}:${eventIndex}`;
       if (!validNativePayload || !personalHistoryRecords || !historyEncodingKnown || !historyFormatKnown) {
         skippedPersonalHistoryRows.add(key);
         continue;
       }
       appendedPersonalHistoryRows.push({
-        row: { re: [person.id, ...nativePayload] },
+        row: { re: [person.id, ...(validEvent139Payload ? [event.nativeYear, 139] : projectedNativePayload)] },
         key,
         sequence: event.nativeHistorySequence,
       });
@@ -1962,6 +2406,7 @@ export function projectNativeDeadPersonArchive(archive, game) {
     skippedEquipmentSlotIds,
     projectedEquipmentOwnerKeys,
     skippedEquipmentOwnerKeys,
+    projectedEquipmentRepairKeys,
     projectedNewEquipmentKeys,
     skippedNewEquipmentKeys,
     projectedEquipmentFaceKeys,
@@ -2103,12 +2548,14 @@ export function nativeArchiveHistoryHeader(record) {
 const PERSONAL_HISTORY_TAIL_LENGTHS = Object.freeze({
   54: 2,
   56: 3,
+  57: 5,
   51: 2,
   52: 2,
   53: 2,
   55: 5,
   71: 2,
-  87: 2,
+  87: Object.freeze([0, 2]),
+  88: 2,
   70: 2,
   2: 0,
   7: 2,
@@ -2127,6 +2574,9 @@ const PERSONAL_HISTORY_TAIL_LENGTHS = Object.freeze({
   23: 0,
   59: 5,
   58: 3,
+  65: 2,
+  66: 2,
+  67: 0,
   35: 1,
   36: 1,
   37: 2,
@@ -2134,6 +2584,7 @@ const PERSONAL_HISTORY_TAIL_LENGTHS = Object.freeze({
   48: 2,
   49: 2,
   68: 2,
+  69: 0,
   78: 2,
   79: 2,
   80: 2,
@@ -2165,9 +2616,11 @@ const PERSONAL_HISTORY_TAIL_LENGTHS = Object.freeze({
   125: 2,
   139: 0,
   142: 4,
+  179: 4,
   83: 2,
   143: 2,
   144: 2,
+  147: 2,
   148: 2,
 });
 
@@ -2179,7 +2632,10 @@ export function nativeArchivePersonalHistoryRecord(record) {
   const header = nativeArchiveHistoryHeader(record);
   if (!header || !Object.hasOwn(PERSONAL_HISTORY_TAIL_LENGTHS, header.eventCode)) return null;
   const { eventCode, nativeYear, tailPayload, personId } = header;
-  if (tailPayload.length !== PERSONAL_HISTORY_TAIL_LENGTHS[eventCode]
+  const expectedTailLengths = PERSONAL_HISTORY_TAIL_LENGTHS[eventCode];
+  const allowedTailLengths = Array.isArray(expectedTailLengths)
+    ? expectedTailLengths : [expectedTailLengths];
+  if (!allowedTailLengths.includes(tailPayload.length)
     || !tailPayload.every((value) => Number.isSafeInteger(value)
       && value >= -0x80000000 && value <= 0x7fffffff)) return null;
 
@@ -2320,6 +2776,18 @@ export function nativeArchivePersonalHistoryRecord(record) {
       nativeInputPayload: [nativeYear, ...payload],
     };
   }
+  if (eventCode === 97) {
+    if (!nativeInt32(nativeYear) || !nativeInt32(personId) || personId < 0) return null;
+    const payload = [eventCode];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
   if (eventCode === 23) {
     const payload = [eventCode];
     return {
@@ -2397,6 +2865,65 @@ export function nativeArchivePersonalHistoryRecord(record) {
       nativeYearKnown: true,
       nativeYear,
       sourcePersonId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 69) {
+    if (!nativeInt32(nativeYear)) return null;
+    const payload = [eventCode];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 66) {
+    const [familyCode, sourcePersonId] = tailPayload;
+    if (!nativeInt32(nativeYear) || !nativeInt32(personId) || personId < 0
+      || familyCode !== -1 || sourcePersonId < 0 || sourcePersonId === personId) return null;
+    const payload = [eventCode, familyCode, sourcePersonId];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      historyPersonId: personId,
+      sourcePersonId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 87 && tailPayload.length === 0) {
+    if (!nativeInt32(nativeYear) || !nativeInt32(personId) || personId < 0) return null;
+    const payload = [eventCode];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      childPersonId: personId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 88) {
+    const [partnerPersonId, childPersonId] = tailPayload;
+    if (!nativeInt32(nativeYear) || !nativeInt32(personId) || personId < 0
+      || partnerPersonId < 0 || childPersonId < 0
+      || personId === partnerPersonId || personId === childPersonId || partnerPersonId === childPersonId) return null;
+    const payload = [eventCode, partnerPersonId, childPersonId];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      relatedPersonId: partnerPersonId,
+      historyPersonId: personId,
+      childPersonId,
       payload,
       payloadOffset: 1,
       nativeInputPayload: [nativeYear, ...payload],
@@ -2539,7 +3066,7 @@ export function nativeArchivePersonalHistoryRecord(record) {
   }
   if (eventCode === 51) {
     const [age, callerPersonId] = tailPayload;
-    if (age < 0 || callerPersonId < 0) return null;
+    if (age < 0 || callerPersonId < 0 || callerPersonId === personId) return null;
     const payload = [eventCode, age, callerPersonId];
     return {
       ...historyRecord,
@@ -2554,7 +3081,8 @@ export function nativeArchivePersonalHistoryRecord(record) {
   }
   if (eventCode === 52) {
     const [callerPersonId, newPersonId] = tailPayload;
-    if (callerPersonId < 0 || newPersonId < 0) return null;
+    if (callerPersonId < 0 || newPersonId < 0
+      || callerPersonId !== personId || newPersonId === callerPersonId) return null;
     const payload = [eventCode, callerPersonId, newPersonId];
     return {
       ...historyRecord,
@@ -2569,7 +3097,8 @@ export function nativeArchivePersonalHistoryRecord(record) {
   }
   if (eventCode === 53) {
     const [callerPersonId, createdPersonId] = tailPayload;
-    if (callerPersonId < 0 || createdPersonId < 0 || callerPersonId !== personId) return null;
+    if (callerPersonId < 0 || createdPersonId < 0
+      || callerPersonId !== personId || createdPersonId === callerPersonId) return null;
     const payload = [eventCode, callerPersonId, createdPersonId];
     return {
       ...historyRecord,
@@ -2613,6 +3142,26 @@ export function nativeArchivePersonalHistoryRecord(record) {
       nativeInputPayload: [nativeYear, ...payload],
     };
   }
+  if (eventCode === 57) {
+    const [namePersonId, familyCode, infoPersonId, equipmentCategoryId, equipmentId] = tailPayload;
+    if (namePersonId < 0 || (familyCode !== -1 && (familyCode < 0 || familyCode > 7))
+      || infoPersonId < 0 || equipmentCategoryId < 0 || equipmentCategoryId > 4
+      || equipmentId < 0) return null;
+    const payload = [eventCode, ...tailPayload];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      namePersonId,
+      familyCode,
+      infoPersonId,
+      equipmentCategoryId,
+      equipmentId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
   if (eventCode === 55) {
     const [familyCode, infoPersonId, namePersonId, equipmentCategoryId, equipmentId] = tailPayload;
     if (familyCode < -1 || familyCode > 7 || infoPersonId < 0 || namePersonId < 0
@@ -2645,6 +3194,24 @@ export function nativeArchivePersonalHistoryRecord(record) {
       selectedPersonId,
       expiringPersonFamilyCode,
       expiringPersonId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 65) {
+    const [familyCode, rescuedById] = tailPayload;
+    if ((familyCode !== -1 && !Object.hasOwn(NATIVE_FAMILY_NAMES, familyCode))
+      || rescuedById < 0 || rescuedById === personId) return null;
+    const payload = [eventCode, familyCode, rescuedById];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      historyPersonId: personId,
+      familyCode,
+      rescuedById,
+      sourcePersonId: rescuedById,
       payload,
       payloadOffset: 1,
       nativeInputPayload: [nativeYear, ...payload],
@@ -2725,6 +3292,27 @@ export function nativeArchivePersonalHistoryRecord(record) {
       nativeInputPayload: [nativeYear, ...payload],
     };
   }
+  if (eventCode === 179) {
+    const [sourcePersonId, recipientPersonId, equipmentType, equipmentId] = tailPayload;
+    if (sourcePersonId < 0 || recipientPersonId < 0 || sourcePersonId === recipientPersonId
+      || equipmentType < 0 || equipmentType > 4 || equipmentId < 0
+      || (personId !== sourcePersonId && personId !== recipientPersonId)) return null;
+    const payload = [eventCode, sourcePersonId, recipientPersonId, equipmentType, equipmentId];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      historyPersonId: personId,
+      sourcePersonId,
+      recipientPersonId,
+      equipmentType,
+      equipmentCategoryId: equipmentType,
+      equipmentId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
   if (eventCode === 83) {
     const [sourcePersonId, nameTokenPersonId] = tailPayload;
     if (sourcePersonId < 0) return null;
@@ -2772,6 +3360,38 @@ export function nativeArchivePersonalHistoryRecord(record) {
       historyPersonId: personId,
       candidatePersonId,
       sourcePersonId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 147) {
+    const [pillUserId, partnerId] = tailPayload;
+    if (pillUserId < 0 || partnerId < 0 || pillUserId === partnerId
+      || (personId !== pillUserId && personId !== partnerId)) return null;
+    const relatedPersonId = personId === pillUserId ? partnerId : pillUserId;
+    const payload = [eventCode, pillUserId, partnerId];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      historyPersonId: personId,
+      relatedPersonId,
+      pillUserId,
+      partnerId,
+      payload,
+      payloadOffset: 1,
+      nativeInputPayload: [nativeYear, ...payload],
+    };
+  }
+  if (eventCode === 67) {
+    if (!nativeInt32(nativeYear) || !nativeInt32(personId) || personId < 0) return null;
+    const payload = [eventCode];
+    return {
+      ...historyRecord,
+      nativeYearKnown: true,
+      nativeYear,
+      historyPersonId: personId,
       payload,
       payloadOffset: 1,
       nativeInputPayload: [nativeYear, ...payload],
@@ -2851,7 +3471,7 @@ export function nativeArchivePersonalHistoryRecord(record) {
   }
   if (eventCode === 35 || eventCode === 36) {
     const [relatedPersonId] = tailPayload;
-    if (relatedPersonId < 0) return null;
+    if (relatedPersonId < 0 || relatedPersonId === personId) return null;
     const payload = [eventCode, relatedPersonId];
     return {
       ...historyRecord,
@@ -2865,7 +3485,7 @@ export function nativeArchivePersonalHistoryRecord(record) {
   }
   if (eventCode === 37) {
     const [age, partnerPersonId] = tailPayload;
-    if (age < 0 || partnerPersonId < 0) return null;
+    if (age < 0 || partnerPersonId < 0 || partnerPersonId === personId) return null;
     const payload = [eventCode, age, partnerPersonId];
     return {
       ...historyRecord,
@@ -2879,7 +3499,14 @@ export function nativeArchivePersonalHistoryRecord(record) {
     };
   }
   if ([78, 79, 80].includes(eventCode)) {
-    if (tailPayload.some((value) => value < 0)) return null;
+    if (eventCode === 80) {
+      const [age, partnerPersonId] = tailPayload;
+      if (age < 0 || partnerPersonId < 0 || partnerPersonId === personId) return null;
+    } else {
+      const [familyCode, partnerPersonId] = tailPayload;
+      if ((familyCode !== -1 && !Object.hasOwn(NATIVE_FAMILY_NAMES, familyCode))
+        || partnerPersonId < 0 || partnerPersonId === personId) return null;
+    }
     return {
       ...historyRecord,
       nativeYearKnown: true,

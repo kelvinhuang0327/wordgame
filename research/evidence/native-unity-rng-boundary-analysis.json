@@ -55,8 +55,8 @@
   "source_hashes": {
     ".research-cache/cpp2il-output/DiffableCs/UnityEngine.CoreModule/UnityEngine/Random.cs": "c1cb2af3b67089c4cd3c8d07c514a0d6911b93df0ebc665966345bea4867b2e5",
     ".research-cache/cpp2il-isil/IsilDump/UnityEngine.CoreModule/UnityEngine/Random.txt": "31a5baafe5f4d5ed3bc155bca46b557efdaf563d4928537aeb9dd6512e0a267b",
-    "src/native-unity-rng.mjs": "2d86b99566b432511a2568d4807d22bb3cc204e9bc1ef4c40b75da8f8f52c497",
-    "test/native-unity-rng.test.mjs": "5844888690292e038312e725be73a609837316ed22b504406646256dd3cd0240"
+    "src/native-unity-rng.mjs": "fe874a7b5e969776d14ff37c48f8bbc205488f1378ded58b87de50f669a7c7da",
+    "test/native-unity-rng.test.mjs": "169662cc508989cdb4346265ed04e71fe8f3c363c8dee4ba869d7e3d2b4e44d9"
   },
   "managed_source_scans": [
     {
@@ -1039,9 +1039,9 @@
   },
   "prototype_explicit_state_model": {
     "module": "src/native-unity-rng.mjs",
-    "module_sha256": "2d86b99566b432511a2568d4807d22bb3cc204e9bc1ef4c40b75da8f8f52c497",
+    "module_sha256": "fe874a7b5e969776d14ff37c48f8bbc205488f1378ded58b87de50f669a7c7da",
     "focused_test": "test/native-unity-rng.test.mjs",
-    "focused_test_sha256": "5844888690292e038312e725be73a609837316ed22b504406646256dd3cd0240",
+    "focused_test_sha256": "169662cc508989cdb4346265ed04e71fe8f3c363c8dee4ba869d7e3d2b4e44d9",
     "integration_status": "The exact RNG core seeds a shared prototype process stream from 16 bytes of host cryptographic entropy and is wired to game RNG defaults and native person-generation defaults. Host entropy follows the recovered native constructor success path as a reconstruction choice; the original dispatcher invocation time, process bytes and complete cross-system call order remain unobserved."
   },
   "get_value_wrapper": {

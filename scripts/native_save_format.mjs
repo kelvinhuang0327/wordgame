@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv } from 'node:crypto';
 import { TextDecoder } from 'node:util';
+import { parseLosslessJson, stringifyLosslessJson } from '../src/native-int64.mjs';
 
 const UTF8 = new TextDecoder('utf-8', { fatal: true });
 const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
@@ -56,10 +57,10 @@ export function encryptNativeSavePayload(plaintext, appUuid) {
   return Buffer.concat([cipher.update(payload), cipher.final()]).toString('base64');
 }
 
-function parseEnvelope(jsonText, label) {
+function parseEnvelope(jsonText, label, { losslessIntegers = false } = {}) {
   let envelope;
   try {
-    envelope = JSON.parse(jsonText);
+    envelope = losslessIntegers ? parseLosslessJson(jsonText) : JSON.parse(jsonText);
   } catch {
     throw new TypeError(`${label} native save envelope is not valid JSON.`);
   }
@@ -187,16 +188,18 @@ export function decodeNativeSaveDirectory(entries, appUuid) {
     if (typeof pair.key !== 'string' || typeof pair.value !== 'string') {
       throw new TypeError(`Native ${group} key/value save pair is incomplete.`);
     }
-    maps[group] = decodeNativeSaveMapPair(pair.key, pair.value, appUuid);
+    maps[group] = decodeNativeSaveMapPair(pair.key, pair.value, appUuid, {
+      losslessIntegers: group === 'ints' || group === 'sf',
+    });
   }
 
   return { tables, maps };
 }
 
 /** Parse and align one native mydic*_key.sa / mydic*_value.sa pair. */
-export function decodeNativeSaveMapPair(keyPayload, valuePayload, appUuid) {
+export function decodeNativeSaveMapPair(keyPayload, valuePayload, appUuid, { losslessIntegers = false } = {}) {
   const keys = parseEnvelope(decryptNativeSavePayload(keyPayload, appUuid), 'Key');
-  const values = parseEnvelope(decryptNativeSavePayload(valuePayload, appUuid), 'Value');
+  const values = parseEnvelope(decryptNativeSavePayload(valuePayload, appUuid), 'Value', { losslessIntegers });
 
   if (keys.length !== values.length) {
     throw new RangeError('Native key and value arrays must have the same number of entries.');
@@ -212,7 +215,7 @@ export function decodeNativeSaveMapPair(keyPayload, valuePayload, appUuid) {
   return pairs;
 }
 
-function nativeMapEntries(map, label) {
+function nativeMapEntries(map, label, { int64Values = false } = {}) {
   const entries = map instanceof Map
     ? [...map.entries()]
     : map && typeof map === 'object' && !Array.isArray(map)
@@ -227,7 +230,7 @@ function nativeMapEntries(map, label) {
     }
     keys.add(key);
     try {
-      assertNativeJsonValue(value);
+      assertNativeJsonValue(value, new Set(), int64Values);
     } catch {
       throw new TypeError(`Native ${label} map contains a value that cannot be represented exactly as JSON.`);
     }
@@ -236,9 +239,9 @@ function nativeMapEntries(map, label) {
 }
 
 /** Encode one mydic*_key.sa / mydic*_value.sa pair without writing files. */
-export function encodeNativeSaveMapPair(keyMap, valueMap, appUuid) {
-  const keyEntries = nativeMapEntries(keyMap, 'key');
-  const valueEntries = nativeMapEntries(valueMap, 'value');
+export function encodeNativeSaveMapPair(keyMap, valueMap, appUuid, { int64Values = false } = {}) {
+  const keyEntries = nativeMapEntries(keyMap, 'key', { int64Values });
+  const valueEntries = nativeMapEntries(valueMap, 'value', { int64Values });
   if (keyEntries.length !== valueEntries.length) {
     throw new RangeError('Native key and value maps must have the same number of entries.');
   }
@@ -253,12 +256,18 @@ export function encodeNativeSaveMapPair(keyMap, valueMap, appUuid) {
   const orderedValues = orderedKeys.map((key) => valueLookup.get(key));
   return {
     keyPayload: encryptNativeSavePayload(JSON.stringify({ re: orderedKeys }), appUuid),
-    valuePayload: encryptNativeSavePayload(JSON.stringify({ re: orderedValues }), appUuid),
+    valuePayload: encryptNativeSavePayload(stringifyLosslessJson({ re: orderedValues }), appUuid),
   };
 }
 
-function assertNativeJsonValue(value, seen = new Set()) {
+function assertNativeJsonValue(value, seen = new Set(), allowInt64 = false) {
+  if (allowInt64) {
+    if (typeof value === 'bigint' && value >= -(1n << 63n) && value <= (1n << 63n) - 1n) return;
+    if (Number.isSafeInteger(value)) return;
+    throw new TypeError('Native Int64 maps require exact signed integer values.');
+  }
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+  if (typeof value === 'bigint') throw new TypeError('BigInt is not a supported native JSON value.');
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) throw new TypeError('JSON numbers must be finite.');
     return;
@@ -273,10 +282,10 @@ function assertNativeJsonValue(value, seen = new Set()) {
   if (Array.isArray(value)) {
     for (let index = 0; index < value.length; index += 1) {
       if (!Object.hasOwn(value, index)) throw new TypeError('Sparse JSON arrays are not supported.');
-      assertNativeJsonValue(value[index], seen);
+      assertNativeJsonValue(value[index], seen, allowInt64);
     }
   } else {
-    for (const item of Object.values(value)) assertNativeJsonValue(item, seen);
+    for (const item of Object.values(value)) assertNativeJsonValue(item, seen, allowInt64);
   }
   seen.delete(value);
 }
@@ -337,7 +346,9 @@ export function encodeNativeSaveDirectory(decoded, appUuid) {
   }
   for (const [name, map] of Object.entries(decoded.maps)) {
     if (!ENCRYPTED_MAP_NAMES.has(name)) throw new TypeError(`Unsupported native encrypted map: ${name}`);
-    const payload = encodeNativeSaveMapPair(map, map, appUuid);
+    const payload = encodeNativeSaveMapPair(map, map, appUuid, {
+      int64Values: name === 'ints' || name === 'sf',
+    });
     const keyFilename = `${name}_key.sa`;
     const valueFilename = `${name}_value.sa`;
     if (files.has(keyFilename) || files.has(valueFilename)) {

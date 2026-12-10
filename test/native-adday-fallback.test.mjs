@@ -310,6 +310,10 @@ test('B14344 creates a live guest with equipment, reciprocal enemy, and event-54
   assert.ok(source.enemies.includes(result.person.id));
   assert.ok(result.person.enemies.includes(source.id));
   assert.deepEqual(source.nativeHistoryEvents.at(-1).payload, [54, result.person.fami, result.person.id]);
+  assert.equal(source.nativeHistoryEvents.at(-1).payloadOffset, 1);
+  assert.equal(source.nativeHistoryEvents.at(-1).sourcePersonId, source.id);
+  assert.equal(source.nativeHistoryEvents.at(-1).createdPersonId, result.person.id);
+  assert.ok(Number.isSafeInteger(source.nativeHistoryEvents.at(-1).nativeHistorySequence));
   assert.deepEqual(state.nativeHistoryEvents.at(-1).payload, [54, source.id, result.person.fami, result.person.id]);
   assert.equal(result.person.eventNum, 60);
 

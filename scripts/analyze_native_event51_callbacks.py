@@ -255,7 +255,7 @@ def main() -> None:
             "native_leave_flag": "No set_leave call is present in the mapped event53 paths; the >=0.6 path writes live=false and guest=true.",
         },
         "limitations": [
-            "The prototype reconstructs the event51 prompt's localized resources and native info/name dynamic-token behavior; clickable-person styling from showtextwithbt is not reproduced.",
+            "The prototype maps the event51 info token to a clickable local person-details link that pauses and can resume the prompt; native clickable styling and profile-view parity have not been compared.",
             "Unity Random stream parity, additional personal-history formatting, older root.events ordering, and controlled original-app interaction remain unverified.",
             "The separate root.dayevent event71 key builds event71/event72 callbacks and remains outside the person.adday event51 route.",
         ],

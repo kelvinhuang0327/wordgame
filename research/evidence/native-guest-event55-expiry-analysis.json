@@ -3,6 +3,7 @@
   "target_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
   "metadata_sha256": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
   "person_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+  "root_isil_sha256": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
   "handler": {
     "method": "person.addday",
     "entry_block": "0x00B0F8E8",
@@ -36,6 +37,14 @@
         "candidate.get_sex() must differ from source.get_sex()",
         "source.friends must not contain candidateId"
       ],
+      "root_checklive_field_order": [
+        "read _fly (+0x68); if true call person.set_live(false) and return ineligible",
+        "read ispet (+0x78); if true return ineligible",
+        "read _live (+0x60); require true",
+        "read _leave (+0x136); require false",
+        "read onevent (+0x13C); require false",
+        "read _guest (+0x158); require false"
+      ],
       "acceptance": {
         "tag_0": 0.5,
         "otherwise_tag_9": 0.01,
@@ -54,6 +63,7 @@
       "tag-13 random selection of an existing cleaned friend",
       "non-tag-13 first-friend route",
       "empty-friend and tag-13 extra-index persons0 scanning with live/refriends/opposite-sex/friends filters and tag-dependent strict acceptance rolls",
+      "candidate lifecycle reads follow root.checklive's ordered short-circuit prefix, including its flying-person set_live(false) side effect",
       "candidate-scan exhaustion and the source guestevent follow-up when its inputs are known",
       "shared live-check, relationship, equipment gift, and event-55 history path when required state is known"
     ],
@@ -64,5 +74,5 @@
     ]
   },
   "runtime_replay_performed": false,
-  "checked_at": "2026-11-11T22:25:04+08:00"
+  "checked_at": "2026-11-14T09:22:54+08:00"
 }

@@ -78,6 +78,46 @@ function setup() {
   return { state, source, candidate, persons0 };
 }
 
+function markEvent81CandidateFieldsKnown(candidate, { fatherId = -1, motherId = -1 } = {}) {
+  Object.assign(candidate, {
+    nativeRelationshipsKnown: false,
+    nativeConstructorListsKnown: false,
+    fatherId,
+    motherId,
+    nativeFatherKnown: true,
+    nativeMotherKnown: true,
+    nativeMasterKnown: true,
+    nativeLevelKnown: true,
+    nativeAgeKnown: true,
+    nativeSexKnown: true,
+    nativeFamiKnown: true,
+    nativeFriendsKnown: true,
+    nativeRefriendsKnown: true,
+    nativeEnemyListKnown: true,
+    nativeTagsKnown: true,
+  });
+  candidate.nativeImportedRecord = {
+    _sex: candidate.sexCode,
+    _age: candidate.age,
+    _level_l: candidate.nativeLevelL,
+    master: candidate.masterId,
+    partner: candidate.partnerId ?? -1,
+    father: fatherId,
+    mother: motherId,
+    _fami: candidate.fami,
+    _live: candidate.alive,
+    _fly: candidate.fly,
+    _leave: candidate.leave,
+    onevent: candidate.onevent,
+    ispet: candidate.isPet,
+    _guest: candidate.guest,
+    tags: [...candidate.tags],
+    friends: [...candidate.friends],
+    refriends: [...candidate.refriends],
+    enemy: [...candidate.enemies],
+  };
+}
+
 function sequence(values) {
   let index = 0;
   const rng = () => values[index++];
@@ -132,6 +172,75 @@ test('event81 schedules the first eligible opposite-sex persons0 candidate and l
   assert.equal(decision.status, 'declined');
   assert.equal(decision.eventId, 82);
   assert.equal(source.onevent, false);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+});
+
+test('event81 candidate scan uses its known fields when unrelated relationship fields are incomplete', () => {
+  const { state, source, candidate, persons0 } = setup();
+  markEvent81CandidateFieldsKnown(candidate);
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, sequence([0.1]));
+
+  assert.equal(candidate.nativeRelationshipsKnown, false);
+  assert.equal(result.status, 'scheduled');
+  assert.deepEqual(result.payload, [81, source.id, candidate.id]);
+  assert.deepEqual(candidate.friends, [source.id]);
+  assert.deepEqual(candidate.refriends, [source.id]);
+  assert.equal(candidate.onevent, true);
+});
+
+test('event81 stops before relationship writes when the candidate refriends list is explicitly unknown', () => {
+  const { state, source, candidate, persons0 } = setup();
+  markEvent81CandidateFieldsKnown(candidate);
+  candidate.nativeRefriendsKnown = false;
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, sequence([0.1]));
+
+  assert.equal(result.status, 'unknown-event81-candidate-state');
+  assert.equal(result.candidateId, candidate.id);
+  assert.deepEqual(candidate.friends, []);
+  assert.deepEqual(candidate.refriends, []);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+});
+
+test('event81 stops before relationship writes when the candidate enemy list is explicitly unknown', () => {
+  const { state, source, candidate, persons0 } = setup();
+  markEvent81CandidateFieldsKnown(candidate);
+  candidate.nativeEnemyListKnown = false;
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, sequence([0.1]));
+
+  assert.equal(result.status, 'unknown-event81-candidate-state');
+  assert.equal(result.candidateId, candidate.id);
+  assert.deepEqual(candidate.friends, []);
+  assert.deepEqual(candidate.refriends, []);
+  assert.deepEqual(candidate.enemies, []);
+  assert.equal(candidate.onevent, false);
+  assert.deepEqual(state.pendingNativeRelationshipProposals, []);
+});
+
+test('event81 ancestry scan stops when a traversed parent record has unknown parent fields', () => {
+  const { state, source, candidate, persons0 } = setup();
+  const parent = knownPerson({
+    id: 99, age: 60, fatherId: -1, motherId: -1,
+    friends: [], refriends: [], enemies: [], childrenIds: [],
+  }, 3);
+  parent.age = 60;
+  parent.nativeAgeKnown = true;
+  parent.nativeFatherKnown = false;
+  parent.nativeMotherKnown = true;
+  parent.nativeRelationshipsKnown = false;
+  state.disciples.push(parent);
+  markEvent81CandidateFieldsKnown(candidate, { fatherId: parent.id });
+
+  const result = advanceNativeEvent81Proposal(state, source, persons0, sequence([0.1]));
+
+  assert.equal(result.status, 'unknown-event81-candidate-relation');
+  assert.equal(result.candidateId, candidate.id);
+  assert.equal(result.reason, 'person-parent-or-age-data');
+  assert.equal(candidate.friends.length, 0);
   assert.equal(candidate.onevent, false);
   assert.deepEqual(state.pendingNativeRelationshipProposals, []);
 });
@@ -578,6 +687,9 @@ test('event81 creates the mapped guest fields and queues the event34 route', () 
   assert.equal(result.status, 'generated-guest-event34-pending');
   assert.equal(state.disciples.some(({ id }) => id === result.person.id), false);
   assert.equal(result.person.sexCode, 4);
+  assert.equal(result.person.nativeSexCode, 4);
+  assert.equal(result.person.nativeSexKnown, true,
+    'event81 inverts a required supported source-sex code without consuming RNG');
   assert.equal(result.person.guest, true);
   assert.equal(result.person.alive, true);
   assert.equal(result.person.nativeFaceSaveQueued, true);
@@ -646,7 +758,6 @@ test('advanceSeason commits an event81-generated guest to the roster and summary
 test('advanceSeason consumes the event81 draw before the later adday guest gate', () => {
   const state = createGame('event81 / guest RNG 順序');
   const source = knownPerson(state.disciples[0], 3);
-  source.alive = false;
   for (const person of state.disciples.slice(1)) {
     knownPerson(person, 4);
     person.age = 2;
@@ -656,7 +767,7 @@ test('advanceSeason consumes the event81 draw before the later adday guest gate'
   const result = advanceSeason(state, () => Math.fround(0.99 - drawIndex++ * 0.001));
 
   assert.equal(result.nativeEvent81GeneratedGuests.length, 1);
-  assert.equal(result.nativeEvent81GeneratedGuests[0].scanRoll, Math.fround(0.988));
+  assert.equal(result.nativeEvent81GeneratedGuests[0].scanRoll, Math.fround(0.981));
   assert.equal(result.nativeEvent81GeneratedGuests[0].randomDraws, 1);
   assert.equal(result.nativeGuestCreations.length, 0,
     'the event81 early return occurs before the later guest-creation callsite');

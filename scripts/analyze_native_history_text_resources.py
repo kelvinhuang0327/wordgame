@@ -41,6 +41,7 @@ PERSON_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/pe
 STRING_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt"
 HISTORY_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs"
 ROOT_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs"
+MYDICSTRING_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/mydicstring.cs"
 OUTPUT_MODULE = PROJECT / "src/native-history-resource-candidates.mjs"
 OUTPUT_ANALYSIS = PROJECT / "research/evidence/native-history-text-resources-analysis.json"
 TOKEN_RESOLUTION_ANALYSIS = PROJECT / "research/evidence/native-history-token-resolution-analysis.json"
@@ -92,11 +93,12 @@ EXPECTED_HASHES = {
     STRING_ISIL: "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
     HISTORY_CS: "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
     ROOT_CS: "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
-    PERSON_DEATH_ANALYSIS: "f596006056773893dd847575fe18a88f52943e39ec5a25f37aeee073891527b8",
+    MYDICSTRING_CS: "7c3968ff8af6dd874cdd60b6dcecfb83f8b60da344f68deb81e1948e6a2d912e",
+    PERSON_DEATH_ANALYSIS: "b35e3084105892a821d74e870f7c6f3fd9ef323673adf133a449ba31a53d36d1",
     GUEST_DEPARTURE_ANALYSIS: "fc0073ccc07cc02fd4bbec6bae7313743692d3ed3940dcd237e9e91394c94bbe",
     PERSON_HISTORY_FORMATTER_ANALYSIS: "d024f287fc328a3211b7ba6a339e2493bee6757e2a8ca66881067c8191f5fd49",
-    PARTNER_HISTORY_ANALYSIS: "d2e4a1012517155a059269eafe65a3ecd2a646a137ef173cac5db578d48e3ee8",
-    EVENT36_PERSONAL_HISTORY_ANALYSIS: "b601546d478a68d2d278ba95e4b3f120db9eed7642c89cf72ba591f6c84ff718",
+    PARTNER_HISTORY_ANALYSIS: "dcceff2255168de51271b45c11b6d78151b65523691b57ab0db0a3bcc2ce5a26",
+    EVENT36_PERSONAL_HISTORY_ANALYSIS: "cbf66609a5807e1871afa46913b68327dcb359843ad7a7ee5303efa1b2ed7629",
     PERSON_HISTORY_YEAR_ANALYSIS: "9cabcc57fe341e829ce2523e6e1627bedbc05a924cd3a73a79c6922807b7a029",
     NATIVE_TIME_LOOP_ANALYSIS: "6892b9aa77d3f2ae0465c2e1415ff1ab7c93cc5b6d7fb6d4fd0940b7b64b1925",
     LIFESPAN_PILL_ANALYSIS: "c66eb026b5c6f4c1ca3895604f8bce2bd189b6881791fb80dfa0ea3841c8aa96",
@@ -104,34 +106,34 @@ EXPECTED_HASHES = {
     EXILE_OUTCOME_ANALYSIS: "bda7e3bbff4855bc77aeb6427a1a48191d150121765cfcc44e6aede69adfbe31",
     SECT_MASTER_HANDOVER_ANALYSIS: "f0a4c47f2e6a461e232f0150ccc6adb7a482e952fab47dfcdf059bd228b9c5f1",
     ITEMTOHOME_CALLERS_ANALYSIS: "c0611d5ea52098468a5c15a669b4ddfe4b32576b264a5f8ad2cc05cef2741e0c",
-    CHAMPIONSHIP_CANDIDATE_ANALYSIS: "c317c43b440dd68ae2030d0df720558de15da3441a7f072d971545c85e0efcc6",
+    CHAMPIONSHIP_CANDIDATE_ANALYSIS: "1d57b15f7b954f8078b4e94f1f3b6bcf180378a7bc510c43d8c650f138fb73e4",
     ADDAY_PARTNER_FORMATTER_ANALYSIS: "232b3ae52bfbf268caae5f83efae4da69941453bec2cb6de6c5155676eb14b6e",
     ADDAY_PARTNER_WRITER_ANALYSIS: "aa97067bf71e75ad152057babae775efdf71ebc8a160ae8e6adef4e740c16186",
-    GUEST_EVENT60_HISTORY_ANALYSIS: "96a29b8dd5b70ace8e7c3218b45d1e673d3dbad954e7d45990902d7f4d480a18",
+    GUEST_EVENT60_HISTORY_ANALYSIS: "88b961e317b5bf5e88ca2954ed04324523adb0900cb08a704679b85d4363dccd",
     GUEST_EVENT56_HISTORY_ANALYSIS: "21946aad34c7394f53a5e3b7789d59593a636e9c507c7e415bf95dd2ff6f5f22",
     EVENT54_PERSONAL_HISTORY_ANALYSIS: "c3f4bef4961ba2b2f53c6c5e324a50edaf172337c2cd7affb41835f6a004cd0f",
     EVENT55_PERSONAL_HISTORY_ANALYSIS: "c10fe8f4f12293774273fb0110cb9a7aec07a7432179a39dff69a5412079d57b",
     EVENT56_PERSONAL_HISTORY_ANALYSIS: "802208406f8a0d1b26ca1c264b8fb036ecc031e0aa3722394fd85c3d23b8287a",
     EVENT58_PERSONAL_HISTORY_ANALYSIS: "f12e70cdfa362f5e2c19103715f110c351f9ab5995a421ceb9bc41280a5a1c1c",
-    NATIVE_LEGACY_CREATION_ANALYSIS: "a26d63e1dd350d36e75b62f501d9b19f13d8ae72b6d5f342b6ebadc253f7c19b",
+    NATIVE_LEGACY_CREATION_ANALYSIS: "89212ac8848a8234f502f4917474b058579c0e2698cac7c75064038c3de86922",
     PERSON_WEDDING_FAMILY_TAIL_ANALYSIS: "6a2f169eb1995179ac0cd5bbbffa1a81cc1c0d9d0a7a4c1a72cd621dda76edaf",
     EVENT83_PERSONAL_HISTORY_ANALYSIS: "7ee557a5feabb48c5c993ac2886f990270dc76f4315d0d624d6b31f6f1c8ecac",
     ADDAY_COMPANION_HISTORY_ANALYSIS: "02d829fe54a11ffbff1b0baeff97bd65dbc1dc004ca533a9f5119c453417ebb9",
-    SECT_EVENTS143_144_HISTORY_ANALYSIS: "9bad34521a9b3ea439c923da1df83b83b74b380b6116b9f47773dd38f2703a47",
+    SECT_EVENTS143_144_HISTORY_ANALYSIS: "8ad602f06b973101f766215b4b7fe6c9eddcceab58cedc26c87b48f1e65b8fa6",
     SECT_EVENTS145_146_HISTORY_ANALYSIS: "c21637e06335b35ca53f8e6e660401830925db3fbf20c8c20b3e41bb9f513149",
     SECT_EVENT148_HISTORY_ANALYSIS: "fd9559c12adfe90103bb8cf1264253adda7abb3ae707a33f7ca0702ced5f35ca",
     EVENT69_LEAVE_HISTORY_ANALYSIS: "b17ca0ea17b6aec6ab42d1d9826291d19005329a877f47d794dede64b84e4f3c",
 }
 EXPECTED_EVENT69_LEAVE_HISTORY_ANALYSIS_SHA256 = "b17ca0ea17b6aec6ab42d1d9826291d19005329a877f47d794dede64b84e4f3c"
-EXPECTED_EVENT70_HISTORY_ANALYSIS_SHA256 = "c43ffcc54da205775eae9fa750deb80533f58b317de5a39b28ddeeb9c693d2e5"
-EXPECTED_EVENT51_PERSONAL_HISTORY_ANALYSIS_SHA256 = "832fb5aa8da5ccf0fc2cbe65271e710fd009ad56ce304c8e2644f3667df42ff1"
-EXPECTED_EVENT53_PERSONAL_HISTORY_ANALYSIS_SHA256 = "9d27c1db50d8f70aa5702c492781064a8f741e557fe1faed2515e16b88b11277"
+EXPECTED_EVENT70_HISTORY_ANALYSIS_SHA256 = "c0754a4a7c163704158fbca29cfb86e48bef423a330fdf7438d03d1341863f93"
+EXPECTED_EVENT51_PERSONAL_HISTORY_ANALYSIS_SHA256 = "0d7d3f8a43276319eb8ef5dbdc0c7a4e6a1fbd584c558eca38c3560840b44d48"
+EXPECTED_EVENT53_PERSONAL_HISTORY_ANALYSIS_SHA256 = "8f15136f5531dcc4e2a0759e3ce3e8e35b43c95cccefc9d0e3c2e5d2c546b54e"
 EXPECTED_EVENT54_PERSONAL_HISTORY_ANALYSIS_SHA256 = "c3f4bef4961ba2b2f53c6c5e324a50edaf172337c2cd7affb41835f6a004cd0f"
 EXPECTED_EVENT55_PERSONAL_HISTORY_ANALYSIS_SHA256 = "c10fe8f4f12293774273fb0110cb9a7aec07a7432179a39dff69a5412079d57b"
 EXPECTED_EVENT56_PERSONAL_HISTORY_ANALYSIS_SHA256 = "802208406f8a0d1b26ca1c264b8fb036ecc031e0aa3722394fd85c3d23b8287a"
 EXPECTED_EVENT58_PERSONAL_HISTORY_ANALYSIS_SHA256 = "f12e70cdfa362f5e2c19103715f110c351f9ab5995a421ceb9bc41280a5a1c1c"
 
-EVENT_IDS = [1, 2, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30, 31, 34, 35, 36, 37, 47, 48, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 63, 64, 65, 67, 68, 69, 71, 74, 78, 79, 80, 83, 87, 88, 91, 92, 93, 97, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 117, 118, 119, 121, 122, 123, 125, 138, 139, 142, 143, 144, 145, 146, 148, 563, 565]
+EVENT_IDS = [1, 2, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30, 31, 34, 35, 36, 37, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 65, 67, 68, 69, 71, 74, 78, 79, 80, 83, 87, 88, 91, 92, 93, 97, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 117, 118, 119, 121, 122, 123, 125, 138, 139, 142, 143, 144, 145, 146, 147, 148, 179, 563, 565]
 EVENT_ID_SOURCES = {
     "1": ["native-combat-settlement-analysis.json"],
     "2": ["native-person-death-analysis.json"],
@@ -173,6 +175,7 @@ EVENT_ID_SOURCES = {
     "54": ["native-event54-personal-history-analysis.json"],
     "55": ["native-event55-personal-history-analysis.json"],
     "56": ["native-guest-event56-history-analysis.json", "native-event56-personal-history-analysis.json"],
+    "57": ["native-event57-personal-history-analysis.json"],
     "58": ["native-event58-personal-history-analysis.json"],
     "59": ["native-guest-event59-compensation-analysis.json"],
     "60": ["native-guest-event60-expiry-analysis.json", "native-guest-event60-history-analysis.json"],
@@ -210,6 +213,7 @@ EVENT_ID_SOURCES = {
     "145": ["native-sect-history-events145-146-analysis.json"],
     "146": ["native-sect-history-events145-146-analysis.json"],
     "148": ["native-sect-history-event148-analysis.json"],
+    "179": ["native-defense-incident-callpaths.txt", "native-social-gift-disassembly.txt"],
     "563": ["native-event119-branch-analysis.json"],
     "565": ["native-event119-branch-analysis.json"],
 }
@@ -241,6 +245,8 @@ NATIVE_RELATION_DEATH_BRANCHES = {
     47: {
         "target": 0x00AD5728,
         "store_calls": {0: 0x00AD58CC, 1: 0x00AD9B38, 2: 0x00AD9B88, 3: 0x00AD9BC4, 4: 0x00AD9BFC},
+        "relation_lookup": {"root_load": 0x00AD5858, "int_to_string": 0x00AD586C, "key_concat": 0x00AD5884,
+                             "dictionary_get": 0x00AD589C, "output_store": 0x00AD58AC},
         "source_name_input_index": 3,
         "source_name_anchor": "0x00AD9B08 ADD X0, X24, 0x2C",
         "related_name_input_index": 1,
@@ -249,6 +255,8 @@ NATIVE_RELATION_DEATH_BRANCHES = {
     48: {
         "target": 0x00AD6160,
         "store_calls": {0: 0x00AD9CD4, 1: 0x00AD9D14, 2: 0x00AD9D64, 3: 0x00AD9DA0, 4: 0x00AD9DD8},
+        "relation_lookup": {"root_load": 0x00AD6290, "int_to_string": 0x00AD62A4, "key_concat": 0x00AD62BC,
+                             "dictionary_get": 0x00AD62D4, "output_store": 0x00AD62E4},
         "source_name_input_index": 3,
         "source_name_anchor": "0x00AD9CE4 ADD X0, X24, 0x2C",
         "related_name_input_index": 1,
@@ -257,6 +265,8 @@ NATIVE_RELATION_DEATH_BRANCHES = {
     49: {
         "target": 0x00AD89D8,
         "store_calls": {0: 0x00ADA0C4, 1: 0x00ADA104, 2: 0x00ADA154, 3: 0x00ADA190, 4: 0x00ADA1C8},
+        "relation_lookup": {"root_load": 0x00AD8B08, "int_to_string": 0x00AD8B1C, "key_concat": 0x00AD8B34,
+                             "dictionary_get": 0x00AD8B4C, "output_store": 0x00AD8B5C},
         "source_name_input_index": 3,
         "source_name_anchor": "0x00ADA0D4 ADD X0, X24, 0x2C",
         "related_name_input_index": 1,
@@ -505,6 +515,7 @@ NATIVE_HISTORY_SHARED_FORMAT_KEYS = (
     "colorred", "color", "de", "fami", "money", "wan",
     "fami0", "fami1", "fami2", "fami3", "fami4", "fami5", "fami6", "fami7",
     "fami10", "fami12", "fami16", "fami17",
+    *(f"relation{relation_code}" for relation_code in range(-1, 6)),
     *(f"jobt{job_type}" for job_type in range(7)),
     *tuple(f"level_l{level}" for level in range(-1, 10)),
     *tuple(f"level_s{stage:02d}" for stage in range(14)),
@@ -1583,6 +1594,14 @@ def analyze_native_relation_death_sect_history(
 ) -> dict[str, object]:
     segments = macho_segments(binary)
     history_method = method_body(history_isil, "System.String[] re(System.Int32[] list)")
+    root_cs = ROOT_CS.read_text(encoding="utf-8")
+    mydicstring_cs = MYDICSTRING_CS.read_text(encoding="utf-8")
+    if "public mydicstring helps; //Field offset: 0xB8" not in root_cs:
+        raise ValueError("root.helps native dictionary field declaration changed")
+    if "public Dictionary<String, String> re; //Field offset: 0x10" not in mydicstring_cs:
+        raise ValueError("mydicstring.re native Dictionary field declaration changed")
+    if "public string get_Item(string i) { }" not in mydicstring_cs:
+        raise ValueError("mydicstring string-key indexer declaration changed")
     table_address = add_target(binary, 0x00AD1D08, 9, adrp_target(binary, 0x00AD1D04, 9))
     if table_address != 0x001A99F40:
         raise ValueError(f"history.re primary dispatch table changed: {table_address:#x}")
@@ -1615,13 +1634,64 @@ def analyze_native_relation_death_sect_history(
             or texts.get("eventt471") != resources.get("eventt471")
             or texts.get(tail_keys[-1]) != resources.get(tail_keys[-1])):
             raise ValueError(f"personal formatter's event-{event_id} localized resource evidence changed")
-        labels = assembly.get("relation_labels")
-        if not isinstance(labels, dict) or labels.get("3") != "道侶":
-            raise ValueError(f"event-{event_id} relation-code labels changed")
+        personal_labels = assembly.get("relation_labels")
+        if not isinstance(personal_labels, dict):
+            raise ValueError(f"event-{event_id} personal formatter relation-code labels are missing")
+        labels = {}
+        relation_resource_values = {}
+        for relation_code in range(-1, 6):
+            resource_key = f"relation{relation_code}"
+            label = resources.get(resource_key)
+            if not isinstance(label, str):
+                raise ValueError(f"event-{event_id} localized relation resource {resource_key} is missing")
+            code_key = str(relation_code)
+            if personal_labels.get(code_key) != label:
+                raise ValueError(
+                    f"event-{event_id} personal formatter label disagrees with {resource_key} resource"
+                )
+            labels[code_key] = label
+            relation_resource_values[code_key] = {"key": resource_key, "localized_text": label}
         if shared_relation_labels is None:
             shared_relation_labels = labels
         elif labels != shared_relation_labels:
-            raise ValueError("related-death event relation label tables no longer agree")
+            raise ValueError("related-death event relation resource tables no longer agree")
+
+        relation_lookup = spec["relation_lookup"]
+        relation_lookup_anchors = (
+            (relation_lookup["root_load"], "LDR X8, [X25]"),
+            (relation_lookup["root_load"] + 4, "LDR X8, [X8 + 0xB8]"),
+            (relation_lookup["root_load"] + 8, "LDR X23, [X8 + 0x18]"),
+            (relation_lookup["int_to_string"] - 8, "MOV X0, X22"),
+            (relation_lookup["int_to_string"] - 4, "MOVZ X1, 0x0"),
+            (relation_lookup["int_to_string"], "BL 0xF5955C"),
+            (relation_lookup["key_concat"] - 4, "MOVZ X2, 0x0"),
+            (relation_lookup["key_concat"], "BL 0xDF466C"),
+            (relation_lookup["dictionary_get"] - 4, "MOV X0, X23"),
+            (relation_lookup["dictionary_get"], "BL 0xCC027C"),
+            (relation_lookup["output_store"] - 4, "MOVZ W1, 0x4"),
+            (relation_lookup["output_store"], "BL 0x9465BC"),
+        )
+        for address, instruction in relation_lookup_anchors:
+            anchor = f"0x{address:08X} {instruction}"
+            if anchor not in history_method:
+                raise ValueError(f"event-{event_id} direct relation resource lookup changed: {anchor}")
+        relation_call_targets = {
+            "int_to_string": 0x00F5955C,
+            "key_concat": 0x00DF466C,
+            "dictionary_get": 0x00CC027C,
+            "output_store": 0x009465BC,
+        }
+        relation_call_evidence = {}
+        for call_name, expected_target in relation_call_targets.items():
+            call_pc = relation_lookup[call_name]
+            actual_target = branch_target(binary, segments, call_pc)
+            if actual_target != expected_target:
+                raise ValueError(f"event-{event_id} direct relation lookup call changed at {call_pc:#x}")
+            relation_call_evidence[call_name] = {
+                "call_site_va": hex(call_pc),
+                "call_target_va": hex(actual_target),
+                "instruction_word": hex(read_word(binary, segments, call_pc)),
+            }
 
         literal_bindings = []
         for site in NATIVE_RELATION_DEATH_LITERAL_SITES[event_id]:
@@ -1723,7 +1793,7 @@ def analyze_native_relation_death_sect_history(
             "return_shape": {
                 "allocated_string_array_length": 5,
                 "segments": [
-                    "event0 + root.ints['year'].ToString() + event1 + eventt470 + relation{list[2]}",
+                    "event0 + root.ints['year'].ToString() + event1 + eventt470 + root.helps.re['relation' + list[2].ToString()]",
                     "name{list[3]} (deceased person)",
                     "eventt471",
                     "name{list[1]} (affected related person)",
@@ -1738,12 +1808,24 @@ def analyze_native_relation_death_sect_history(
                 binding for binding in literal_bindings if binding["role"] == "dynamic-token-prefix"
             ],
             "relation_labels": labels,
+            "relation_resource_lookup": {
+                "input_payload_index": 2,
+                "input_value": "list[2]",
+                "key_expression": "relation + list[2].ToString()",
+                "root_resource_path": "root.helps.re",
+                "dictionary_key_pattern": "relation{list[2].ToString()}",
+                "intermediate_relation_array_index": 4,
+                "outer_joined_display_segment_index": 0,
+                "call_sites": {name: hex(pc) for name, pc in relation_lookup.items()},
+                "calls": relation_call_evidence,
+                "resource_values_by_relation_code": relation_resource_values,
+                "cross_check": "The resource TextAsset values equal the corresponding hash-pinned personal formatter labels.",
+            },
             "name_token_resolution_evidence_report": str(TOKEN_RESOLUTION_ANALYSIS.relative_to(PROJECT)),
             "raw_arm64_instruction_words": raw_words,
             "basis": "hash-pinned primary history.re jump-table entry, five output stores, payload index loads, person.reladead sect-writer schema, and corresponding localized personal formatter branches",
             "limitations": [
-                "The localized StringLiteral slots and handles used by each sect event branch are independently mapped; a separate relation-token resolver path in root.showtextwithbt is not pinned in the current token report.",
-                "Relation labels are cross-checked against the corresponding hash-pinned personal formatter mapping; this does not establish the sect path's downstream relation-token consumer.",
+                "The direct relation{code} lookup through root.helps.re is pinned for codes -1 through 5; behavior for other codes is outside the observed writer domain.",
                 "The formatter reads root.ints['year'] at call time; the prototype uses its captured local year because native refresh timing remains unresolved.",
                 "The separate sect-history (history.re) writer-to-archive save path, controlled original-app output, and final wrapping/layout remain unresolved.",
             ],
@@ -1759,8 +1841,8 @@ def analyze_native_relation_death_sect_history(
         "events": branches,
         "relation_labels": shared_relation_labels,
         "limitations": [
-            "Each branch's five-slot output order, payload name indexes, localized StringLiteral slots/handles, and relation/name token-prefix handles are instruction-pinned.",
-            "The direct relation-token consumer, separate sect-history archive destination, native year refresh timing, and controlled original-app visual output remain unknown.",
+            "Each branch's five-slot output order, payload name indexes, localized StringLiteral slots/handles, relation/name token-prefix handles, and direct root.helps.re relation lookup are instruction-pinned.",
+            "The separate sect-history archive destination, native year refresh timing, and controlled original-app visual output remain unknown.",
         ],
     }
 
@@ -3170,7 +3252,7 @@ def main() -> None:
                 "text_length": len(text),
                 "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             })
-        if event_id in (1, 2, 29, 30, 31, 103, 104, 107, 108, 109, 110, 111, 117, 118, 119, 121, 138):
+        if event_id in (1, 2, 29, 30, 31, 57, 103, 104, 107, 108, 109, 110, 111, 117, 118, 119, 121, 138):
             for key, role in (("event0", "shared-calendar-year-prefix"), ("event1", "shared-calendar-year-unit")):
                 text = resources.get(key)
                 if not isinstance(text, str):

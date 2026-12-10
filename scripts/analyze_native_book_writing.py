@@ -21,6 +21,9 @@ PERSON_DECLARATION = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembl
 PERSON_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt"
 INT_MAP_ISIL = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/mydicint.txt"
 GAME_SOURCE = PROJECT / "src/game.mjs"
+NATIVE_SAVE_IMPORT = PROJECT / "src/native-save-import.mjs"
+NATIVE_ARCHIVE_VIEW = PROJECT / "src/native-archive-view.mjs"
+MAIN_SOURCE = PROJECT / "src/main.mjs"
 
 EXPECTED = {
     "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
@@ -126,6 +129,18 @@ def main() -> None:
 
     game_source_raw = GAME_SOURCE.read_bytes()
     game_source = game_source_raw.decode("utf-8")
+    native_import_source = NATIVE_SAVE_IMPORT.read_text(encoding="utf-8")
+    archive_view_source = NATIVE_ARCHIVE_VIEW.read_text(encoding="utf-8")
+    main_source = MAIN_SOURCE.read_text(encoding="utf-8")
+    progress_contracts = {
+        "signed_int32_increment": "writer.nativeBookWriteProgress = (writer.nativeBookWriteProgress + 1) | 0;" in game_source,
+        "signed_int32_save_validation": "person.nativeBookWriteProgress < -0x80000000 || person.nativeBookWriteProgress > 0x7fffffff" in game_source,
+        "signed_int32_import": "if (!isInt32(progress))" in native_import_source,
+        "signed_int32_archive_projection": "nativeInt32(person.nativeBookWriteProgress)" in archive_view_source,
+        "threshold_display_has_next_tick": "Math.max(1, 360 - progress)" in main_source,
+    }
+    if not all(progress_contracts.values()):
+        raise ValueError(f"Prototype writing progress must preserve native signed Int32 semantics: {progress_contracts}")
     season_match = re.search(r"export function advanceSeason\(game, rng = [^)]*\) \{", game_source)
     season_start = season_match.start() if season_match else -1
     season_increment = game_source.find("game.seasonCount += 1;", season_start)
@@ -146,7 +161,7 @@ def main() -> None:
         raise ValueError("Prototype xun order must settle ccrect0, complete ccrect1 before people, refresh date, then adday")
     prototype_cday_cache_order = {
         "person_loop": season_body.find("for (const person of xunStartPeople) {"),
-        "cday_gate": season_body.find("const cdayEligible = person.isPet !== true"),
+        "cday_gate": season_body.find("const cdayEligible = nativeCtodayRoute.status === 'guest'"),
         "success_rate_cache": season_body.find("const levelUpSuccessRate = refreshNativeLevelUpRateCache(game, person);"),
         "death_rate_cache": season_body.find("const levelUpDeathRate = calculateNativeBreakthroughDeathRate(game, person);"),
         "experience_rate_cache": season_body.find("cdayExperienceSpeed = calculateNativeExperienceSpeed(game, person, {"),
@@ -340,7 +355,8 @@ def main() -> None:
             {"path": str(METADATA), "sha256": EXPECTED_METADATA_SHA256},
         ],
         "native_save_projection": {
-            "progress": "person._writenum is Int32 at +0xF0; its getter and setter access the same field used by ccrect1. The importer retains every ordinary 0..359 counter, including paused people's progress; an omitted primitive defaults to zero and is counted in the report. Unsupported present counters are rejected rather than reset.",
+            "progress": "person._writenum is signed Int32 at +0xF0; its getter and setter access the same field used by ccrect1. Import, save validation, and archive projection preserve the full signed Int32 domain, including negative and out-of-threshold counters; an omitted primitive defaults to zero and is counted in the report. Non-Int32 present counters are rejected rather than reset. ccrect1 increments with W-width wrap, then completes when the updated signed value is >= dns.writetime (360).",
+            "prototype_source_contracts": progress_contracts,
             "selected_writer": "root.ints['writer'] is read through mydicint.get_Item (Int64). Full Int64 -1 pauses; otherwise the low signed Int32 selects the person dictionary key. A missing mydicint key returns zero. Existing resolvable selections are restored directly without reapplying showchoosewriter gates. Unresolved keys stay in nativeSaveMaps and are disclosed in the import report, without selecting another author.",
             "tick_boundary": "For a still-resolvable selected author, ccrect1 increments the counter without a checklive call. New selection continues to use the picker gate. Whole death/leave caller paths and dictionary membership changes are not inferred from this method alone.",
         },
@@ -396,13 +412,13 @@ def main() -> None:
         ],
         "prototype": {
             "cday_cache_refresh_order": prototype_cday_cache_order,
-            "progress_model": "One still-resolvable selected author gains one saved progress unit per xun; switching and pausing retain each person's progress. Native import preserves _writenum and the writer key; the UI displays a retained selection even when it no longer qualifies as a new candidate.",
+            "progress_model": "One still-resolvable selected author gains one signed Int32 progress unit per xun with W-width wrap before the signed >=360 completion comparison; switching and pausing retain each person's progress. Native import preserves _writenum and the writer key; the UI displays the signed value, clamps only the progress bar, and reports at least one xun until the next threshold check.",
             "writer_selection_model": "The prototype applies root.checklive and, when nativeLevelL and nativeBookIds are known, the strict per-level book-count gate. Native import preserves an explicit empty person.books list as a known zero count and leaves an omitted books field unknown; it does not infer historical counts or native levels from prototype realms.",
             "completion_model": "At 360 xun the counter resets, content is generated, the new ID is appended to a known nativeBookIds list, and sect/personal event-12 payloads are recorded before per-person cday/adday processing and before the calendar counter advances. The prototype records the completion xun before its calendar increment; reaching the per-level limit stops dispatch. Exact title/volume rules are covered by native-book-generation-analysis.json; Unity RNG and inferred effect scaling remain disclosed.",
             "implementation_sources": [
                 {"path": name, "sha256": sha256((PROJECT / name).read_bytes())}
-                for name in ("src/native-save-import.mjs", "src/game.mjs", "src/main.mjs",
-                             "test/native-save-import.test.mjs", "test/game.test.mjs", "test/ui.test.mjs")
+                for name in ("src/native-save-import.mjs", "src/native-archive-view.mjs", "src/game.mjs", "src/main.mjs",
+                             "test/native-save-import.test.mjs", "test/native-archive-view.test.mjs", "test/game.test.mjs", "test/ui.test.mjs")
             ],
         },
         "inferred": [],

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -17,6 +19,7 @@ from extract_static_game_data import (  # noqa: E402
 )
 
 ROOT = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt"
+ISIL_DIRECTORY = PROJECT / ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp"
 ROOT_CS = PROJECT / ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/root.cs"
 STATIC_CANDIDATES = PROJECT / "research/evidence/native-static-data-candidates.json"
 FRESH_START = PROJECT / "research/evidence/native-fresh-start-work-defaults-analysis.json"
@@ -30,10 +33,11 @@ EXPECTED_HASHES = {
     "root_isil": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
     "root_cs": "99fd3822813ed3c1a856e9b5f8488964b69512a6cb75b15064aeb66f60de6b15",
     "static_candidates": "37d7d88de4e060909f5823f0d364879d19c5cde0a0bb6fcbfe3441c535aca5d6",
-    "fresh_start_analysis": "537dd8c99af5406d757dc797ab4b3a4afdff201e3dfdc3ab1a4f1ec35b0c5fba",
+    "fresh_start_analysis": "9a01cb3a6fea25d65e8e5b5c413e5277170323893d043c60b93fc32d2dba95bf",
     "game_types": "fb1c23a0676bbc1477a7e916951c323b65e3a515a1fbe1f3ddb47ef09d5af7bb",
     "traditional_chinese_localization": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
 }
+EXPECTED_ISIL_INVENTORY_SHA256 = "92c2ea663d7cf1c9598e26fefe333076a4b33e975b7415daa9713ff5d49103bf"
 
 
 def method_block(source: str, signature: str) -> str:
@@ -43,6 +47,56 @@ def method_block(source: str, signature: str) -> str:
         raise ValueError(f"Cpp2IL method not found: {signature}")
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("Method: ")), len(lines))
     return "\n".join(lines[start:end])
+
+
+def census_dayevent_callers() -> tuple[list[dict[str, object]], list[str], dict[str, object]]:
+    paths = sorted(ISIL_DIRECTORY.glob("*.txt"))
+    if len(paths) != 161:
+        raise ValueError(f"Expected 161 Assembly-CSharp ISIL files, found {len(paths)}")
+    file_hashes = {path.name: sha256(path.read_bytes()) for path in paths}
+    manifest = "\n".join(f"{name} {digest}" for name, digest in file_hashes.items()).encode()
+    manifest_hash = hashlib.sha256(manifest).hexdigest()
+    if manifest_hash != EXPECTED_ISIL_INVENTORY_SHA256:
+        raise ValueError(
+            "Assembly-CSharp ISIL corpus changed: "
+            f"expected {EXPECTED_ISIL_INVENTORY_SHA256}, got {manifest_hash}"
+        )
+
+    call_sites: list[dict[str, object]] = []
+    for path in paths:
+        current_method = ""
+        for line in path.read_text().splitlines():
+            if line.startswith("Method: "):
+                current_method = line.removeprefix("Method: ").strip()
+            match = re.match(r"\s*(\d+)\s+Call root\.dayevent, X0\s*$", line)
+            if match:
+                recursive = current_method == "System.Void dayevent()"
+                call_sites.append({
+                    "source_file": path.name,
+                    "method_signature": current_method,
+                    "instruction_index": int(match.group(1)),
+                    "recursive": recursive,
+                })
+    call_sites.sort(key=lambda site: (
+        str(site["source_file"]), str(site["method_signature"]), int(site["instruction_index"]),
+    ))
+    if len(call_sites) != 8:
+        raise ValueError(f"Expected 8 direct root.dayevent call sites, found {len(call_sites)}")
+    if sum(bool(site["recursive"]) for site in call_sites) != 1:
+        raise ValueError("Expected exactly one root.dayevent self-recursive call site")
+
+    def caller_label(site: dict[str, object]) -> str:
+        file_name = str(site["source_file"])
+        method = str(site["method_signature"])
+        method = re.sub(r"^System\.(?:Void|Boolean) ", "", method)
+        prefix = "root" if file_name == "root.txt" else Path(file_name).stem
+        return f"{prefix}.{method}"
+
+    external_callers = sorted({caller_label(site) for site in call_sites if not site["recursive"]})
+    return call_sites, external_callers, {
+        "file_count": len(paths),
+        "sha256": manifest_hash,
+    }
 
 
 def main() -> None:
@@ -117,6 +171,7 @@ def main() -> None:
     day_event = method_block(root, "System.Void dayevent()")
     main_loop = method_block(root, "System.Void mainloop0()")
     flash = method_block(root, "System.Void flashsavetime()")
+    dayevent_call_sites, dayevent_callers, dayevent_corpus = census_dayevent_callers()
     checks = {
         "save_loop_reads_dns_savetime_array": "LDR X20, [X9 + 0x168]" in save_loop,
         "save_loop_reads_selected_index": "BL 0xB2B388" in save_loop,
@@ -178,7 +233,10 @@ def main() -> None:
             "unit": "root.savegameloop invocations, reached through root.dayevent",
             "selected_value_use": "loads dns.savetime[index] into the root countdown when the countdown is nonpositive",
             "per_invocation_behavior": "decrements a positive countdown once; when nonpositive, creates and schedules the qsavegame0 coroutine, then decrements the reloaded interval",
-            "dayevent_callers_verified": ["root.mainloop0"],
+            "dayevent_callers_verified": dayevent_callers,
+            "dayevent_direct_call_site_count": len(dayevent_call_sites),
+            "dayevent_direct_call_sites": dayevent_call_sites,
+            "dayevent_caller_corpus": dayevent_corpus,
             "settings_refresh_option_count": 4,
             "control_flow_checks": checks,
             "raw_arm64_instruction_words": instruction_words,

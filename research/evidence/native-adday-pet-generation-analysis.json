@@ -25,9 +25,9 @@
     "MetadataUsageType.cs": "b827d28241c7e7cfef90347794ac40746d069c69648e9e51bbac540a4f427f77",
     "resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
     "native-event21-history-schema-analysis.json": "4de60c650b356f1f7ca36a0962237971edbadbe54ccf8be54c60cc677af99bc2",
-    "native-event53-sect-history-analysis.json": "f95ad2ac4818cc2c87f6e1c450b1816111e1546e2ae78815f7ad6489cccb6f15",
+    "native-event53-sect-history-analysis.json": "cf4b599a94a49d39459fe93119a7ad9c7c88efde05b1434679b5dbe90319a43c",
     "native-person-face-generation-analysis.json": "d51406524f76b72d60892b476cde326c824f29d0875c8da1bf8a246bc2170ef6",
-    "native-event81-113-prompt-analysis.json": "4480bf9da17370fb30a64eeab409e3ec98b5f04a71a6d2589d59e0a70b67c1de"
+    "native-event81-113-prompt-analysis.json": "d9d592aec870cb0a63822c72942312aad84c17b385ca3d21e5e752a012080f90"
   },
   "source_hash_scope": {
     "included_exact_files": [
@@ -245,7 +245,7 @@
           "file": "src/game.mjs",
           "helper": "resolveNativeAddayNoPartnerEvent121",
           "effects": "feel -10, personal event 121, sect event 121, personal persons_log projection, and return before pet gates/adday guest creator; on a miss, selected D10/tag10/shared gates may continue through pet creation",
-          "unknown_inputs": "When native apprentice/friend lists or source feel are not authoritative, the caller records an unknown and stops later adday effects.",
+          "unknown_inputs": "When native apprentice/friend lists or source feel are not authoritative, or an ordered apprentice checklive lifecycle field is unknown, the caller records an unknown and stops the event-121 precheck before event effects and later adday routes.",
           "remaining_no_partner_scope": "When events 121/122/123 do not trigger, the prototype runs the selected D10/D9 entry, tag-10 divisor and shared gates where the D9 reaching definition is not selected. It records an unknown and stops before guest creation at the unresolved D9 comparison, rare side routes, or unknown pet inputs."
         }
       },
@@ -457,14 +457,14 @@
             "0x00B18A30",
             "0x00B18444"
           ],
-          "low_roll_side_route": "source.friends.Count >= 1 and source.enemy0 != -1 divert to 0x00B18A30 and scan friend IDs in order for person._fami == 7. If none match, control returns to 0x00B18444 without another Random.value draw. The first family-7 match consumes Random.value at 0x00B18C38 against float32(0.9): values below 0.9 apply event 122 (feel -5, personal and sect history, early return); values at least 0.9 apply event 123 (feel +30, histories, defriends, early return).",
+          "low_roll_side_route": "source.friends.Count >= 1 and source.enemy0 == -1 divert to 0x00B18A30 and scan friend IDs in order for person._fami == 7. If none match, control returns to 0x00B18444 without another Random.value draw. The first family-7 match consumes Random.value at 0x00B18C38 against float32(0.9): values below 0.9 apply event 122 (feel -5, personal and sect history, early return); values at least 0.9 apply event 123 (feel +30, histories, defriends, early return).",
           "threshold_status": "D10 is Float64 1/3600 loaded at 0x00B0DDE0 from 0x001A9A520; raw-page decoding and no intervening D10 definition through this comparison are verified"
         },
         {
           "entry": "0x00B18444",
           "predicate": "source.tags.Contains(13) selects D9 or D10; a Random.value comparison branches to 0x00B184CC on B.LE",
           "lower_roll_checks": "partner == -1, tag 14, friends count and native level can divert to 0x00B19110",
-          "threshold_register_values": "tag 13 selects D9; its hash-pinned adday literal loads are 1/36000 at 0x00B0DEC4 and 0.1 at 0x00B138C8, but the reaching definition at 0x00B18474 is unresolved. Without tag 13, D10=1/3600 is selected.",
+          "threshold_register_values": "Tag 13 selects D9, but its effective value at 0x00B18474 is unresolved: D9=1/36000 at 0x00B0DEC4 and METHOD_ENTRY both reach the selector, while D9=0.1 at 0x00B138C8 is non-reaching. Without tag 13, D10=1/3600 is selected.",
           "low_roll_side_route": "when tag 13 is absent, D10=1/3600 is selected; a hit reaches 0x00B19110 only when tag 14 is absent, friend count >= 1 and native level >= 2. With tag 13, D9 is selected but its reaching value is unresolved; a low roll can reach 0x00B19110 under the same tag-14/friends/native-level predicates."
         },
         {
@@ -1268,7 +1268,7 @@
     },
     "threshold_evidence": {
       "report": "research/evidence/native-event81-113-prompt-analysis.json",
-      "report_sha256": "4480bf9da17370fb30a64eeab409e3ec98b5f04a71a6d2589d59e0a70b67c1de",
+      "report_sha256": "d9d592aec870cb0a63822c72942312aad84c17b385ca3d21e5e752a012080f90",
       "decoded_literals": {
         "D9": 2.777777777777778e-05,
         "D10": 0.0002777777777777778,

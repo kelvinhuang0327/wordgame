@@ -500,6 +500,27 @@ def main() -> None:
     if not checklive_call < accepted_candidate < selected_heir < rejected_candidate:
         raise ValueError("person.deadfly no longer selects the first apprentice accepted by root.checklive")
 
+    event_20_id = deadfly_text.index("*(undefined4 *)(lVar8 + 0x24) = 0x14;")
+    event_20_personal_writer = deadfly_text.index("func_0x00b452a4(param_1);", event_20_id)
+    event_20_sect_writer = deadfly_text.index("func_0x00b72b70(lVar11,lVar8,0);", event_20_personal_writer)
+    event_19_id = deadfly_text.index("*(undefined4 *)(lVar8 + 0x24) = 0x13", event_20_id)
+    event_19_heir_store = deadfly_text.index("*(int *)(lVar8 + 0x28) = iVar9;", event_19_id)
+    event_19_personal_writer = deadfly_text.index("func_0x00b452a4(param_1);", event_19_id)
+    event_19_sect_writer = deadfly_text.index("func_0x00b72b70(lVar11,lVar8,0);", event_19_personal_writer)
+    event_17_personal_writer = deadfly_text.index("func_0x00b452a4(param_1,lVar8);")
+    event_7_personal_writer = deadfly_text.index("func_0x00b452a4(uVar10);")
+    event_18_personal_writer = deadfly_text.rindex("func_0x00b452a4(param_1);")
+    if not event_20_id < event_20_personal_writer < event_20_sect_writer:
+        raise ValueError("event 20 personal history must be written before its sect history")
+    if not event_19_id < event_19_heir_store < event_19_personal_writer < event_19_sect_writer:
+        raise ValueError("event 19 must store the selected heir before its personal and sect histories")
+    if "*(int *)(lVar8 + 0x28) =" in deadfly_text[event_20_id:event_20_personal_writer]:
+        raise ValueError("event 20 personal history must not gain an heir tail field")
+    if not max(event_20_personal_writer, event_19_personal_writer) < min(
+        event_17_personal_writer, event_7_personal_writer, event_18_personal_writer
+    ):
+        raise ValueError("death and heir personal histories must precede legacy-inheritance personal histories")
+
     deadfly_legacy_sites = {
         "source_legacy_load": 0x00B461F8,
         "source_empty_legacy_branch": 0x00B46200,
@@ -1194,6 +1215,21 @@ def main() -> None:
                 "no_heir_event_id": 20,
                 "event_19_payload": "[19, deceasedPersonId, heirPersonId]",
                 "event_20_payload": "[20, deceasedPersonId]",
+                "event_19_personal_writer": {
+                    "owner": "person.deadfly receiver / deceased person",
+                    "payload": "[year, 19, heirPersonId]",
+                    "call_target": "0x00B452A4",
+                    "selected_heir_stored_before_personal_write": True,
+                    "personal_write_precedes_sect_write": True,
+                    "precedes_legacy_inheritance_personal_writes": True,
+                },
+                "event_20_personal_writer": {
+                    "owner": "person.deadfly receiver / deceased person",
+                    "payload": "[year, 20]",
+                    "call_target": "0x00B452A4",
+                    "personal_write_precedes_sect_write": True,
+                    "precedes_legacy_inheritance_personal_writes": True,
+                },
             },
             "legacy_inheritance": {
                 "source_legacy_offset": "0xD0",

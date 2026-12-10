@@ -1,6 +1,6 @@
 import { deflateRawSync } from 'node:zlib';
 
-import { encodeNativeSaveDirectory } from './native_save_format.mjs';
+import { decodeNativeSaveDirectory, encodeNativeSaveDirectory } from './native_save_format.mjs';
 
 const ZIP_LOCAL_HEADER = 0x04034b50;
 const ZIP_CENTRAL_HEADER = 0x02014b50;
@@ -108,13 +108,23 @@ export function zipNativeSaveFiles(files) {
 }
 
 /** Encode projected tables and maps into an installable-format ZIP, in memory only. */
-export function createNativeSaveExport({ tables, maps }, appUuid, expected = {}) {
+export function createNativeSaveExport({ tables, maps }, appUuid, {
+  tableNames, mapNames, validateDecoded,
+} = {}) {
   if (!tables || typeof tables !== 'object' || Array.isArray(tables)
     || !maps || typeof maps !== 'object' || Array.isArray(maps)) {
     throw new TypeError('Native save export must contain table and map objects.');
   }
-  assertExpectedKeys(tables, expected.tableNames, 'tables');
-  assertExpectedKeys(maps, expected.mapNames, 'encrypted maps');
-  const files = encodeNativeSaveDirectory({ tables, maps }, appUuid);
+  // The game model supplies an empty floats0 object even if the original pair
+  // is absent. Omit that placeholder while preserving strict source matching.
+  const { floats0, ...otherMaps } = maps;
+  const emptyFloats0 = floats0 instanceof Map ? floats0.size === 0
+    : floats0 && typeof floats0 === 'object' && !Array.isArray(floats0) && Object.keys(floats0).length === 0;
+  const projectedMaps = Array.isArray(mapNames) && !mapNames.includes('floats0') && emptyFloats0
+    ? otherMaps : maps;
+  assertExpectedKeys(tables, tableNames, 'tables');
+  assertExpectedKeys(projectedMaps, mapNames, 'encrypted maps');
+  const files = encodeNativeSaveDirectory({ tables, maps: projectedMaps }, appUuid);
+  validateDecoded?.(decodeNativeSaveDirectory(files, appUuid));
   return { bytes: zipNativeSaveFiles(files), filenames: [...files.keys()] };
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-06T00:06:21+08:00",
+  "checked_at": "2026-11-13T03:07:07+08:00",
   "status": "PASS_HASH_PINNED_EVENT67_SECT_HISTORY_FORMATTER_AND_PROTOTYPE_MAPPING",
   "target": {
     "application": "/Applications/建立門派.app",
@@ -16,12 +16,12 @@
     "research/private/samples/resources.assets-40-af.json": "a350523516ddbdaa3e058827465e79f2f137898df66e19c37f329555e88f41ad",
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/history.txt": "a6b2dca6c581d1bd2e6dc3f5b6a2672a0b2fbd7db6e9d6ad26837ea941d26cdc",
     ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/history.cs": "a05981ce1e1a8762235f6144ad9186b7d7af2bcdd606f89f74f586e338882721",
-    "src/game.mjs": "00c362eb353e6b52edf405fa58d8c5c81525744754a31106479ac5a99b1d88d4",
-    "src/main.mjs": "157322c5a95e4d6c43fc9900b4efb1a3dc361b6759c175bc9f3fd05054bee7e2",
-    "src/native-history-display.mjs": "08208c05cd21a2e5643c4648b8cbf99797363f342c8bfc1d21d6e668fca4540d",
+    "src/game.mjs": "64257a67f92146061ebde3a2b28a1d4374c78ac313f8fc52381d02b34f970d68",
+    "src/main.mjs": "b32569c688c93619e59124e35854734b16b782a78d2d928e4d897d95aeaa4d50",
+    "src/native-history-display.mjs": "55c76d714546e2f74005685d7e9f8d37acabd87f4dd8b534751cde71fa20250b",
     "src/native-history-resource-candidates.mjs": "44ba29de2459609464f007281eaae12761c1affcc36e4ef7d0f79289b41b23d1",
-    "test/native-event67-expiry.test.mjs": "623acac8affa16dbf36140aaca6cd6e3e78605694fc1068af15e94859193afc5",
-    "test/native-history-display.test.mjs": "03a3f3380c05395aaee53d974e8078a4b6f0d2e461e0b90fe12873e935583c30"
+    "test/native-event67-expiry.test.mjs": "8fd112defa502f59680ddac2b9fcafdfd76c78542750b26894e895a6d2df5b9d",
+    "test/native-history-display.test.mjs": "71d160e5336c5122ede6eab7c16c834693c45d4a98900053e10989e0a471b5bd"
   },
   "dispatch": {
     "method": "history.re(System.Int32[] list)",

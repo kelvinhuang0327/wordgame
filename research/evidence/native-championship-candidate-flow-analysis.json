@@ -448,5 +448,5 @@
     "Full-function REA analysis on the 34 MB UnityFramework exceeded the 450-second client deadline. A byte-exact 3,256-byte slice at 0x00B83BD4 was then analyzed with Ghidra 12.1.4; the snapshot pins the selected-master List.Add sequence, while 115 unresolved call destinations limit global call-graph coverage.",
     "No controlled original-app interaction or save mutation was performed."
   ],
-  "checked_at": "2026-11-12T09:15:48+00:00"
+  "checked_at": "2026-11-13T14:38:22+00:00"
 }

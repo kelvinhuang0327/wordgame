@@ -59,7 +59,7 @@ EXPECTED_FAMILY_SEVEN_RESOURCES = {
     "eventt1232": "立時迷途知返，放下了這本不該存在的感情，胸中豁然，突破機率增加30%",
 }
 EXPECTED_PERSONAL_HISTORY_REPORT_SHA256 = "4de60c650b356f1f7ca36a0962237971edbadbe54ccf8be54c60cc677af99bc2"
-EXPECTED_SECT_HISTORY_REPORT_SHA256 = "f95ad2ac4818cc2c87f6e1c450b1816111e1546e2ae78815f7ad6489cccb6f15"
+EXPECTED_SECT_HISTORY_REPORT_SHA256 = "cf4b599a94a49d39459fe93119a7ad9c7c88efde05b1434679b5dbe90319a43c"
 
 EXPECTED_HASHES = {
     "UnityFramework": EXPECTED_UNITY_SHA256,
@@ -1668,14 +1668,14 @@ def main() -> None:
                         "draw": "UnityEngine.Random.value at 0x00B18414",
                         "comparison": "D0 against D10 at 0x00B1841C; B.PL continues to 0x00B18444",
                         "miss_side_routes": ["0x00B18A30", "0x00B18444"],
-                        "low_roll_side_route": "source.friends.Count >= 1 and source.enemy0 != -1 divert to 0x00B18A30 and scan friend IDs in order for person._fami == 7. If none match, control returns to 0x00B18444 without another Random.value draw. The first family-7 match consumes Random.value at 0x00B18C38 against float32(0.9): values below 0.9 apply event 122 (feel -5, personal and sect history, early return); values at least 0.9 apply event 123 (feel +30, histories, defriends, early return).",
+                        "low_roll_side_route": "source.friends.Count >= 1 and source.enemy0 == -1 divert to 0x00B18A30 and scan friend IDs in order for person._fami == 7. If none match, control returns to 0x00B18444 without another Random.value draw. The first family-7 match consumes Random.value at 0x00B18C38 against float32(0.9): values below 0.9 apply event 122 (feel -5, personal and sect history, early return); values at least 0.9 apply event 123 (feel +30, histories, defriends, early return).",
                         "threshold_status": "D10 is Float64 1/3600 loaded at 0x00B0DDE0 from 0x001A9A520; raw-page decoding and no intervening D10 definition through this comparison are verified",
                     },
                     {
                         "entry": "0x00B18444",
                         "predicate": "source.tags.Contains(13) selects D9 or D10; a Random.value comparison branches to 0x00B184CC on B.LE",
                         "lower_roll_checks": "partner == -1, tag 14, friends count and native level can divert to 0x00B19110",
-                        "threshold_register_values": "tag 13 selects D9; its hash-pinned adday literal loads are 1/36000 at 0x00B0DEC4 and 0.1 at 0x00B138C8, but the reaching definition at 0x00B18474 is unresolved. Without tag 13, D10=1/3600 is selected.",
+                        "threshold_register_values": "Tag 13 selects D9, but its effective value at 0x00B18474 is unresolved: D9=1/36000 at 0x00B0DEC4 and METHOD_ENTRY both reach the selector, while D9=0.1 at 0x00B138C8 is non-reaching. Without tag 13, D10=1/3600 is selected.",
                         "low_roll_side_route": "when tag 13 is absent, D10=1/3600 is selected; a hit reaches 0x00B19110 only when tag 14 is absent, friend count >= 1 and native level >= 2. With tag 13, D9 is selected but its reaching value is unresolved; a low roll can reach 0x00B19110 under the same tag-14/friends/native-level predicates.",
                     },
                     {

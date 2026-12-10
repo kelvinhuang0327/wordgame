@@ -2,12 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { convertNativeSaveToGame } from '../src/native-save-import.mjs';
+import {
+  calculateNativeBookEffectRefresh,
+  calculateNativeLegacyEffects,
+  generateNativeBookRecord,
+  generateNativeLegacyRecord,
+  getNativeGongdeFacilityStatus,
+  getNativeEquipmentLinggenFactor,
+  nativePersonMatchesCondition,
+  upgradeNativeGongdeFacility,
+} from '../src/game.mjs';
 import { nativePersonFaceLayers } from '../src/native-person-face-renderer.mjs';
 import { generateNativeEquipmentSoulFace, generateNativePersonAppearance } from '../src/native-person-appearance.mjs';
 import { projectNativeDeadPersonArchive } from '../src/native-archive-view.mjs';
 import { decodeNativeSaveDirectory, encodeNativeSaveDirectory } from '../scripts/native_save_format.mjs';
-import { advanceNativeGuestEvent56Expiry, advanceNativeGuestEvent58Expiry, advanceSeason as nativeAdvanceSeason, applyNativeLoadRepairs, attemptBreakthrough, createGame, createNativeAutoRecruitment, equipItem, expelDisciple as nativeExpelDisciple, getGuardFormationUpgradePreview, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeBookWritingCapacity, getNativeMarketPreview, isValidGameSave, loadNativeSaveArchiveAsync, loadSavedGame, loadSavedGameAsync, saveGame, saveGameAsync, SAVE_KEY, unequipItem, upgradeBreakthroughMerit, upgradeGuardFormation, usePill } from '../src/game.mjs';
+import { advanceNativeAgeForXun, advanceNativeGuestEvent56Expiry, advanceNativeGuestEvent58Expiry, advanceSeason as nativeAdvanceSeason, applyNativeCdayRefresh, applyNativeLoadRepairs, attemptBreakthrough, createGame, createNativeAutoRecruitment, equipItem, expelDisciple as nativeExpelDisciple, getEquipmentOwner, getGuardFormationUpgradePreview, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeBookWritingCapacity, getNativeEquipmentSalePreview, getNativeKnownAge, getNativeMarketPreview, isValidGameSave, loadNativeSaveArchiveAsync, loadSavedGame, loadSavedGameAsync, migrateGameSave, nativeMaximumAgeForDisciple, recoverNativeAttackForXun, refreshNativeLinggenWork, saveGame, saveGameAsync, SAVE_KEY, unequipItem, upgradeBreakthroughMerit, upgradeGuardFormation, usePill } from '../src/game.mjs';
 import { createNativeUnityRandom } from '../src/native-unity-rng.mjs';
+import { calculateNativeExplorationEfficiency } from '../src/game.mjs';
 import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
 function advanceSeason(game, rng) {
@@ -68,7 +79,7 @@ function nativeFixture() {
     { ...equippedGear, id: 33, _owner: 99, _name: '非在籍持有人法器' },
   );
   tables.livepersons_n_value.records[0].equip[4] = 51;
-  const categoryFourGear = { ...equippedGear, id: 51, _owner: -1, _name: '第四類重複法器' };
+  const categoryFourGear = { ...equippedGear, id: 51, _owner: -1, _name: '第四類重複法器', type: 27 };
   tables.equips4_n_value.records.push(
     categoryFourGear,
     { ...categoryFourGear, _name: '第四類最後寫入法器', effect: [0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0] },
@@ -119,6 +130,9 @@ test('imported complete native dictionary preserves event56 missing-key exceptio
 
   const [actor, target] = imported.disciples;
   Object.assign(actor, {
+    guest: true,
+    eventNum: 56,
+    eventTime: 0,
     fami: 3,
     nativeLevelL: 1,
     nativeEnemyListKnown: true,
@@ -141,6 +155,176 @@ test('imported complete native dictionary preserves event56 missing-key exceptio
   assert.deepEqual(imported.nativeHistoryEvents, []);
 });
 
+test('native import marks schema-validated family and level fields as known', () => {
+  const decoded = nativeFixture();
+  const { game, report } = convertNativeSaveToGame(decoded);
+
+  for (const [index, source] of decoded.tables.livepersons_n_value.records.entries()) {
+    const imported = game.disciples[index];
+    assert.equal(imported.fami, source._fami);
+    assert.equal(imported.nativeFamiKnown, true,
+      'the importer requires a signed-Int32 _fami before constructing the local person');
+    assert.equal(imported.nativeLevelL, source._level_l);
+    assert.equal(imported.nativeLevelS, source._level_s);
+    assert.equal(imported.nativeLevelKnown, true,
+      'the importer requires supported integer realm and stage fields');
+    assert.equal(imported.nativeSexKnown, true,
+      'the source code maps to a supported native sex value');
+    assert.equal(imported.nativeFatherKnown, true,
+      'the source father scalar has independent signed-Int32 knownness');
+    assert.equal(imported.nativeMotherKnown, true,
+      'the source mother scalar has independent signed-Int32 knownness');
+    assert.equal(imported.nativeRefriendsKnown, true,
+      'the source refriends list has independent Int32 knownness');
+  }
+  assert.equal(isValidGameSave(game), true,
+    'explicit imported knownness satisfies the normal local save contract');
+});
+
+test('native scalar knownness requires matching source values in a saved person', () => {
+  const imported = convertNativeSaveToGame(nativeFixture()).game;
+  assert.equal(isValidGameSave(imported), true);
+
+  const missingSexSource = structuredClone(imported);
+  delete missingSexSource.disciples[0].nativeSexCode;
+  assert.equal(isValidGameSave(missingSexSource), false,
+    'nativeSexKnown cannot claim a supported source code that was not retained');
+
+  const unsupportedKnown = structuredClone(imported);
+  unsupportedKnown.disciples[0].nativeSexKnown = false;
+  unsupportedKnown.disciples[0].sexCode = null;
+  assert.equal(isValidGameSave(unsupportedKnown), false,
+    'a supported source code cannot be marked unknown or projected as null');
+
+  const invalidFamily = structuredClone(imported);
+  invalidFamily.disciples[0].fami = 0x80000000;
+  assert.equal(isValidGameSave(invalidFamily), false,
+    'nativeFamiKnown requires a signed-Int32 family value');
+
+  const missingLevelStage = structuredClone(imported);
+  delete missingLevelStage.disciples[0].nativeLevelS;
+  assert.equal(isValidGameSave(missingLevelStage), false,
+    'nativeLevelKnown requires both supported level components');
+
+  const overflowingAge = structuredClone(imported);
+  overflowingAge.disciples[0].age = 0x80000000;
+  assert.equal(isValidGameSave(overflowingAge), false,
+    'nativeAgeKnown requires a nonnegative Int32 age');
+});
+
+test('native import keeps unsupported person sex codes out of supported-sex projections', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source._sex = 99;
+
+  const imported = convertNativeSaveToGame(decoded).game.disciples[0];
+
+  assert.equal(imported.nativeSexCode, 99,
+    'the exact signed-Int32 source code remains available for archive projection');
+  assert.equal(imported.sexCode, null);
+  assert.equal(imported.nativeSexKnown, false,
+    'an unsupported code is not promoted to a supported sex certainty');
+  assert.equal(imported.nativeRelationshipsKnown, false,
+    'unsupported sex cannot make the relationship projection complete');
+  const importedGame = convertNativeSaveToGame(decoded).game;
+  assert.equal(isValidGameSave(importedGame), true);
+  const invalidKnownness = structuredClone(importedGame);
+  invalidKnownness.disciples[0].nativeSexKnown = 'yes';
+  assert.equal(isValidGameSave(invalidKnownness), false,
+    'the persisted sex certainty marker must remain Boolean');
+  const invalidSourceCode = structuredClone(importedGame);
+  invalidSourceCode.disciples[0].nativeSexCode = 0x80000000;
+  assert.equal(isValidGameSave(invalidSourceCode), false,
+    'the preserved native sex source code must remain signed Int32');
+});
+
+test('native import keeps a clamped negative age explicitly unknown', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0]._age = -1;
+  const { game, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0);
+
+  const imported = game.disciples[0];
+  assert.equal(imported.age, 0, 'the local display value remains within the playable save schema');
+  assert.equal(imported.nativeAgeKnown, false,
+    'a negative native Int32 is not promoted to age zero by the local clamp');
+  assert.equal(getNativeKnownAge(imported), null);
+  assert.equal(recoverNativeAttackForXun({
+    ...imported, alive: true, attack: 0, maxAttack: 6000,
+  }, 6000), null, 'age-gated recovery stays unresolved for the malformed source age');
+  assert.equal(decoded.tables.livepersons_n_value.records[0]._age, -1,
+    'the source archive row remains unchanged');
+  assert.equal(game.disciples[1].nativeAgeKnown, true,
+    'valid nonnegative native ages retain exact provenance');
+});
+
+test('native import does not expose an out-of-Int32 age as a playable age', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source._age = 0x80000000;
+  const { game, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0,
+    'the row remains available while its unsupported age is represented as unknown');
+
+  const imported = game.disciples[0];
+  assert.equal(imported.age, 0, 'out-of-range Int32 values use the display-safe fallback');
+  assert.equal(imported.nativeAgeKnown, false);
+  assert.equal(getNativeKnownAge(imported), null);
+  assert.equal(advanceNativeAgeForXun(imported), false,
+    'unknown source age cannot advance through the local age system');
+  assert.equal(source._age, 0x80000000,
+    'the decoded archive row remains unchanged for later evidence or export');
+});
+
+test('native import does not advance a malformed age counter through its local default', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source._age = 70;
+  source._agecount = 1.5;
+  const { game, report } = convertNativeSaveToGame(decoded);
+  assert.equal(report.peopleRejected, 0);
+
+  const imported = game.disciples[0];
+  assert.equal(imported.age, 70);
+  assert.equal(imported.agecount, 36, 'the local field keeps its schema-safe fallback');
+  assert.equal(imported.nativeAgeCounterKnown, false,
+    'a fractional source counter is not promoted to the local fallback');
+  assert.equal(advanceNativeAgeForXun(imported), false);
+  assert.equal(imported.age, 70, 'an unknown counter cannot increment the imported age');
+  assert.equal(imported.agecount, 36, 'an unknown counter cannot be decremented');
+  assert.equal(source._agecount, 1.5, 'the decoded source row remains unchanged');
+  assert.equal(game.disciples[1].nativeAgeCounterKnown, true,
+    'valid native counters retain exact provenance');
+
+  const savedValues = new Map();
+  const storage = {
+    getItem: (key) => savedValues.get(key) ?? null,
+    setItem: (key, value) => savedValues.set(key, value),
+  };
+  assert.equal(saveGame(game, storage), true);
+  const reloaded = loadSavedGame(storage).disciples[0];
+  assert.equal(reloaded.nativeAgeCounterKnown, false,
+    'the unknown-counter marker survives the prototype save/reload');
+  assert.equal(advanceNativeAgeForXun(reloaded), false);
+  assert.equal(reloaded.age, 70, 'reloaded unknown counter still cannot advance age');
+  assert.equal(reloaded.agecount, 36, 'reloaded unknown counter still cannot decrement');
+});
+
+test('imported persons_log rows do not populate the runtime-history gate', () => {
+  const decoded = nativeFixture();
+  decoded.tables.persons_log.records = [{ re: [11, 7, 12, 7] }];
+
+  const { game, report } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples.find(({ id }) => id === 11);
+
+  assert.equal(report.peopleRejected, 0);
+  assert.equal(imported.nativeHistoryEvents.length, 1);
+  assert.equal(imported.nativeHistoryEvents[0].eventId, 12);
+  assert.equal(Object.hasOwn(imported, 'nativeRuntimeHistoryNonempty'), false,
+    'saved persons_log history is archived data; root.showinfo starts with a fresh runtime List');
+  assert.deepEqual(game.nativeHistoryEvents, [], 'archive import does not populate the session-only sect feed');
+});
+
 test('event56 keeps a missing-key lookup unresolved after an untracked roster mutation', () => {
   const decoded = nativeFixture();
   decoded.tables.livepersons_n_value.records[0].id = 0;
@@ -150,6 +334,9 @@ test('event56 keeps a missing-key lookup unresolved after an untracked roster mu
 
   const [actor, target] = imported.disciples;
   Object.assign(actor, {
+    guest: true,
+    eventNum: 56,
+    eventTime: 0,
     fami: 3,
     nativeLevelL: 1,
     nativeEnemyListKnown: true,
@@ -216,6 +403,350 @@ test('event58 clearrefriends preserves its removal prefix before a proven missin
   assert.deepEqual(imported.nativeHistoryEvents, []);
 });
 
+test('native import rejects live-person IDs outside nonnegative signed Int32', () => {
+  for (const id of [-1, 0x80000000]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].id = id;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native live-person ID ${id} must be a nonnegative signed Int32`);
+  }
+});
+
+test('native import rejects overflowing Int32 job and sex fields', () => {
+  for (const [field, value] of [['_job', 0x80000000], ['_sex', 0x80000000]]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = value;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native live-person ${field} must fit in a signed Int32`);
+  }
+});
+
+test('native import requires person integer stats and event fields to fit Int32', () => {
+  for (const field of ['_atk', 'atkmax', '_feel', '_dan', '_agedrug', '_fami', '_eventtime', 'eventnum']) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = 0x80000000;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native person ${field} must fit a signed Int32`);
+  }
+  for (const field of ['_atk', '_feel', '_agedrug', '_fami']) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = 1.5;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native person ${field} must be an integer`);
+  }
+});
+
+test('native import rejects event numbers below the constructor unscheduled sentinel', () => {
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].eventnum = -2;
+  assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+    'eventnum may use the constructor -1 sentinel or a nonnegative event ID');
+});
+
+test('native import preserves constructor-zero combat stats before first cday', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source._atk = 0;
+  source.atkmax = 0;
+
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples.find(({ id }) => id === source.id);
+  assert.equal(imported.attack, 0);
+  assert.equal(imported.maxAttack, 0,
+    'the importer does not invent the minimum initialized cap for constructor-zero fields');
+  assert.equal(imported.nativeCombatStatsInitialized, false,
+    'the first cday path remains responsible for initializing the cap');
+  assert.equal(imported.injury, 0,
+    'an uninitialized attack cap is not displayed as an injury');
+  assert.equal(isValidGameSave(game), true,
+    'the exact pre-cday native state remains locally saveable');
+});
+
+test('native import rejects attack caps outside initialized or constructor-zero states', () => {
+  for (const [attack, maxAttack] of [[9, 0], [0, -1]]) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source._atk = attack;
+    source.atkmax = maxAttack;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native _atk=${attack}, atkmax=${maxAttack} has no mapped cap state`);
+  }
+});
+
+test('preserves signed native agedrug values through import and archive projection', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source._agedrug = -2;
+
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples.find(({ id }) => id === source.id);
+  assert.equal(imported.agedrug, -2,
+    'the signed native counter is not normalized to zero');
+  assert.equal(nativeMaximumAgeForDisciple(imported), nativeMaximumAgeForDisciple({
+    ...imported, agedrug: 0,
+  }) - 200,
+  'the mapped age formula consumes the preserved signed counter');
+  assert.equal(isValidGameSave(game), true,
+    'the native signed Int32 counter remains locally saveable');
+
+  const archive = structuredClone(decoded.tables);
+  imported.agedrug = -3;
+  const projection = projectNativeDeadPersonArchive(archive, game);
+  assert.equal(projection.archive.livepersons_n_value.records[0]._agedrug, -3,
+    'archive projection writes the edited signed counter');
+  assert.deepEqual([...projection.projectedLivePersonIds], [11]);
+  assert.equal(archive.livepersons_n_value.records[0]._agedrug, -2,
+    'projection leaves the source archive unchanged');
+});
+
+test('native import rejects numeric strings in live-person numeric fields', () => {
+  for (const field of ['_exp', '_age', '_agecount']) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = '25';
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native person ${field} must be a JSON number, not a coercible string`);
+  }
+});
+
+test('native import rejects non-string name fields and leaves absent names unknown', () => {
+  for (const [field, value] of [['namel', 7], ['namef', { value: 'not a native string' }]]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = value;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native person ${field} must remain a string instead of being coerced`);
+  }
+
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  delete source.namel;
+  source.namef = null;
+  const { game } = convertNativeSaveToGame(decoded);
+  assert.equal(Object.hasOwn(game.disciples[0], 'nativeNameParts'), false,
+    'missing or null native strings are not promoted to a fabricated name pair');
+  assert.equal(game.disciples[0].name, '未命名人物 #11', 'the local display fallback remains available');
+  assert.equal(isValidGameSave(game), true);
+});
+
+test('native import keeps a missing born field unknown and cday does not assume false', () => {
+  const decoded = nativeFixture();
+  delete decoded.tables.livepersons_n_value.records[0].born;
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples[0];
+  imported.attack = 1;
+  imported.nativeOnChange = false;
+
+  const result = applyNativeCdayRefresh(game, imported);
+
+  assert.equal(imported.nativeBornKnown, false);
+  assert.equal(result.attack.status, 'unknown-native-born-state');
+  assert.equal(result.attack.bornReset, null);
+  assert.equal(imported.attack, 1,
+    'a missing born field cannot be silently treated as false when the born reset may change attack');
+  assert.equal(imported.nativeOnChange, false,
+    'the unresolved born branch does not invent its setter dirty-bit write');
+  assert.equal(isValidGameSave(game), true);
+});
+
+test('native import rejects unsupported person type1 instead of projecting zero', () => {
+  for (const type1 of [-1, 1.5, 9, 0x80000000]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].type1 = type1;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `native person type1 ${type1} has no supported local mapping`);
+  }
+  for (const type1 of [0, 8]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].type1 = type1;
+    assert.equal(convertNativeSaveToGame(decoded).game.disciples.length > 0, true,
+      `mapped native person type1 ${type1} remains importable`);
+  }
+});
+
+test('native import rejects malformed untracked Boolean person flags before coercion', () => {
+  for (const field of ['nomoney', 'born', '_onstar', '_live', 'ispet', '_guest', '_fly', '_leave', 'onevent']) {
+    for (const value of ['false', 2]) {
+      const decoded = nativeFixture();
+      decoded.tables.livepersons_n_value.records[0][field] = value;
+      assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+        `native person ${field}=${String(value)} must not be coerced to true`);
+    }
+  }
+
+  for (const [field, value] of [['nomoney', 0], ['born', 1], ['_onstar', 0]]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0][field] = value;
+    assert.doesNotThrow(() => convertNativeSaveToGame(decoded),
+      `exact numeric Boolean ${field}=${value} remains supported`);
+  }
+});
+
+test('native import keeps legacy and pet links within their declared Int32 domains', () => {
+  for (const legacyId of [-0x80000001, -2, 1.5, 0x80000000]) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source._legacy = legacyId;
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.equal(imported.nativeLegacyId, -1,
+      `out-of-domain person._legacy=${legacyId} must use the safe no-legacy projection`);
+    assert.equal(imported.nativeLegacyIdKnown, false,
+      `out-of-domain person._legacy=${legacyId} must remain unknown`);
+    assert.equal(isValidGameSave(game), true);
+    assert.equal(source._legacy, legacyId, 'the decoded native source value remains unchanged');
+  }
+
+  for (const petId of [-0x80000001, 1.5, 0x80000000]) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source._pet = petId;
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.equal(imported.nativePetId, 0,
+      `out-of-domain person._pet=${petId} must not enter the native pet-link projection`);
+    assert.equal(imported.nativePetIdKnown, false,
+      `out-of-domain person._pet=${petId} must remain unknown`);
+    assert.equal(isValidGameSave(game), true);
+    assert.equal(source._pet, petId, 'the decoded native source value remains unchanged');
+  }
+
+  for (const [field, values, projectedKey, knownKey] of [
+    ['_legacy', [-1, 0, 0x7fffffff], 'nativeLegacyId', 'nativeLegacyIdKnown'],
+    ['_pet', [-0x80000000, -1, 0, 0x7fffffff], 'nativePetId', 'nativePetIdKnown'],
+  ]) {
+    for (const value of values) {
+      const decoded = nativeFixture();
+      decoded.tables.livepersons_n_value.records[0][field] = value;
+      const imported = convertNativeSaveToGame(decoded).game.disciples.find(({ id }) => id === 11);
+      assert.equal(imported[projectedKey], value);
+      assert.equal(imported[knownKey], true);
+    }
+  }
+});
+
+test('native import tracks malformed lvuptime as unknown without exposing Int32 overflow', () => {
+  for (const value of [-0x80000001, 1.5, '2', 0x80000000]) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source.lvuptime = value;
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.equal(imported.nativeLvupTime, 0,
+      `malformed lvuptime=${String(value)} must use a schema-safe fallback`);
+    assert.equal(imported.nativeLvupTimeKnown, false,
+      `malformed lvuptime=${String(value)} must remain unknown`);
+    assert.equal(isValidGameSave(game), true);
+    assert.equal(source.lvuptime, value, 'the decoded native value remains unchanged');
+  }
+
+  for (const value of [-0x80000000, -1, 0, 0x7fffffff]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].lvuptime = value;
+    const imported = convertNativeSaveToGame(decoded).game.disciples.find(({ id }) => id === 11);
+    assert.equal(imported.nativeLvupTime, value);
+    assert.equal(imported.nativeLvupTimeKnown, true);
+  }
+
+  const missing = nativeFixture();
+  delete missing.tables.livepersons_n_value.records[0].lvuptime;
+  const missingImported = convertNativeSaveToGame(missing).game.disciples.find(({ id }) => id === 11);
+  assert.equal(missingImported.nativeLvupTime, 0);
+  assert.equal(missingImported.nativeLvupTimeKnown, false,
+    'an omitted serialized counter is distinct from a native zero');
+});
+
+test('native import keeps malformed _lg_work vectors unknown and stops cday from consuming them', () => {
+  const malformedVectors = [
+    Array(8).fill(0).map((value, index) => index === 3 ? 0x80000000 : value),
+    Array(8).fill(0).map((value, index) => index === 3 ? -0x80000001 : value),
+    Array(8).fill(0).map((value, index) => index === 3 ? 1.5 : value),
+    Array(7).fill(0),
+    null,
+  ];
+  for (const vector of malformedVectors) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source._lg_work = vector;
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.deepEqual(imported.nativeLinggenWork, [], 'malformed source arrays do not enter the playable vector');
+    assert.equal(imported.nativeLinggenWorkKnown, false);
+    assert.equal(refreshNativeLinggenWork(imported).status, 'unknown-native-linggen-work-vector');
+    assert.equal(isValidGameSave(game), true, 'the safe unknown projection remains locally saveable');
+    assert.deepEqual(source._lg_work, vector, 'the decoded native vector remains unchanged');
+  }
+
+  for (const value of [-0x80000000, -1, 0, 0x7fffffff]) {
+    const decoded = nativeFixture();
+    const vector = Array(8).fill(0);
+    vector[3] = value;
+    decoded.tables.livepersons_n_value.records[0]._lg_work = vector;
+    const imported = convertNativeSaveToGame(decoded).game.disciples.find(({ id }) => id === 11);
+    assert.deepEqual(imported.nativeLinggenWork, vector);
+    assert.equal(imported.nativeLinggenWorkKnown, true);
+  }
+
+  const invalidLocalSave = convertNativeSaveToGame(nativeFixture()).game;
+  invalidLocalSave.disciples[0].nativeLinggenWork[3] = 0x80000000;
+  assert.equal(isValidGameSave(invalidLocalSave), false,
+    'local save validation rejects a vector value outside native Int32');
+
+  const roundTripSource = nativeFixture();
+  roundTripSource.tables.livepersons_n_value.records[0]._lg_work[3] = 0x80000000;
+  const roundTripGame = convertNativeSaveToGame(roundTripSource).game;
+  const saved = new Map();
+  const storage = {
+    getItem: (key) => saved.get(key) ?? null,
+    setItem: (key, value) => saved.set(key, value),
+  };
+  assert.equal(saveGame(roundTripGame, storage), true);
+  const reloaded = loadSavedGame(storage).disciples.find(({ id }) => id === 11);
+  assert.equal(reloaded.nativeLinggenWorkKnown, false);
+  assert.equal(refreshNativeLinggenWork(reloaded).status, 'unknown-native-linggen-work-vector');
+});
+
+test('native import does not use incomplete or non-Single _work vectors as saved rates', () => {
+  const cases = [
+    ['missing', (source) => { delete source._work; }],
+    ['short', (source) => { source._work = [0, 0, 999]; }],
+    ['numeric string', (source) => { source._work[2] = '999'; }],
+    ['Single overflow', (source) => { source._work[2] = 1e100; }],
+  ];
+
+  for (const [label, mutate] of cases) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    mutate(source);
+    const { game, report } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples[0];
+    assert.equal(report.peopleRejected, 0, `${label} vector does not invalidate the whole roster`);
+    assert.equal(imported.nativeWorkVectorKnown, false, `${label} vector remains unknown`);
+    assert.deepEqual(imported.nativeWork, [], `${label} vector is not partially projected`);
+    assert.deepEqual(imported.nativeImportedRecord._work, source._work,
+      `${label} source remains available unchanged in the imported record`);
+    assert.equal(isValidGameSave(game), true, `${label} vector keeps the playable save valid`);
+
+    const values = new Map();
+    const storage = {
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+    };
+    assert.equal(saveGame(game, storage), true, `${label} vector can be saved locally`);
+    const restored = loadSavedGame(storage).disciples[0];
+    assert.equal(restored.nativeWorkVectorKnown, false, `${label} knownness survives save/reload`);
+    assert.deepEqual(restored.nativeWork, [], `${label} source cannot reappear as a partial local vector`);
+
+    const efficiency = calculateNativeExplorationEfficiency(game, imported);
+    assert.notEqual(efficiency?.efficiency, 999,
+      `${label} vector cannot feed its bogus work-2 value into exploration`);
+    assert.notEqual(efficiency?.source, 'saved-native-work-vector',
+      `${label} vector is not reported as an exact saved rate`);
+  }
+});
+
 test('native person order provenance allows repeated dense live IDs but rejects sparse keys', () => {
   const dense = nativeFixture();
   dense.tables.livepersons_n_value.records[0].id = 1;
@@ -226,6 +757,8 @@ test('native person order provenance allows repeated dense live IDs but rejects 
     build: '1.368/4',
     reason: 'dense-zero-based-live-person-ids-skip-load-repair',
     importedPersonIdsInOrder: [1, 0],
+    sourceRosterPersonIdsInOrder: [1, 0],
+    nonLiveSourceIds: [],
   });
   assert.deepEqual(denseImport.game.disciples.map(({ id }) => id), [1, 0],
     'the native live-person table order survives import for dictionary reconstruction');
@@ -243,6 +776,8 @@ test('native person order provenance allows repeated dense live IDs but rejects 
     build: '1.368/4',
     reason: 'dense-zero-based-live-person-ids-skip-load-repair',
     importedPersonIdsInOrder: [0, 1],
+    sourceRosterPersonIdsInOrder: [0, 1],
+    nonLiveSourceIds: [],
   });
   assert.equal(repeatedDenseImport.report.duplicateLivePersonRowsCollapsed, 1);
   assert.deepEqual(repeatedDenseImport.game.disciples.map(({ id, name }) => [id, name]), [
@@ -253,7 +788,9 @@ test('native person order provenance allows repeated dense live IDs but rejects 
   assert.deepEqual(sparseImport.report.persons0OrderProvenance, {
     status: 'unknown',
     build: '1.368/4',
-    reason: 'person-ids-not-dense-zero-based',
+    reason: 'live-dictionary-ids-not-dense-zero-based',
+    sourceRosterPersonIdsInOrder: [11, 12],
+    nonLiveSourceIds: [],
   });
 
   const duplicate = nativeFixture();
@@ -261,7 +798,9 @@ test('native person order provenance allows repeated dense live IDs but rejects 
   assert.deepEqual(convertNativeSaveToGame(duplicate).report.persons0OrderProvenance, {
     status: 'unknown',
     build: '1.368/4',
-    reason: 'duplicate-live-person-rows',
+    reason: 'live-dictionary-ids-not-dense-zero-based',
+    sourceRosterPersonIdsInOrder: [11],
+    nonLiveSourceIds: [],
   });
 });
 
@@ -349,6 +888,7 @@ function repeatedDenseGuestExpiryFixture(eventNum) {
   const parent = {
     ...structuredClone(firstCandidate),
     id: 3,
+    _live: false,
     namel: '客卿引薦人',
     _job: 1,
     _sex: 3,
@@ -368,7 +908,8 @@ function repeatedDenseGuestExpiryFixture(eventNum) {
 test('imported repeated dense rows preserve event-55 candidate scan order', () => {
   const { decoded, firstCandidateId, secondCandidateId } = repeatedDenseGuestExpiryFixture(55);
   const imported = convertNativeSaveToGame(decoded);
-  assert.deepEqual(imported.report.persons0OrderProvenance.importedPersonIdsInOrder, [0, 1, 2, 3]);
+  assert.deepEqual(imported.report.persons0OrderProvenance.importedPersonIdsInOrder, [0, 1, 2]);
+  assert.deepEqual(imported.report.persons0OrderProvenance.nonLiveSourceIds, [3]);
   assert.equal(imported.game.disciples[0].name, '重複列最後寫入');
   assert.equal(isValidGameSave(imported.game), true, 'the duplicate-row import starts from a valid local save');
 
@@ -391,7 +932,8 @@ test('imported repeated dense rows preserve event-55 candidate scan order', () =
 test('imported repeated dense rows preserve event-65 candidate scan order', () => {
   const { decoded, firstCandidateId, secondCandidateId } = repeatedDenseGuestExpiryFixture(65);
   const imported = convertNativeSaveToGame(decoded);
-  assert.deepEqual(imported.report.persons0OrderProvenance.importedPersonIdsInOrder, [0, 1, 2, 3]);
+  assert.deepEqual(imported.report.persons0OrderProvenance.importedPersonIdsInOrder, [0, 1, 2]);
+  assert.deepEqual(imported.report.persons0OrderProvenance.nonLiveSourceIds, [3]);
   assert.equal(imported.game.disciples[0].name, '重複列最後寫入');
 
   const result = advanceSeason(imported.game, () => 0.2);
@@ -412,6 +954,7 @@ test('imported repeated dense rows preserve event-65 candidate scan order', () =
 function sparseRepairedGuestExpiryFixture(eventNum) {
   const { decoded } = repeatedDenseGuestExpiryFixture(eventNum);
   const [source, firstCandidate, secondCandidate, parent] = decoded.tables.livepersons_n_value.records;
+  parent._live = true;
   Object.assign(firstCandidate, { id: 2 });
   Object.assign(secondCandidate, { id: 4 });
   Object.assign(parent, { id: 3 });
@@ -553,6 +1096,8 @@ test('sparse native load repair recreates missing people with the pinned partial
   assert.equal(generated.nativeAgeKnown, true);
   assert.equal(generated.nativeFamiKnown, true);
   assert.equal(generated.nativeLevelKnown, true);
+  assert.equal(generated.nativeSexCode, 3);
+  assert.equal(generated.nativeSexKnown, true);
   assert.equal(generated.nativeLinggenDataKnown, true);
   assert.equal(generated.nativeTagsKnown, true);
   assert.deepEqual(generated.nativeFlags, [],
@@ -950,17 +1495,67 @@ test('sparse repair preserves a present malformed target face instead of queuein
     'the source archive remains immutable');
 });
 
-test('sparse native load repair fails closed for non-live source rows and tampered creator sequences', () => {
+test('persons0 import order follows only live rows and sparse repair guards non-live ID collisions', () => {
   const nonLive = nativeFixture();
   nonLive.tables.livepersons_n_value.records[0].id = 0;
   nonLive.tables.livepersons_n_value.records[1].id = 2;
   nonLive.tables.livepersons_n_value.records[1]._live = false;
   const nonLiveImport = convertNativeSaveToGame(nonLive);
-  assert.equal(nonLiveImport.report.nativeLoadRepairPlan.status, 'unresolved');
+  assert.equal(nonLiveImport.report.nativeLoadRepairPlan.status, 'not-required');
+  assert.equal(nonLiveImport.report.persons0OrderProvenance.status, 'proven');
+  assert.deepEqual(nonLiveImport.report.persons0OrderProvenance.importedPersonIdsInOrder, [0]);
+  assert.deepEqual(nonLiveImport.report.persons0OrderProvenance.nonLiveSourceIds, [2]);
   assert.equal(
     applyNativeLoadRepairs(nonLiveImport.game, createNativeUnityRandom([1, 2, 3, 4])).status,
-    'unresolved',
+    'not-required',
   );
+
+  const sparseNonLive = nativeFixture();
+  sparseNonLive.tables.livepersons_n_value.records[0].id = 0;
+  sparseNonLive.tables.livepersons_n_value.records[1].id = 2;
+  sparseNonLive.tables.livepersons_n_value.records.push({
+    ...structuredClone(sparseNonLive.tables.livepersons_n_value.records[1]),
+    id: 5,
+    _live: false,
+  });
+  const sparseNonLiveImport = convertNativeSaveToGame(sparseNonLive);
+  assert.equal(sparseNonLiveImport.report.nativeLoadRepairPlan.status, 'pending');
+  assert.deepEqual(sparseNonLiveImport.report.nativeLoadRepairPlan.sourcePersonIdsInOrder, [0, 2]);
+  assert.deepEqual(sparseNonLiveImport.report.nativeLoadRepairPlan.sourceRosterPersonIdsInOrder, [0, 2, 5]);
+  assert.deepEqual(sparseNonLiveImport.report.nativeLoadRepairPlan.creatorIdsInOrder, [3]);
+  const sparseNonLiveRepair = applyNativeLoadRepairs(
+    sparseNonLiveImport.game,
+    createNativeUnityRandom([11111103, 68888889, 29999997, 88888887]),
+  );
+  assert.equal(sparseNonLiveRepair.status, 'applied-partial');
+  assert.deepEqual(sparseNonLiveRepair.game.nativeImportMetadata.persons0OrderProvenance.importedPersonIdsInOrder, [0, 2]);
+  assert.deepEqual(sparseNonLiveRepair.game.nativeImportMetadata.persons0OrderProvenance.nonLiveSourceIds, [5]);
+  assert.deepEqual(sparseNonLiveRepair.game.nativeImportMetadata.persons0OrderProvenance.expectedDictionaryIdsInOrder, [0, 2, 1]);
+  assert.equal(sparseNonLiveRepair.game.nativeImportMetadata.peopleAfterNativeLoadRepair, 3);
+  assert.deepEqual(sparseNonLiveRepair.game.disciples.map(({ id }) => id), [0, 2, 5, 1]);
+
+  const collision = nativeFixture();
+  collision.tables.livepersons_n_value.records[0].id = 0;
+  collision.tables.livepersons_n_value.records[1].id = 2;
+  collision.tables.livepersons_n_value.records.push({
+    ...structuredClone(collision.tables.livepersons_n_value.records[1]),
+    id: 3,
+    _live: false,
+  });
+  const collisionImport = convertNativeSaveToGame(collision);
+  assert.equal(collisionImport.report.nativeLoadRepairPlan.status, 'unresolved');
+  assert.equal(collisionImport.report.nativeLoadRepairPlan.reason,
+    'sparse-repair-ID-conflicts-with-local-nonlive-record');
+
+  const mixedDuplicate = nativeFixture();
+  mixedDuplicate.tables.livepersons_n_value.records[0].id = 0;
+  mixedDuplicate.tables.livepersons_n_value.records[1].id = 0;
+  mixedDuplicate.tables.livepersons_n_value.records[1]._live = false;
+  const mixedDuplicateImport = convertNativeSaveToGame(mixedDuplicate);
+  assert.equal(mixedDuplicateImport.report.persons0OrderProvenance.status, 'unknown');
+  assert.equal(mixedDuplicateImport.report.nativeLoadRepairPlan.status, 'unresolved');
+  assert.equal(mixedDuplicateImport.report.nativeLoadRepairPlan.reason,
+    'duplicate-person-id-crosses-live-dictionary-boundary');
 
   const sparse = nativeFixture();
   sparse.tables.livepersons_n_value.records[0].id = 0;
@@ -973,6 +1568,28 @@ test('sparse native load repair fails closed for non-live source rows and tamper
   assert.equal(result.status, 'unresolved');
   assert.equal(result.reason, 'native-load-repair-plan-sequence-mismatch');
   assert.deepEqual(rng.getState(), before, 'invalid plan rejection occurs before creator RNG draws');
+});
+
+test('native loadbook refresh marks imported people dirty when the global book list is non-empty', () => {
+  const decoded = nativeFixture();
+  for (const person of decoded.tables.livepersons_n_value.records) {
+    person.onchange = false;
+    person._legacy = -1;
+    person.equip = Array(5).fill(-1);
+  }
+  for (let categoryId = 0; categoryId < 5; categoryId += 1) {
+    decoded.tables[`equips${categoryId}_n_value`].records = [];
+  }
+  decoded.tables.legacys_n_value.records = [];
+
+  const { game } = convertNativeSaveToGame(decoded);
+
+  assert.equal(game.nativeBookCollectionKnown, true);
+  assert.ok(game.techniques.length > 0, 'fixture retains its non-empty native books table');
+  assert.deepEqual(game.disciples.map((person) => person.nativeOnChange), [true, true],
+    'root.loadgame calls addabookeff for each imported person when at least one book exists');
+  assert.deepEqual(game.disciples.map((person) => person.nativeImportedRecord.onchange), [false, false],
+    'the imported source rows remain unchanged while the post-load person state is marked dirty');
 });
 
 test('converts native people, roles, relations, equipment, books, legacies and maps losslessly where mapped', () => {
@@ -996,6 +1613,9 @@ test('converts native people, roles, relations, equipment, books, legacies and m
   assert.deepEqual(game.workforceCounts, { herbs: 2, mining: 1, alchemy: 0, forge: 3 });
   assert.equal(game.disciples[0].nativeExpSpeed, 0.5,
     'the native _expspeed cache is preserved for the home-page per-xun display');
+  assert.equal(game.disciples[0].nativeWorkVectorKnown, true,
+    'the complete eight-slot Single vector is retained as a saved native work cache');
+  assert.deepEqual(game.disciples[0].nativeWork, Array(8).fill(0));
   assert.equal(game.disciples[0].nativePartnerKnown, true,
     'the imported numeric person.partner value is preserved as known even if other relation lists are incomplete');
   assert.equal(game.disciples[0].partnerId, null,
@@ -1029,6 +1649,12 @@ test('converts native people, roles, relations, equipment, books, legacies and m
   assert.deepEqual(game.disciples[0].nativeEquipmentSlotsKnown, [true, true, true, true, true]);
   assert.equal(game.equipment[0].nativeId, 31);
   assert.equal(game.equipment[0].maker, 27, 'the native creator ID survives duplicate-row resolution and import');
+  assert.equal(game.equipment[0].nativeMakerKnown, true,
+    'an in-range native Int32 maker remains known after duplicate-row resolution');
+  assert.equal(game.equipment[0].nativeFaceKeyKnown, true,
+    'an array of native String face keys remains known');
+  assert.equal(game.equipment[0].nativeFaceValueKnown, true,
+    'an array of native Int32 face values remains known');
   assert.equal(game.equipment[0].name, '最後寫入的法器紀錄', 'duplicate native IDs use the final dictionary value');
   assert.equal(game.equipment[0].nativeName, '最後寫入的法器紀錄');
   assert.equal(game.equipment[0].nativeNameKnown, true,
@@ -1089,6 +1715,331 @@ test('converts native people, roles, relations, equipment, books, legacies and m
   assert.deepEqual(loadSavedGame(storage).nativeEquipmentFacesByCategory, game.nativeEquipmentFacesByCategory,
     'imported category-indexed face vectors survive prototype save/load');
   assert.equal(report.historyRecordsAvailable, 1);
+});
+
+test('native equipment import keeps missing and malformed condition fields unknown', () => {
+  const scenarios = [
+    ['missing', (gear) => {
+      delete gear.mar;
+      delete gear.soulb;
+      delete gear.soul;
+    }],
+    ['malformed', (gear) => {
+      gear.mar = 'false';
+      gear.soulb = 'false';
+      gear.soul = 1.5;
+    }],
+  ];
+  for (const [label, mutate] of scenarios) {
+    const decoded = nativeFixture();
+    mutate(decoded.tables.equips0_n_value.records[2]);
+
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+
+    assert.ok(item, `${label}: equipment record remains importable`);
+    assert.equal(item.mar, false, `${label}: damage state uses a safe Boolean projection`);
+    assert.equal(item.nativeMarKnown, false, `${label}: damage projection is marked unknown`);
+    assert.equal(item.soulb, false, `${label}: soulb uses a safe Boolean projection`);
+    assert.equal(item.nativeSoulbKnown, false, `${label}: soulb projection is marked unknown`);
+    assert.equal(item.soul, 0, `${label}: soul uses a safe nonnegative projection`);
+    assert.equal(item.nativeSoulKnown, false, `${label}: soul projection is marked unknown`);
+    assert.equal(game.nativeImportMetadata.equipmentCollectionKnown, false,
+      `${label}: unknown damage state prevents a complete equipment-collection claim`);
+    assert.equal(isValidGameSave(game), true, `${label}: the partial import remains a valid local save`);
+  }
+});
+
+test('native equipment maker import preserves only signed Int32 values as known', () => {
+  const invalidLocalSave = convertNativeSaveToGame(nativeFixture()).game;
+  const invalidSavedGear = invalidLocalSave.equipment.find(({ nativeId }) => nativeId === 32);
+  invalidSavedGear.maker = 0x80000000;
+  assert.equal(isValidGameSave(invalidLocalSave), false,
+    'the local save validator rejects a maker outside the native signed Int32 domain');
+
+  for (const maker of [-0x80000001, 0x80000000, 1.5, '17']) {
+    const decoded = nativeFixture();
+    const sourceGear = decoded.tables.equips0_n_value.records[2];
+    sourceGear.maker = maker;
+
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+
+    assert.ok(item, `maker ${String(maker)} does not discard the otherwise valid equipment row`);
+    assert.equal(item.maker, -1, `maker ${String(maker)} projects a safe sentinel`);
+    assert.equal(item.nativeMakerKnown, false,
+      `maker ${String(maker)} cannot be treated as a representable native Int32`);
+    assert.equal(sourceGear.maker, maker, 'the decoded source row remains untouched');
+    assert.equal(isValidGameSave(game), true, 'the partial equipment import remains locally saveable');
+  }
+
+  for (const maker of [-0x80000000, 0x7fffffff]) {
+    const decoded = nativeFixture();
+    decoded.tables.equips0_n_value.records[2].maker = maker;
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+    assert.equal(item.maker, maker);
+    assert.equal(item.nativeMakerKnown, true);
+    assert.equal(isValidGameSave(game), true);
+  }
+});
+
+test('native equipment face lists preserve only their declared element types', () => {
+  const scenarios = [
+    ['missing String list', (gear) => { delete gear.facekey; }, 'facekey'],
+    ['malformed String list', (gear) => { gear.facekey = [17]; }, 'facekey'],
+    ['missing Int32 list', (gear) => { delete gear.facevalue; }, 'facevalue'],
+    ['malformed Int32 list', (gear) => { gear.facevalue = ['17']; }, 'facevalue'],
+    ['overflowing Int32 list', (gear) => { gear.facevalue = [0x80000000]; }, 'facevalue'],
+    ['fractional Int32 list', (gear) => { gear.facevalue = [1.5]; }, 'facevalue'],
+  ];
+
+  for (const [label, mutate, field] of scenarios) {
+    const decoded = nativeFixture();
+    const sourceGear = decoded.tables.equips0_n_value.records[2];
+    mutate(sourceGear);
+    const originalValue = structuredClone(sourceGear[field]);
+
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+
+    assert.ok(item, `${label}: the equipment row stays importable`);
+    if (field === 'facekey') {
+      assert.deepEqual(item.facekey, [], `${label}: the local key projection uses an empty fallback`);
+      assert.equal(item.nativeFaceKeyKnown, false, `${label}: malformed source keys stay unknown`);
+    } else {
+      assert.deepEqual(item.facevalue, [], `${label}: the local value projection uses an empty fallback`);
+      assert.equal(item.nativeFaceValueKnown, false, `${label}: malformed source values stay unknown`);
+    }
+    assert.deepEqual(sourceGear[field], originalValue, `${label}: the decoded source row stays untouched`);
+    assert.equal(isValidGameSave(game), true, `${label}: the partial equipment import remains saveable`);
+  }
+
+  const boundaryValues = [-0x80000000, 0x7fffffff];
+  const decoded = nativeFixture();
+  decoded.tables.equips0_n_value.records[2].facekey = ['face-slot'];
+  decoded.tables.equips0_n_value.records[2].facevalue = boundaryValues;
+  const { game } = convertNativeSaveToGame(decoded);
+  const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+  assert.deepEqual(item.facekey, ['face-slot']);
+  assert.deepEqual(item.facevalue, boundaryValues);
+  assert.equal(item.nativeFaceKeyKnown, true);
+  assert.equal(item.nativeFaceValueKnown, true);
+  assert.equal(isValidGameSave(game), true);
+
+  const invalidSavedGear = structuredClone(game);
+  const invalidItem = invalidSavedGear.equipment.find(({ nativeId }) => nativeId === 32);
+  invalidItem.facekey = [17];
+  assert.equal(isValidGameSave(invalidSavedGear), false,
+    'the local save validator rejects facekey elements outside List<String>');
+  invalidItem.facekey = ['face-slot'];
+  invalidItem.facevalue = [0x80000000];
+  assert.equal(isValidGameSave(invalidSavedGear), false,
+    'the local save validator rejects facevalue elements outside List<Int32>');
+});
+
+test('older imported local saves migrate missing equipment certainty markers to unknown', () => {
+  const decoded = nativeFixture();
+  const rawGear = decoded.tables.equips0_n_value.records[2];
+  delete rawGear.mar;
+  delete rawGear.soulb;
+  delete rawGear.soul;
+  const oldImport = convertNativeSaveToGame(decoded).game;
+  const item = oldImport.equipment.find(({ nativeId }) => nativeId === 32);
+  for (const field of [
+    'nativeMarKnown', 'nativeSoulKnown', 'nativeSoulbKnown',
+    'nativeEquipmentTypeKnown', 'nativeType1Known', 'nativeEquipmentLevelKnown', 'nativeMakerKnown',
+    'nativeFaceKeyKnown', 'nativeFaceValueKnown',
+  ]) delete item[field];
+  delete item.nativeEquipmentType;
+  item.maker = 0x80000000;
+  item.facekey = [17];
+  item.facevalue = ['5'];
+  for (const version of [oldImport.version, 25]) {
+    const oldLocalSave = structuredClone(oldImport);
+    oldLocalSave.version = version;
+
+    const migrated = migrateGameSave(oldLocalSave);
+    assert.ok(migrated, `version ${version}: migration returns a valid save`);
+    const migratedItem = migrated.equipment.find(({ nativeId }) => nativeId === 32);
+    assert.equal(migratedItem.nativeMarKnown, false, `version ${version}: mar stays unknown`);
+    assert.equal(migratedItem.nativeSoulKnown, false, `version ${version}: soul stays unknown`);
+    assert.equal(migratedItem.nativeSoulbKnown, false, `version ${version}: soulb stays unknown`);
+    assert.equal(migratedItem.nativeEquipmentTypeKnown, false,
+      `version ${version}: equipment type certainty stays unknown`);
+    assert.equal(migratedItem.nativeType1Known, false, `version ${version}: subtype stays unknown`);
+    assert.equal(migratedItem.nativeEquipmentLevelKnown, false, `version ${version}: level stays unknown`);
+    assert.equal(migratedItem.maker, -1, `version ${version}: overflowing maker uses a safe sentinel`);
+    assert.equal(migratedItem.nativeMakerKnown, false, `version ${version}: maker certainty stays unknown`);
+    assert.deepEqual(migratedItem.facekey, [], `version ${version}: malformed String list is cleared from the local projection`);
+    assert.equal(migratedItem.nativeFaceKeyKnown, false, `version ${version}: facekey certainty stays unknown`);
+    assert.deepEqual(migratedItem.facevalue, [], `version ${version}: malformed Int32 list is cleared from the local projection`);
+    assert.equal(migratedItem.nativeFaceValueKnown, false, `version ${version}: facevalue certainty stays unknown`);
+    assert.equal(isValidGameSave(migrated), true);
+    assert.equal(oldLocalSave.equipment.find(({ nativeId }) => nativeId === 32).nativeMarKnown, undefined,
+      'migration leaves the caller-supplied old save unchanged');
+    assert.equal(oldLocalSave.equipment.find(({ nativeId }) => nativeId === 32).maker, 0x80000000,
+      'maker migration leaves the caller-supplied old value unchanged');
+    assert.deepEqual(oldLocalSave.equipment.find(({ nativeId }) => nativeId === 32).facekey, [17],
+      'facekey migration leaves the caller-supplied old value unchanged');
+    assert.deepEqual(oldLocalSave.equipment.find(({ nativeId }) => nativeId === 32).facevalue, ['5'],
+      'facevalue migration leaves the caller-supplied old value unchanged');
+  }
+});
+
+test('native import keeps an out-of-range equip.type as unknown', () => {
+  const decoded = nativeFixture();
+  decoded.tables.equips0_n_value.records[2].type = 0x80000000;
+
+  const { game } = convertNativeSaveToGame(decoded);
+  const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+
+  assert.equal(item.nativeEquipmentType, undefined,
+    'an out-of-Int32 raw type is not retained as a playable source value');
+  assert.equal(item.nativeEquipmentTypeKnown, false);
+  assert.equal(isValidGameSave(game), true);
+});
+
+test('native person face-list imports enforce declared String and Int32 element types', () => {
+  const scenarios = [
+    ['missing String list', (record) => { delete record.facekey; }, 'facekey'],
+    ['malformed String list', (record) => { record.facekey = [17]; }, 'facekey'],
+    ['missing Int32 list', (record) => { delete record.facevalue; }, 'facevalue'],
+    ['malformed Int32 list', (record) => { record.facevalue = ['17']; }, 'facevalue'],
+    ['overflowing Int32 list', (record) => { record.facevalue = [0x80000000]; }, 'facevalue'],
+    ['fractional Int32 list', (record) => { record.facevalue = [1.5]; }, 'facevalue'],
+  ];
+
+  for (const [label, mutate, field] of scenarios) {
+    const decoded = nativeFixture();
+    const sourcePerson = decoded.tables.livepersons_n_value.records[0];
+    mutate(sourcePerson);
+    const originalValue = structuredClone(sourcePerson[field]);
+
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === sourcePerson.id);
+
+    if (field === 'facekey') {
+      assert.deepEqual(imported.nativeFaceKey, [], `${label}: invalid String list uses an empty projection`);
+      assert.equal(imported.nativePersonFaceKeyKnown, false, `${label}: key list is explicitly unknown`);
+    } else {
+      assert.deepEqual(imported.nativeFaceValue, [], `${label}: invalid Int32 list uses an empty projection`);
+      assert.equal(imported.nativePersonFaceValueKnown, false, `${label}: value list is explicitly unknown`);
+    }
+    assert.deepEqual(imported.nativeImportedRecord[field], originalValue,
+      `${label}: the exact decoded source value stays available`);
+    assert.equal(isValidGameSave(game), true, `${label}: the partial import remains saveable`);
+  }
+
+  const decoded = nativeFixture();
+  decoded.tables.livepersons_n_value.records[0].facekey = ['cloth', 'color'];
+  decoded.tables.livepersons_n_value.records[0].facevalue = [-0x80000000, 0x7fffffff];
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples[0];
+  assert.deepEqual(imported.nativeFaceKey, ['cloth', 'color']);
+  assert.deepEqual(imported.nativeFaceValue, [-0x80000000, 0x7fffffff]);
+  assert.equal(imported.nativePersonFaceKeyKnown, true);
+  assert.equal(imported.nativePersonFaceValueKnown, true);
+  assert.equal(isValidGameSave(game), true);
+
+  const invalidSavedGame = structuredClone(game);
+  invalidSavedGame.disciples[0].nativeFaceKey = [17];
+  assert.equal(isValidGameSave(invalidSavedGame), false,
+    'the local save validator rejects values outside List<String>');
+  invalidSavedGame.disciples[0].nativeFaceKey = ['cloth', 'color'];
+  invalidSavedGame.disciples[0].nativeFaceValue = [0x80000000];
+  assert.equal(isValidGameSave(invalidSavedGame), false,
+    'the local save validator rejects values outside List<Int32>');
+});
+
+test('older imported local saves migrate malformed person face lists to unknown', () => {
+  const oldImport = convertNativeSaveToGame(nativeFixture()).game;
+  const oldPerson = oldImport.disciples[0];
+  delete oldPerson.nativePersonFaceKeyKnown;
+  delete oldPerson.nativePersonFaceValueKnown;
+  oldPerson.nativeFaceKey = [17];
+  oldPerson.nativeFaceValue = ['5'];
+
+  for (const version of [oldImport.version, 25]) {
+    const oldLocalSave = structuredClone(oldImport);
+    oldLocalSave.version = version;
+    const migrated = migrateGameSave(oldLocalSave);
+
+    assert.ok(migrated, `version ${version}: migration yields a valid local save`);
+    assert.deepEqual(migrated.disciples[0].nativeFaceKey, []);
+    assert.equal(migrated.disciples[0].nativePersonFaceKeyKnown, false);
+    assert.deepEqual(migrated.disciples[0].nativeFaceValue, []);
+    assert.equal(migrated.disciples[0].nativePersonFaceValueKnown, false);
+    assert.equal(isValidGameSave(migrated), true);
+    assert.deepEqual(oldLocalSave.disciples[0].nativeFaceKey, [17],
+      'migration does not mutate the caller-supplied key list');
+    assert.deepEqual(oldLocalSave.disciples[0].nativeFaceValue, ['5'],
+      'migration does not mutate the caller-supplied value list');
+  }
+});
+
+test('native equipment import keeps missing and malformed subtype and level fields unknown', () => {
+  const missingLevel = nativeFixture();
+  delete missingLevel.tables.equips0_n_value.records[2].level;
+  const malformedLevel = nativeFixture();
+  malformedLevel.tables.equips0_n_value.records[2].level = 3.5;
+  const invalidLevel = nativeFixture();
+  invalidLevel.tables.equips0_n_value.records[2].level = 8;
+  const missingSubtype = nativeFixture();
+  delete missingSubtype.tables.equips4_n_value.records[1].type1;
+  const malformedSubtype = nativeFixture();
+  malformedSubtype.tables.equips4_n_value.records[1].type1 = 1.5;
+  const invalidSubtype = nativeFixture();
+  // The final duplicate wins in the category dictionary and is fifth-slot gear.
+  invalidSubtype.tables.equips4_n_value.records[1].type1 = 6;
+
+  for (const [label, decoded, nativeId] of [
+    ['missing level', missingLevel, 32],
+    ['malformed level', malformedLevel, 32],
+    ['out-of-range level', invalidLevel, 32],
+    ['missing subtype', missingSubtype, 51],
+    ['malformed subtype', malformedSubtype, 51],
+    ['out-of-range subtype', invalidSubtype, 51],
+  ]) {
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find((gear) => gear.nativeId === nativeId);
+    assert.ok(item, `${label}: equipment row remains importable`);
+    if (label.includes('level')) {
+      assert.equal(item.level, 0, `${label}: compatibility projection uses a safe tier fallback`);
+      assert.equal(item.nativeEquipmentLevelKnown, false, `${label}: fallback does not claim source certainty`);
+      assert.equal(getNativeEquipmentSalePreview(game, item.id).reason, 'unknown-level');
+    } else {
+      assert.equal(item.subtypeId, 0, `${label}: compatibility projection uses a safe subtype fallback`);
+      assert.equal(item.nativeType1, undefined, `${label}: invalid source selector is not retained as native truth`);
+      assert.equal(item.nativeType1Known, false, `${label}: fallback does not claim source certainty`);
+      assert.equal(game.disciples[0].nativeEquipmentSlot4Known, false,
+        `${label}: fifth-slot c4 selection remains unknown`);
+    }
+    assert.equal(isValidGameSave(game), true, `${label}: partial import remains a valid local save`);
+  }
+});
+
+test('native equipment import keeps missing and invalid owners out of the storehouse', () => {
+  const scenarios = [
+    ['missing', (gear) => delete gear._owner],
+    ['malformed', (gear) => { gear._owner = 1.5; }],
+    ['unsupported sentinel', (gear) => { gear._owner = -3; }],
+  ];
+  for (const [label, mutate] of scenarios) {
+    const decoded = nativeFixture();
+    mutate(decoded.tables.equips0_n_value.records[2]);
+
+    const { game } = convertNativeSaveToGame(decoded);
+    const item = game.equipment.find(({ nativeId }) => nativeId === 32);
+
+    assert.ok(item, `${label}: equipment row remains importable`);
+    assert.equal(item.nativeOwner, null, `${label}: unsafe owner fallback is not stored as -1`);
+    assert.equal(item.nativeOwnerKnown, false, `${label}: owner is explicitly unknown`);
+    assert.equal(getEquipmentOwner(game, item), null, `${label}: ownership-sensitive routes fail closed`);
+    assert.equal(getNativeEquipmentSalePreview(game, item.id).reason, 'unknown-owner',
+      `${label}: unknown equipment cannot be offered for sale as storage stock`);
+    assert.equal(isValidGameSave(game), true, `${label}: partial import remains a valid local save`);
+  }
 });
 
 test('native book import uses the last row for each ID without rewriting the source archive', () => {
@@ -1164,6 +2115,173 @@ test('imports person.partner separately from person._partner0', () => {
   assert.equal(candidate.partner0, 11, 'person._partner0 stays in its separate native field');
   assert.equal(candidate.nativePartnerKnown, true);
   assert.equal(candidate.nativePartner0Known, true);
+});
+
+test('imports person.partner only when it is a native signed Int32 relationship value', () => {
+  for (const partner of [-0x80000001, -2, 1.5, 0x80000000]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].partner = partner;
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.equal(imported.partnerId, null,
+      `out-of-domain person.partner=${partner} must not enter the local relationship projection`);
+    assert.equal(imported.nativePartnerKnown, false,
+      `out-of-domain person.partner=${partner} must remain unknown`);
+    assert.equal(imported.nativeRelationshipsKnown, false,
+      `out-of-domain person.partner=${partner} prevents complete relationship knownness`);
+    assert.equal(isValidGameSave(game), true,
+      'the malformed native scalar is represented safely without invalidating the local save model');
+    assert.equal(decoded.tables.livepersons_n_value.records[0].partner, partner,
+      'import leaves the decoded native source scalar untouched');
+  }
+
+  for (const partner of [-1, 0, 0x7fffffff]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0].partner = partner;
+    const imported = convertNativeSaveToGame(decoded).game.disciples.find(({ id }) => id === 11);
+
+    assert.equal(imported.partnerId, partner < 0 ? null : partner);
+    assert.equal(imported.nativePartnerKnown, true,
+      `in-range person.partner=${partner} remains exact native state`);
+  }
+});
+
+test('local save validation bounds person.partner even when native relationship certainty is unknown', () => {
+  const sourceGame = convertNativeSaveToGame(nativeFixture()).game;
+  const sourcePerson = sourceGame.disciples.find(({ id }) => id === 11);
+
+  for (const partnerId of [null, -1, 0, 0x7fffffff]) {
+    const game = structuredClone(sourceGame);
+    const person = game.disciples.find(({ id }) => id === 11);
+    person.partnerId = partnerId;
+    person.nativePartnerKnown = false;
+    person.nativeRelationshipsKnown = false;
+    assert.equal(isValidGameSave(game), true,
+      `person.partner=${partnerId} remains valid in the signed Int32 domain`);
+  }
+
+  for (const partnerId of [-2, -0x80000001, 0x80000000, 1.5]) {
+    const game = structuredClone(sourceGame);
+    const person = game.disciples.find(({ id }) => id === 11);
+    person.partnerId = partnerId;
+    person.nativePartnerKnown = false;
+    person.nativeRelationshipsKnown = false;
+    assert.equal(isValidGameSave(game), false,
+      `out-of-domain person.partner=${partnerId} is invalid even when certainty is unknown`);
+  }
+
+  assert.equal(sourcePerson.partnerId, null, 'the source imported save remains unchanged');
+});
+
+test('imports native relationship IDs only within their signed Int32 domains', () => {
+  const scalarFields = [
+    ['par0', 'par0', 'nativePar0Known'],
+    ['_partner0', 'partner0', 'nativePartner0Known'],
+    ['master', 'masterId', 'nativeMasterKnown'],
+    ['father', 'fatherId', 'nativeFatherKnown'],
+    ['mother', 'motherId', 'nativeMotherKnown'],
+    ['enemy0', 'enemy0', 'nativeEnemy0Known'],
+  ];
+  for (const [nativeField, localField, knownField] of scalarFields) {
+    for (const value of [-2, 0x80000000]) {
+      const decoded = nativeFixture();
+      const source = decoded.tables.livepersons_n_value.records[0];
+      source[nativeField] = value;
+      const { game } = convertNativeSaveToGame(decoded);
+      const imported = game.disciples.find(({ id }) => id === 11);
+
+      assert.equal(imported[localField], -1,
+        `out-of-domain ${nativeField}=${value} must use the safe no-reference projection`);
+      if (knownField) assert.equal(imported[knownField], false,
+        `out-of-domain ${nativeField}=${value} must remain unknown`);
+      assert.equal(imported.nativeRelationshipsKnown, false);
+      assert.equal(isValidGameSave(game), true);
+      assert.equal(source[nativeField], value, 'the decoded native scalar remains unchanged');
+    }
+  }
+
+  const listFields = [
+    ['children', 'childrenIds', 'nativeChildrenKnown'],
+    ['apprentices', 'apprenticeIds', 'nativeApprenticesKnown'],
+    ['friends', 'friends', 'nativeFriendsKnown'],
+    ['refriends', 'refriends', 'nativeRefriendsKnown'],
+    ['enemy', 'enemies', 'nativeEnemyListKnown'],
+  ];
+  for (const [nativeField, localField, knownField] of listFields) {
+    const decoded = nativeFixture();
+    const source = decoded.tables.livepersons_n_value.records[0];
+    source[nativeField] = [0x80000000];
+    const { game } = convertNativeSaveToGame(decoded);
+    const imported = game.disciples.find(({ id }) => id === 11);
+
+    assert.deepEqual(imported[localField], [],
+      `out-of-domain ${nativeField} IDs must not enter the playable relationship list`);
+    if (knownField) assert.equal(imported[knownField], false,
+      `out-of-domain ${nativeField} IDs must keep the list unknown`);
+    assert.equal(imported.nativeRelationshipsKnown, false);
+    assert.equal(isValidGameSave(game), true);
+    assert.deepEqual(source[nativeField], [0x80000000], 'the decoded native list remains unchanged');
+  }
+});
+
+test('local save validation rejects out-of-domain native relationship IDs and lists', () => {
+  const sourceGame = convertNativeSaveToGame(nativeFixture()).game;
+  const scalarFields = ['par0', 'partner0', 'masterId', 'fatherId', 'motherId', 'enemy0', 'partnerId'];
+  const listFields = ['friends', 'refriends', 'enemies', 'childrenIds', 'apprenticeIds'];
+
+  for (const field of scalarFields) {
+    for (const value of [-2, 0x80000000]) {
+      const game = structuredClone(sourceGame);
+      const person = game.disciples.find(({ id }) => id === 11);
+      person[field] = value;
+      person.nativeRelationshipsKnown = false;
+      assert.equal(isValidGameSave(game), false,
+        `out-of-domain local ${field}=${value} is rejected even when relationship certainty is unknown`);
+    }
+  }
+
+  for (const field of listFields) {
+    const game = structuredClone(sourceGame);
+    const person = game.disciples.find(({ id }) => id === 11);
+    person[field] = [0x80000000];
+    person.nativeRelationshipsKnown = false;
+    assert.equal(isValidGameSave(game), false,
+      `out-of-domain local ${field} IDs are rejected even when relationship certainty is unknown`);
+  }
+});
+
+test('native relationship knownness stays false after prototype save and reload sanitization', () => {
+  const decoded = nativeFixture();
+  const source = decoded.tables.livepersons_n_value.records[0];
+  source.master = 0x80000000;
+  source.friends = [0x80000000];
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples.find(({ id }) => id === 11);
+  assert.equal(imported.masterId, -1);
+  assert.equal(imported.nativeMasterKnown, false);
+  assert.deepEqual(imported.friends, []);
+  assert.equal(imported.nativeFriendsKnown, false);
+  assert.deepEqual(imported.refriends, []);
+  assert.equal(imported.nativeRefriendsKnown, true,
+    'a valid source refriends list keeps its independent knownness');
+  assert.equal(imported.nativeRelationshipsKnown, false);
+
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+  assert.equal(saveGame(game, storage), true);
+  const reloaded = loadSavedGame(storage).disciples.find(({ id }) => id === 11);
+  assert.equal(reloaded.masterId, -1);
+  assert.equal(reloaded.nativeMasterKnown, false);
+  assert.deepEqual(reloaded.friends, []);
+  assert.equal(reloaded.nativeFriendsKnown, false);
+  assert.deepEqual(reloaded.refriends, []);
+  assert.equal(reloaded.nativeRefriendsKnown, true,
+    'prototype save and reload preserve independent refriends knownness');
+  assert.equal(reloaded.nativeRelationshipsKnown, false);
 });
 
 test('tracks an omitted _partner0 as unknown instead of importing the -1 fallback as native state', () => {
@@ -1446,7 +2564,7 @@ test('native guard level survives encrypted map round-trip and unsupported level
 });
 
 test('native _lvupsrate import leaves missing or malformed float caches unknown', () => {
-  for (const invalid of [undefined, '65.5', Number.NaN]) {
+  for (const invalid of [undefined, '65.5', Number.NaN, 1e100]) {
     const decoded = nativeFixture();
     if (invalid === undefined) delete decoded.tables.livepersons_n_value.records[0]._lvupsrate;
     else decoded.tables.livepersons_n_value.records[0]._lvupsrate = invalid;
@@ -1458,7 +2576,7 @@ test('native _lvupsrate import leaves missing or malformed float caches unknown'
 });
 
 test('native _expspeed import leaves missing or malformed caches unknown without invalidating the save', () => {
-  for (const invalid of [undefined, '0.75', Number.NaN]) {
+  for (const invalid of [undefined, '0.75', Number.NaN, 1e100]) {
     const decoded = nativeFixture();
     if (invalid === undefined) delete decoded.tables.livepersons_n_value.records[0]._expspeed;
     else decoded.tables.livepersons_n_value.records[0]._expspeed = invalid;
@@ -1468,6 +2586,112 @@ test('native _expspeed import leaves missing or malformed caches unknown without
       'only a finite native Float32 is retained as the experience-speed cache');
     assert.equal(isValidGameSave(game), true,
       'an absent or malformed optional cache must not inject NaN and invalidate the imported game');
+  }
+});
+
+test('native Single stats and effect caches reject finite values outside Float32 range', () => {
+  const invalidExperience = nativeFixture();
+  invalidExperience.tables.livepersons_n_value.records[0]._exp = 1e100;
+  assert.throws(() => convertNativeSaveToGame(invalidExperience), /unsupported records/,
+    'a required _exp value outside the source Single domain cannot enter the playable save');
+
+  const invalidEffect = nativeFixture();
+  invalidEffect.tables.livepersons_n_value.records[0]._effect1[4] = 1e100;
+  assert.throws(() => convertNativeSaveToGame(invalidEffect), /effect vector.*finite Single values/,
+    'a required Single effect vector outside its source type domain is rejected');
+
+  const sourceGame = convertNativeSaveToGame(nativeFixture()).game;
+  const malformedExperienceSave = structuredClone(sourceGame);
+  malformedExperienceSave.disciples[0].exp = 1e100;
+  assert.equal(isValidGameSave(malformedExperienceSave), false,
+    'the projected _exp Single remains bounded after local save serialization');
+  for (const field of ['nativeExpSpeed', 'nativeLvupsrate', 'nativeLvupdrate']) {
+    const malformed = structuredClone(sourceGame);
+    malformed.disciples[0][field] = 1e100;
+    assert.equal(isValidGameSave(malformed), false,
+      `${field} cannot be saved outside the native Single domain`);
+  }
+  for (let vectorIndex = 0; vectorIndex < 3; vectorIndex += 1) {
+    const malformed = structuredClone(sourceGame);
+    malformed.disciples[0].effects[vectorIndex][4] = 1e100;
+    assert.equal(isValidGameSave(malformed), false,
+      `person effect vector ${vectorIndex} cannot be saved outside the native Single domain`);
+  }
+  const malformedRootEffect = structuredClone(sourceGame);
+  malformedRootEffect.rootEffect[0] = 1e100;
+  assert.equal(isValidGameSave(malformedRootEffect), false,
+    'root.rooteffect cannot be saved outside its native Single domain');
+
+  const malformedEquipment = structuredClone(sourceGame);
+  const equipmentWithEffects = malformedEquipment.equipment.find((item) => Array.isArray(item.effects));
+  assert.ok(equipmentWithEffects, 'fixture includes native myobj equipment effects');
+  equipmentWithEffects.effects[0] = 1e100;
+  assert.equal(isValidGameSave(malformedEquipment), false,
+    'myobj.effect on equipment cannot be saved outside the native Single domain');
+
+  const malformedTechnique = structuredClone(sourceGame);
+  const techniqueWithEffects = malformedTechnique.techniques.find((item) => Array.isArray(item.effects));
+  assert.ok(techniqueWithEffects, 'fixture includes a native book and its projected effect values');
+  techniqueWithEffects.effects[0] = 1e100;
+  assert.equal(isValidGameSave(malformedTechnique), false,
+    'projected book effect values cannot be saved outside the native Single domain');
+
+  const malformedNativeBook = structuredClone(sourceGame);
+  const nativeBook = malformedNativeBook.techniques.find((item) => Array.isArray(item.nativeImportedRecord?.effect));
+  assert.ok(nativeBook, 'fixture retains the raw native myobj book effect vector');
+  nativeBook.nativeImportedRecord.effect[0] = 1e100;
+  assert.equal(isValidGameSave(malformedNativeBook), false,
+    'retained native book effect values cannot be saved outside the native Single domain');
+
+  const malformedLegacy = structuredClone(sourceGame);
+  assert.ok(malformedLegacy.nativeLegacyRecords.length > 0, 'fixture includes a native legacy effect vector');
+  malformedLegacy.nativeLegacyRecords[0].effect[0] = 1e100;
+  assert.equal(isValidGameSave(malformedLegacy), false,
+    'native legacy effect values cannot be saved outside the native Single domain');
+});
+
+test('native myobj IDs stay within the nonnegative signed Int32 domain', () => {
+  const invalidEquipment = nativeFixture();
+  invalidEquipment.tables.equips0_n_value.records.push({
+    ...invalidEquipment.tables.equips0_n_value.records[0], id: 0x80000000,
+  });
+  const { game: equipmentGame, report: equipmentReport } = convertNativeSaveToGame(invalidEquipment);
+  assert.equal(equipmentReport.equipmentUnimported, 1,
+    'an equipment record whose inherited myobj.id exceeds Int32 is excluded and reported');
+  assert.equal(equipmentGame.equipment.some((item) => item.nativeId === 0x80000000), false);
+  assert.equal(isValidGameSave(equipmentGame), true,
+    'an unprojectable equipment ID does not corrupt the playable local save');
+
+  const invalidBook = nativeFixture();
+  invalidBook.tables.books_n_value.records[0].id = 0x80000000;
+  assert.throws(() => convertNativeSaveToGame(invalidBook), /Native book record has an invalid ID/);
+
+  for (const authorId of [-2, 0x80000000]) {
+    const invalidBookAuthor = nativeFixture();
+    invalidBookAuthor.tables.books_n_value.records[0].author = authorId;
+    assert.throws(() => convertNativeSaveToGame(invalidBookAuthor), /Native book author ID is invalid/);
+  }
+  const missingBookAuthor = nativeFixture();
+  delete missingBookAuthor.tables.books_n_value.records[0].author;
+  const missingAuthorGame = convertNativeSaveToGame(missingBookAuthor).game;
+  assert.equal(missingAuthorGame.techniques[0].nativeImportedRecord.authorId, -1,
+    'an omitted author retains the existing explicit unknown sentinel');
+  assert.equal(isValidGameSave(missingAuthorGame), true);
+
+  const invalidLegacy = nativeFixture();
+  invalidLegacy.tables.legacys_n_value.records[0].id = 0x80000000;
+  assert.throws(() => convertNativeSaveToGame(invalidLegacy), /Native legacy record has an invalid ID/);
+
+  const sourceGame = convertNativeSaveToGame(nativeFixture()).game;
+  for (const mutate of [
+    (game) => { game.equipment[0].nativeId = 0x80000000; },
+    (game) => { game.techniques[0].nativeImportedRecord.nativeId = 0x80000000; },
+    (game) => { game.nativeLegacyRecords[0].id = 0x80000000; },
+  ]) {
+    const malformed = structuredClone(sourceGame);
+    mutate(malformed);
+    assert.equal(isValidGameSave(malformed), false,
+      'native object IDs cannot be saved outside the inherited myobj Int32 domain');
   }
 });
 
@@ -1504,7 +2728,7 @@ test('native root-effect import starts at constructor zero and refreshes gd0 thr
     'a missing sf map cannot supply the next root.ctoday cache refresh');
 });
 
-test('native root-effect formula fails closed on unsafe Int64 values and respects the local merit override', () => {
+test('native root-effect formula fails closed on unsafe Int64 values', () => {
   const decoded = nativeFixture();
   decoded.maps.sf.set('gd2', Number.MAX_SAFE_INTEGER + 1);
   const { game } = convertNativeSaveToGame(decoded);
@@ -1513,24 +2737,76 @@ test('native root-effect formula fails closed on unsafe Int64 values and respect
     'values outside Number safe-integer range are not rounded into a false exact effect');
   assert.deepEqual(game.rootEffect, Array(11).fill(0),
     'the cache is not partially overwritten when one generated key is unsafe');
+});
 
-  const override = convertNativeSaveToGame(nativeFixture()).game;
-  override.resources.merit = 5;
-  assert.equal(upgradeBreakthroughMerit(override).ok, true);
-  advanceSeason(override, () => 0.5);
-  assert.equal(override.rootEffect[8], 1);
-  assert.equal(override.nativeRootEffectKnown, false,
-    'the unmapped prototype merit-board write is kept separate from the native sf formula');
-  const overrideValues = new Map();
-  const overrideStorage = { getItem: (key) => overrideValues.get(key) ?? null, setItem: (key, value) => overrideValues.set(key, value) };
-  assert.equal(saveGame(override, overrideStorage), true);
-  const reloadedOverride = loadSavedGame(overrideStorage);
-  assert.equal(reloadedOverride.nativeRootEffectFormulaBlocked, true,
-    'the unsupported local override remains explicit after save/reload');
-  advanceSeason(reloadedOverride, () => 0.5);
-  assert.equal(reloadedOverride.rootEffect[8], 1,
-    'the native gd0..gd10 cache refresh does not overwrite the restored local merit value');
-  assert.equal(reloadedOverride.nativeRootEffectKnown, false);
+test('native breakthrough merit action writes gd8 and refreshes its effect on cday', () => {
+  const native = convertNativeSaveToGame(nativeFixture()).game;
+  native.nativeSaveMaps.sf.gongde = 5;
+  native.nativeSaveMaps.sf.gd8 = 2;
+  native.nativeRootEffectKnown = true;
+  native.nativeRootEffectInputsKnown = true;
+  const localMerit = native.resources.merit;
+  const localMeritLevel = native.meritLevels.breakthrough;
+  const previousCachedEffect = native.rootEffect[8];
+
+  const upgrade = upgradeBreakthroughMerit(native);
+  assert.equal(upgrade.ok, true);
+  assert.equal(upgrade.key, 'gd8');
+  assert.equal(native.nativeSaveMaps.sf.gd8, 3);
+  assert.equal(native.nativeSaveMaps.sf.gongde, 2);
+  assert.equal(native.resources.merit, localMerit,
+    'native upgrades debit sf.gongde, not the prototype-only resource field');
+  assert.equal(native.meritLevels.breakthrough, localMeritLevel,
+    'native upgrades do not mutate the prototype merit-level field');
+  assert.equal(native.rootEffect[8], previousCachedEffect,
+    'the native callback updates sf.gd8 but leaves rootEffect until cday refresh');
+  assert.equal(native.nativeRootEffectFormulaBlocked, false);
+
+  advanceSeason(native, () => 0.5);
+  assert.equal(native.rootEffect[8], 3,
+    'the next processed xun derives the breakthrough effect from the updated native gd8 value');
+  assert.equal(native.nativeRootEffectKnown, true);
+
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  assert.equal(saveGame(native, storage), true);
+  const reloaded = loadSavedGame(storage);
+  assert.equal(reloaded.nativeSaveMaps.sf.gd8, 3);
+  assert.equal(reloaded.nativeSaveMaps.sf.gongde, 2);
+  assert.equal(reloaded.nativeRootEffectFormulaBlocked, false);
+  assert.equal(reloaded.nativeRootEffectKnown, true);
+});
+
+test('native breakthrough merit action fails closed when an old local formula override is present', () => {
+  const native = convertNativeSaveToGame(nativeFixture()).game;
+  native.nativeSaveMaps.sf.gongde = 100;
+  native.nativeSaveMaps.sf.gd8 = 2;
+  native.nativeRootEffectFormulaBlocked = true;
+  const priorNativeSf = structuredClone(native.nativeSaveMaps.sf);
+
+  const result = upgradeBreakthroughMerit(native);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'native-root-effect-local-override');
+  assert.deepEqual(native.nativeSaveMaps.sf, priorNativeSf,
+    'the callback does not debit or increment native state while the old local override blocks its effect cache');
+
+  const rootEffectFacility = getNativeGongdeFacilityStatus(native, 0);
+  assert.equal(rootEffectFacility.known, true);
+  assert.equal(rootEffectFacility.canUpgrade, false);
+  assert.equal(rootEffectFacility.reason, 'native-root-effect-local-override');
+  const rootEffectUpgrade = upgradeNativeGongdeFacility(native, 0);
+  assert.equal(rootEffectUpgrade.ok, false);
+  assert.equal(rootEffectUpgrade.reason, 'native-root-effect-local-override');
+  assert.deepEqual(native.nativeSaveMaps.sf, priorNativeSf,
+    'direct gd0–gd10 callbacks cannot write an effect whose root cache is blocked');
+
+  const saleBonus = getNativeGongdeFacilityStatus(native, 11);
+  assert.equal(saleBonus.canUpgrade, true,
+    'gd11 does not depend on the blocked rootEffect cache');
+  const saleBonusUpgrade = upgradeNativeGongdeFacility(native, 11);
+  assert.equal(saleBonusUpgrade.ok, true);
+  assert.equal(native.nativeSaveMaps.sf.gd11, 1);
 });
 
 test('exact imported root-effect certainty survives a prototype save round-trip', () => {
@@ -1605,9 +2881,27 @@ test('preserves native unscheduled event sentinel and pending event timers on im
   assert.equal(isValidGameSave(game), true);
 });
 
+test('native import rejects negative event timers outside the mapped schedule domain', () => {
+  for (const value of [-1, -0x80000000]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0]._eventtime = value;
+    assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+      `negative native timer ${value} has no mapped countdown meaning`);
+  }
+});
+
 test('native save import treats an empty books table as a complete collection and clears stale effect0', () => {
   const decoded = nativeFixture();
   decoded.tables.books_n_value.records = [];
+  for (const person of decoded.tables.livepersons_n_value.records) {
+    person.onchange = false;
+    person._legacy = -1;
+    person.equip = Array(5).fill(-1);
+  }
+  for (let categoryId = 0; categoryId < 5; categoryId += 1) {
+    decoded.tables[`equips${categoryId}_n_value`].records = [];
+  }
+  decoded.tables.legacys_n_value.records = [];
   decoded.tables.livepersons_n_value.records[0]._effect0.fill(19);
 
   const { game, report } = convertNativeSaveToGame(decoded);
@@ -1616,6 +2910,8 @@ test('native save import treats an empty books table as a complete collection an
     'the imported books_n_value table establishes complete dns.books coverage even when empty');
   assert.deepEqual(game.disciples[0].effects[0], Array(11).fill(0),
     'person.addbookeff clears _effect0 before enumerating a known empty global collection');
+  assert.deepEqual(game.disciples.map((person) => person.nativeOnChange), [false, false],
+    'an empty books collection invokes no per-book addabookeff dirty writes');
   assert.deepEqual(report.bookEffectRefresh, {
     refreshedPeople: 2,
     unresolvedPeople: 0,
@@ -1634,6 +2930,10 @@ test('import marks native overview eligibility as unknown when a counter flag is
   const partial = convertNativeSaveToGame(decoded).game;
   assert.equal(partial.disciples[0].fly, false, 'import keeps the existing normalized field shape');
   assert.equal(partial.disciples[0].nativeOverviewEligibilityKnown, false, 'derived counters must not treat a defaulted missing flag as source truth');
+  assert.equal(partial.disciples[0].nativeFlyKnown, false,
+    'the specific missing fly field remains unknown to ordered checklive consumers');
+  assert.equal(partial.disciples[0].nativeGuestKnown, true,
+    'known neighboring lifecycle fields retain their independent provenance');
 });
 
 test('import accepts exact numeric zero and one for native checklive flags only', () => {
@@ -1654,11 +2954,14 @@ test('import accepts exact numeric zero and one for native checklive flags only'
   assert.equal(imported.nativeLiveKnown, true);
   assert.equal(imported.nativeOverviewEligibilityKnown, true);
   assert.equal(imported.nativeOneventKnown, true);
+  assert.equal(imported.nativeIsPetKnown, true);
+  assert.equal(imported.nativeGuestKnown, true);
+  assert.equal(imported.nativeFlyKnown, true);
+  assert.equal(imported.nativeLeaveKnown, true);
 
   record._fly = 2;
-  const malformed = convertNativeSaveToGame(decoded).game.disciples[0];
-  assert.equal(malformed.nativeOverviewEligibilityKnown, false,
-    'out-of-domain numeric flags stay incomplete even though the normalized display field is truthy');
+  assert.throws(() => convertNativeSaveToGame(decoded), /unsupported records/,
+    'an out-of-domain native Boolean is rejected instead of becoming a truthy local flag');
 });
 
 test('restores native speed from ints when sf has no valid gamespeed value', () => {
@@ -1699,6 +3002,8 @@ test('native relationship completeness requires every serialized scalar and rela
   assert.equal(complete.disciples[0].nativeRelationshipsKnown, true);
   assert.equal(complete.disciples[0].nativePar0Known, true);
   assert.equal(complete.disciples[0].nativeEnemy0Known, true);
+  assert.equal(complete.disciples[0].nativeEnemyListKnown, true);
+  assert.equal(complete.disciples[0].nativeEnemyListPresent, true);
   assert.equal(complete.disciples[0].nativeApprenticesKnown, true);
   assert.equal(complete.disciples[0].nativeChildrenKnown, true);
 
@@ -1784,6 +3089,22 @@ test('native relationship completeness requires every serialized scalar and rela
   assert.equal(missingParEnemyPerson.nativePar0Known, false);
   assert.equal(missingParEnemyPerson.nativeEnemy0Known, false);
   assert.equal(missingParEnemyPerson.nativeRelationshipsKnown, false);
+
+  const missingEnemyList = nativeFixture();
+  delete missingEnemyList.tables.livepersons_n_value.records[0].enemy;
+  const missingEnemyListPerson = convertNativeSaveToGame(missingEnemyList).game.disciples[0];
+  assert.equal(missingEnemyListPerson.nativeEnemyListKnown, false);
+  assert.equal(Object.hasOwn(missingEnemyListPerson, 'nativeEnemyListPresent'), false,
+    'an omitted list field does not prove whether the native collection object exists');
+
+  const nullEnemyList = nativeFixture();
+  nullEnemyList.tables.livepersons_n_value.records[0].enemy = null;
+  const nullEnemyListGame = convertNativeSaveToGame(nullEnemyList).game;
+  const nullEnemyListPerson = nullEnemyListGame.disciples[0];
+  assert.equal(nullEnemyListPerson.nativeEnemyListKnown, false);
+  assert.equal(nullEnemyListPerson.nativeEnemyListPresent, false,
+    'an explicit null list remains distinct from an omitted field');
+  assert.equal(isValidGameSave(nullEnemyListGame), true);
   assert.equal(isValidGameSave({
     ...structuredClone(complete),
     disciples: complete.disciples.map((item, index) => index === 0
@@ -1905,6 +3226,60 @@ test('native import refreshes a missing or stale year cache from the loaded time
     'root.redate recomputes year from time rather than retaining a stale serialized value');
 });
 
+test('native import preserves exact Int64-backed calendar values and rejects unsafe parsed time', () => {
+  const longYear = 0x80000001;
+  const longTime = (longYear - 1) * 36;
+  const decoded = nativeFixture();
+  decoded.maps.ints.set('time', longTime);
+  const { game } = convertNativeSaveToGame(decoded);
+  assert.equal(game.seasonCount, longTime);
+  assert.equal(game.nativeYearCache, longYear);
+  assert.equal(isValidGameSave(game), true,
+    'the exact Int64-backed year is valid above the Int32 range');
+
+  const unsafe = nativeFixture();
+  unsafe.maps.ints.set('time', Number.MAX_SAFE_INTEGER + 1);
+  const original = structuredClone(unsafe);
+  assert.throws(
+    () => convertNativeSaveToGame(unsafe),
+    /outside the exact JavaScript integer range/,
+    'unsafe numeric parsing must not silently change the native time counter',
+  );
+  assert.deepEqual(unsafe, original, 'rejecting unsupported time leaves decoded source data untouched');
+
+  const unsafeOtherEntry = nativeFixture();
+  unsafeOtherEntry.maps.ints.set('unmodeledLongValue', Number.MAX_SAFE_INTEGER + 1);
+  const otherEntryOriginal = structuredClone(unsafeOtherEntry);
+  assert.throws(
+    () => convertNativeSaveToGame(unsafeOtherEntry),
+    /Native integer map contains a value outside the exact JavaScript integer range/,
+    'even unmodeled Int64 entries must not be rounded during a local save round-trip',
+  );
+  assert.deepEqual(unsafeOtherEntry, otherEntryOriginal,
+    'rejecting any unsupported integer-map entry leaves the decoded source untouched');
+});
+
+test('native import keeps full signed Int64 time, derived year, and low-Int32 writer lookup exact', () => {
+  const decoded = nativeFixture();
+  const time = 9223372036854775707n;
+  const writer = 9007199254741004n;
+  decoded.maps.ints.set('time', time);
+  decoded.maps.ints.set('writer', writer);
+
+  const { game, report } = convertNativeSaveToGame(decoded);
+
+  assert.equal(game.seasonCount, time);
+  assert.equal(game.year, time / 36n + 1n);
+  assert.equal(game.nativeYearCache, time / 36n + 1n);
+  assert.equal(game.nativeSaveMaps.ints.time, time);
+  assert.equal(game.nativeSaveMaps.ints.year, time / 36n + 1n);
+  assert.equal(report.bookWriting.sourceWriterValue, writer);
+  assert.equal(report.bookWriting.requestedPersonId, 12,
+    'the native Int64 writer selection is narrowed to its signed low Int32 before dictionary lookup');
+  assert.equal(report.bookWriting.writerId, 12);
+  assert.equal(isValidGameSave(game), true);
+});
+
 test('restores an imported in-progress fightbar without inventing the unpersisted easy-preview flag', () => {
   const decoded = nativeFixture();
   decoded.maps.ints.set('fightbar', 4);
@@ -1959,7 +3334,11 @@ test('native save import refreshes ordinary-book effects through c1 and the fift
   decoded.tables.livepersons_n_value.records[1]._effect0[0] = 55;
 
   const { game, report } = convertNativeSaveToGame(decoded);
-  assert.equal(game.equipment.find(({ nativeId, categoryId }) => nativeId === 51 && categoryId === 4).nativeType1, 2);
+  const importedCategoryFour = game.equipment.find(({ nativeId, categoryId }) => nativeId === 51 && categoryId === 4);
+  assert.equal(importedCategoryFour.nativeType1, 2);
+  assert.equal(importedCategoryFour.nativeEquipmentType, 27,
+    'equip.type at +0x2C stays independent from its category and type1 selectors');
+  assert.equal(importedCategoryFour.nativeEquipmentTypeKnown, true);
   assert.deepEqual(game.disciples[0].effects[0], sourceBook.effect,
     'the fifth equipped record type1 selector satisfies c4 and the active linggen satisfies c1');
   assert.deepEqual(game.disciples[1].effects[0], Array(11).fill(0),
@@ -2093,6 +3472,63 @@ test('native import does not enable wash marrow from malformed lgs values coerce
   assert.equal(sourcePerson.lgs[2], 1, 'the malformed source row remains available unchanged in the archive');
 });
 
+test('malformed imported lgs remain unknown across equipment, book, legacy, and work projections', () => {
+  const decoded = nativeFixture();
+  const sourcePerson = decoded.tables.livepersons_n_value.records[0];
+  sourcePerson.lgs = [false, true, 1, true, false, false, false, false];
+  sourcePerson._lg_work = Array(8).fill(4);
+  const { game } = convertNativeSaveToGame(decoded);
+  const imported = game.disciples.find(({ id }) => id === sourcePerson.id);
+  const gear = game.equipment.find(({ nativeId, categoryId }) => nativeId === 31 && categoryId === 0);
+
+  assert.equal(imported.nativeLinggenDataKnown, false);
+  assert.equal(getNativeEquipmentLinggenFactor(imported, gear), null,
+    'coerced placeholder flags cannot produce an equipment c1 factor');
+  const priorBookEffects = [...imported.effects[0]];
+  const noLinggenConstraint = structuredClone(condition);
+  assert.deepEqual(calculateNativeBookEffectRefresh(imported, [
+    { cond: noLinggenConstraint, effect: Array(11).fill(5) },
+  ]).status, 'unknown-native-book-inputs',
+  'matching a book with no c1 filter still needs a known lgs denominator');
+  assert.deepEqual(imported.effects[0], priorBookEffects,
+    'an unknown lgs denominator does not rebuild the saved book-effect vector');
+
+  const requiresMalformedSlot = structuredClone(condition);
+  requiresMalformedSlot.c1[2] = 2;
+  assert.equal(nativePersonMatchesCondition(imported, requiresMalformedSlot), null,
+    'a condition depending on the malformed Boolean slot stays unknown');
+  assert.equal(calculateNativeBookEffectRefresh(imported, [
+    { cond: requiresMalformedSlot, effect: Array(11).fill(5) },
+  ]).status, 'unknown-native-book-inputs');
+  assert.equal(calculateNativeLegacyEffects(imported, {
+    cond: noLinggenConstraint, effect: Array(11).fill(5),
+  }).status, 'unknown-native-legacy-inputs',
+  'legacy scaling cannot use a denominator built from coerced flags');
+
+  const priorLinggenWork = [...imported.nativeLinggenWork];
+  assert.equal(refreshNativeLinggenWork(imported).status, 'unknown-native-linggen-flags');
+  assert.deepEqual(imported.nativeLinggenWork, priorLinggenWork,
+    'cday does not write _lg_work from malformed lgs placeholders');
+
+  assert.equal(generateNativeBookRecord(imported, () => 0.5).status, 'unknown-native-author',
+    'book generation cannot treat imported placeholder flags as the author lgs');
+  assert.equal(generateNativeLegacyRecord({
+    id: imported.id,
+    nativeLinggenFlags: imported.nativeLinggenFlags,
+    nativeLinggenFlagsKnown: false,
+    weaponSlotKnown: true,
+    weaponType1: null,
+  }, () => 0.5).status, 'unknown-native-legacy-inputs',
+  'legacy generation receives the imported lgs knownness marker');
+  assert.deepEqual(sourcePerson.lgs, [false, true, 1, true, false, false, false, false],
+    'the raw native archive row remains intact');
+
+  const malformedKnownness = createGame('knownness 驗證');
+  malformedKnownness.disciples[0].nativeLinggenDataKnown = 'false';
+  assert.equal(isValidGameSave(malformedKnownness), false,
+    'local saves accept only a Boolean lgs knownness marker');
+});
+
 test('native import preserves the saved per-target member lv bound including trailing holes', () => {
   const decoded = nativeFixture();
   decoded.tables.livepersons_n_value.records[0]._job = 520;
@@ -2189,8 +3625,17 @@ test('native import mirrors the Int64 writer sentinel, Int32 lookup and zero-on-
   assert.equal(result.report.bookWriting.sourceWriterValue, 0);
 });
 
-test('native import rejects unsupported progress counters and records missing Int32 defaults', () => {
-  for (const value of [-1, 360, 1.5, '12', null]) {
+test('native import preserves signed Int32 writing counters and rejects values outside the native field', () => {
+  for (const value of [-0x80000000, -1, 0, 360, 0x7fffffff]) {
+    const decoded = nativeFixture();
+    decoded.tables.livepersons_n_value.records[0]._writenum = value;
+    const { game, report } = convertNativeSaveToGame(decoded);
+    assert.equal(game.disciples[0].nativeBookWriteProgress, value);
+    assert.equal(isValidGameSave(game), true, `signed Int32 ${value} remains saveable`);
+    assert.equal(report.bookWriting.progressingPeople, value === 0 ? 0 : 1,
+      `nonzero signed Int32 ${value} is counted as retained progress`);
+  }
+  for (const value of [-0x80000001, 0x80000000, 1.5, '12', null]) {
     const decoded = nativeFixture();
     decoded.tables.livepersons_n_value.records[0]._writenum = value;
     assert.throws(() => convertNativeSaveToGame(decoded), /writing progress/, `must not silently reset ${value}`);

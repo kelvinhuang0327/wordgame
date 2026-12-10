@@ -619,7 +619,22 @@
       "heir_event_id": 19,
       "no_heir_event_id": 20,
       "event_19_payload": "[19, deceasedPersonId, heirPersonId]",
-      "event_20_payload": "[20, deceasedPersonId]"
+      "event_20_payload": "[20, deceasedPersonId]",
+      "event_19_personal_writer": {
+        "owner": "person.deadfly receiver / deceased person",
+        "payload": "[year, 19, heirPersonId]",
+        "call_target": "0x00B452A4",
+        "selected_heir_stored_before_personal_write": true,
+        "personal_write_precedes_sect_write": true,
+        "precedes_legacy_inheritance_personal_writes": true
+      },
+      "event_20_personal_writer": {
+        "owner": "person.deadfly receiver / deceased person",
+        "payload": "[year, 20]",
+        "call_target": "0x00B452A4",
+        "personal_write_precedes_sect_write": true,
+        "precedes_legacy_inheritance_personal_writes": true
+      }
     },
     "legacy_inheritance": {
       "source_legacy_offset": "0xD0",

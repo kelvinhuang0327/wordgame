@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "PASS_READ_ONLY_CURRENT_INSTALLED_SAVE_CONVERSION_AND_EQUIPMENT_FACE_RENDER_VALIDATION",
-  "checked_at": "2026-10-29T03:18:39.727Z",
+  "checked_at": "2026-11-14T02:45:29.207Z",
   "target": {
     "application": "/Applications/建立门派.app",
     "version": "1.368"
@@ -9,25 +9,34 @@
   "endpoint": "http://127.0.0.1:4174/api/native-save/import",
   "http_status": 200,
   "game_save_valid": true,
-  "people_imported": 2759,
+  "people_imported": 3486,
   "people_rejected": 0,
-  "people_with_finite_imported_expspeed": 2759,
-  "dead_people_archived": 18631,
-  "history_records_archived": 168855,
-  "books_imported": 240,
-  "legacy_records_imported": 690,
-  "equipment_imported": 29163,
-  "equipment_available": 29401,
+  "native_person_scalar_knownness": {
+    "rows_checked": 3486,
+    "family_known": 3486,
+    "family_value_matches_source": 3486,
+    "level_known": 3486,
+    "level_values_match_source": 3486,
+    "supported_sex_knownness_matches_source": 3486,
+    "mismatches": 0
+  },
+  "people_with_finite_imported_expspeed": 3486,
+  "dead_people_archived": 38990,
+  "history_records_archived": 228452,
+  "books_imported": 292,
+  "legacy_records_imported": 741,
+  "equipment_imported": 42694,
+  "equipment_available": 43093,
   "native_equipment_faces": {
     "tables_available": 1,
-    "records_available": 5813,
-    "unique_vectors_imported": 238,
+    "records_available": 5974,
+    "unique_vectors_imported": 399,
     "imported_vectors_by_category": {
       "0": 0,
       "1": 0,
       "2": 0,
       "3": 0,
-      "4": 238
+      "4": 399
     },
     "duplicate_rows_collapsed": 5575,
     "conflicting_ids_skipped": 0,
@@ -38,7 +47,7 @@
   },
   "decoded_tables": 18,
   "decoded_maps": 6,
-  "archive_record_count": 261460,
+  "archive_record_count": 372258,
   "archive_stored": false,
   "verifier_side_effects": {
     "writes_to_installed_save": false,

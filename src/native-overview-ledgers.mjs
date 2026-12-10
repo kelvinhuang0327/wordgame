@@ -93,10 +93,13 @@ export function updateNativeWaimenSpeed(ints, floats) {
  */
 export function advanceNativeWaimenRecruitment(ints, incrementedTime, xunsPerYear = 36) {
   if (!isRecord(ints)) return { status: 'native-map-unavailable' };
-  if (!Number.isSafeInteger(incrementedTime) || incrementedTime < 0
+  const exactTime = nativeInt64(incrementedTime);
+  if (exactTime === null || exactTime < 0n
     || !Number.isSafeInteger(xunsPerYear) || xunsPerYear < 1) {
     return { status: 'unknown-native-time' };
   }
+  const reportedTime = exactTime >= BigInt(Number.MIN_SAFE_INTEGER)
+    && exactTime <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(exactTime) : exactTime;
 
   const current = nativeInt64(Object.hasOwn(ints, 'waimen') ? ints.waimen : 0);
   const capacity = nativeInt64(Object.hasOwn(ints, 'waimenmax') ? ints.waimenmax : 0);
@@ -112,10 +115,10 @@ export function advanceNativeWaimenRecruitment(ints, incrementedTime, xunsPerYea
     return { status: 'unknown-native-rate' };
   }
   const rate = Number(nativeRate);
-  if (incrementedTime === 0 || incrementedTime % xunsPerYear !== 0) {
-    return { status: 'not-scheduled', incrementedTime, xunsPerYear, rate };
+  if (exactTime === 0n || exactTime % BigInt(xunsPerYear) !== 0n) {
+    return { status: 'not-scheduled', incrementedTime: reportedTime, xunsPerYear, rate };
   }
-  if (rate === 0) return { status: 'zero-rate', incrementedTime, rate, current: Number(current), capacity: Number(capacity) };
+  if (rate === 0) return { status: 'zero-rate', incrementedTime: reportedTime, rate, current: Number(current), capacity: Number(capacity) };
 
   const total = BigInt.asIntN(64, current + nativeRate);
   if (total < BigInt(Number.MIN_SAFE_INTEGER) || total > BigInt(Number.MAX_SAFE_INTEGER)) {
@@ -124,7 +127,7 @@ export function advanceNativeWaimenRecruitment(ints, incrementedTime, xunsPerYea
   const next = total > capacity ? capacity : total;
   ints.waimen = Number(next);
   return {
-    status: 'applied', incrementedTime, rate, current: Number(current),
+    status: 'applied', incrementedTime: reportedTime, rate, current: Number(current),
     capacity: Number(capacity), next: Number(next),
   };
 }

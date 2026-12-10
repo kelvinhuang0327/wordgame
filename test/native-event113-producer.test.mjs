@@ -121,6 +121,8 @@ test('event113 preselector age branch skips the rarity draw for an unflagged pet
   assert.equal(source.onevent, false);
   assert.deepEqual(source.nativeFlags, [1]);
   assert.deepEqual(source.nativeHistoryEvents.at(-1).payload, [112, source.id, candidate.id]);
+  assert.ok(Number.isSafeInteger(source.nativeHistoryEvents.at(-1).nativeHistorySequence),
+    'the mapped personal writer receives a save-export ordering token');
   assert.deepEqual(game.nativeHistoryEvents.at(-1).payload, [112, source.id, candidate.id]);
   assert.deepEqual(game.pendingNativeRelationshipProposals, []);
   assert.equal(isValidGameSave(game), true);

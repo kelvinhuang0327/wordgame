@@ -126,10 +126,10 @@
     "/Applications/建立门派.app/Wrapper/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
     "/Applications/建立门派.app/Wrapper/ProductName.app/Data/Managed/Metadata/global-metadata.dat": "378ceb591c779f0f14cdc94af5724513cce5ec1b51348e2a969ed818a6cdbb5e",
     ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/infohistory.txt": "afb1b52de3b67ceffb8133932588dbd4b6dfd7e6e90ea24df2854bfc4069ad14",
-    "research/evidence/native-doevent-71-72-analysis.json": "ee9a4584b91958a4a3a0e4a0b9e4bba2c4c468705522286a0b8584b44fba9160",
+    "research/evidence/native-doevent-71-72-analysis.json": "2c8b83d0e9534c27505d65e4a3ac7cae442e4e4f41de6a3d44b17bae151b3f87",
     "research/evidence/native-event69-leave-history-analysis.json": "b17ca0ea17b6aec6ab42d1d9826291d19005329a877f47d794dede64b84e4f3c",
-    "research/evidence/native-event70-history-analysis.json": "c43ffcc54da205775eae9fa750deb80533f58b317de5a39b28ddeeb9c693d2e5",
-    "src/native-history-resource-candidates.mjs": "7373d972d37dd984710fc7b04c37bfad2f4471eafdc9e8428402f3a854368671"
+    "research/evidence/native-event70-history-analysis.json": "c0754a4a7c163704158fbca29cfb86e48bef423a330fdf7438d03d1341863f93",
+    "src/native-history-resource-candidates.mjs": "8798464a277d2b906ca125af72182a775d46fdd14672283e1cf24d00e8cdffe8"
   },
   "limitations": [
     "The formatter is pinned statically; no controlled original-app event-70 replay or visual comparison was performed.",

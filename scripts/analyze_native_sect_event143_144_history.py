@@ -99,6 +99,25 @@ def main() -> None:
     addday = method_body(person, "System.Void addday()")
     addhistorya = method_body(root, "System.Void addhistorya(System.Int32[] list)")
     history_re = method_body(history, "System.String[] re(System.Int32[] list)")
+    personal_writer_sites = {
+        143: [
+            ("source", "X19", "0x00B21BE4 MOV X0, X19", "0x00B21BEC BL 0xB452A4"),
+            ("candidate", "X20", "0x00B21C38 MOV X0, X20", "0x00B21C40 BL 0xB452A4"),
+        ],
+        144: [
+            ("source", "X19", "0x00B21F68 MOV X0, X19", "0x00B21F70 BL 0xB452A4"),
+            ("candidate", "X20", "0x00B21FBC MOV X0, X20", "0x00B21FC4 BL 0xB452A4"),
+        ],
+    }
+    for event_id, writers in personal_writer_sites.items():
+        previous_call = -1
+        for owner, register, receiver_instruction, call_instruction in writers:
+            if receiver_instruction not in addday or call_instruction not in addday:
+                raise ValueError(f"event{event_id} {owner} personal-history writer changed")
+            call_index = addday.index(call_instruction)
+            if call_index <= previous_call:
+                raise ValueError(f"event{event_id} personal addhistory owner order changed")
+            previous_call = call_index
     if "0x00B21C64 MOVZ W1, 0x3" not in addday or "0x00B21CB0 BL 0xB72B70" not in addday:
         raise ValueError("event143 sect-history writer callsite changed")
     if "0x00B21FEC BL 0xA549C4" not in addday or "0x00B22034 BL 0xB72B70" not in addday:
@@ -217,6 +236,16 @@ def main() -> None:
         },
         "source_hashes": source_hashes,
         "writers": {
+            "personal_history": {
+                str(event_id): [
+                    {"owner": owner, "person_register": register,
+                     "receiver_instruction": receiver_instruction,
+                     "addhistory_call_instruction": call_instruction}
+                    for owner, register, receiver_instruction, call_instruction in writers
+                ]
+                for event_id, writers in personal_writer_sites.items()
+            },
+            "personal_history_order": "source X19 then candidate X20 for both event 143 and event 144",
             "event143": {"writer_method": "person.addday()", "row": [143, "candidatePersonId", "sourcePersonId"],
                           "row_length": 3, "addhistorya_call_va": "0xb21cb0", "basis": "hash-pinned person.addday raw ISIL"},
             "event144": {"writer_method": "person.addday()", "row": [144, "candidatePersonId", "sourcePersonId"],

@@ -1,5 +1,5 @@
 {
-  "status": "PASS_EVENT65_FOCUSED_13_OF_13; PASS_IMPORT_ORDER_2_OF_2; PASS_HISTORY_RESOURCE_ANALYZER; PASS_SIX_PINNED_SOURCE_HASHES; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNVERIFIED; ROW27_REMAINS_PARTIAL",
+  "status": "PASS_LOCAL_SAVE_ROW15_FOCUSED_239_OF_239; PASS_EVENT34_55_35_OF_35; PASS_EVENT61_4_OF_4; PASS_EVENT67_10_OF_10; PASS_EVENT113_29_OF_29; PASS_LEAVEC_EVENT64_143_FOCUSED_7_OF_7; PASS_EVENT70_EVENT121_RELasetenemy_DEATH_EXPULSION_PRIOR_CHECKS; PASS_ROW11_CHECKPROT_EVENT63_FOCUSED_22_OF_22; PASS_ROW13_PAR0_CHECKLIVE_FOCUSED_6_OF_6; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROWS3_11_13_14_15_19_20_21_REMAIN_PARTIAL; PASS_PARTNER_CHECKLIVE_FOCUSED_4_OF_4; PASS_SOURCE_SYNTAX; PASS_MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_REMAINS_PARTIAL; PASS_PAR0_SEASON_INTEGRATION_FOCUSED_8_OF_8; PASS_SOURCE_SYNTAX_AND_DIFF; PASS_MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_REMAINS_PARTIAL; PASS_STATIC_ADDAY_TAG9_DIVISOR_TRACE; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; ROW13_REMAINS_PARTIAL; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; PASS_CDAY_PAR0_INTEGRATION_3_OF_3; PASS_CDAY_PRICING_UI_3_OF_3; PASS_SYNTAX_AND_DIFF; MATRIX_27_ROWS_7_COLUMNS_NO_MISSING_PATHS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROWS10_13_REMAIN_PARTIAL; PASS_NATIVE_ADDAY_RARE_REFRIEND_PREFIX_2_OF_2; PASS_NATIVE_ADDAY_FALLBACK_7_OF_7; PASS_STATIC_DOEXPR_BOUNDARY_TRACE; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL; PASS_NATIVE_ADDAY_PARTNER_BREAKTHROUGH_INTEGRATION_14_OF_14; PASS_RARE_REFRIEND_PREFIX_2_OF_2; PASS_ADDAY_FALLBACK_7_OF_7; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL; PASS_NATIVE_ADDAY_RECIPROCAL_BODY_AND_EVENT66_ARCHIVE_3_OF_3; PASS_PARTNER_BREAKTHROUGH_14_OF_14; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL; PASS_ROW14_LEAVEC0_OWNER_SPLIT_FOCUSED_5_OF_5; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW14_PARTIAL; PASS_ROW17_NATIVE_CENSOR_NONEMPTY_OLDVALUE_FOCUSED_3_OF_3; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW17_PARTIAL; PASS_ROW13_NATIVE_ADDAY_SELF_CONTINUATION_FIXEDPOINT_FOCUSED_15_OF_15; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_PARTIAL",
   "target": {
     "bundle_id": "com.hydrozoa.bac",
     "version": "1.368",
@@ -139,7 +139,7 @@
           "championship decision UI status"
         ]
       },
-      "current_tree_note": "Last full npm test passed 1053/1053 on 2026-11-11T03:57:00+08:00. The current row-15 _history increment passed its focused tests and syntax checks; the full suite was not rerun. Original-app .sa acceptance and overall gameplay equivalence remain unverified.",
+      "current_tree_note": "Last full npm test passed 1053/1053 on 2026-11-11T03:57:00+08:00. Current focused row-15 save checks passed 239/239; current row-11 checkprot/event-63 and row-13 par0/fallin combined check passed 22/22. The full suite was not rerun. Original-app .sa acceptance and overall gameplay equivalence remain unverified.",
       "latest_focused_championship": {
         "status": "PASS",
         "command": "node --test --test-reporter=spec --test-name-pattern='native championship gate and championtime|battle page separates the championship' test/game.test.mjs test/ui.test.mjs",
@@ -234,6 +234,46 @@
         "skipped": 0,
         "checked_at": "2026-11-11T02:52:31+08:00",
         "scope_note": "Focused importer, archive view/UI, and game-state tests for native flags, books, and writer progress projection. The current-tree full npm test suite also passes 1047/1047; original-app ZIP acceptance is not implied."
+      },
+      "latest_focused_type1_checkprot": {
+        "status": "PASS",
+        "command": "node --test --test-reporter=dot --test-name-pattern='type-1 checkprot' test/game.test.mjs",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 578,
+        "checked_at": "2026-11-14T19:20:30+08:00",
+        "coverage": [
+          "known roster prefix effects are preserved before unknown checklive",
+          "unknown lifecycle and native-job states stop the ordered injury walk",
+          "missing native float snapshot does not run checklive side effects"
+        ]
+      },
+      "latest_focused_checkprot_event63": {
+        "status": "PASS",
+        "command": "node --test --test-reporter=spec --test-name-pattern='event 63|event 64 preserves capture|type-1 checkprot|type-0 checkprot|root.adday type-0 gate|native par0 processing|native fallin' test/game.test.mjs",
+        "passed": 22,
+        "failed": 0,
+        "skipped": 561,
+        "checked_at": "2026-11-14T19:41:37+08:00",
+        "coverage": [
+          "unknown event-63 selected-friend gate and patrol lifecycle gates stop shared adday RNG",
+          "event-64 deterministic capture prefix survives unresolved patrol RNG while leave-event and relationship RNG are withheld",
+          "type-0 checkprot schedule/resource regressions",
+          "par0 unknown checklive and reciprocal fallin behavior"
+        ]
+      },
+      "latest_focused_par0_checklive": {
+        "status": "PASS",
+        "command": "node --test --test-reporter=spec --test-name-pattern='native par0 processing|native fallin' test/game.test.mjs",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 576,
+        "checked_at": "2026-11-14T19:20:30+08:00",
+        "coverage": [
+          "unknown par0 root.checklive reports candidate and lifecycle field",
+          "no fallin relationship rolls or friend mutations occur before an unknown gate",
+          "existing reciprocal fallin and lineage gates remain passing"
+        ]
       }
     },
     "source_and_json_syntax": {
@@ -1156,7 +1196,8 @@
       "verified_behaviors": [
         "resource balances are checked before any debit",
         "native mar flag clears on repair",
-        "native soulb flag sets on repair",
+        "native equip.onchange flag sets on repair; equip.soulb is not written",
+        "a live native owner with an empty matching category slot is re-equipped via person.setequip",
         "level-specific cost and insufficient-resource atomicity tested",
         "repair button action verified through DOM stub"
       ],
@@ -1549,7 +1590,7 @@
         "root.addday increments native time, enters the type-0 encounter path only at each 36-xun year boundary, then applies the strict 1/3600 gate, fighttar switches, native target selection and fightatk × 0.25 call scale; the prototype models this prefix and event-27 known-snapshot losses."
       ],
       "not_implemented_or_unresolved": [
-        "Event-64 patrol injuries, secondary resource fallout, and complete leavec(-1) relation/history effects are not modeled.",
+        "Known-snapshot type-1 patrol injuries and the event-2/person.dead(-1) prefix are modeled; unknown checklive/native-job state now stops at the ordered known prefix. Remaining death(-1) effects, native dictionary versus prototype roster ordering, complete leavec(-1) relationship/history effects, and original-app parity remain unresolved.",
         "Mapping raw grass0–7/rock0–7 keys to visible aggregate inventory, original saved-time import, Unity RNG parity, and controlled original-app input/output comparison remain unresolved; event-179 gift route and new-guest generation also remain unresolved.",
         "Within-category equipment enumeration, the inferred product-level meaning of equip +0x30, and refriends timing remain unresolved; ccond c0–c4 comparator rules are statically mapped."
       ],
@@ -1561,7 +1602,16 @@
         "result": "132/132 pass: 130 game-state tests and 2 DOM integration tests. The current suite includes annual root.addday scheduling, strict rare gate, target flags and scaling, protected/breach behavior, known-snapshot resource/injury handling, event ordering, and the existing event-63/64 and defense regressions."
       },
       "key_analysis": "research/evidence/native-checkprot-analysis.json",
-      "decoder": "scripts/decode_native_checkprot.py"
+      "decoder": "scripts/decode_native_checkprot.py",
+      "latest_focused_checkprot_event63": {
+        "status": "PASS",
+        "command": "node --test --test-reporter=spec --test-name-pattern='event 63|event 64 preserves capture|type-1 checkprot|type-0 checkprot|root.adday type-0 gate|native par0 processing|native fallin' test/game.test.mjs",
+        "passed": 22,
+        "failed": 0,
+        "skipped": 561,
+        "checked_at": "2026-11-14T19:41:37+08:00",
+        "scope": "Prototype focused regressions; original-app replay unavailable."
+      }
     },
     "native_social_pair_callpath": {
       "status": "PASS_STATIC_DISASSEMBLY_WITH_PARTIAL_OUTCOME_MAPPING",
@@ -1577,11 +1627,13 @@
         "the second reciprocal pair requires flags.Contains(30), a live par0, Random.value < float32(0x3991A2B4), and a non-null root.freeequip(current.id, current.par0)",
         "the returned equip is assigned to current.par0, then fallin is called both ways and event type 179 is recorded in root/current/par0 histories",
         "Traditional Chinese localization eventt1790 reads 贈送了恩人",
-        "the preceding tag0/tag9 denominator uses 720 or 3600, with tag9 multiplying by 10; a successful reciprocal-threshold sample at age >=15 diverts to 0x00B14AF4",
+        "the preceding tag0/tag9 denominator is 704.0000000037253 with tag 0 and 3584.0000000037253 without tag 0; tag 9 multiplies the selected denominator by 8.000000000465661; a successful reciprocal-threshold sample at age >=15 diverts to 0x00B14AF4",
         "root.freeequip(p0n,p1n) resolves both people and scans five equipment categories in order, indices 0 through 4",
         "candidate equip._owner at +0x38 must equal p0n; equip.mar at +0x40 must be false; candidate key equal to source person.equip[category] is skipped",
         "the recipient must pass person.ccond(candidate myobj.cond at +0x18); cond exposes c0-c4 Int32[] fields at +0x10..+0x30, and ccond reads recipient equipped IDs, sex, lgs, linggen, and level_l fields",
-        "root.freeequip returns the first candidate passing all filters, or null; within-category collection enumeration order is unknown, and the method body has no direct call to the known Unity Random.value or integer Random.Range helper addresses"
+        "root.freeequip returns the first candidate passing all filters, or null; within-category collection enumeration order is unknown, and the method body has no direct call to the known Unity Random.value or integer Random.Range helper addresses",
+        "the age>=15 high-rate refriends path truncates Random.Range(0, refriends.Count + 1.0f - 0.01f); an in-range non-reciprocal candidate removes that selected refriends entry and returns at 0x00B0D37C",
+        "The self-candidate route at 0x00B16188 enters 0x00B16244 and consumes one mandatory Random.value at 0x00B1624C before the unresolved stack-value comparison; the prototype records this sample and stops."
       ],
       "evidence": {
         "assembly_excerpt": {
@@ -1594,7 +1646,7 @@
         },
         "callpath_note": {
           "path": "research/evidence/native-defense-incident-callpaths.txt",
-          "sha256": "c97ab020273231567626392f3429603c255ba2fd0620d67bf898cd7b41b4df36"
+          "sha256": "172a361b56cb2341220ec3e078da2a7deb381e3e6fb05f49d917e6bb744da780"
         },
         "field_layout": ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/person.cs",
         "method_isil": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
@@ -1607,12 +1659,169 @@
         "Tie-breaking/enumeration order among multiple matching root.freeequip candidates remains unresolved. The c0–c4 comparator rules are statically mapped; the product-level name/source for equip +0x30 remains inferred.",
         "The 0x00B216C0 live-partner diversion remains unresolved.",
         "The full type1-specific user-visible event outcomes are not yet mapped.",
-        "The full meaning and scheduling role of eventnum=567 and the refriends branch at 0x00B14AF4 remain unresolved.",
+        "The 0x00B153A4 extra-index branch, reciprocal-friend continuation at 0x00B14BD4, remaining refriends scheduling, eventnum=567 meaning, and complete adday RNG chronology remain unresolved.",
         "Ghidra 12.1.4 whole-framework import and auto-analysis exceeded its 720-second deadline; detailed freeequip evidence currently relies on Cpp2IL ISIL and field layouts without a completed Ghidra cross-check.",
         "REA managed CIL inspection of the Cpp2IL Assembly-CSharp.dll timed out after 300 seconds; no CIL confirmation was returned.",
         "Prototype integration is partial and gated on explicit known relationship fields; new-guest creation, event-179 gift behavior, and full refriends timing are not implemented."
       ],
-      "prototype_status": "PARTIALLY_MODELED: explicit-known ordinary par0 pairs run reciprocal fallin checks once per prototype xun; known friend/refriend IDs persist and known friends render. Legacy/default relationship fields remain unknown. New guest creation and the separate event-179 gift path are not integrated."
+      "prototype_status": "PARTIALLY_MODELED: explicit-known ordinary par0 pairs run reciprocal fallin checks; the age>=15 high-rate adday route removes a selected non-reciprocal refriends entry when both lists and its person record are known. Reciprocal, extra-index, legacy/default relationship, new-guest, event-179 gift, and full adday RNG-order behavior remain unresolved. The self-candidate continuation now consumes and reports the first proven Random.value sample at 0x00B1624C, then stops before the unresolved comparison and tail effects.",
+      "latest_focused_par0_checklive": {
+        "command": "node --test --test-reporter=spec --test-name-pattern='native par0 processing|native fallin' test/game.test.mjs",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 576,
+        "checked_at": "2026-11-14T19:20:30+08:00",
+        "status": "PASS",
+        "combined_regression": {
+          "command": "node --test --test-reporter=spec --test-name-pattern='event 63|event 64 preserves capture|type-1 checkprot|type-0 checkprot|root.adday type-0 gate|native par0 processing|native fallin' test/game.test.mjs",
+          "passed": 22,
+          "failed": 0,
+          "skipped": 561,
+          "checked_at": "2026-11-14T19:41:37+08:00",
+          "status": "PASS"
+        }
+      },
+      "latest_focused_high_rate_refriends": {
+        "date": "2026-11-17",
+        "checked_at": "2026-11-17T20:18:31+08:00",
+        "status": "PASS_STATIC_HIGH_RATE_REFRIEND_PREFIX_AND_FOCUSED_5_OF_5; PASS_SYNTAX_AND_DIFF; MATRIX_27_ROWS_7_COLUMNS_NO_MISSING_PATHS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_REMAINS_PARTIAL",
+        "native_evidence": {
+          "callpath": "research/evidence/native-defense-incident-callpaths.txt",
+          "callpath_sha256": "172a361b56cb2341220ec3e078da2a7deb381e3e6fb05f49d917e6bb744da780",
+          "source_isil": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+          "source_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+          "scope": "Static ARM64/Cpp2IL evidence supports the selected non-reciprocal RemoveAt branch; this does not establish full adday RNG chronology or native-app runtime parity."
+        },
+        "implementation": "Models Random.Range refriends index and exact selected-entry removal when the source list, unique candidate record and candidate friends list are known; other outcomes stay unresolved.",
+        "focused_checks": [
+          {
+            "command": "node --test --test-reporter=spec --test-name-pattern='adday partner-breakthrough applies only after the recovered trigger prefix|adday high-rate refriends|event 78 adday trigger applies|advanceSeason stops later roster draws after an unresolved spouse adday gate' test/game.test.mjs",
+            "passed": 5,
+            "failed": 0,
+            "skipped": 583,
+            "status": "PASS"
+          }
+        ],
+        "syntax_checks": {
+          "status": "PASS",
+          "files": [
+            "src/game.mjs",
+            "test/game.test.mjs"
+          ],
+          "diff_check": "PASS"
+        },
+        "matrix_integrity": {
+          "status": "PASS",
+          "rows": 27,
+          "columns": 7,
+          "matrix_evidence_path_tokens": 2127,
+          "unique_paths": 893,
+          "missing_paths": 0,
+          "evidence_json_files_parsed": 319,
+          "invalid_json": 0,
+          "matrix_sha256": "79ce10be58e1eeef2c7d07ccb998959144c7585f4e314428528e7477da54b7ed"
+        },
+        "report": "research/evidence/reports/20261117-native-adday-high-rate-refriends-prefix.md",
+        "report_sha256": "d86df6e772829a3b0294e511f30b0bb81b37bf7cb1fca2520cb2e08c1f12a9e3",
+        "source_sha256": {
+          "src/game.mjs": "669bc959808d53b4c4c060e115fa370a6b9f332a6048152bf1496704b90588cb",
+          "test/game.test.mjs": "daea08941827d42449a5813d4d497ac4857c7c82424c23e5e7b1afcb9414a5ac",
+          "research/evidence/native-defense-incident-callpaths.txt": "172a361b56cb2341220ec3e078da2a7deb381e3e6fb05f49d917e6bb744da780",
+          "research/evidence/replica-matrix.csv": "79ce10be58e1eeef2c7d07ccb998959144c7585f4e314428528e7477da54b7ed",
+          ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+        },
+        "limitations": [
+          "The 0x00B153A4 extra-index branch remains unresolved.",
+          "Reciprocal friend, absent candidate, and unknown-list paths remain unresolved.",
+          "Original build-1.368 controlled input/output replay and full Unity RNG parity are unavailable.",
+          "Row 13 remains PARTIAL_MODELED; full 27-row acceptance is not established."
+        ]
+      },
+      "latest_focused_reciprocal_refriend_body": {
+        "date": "2026-11-18",
+        "checked_at": "2026-11-18T01:04:12+08:00",
+        "status": "PASS_NATIVE_ADDAY_RECIPROCAL_BODY_AND_EVENT66_ARCHIVE_3_OF_3; PASS_PARTNER_BREAKTHROUGH_14_OF_14; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL",
+        "native_evidence": {
+          "source_isil": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+          "source_isil_sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+          "target_binary_sha256": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+          "scope": "Static source evidence pins the reciprocal live/guest continuation from 0x00B16190 through the relationship and personal/sect history writers; later processing is unresolved."
+        },
+        "implementation": [
+          "Models the reciprocal live/guest route through 0x00B16190: known sex/family/tag 13 relationship branches, the non-family-7 float32 0.1 setfriends0 gate, candidate event 66, source event 65, and sect event 65 in the recovered writer order.",
+          "Adds the confirmed event-66 personal payload [66,-1,sourceId] to save validation and raw persons_log projection/export.",
+          "Stops at 0x00B16244 with downstream adday processing and full Unity RNG chronology explicitly unresolved."
+        ],
+        "focused_checks": [
+          {
+            "command": "node --test --test-reporter=dot test/native-adday-partner-breakthrough.test.mjs",
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "status": "PASS"
+          },
+          {
+            "command": "node --test --test-reporter=dot --test-name-pattern='adday par0 gift prefix|event 66 personal-history adapter|native archive exports adday event-66' test/game.test.mjs test/native-archive-view.test.mjs",
+            "passed": 3,
+            "failed": 0,
+            "status": "PASS"
+          },
+          {
+            "command": "node --check src/game.mjs && node --check src/native-archive-view.mjs && node --check test/game.test.mjs && node --check test/native-archive-view.test.mjs",
+            "status": "PASS"
+          },
+          {
+            "command": "git diff --check -- src/game.mjs src/native-archive-view.mjs test/game.test.mjs test/native-archive-view.test.mjs",
+            "status": "PASS"
+          }
+        ],
+        "syntax_checks": {
+          "status": "PASS",
+          "files": [
+            "src/game.mjs",
+            "src/native-archive-view.mjs",
+            "test/game.test.mjs",
+            "test/native-archive-view.test.mjs"
+          ],
+          "diff_check": "PASS"
+        },
+        "matrix_integrity": {
+          "status": "PASS",
+          "rows": 27,
+          "columns": 7,
+          "matrix_evidence_path_tokens": 2141,
+          "unique_paths": 899,
+          "missing_paths": 0,
+          "evidence_json_files_parsed": 319,
+          "invalid_json": 0,
+          "matrix_sha256": "3dbaf318a1bc65fa7fabbd0e6c08b7f24d93219a6907a551914a056c0fac6c91"
+        },
+        "report": "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md",
+        "report_sha256": "7293ad5edb6716ad277bf940fda20063c91a94a63ff7cb6fb6942d48ef0619af",
+        "source_sha256": {
+          "src/game.mjs": "98b8ba81cc8c2c3f44324a0678391c54f4bb0b4379806b688245059c97cb6205",
+          "src/native-archive-view.mjs": "72e6df36e17cacebc3941da9389d255595e094c6df92e2a57541a4b5825e3688",
+          "test/game.test.mjs": "59e6d3a396ec5e258959a5bfc95a38e3c7db7efb2abf0f24bb49ff830d0200de",
+          "test/native-archive-view.test.mjs": "055be8dd0577aec1a0736eeae10801811b6172dc73a7dbf62d9fdf223c09c0fa",
+          "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md": "7293ad5edb6716ad277bf940fda20063c91a94a63ff7cb6fb6942d48ef0619af",
+          "research/evidence/replica-matrix.csv": "3dbaf318a1bc65fa7fabbd0e6c08b7f24d93219a6907a551914a056c0fac6c91",
+          ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+        },
+        "limitations": [
+          "The modeled body stops at the subsequent 0x00B16244 adday continuation; complete shared Unity RNG chronology and other adday routes remain unresolved.",
+          "Event-66 localized rendering and controlled original-app behavior remain unverified.",
+          "Rows 13 and 15 remain partial, and the 27-row acceptance goal remains incomplete."
+        ]
+      },
+      "latest_focused_self_candidate_rng_prefix": {
+        "command": "node --test --test-reporter=spec --test-name-pattern='adday par0 gift prefix' test/game.test.mjs",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 588,
+        "checked_at": "2026-11-18T01:22:12+08:00",
+        "status": "PASS",
+        "observation": "The known first continuation sample is consumed; downstream branch behavior remains unresolved."
+      }
     },
     "native_job_role_codes": {
       "status": "PASS_STATIC_MAPPING_AND_DOM",
@@ -1735,10 +1944,10 @@
       ]
     },
     "native_exile_action": {
-      "status": "PARTIAL_STATIC_IMPLEMENTATION_AND_LOCAL_TESTS",
+      "status": "PARTIAL_STATIC_IMPLEMENTATION_AND_LOCAL_TESTS_OWNER_RULES_REFINED",
       "static_method": "root.exile/person.exile/person.leavec0/person.addtag",
-      "implemented": "confirmation UI, guest/leave flags, leavec0 owner -2 changes with all five equipment slot references and effect vectors retained, work-role cleanup, active roster/xun exclusion, known eligible relation feel -5, personal/root event-125 records with the derived pre-refresh year cache and exact root payload order, verified family branch shape, event-105/106 selection at the 0.5 boundary and tag-10 gate, personal/root event history records, fami-7 root.guestevent schedule, departed-guest countdown, and the recovered event-63/64 partner-outcome prefix, event-106 root.ints[\"job1\"] resolution to the 掌門 ID, and native person.setenemy friend/enemy duplicate checks in both directions; expulsion relation traversal now mirrors person.ac ID deduplication and its checklive gates, and static body evidence confirms no serialized relation-list deletion on this route Persistent relation-history sequence metadata survives save/reload; event-125 archive rows project only when year, exact four-value input, sequence, table format and row encoding are confirmed.",
-      "local_tests": "PASS: full npm test 589/589 after the event-125 cached-year capture update.",
+      "implemented": "confirmation UI, guest/leave flags, leavec0 sets known slotted equipment owner to -2, returns known off-slot owned equipment to owner -1, and retains all five equipment slot references and effect vectors; unknown slot membership yields a partial result without owner guessing, work-role cleanup, active roster/xun exclusion, known eligible relation feel -5, personal/root event-125 records with the derived pre-refresh year cache and exact root payload order, verified family branch shape, event-105/106 selection at the 0.5 boundary and tag-10 gate, personal/root event history records, fami-7 root.guestevent schedule, departed-guest countdown, and the recovered event-63/64 partner-outcome prefix, event-106 root.ints[\"job1\"] resolution to the 掌門 ID, and native person.setenemy friend/enemy duplicate checks in both directions; expulsion relation traversal now mirrors person.ac ID deduplication and its checklive gates, and static body evidence confirms no serialized relation-list deletion on this route Persistent relation-history sequence metadata survives save/reload; event-125 archive rows project only when year, exact four-value input, sequence, table format and row encoding are confirmed.",
+      "local_tests": "PASS: full npm test 589/589 after the event-125 cached-year capture update. Follow-up 2026-11-18: focused expulsion checks pass 5/5, with 585 unrelated tests skipped; syntax and scoped diff checks pass. The full suite and original-app replay were not run.",
       "limitations": [
         "The shipped Button-to-root.exile chain and pre-refresh year-cache order are statically derived. No controlled original-app year-boundary click or full native event prose/layout comparison was captured.",
         "Unity RNG global state/call-order parity and native eventtimer-to-xun timing remain unverified; local scheduling uses injected RNG.",
@@ -1766,7 +1975,9 @@
         "Repeated relation IDs receive one event-125 effect in native traversal order; a master already visited as partner consumes no master-probability draw.",
         "Children, apprentices, and reciprocal friends pass root.checklive before the deduplication gate; event-held targets are skipped.",
         "Expulsion preserves partner/master/parent/child/apprentice/reciprocal-friend serialized links; the native ac list is temporary.",
-        "Relationship-history action order survives save/reload; event-125 persons_log export skips rows with unknown cached years or ambiguous action sequences instead of inventing order."
+        "Relationship-history action order survives save/reload; event-125 persons_log export skips rows with unknown cached years or ambiguous action sequences instead of inventing order.",
+        "Known off-slot owned equipment returns to owner -1 with ownership marked known and dirty.",
+        "Unknown slot membership returns partial-leavec0 and preserves owner state instead of guessing -2 or -1."
       ],
       "family_branch_evidence": "research/evidence/native-exile-family-analysis.json",
       "family_branch_decoder": "scripts/decode_native_exile_family.py",
@@ -4903,16 +5114,17 @@
       "status": "PASS",
       "rows": 27,
       "columns": 7,
-      "evidence_references": 1566,
-      "unique_evidence_references": 690,
+      "evidence_references": 2141,
+      "unique_evidence_references": 899,
       "missing_references": 0,
       "missing_paths": [],
-      "evidence_json_files_parsed": 312,
+      "evidence_json_files_parsed": 319,
       "invalid_json": 0,
       "invalid_json_paths": [],
-      "checked_at": "2026-11-11T23:32:54+08:00",
-      "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459",
-      "json_scope": "All regular *.json files recursively under research/evidence."
+      "checked_at": "2026-11-18T01:04:12+08:00",
+      "matrix_sha256": "3dbaf318a1bc65fa7fabbd0e6c08b7f24d93219a6907a551914a056c0fac6c91",
+      "json_scope": "All regular *.json files recursively under research/evidence.",
+      "missing_path_list": []
     },
     "rea_native_sidebar_capture": {
       "authority": "controlled-replay",
@@ -5980,139 +6192,156 @@
     }
   },
   "not_verified": "{'original_app_input_output_comparison': 'NOT RUN; controlled original gameplay input/output comparison remains unavailable. The 2026-10-23 inspection was screenshot-only; no in-game controls were used. The app autosaved during the inspection session, so it was closed and all 30 Documents/*.sa main files were restored from their matching backup1 snapshots; every restored SHA-256 matches its restore source. A temporary pre-restore copy is retained outside the workspace. App preferences/cache metadata may have updated. On 2026-10-26 a source-matched 1065×776 screenshot confirmed the current overview values, but a sect-master resurrection modal blocked safe tooltip interaction; no choice was pressed and no original-app state was intentionally changed. A subsequent live REA screenshot on 2026-10-26 captured the same-build running app (Evidence ID ev_04ce70192761330c69d7b9e85797c8bcc12c5ab89cfcc4622d13b0666bc246e7); it showed an active timed prompt, and no input was sent. Controlled fresh-start interaction and output comparison remain unrun. Current 2026-10-27 increment: REA binary_session reported open=false and process inventory found no running original-app process, so no controlled input/output replay was performed.', 'native_numeric_tables': ['The 13 native primitive-array candidates (118 exact values) remain preserved with FieldRVA evidence. The only unresolved primitive array is equiptime (8 values). saleg/saler are mapped to dns.saleg/dns.saler and root.nsaleg/nsaler from a shared FieldRVA source; root.buy/root.sale index the arrays by grass/rock index. Controlled transaction outcomes and any indirect/reflection-based equiptime access remain unverified.', 'root.rereward display labels for IDs 0–17 are recovered; context-specific transaction keys, cross-table ledger writes and IDs outside that range remain unresolved.', 'Resource IDs 0–17 used by the recovered reward/cost tables now have display labels. Cross-context ledger semantics remain unresolved. All eight dns work-rate coefficients and their cctor initializer are recovered; local w2–w6 roster mapping, native tick scale, ledger-to-visible-inventory conversion, and farm/mining xun output are still estimates.', 'Guard-formation material display labels for resource IDs 10–17 now resolve to r0–r7. Native upgrade ledger writes and material-ID mapping outside the recovered 0–17 selector remain open.'], 'complete_original_gameplay_equivalence': \"NOT VERIFIED; the replica has evidence-backed static tables and tested implementations for multiple systems. The fami-7 guest-event schedule, departed-guest countdown, event-63 partner-retrieval gates, and event-63 protected/event-64 capture prefixes are modeled and regression-tested. The event-567 guestevent event-179 schedule and known-input reciprocal fallin expiry slice is modeled; its reward tail now models the one-draw level rule, free equipment creation and ownership, empty-slot autoequip, sect and personal history, and the post-gift guestevent call. Event 34's empty-refriends fallback candidate scan and one success tail are statically mapped, while the prototype still models only the confirmed early gates and cleanup prefix; the nonempty route, exact event text, and runtime RNG/order parity remain unresolved. A bounded deadfly inheritance slice models events 7/17/18 only for explicit native inputs; original save records and ID allocation remain unavailable. Substantial behavior remains partial: original runtime parity, remaining person.lvup tail effects and tag-12 friend rescue, Unity RNG stream and timer cadence, event-64 patrol/resource fallout and complete leavec(-1) effects, persons_log binding, year-refresh order for other event paths (event 59 order is now resolved), unknown history tails, and full event prose, event 105/106 enemy lookup, event-27/type-0 casualties, combat outcomes, economy/resource conversion, Lock Tower, root.censor helper-built oldValue exception behavior and direct original-output parity, original saves, backend behavior, and pixel parity. Native sect-wide library progress and a partial generated-book path are now modeled, including hash-pinned conditions/effect selection and recipient checklive gates; exact titles, count limits, initial author data, full Unity RNG parity, and controlled output remain unresolved. The writer picker also now uses the hash-pinned root.checklive gate; the post-selection per-xun status transition remains unresolved. Native workunlock rows are statically mapped through the mainloop affordability gate and locally modeled. Serialized Unity scene content identifies block0 management controls, block1 resource buying/selling, and block7 ten sect-wide benefit upgrades; these are default strings and do not establish the exact physical names for rows 0/1/7 or native runtime parity.\", 'original_offline_or_backend_behavior': 'NOT VERIFIED: the installed client statically maps primary/backup hosts, request routes, signature/failover policy and retry conditions, but server availability, current data, authentication, purchase/account side effects and controlled original-runtime network output remain unknown; no endpoint was contacted.', 'prototype_visual_after_layout_redesign': 'PASS_WITH_LIMITATIONS: controlled local production-page captures at 1200x900 and 390x844 show the 五峰營運 page, eight workunlock rows, and a single-line 推演一旬 action; zero console/page errors. Evidence: research/evidence/local-production-visual-validation.json. Original-app pixel and interaction parity remain unverified.', 'game_save_persistence_after_accidental_in_memory_time_advance': 'The current disk save state was restored and checked after the 2026-10-22 launch: all 30 available .sa main files match _backup.sa and both backup levels agree. A read-only probe since decoded six encrypted map pairs using the installed app UUID without emitting or persisting plaintext. This verifies file restoration and map decryption only; original app save/reload semantics remain unverified.', 'guard_formation_visual_after_current_change': 'NOT VERIFIED: the new production-page panel has DOM interaction coverage, but no current browser screenshot or viewport-overflow check is claimed; available local CUA tabs displayed unrelated NovelCraft pages.', 'native_work_target_mapping': 'W2 captain/deputy role formulas and the separation of roster-slot digits from selected target-option values are hash-pinned. The local imported W2 work-roster editor writes captain/deputy role keys, preserves deputy-slot holes, and supports reassignment/clearing; the exploration party editor binds a visible target to an explicitly selected roster slot and routes role edits through those native keys. Focused game/DOM regressions passed for these flows. Native menu order/visibility, full candidate eligibility beyond the recovered _job >= 1 predicate, refresh timing, other work categories’ interactive parity, indirect roster mutations, and controlled original-app parity remain unresolved.', 'native_retarspeed_settlement_link': 'Static speed linkage is verified: root.flashworknum calls retarspeed(type, rosterSlot), divides by 100, and writes work{type}tar{slot}speed; root.cwtime reads the same key. Original-runtime refresh timing, update cadence, and controlled input/output parity remain unresolved.', 'native_combat_settlement': 'Unity RNG state/call order, success-history text, protected-population amount, any runtime-only battle actor animation or independent party-size limit (the generated Assembly-CSharp iterator inventory has no fight-named state machine; showfightteam0 is a multpagenum roster UI refresh), person.dead results with incomplete native relationship/legacy/apprentice inputs, exact scheduler phase offset, preview refresh timing, and controlled original-app I/O remain unresolved. The ccrect0 defeat scan itself has no explicit 30-person counter.', 'independent_tree_accounting': 'BLOCKED_UNVERIFIABLE: no Git metadata, pre-write baseline/final manifests, actual diff, or complete write ledger. The local full suite result is not independently bound to an exact final tree.', 'lifespan_pill_current_browser_visual': {'status': 'NOT_VERIFIED', 'details': 'The embedded browser loaded an unrelated NovelCraft page at localhost:4173 and a blank page at 127.0.0.1:4173, while shell HTTP requests to the prototype port returned the expected game HTML. DOM integration tests cover the interaction; no viewport or screenshot is claimed.'}, 'native_app_save_import': 'One current native-save snapshot has now passed a complete REA launch-mode browser replay: 2,642 people and 247,837 archive records were imported into the isolated browser, persisted, and shown with the archive-export action. This does not prove original-app write-back or acceptance, complete field semantics, conversion of archived dead people/history into active gameplay, or parity across other save states. Counts may change while the native app is running.', 'native_work_slot_count_control': {'status': 'PARTIAL_STATIC_MAPPING', 'verified': 'work{num}1lv controls target-slot count; b4 increments the count and opens index count-1, with the local cost/debit implementation validated. The prototype can edit selected per-slot values after import.', 'unresolved': 'Original-app interaction parity and downstream target assignment/speed/settlement behavior.'}, 'native_work_target_selection': {'status': 'PARTIAL_STATIC_CATALOG_DERIVATION_AND_LOCAL_UI', 'verified': 'Each open slot reads/writes work{type}tar{slot}; W2 uses recovered localized values 0–8. W3/W4/W5/W6 show derived gN/rN/danN/mlevelN names within their 8/8/11/8 native table bounds.', 'unresolved': 'Native menu order/visibility, gate presentation, settlement side effects, and original-runtime behavior.'}, 'native_work_unlock_transaction': {'status': 'PARTIAL_STATIC_MAPPING', 'verified': 'W3/W4 root.worklock and root.unlockma use grass{target}/rock{target}, require and debit one native float unit, set the matching bool true, and refresh showwork0. Prototype implements that selected-target action.', 'unresolved': 'Original-app visible prompt and controlled I/O parity; link, if any, to dns.workunlock eight pairs; unlock follow-on effects; mapping of indices 1–7 to visible aggregate inventory.'}, 'native_dns_workunlock_transaction': {'status': 'PARTIAL_STATIC_MAPPING_AND_LOCAL_MODEL', 'verified': 'The matching row-index callback charges rock0 and writes workNbuild/workNlv; rows 2–6 additionally initialize workN1lv/workNtar0boss and refresh housing/work-target UI. Hash-pinned ARM64/metadata and exact-slice Ghidra evidence show showcrect1 sets the matching bt non-interactable before callback binding. mainloop0 calls root.showcrect10, which updates that same bt: built rows skip the action update, and unbuilt rows are interactable only when every dns.workunlock resource pair is affordable. Each shipped row has one rock0 pair costing 100 or 1,000. The prototype UI now mirrors this dynamic affordability gate; a direct callback call still has no balance check. Serialized Unity level0 hierarchy adds static content clues: block0 contains management controls, block1 contains resource purchase/sale controls, and block7 contains ten sect-wide benefit facilities; these are default scene texts, not a runtime observation. Hash-pinned root.showcrect1title evidence now maps static title/help content for home-page indices 0–7, and the local production page exposes all eight guide pages.', 'unresolved': 'Exact physical workunlock names for rows 0/1/7 and controlled original-app runtime parity remain open; disk-save timing and downstream gameplay effects are also unverified. Dynamic help numeric values, runtime title/help parity, and any mapping from page indices to workunlock rows 0/1/7 remain unverified.'}, 'native_home_page_dynamic_value_source': {'status': 'PARTIAL_RUNTIME_FORMAT_UNVERIFIED', 'verified': 'The shipped root.showcrect1title code follows X24 type-info to the class static_fields pointer at +0xB8. All nine numeric reads match the typed dns static-field layout. Native initialization values are pinned: work3_grass=0.02, work4_rock=0.02, houselvup=30, work2_money=0.02, work2_people=0.02, work5_grass=0.04, work5_drug=0.01, work6_rock=0.04, and work6_money=0.16.', 'unresolved': 'No controlled original-app run was available to compare rendered values, locale-specific formatting, spacing, or full visual parity. The physical facility mapping for workunlock rows 0/1/7 and downstream unlock effects remain separate open questions.', 'replica_behavior': 'Display the nine mapped static values in the guide; keep original runtime formatting parity explicitly unverified.', 'report': 'research/evidence/native-home-page-dynamic-values-analysis.json'}, 'native_w2_picker_eligibility': {'status': 'PARTIAL_STATIC_CONTROL_FLOW', 'verified': 'showchoosejob compares person+0x90 with 1 and takes the <1 branch to 0x00BB3C38; its pinned method body has no direct BL 0xB7A388 call. show10job calls root.checklive, and when type0>=2 it skips field+0x90==1; field+0x6C<15 also skips the row.', 'unresolved': 'The showchoosejob branch meaning, indirect/helper gates, native identity of +0x6C, candidate UI visibility, original interaction and refresh timing remain unknown. Do not reuse the show10job row gates as chooser gates without more call-path evidence.', 'evidence': 'research/evidence/native-w2-picker-eligibility-analysis.json|scripts/analyze_native_w2_picker_eligibility.py|research/evidence/native-w2-team-slot-mapping-analysis.json'}, 'native_doevent_relationship_outcomes': 'Events 78/79 now have separate saved callback queues, accept/refuse effects, and local UI/history handling. The automatic event-78 trigger and probability, original 11-second countdown/timeout, exact prompt/history runtime parity, event-35 person.wedding(), and controlled original-app behavior remain unresolved.', 'native_championtime_scene_callback': 'The binary proves showchampion1 copies dns.championtime=360 into ints[\"championtime\"], but the native scene callback connecting the visible challenge button to that method and the precise reset timing remain unresolved. The local accepted-challenge reset is an explicit prototype inference.', 'original_face_pixel_parity': 'NOT RUN: the browser matrix is algebraically derived from the compiled Metal shader, but original-app rendered pixel comparison and Unity/browser color-space parity remain unavailable.', 'prototype_automatic_recruitment_integration': 'The browser prototype now partially integrates the recovered auto-recruitment gates and event164 decision flow. Exact Unity RNG behavior, all root.creatperson-generated fields and equipment, the low-half crect0/content/block0 event consumer, older event queue ordering, other adday routes, and controlled original-app behavior remain unverified.', 'native_sect_master_handover': {'status': 'PARTIAL_STATIC_AND_PLAYABLE', 'unknowns': ['dictionary static-slot identity, candidate ordering, and exact row text/layout/presentation', 'native root.ints[\"year\"] cache refresh timing at handover; the prototype currently renders using captured event season', 'root.dayevent follow-up effects', 'controlled original-app interaction, rendered-text comparison and save acceptance', 'fresh-game native dojob1 initial value']}, 'native_shop_title_category_price_mapping': 'The three store title labels are localized and hash-pinned; their association with dns.shop category indices, prices, payment offers, and transaction outcomes is not verified.', 'fresh_start_w2_target_deputy_progress_ui': 'Direct root.varinit/root.startgame dictionary initialization and typed missing-key zero defaults are hash-pinned. Indirect startup callback or UI-constructor writes, roster-picker refresh behavior, and controlled original-app fresh-game UI/save parity remain unverified.', 'native_protected_population_capacity': 'Controlled original-app aggregate-output, UI, save, and live cadence comparison remains unverified; fresh effective zero initialization and Int64 update semantics are now hash-pinned and modeled.', 'native_population_sidebar_runtime_comparison': 'All four dynamic overview help templates now rebuild from complete known native inputs: allneimen/peoples from eligible roster and cap values, waimenmax from four facility levels and houselvup, and peoplespeed from the W2 headcount and native coefficient; incomplete inputs fall back to imported non-empty text. Both hash-pinned overview analyzers pass and the focused tooltip/UI regression passes 4/4. Controlled original-app tooltip click replay and exact popup visual/layout parity remain unverified.', 'annual_outer_disciple_recruitment': 'The aggregate count update is mapped and modeled. Which disciple records are selected/materialized, the complete order relative to other root.adday consumers, and controlled original-app output are NOT VERIFIED.', 'native_main_peak_upgrade_runtime': 'The waimenmax help formula and its work0lv × 30 contribution are hash-pinned. The direct upgrade callback increments work0lv and changes money but does not write the separate ints.waimenmax cap. The native path that synchronizes that cap remains unresolved; the prototype retains the imported cap. Original-app click/save timing and visual parity are NOT VERIFIED.', 'native_root_effect_import_certainty': 'Conditional imported rootEffect inference is implemented from pinned root.ctoday evidence and an aggregate installed-save probe; the current full npm test suite passes 657/657; original-app runtime comparison remains unverified.'} Current installed app hashes match the pinned 1.368 build 4 binary/metadata; REA native-registration linking remains unavailable for Mach-O chained fixups. No controlled in-game replay or regenerated .sa reload acceptance was run; full gameplay equivalence remains unverified. Event 23 personal-history output has not been compared in a controlled original-app run. Event 21 tail meanings remain unresolved; complete original-gameplay equivalence is not established. 2026-10-29 follow-up: CUA visually observed one in-progress combat screen and one pending relationship prompt from a temporary ProductName.app copy. Its 47-file nested bundle manifest exactly matched the installed inner app. No UI input was sent; the remaining countdown could progress autonomously. This does not verify callback outcomes, battle results, save reload acceptance, or controlled input/output parity. 2026-10-29: The prototype replaces browser confirm() for expulsion with the hash-pinned askexile/showask prompt and a native-style in-app modal. Focused UI verification passed 93/93 and expulsion game checks passed 4/4. The original button active state, actual original-app click and exact modal pixel layout remain unverified. 2026-10-30 event 60 uses the hash-pinned three-segment formatter and passes the current full suite; original-app row/click rendering, root.ints['year'] refresh timing, Unity RNG parity, and overall gameplay equivalence remain unverified. Event 34's four-slot prompt now matches native name/info token rules; native prompt wrapping and controlled original-app rendering remain unverified. 2026-10-31 event143 residual: event83 writer/payload/formatter, sect-chronicle display, Unity RNG parity, and controlled original-app behavior remain unverified.",
-  "checked_at": "2026-11-11T22:37:24+08:00",
+  "checked_at": "2026-11-18T02:31:23+08:00",
   "latest_incremental_validation": {
-    "date": "2026-11-11",
-    "checked_at": "2026-11-11T23:32:54+08:00",
-    "status": "PASS_HASH_PINNED_HISTORY_CACHE_CONSTRUCTOR_ANALYSIS; PASS_SPARSE_REPAIR_IMPORT_1_OF_1; PASS_ARCHIVE_CANDIDATE_1_OF_1_WITH_CODEC_ROUNDTRIP; PASS_SOURCE_SYNTAX; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_RELOAD_UNVERIFIED; ROW15_REMAINS_PARTIAL",
+    "date": "2026-11-18",
+    "checked_at": "2026-11-18T02:31:23+08:00",
+    "status": "PASS_ROW13_NATIVE_ADDAY_SELF_CONTINUATION_FIXEDPOINT_FOCUSED_15_OF_15; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_PARTIAL",
     "affected_matrix_rows": [
-      15
+      13
     ],
-    "implementation": "The exact sparse-load repair candidate emits _history=[] only when constructor-list provenance is known and the person has no tracked personal events; unknown or event-bearing state omits _history.",
-    "native_evidence": "Same-build hash-pinned person.cs identifies public person._history as List<String> at +0x48. Constructor evidence establishes a fresh empty list and the mapped sparse-repair creator/helper receiver scan finds no direct access. Later cache population is not claimed.",
-    "analyzer": "scripts/analyze_native_person_constructor_defaults.py",
+    "implementation": [
+      "Verified the raw ARM64 SCVTF fixed-point instruction and recovered the 3600 stack local used by the self-candidate probability gates.",
+      "The model now evaluates up to five consecutive self-candidate gates when nativeLevelL is known and stops at each unmodeled hit continuation; absent, invalid, or explicitly unknown level stops after the first sample."
+    ],
     "focused_checks": [
       {
-        "command": "node --test --test-reporter=spec --test-name-pattern='sparse native load repair recreates missing people' test/native-save-import.test.mjs",
+        "command": "node --test --test-reporter=dot --test-name-pattern='adday par0 gift prefix' test/game.test.mjs",
         "passed": 1,
         "failed": 0,
-        "skipped": 60,
+        "skipped": 589,
         "status": "PASS"
       },
       {
-        "command": "node --test --test-reporter=spec --test-name-pattern='native archive exports a partial candidate row for a mapped sparse-load repair person' test/native-archive-view.test.mjs",
-        "passed": 1,
+        "command": "node --test --test-reporter=dot test/native-adday-partner-breakthrough.test.mjs",
+        "passed": 14,
         "failed": 0,
-        "skipped": 62,
-        "status": "PASS",
-        "local_codec_round_trip": "PASS"
+        "skipped": 0,
+        "status": "PASS"
       },
       {
-        "command": "node --check src/game.mjs && node --check src/native-archive-view.mjs && node --check test/native-save-import.test.mjs && node --check test/native-archive-view.test.mjs",
+        "command": "node --check src/game.mjs && node --check test/game.test.mjs",
         "status": "PASS"
-      }
-    ],
-    "analyzers": [
+      },
       {
-        "command": "python3 -B scripts/analyze_native_person_constructor_defaults.py",
-        "status": "PASS",
-        "finding": "Hash-pinned person..ctor allocates _history as an empty List<String> at +0x48; the pinned List<T> constructor establishes Count=0; the receiver-aware sparse-repair creator/helper scan reports no direct _history access."
+        "command": "git diff --check -- src/game.mjs test/game.test.mjs research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md research/evidence/replica-matrix.csv",
+        "status": "PASS"
       }
     ],
     "full_suite": {
       "status": "NOT_RUN",
-      "reason": "Focused row-15 _history constructor-state projection increment only."
+      "reason": "Only the focused self-candidate regression, directly related adday tests, syntax checks, and scoped diff check were run."
     },
     "original_app": {
-      "generated_sa_acceptance": "UNVERIFIED",
-      "controlled_sparse_repair_save_reload": "NOT_RUN"
+      "availability": "UNAVAILABLE",
+      "controlled_build_1_368_replay": "NOT_RUN",
+      "native_app_equivalence": "UNVERIFIED"
     },
-    "report": "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md",
-    "report_sha256": "2e6f812433742363289b790aea3e3b573b44757d9c6d8edf871e511f27ff89f5",
-    "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459",
+    "report_paths": [
+      "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md"
+    ],
+    "report_sha256": {
+      "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164"
+    },
     "matrix_integrity": {
       "status": "PASS",
       "rows": 27,
       "columns": 7,
-      "evidence_references": 1566,
-      "unique_evidence_references": 690,
-      "missing_references": 0,
-      "missing_paths": [],
-      "evidence_json_files_parsed": 312,
+      "evidence_references": 2146,
+      "unique_evidence_references": 903,
+      "missing_paths": 0,
+      "missing_path_list": [],
+      "evidence_json_files_parsed": 319,
       "invalid_json": 0,
       "invalid_json_paths": [],
-      "checked_at": "2026-11-11T23:32:54+08:00",
-      "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459",
-      "json_scope": "All regular *.json files recursively under research/evidence."
+      "checked_at": "2026-11-18T02:31:23+08:00",
+      "matrix_sha256": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b"
     },
     "source_sha256": {
-      "src/game.mjs": "1c488668258241de30e0e3bf0266e791eadd0b8d9dedd17aab7fc7498eb6dba6",
-      "src/native-archive-view.mjs": "4018ccc8f7f645bcdd48d24e173c47b220ff6082142c3aad6f8528a686908c06",
-      "test/native-save-import.test.mjs": "3c49a66f3faef41e4b57f07cc4679687f5bda69aae45659635b9ea4ca42f225e",
-      "test/native-archive-view.test.mjs": "e26a838327f8422c8d152d5d0d8b19c54d72857b161a2c8ca4aa622cca0a76d0",
-      "scripts/analyze_native_person_constructor_defaults.py": "73c70f9067e0672901f898bd2e7f5f0f11aacc4974043e683200f0f5d62c5eb0",
-      "research/evidence/native-person-constructor-defaults-analysis.json": "b55092179a4686e45d10c7fbb23b29acbec10e55e4c57b20d88bd874f8a83a3a",
-      "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md": "2e6f812433742363289b790aea3e3b573b44757d9c6d8edf871e511f27ff89f5"
+      "src/game.mjs": "d111db4174df80d473afd57f6b299d80bb4fc6223d2fe7bf20a4d087f2d13d0b",
+      "test/game.test.mjs": "bb4fe9edf9f4414c208b50b6238880dc50d6d31d3e3de72a6c7675c22b96f4ac",
+      "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164",
+      "research/evidence/replica-matrix.csv": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b",
+      ".research-cache/unityframework-analysis-input": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
     },
-    "limitations": "Later _history cache population, indirect helper writes, complete JsonUtility row shape/order, persons_face queue flush/persist behavior, generated .sa acceptance, and controlled original-app reload remain unverified."
+    "limitations": [
+      "Gate-hit continuation effects and the path after 0x00B181F0 are not modeled.",
+      "Other person.adday routes, whole-tick Unity RNG parity, and original-app equivalence remain unresolved; Row 13 remains PARTIAL_MODELED."
+    ]
   },
   "previous_incremental_validation": {
-    "date": "2026-11-11",
-    "checked_at": "2026-11-11T23:07:46+08:00",
-    "status": "PASS_HASH_PINNED_PERSON_EQUIP_CONSTRUCTOR_FIELDRVA; PASS_SPARSE_REPAIR_IMPORT_1_OF_1; PASS_ARCHIVE_CANDIDATE_1_OF_1; PASS_SOURCE_SYNTAX; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_RELOAD_UNVERIFIED; ROW15_REMAINS_PARTIAL",
+    "date": "2026-11-18",
+    "checked_at": "2026-11-18T02:02:01.000+08:00",
+    "status": "PASS_ROW17_NATIVE_CENSOR_NONEMPTY_OLDVALUE_FOCUSED_3_OF_3; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW17_PARTIAL",
     "affected_matrix_rows": [
-      15
+      17
+    ],
+    "implementation": [
+      "Added a regression proving all 326 reconstructed root.censor terms are non-empty strings.",
+      "Static System.String.Replace evidence maps the empty-oldValue ArgumentException branch; the fixed native term list cannot reach it."
     ],
     "focused_checks": [
       {
-        "command": "node --test --test-name-pattern='sparse native load repair recreates missing people' test/native-save-import.test.mjs",
-        "passed": 1,
+        "command": "node --test --test-reporter=spec test/native-censor.test.mjs",
+        "passed": 3,
         "failed": 0,
-        "skipped": 60,
+        "skipped": 0,
         "status": "PASS"
       },
       {
-        "command": "node --test --test-name-pattern='native archive exports a partial candidate row for a mapped sparse-load repair person' test/native-archive-view.test.mjs",
-        "passed": 1,
-        "failed": 0,
-        "skipped": 62,
-        "status": "PASS",
-        "local_codec_round_trip": "PASS"
+        "command": "node --check test/native-censor.test.mjs",
+        "status": "PASS"
       },
       {
-        "command": "node --check src/native-archive-view.mjs && node --check test/native-archive-view.test.mjs && node --check test/native-save-import.test.mjs && Python ast.parse analyzer syntax check",
+        "command": "git diff --check -- test/native-censor.test.mjs",
         "status": "PASS"
-      }
-    ],
-    "analyzers": [
-      {
-        "command": "python3 -B scripts/analyze_native_person_equipment_constructor.py",
-        "status": "PASS",
-        "finding": "person.equip constructor initializes Int32[5] to five -1 values from the hash-pinned same-build FieldRVA; mapped direct creator/helper scan finds no direct field write or setequip call."
       }
     ],
     "full_suite": {
       "status": "NOT_RUN",
-      "reason": "Focused row-15 sparse-repair equipment projection increment."
+      "reason": "Only the focused censor test and directly relevant syntax/diff checks were run."
     },
     "original_app": {
-      "bundle_path": "/Applications/建立门派.app",
-      "availability": "PRESENT",
-      "controlled_sparse_repair_save_reload": "NOT_RUN",
-      "generated_sa_acceptance": "UNVERIFIED"
+      "availability": "UNAVAILABLE",
+      "controlled_build_1_368_replay": "NOT_RUN",
+      "native_app_equivalence": "UNVERIFIED"
     },
-    "report": "research/evidence/reports/20261111-native-sparse-repair-equipment-projection.md",
-    "report_sha256": "a435f52a074fb348e3f93b1467eb976207348b9e2dc4b5a8ef1177a7127e6657",
-    "matrix_sha256": "ce0a8a26f8a7c1026d294609e6e0204439ed1e4c4859a6df780056f8350226c9",
+    "report_paths": [
+      "research/evidence/reports/20261118-native-censor-oldvalue-domain.md"
+    ],
+    "report_sha256": {
+      "research/evidence/reports/20261118-native-censor-oldvalue-domain.md": "eea9cb1624361576083d5d8cdf48aac1b36be2746e523f4f5b0e560848a3961c"
+    },
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2145,
+      "unique_evidence_references": 902,
+      "missing_paths": 0,
+      "missing_path_list": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "checked_at": "2026-11-18T02:02:01.000+08:00",
+      "matrix_sha256": "364f48b4a70dc51f1d9c0a3c51fc68cee9ca7dc71230b986265d38719f24ec94"
+    },
     "source_sha256": {
-      "src/native-archive-view.mjs": "78c7d1030792b5413414c6f78197f2830671caa01c8df1292eb29106d95361d1",
-      "test/native-archive-view.test.mjs": "cd6a5d70503fc4989a7209c9c284a876404ef47abc8f51a062abb5d85b912890",
-      "test/native-save-import.test.mjs": "52f3e3d436c80de203e77c4679edd8c1290c4ec8a07eca3ecbf3ff6a03acfdfb",
-      "scripts/analyze_native_person_equipment_constructor.py": "8afa33406b6e3aadf51091e4e2ee4763887c4f62f481e0035d5a92a872ec6e8a",
-      "research/evidence/native-person-equipment-constructor-analysis.json": "752e51f71707442b2a22d49c3f73928704a6fe0c4a7a057b961547def7dc26c1",
-      "research/evidence/reports/20261111-native-sparse-repair-equipment-projection.md": "a435f52a074fb348e3f93b1467eb976207348b9e2dc4b5a8ef1177a7127e6657"
+      "test/native-censor.test.mjs": "55d9eb6572a0969d5fad0c3117b1b8ed3a50634b2d208b4b636dea32d8e689e5",
+      "src/native-censor.mjs": "87d1cc45a722c78fc09c27f9c57b216faef5db0bed7f77321ebb1cf7f72a592a",
+      "src/native-censor-terms.mjs": "0f067a00e1e7693b7d0dda8037b59fa3589b3d0a454ca945469afc1e75b02004",
+      "research/evidence/reports/20261118-native-censor-oldvalue-domain.md": "eea9cb1624361576083d5d8cdf48aac1b36be2746e523f4f5b0e560848a3961c",
+      "research/evidence/replica-matrix.csv": "364f48b4a70dc51f1d9c0a3c51fc68cee9ca7dc71230b986265d38719f24ec94",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+      "research/evidence/native-censor-analysis.json": "d08705ffe7d56239c96858747c9841f6e441378d37c4100c9c0b98cb154b1c50"
     },
-    "local_codec_round_trip": "PASS inside the focused archive-candidate projection test."
+    "limitations": [
+      "Row 17 remains PARTIAL_MODELED: null input behavior, history rendering/layout, and controlled original-app output remain unverified.",
+      "The assertion covers the pinned 326-term list only; it does not model arbitrary callers to System.String.Replace.",
+      "The 27-row acceptance goal remains incomplete."
+    ]
   },
   "incremental_validation_history": [
     {
@@ -10445,7 +10674,7 @@
         "first_gate": {
           "random_value_call_va": "0x00B14114",
           "threshold_bits": "0x363A69DC",
-          "threshold_float32": 2.7777778086601757e-06,
+          "threshold_float32": 0.0000027777778086601757,
           "rational_source": "float32(1/360000)",
           "predicate": "UnityEngine.Random.value < threshold; equality skips",
           "compare_va": "0x00B14124",
@@ -28391,6 +28620,599 @@
         "research/evidence/validation.json"
       ],
       "limitations": "Full suite not run. Indirect/reflection writes, complete native row shape/order, generated .sa acceptance and controlled original-app reload remain unverified; row 15 stays PARTIAL_MODELED."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T17:17:55+08:00",
+      "change": "The importer now keeps live Dictionary IDs separate from non-live local roster IDs, derives sparse repair targets/temporary IDs from live keys, rejects cross-boundary duplicate IDs and local-only non-live collisions, and requires exact roster provenance before later event consumers claim persons0 order.",
+      "regression": "Import tests PASS 112/112; affected game/event tests PASS 622/622; hash-pinned analyzer, syntax, and diff checks PASS.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-persons0-live-dead-import-order.md",
+        "scripts/analyze_native_event70_candidate_iteration.py",
+        "research/evidence/native-event70-candidate-iteration-analysis.json",
+        "src/game.mjs",
+        "src/native-save-import.mjs",
+        "test/native-save-import.test.mjs",
+        "test/game.test.mjs",
+        "test/native-event65-expiry.test.mjs",
+        "test/game-event71.test.mjs",
+        "research/evidence/replica-matrix.csv",
+        "research/evidence/validation.json"
+      ],
+      "limitations": "Cross-boundary duplicate IDs, non-live ID collisions with sparse repair, arbitrary in-session Dictionary remove/reinsert history, later creator secondary fields, Unity global RNG parity, complete serializer shape/order, and controlled original-app save/reload remain unresolved. The four affected rows remain PARTIAL_MODELED."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T17:38:56+08:00",
+      "change": "Extended same-build face queue evidence across sparse-load repair: root.loadgame passes the face vector to savenewface, whose pinned body has no direct person.facekey/person.facevalue field references. Corrected six whitespace-joined evidence-reference pairs in four matrix rows while preserving all paths and statuses. The top-level replica-unknowns.md copy was synchronized to the newer research/evidence mirror, including the current equipment-repair and signed-Int32 writenum descriptions.",
+      "regression": "Focused sparse-repair importer/archive regressions PASS 3/3 (210 unrelated cases filtered); face-lookup analyzer, source syntax, diff check, and matrix integrity PASS. Matrix evidence integrity passes with 27 rows/2,106 references/zero missing paths/319 valid JSON files; the two unknowns mirrors are byte-identical.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-sparse-repair-face-list-queue-boundary.md",
+        "scripts/analyze_native_person_face_lookup_miss.py",
+        "research/evidence/native-person-face-lookup-miss-analysis.json",
+        "src/game.mjs",
+        "src/native-archive-view.mjs",
+        "test/native-save-import.test.mjs",
+        "test/native-archive-view.test.mjs",
+        "research/evidence/replica-matrix.csv",
+        "research/evidence/validation.json",
+        "replica-unknowns.md",
+        "research/evidence/replica-unknowns.md"
+      ],
+      "limitations": "The sparse-repair candidate remains partial. Indirect/reflection writes elsewhere, other runtime writers, full serializer parity, generated .sa acceptance, and controlled original-app reload remain unverified; the original app was unavailable."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T18:06:48+08:00",
+      "change": "Ordinary person.dead now reuses the shared modeled deadfly effect bundle before relationship processing. Equipment/legacy heir selection and apprentice/child relationship walks use status-aware checklive results and stop at unresolved ordered inputs while preserving prior effects and exposing the unknown field.",
+      "regression": "Focused ordinary death/effect refresh, unknown equipment-heir eligibility, unknown legacy sentinel/order, preserved relationship prefix at unknown checklive, known inheritance/no-heir, high-realm deadfly, and combat-death regressions PASS 11/11 (563 filtered); source syntax and diff checks PASS. Matrix integrity: 27 rows, 2,110 references, 879 unique references, no missing paths, 319 valid JSON files.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-death-shared-deadfly-effect-refresh.md",
+        "research/evidence/native-person-death-analysis.json",
+        "src/game.mjs",
+        "test/game.test.mjs",
+        "research/evidence/replica-matrix.csv",
+        "research/evidence/validation.json"
+      ],
+      "limitations": "Full suite and original-app comparison were not run; complete death relationship/RNG, save/reload, and overall growth equivalence remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T18:16:55+08:00",
+      "change": "Made native relasetenemy stop its ordered relative walk when root.checklive input is unknown, and retained known enemy-list behavior.",
+      "regression": "Focused death/relationship tests passed 21/21; partner breakthrough relasetenemy tests passed 5/5; source syntax and diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-relasetenemy-checklive-knownness.md",
+        "research/evidence/native-person-relasetenemy-analysis.json",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Matrix row 13 remains PARTIAL_MODELED; complete roster enumeration, Unity runtime parity, original-app output, and overall gameplay equivalence remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T18:22:33+08:00",
+      "change": "Event-121 no-partner precheck now stops at the first apprentice whose ordered root.checklive eligibility is unknown.",
+      "regression": "Dedicated event-121 suite passed 5/5; advanceSeason unknown-precheck test passed 1/1; syntax and diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-event121-unknown-apprentice-checklive.md",
+        "research/evidence/native-adday-pet-generation-analysis.json",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Matrix rows 3 and 13 remain PARTIAL_MODELED; full adday/RNG ordering and controlled original-app behavior remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T18:33:57+08:00",
+      "change": "Four ordered relationship scans now stop when an input to root.checklive is unknown: event 121 apprentice counting, partner relasetenemy, event 70 candidate search, and expulsion relation effects.",
+      "regression": "Focused game, event-70, event-121, relasetenemy and expulsion regressions passed; syntax, JSON parsing, and diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-event70-and-expulsion-checklive-unknowns.md",
+        "research/evidence/reports/20261114-event121-unknown-apprentice-checklive.md",
+        "research/evidence/reports/20261114-native-relasetenemy-checklive-knownness.md",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Matrix rows 3, 13, 14, and 20 remain partial. Full runtime/RNG parity and controlled original-app behavior remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T19:02:29+08:00",
+      "change": "Event 55/61/67 unknown checklive gates now stop at lifecycle provenance boundaries; leavec preserves known relationship effects and event115 stops before inferring an unknown partner miss.",
+      "regression": "Focused event55/event61 selection passed 22/22; event67 expiry passed 10/10; event113 scheduler passed 29/29; event64/event143 selection passed 7/7; syntax and diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-guest-checklive-unknown-gates.md",
+        "research/evidence/reports/20261114-leavec-checklive-known-prefix.md",
+        "research/evidence/reports/20261114-event115-checklive-knownness.md",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Rows 13, 19, and 21 remain PARTIAL_MODELED. Event61 is a supporting route; complete shared-RNG and controlled build-1.368 original-app behavior remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T19:06:15+08:00",
+      "change": "Event 34 selected-refriend checklive unknownness now stops before persons0 fallback. Event 55/61/67 and shared leavec relation scans preserve ordered known prefixes, and event115 stops at unknown partner lifecycle provenance.",
+      "regression": "Event34/55 focused tests passed 35/35; event61 passed 4/4; event67 expiry passed 10/10; event113 scheduler passed 29/29; event64/event143 focused selection passed 7/7; syntax and diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-event34-refriend-checklive-unknown.md",
+        "research/evidence/reports/20261114-native-guest-checklive-unknown-gates.md",
+        "research/evidence/reports/20261114-leavec-checklive-known-prefix.md",
+        "research/evidence/reports/20261114-event115-checklive-knownness.md",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Rows 13, 19, and 21 remain PARTIAL_MODELED. Event61 is a supporting route; complete shared-RNG parity and controlled build-1.368 original-app behavior remain unverified."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T19:10:28+08:00",
+      "change": "Row 15 local save/import/archive compatibility regression checkpoint passed. Adjacent local unknown-checklive repairs cover event34, event55/61/67, leavec, and event115 without claiming native-app acceptance.",
+      "regression": "Save import/archive view/native format/archive UI passed 239/239; event34/55 passed 35/35; event61 passed 4/4; event67 passed 10/10; event113 scheduler passed 29/29; event64/event143 selected checks passed 7/7; syntax, diff, matrix, hashes, and evidence JSON parsing passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-save-row15-local-regression-check.md",
+        "research/evidence/reports/20261114-event34-refriend-checklive-unknown.md",
+        "research/evidence/reports/20261114-native-guest-checklive-unknown-gates.md",
+        "research/evidence/reports/20261114-leavec-checklive-known-prefix.md",
+        "research/evidence/reports/20261114-event115-checklive-knownness.md",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Rows 3, 13, 14, 15, 19, 20, and 21 remain PARTIAL_MODELED. No original app/runtime was available; the local tests do not prove native .sa acceptance or full gameplay equivalence."
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T19:54:49+08:00",
+      "change": "Row 13 local partner checklive knownness guard added; native event-91/92 branch remains partial.",
+      "regression": "Focused partner breakthrough checks passed 4/4; syntax and 27-row matrix integrity passed. Full suite and original-app replay were not run.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-adday-partner-checklive-knownness.md",
+        "research/evidence/native-person-adday-second-lvup-analysis.json"
+      ],
+      "matrix_sha256": "39e609562e3a1da0e9e95d028497afb262d89b950fcb2f6b7e8f5614680635f3",
+      "affected_matrix_rows": [
+        13
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "checked_at": "2026-11-14T20:04:11+08:00",
+      "change": "Row 13 existing-par0 processing is wired at the static adday callsite; source/candidate unknownness stops the shared RNG prefix.",
+      "regression": "Par0 helper and seasonal boundary focused selection passed 8/8; syntax, diff, matrix shape, evidence references, and JSON parsing passed.",
+      "evidence": [
+        "research/evidence/reports/20261114-native-par0-checklive-knownness.md",
+        "research/evidence/native-defense-incident-callpaths.txt"
+      ],
+      "matrix_sha256": "59fbed98e5df7cc21b25abe1a84dacc3a74ebdcaa7ccdb70ab37c733ea85090c",
+      "affected_matrix_rows": [
+        13
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "change": "Row 10 now continues the next person’s deterministic cday fee after unresolved ordinary par0 relationship RNG, while preserving the shared RNG stop for later cday/adday work.",
+      "regression": "Focused cday/par0 integration and pricing/UI selections passed 3/3 each; syntax and scoped diff checks passed. Full suite and native-app replay were not run.",
+      "evidence": [
+        "research/evidence/reports/20261117-native-cday-fee-after-par0-rng-stop.md",
+        "research/evidence/native-ctoday-money-maintenance-analysis.json",
+        "research/evidence/native-defense-incident-callpaths.txt",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "src/game.mjs",
+        "test/game.test.mjs",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "Only event78-relationship-proposal and adday-par0-relationships are allowed to continue later deterministic cday fees. Other stop sites remain conservative; rows 10 and 13 remain partial."
+    },
+    {
+      "date": "2026-11-17",
+      "change": "Row 13 import and family-history projection now preserve equip.type (+0x2C) separately from category and type1; legacy rows without certainty stay unknown.",
+      "regression": "Five focused import, migration, unresolved-state, and family-history tests passed; syntax and scoped diff checks passed. Full suite and native-App replay were not run.",
+      "evidence": [
+        "research/evidence/reports/20261117-native-equipment-type-import.md",
+        ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+        "research/evidence/native-social-gift-disassembly.txt",
+        "research/evidence/native-gold-equipment-identity-analysis.json",
+        "src/native-save-import.mjs",
+        "src/game.mjs",
+        "test/native-save-import.test.mjs",
+        "test/game.test.mjs",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "limitations": "This local field-preservation fix does not implement the ordinary par0 event-179 gift continuation or close row 13; native-App parity remains unverified."
+    },
+    {
+      "date": "2026-11-17",
+      "checked_at": "2026-11-17T23:53:42+08:00",
+      "change": "Row 13 rare-refriend continuation applies known checklive/checkguestlive outcomes; Row 15 startup doexpr evidence narrows the cache boundary without changing code.",
+      "regression": "Focused event-179/high-rate tests passed 2/2, native-adday-fallback passed 7/7, source syntax and scoped diff checks passed.",
+      "evidence": [
+        "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+        "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md",
+        "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md",
+        "research/evidence/replica-matrix.csv",
+        "src/game.mjs",
+        "test/game.test.mjs",
+        "test/native-adday-fallback.test.mjs"
+      ],
+      "matrix_sha256": "af65ee1ddde797e354a7de54dd774ad1321253dbc727b54b83a812422e4f442e",
+      "affected_matrix_rows": [
+        13,
+        15
+      ],
+      "limitations": "Rows 13 and 15 remain partial; full suite and original-App replay were not run."
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T00:07:59+08:00",
+      "change": "Row 13 season-level event-91/92 integration expectations now stop at the unresolved 0x00B16244 continuation; stale List.RemoveAt evidence is corrected to the mapped List.Remove(item) semantics.",
+      "regression": "Partner-breakthrough integration tests pass 14/14; focused gift/high-rate tests pass 2/2; adday fallback tests pass 7/7; syntax and scoped diff checks pass.",
+      "evidence": [
+        "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+        "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md",
+        "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md",
+        "research/evidence/native-defense-incident-callpaths.txt",
+        "test/native-adday-partner-breakthrough.test.mjs",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "matrix_sha256": "ed27ec08d56977a4c0c55e20e2d15f5cb7a3511c92ee4ff4eb4b7d1260c309de",
+      "affected_matrix_rows": [
+        13,
+        15
+      ],
+      "limitations": "Later adday route, shared Unity RNG parity, original-App replay, and Row 15 save/reload acceptance remain unresolved."
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T00:10:32+08:00",
+      "change": "Synchronized Row 13 implementation comments and static call-path notes with the mapped event-179, List.Remove(item), and unresolved continuation boundaries.",
+      "regression": "Partner-breakthrough integration tests passed 14/14; event-179/high-rate tests passed 2/2; native adday fallback tests passed 7/7; syntax and scoped diff checks passed.",
+      "evidence": [
+        "src/game.mjs",
+        "research/evidence/native-defense-incident-callpaths.txt",
+        "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "matrix_sha256": "ed27ec08d56977a4c0c55e20e2d15f5cb7a3511c92ee4ff4eb4b7d1260c309de",
+      "affected_matrix_rows": [
+        13
+      ],
+      "limitations": "Full suite and original-App replay were not run; rows 13 and 15 remain partial."
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T00:13:01+08:00",
+      "change": "Static tracing confirms the 0x00B16244 target immediately begins another Random.value gate and branches to 0x00B163CC on a miss, so event 91/92 is not dispatched across that unresolved adday path.",
+      "regression": "Current Row 13 focused checks pass: partner-breakthrough integration 14/14, gift/high-rate 2/2, and native-adday-fallback 7/7; syntax and scoped diff checks pass.",
+      "evidence": [
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+        "test/native-adday-partner-breakthrough.test.mjs",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "matrix_sha256": "ed27ec08d56977a4c0c55e20e2d15f5cb7a3511c92ee4ff4eb4b7d1260c309de",
+      "affected_matrix_rows": [
+        13
+      ],
+      "limitations": "The branch beyond 0x00B16244, global Unity RNG parity, and original-App behavior remain unresolved."
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T01:04:12+08:00",
+      "change": "The reciprocal event-179 refriend body at 0x00B16190 is modeled through its known relationship branches and event 66/65 personal and sect history writers; native event 66 rows can be projected and exported in raw persons_log form.",
+      "regression": "Partner-breakthrough suite passes 14/14; targeted adday/event-66 tests pass 3/3; syntax, scoped diff, and 27-row matrix reference integrity pass.",
+      "evidence": [
+        "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md",
+        "src/game.mjs",
+        "src/native-archive-view.mjs",
+        "test/game.test.mjs",
+        "test/native-archive-view.test.mjs",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+        "research/evidence/replica-matrix.csv"
+      ],
+      "matrix_sha256": "3dbaf318a1bc65fa7fabbd0e6c08b7f24d93219a6907a551914a056c0fac6c91",
+      "affected_matrix_rows": [
+        13,
+        15
+      ],
+      "limitations": "The 0x00B16244 continuation, event-66 formatter, full adday Unity RNG chronology, and original-app behavior remain unresolved; the 27-row objective remains incomplete."
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T01:22:12+08:00",
+      "status": "PASS_SELF_CANDIDATE_RANDOM_PREFIX_1_OF_1; PASS_PARTNER_BREAKTHROUGH_14_OF_14; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_PARTIAL",
+      "affected_matrix_rows": [
+        13
+      ],
+      "implementation": [
+        "Models the reciprocal live/guest route through 0x00B16190: known sex/family/tag 13 relationship branches, the non-family-7 float32 0.1 setfriends0 gate, candidate event 66, source event 65, and sect event 65 in the recovered writer order.",
+        "Adds the confirmed event-66 personal payload [66,-1,sourceId] to save validation and raw persons_log projection/export.",
+        "On the self-candidate branch, consumes and reports the first statically confirmed Random.value sample at 0x00B1624C, then stops before the unresolved divisor comparison and tail effects."
+      ],
+      "focused_checks": [
+        {
+          "command": "node --test --test-reporter=spec --test-name-pattern='adday par0 gift prefix' test/game.test.mjs",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 588,
+          "status": "PASS"
+        },
+        {
+          "command": "node --test --test-reporter=spec test/native-adday-partner-breakthrough.test.mjs",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        {
+          "command": "node --check src/game.mjs && node --check test/game.test.mjs",
+          "status": "PASS"
+        },
+        {
+          "command": "git diff --check -- src/game.mjs test/game.test.mjs",
+          "status": "PASS"
+        }
+      ],
+      "full_suite": {
+        "status": "NOT_RUN",
+        "reason": "Focused self-candidate prefix and native adday consumer regressions only."
+      },
+      "original_app": {
+        "availability": "UNAVAILABLE_PER_OWNER_REPLY",
+        "controlled_build_1_368_replay": "NOT_RUN",
+        "native_app_equivalence": "UNVERIFIED"
+      },
+      "report_paths": [
+        "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md"
+      ],
+      "report_sha256": {
+        "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md": "fa338b5098d0f45a322c12f01d78d5124903e0ec876b01bd6d73ebbe2d80d92d"
+      },
+      "matrix_integrity": {
+        "status": "PASS",
+        "rows": 27,
+        "columns": 7,
+        "evidence_references": 2141,
+        "unique_evidence_references": 899,
+        "missing_paths": 0,
+        "missing_path_list": [],
+        "evidence_json_files_parsed": 319,
+        "invalid_json": 0,
+        "invalid_json_paths": [],
+        "checked_at": "2026-11-18T01:22:12+08:00",
+        "matrix_sha256": "bc48306c599b549ee2aa14c9db56a8b3ab4e940008eb61ba406fa2570314bf1a"
+      },
+      "source_sha256": {
+        "src/game.mjs": "2e6b742760cb03dcca896f7ef780e8c6c88a7bb059f79bcadfd3abcd8fc97828",
+        "src/native-archive-view.mjs": "72e6df36e17cacebc3941da9389d255595e094c6df92e2a57541a4b5825e3688",
+        "test/game.test.mjs": "ea8aaf8345a7627c8d18317977c1d6dbce388ff8539d6b453de9c67702a10912",
+        "test/native-archive-view.test.mjs": "055be8dd0577aec1a0736eeae10801811b6172dc73a7dbf62d9fdf223c09c0fa",
+        "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md": "fa338b5098d0f45a322c12f01d78d5124903e0ec876b01bd6d73ebbe2d80d92d",
+        "research/evidence/replica-matrix.csv": "bc48306c599b549ee2aa14c9db56a8b3ab4e940008eb61ba406fa2570314bf1a",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+      },
+      "limitations": [
+        "The first continuation random sample is now accounted; the following stack operand, comparison result, tail effects, and complete shared Unity RNG chronology remain unresolved.",
+        "Event-66 localized rendering and controlled original-app behavior remain unverified.",
+        "Rows 13 and 15 remain partial, and the 27-row acceptance goal remains incomplete."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T01:54:57.000+08:00",
+      "status": "PASS_ROW14_LEAVEC0_OWNER_SPLIT_FOCUSED_5_OF_5; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW14_PARTIAL",
+      "affected_matrix_rows": [
+        14
+      ],
+      "implementation": [
+        "Expulsion now uses applyNativeLeavec0: known equipment in the five person slots becomes owner -2; other known gear owned by the person returns to owner -1.",
+        "Unknown slot membership or owner data stays unresolved; the result exposes leavec0Result and partial-leavec0 rather than guessing ownership.",
+        "Expulsion logs disclose incomplete equipment ownership, and focused regressions cover both owner outcomes and the unknown-slot case."
+      ],
+      "focused_checks": [
+        {
+          "command": "node --test --test-reporter=spec --test-name-pattern='expulsion applies|expulsion preserves|native expulsion applies|expulsion does not guess' test/game.test.mjs",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 585,
+          "status": "PASS"
+        },
+        {
+          "command": "node --check src/game.mjs && node --check test/game.test.mjs",
+          "status": "PASS"
+        },
+        {
+          "command": "git diff --check -- src/game.mjs test/game.test.mjs",
+          "status": "PASS"
+        }
+      ],
+      "full_suite": {
+        "status": "NOT_RUN",
+        "reason": "Only the focused expulsion checks and directly relevant syntax/diff checks were run."
+      },
+      "original_app": {
+        "availability": "UNAVAILABLE",
+        "controlled_build_1_368_replay": "NOT_RUN",
+        "native_app_equivalence": "UNVERIFIED"
+      },
+      "report_paths": [
+        "research/evidence/reports/20261118-expulsion-leavec0-owner-recovery.md"
+      ],
+      "report_sha256": {
+        "research/evidence/reports/20261118-expulsion-leavec0-owner-recovery.md": "ef222a01d994136b7cde5910675b222dc2d851fdfc03534c76774bd43f588a9e"
+      },
+      "matrix_integrity": {
+        "status": "PASS",
+        "rows": 27,
+        "columns": 7,
+        "evidence_references": 2143,
+        "unique_evidence_references": 900,
+        "missing_paths": 0,
+        "missing_path_list": [],
+        "evidence_json_files_parsed": 319,
+        "invalid_json": 0,
+        "invalid_json_paths": [],
+        "checked_at": "2026-11-18T01:54:57.000+08:00",
+        "matrix_sha256": "4708b646ff14fe57ebf3f8e6fda195eae9a788faf18ef1f1b702d2c139acf9a2"
+      },
+      "source_sha256": {
+        "src/game.mjs": "74c75a14d37339da541649c1ab25ff3ba84e1b65e5a7739b0870b2610d23928a",
+        "test/game.test.mjs": "005bd946eedfb7f30352ca0d185c545d60021de274befb7f0fb61b1b8fd2a04a",
+        "research/evidence/reports/20261118-expulsion-leavec0-owner-recovery.md": "ef222a01d994136b7cde5910675b222dc2d851fdfc03534c76774bd43f588a9e",
+        "research/evidence/replica-matrix.csv": "4708b646ff14fe57ebf3f8e6fda195eae9a788faf18ef1f1b702d2c139acf9a2",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/equip.txt": "10a36808fc505cfc6f233fd7ad8f7ebb9ee1ceef9c21a2b0bacff30a21c81f75"
+      },
+      "limitations": [
+        "Row 14 remains PARTIAL_MODELED: original build 1.368 input/output parity and owner -2 visibility/recovery were not observed.",
+        "Unknown equipment slots or ownership remain partial and are not inferred.",
+        "The 27-row acceptance goal remains incomplete."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T02:02:01.000+08:00",
+      "status": "PASS_ROW17_NATIVE_CENSOR_NONEMPTY_OLDVALUE_FOCUSED_3_OF_3; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW17_PARTIAL",
+      "affected_matrix_rows": [
+        17
+      ],
+      "implementation": [
+        "Added a regression proving all 326 reconstructed root.censor terms are non-empty strings.",
+        "Static System.String.Replace evidence maps the empty-oldValue ArgumentException branch; the fixed native term list cannot reach it."
+      ],
+      "focused_checks": [
+        {
+          "command": "node --test --test-reporter=spec test/native-censor.test.mjs",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        {
+          "command": "node --check test/native-censor.test.mjs",
+          "status": "PASS"
+        },
+        {
+          "command": "git diff --check -- test/native-censor.test.mjs",
+          "status": "PASS"
+        }
+      ],
+      "full_suite": {
+        "status": "NOT_RUN",
+        "reason": "Only the focused censor test and directly relevant syntax/diff checks were run."
+      },
+      "original_app": {
+        "availability": "UNAVAILABLE",
+        "controlled_build_1_368_replay": "NOT_RUN",
+        "native_app_equivalence": "UNVERIFIED"
+      },
+      "report_paths": [
+        "research/evidence/reports/20261118-native-censor-oldvalue-domain.md"
+      ],
+      "report_sha256": {
+        "research/evidence/reports/20261118-native-censor-oldvalue-domain.md": "eea9cb1624361576083d5d8cdf48aac1b36be2746e523f4f5b0e560848a3961c"
+      },
+      "matrix_integrity": {
+        "status": "PASS",
+        "rows": 27,
+        "columns": 7,
+        "evidence_references": 2145,
+        "unique_evidence_references": 902,
+        "missing_paths": 0,
+        "missing_path_list": [],
+        "evidence_json_files_parsed": 319,
+        "invalid_json": 0,
+        "invalid_json_paths": [],
+        "checked_at": "2026-11-18T02:02:01.000+08:00",
+        "matrix_sha256": "364f48b4a70dc51f1d9c0a3c51fc68cee9ca7dc71230b986265d38719f24ec94"
+      },
+      "source_sha256": {
+        "test/native-censor.test.mjs": "55d9eb6572a0969d5fad0c3117b1b8ed3a50634b2d208b4b636dea32d8e689e5",
+        "src/native-censor.mjs": "87d1cc45a722c78fc09c27f9c57b216faef5db0bed7f77321ebb1cf7f72a592a",
+        "src/native-censor-terms.mjs": "0f067a00e1e7693b7d0dda8037b59fa3589b3d0a454ca945469afc1e75b02004",
+        "research/evidence/reports/20261118-native-censor-oldvalue-domain.md": "eea9cb1624361576083d5d8cdf48aac1b36be2746e523f4f5b0e560848a3961c",
+        "research/evidence/replica-matrix.csv": "364f48b4a70dc51f1d9c0a3c51fc68cee9ca7dc71230b986265d38719f24ec94",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+        ".research-cache/cpp2il-isil/IsilDump/mscorlib/System/String.txt": "d508ebe55074666171c35f235e903c3247eef44862e97bbfec3dba50bb7cd9a7",
+        "research/evidence/native-censor-analysis.json": "d08705ffe7d56239c96858747c9841f6e441378d37c4100c9c0b98cb154b1c50"
+      },
+      "limitations": [
+        "Row 17 remains PARTIAL_MODELED: null input behavior, history rendering/layout, and controlled original-app output remain unverified.",
+        "The assertion covers the pinned 326-term list only; it does not model arbitrary callers to System.String.Replace.",
+        "The 27-row acceptance goal remains incomplete."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "checked_at": "2026-11-18T02:31:23+08:00",
+      "status": "PASS_ROW13_NATIVE_ADDAY_SELF_CONTINUATION_FIXEDPOINT_FOCUSED_15_OF_15; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_PARTIAL",
+      "affected_matrix_rows": [
+        13
+      ],
+      "implementation": [
+        "Verified the raw ARM64 SCVTF fixed-point instruction and recovered the 3600 stack local used by the self-candidate probability gates.",
+        "The model now evaluates up to five consecutive self-candidate gates when nativeLevelL is known and stops at each unmodeled hit continuation; absent, invalid, or explicitly unknown level stops after the first sample."
+      ],
+      "focused_checks": [
+        {
+          "command": "node --test --test-reporter=dot --test-name-pattern='adday par0 gift prefix' test/game.test.mjs",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 589,
+          "status": "PASS"
+        },
+        {
+          "command": "node --test --test-reporter=dot test/native-adday-partner-breakthrough.test.mjs",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        {
+          "command": "node --check src/game.mjs && node --check test/game.test.mjs",
+          "status": "PASS"
+        },
+        {
+          "command": "git diff --check -- src/game.mjs test/game.test.mjs research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md research/evidence/replica-matrix.csv",
+          "status": "PASS"
+        }
+      ],
+      "full_suite": {
+        "status": "NOT_RUN",
+        "reason": "Only the focused self-candidate regression, directly related adday tests, syntax checks, and scoped diff check were run."
+      },
+      "original_app": {
+        "availability": "UNAVAILABLE",
+        "controlled_build_1_368_replay": "NOT_RUN",
+        "native_app_equivalence": "UNVERIFIED"
+      },
+      "report_paths": [
+        "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md"
+      ],
+      "report_sha256": {
+        "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164"
+      },
+      "matrix_integrity": {
+        "status": "PASS",
+        "rows": 27,
+        "columns": 7,
+        "evidence_references": 2146,
+        "unique_evidence_references": 903,
+        "missing_paths": 0,
+        "missing_path_list": [],
+        "evidence_json_files_parsed": 319,
+        "invalid_json": 0,
+        "invalid_json_paths": [],
+        "checked_at": "2026-11-18T02:31:23+08:00",
+        "matrix_sha256": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b"
+      },
+      "source_sha256": {
+        "src/game.mjs": "d111db4174df80d473afd57f6b299d80bb4fc6223d2fe7bf20a4d087f2d13d0b",
+        "test/game.test.mjs": "bb4fe9edf9f4414c208b50b6238880dc50d6d31d3e3de72a6c7675c22b96f4ac",
+        "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164",
+        "research/evidence/replica-matrix.csv": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b",
+        ".research-cache/unityframework-analysis-input": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+        ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
+      },
+      "limitations": [
+        "Gate-hit continuation effects and the path after 0x00B181F0 are not modeled.",
+        "Other person.adday routes, whole-tick Unity RNG parity, and original-app equivalence remain unresolved; Row 13 remains PARTIAL_MODELED."
+      ]
     }
   ],
   "complete_original_gameplay_equivalence": false,
@@ -28417,13 +29239,13 @@
     "scope_note": "Current tree after known native relationship scalar projection for enemy0, par0, master, father, and mother in existing native archive rows. Prototype regression coverage only; original-app .sa acceptance, new-person live-row append, and overall gameplay equivalence remain unverified.",
     "current_tree_covered": true
   },
-  "json_files_parsed": 310,
+  "json_files_parsed": 319,
   "matrix_shape": {
     "rows": 27,
     "columns": 7
   },
-  "evidence_references": 1559,
-  "missing_references": [],
+  "evidence_references": 2146,
+  "missing_references": 0,
   "localhost_endpoints": [
     {
       "url": "http://localhost:4174/",
@@ -28492,12 +29314,13 @@
     "node --check src/game.mjs && node --check test/game-event71.test.mjs && node --check test/ui.test.mjs; package.json parsed by npm",
     "node --check src/game.mjs && node --check test/game-event71.test.mjs && node --check test/ui.test.mjs; package.json JSON parse",
     "node --check src/game.mjs; node --check test/native-event81-producer.test.mjs; node --check test/native-save-import.test.mjs",
-    "node --check src/game.mjs && node --check test/native-event81-producer.test.mjs; Python analyzers executed with python3 -B"
+    "node --check src/game.mjs && node --check test/native-event81-producer.test.mjs; Python analyzers executed with python3 -B",
+    "node --check src/game.mjs && node --check src/native-save-import.mjs && node --check test/native-save-import.test.mjs; git diff --check"
   ],
   "native_calendar_and_history_analyzers": "PASS: raw ARM64 and IL2CPP resolve person.addhistory -> person.history and dns.saveinfolog; root.qsavegame writes the serialized rows to persons_log.sa, matching the native parser’s persons_log.re numeric-array shape. Personal event 80/139 formatter paths, token resolution, and 49-candidate/24-event resource inventory also pass their hash-pinned analyzers. The new sect-history lifecycle analyzer confirms root.addhistorya uses root.historylist0/+0x178 and historylist1/+0x180 GameObject lists, while root.qsavegame has no direct reads of those fields; person.addhistory has the separate confirmed dns.saveinfolog -> persons_log.sa path. Session-only sect display remains an inference pending controlled original-app reload. Latest incremental validation (2026-10-29): event52 and event53 now have separate hash-pinned history.re sect formatter branches (0xAD2970 and 0xAD2114), each with 125/125 REA assembly instructions and five ordered output segments; event53 personal formatter remains at the distinct infohistory.re target 0xAF36A8. Event52 captures root.ints[year] at callback time and renders its chronicle card. Focused history/autorecruitment/UI tests pass 143/143 and npm test passes 610/610; localhost:4174 returns HTTP 200. Original-app callback/render comparison, sect save persistence, Unity RNG/global call-order parity, and overall gameplay equivalence remain unverified. Latest 2026-10-30 event-1 follow-up: native history.re dispatch target 0x00AD512C, six base slots, and StringLiteral separators X/trailing space are hash-pinned; prototype emits the complete native-order sentence including zero rewards. Focused history tests pass 58/58; controlled original-app chronicle layout remains unverified.",
   "verification_scope": "Relationship completeness now stays truthful across import, current-version save validation, persistence, and migration. A save cannot validate with nativeRelationshipsKnown=true when its scalar relation IDs or five lists are incomplete. Current-version loads downgrade only that overclaim, preserve omitted source fields, and remain playable; old-version normalization preserves the same unknown status. Focused engine/import/recruitment tests pass 245/245. Original installed-save serialization of empty relationship lists, broader original-app parity, and nonlocal backend behavior remain unverified. Event 34 accepts and declines now save native event-35/36 sect-history payloads in a schema-validated record; localized history rendering remains unresolved. 本輪另完成掌門交接控制項、job1／職務／dojob1／事件139本機寫入及v25→v26遷移；原生候選列細節與dayevent仍未驗證。 Event 139 personal history now has a hash-pinned writer-to-formatter path and one-segment native assembly; the prototype uses its captured event season, while native year-cache refresh, dayevent effects and controlled original-app display remain unverified. Event 80 is now statically confirmed from the event-78 accepted writer through person.addhistory and the personal formatter: year/age/ieventt800, name{partnerId}, ieventt801 + sect name. The local disciple detail renders it; source-event year refresh, persons_log binding, dayevent effects, and controlled original-app comparison remain unverified. The person.addhistory path now distinguishes an in-memory person.history append from a separately serialized ID-prefixed row added to a root-reachable collection. Its append-shaped helper and receiver offsets are pinned, but the collection is not identified as persons_log.re. 2026-10-25 evidence correction: raw ARM64 ADRP/ADD resolution identifies dns.saveinfolog and the root.qsavegame persons_log.sa writer; the native parser matches the row shape, so persons_log binding is now confirmed and replaces earlier unresolved statements. The local archive view now labels person.id/year/event-code as confirmed and preserves tail fields. No tests or live UI/runtime comparison were run in this correction. Latest population-capacity increment now verifies the new-game effective zero balance for ints[peoples], the mydicint Int64 getter/setter semantics, and root.ctoday signed Int32 products accumulated into Int64; the prototype is covered by 2 focused tests and the 450-test full suite. Controlled native runtime comparison remains open. Latest population-capacity increment now statically verifies root.showlrect0 reading ints[peoples] and root.shownum formatting; the prototype status sidebar displays missing-key zero and large values with the native two-decimal 萬 rule. Formatter/UI regressions passed 2/2 and the full suite passed 452/452; controlled original-app screen and save parity remain open. Native overview sidebar now projects six source-backed rows from imported ints, preserves the two button text values by native field ID, uses zero defaults and shows tianti /100. Controlled original-app behavior and visual parity remain open. This increment implements all five source-mapped overview help callbacks; dynamic text is taken only from non-empty imported native save values. UI tests pass 55/55 and npm test passes 462/462; original-app click and popup visual parity remain open. This increment maps the native dynamic-help writers for all four map keys and pins the localized nopeoplespeed fallback. Exact peoples/peoplespeed output templates and prototype regeneration remain open. The expanded analyzer passes; UI tests pass 55/55 and npm test passes 462/462. Latest continuation implements live allneimen regeneration for fully known roster state, adds source completeness tracking for imported counter flags, and falls back to saved native text on unresolved inputs. This increment pins and implements all four native dynamic overview tooltip templates for known inputs, with imported-help fallback; it does not establish controlled original-app tooltip click replay, exact popup pixel/layout parity, or overall gameplay equivalence. A source-matched read-only original-app screenshot now confirms visible sidebar values, but the sect-master revival confirmation modal prevented tooltip replay without changing save state. The annual root.adday waimenspeed branch is a count-only waimen update at the 36-xun boundary; it does not materialize individual disciples. Exact ordering among all root.adday consumers remains unverified. Current auto-recruitment increment integrates the recovered root.createquip item generation slice and matching equipment-slot writes; controlled native output remains unverified. Auto-created root.createquip equipment now has hash-pinned empty facekey/facevalue defaults; person facekey/facevalue display semantics remain unresolved. The root.createquip browser item now explicitly projects all public equip fields, with hash-pinned empty/default values and a privacy-preserving aggregate check of 20,315 native equipment records. Constructor defaults for three recovered new-person routes now project six source-backed fields and are covered by 34 focused regressions; helper-callee writes, Unity RNG, remaining person fields, and original-app output remain unresolved. This increment pins the root.dayevent -> root.job1dead prompt and replacement/game-over routes, including the age-based callback index; the playable recovery UI and successful item effects remain unresolved. 2026-10-27 correction: the earlier ISIL ordering inference incorrectly mapped no-master to event 16 and treated root.this1 as an event-15 gate. Raw ARM64 anchors now prove no-master event 15 [15], selected-master event 16 [16,masterId,candidateId] plus person.cday, and root.this1 as a later UI cleanup check. Event 51 now renders the hash-pinned five-segment prompt with the native info/name resolver distinction, including missing-ID fallback and onstar behavior; controlled original-app prompt interaction remains unverified. The latest increment pins the mainloop0/ctoday call order and moves event-12 book completion before per-person cday/adday handlers; a cross-event test verifies the resulting RNG ordering. Other Unity RNG values/call order, native initial-year observation, sect-history render year, controlled original-app outputs, and overall gameplay parity remain unresolved. The native Float32 person._lvupsrate cache now imports only when finite, receives the confirmed event-91 value 100, and projects into existing live/death rows through native table codec; the pinned sample contains 1,972/1,972 values. Native-app reload acceptance and indirect field writes remain unresolved. Latest incremental validation (2026-10-29): event52 and event53 now have separate hash-pinned history.re sect formatter branches (0xAD2970 and 0xAD2114), each with 125/125 REA assembly instructions and five ordered output segments; event53 personal formatter remains at the distinct infohistory.re target 0xAF36A8. Event52 captures root.ints[year] at callback time and renders its chronicle card. Focused history/autorecruitment/UI tests pass 143/143 and npm test passes 610/610; localhost:4174 returns HTTP 200. Original-app callback/render comparison, sect save persistence, Unity RNG/global call-order parity, and overall gameplay equivalence remain unverified. 2026-10-29 new-game form now collects surname/given name and a prototype sex selection, persists name parts in native field order, and retains the selected 3/4 code locally. Focused new-game UI test passes 1/1; full npm test passes 645/645; localhost endpoints return HTTP 200; matrix integrity remains 20 rows, 7 columns, 1,081 references, 504 unique paths, zero missing paths, and 258 valid JSON files. The founder sex write, face editor path, controlled original-app new-game output, and overall gameplay equivalence remain unverified. _partner0 provenance is now tracked independently from complete relationship state; cleanup/event readers preserve unknown when that field could change the result and proceed when other known gates make it irrelevant. 2026-11-10 sparse-load face-queue follow-up: a valid target-ID persons_face vector restored after rekey now carries the mapped root.loadgame savenewface queue marker. Native-save-import tests pass 50/50, archive face projection 1/1, and syntax checks pass. The latest 996/996 full suite predates this increment; native queue flush/merge and original-app save/reload remain unverified. 2026-11-10 sparse-load face-queue follow-up: valid target-ID persons_face rows restored after rekey now carry the mapped root.loadgame savenewface marker; the accepted-import UI persists it. Focused import tests pass 50/50, archive projection 1/1 and accepted-import UI 1/1. The prior 996/996 full suite predates this increment; native queue flush/merge and original-app save/reload remain unverified. 2026-11-11: rows 15 and 17 now project known native flags/books and writer progress into the archive view; focused suites pass 556/556. Original-app ZIP acceptance remains unverified, and the last full suite predates this increment. 2026-11-11: native flags/books and _writenum project into the archive view; focused suites pass 556/556 and current-tree npm test passes 1047/1047. Original-app ZIP acceptance remains unverified.",
   "overall_gameplay_equivalence": "NOT_ESTABLISHED; W6 unknown-output reporting is improved, while native W6 RNG/output parity and the broader 27-row behavioral equivalence remain unverified.",
-  "regression": "PASS_HASH_PINNED_REA_DISCHAMPION_MASTER_APPEND; PASS_FOCUSED_CHAMPIONSHIP_TESTS_8_OF_8; PASS_FULL_SUITE_591_OF_591; PASS_CHAMPIONSHIP_ANALYZER; PASS_SOURCE_SYNTAX; PASS_LOCALHOST_HTTP_200; PASS_MATRIX_AND_EVIDENCE_INTEGRITY; FULL_APP_EQUIVALENCE_NOT_VERIFIED; ORIGINAL_APP_FLOW_COMPARISON_UNVERIFIED; PASS_NATIVE_EXPSPEED_IMPORT_PRESERVES_UNKNOWN; PASS_FOCUSED_NATIVE_SAVE_IMPORT_36_OF_36; PASS_FULL_SUITE_616_OF_616; PASS_BOOK_WRITING_ANALYZER; PASS_MATRIX_EVIDENCE_INTEGRITY; ORIGINAL_APP_EXPSPEED_MISSING_FIELD_BEHAVIOR_UNVERIFIED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_CURRENT_SAVE_EXPSPEED_COVERAGE_2741_OF_2741; PASS_CURRENT_INSTALLED_SAVE_CONVERSION_2741_OF_2741_ZERO_REJECTED_VALID_SAVE; PASS_READ_ONLY_CURRENT_SAVE_LOOPBACK_IMPORT_2741_OF_2741_ZERO_REJECTED_VALID_SAVE; PASS_FULL_SUITE_616_OF_616_AFTER_CURRENT_SAVE_VERIFIER; PASS_EVENT81_SCAN_BRANCH_AND_APPEND_INTEGRATION; PASS_REJOBT_LOW_BYTE_BOUNDARY_REGRESSION; PASS_FOCUSED_EVENT81_AND_FALLBACK_TESTS_6_OF_6; EVENT81_GENERATED_ROOT_CREATPERSON_UNRESOLVED; EVENT81_EXACT_RNG_ORDER_UNRESOLVED; EVENT113_AUTOMATIC_SCHEDULING_UNINTEGRATED; PASS_FULL_SUITE_718_OF_718; PASS_EVENT81_FULL_CURRENT_TREE_REGRESSION; PASS_PARTNER0_FIELD_PROVENANCE; PASS_EVENT64_CLEANUP_NONBLOCKING; PASS_FULL_SUITE_824_OF_824; PASS_MATRIX_INTEGRITY; PASS_HASH_PINNED_NATIVE_XORSHIFT128_AND_RANGE_CORE; PASS_NATIVE_RNG_MODEL_TESTS_5_OF_5; PASS_FULL_SUITE_830_OF_830; PROCESS_START_STATE_AND_GLOBAL_STREAM_PARITY_UNRESOLVED; PASS_NATIVE_BEANFACE_RAW_RNG_FAIL_CLOSED; PASS_BEANFACE_ADDAY_FOCUSED_4_OF_4; PASS_RECRUITMENT_FALLBACK_EVENT81_EVENT71_47_OF_47; PASS_FULL_SUITE_952_OF_952; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_BEANFACE_RAW_RNG_FAIL_CLOSED; PASS_ADDAY_PET_RAW_RNG_FAIL_CLOSED; PASS_FULL_SUITE_953_OF_953; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_PARTNER_CHILD_RAW_RNG_FAIL_CLOSED; PASS_PARTNER_CHILD_FOCUSED_7_OF_7; PASS_FULL_SUITE_955_OF_955; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED",
+  "regression": "PASS_HASH_PINNED_REA_DISCHAMPION_MASTER_APPEND; PASS_FOCUSED_CHAMPIONSHIP_TESTS_8_OF_8; PASS_FULL_SUITE_591_OF_591; PASS_CHAMPIONSHIP_ANALYZER; PASS_SOURCE_SYNTAX; PASS_LOCALHOST_HTTP_200; PASS_MATRIX_AND_EVIDENCE_INTEGRITY; FULL_APP_EQUIVALENCE_NOT_VERIFIED; ORIGINAL_APP_FLOW_COMPARISON_UNVERIFIED; PASS_NATIVE_EXPSPEED_IMPORT_PRESERVES_UNKNOWN; PASS_FOCUSED_NATIVE_SAVE_IMPORT_36_OF_36; PASS_FULL_SUITE_616_OF_616; PASS_BOOK_WRITING_ANALYZER; PASS_MATRIX_EVIDENCE_INTEGRITY; ORIGINAL_APP_EXPSPEED_MISSING_FIELD_BEHAVIOR_UNVERIFIED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_CURRENT_SAVE_EXPSPEED_COVERAGE_2741_OF_2741; PASS_CURRENT_INSTALLED_SAVE_CONVERSION_2741_OF_2741_ZERO_REJECTED_VALID_SAVE; PASS_READ_ONLY_CURRENT_SAVE_LOOPBACK_IMPORT_2741_OF_2741_ZERO_REJECTED_VALID_SAVE; PASS_FULL_SUITE_616_OF_616_AFTER_CURRENT_SAVE_VERIFIER; PASS_EVENT81_SCAN_BRANCH_AND_APPEND_INTEGRATION; PASS_REJOBT_LOW_BYTE_BOUNDARY_REGRESSION; PASS_FOCUSED_EVENT81_AND_FALLBACK_TESTS_6_OF_6; EVENT81_GENERATED_ROOT_CREATPERSON_UNRESOLVED; EVENT81_EXACT_RNG_ORDER_UNRESOLVED; EVENT113_AUTOMATIC_SCHEDULING_UNINTEGRATED; PASS_FULL_SUITE_718_OF_718; PASS_EVENT81_FULL_CURRENT_TREE_REGRESSION; PASS_PARTNER0_FIELD_PROVENANCE; PASS_EVENT64_CLEANUP_NONBLOCKING; PASS_FULL_SUITE_824_OF_824; PASS_MATRIX_INTEGRITY; PASS_HASH_PINNED_NATIVE_XORSHIFT128_AND_RANGE_CORE; PASS_NATIVE_RNG_MODEL_TESTS_5_OF_5; PASS_FULL_SUITE_830_OF_830; PROCESS_START_STATE_AND_GLOBAL_STREAM_PARITY_UNRESOLVED; PASS_NATIVE_BEANFACE_RAW_RNG_FAIL_CLOSED; PASS_BEANFACE_ADDAY_FOCUSED_4_OF_4; PASS_RECRUITMENT_FALLBACK_EVENT81_EVENT71_47_OF_47; PASS_FULL_SUITE_952_OF_952; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_BEANFACE_RAW_RNG_FAIL_CLOSED; PASS_ADDAY_PET_RAW_RNG_FAIL_CLOSED; PASS_FULL_SUITE_953_OF_953; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_PARTNER_CHILD_RAW_RNG_FAIL_CLOSED; PASS_PARTNER_CHILD_FOCUSED_7_OF_7; PASS_FULL_SUITE_955_OF_955; PASS_MATRIX_INTEGRITY_27X7; ORIGINAL_APP_REPLAY_NOT_RUN; GLOBAL_UNITY_RNG_PARITY_UNRESOLVED; OVERALL_GAMEPLAY_EQUIVALENCE_NOT_ESTABLISHED; PASS_NATIVE_ADDAY_RECIPROCAL_BODY_AND_EVENT66_ARCHIVE_3_OF_3; PASS_PARTNER_BREAKTHROUGH_14_OF_14; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL",
   "evidence": [
     "research/evidence/native-combat-team-selection-analysis.json",
     "scripts/analyze_native_combat_team_selection.py",
@@ -28580,7 +29403,17 @@
     "test/native-event81-producer.test.mjs",
     "test/native-autorecruitment.test.mjs",
     "src/native-unity-rng.mjs",
-    "test/native-unity-rng.test.mjs"
+    "test/native-unity-rng.test.mjs",
+    "research/evidence/reports/20261114-native-persons0-live-dead-import-order.md",
+    "scripts/analyze_native_event70_candidate_iteration.py",
+    "research/evidence/native-event70-candidate-iteration-analysis.json",
+    "test/native-event65-expiry.test.mjs",
+    "test/game-event71.test.mjs",
+    "research/evidence/reports/20261117-native-equipment-type-import.md",
+    ".research-cache/cpp2il-output/DiffableCs/Assembly-CSharp/equip.cs",
+    "research/evidence/native-social-gift-disassembly.txt",
+    "research/evidence/native-gold-equipment-identity-analysis.json",
+    "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md"
   ],
   "native_rgbma_shader_analysis": "PASS: installed asset, faceCamera, and UnityEngine Material hashes pinned; rgbma→Sprites/HSV Default linkage verified; two identical Metal fragment variants extracted; all 12 native SetFloat string references resolve exactly to _Hue/_Sat/_Val with vector slots, integer divisors, and string-overload target verified.",
   "native_rgbma_material_setfloat_property_names": "RESOLVED: 12/12 calls map to exact _Hue/_Sat/_Val strings using raw ARM64 ADRP/ADD and hash-matched IL2CPP StringLiteral handles; all target SetFloat(string,float) at 0x16d0ba0.",
@@ -31718,49 +32551,43 @@
     }
   },
   "latest_evidence_increment": {
-    "status": "PASS_HASH_PINNED_HISTORY_CACHE_CONSTRUCTOR_ANALYSIS; PASS_SPARSE_REPAIR_IMPORT_1_OF_1; PASS_ARCHIVE_CANDIDATE_1_OF_1_WITH_CODEC_ROUNDTRIP; PASS_SOURCE_SYNTAX; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_RELOAD_UNVERIFIED; ROW15_REMAINS_PARTIAL",
-    "checked_at": "2026-11-11T23:32:54+08:00",
-    "report": "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md",
-    "report_sha256": "2e6f812433742363289b790aea3e3b573b44757d9c6d8edf871e511f27ff89f5",
-    "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459",
-    "affected_matrix_rows": [
-      15
+    "status": "PASS_ROW13_NATIVE_ADDAY_SELF_CONTINUATION_FIXEDPOINT_FOCUSED_15_OF_15; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_PARTIAL",
+    "checked_at": "2026-11-18T02:31:23+08:00",
+    "report": "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md",
+    "report_sha256": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164",
+    "related_reports": [
+      "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md"
     ],
-    "evidence": [
-      "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md",
-      "research/evidence/native-person-constructor-defaults-analysis.json",
-      "scripts/analyze_native_person_constructor_defaults.py",
-      "src/game.mjs",
-      "src/native-archive-view.mjs",
-      "test/native-save-import.test.mjs",
-      "test/native-archive-view.test.mjs",
-      "research/evidence/replica-matrix.csv"
+    "related_report_sha256": {
+      "research/evidence/reports/20261118-native-adday-reciprocal-refriend-body.md": "fa338b5098d0f45a322c12f01d78d5124903e0ec876b01bd6d73ebbe2d80d92d"
+    },
+    "matrix_sha256": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b",
+    "affected_matrix_rows": [
+      13
     ],
     "source_sha256": {
-      "src/game.mjs": "1c488668258241de30e0e3bf0266e791eadd0b8d9dedd17aab7fc7498eb6dba6",
-      "src/native-archive-view.mjs": "4018ccc8f7f645bcdd48d24e173c47b220ff6082142c3aad6f8528a686908c06",
-      "test/native-save-import.test.mjs": "3c49a66f3faef41e4b57f07cc4679687f5bda69aae45659635b9ea4ca42f225e",
-      "test/native-archive-view.test.mjs": "e26a838327f8422c8d152d5d0d8b19c54d72857b161a2c8ca4aa622cca0a76d0",
-      "scripts/analyze_native_person_constructor_defaults.py": "73c70f9067e0672901f898bd2e7f5f0f11aacc4974043e683200f0f5d62c5eb0",
-      "research/evidence/native-person-constructor-defaults-analysis.json": "b55092179a4686e45d10c7fbb23b29acbec10e55e4c57b20d88bd874f8a83a3a",
-      "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md": "2e6f812433742363289b790aea3e3b573b44757d9c6d8edf871e511f27ff89f5"
+      "src/game.mjs": "d111db4174df80d473afd57f6b299d80bb4fc6223d2fe7bf20a4d087f2d13d0b",
+      "test/game.test.mjs": "bb4fe9edf9f4414c208b50b6238880dc50d6d31d3e3de72a6c7675c22b96f4ac",
+      "research/evidence/reports/20261118-native-adday-self-continuation-fixedpoint.md": "7a4d717e915aa9bab5cb5da352b0273148c5574fd3126c24206450e03596e164",
+      "research/evidence/replica-matrix.csv": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b",
+      ".research-cache/unityframework-analysis-input": "4f01ac0b200fd631607de2e972483898a17868eb35ad4ef827d6bec96b65d95a",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be"
     }
   },
-  "validation_mirror": "replica-unknowns.md and research/evidence/replica-unknowns.md are byte-identical mirrors of each other; research/evidence/validation.json is the separate validation receipt.",
+  "validation_mirror": "replica-unknowns.md and research/evidence/replica-unknowns.md are byte-identical mirrors; research/evidence/validation.json is the separate validation receipt.",
   "matrix_integrity": {
     "status": "PASS",
     "rows": 27,
     "columns": 7,
-    "evidence_references": 1566,
-    "unique_evidence_references": 690,
-    "missing_references": 0,
-    "missing_paths": [],
-    "evidence_json_files_parsed": 312,
+    "matrix_evidence_path_tokens": 2146,
+    "unique_paths": 903,
+    "missing_paths": 0,
+    "evidence_json_files_parsed": 319,
     "invalid_json": 0,
-    "invalid_json_paths": [],
-    "checked_at": "2026-11-11T23:32:54+08:00",
-    "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459",
-    "json_scope": "All regular *.json files recursively under research/evidence."
+    "matrix_sha256": "e98887823c09551700a85db0df2afaa972570bd773cc10871ae20c122876ae9b",
+    "checked_at": "2026-11-18T02:31:23+08:00",
+    "evidence_references": 2146,
+    "unique_evidence_references": 903
   },
   "native_person_constructor_defaults": {
     "status": "PASS_HASH_PINNED_PERSON_CONSTRUCTOR_DEFAULTS",
@@ -31781,14 +32608,14 @@
         false
       ],
       "nativeWork": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "nativeLinggenWork": [
         0,
@@ -31802,8 +32629,8 @@
       ],
       "nativePersonType": -1,
       "nativeBorn": true,
-      "nativeLvupsrate": 100.0,
-      "nativeLvupdrate": 0.0,
+      "nativeLvupsrate": 100,
+      "nativeLvupdrate": 0,
       "nativeLvupTime": 0,
       "nativeBookIds": [],
       "nativeFlags": [],
@@ -31826,9 +32653,9 @@
       "onstar": false,
       "lvuptime": 0,
       "writenum": 0,
-      "exp": 0.0,
-      "expspeed": 0.0,
-      "lvupdrate": 0.0
+      "exp": 0,
+      "expspeed": 0,
+      "lvupdrate": 0
     },
     "routes": [
       "native auto-recruitment",
@@ -32034,17 +32861,17 @@
           "field": "_effect0",
           "offset": "0xF8",
           "initial_values": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ],
           "allocation_instruction_sites": [
             "0x00B4CD08",
@@ -32060,17 +32887,17 @@
           "field": "_effect1",
           "offset": "0x100",
           "initial_values": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ],
           "allocation_instruction_sites": [
             "0x00B4CD24",
@@ -32087,17 +32914,17 @@
           "field": "_effect2",
           "offset": "0x108",
           "initial_values": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ],
           "allocation_instruction_sites": [
             "0x00B4CD40",
@@ -33733,7 +34560,7 @@
     },
     "test_sha256": "128682e936c87f058a3433120c015c3348b108e1af2a0576ad026373f573d1c4"
   },
-  "date": "2026-11-11",
+  "date": "2026-11-17",
   "native_live_person_archive_projection": {
     "status": "PASS_LVUPSRATE_FLOAT_IMPORT_WRITE_AND_PROJECTION; PASS_LINGGEN_AND_LGS_PROJECTION; ORIGINAL_APP_RELOAD_UNVERIFIED",
     "report": "research/evidence/native-live-person-archive-projection-analysis.json",
@@ -34773,7 +35600,7 @@
     },
     "checked_at": "2026-10-30T10:39:54+08:00"
   },
-  "unique_evidence_references": 683,
+  "unique_evidence_references": 891,
   "native_guest_event60_expiry": {
     "status": "PASS_HASH_PINNED_EVENT60_EXPIRY_PATH",
     "analysis": "research/evidence/native-guest-event60-expiry-analysis.json",
@@ -35880,14 +36707,8 @@
     "analyzer_sha256": "6d596430d70c22beb7474f6774e7b5bac0e854c480d6d9d31514f0273d9d85df",
     "producer_test_sha256": "603467cfb8cff3434a159fa7400018e585be57bfdaee0da0e6f3ed5acaf3e0a0"
   },
-  "matrix_missing_references": {
-    "status": "PASS",
-    "count": 0,
-    "missing_paths": [],
-    "checked_at": "2026-11-11T23:32:54+08:00",
-    "matrix_sha256": "338d9d679b84e7aba5548ecfd3f726b66858875cb1b560bd127bf3851369b459"
-  },
-  "updated_at": "2026-11-11T22:51:01+08:00",
+  "matrix_missing_references": 0,
+  "updated_at": "2026-11-17T21:35:50+08:00",
   "native_ui_overview_live": {
     "status": "PASS_READ_ONLY_CAPTURE",
     "report": "research/evidence/native-ui-overview-live-20261101.md",
@@ -39932,5 +40753,440 @@
       "research/evidence/reports/20261111-native-sparse-repair-history-cache-projection.md": "2e6f812433742363289b790aea3e3b573b44757d9c6d8edf871e511f27ff89f5"
     },
     "limitations": "Later _history cache population, indirect helper writes, complete JsonUtility row shape/order, persons_face queue flush/persist behavior, generated .sa acceptance, and controlled original-app reload remain unverified."
+  },
+  "native_checkprot_ordered_lifecycle_repair_20261114": {
+    "date": "2026-11-14",
+    "checked_at": "2026-11-14T19:41:37+08:00",
+    "status": "PASS_HASH_PINNED_CHECKPROT_AND_EVENT63_STATIC_EVIDENCE; PASS_ORDERED_LIFECYCLE_AND_CAPTURE_RNG_FOCUSED_22_OF_22; PASS_SOURCE_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_REPLAY_UNAVAILABLE; ROW11_REMAINS_PARTIAL",
+    "affected_matrix_rows": [
+      11
+    ],
+    "native_evidence": {
+      "analysis": "research/evidence/native-checkprot-analysis.json",
+      "disassembly": "research/evidence/native-checkprot-type1-disassembly.txt",
+      "sequence": "dns.persons dictionary MoveNext -> current value/key -> root.checklive(dictionary key) -> _job {-1,1} -> immediate injury; zero attack enters live reset, event-2 history and person.dead(-1).",
+      "scope": "Static ARM64/IL2CPP evidence; not original-app runtime observation.",
+      "event63_sequence": "person.adday clears friends, selects friends[0], calls root.checklive, then applies native job and level gates before Random.Range(1,3) and type-1 root.checkprot. The prototype now keeps unknown selected-candidate gates unresolved and stops shared RNG reuse.",
+      "callpath": "research/evidence/native-defense-incident-callpaths.txt"
+    },
+    "implementation": [
+      "Check the native float snapshot before inspecting roster lifecycle state.",
+      "Walk the modeled roster in order and apply each proven injury/death prefix immediately.",
+      "Return an explicit partial result at unknown lifecycle or native-job state, including unresolved person/field and known-prefix effects."
+    ],
+    "focused_checks": [
+      {
+        "command": "node --test --test-reporter=spec --test-name-pattern='event 63|event 64 preserves capture|type-1 checkprot|type-0 checkprot|root.adday type-0 gate|native par0 processing|native fallin' test/game.test.mjs",
+        "passed": 22,
+        "failed": 0,
+        "skipped": 561,
+        "status": "PASS",
+        "coverage": [
+          "event-63 unknown selected-friend checklive and shared RNG stop",
+          "known-prefix patrol injury and death handling",
+          "event-64 capture prefix retained while leave-event/relationship RNG is withheld after an unknown patrol-death prefix",
+          "existing type-0 schedule/resource regressions and par0 relation regressions"
+        ]
+      }
+    ],
+    "analyzer": {
+      "command": "python3 scripts/decode_native_checkprot.py",
+      "status": "PASS",
+      "result": "type-1 formula/recipient job gates and separate type-0 resource-loss formula verified",
+      "checked_instruction_words": 135,
+      "checked_call_targets": 34,
+      "analysis": "research/evidence/native-checkprot-analysis.json",
+      "analysis_sha256": "85d083a08fbd556bc28c29e965350576b652cc43016c139491254aa7cd4f601a"
+    },
+    "syntax_checks": {
+      "status": "PASS",
+      "files": [
+        "src/game.mjs",
+        "test/game.test.mjs"
+      ],
+      "diff_check": "PASS"
+    },
+    "full_suite": {
+      "status": "NOT_RUN",
+      "reason": "Focused row-11 checkprot increment only."
+    },
+    "original_app": {
+      "controlled_checkprot_replay": "UNAVAILABLE"
+    },
+    "report": "research/evidence/reports/20261114-native-checkprot-ordered-lifecycle-repair.md",
+    "report_sha256": "a9de855b11d0fca3250996e306bdf2fa5d7ace1cec8246446ced53916fce8aba",
+    "source_sha256": {
+      "src/game.mjs": "8146038e64fa1495901845b9ecc864a596b0daa6f33f7ba5c4be3511b3952cc2",
+      "test/game.test.mjs": "a4a5fa4bf7bcf782f522dc7bf71fa86b52fda136812e68e3cdc3e75b917c3af8",
+      "scripts/decode_native_checkprot.py": "5fe3767d40975d5c1a037fe404c6cad44c9a89cc927cb60466f912fce30080a7",
+      "research/evidence/native-checkprot-analysis.json": "85d083a08fbd556bc28c29e965350576b652cc43016c139491254aa7cd4f601a",
+      "research/evidence/native-defense-incident-callpaths.txt": "5ab51e6553345864a50aa8a05513b1aed3403f7d24c26f225afbffbfb3fd255a"
+    },
+    "matrix_sha256": "775338eb8fd7939f762c10021f078240f3b3582972b9edf6189a8fb9c40a2780",
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2138,
+      "unique_evidence_references": 890,
+      "missing_references": 0,
+      "missing_paths": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "checked_at": "2026-11-14T19:41:37+08:00",
+      "matrix_sha256": "775338eb8fd7939f762c10021f078240f3b3582972b9edf6189a8fb9c40a2780",
+      "json_scope": "All regular *.json files recursively under research/evidence."
+    },
+    "remaining_gap": [
+      "Native dns.persons dictionary enumeration order is not runtime-compared with the prototype roster ordering.",
+      "Additional person.dead(-1) side effects are still partial when apprentice, legacy, or relationship inputs are unavailable.",
+      "Original-app event replay, full seasonal Unity RNG parity, and complete row-11 acceptance remain unavailable."
+    ]
+  },
+  "native_par0_checklive_knownness_20261114": {
+    "date": "2026-11-14",
+    "checked_at": "2026-11-14T20:04:11+08:00",
+    "status": "PASS_PAR0_SEASON_INTEGRATION_FOCUSED_8_OF_8; PASS_SOURCE_SYNTAX_AND_DIFF; PASS_MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_REMAINS_PARTIAL",
+    "affected_matrix_rows": [
+      13
+    ],
+    "native_evidence": {
+      "callpath": "research/evidence/native-defense-incident-callpaths.txt",
+      "sequence": "person.addday processes an existing par0 at 0x00B0F120, checks candidate lifecycle, then calls fallin in both directions; this precedes event 59 at 0x00B0F460.",
+      "scope": "The static callsite order supports local season wiring; it does not prove full build-1.368 runtime parity."
+    },
+    "implementation": [
+      "The par0 helper now requires known source par0 provenance, distinguishes unknown checklive from known ineligibility, and tracks known RNG prefix on unresolved fallin results.",
+      "advanceSeason calls the helper after the mapped equipment-soul step and before event 59; it reports known friendship additions and stops the shared adday stream at an unknown source/candidate gate."
+    ],
+    "focused_checks": [
+      {
+        "command": "node --test --test-reporter=spec --test-name-pattern='native par0 processing|native fallin|advanceSeason stops the adday tail when par0' test/game.test.mjs",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 577,
+        "status": "PASS"
+      }
+    ],
+    "syntax_checks": {
+      "status": "PASS",
+      "files": [
+        "src/game.mjs",
+        "test/game.test.mjs"
+      ],
+      "diff_check": "PASS"
+    },
+    "report": "research/evidence/reports/20261114-native-par0-checklive-knownness.md",
+    "report_sha256": "b9c6174c4ae1c6fdd8a00aa9b4bc8beb8389cf6cb8d39a68e00936f131b2d88e",
+    "source_sha256": {
+      "src/game.mjs": "dfe40a6083d38011b66db0c9a05a742bd68a94b3571f081b25fcfc402e27c0aa",
+      "test/game.test.mjs": "5c1afe8981cbafaeddf91d352e58dda75d6fe5bfbe4996100b583d2bcd6462b8",
+      "research/evidence/native-defense-incident-callpaths.txt": "5ab51e6553345864a50aa8a05513b1aed3403f7d24c26f225afbffbfb3fd255a"
+    },
+    "matrix_sha256": "59fbed98e5df7cc21b25abe1a84dacc3a74ebdcaa7ccdb70ab37c733ea85090c",
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2139,
+      "unique_evidence_references": 891,
+      "missing_references": 0,
+      "missing_paths": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "matrix_sha256": "59fbed98e5df7cc21b25abe1a84dacc3a74ebdcaa7ccdb70ab37c733ea85090c",
+      "checked_at": "2026-11-14T20:04:11+08:00"
+    },
+    "limitations": [
+      "Other social and adday routes, full dictionary/RNG parity, and controlled original-app behavior remain unverified.",
+      "Row 13 remains PARTIAL_MODELED; complete 27-row acceptance is not established."
+    ]
+  },
+  "native_adday_partner_checklive_knownness_20261114": {
+    "date": "2026-11-14",
+    "checked_at": "2026-11-14T19:54:49+08:00",
+    "status": "PASS_PARTNER_CHECKLIVE_FOCUSED_4_OF_4; PASS_SOURCE_SYNTAX; PASS_MATRIX_INTEGRITY_27_ROWS_7_COLUMNS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_REMAINS_PARTIAL",
+    "affected_matrix_rows": [
+      13
+    ],
+    "native_evidence": {
+      "path": "research/evidence/native-person-adday-second-lvup-analysis.json",
+      "confirmed": "person.adday requires root.checklive(person.partner) before the event tag/job/level gates; partner is person.partner at +0xA4.",
+      "limit": "Static branch evidence does not establish complete seasonal reachability or original-app output."
+    },
+    "implementation": [
+      "The local event-91/92 helper distinguishes known checklive failure from unknown lifecycle input and reports the unknown field before tag mutation or event RNG.",
+      "advanceSeason records a possible unknown partner branch and marks the shared adday RNG prefix unknown."
+    ],
+    "focused_checks": [
+      {
+        "command": "node --test --test-reporter=spec --test-name-pattern='unknown partner checklive|advanceSeason wires the eligible partner event|event 91 tags|event 92 begins' test/native-adday-partner-breakthrough.test.mjs",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 10,
+        "status": "PASS"
+      }
+    ],
+    "syntax_checks": {
+      "status": "PASS",
+      "files": [
+        "src/game.mjs",
+        "test/native-adday-partner-breakthrough.test.mjs"
+      ]
+    },
+    "report": "research/evidence/reports/20261114-native-adday-partner-checklive-knownness.md",
+    "report_sha256": "9849a3d1e9aa9198400d345b9ec3d5bc957e3e379c33dbfeeaa554d23e8ec514",
+    "source_sha256": {
+      "src/game.mjs": "dcf28b85227f83440cc0a5d18e481627f91f6a53f873bb35a07461c9c259128c",
+      "test/native-adday-partner-breakthrough.test.mjs": "2070b40be160523f1e61d953c08c62016d4dbdeefc74465bf46edde564bb03a6",
+      "research/evidence/native-person-adday-second-lvup-analysis.json": "aa97067bf71e75ad152057babae775efdf71ebc8a160ae8e6adef4e740c16186"
+    },
+    "matrix_sha256": "39e609562e3a1da0e9e95d028497afb262d89b950fcb2f6b7e8f5614680635f3",
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2139,
+      "unique_evidence_references": 891,
+      "missing_references": 0,
+      "missing_paths": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "matrix_sha256": "39e609562e3a1da0e9e95d028497afb262d89b950fcb2f6b7e8f5614680635f3",
+      "checked_at": "2026-11-14T19:54:49+08:00"
+    },
+    "limitations": [
+      "A season-level unknown-partner regression is not established: the current fixture can stop at root.ctoday lifecycle knownness before reaching the adday helper, so the caller RNG-stop behavior remains unverified end to end.",
+      "No build 1.368 native app environment is available for controlled comparison.",
+      "Row 13 remains PARTIAL_MODELED; the full 27-row acceptance goal is incomplete."
+    ]
+  },
+  "native_adday_tag9_divisor_correction_20261117": {
+    "date": "2026-11-17",
+    "checked_at": "2026-11-17T16:39:08+08:00",
+    "status": "PASS_STATIC_TRACE; ROW13_REMAINS_PARTIAL; NO_RUNTIME_REPLAY",
+    "affected_matrix_rows": [
+      13
+    ],
+    "evidence_source": {
+      "path": ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt",
+      "sha256": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      "instruction_range": "0x00B13E2C-0x00B13E74"
+    },
+    "correction": "Tag 9 selects D12 multiplied by 8.000000000465661; previous static summary said factor 10.",
+    "report": "research/evidence/reports/20261117-native-adday-tag9-divisor-correction.md",
+    "report_sha256": "6341b273ffd9f3197c01f14a3ffa9a89b70bd371b484e88b526e63d1c34bd9a6",
+    "callpath_summary_sha256": "bc0bc7cfff5d64356f5154826b2387239468205465ce200ce120b888cf0da0c7",
+    "matrix_sha256": "fc36cea069b1fb6e58c2133c997fa9dca76c3f33ec1c6e3943022ced72c82d97",
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2126,
+      "unique_evidence_references": 892,
+      "missing_references": 0,
+      "missing_paths": [],
+      "matrix_sha256": "fc36cea069b1fb6e58c2133c997fa9dca76c3f33ec1c6e3943022ced72c82d97",
+      "checked_at": "2026-11-17T16:39:08+08:00"
+    },
+    "limitations": [
+      "The result corrects static evidence only; adday gift and complete shared RNG routes remain unimplemented or unverified.",
+      "No controlled build 1.368 runtime replay was performed."
+    ],
+    "related_static_summary_sha256": "56fbb4558c5d049c9f53df111194e6f2bd0a5a9cf7fcd434047ee0bf8b13fdfd"
+  },
+  "native_adday_rare_refriend_prefix_20261117": {
+    "date": "2026-11-17",
+    "checked_at": "2026-11-17T23:53:42+08:00",
+    "status": "PASS_NATIVE_ADDAY_RARE_REFRIEND_PREFIX_2_OF_2; PASS_NATIVE_ADDAY_FALLBACK_7_OF_7; PASS_STATIC_DOEXPR_BOUNDARY_TRACE; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL",
+    "affected_matrix_rows": [
+      13,
+      15
+    ],
+    "implementation": [
+      "Row 13 now follows the event-179 continuation through the 1/360000 refriend prefix, applies known checklive/checkguestlive predicates, and preserves the unresolved bodies at 0x00B16190 and through 0x00B16244.",
+      "Corrected native List.Remove(item) behavior removes the first matching ID value rather than the selected list position.",
+      "Row 15 static tracing narrowed root.doexpr to three generated equipment UI callbacks; no cache-knownness code change was made because pre-save callback timing remains unknown."
+    ],
+    "focused_checks": [
+      {
+        "command": "node --test --test-name-pattern='adday par0 gift prefix|adday high-rate refriends' --test-reporter=spec test/game.test.mjs",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 587,
+        "status": "PASS",
+        "run_context": "Latest focused run after checklive/checkguestlive implementation."
+      },
+      {
+        "command": "node --test --test-reporter=spec test/native-adday-fallback.test.mjs",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "status": "PASS"
+      },
+      {
+        "command": "node --check src/game.mjs && node --check test/game.test.mjs",
+        "status": "PASS"
+      },
+      {
+        "command": "git diff --check -- src/game.mjs test/game.test.mjs research/evidence/replica-matrix.csv research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md research/evidence/reports/20261117-native-adday-par0-gift-prefix.md",
+        "status": "PASS"
+      }
+    ],
+    "full_suite": {
+      "status": "NOT_RUN",
+      "reason": "Focused row-13 native adday continuation increment only."
+    },
+    "original_app": {
+      "availability": "UNAVAILABLE_PER_OWNER_REPLY",
+      "controlled_build_1_368_replay": "NOT_RUN",
+      "save_reload_acceptance": "UNVERIFIED"
+    },
+    "report_paths": [
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md"
+    ],
+    "report_sha256": {
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md": "70308e89e0dfe3dcd25c026d86c7695c97983b5698bf07f078692f07d53f2af5",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md": "9ede9dababf5770f576e51e54f64cf00c13ec3fd0eccdd9de51e0ac1ebc8a1ac",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md": "d4c645e1d12f09d2975c7f9c4de1654838427bbd9b67e2a918b1aa41e334960c"
+    },
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2138,
+      "unique_evidence_references": 898,
+      "missing_paths": 0,
+      "missing_path_list": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "checked_at": "2026-11-17T23:53:42+08:00",
+      "matrix_sha256": "af65ee1ddde797e354a7de54dd774ad1321253dbc727b54b83a812422e4f442e"
+    },
+    "source_sha256": {
+      "src/game.mjs": "96087d3e62b2baafba901567eb7e3a854184833b20403d5fde656324cbc44ed4",
+      "test/game.test.mjs": "36964861a48abd78268b0b17eb3a49cc723f9ed3208df207bfff6d46bad3415f",
+      "test/native-adday-fallback.test.mjs": "3d779a288f725aa57450070440e81602987211f5134a3effcba5f2c4c5aaad65",
+      "research/evidence/replica-matrix.csv": "af65ee1ddde797e354a7de54dd774ad1321253dbc727b54b83a812422e4f442e",
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md": "70308e89e0dfe3dcd25c026d86c7695c97983b5698bf07f078692f07d53f2af5",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md": "9ede9dababf5770f576e51e54f64cf00c13ec3fd0eccdd9de51e0ac1ebc8a1ac",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md": "d4c645e1d12f09d2975c7f9c4de1654838427bbd9b67e2a918b1aa41e334960c",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass254_1.txt": "a9c98a5361488f1fcf94112982a9a798f0ea98737ac96b0014ef17a36fbfca1e",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass179_0.txt": "fb9501bb62a62d993970fce6eb381b2d606d69cc011c1347ca7fd95b6baf6b61",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass286_0.txt": "0aff8a71f2cb2e1c53db500bd60a2e99ba42db44025c3deed5673cc734d16301"
+    },
+    "limitations": [
+      "Row 13 remains partial: the body reached through 0x00B16190, later body reached through 0x00B16244, other adday routes, full shared Unity RNG parity, and original-App behavior are unresolved.",
+      "Row 15 remains partial: callback timing before save and generated .sa acceptance/reload are unresolved; the fresh-founder _lvupsrate projection remains gated.",
+      "The 27-row acceptance goal remains incomplete."
+    ]
+  },
+  "native_adday_season_integration_boundary_20261118": {
+    "date": "2026-11-18",
+    "checked_at": "2026-11-18T00:13:01+08:00",
+    "status": "PASS_NATIVE_ADDAY_PARTNER_BREAKTHROUGH_INTEGRATION_14_OF_14; PASS_RARE_REFRIEND_PREFIX_2_OF_2; PASS_ADDAY_FALLBACK_7_OF_7; PASS_SYNTAX_AND_DIFF; MATRIX_INTEGRITY_27_ROWS; FULL_SUITE_NOT_RUN; ORIGINAL_APP_UNAVAILABLE; ROW13_ROW15_PARTIAL",
+    "affected_matrix_rows": [
+      13,
+      15
+    ],
+    "implementation": [
+      "Corrected the stale high-rate refriends evidence text: native List<int>.Remove(item) receives the selected index value in W21, removes the first equal value, and returns through the mapped epilogue.",
+      "Updated season-level event-91/92 tests to stop at the unresolved path reached through 0x00B16244 instead of asserting a later event across unmodeled person.adday code; fixtures now declare constructor-known empty flags.",
+      "Row 15 remains unchanged in code; the static startup doexpr boundary report records why the fresh-founder _lvupsrate candidate remains gated."
+    ],
+    "focused_checks": [
+      {
+        "command": "node --test --test-reporter=spec test/native-adday-partner-breakthrough.test.mjs",
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "status": "PASS"
+      },
+      {
+        "command": "node --test --test-name-pattern='adday par0 gift prefix|adday high-rate refriends' --test-reporter=spec test/game.test.mjs",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 587,
+        "status": "PASS"
+      },
+      {
+        "command": "node --test --test-reporter=spec test/native-adday-fallback.test.mjs",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "status": "PASS"
+      },
+      {
+        "command": "node --check src/game.mjs && node --check test/game.test.mjs && node --check test/native-adday-partner-breakthrough.test.mjs",
+        "status": "PASS"
+      },
+      {
+        "command": "git diff --check on scoped Row 13 source, tests, evidence, and matrix files",
+        "status": "PASS"
+      }
+    ],
+    "full_suite": {
+      "status": "NOT_RUN",
+      "reason": "Focused Row 13 adday boundary and integration expectation increment."
+    },
+    "original_app": {
+      "availability": "UNAVAILABLE_PER_OWNER_REPLY",
+      "controlled_build_1_368_replay": "NOT_RUN",
+      "native_app_equivalence": "UNVERIFIED"
+    },
+    "report_paths": [
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md",
+      "research/evidence/native-defense-incident-callpaths.txt"
+    ],
+    "report_sha256": {
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md": "5fcd5459b4a670b0895ff3379ee705ed96ed62119dcd1a943e60fa010f5e8414",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md": "ba2904606e23d3c35719c37d7f62254fa6f540405fb0a545ed9ef6711a375be4",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md": "d4c645e1d12f09d2975c7f9c4de1654838427bbd9b67e2a918b1aa41e334960c"
+    },
+    "matrix_integrity": {
+      "status": "PASS",
+      "rows": 27,
+      "columns": 7,
+      "evidence_references": 2139,
+      "unique_evidence_references": 898,
+      "missing_paths": 0,
+      "missing_path_list": [],
+      "evidence_json_files_parsed": 319,
+      "invalid_json": 0,
+      "invalid_json_paths": [],
+      "checked_at": "2026-11-18T00:13:01+08:00",
+      "matrix_sha256": "ed27ec08d56977a4c0c55e20e2d15f5cb7a3511c92ee4ff4eb4b7d1260c309de"
+    },
+    "source_sha256": {
+      "src/game.mjs": "5208d2066b62747c296060d40113fbeeac717a1f77d8183a4711634dd9a3eb7d",
+      "test/game.test.mjs": "36964861a48abd78268b0b17eb3a49cc723f9ed3208df207bfff6d46bad3415f",
+      "test/native-adday-fallback.test.mjs": "3d779a288f725aa57450070440e81602987211f5134a3effcba5f2c4c5aaad65",
+      "test/native-adday-partner-breakthrough.test.mjs": "b72f8338cc499bd447c1ed16af1d1fd3ec43afc65dcda1ef0ec82e8736415c08",
+      "research/evidence/replica-matrix.csv": "ed27ec08d56977a4c0c55e20e2d15f5cb7a3511c92ee4ff4eb4b7d1260c309de",
+      "research/evidence/native-defense-incident-callpaths.txt": "46faf6ebd25f488c1d546540cf53f45917c3a1c8134f93eee6e6df13509d7efc",
+      "research/evidence/reports/20261117-native-adday-rare-refriend-prefix.md": "5fcd5459b4a670b0895ff3379ee705ed96ed62119dcd1a943e60fa010f5e8414",
+      "research/evidence/reports/20261117-native-adday-par0-gift-prefix.md": "ba2904606e23d3c35719c37d7f62254fa6f540405fb0a545ed9ef6711a375be4",
+      "research/evidence/reports/20261117-native-doexpr-lvupsrate-startup-boundary.md": "d4c645e1d12f09d2975c7f9c4de1654838427bbd9b67e2a918b1aa41e334960c",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root.txt": "04c33b62f9b3d32ffa435311ded9d252358e5f23d0fae3948dd3f65bd69a75a4",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/person.txt": "e6afa9de9f234d283889c1534d98adbf60dc65d5442bde5e3892b93a50b8b0be",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass254_1.txt": "a9c98a5361488f1fcf94112982a9a798f0ea98737ac96b0014ef17a36fbfca1e",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass179_0.txt": "fb9501bb62a62d993970fce6eb381b2d606d69cc011c1347ca7fd95b6baf6b61",
+      ".research-cache/cpp2il-isil/IsilDump/Assembly-CSharp/root_NestedType___c__DisplayClass286_0.txt": "0aff8a71f2cb2e1c53db500bd60a2e99ba42db44025c3deed5673cc734d16301"
+    },
+    "limitations": [
+      "Row 13 remains partial: the body reached through 0x00B16190, later adday processing reached through 0x00B16244, other adday routes, global Unity RNG parity, and native-App behavior remain unresolved.",
+      "Row 15 remains partial: pre-save callback timing, generated .sa acceptance, and native save/reload remain unknown; no code change was justified for fresh-founder _lvupsrate.",
+      "The 27-row acceptance goal remains incomplete."
+    ]
   }
 }

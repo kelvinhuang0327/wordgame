@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: person.addday partner-child branch gates and links a partial newborn to both parents and its master
+not ok 1 - person.addday partner-child branch gates and links a partial newborn to both parents and its master
+  ---
+  duration_ms: 3.155917
+  location: '/Users/kelvin/VibeCoding-WorkSpace/wordgame/test/native-adday-partner-child.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'the two event-88 parent rows and compact event-87 child row must validate for local saves'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/kelvin/VibeCoding-WorkSpace/wordgame/test/native-adday-partner-child.test.mjs:131:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: partner-child chance and child-count gates stop before creating records
+ok 2 - partner-child chance and child-count gates stop before creating records # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.05975
+  ...
+# Subtest: partner-child refuses source or partner child lists with unknown imported completeness
+ok 3 - partner-child refuses source or partner child lists with unknown imported completeness # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.034042
+  ...
+# Subtest: partner-child rejects invalid raw Random.value at its preceding, chance, and creator-type gates
+ok 4 - partner-child rejects invalid raw Random.value at its preceding, chance, and creator-type gates # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.033208
+  ...
+# Subtest: partner-child forwards raw uint32 integer Range through its draw-count wrapper
+ok 5 - partner-child forwards raw uint32 integer Range through its draw-count wrapper # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.033167
+  ...
+# Subtest: pet partners bypass the source friend-list gate and can donate face slot three
+ok 6 - pet partners bypass the source friend-list gate and can donate face slot three # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.02875
+  ...
+# Subtest: partner-child rejects invalid pet-face and inherited-tag rolls before mutating parents
+ok 7 - partner-child rejects invalid pet-face and inherited-tag rolls before mutating parents # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.029583
+  ...
+# Subtest: partner-child ancestral tags inherit before source tag rolls and preserve native face-slot order
+ok 8 - partner-child ancestral tags inherit before source tag rolls and preserve native face-slot order # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.028542
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 59.73825
