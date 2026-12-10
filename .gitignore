@@ -5,3 +5,13 @@ __pycache__/
 .DS_Store
 research/private/
 public/assets/
+
+# Local artifacts / secrets (note: *.log is intentionally not ignored;
+# tracked research evidence includes .log files)
+coverage/
+dist/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
