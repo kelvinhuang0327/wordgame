@@ -58,6 +58,10 @@
   分別排入 research 或 app 任務（邊界見
   `docs/app-research-boundary.md`）。
 - 相關測試：各 key 的 `focused_checks`（如有）所列指令。
+- Phase 5 分類（2026-12-10）：43 項已逐項分類為彙總快照 4、
+  僅 matrix row partial 15、真正 partial 24，見
+  `docs/replica-partials-classification.md`（含補證據登記；
+  分類器 `scripts/classify_replica_partials.py`）。
 - 最後更新：2026-12-10
 
 | Top-level key | 狀態 |
