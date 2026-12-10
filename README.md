@@ -4,10 +4,8 @@
 prototype for 建立门派」（套件名稱 `sect-recreation-research`，`private: true`）。
 根目錄 `index.html` 是本機原型入口，載入 `src/main.mjs` 與 `src/styles.css`。
 
-> **公開範圍待確認：** 本 repo 的描述與實際 visibility 可能不一致（描述提及
-> private sync）。在維護者確認公開範圍之前，請勿假設內容僅供私人使用，也請勿
-> 將 secrets、個人資料或未確認授權的素材提交進來。本 README 不改變、也不
-> 判定 repo 的 visibility。
+> **公開 repo：** 維護者已於 2026-12-10 確認本 repo 維持 Public。請勿將
+> secrets、個人資料或未確認授權的素材提交進來。
 
 ## 目錄結構（依目前 repo 內容）
 
@@ -43,10 +41,8 @@ npm start         # node scripts/serve_game.mjs
 npm test          # node --test test/*.test.mjs
 ```
 
-已知限制（2026-12-10，`main` @ `528b819` 本機實測）：1118 個測試中
-1105 通過、13 失敗，失敗為既有問題（與文件/CI 變更無關）。在修復前，
-GitHub Actions 的 CI 預期會呈現失敗，請以失敗清單是否變化來判斷新變更
-是否引入回歸，不要把既有紅燈誤認為新變更造成。
+測試狀態（2026-12-10，Phase 2 修復後）：1151 個測試中 1144 通過、
+0 失敗、7 skipped（缺私有 fixture 時明確 skip，不以刪除測試掩蓋）。
 
 ## Python 研究腳本
 
@@ -66,4 +62,3 @@ python3 -m venv .venv
 - `replica-unknowns.md` 體積大且副檔名與內容格式待確認，整理方式見
   `docs/replica-unknowns-template.md`，未確認消費者前不要搬移或改名。
 - `c__DisplayClass80_0.cs`（0 byte）來源待查核。
-- repo 公開範圍待維護者確認（見上方提醒）。
