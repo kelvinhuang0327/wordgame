@@ -41,6 +41,7 @@
     "analyze:work-resource-keys": "python3 scripts/decode_native_work_resource_keys.py",
     "export:assets": ".venv/bin/python scripts/export_app_assets.py",
     "test": "node --test test/*.test.mjs",
+    "scan:secrets": "python3 scripts/scan_secrets.py",
     "analyze:combat-gofight": "python3 scripts/decode_native_combat_gofight.py",
     "analyze:combat-fightbar-layout": ".venv/bin/python scripts/analyze_native_fightbar_layout.py",
     "analyze:combat-fightbar-rendering": ".venv/bin/python scripts/analyze_native_combat_fightbar_rendering.py",
