@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { advanceNativeLeaveEvent as nativeAdvanceNativeLeaveEvent, advanceSeason as nativeAdvanceSeason, createGame, createNativeAddayGuest as nativeCreateNativeAddayGuest, currentSeasonLabel, getExplorationStatus, getProductionXunCosts, isValidGameSave, loadNativeSaveArchiveAsync, migrateGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, NATIVE_BOOK_WRITE_XUNS, SAVE_KEY, setBookWriter, setExplorationLeader } from '../src/game.mjs';
+import { advanceNativeLeaveEvent as nativeAdvanceNativeLeaveEvent, advanceSeason as nativeAdvanceSeason, createGame, createNativeAddayGuest as nativeCreateNativeAddayGuest, currentSeasonLabel, getExplorationStatus, getNativeMainPeakUpgrade, getProductionXunCosts, isValidGameSave, loadNativeSaveArchiveAsync, migrateGameSave, NATIVE_AGE_TICKS_PER_YEAR, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, NATIVE_BOOK_WRITE_XUNS, SAVE_KEY, setBookWriter, setExplorationLeader } from '../src/game.mjs';
 import { EQUIPMENT_CATEGORIES, EQUIPMENT_TIERS, NATIVE_AUTOSELECT_MODE, NATIVE_EQUIPMENT_EFFECT_LENGTH, NATIVE_FAMILY_NAMES, NATIVE_INITIAL_TRAIT_IDS, NATIVE_INITIAL_TRAIT_GONGDE_ADJUSTMENTS, NATIVE_RESOURCE_LABELS } from '../src/data.mjs';
 import { decodeNativeWorkRoleCode } from '../src/native-roles.mjs';
 import { NATIVE_HELP_CONTENT } from '../src/native-help-content.mjs';
@@ -6503,8 +6503,10 @@ test('overview reproduces the observed block0 main-peak values and native contro
   const before = saved;
   try {
     const freshNativeGame = createGame('新局主峰初始狀態測試', { initialTraits: [] });
-    assert.equal(freshNativeGame.nativeSaveMaps.ints.work0lv, 0,
-      'the missing native work0lv key reads as zero on a fresh start');
+    assert.equal(Object.hasOwn(freshNativeGame.nativeSaveMaps.ints, 'work0lv'), false,
+      'fresh root.startgame does not materialize the missing work0lv key');
+    assert.equal(getNativeMainPeakUpgrade(freshNativeGame).level, 0,
+      'mydicint.get_Item still reads the missing work0lv key as zero');
     saved = JSON.stringify(freshNativeGame);
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'reload' } }) } });
     await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'tab', tab: 'overview' } }) } });

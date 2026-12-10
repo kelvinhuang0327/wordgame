@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { advanceSeason, createGame, isValidGameSave, migrateGameSave } from '../src/game.mjs';
+import { withExplicitTestIntegerRange } from './helpers/native-rng-fixtures.mjs';
 
 function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 } = {}) {
   const state = createGame('event67 驗收');
@@ -69,6 +70,7 @@ function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 
     onevent: false,
     guest: true,
     fami: 2,
+    nativeFlags: [],
     sexCode: 3,
     nativeLevelL: 2,
     nativeLevelS: 0,
@@ -99,7 +101,7 @@ function event67Fixture({ sourceTags = [], candidateSex = 4, candidateLevel = 1 
 
 test('event 67 expiry departs the eligible first friend and records native state and histories', () => {
   const { state, actor, candidate } = event67Fixture();
-  const result = advanceSeason(state, () => 0.99);
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
   const [expiry] = result.nativeGuestEvent67Resolutions;
 
   assert.ok(expiry, JSON.stringify(result.nativeGuestUnresolvedEventExpirations));
@@ -121,7 +123,17 @@ test('event 67 expiry departs the eligible first friend and records native state
     < state.nativeHistoryEvents.findIndex(({ eventId }) => eventId === 74),
   'event-67 history precedes the leavec0 job-vacancy history');
   assert.equal(expiry.candidateResolution.leavec0.status, 'applied-known-leavec0');
-  assert.equal(expiry.guestEventFollowup.status, 'family-seven-gate-noop');
+  assert.deepEqual(expiry.guestEventFollowup, {
+    status: 'scheduled-no-event',
+    scheduled: false,
+    fallbackRoll: Math.fround(0.99),
+    selectorRoll: Math.fround(0.99),
+    eventTime: 7131,
+    eventNum: 0,
+    remainingGuestEventUnknown: false,
+  });
+  assert.equal(actor.eventNum, 0);
+  assert.equal(actor.eventTime, 7131);
   assert.equal(isValidGameSave(state), true);
 
   const reloaded = migrateGameSave(JSON.parse(JSON.stringify(state)));
@@ -173,7 +185,7 @@ test('event 67 preserves relationship effects before invalid master RNG and leav
 
 test('event 67 expiry stops at the native no-candidate result after clearfriends', () => {
   const { state, actor, candidate } = event67Fixture({ candidateSex: 3 });
-  const result = advanceSeason(state, () => 0.99);
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
 
   assert.deepEqual(actor.friends, [], 'clearfriends removes a same-sex friend before event selection');
   assert.equal(candidate.alive, true);
@@ -182,6 +194,57 @@ test('event 67 expiry stops at the native no-candidate result after clearfriends
     expiry.eventNum === 67 && expiry.candidateResolution.status === 'no-friend-after-clearfriends'
   )));
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 follow-up keeps an unknown flag-30 par0 check unresolved', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  actor.nativeFlags = [30];
+  actor.par0 = 999;
+  actor.nativePar0Known = false;
+  actor.nativeRelationshipsKnown = false;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestEvent67Resolutions;
+
+  assert.equal(expiry.status, 'effects-applied-schedule-unknown');
+  assert.equal(expiry.guestEventFollowup.status, 'unknown-par0');
+  assert.equal(actor.eventNum, 67, 'an unresolved checklive gate does not invent a selector result');
+  assert.equal(actor.eventTime, 0);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 does not treat a missing par0 target as dead without complete roster evidence', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  state.nativeImportMetadata = {
+    sourceBuild: '1.368',
+    persons0OrderProvenance: { build: '1.368/4', status: 'unknown' },
+  };
+  actor.nativeFlags = [30];
+  actor.par0 = 0x7ffffffe;
+  actor.nativePar0Known = true;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestEvent67Resolutions;
+
+  assert.equal(expiry.status, 'effects-applied-schedule-unknown');
+  assert.equal(expiry.guestEventFollowup.status, 'unknown-par0-target');
+  assert.equal(actor.eventNum, 67, 'an incomplete dictionary projection cannot prove a missing par0 is absent');
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 treats a known par0 sentinel as checklive false and proceeds to the selector', () => {
+  const { state, actor } = event67Fixture({ candidateSex: 3 });
+  actor.nativeFlags = [30];
+  actor.par0 = -1;
+  actor.nativePar0Known = true;
+
+  const result = advanceSeason(state, withExplicitTestIntegerRange(() => 0.99));
+  const [expiry] = result.nativeGuestKnownNoopEventExpirations;
+
+  assert.equal(expiry.eventNum, 67);
+  assert.equal(expiry.guestEventFollowup.status, 'scheduled-no-event');
+  assert.equal(actor.eventNum, 0);
   assert.equal(isValidGameSave(state), true);
 });
 
@@ -195,6 +258,26 @@ test('event 67 expiry fails closed without mutating when the first friend record
     expiry.eventNum === 67
       && expiry.status === 'expiry-effect-unresolved'
       && expiry.reason === 'event67-clearfriends-inputs-unknown'
+  )));
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 67 preserves clearfriends removals before a later missing friend key', () => {
+  const { state, actor, candidate } = event67Fixture({ candidateSex: 3 });
+  actor.friends = [candidate.id, 0x7ffffffe];
+
+  const result = advanceSeason(state, () => 0.99);
+
+  assert.deepEqual(actor.friends, [0x7ffffffe],
+    'clearfriends removes the known same-sex entry before resolving the later ID');
+  assert.ok(result.nativeGuestUnresolvedEventExpirations.some((expiry) => (
+    expiry.eventNum === 67
+      && expiry.status === 'expiry-effect-unresolved'
+      && expiry.reason === 'event67-clearfriends-inputs-unknown'
+      && expiry.relationshipCleanup.status === 'partial-known-prefix'
+      && expiry.relationshipCleanup.friendsRemoved === 1
+      && expiry.missingPersonId === 0x7ffffffe
   )));
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 67), false);
   assert.equal(isValidGameSave(state), true);

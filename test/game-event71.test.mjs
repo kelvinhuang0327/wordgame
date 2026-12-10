@@ -695,6 +695,28 @@ test('event 71 leaves expiry unresolved when its _partner0 input is missing', ()
   assert.equal(game.disciples.length, discipleCount);
 });
 
+test('event 71 checks a known partner key before drawing sex or creating a person', () => {
+  const { game, source } = event71Fixture();
+  source.nativePartner0Known = true;
+  source.partner0 = 99;
+  game.disciples.splice(1, 1);
+  let draws = 0;
+
+  const resolution = advanceNativeLeaveEvent(game, source, () => {
+    draws += 1;
+    return 0.1;
+  });
+
+  assert.equal(resolution.status, 'expiry-partner-missing');
+  assert.equal(resolution.partner0Id, 99);
+  assert.equal(draws, 0, 'a missing partner key exits before the event-71 sex draw');
+  assert.deepEqual(game.disciples.map(({ id }) => id), [source.id],
+    'a missing partner key exits before root.creatperson is called');
+  assert.deepEqual(game.pendingNativeBirths, []);
+  assert.equal(source.partner0, 99);
+  assert.equal(source.eventTime, 0);
+});
+
 test('advanceSeason dispatches an expired event-71 birth into the persistent decision queue', () => {
   const { game, source } = event71Fixture();
   game.nativeImportMetadata = {

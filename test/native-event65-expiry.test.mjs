@@ -466,7 +466,7 @@ test('event 65 non-family setfriends0 route removes one old friend and stores bo
   assert.equal(isValidGameSave(state), true);
 });
 
-test('event 65 does not partially clear relationships when a referenced friend is missing', () => {
+test('event 65 leaves a first missing friend reference unresolved without relation mutations', () => {
   const { state, actor } = event65Fixture({ friendRoute: true });
   actor.friends = [0x7ffffffe];
 
@@ -482,6 +482,34 @@ test('event 65 does not partially clear relationships when a referenced friend i
     reason: 'event65-clearfriends-inputs-unknown',
     relationshipCleanup: { status: 'unknown-inputs', reason: 'referenced-person-missing' },
   }]);
+  assert.deepEqual(actor.friends, [0x7ffffffe]);
+  assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 65), false);
+  assert.equal(isValidGameSave(state), true);
+});
+
+test('event 65 preserves known clearfriends removals before a later missing friend key', () => {
+  const { state, actor, candidates } = event65Fixture({ friendRoute: true });
+  const deadFriend = candidates[0];
+  deadFriend.alive = false;
+  actor.friends = [deadFriend.id, 0x7ffffffe];
+
+  const result = advanceSeason(state, () => 0.99);
+  const [expiry] = result.nativeGuestUnresolvedEventExpirations;
+
+  assert.deepEqual(expiry, {
+    personId: actor.id,
+    eventNum: 65,
+    eventTime: 0,
+    status: 'expiry-effect-unresolved',
+    knownPrefix: 'person.clearfriends',
+    otherEvent65BranchesUnresolved: true,
+    reason: 'event65-clearfriends-inputs-unknown',
+    relationshipCleanup: {
+      status: 'partial-known-prefix',
+      reason: 'referenced-person-missing',
+      friendsRemoved: 1,
+    },
+  });
   assert.deepEqual(actor.friends, [0x7ffffffe]);
   assert.equal(state.nativeHistoryEvents.some(({ eventId }) => eventId === 65), false);
   assert.equal(isValidGameSave(state), true);
