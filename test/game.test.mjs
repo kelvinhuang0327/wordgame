@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import * as nativeGameApi from '../src/game.mjs';
+// Private research samples are gitignored and absent from a clean checkout;
+// tests that need them skip explicitly instead of failing with ENOENT.
+const PRIVATE_LOCALE_URL = new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url);
+function readPrivateLocale(t) {
+  if (!existsSync(PRIVATE_LOCALE_URL)) {
+    t.skip('private research sample not present in this checkout');
+    return null;
+  }
+  return JSON.parse(readFileSync(PRIVATE_LOCALE_URL, 'utf8'));
+}
+
 import { generateNativePersonName, NATIVE_PERSON_NAME_LISTS } from '../src/native-person-names.mjs';
 import { generateNativeBeanFace, generateNativeEquipmentSoulFace, generateNativePersonAppearance, NATIVE_PERSON_FACE_TABLES } from '../src/native-person-appearance.mjs';
 import { generateNativePersonTags, NATIVE_PERSON_TAG_CHANCES, NATIVE_PERSON_TAG_IDS } from '../src/native-person-tags.mjs';
@@ -4019,8 +4030,9 @@ test('automatic xun breakthrough carries the supplied RNG through death resoluti
   assert.equal(person.agecount, 1);
 });
 
-test('all disciple trait labels and descriptions match the native Traditional Chinese localization', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('all disciple trait labels and descriptions match the native Traditional Chinese localization', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const traitIds = Object.keys(locale)
     .filter((key) => /^tag\d+$/.test(key))
     .map((key) => Number(key.slice(3)))
@@ -4035,8 +4047,9 @@ test('all disciple trait labels and descriptions match the native Traditional Ch
   }
 });
 
-test('native job code families decode to the exact localized title at every range boundary', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('native job code families decode to the exact localized title at every range boundary', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const expected = [
     [-1, '除魔隊隊員'], [0, '無'], [1, '掌門'],
     [2, '伏魔峰峰主'], [3, '神藥峰峰主'], [4, '靈礦峰峰主'], [5, '丹鼎峰峰主'], [6, '百器峰峰主'],
@@ -4877,8 +4890,9 @@ test('native canlvup gate indexes dns.exp by nativeLevelL and fails closed for u
     'missing native _level_l leaves the exact canlvup result unknown and cannot authorize a breakthrough');
 });
 
-test('native combat locations, attack values, reward pairs, and cost tables match extracted evidence', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('native combat locations, attack values, reward pairs, and cost tables match extracted evidence', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const rows = (name) => nativeDataEvidence.nested_tables[name].rows.map((row) => row.values);
   const groups3d = (name) => nativeDataEvidence.nested_tables[name].groups.map((group) => group.rows.map((row) => row.values));
   const fightAttack = nativeDataEvidence.named_direct_dns_fields.find((field) => field.name === 'fightatk').typed_values;
@@ -5226,8 +5240,9 @@ test('guard formation repair reads and updates the retained native money map', (
   assert.equal(roundTrip.maps.floats.get('money'), 0.75);
 });
 
-test('native max-attack formula follows the ARM64 data flow and breakthrough recalculates attack', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('native max-attack formula follows the ARM64 data flow and breakthrough recalculates attack', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const formula = nativeCombatTreatmentEvidence.methods['person.getatkmax'].formula;
   assert.deepEqual(formula.localized_direct_traits, [
     { tag: 1, multiplier_points: 10, localization: locale.tag1c },
@@ -5908,8 +5923,9 @@ test('local xun experience stays estimated and saves validate optional cday stat
   assert.equal(isValidGameSave(saved), false);
 });
 
-test('native pill catalog and all eleven crafting recipes match localization and recovered tables', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('native pill catalog and all eleven crafting recipes match localization and recovered tables', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const rows = (name) => nativeDataEvidence.nested_tables[name].rows.map((row) => row.values);
 
   assert.deepEqual(PILL_CATALOG.map(({ name }) => name), Array.from({ length: 11 }, (_, id) => locale[`dan${id}`]));
@@ -7184,8 +7200,9 @@ test('all eight equipment recipes match native cost and unlock tables and charge
   assert.equal(getEquipmentRecipe(8), null);
 });
 
-test('native equipment categories and randomized effect values follow recovered tables', () => {
-  const locale = JSON.parse(readFileSync(new URL('../research/private/samples/resources.assets-40-af.json', import.meta.url), 'utf8'));
+test('native equipment categories and randomized effect values follow recovered tables', (t) => {
+  const locale = readPrivateLocale(t);
+  if (locale === null) return;
   const effectBase = nativeDataEvidence.named_direct_dns_fields.find((field) => field.name === 'equipeffectbase').typed_values;
   assert.deepEqual(EQUIPMENT_CATEGORIES.map(({ name }) => name), Array.from({ length: 5 }, (_, id) => locale[`equip${id}`]));
   assert.deepEqual(EQUIPMENT_CATEGORIES.map(({ id, subtypes }) => subtypes.map((_, subtypeId) => locale[`equip${id}${subtypeId}`])),
@@ -9674,7 +9691,8 @@ test('imported W6 cwtime reports completed progress separately from unknown equi
     work6tar0time2: worktime - 2.5,
   };
   state.nativeSaveMaps = {
-    flags: {}, floats0: {}, floats, helps: {},
+    // root.cwtime returns before the slot loop unless work6build is set.
+    flags: { work6build: true }, floats0: {}, floats, helps: {},
     ints: { work61lv: 1, work6tar0: 2, work6tar0lv: 1, work6tar0p0: 42, w6: 0 },
     sf: {},
   };
@@ -17007,8 +17025,12 @@ test('event 55 empty-friend fallback does not pre-read actor tags before its per
   assert.equal(result.candidateSearch.status, 'no-candidate');
   assert.equal(result.relationshipCleanup.friendsRemoved, 1);
   assert.deepEqual(actor.friends, []);
-  assert.equal(result.status, 'effects-applied-schedule-unknown',
-    'the empty-friend fallback uses candidate tags and reaches the actor guestevent tail');
+  // The fallback reaches the actor guestevent tail; with known flags and a
+  // 0.99 selector roll it reschedules as no-event, so the status is the
+  // known-schedule native-no-candidate outcome, not schedule-unknown.
+  assert.equal(result.status, 'native-no-candidate');
+  assert.equal(result.guestEventFollowup.status, 'scheduled-no-event');
+  assert.equal(result.guestEventFollowup.eventNum, 0);
 });
 
 test('event 55 with no friends searches persons0 in order, applies the tag-0 threshold and records the gift', () => {
