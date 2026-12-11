@@ -117,7 +117,14 @@ node --test test/replica-partials-classification.test.mjs
   `docs/replica-championship-candidate-flow-evidence.md`（status
   不變，candidate field completeness / Unity RNG parity /
   setjobbts roster 仍未解；entry 歷史 report pin 已登記 drift；
-  genuine_partial 登記進度 14/24，尚餘 10）。
+  genuine_partial 登記進度 14/24，尚餘 10）。Phase 19
+  （2026-12-11）再就其中 `cday_high_realm_lvup` 一項登記
+  report/deadfly 分析/analyzer hash-pin、外部 pin 相符驗證與
+  focused tests 補跑，見
+  `docs/replica-cday-high-realm-lvup-evidence.md`（status 不變，
+  non-guest history/relationship tail / 原版對照 / `.sa` reload
+  仍未解；報告歷史 source pin 已登記 drift；
+  genuine_partial 登記進度 15/24，尚餘 9）。
 
 ## 補證據登記（2026-12-10，可驗證子集）
 
