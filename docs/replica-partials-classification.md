@@ -29,6 +29,13 @@ node --test test/replica-partials-classification.test.mjs
   `native_adday_partner_face_inheritance_refinement`、
   `native_ordered_face_save_queue_validation`。共同缺口：missing/null
   face vector、queue flush/reload、原版存檔接受度未驗證。
+  Phase 14（2026-12-11）已就其中
+  `native_person_adday_missing_face_route` 一項登記九個
+  parent-gate 位址 hash-pin 驗證與 focused tests 補跑，見
+  `docs/replica-adday-missing-face-evidence.md`（status 不變，
+  malformed vector / loadgame queue / RNG parity 仍未驗證；
+  entry 歷史 report pin 已登記 drift；genuine_partial 登記
+  進度 10/24，尚餘 14）。
 - **UI / visual / 原版 runtime（7）**：
   `native_equipment_soul_face_display`、`native_ui_observation_20261029`、
   `native_live_ui_bundle_equivalence_20261029_followup`、
