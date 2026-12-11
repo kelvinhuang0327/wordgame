@@ -110,7 +110,14 @@ node --test test/replica-partials-classification.test.mjs
   `docs/replica-sect-master-handover-evidence.md`（status 不變，
   dictionary slot 身分/enumeration order/dayevent 仍未解；
   `source_hashes` 為 repo 外部來源只登記不查核；
-  genuine_partial 登記進度 9/24，尚餘 15）。
+  genuine_partial 登記進度 9/24，尚餘 15）。Phase 18
+  （2026-12-11）再就其中 `championship_candidate_flow` 一項
+  登記 report/analyzer hash-pin、prize-selector dependency pin
+  相符驗證與 focused tests 補跑，見
+  `docs/replica-championship-candidate-flow-evidence.md`（status
+  不變，candidate field completeness / Unity RNG parity /
+  setjobbts roster 仍未解；entry 歷史 report pin 已登記 drift；
+  genuine_partial 登記進度 14/24，尚餘 10）。
 
 ## 補證據登記（2026-12-10，可驗證子集）
 
