@@ -76,7 +76,13 @@ node --test test/replica-partials-classification.test.mjs
   （status 不變，D11 reaching value 仍未解）。Phase 7（2026-12-11）
   再就 `native_main_peak_upgrade` 一項登記三組證據 hash-pin 驗證
   與 focused tests 補跑，見 `docs/replica-main-peak-evidence.md`
-  （status 不變，原版 App 對照仍 NOT RUN）。
+  （status 不變，原版 App 對照仍 NOT RUN）。Phase 13（2026-12-11）
+  再就其中 `native_sect_master_handover` 一項登記證據/analyzer
+  hash-pin 驗證與 focused test 補跑，見
+  `docs/replica-sect-master-handover-evidence.md`（status 不變，
+  dictionary slot 身分/enumeration order/dayevent 仍未解；
+  `source_hashes` 為 repo 外部來源只登記不查核；
+  genuine_partial 登記進度 9/24，尚餘 15）。
 
 ## 補證據登記（2026-12-10，可驗證子集）
 
