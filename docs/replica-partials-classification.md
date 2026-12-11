@@ -47,7 +47,10 @@ node --test test/replica-partials-classification.test.mjs
   roster 列舉、門檻 reaching value、non-live/in-session 範圍等模型邊界。
   Phase 6（2026-12-11）已就其中 event-148 兩項登記 hash-pin 驗證
   與 focused tests 補跑，見 `docs/replica-event148-evidence.md`
-  （status 不變，D11 reaching value 仍未解）。
+  （status 不變，D11 reaching value 仍未解）。Phase 7（2026-12-11）
+  再就 `native_main_peak_upgrade` 一項登記三組證據 hash-pin 驗證
+  與 focused tests 補跑，見 `docs/replica-main-peak-evidence.md`
+  （status 不變，原版 App 對照仍 NOT RUN）。
 
 ## 補證據登記（2026-12-10，可驗證子集）
 
