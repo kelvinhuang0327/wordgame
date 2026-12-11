@@ -41,7 +41,14 @@ node --test test/replica-partials-classification.test.mjs
   `docs/replica-loadgame-face-restore-evidence.md`（status
   不變，null/missing-key / queue flush-reload / 原版接受度
   仍未驗證；entry 歷史 report pin 已登記 drift；
-  genuine_partial 登記進度 11/24，尚餘 13）。
+  genuine_partial 登記進度 11/24，尚餘 13）。Phase 16
+  （2026-12-11）再就其中
+  `native_disstartgame_founder_face_route` 一項登記兩個
+  callsite 位址 hash-pin 驗證與 focused test 補跑，見
+  `docs/replica-disstartgame-founder-face-evidence.md`（status
+  不變，founder vector 來源 / missing-null lookup / queue
+  flush-reload 仍未驗證；entry 歷史 report pin 已登記 drift；
+  genuine_partial 登記進度 12/24，尚餘 12）。
 - **UI / visual / 原版 runtime（7）**：
   `native_equipment_soul_face_display`、`native_ui_observation_20261029`、
   `native_live_ui_bundle_equivalence_20261029_followup`、
