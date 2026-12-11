@@ -23,8 +23,8 @@ prototype for 建立门派」（套件名稱 `sect-recreation-research`，`priva
 
 ## 本機執行原型（Node）
 
-需求：Node.js（repo 未宣告 `engines`；CI 目前使用 Node 22，本機驗證使用
-Node 24）。原型與測試只用 Node 內建模組，執行前不一定要安裝依賴；
+需求：Node.js（repo 未宣告 `engines`；CI（`.github/workflows/ci.yml`）與本機驗證
+都使用 Node 24）。原型與測試只用 Node 內建模組，執行前不一定要安裝依賴；
 `devDependencies` 中的 `rea-agents` 是研究工具鏈，僅在需要時安裝：
 
 ```sh
@@ -41,6 +41,9 @@ npm start         # node scripts/serve_game.mjs
 ```sh
 npm test          # node --test test/*.test.mjs
 ```
+
+每個 PR 與 main 的推送都會由 GitHub Actions 跑 `npm test` 和
+`python3 scripts/scan_secrets.py`。
 
 測試狀態（2026-12-10，Phase 2 修復後）：1151 個測試中 1144 通過、
 0 失敗、7 skipped（缺私有 fixture 時明確 skip，不以刪除測試掩蓋）。
