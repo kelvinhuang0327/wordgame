@@ -45,6 +45,12 @@ node --test test/replica-partials-classification.test.mjs
   驗證與 focused tests 補跑，見
   `docs/replica-equipment-soul-face-evidence.md`（status 不變，
   pixel parity 仍未驗證；報告歷史 source pin 已登記 drift）。
+  Phase 10（2026-12-11）再就其中
+  `prototype_native_overview_visual_revision_20261101` 一項登記
+  五組截圖 hash-pin 驗證與 focused tests 補跑，見
+  `docs/replica-overview-visual-revision-evidence.md`（status
+  不變，full gameplay / pixel parity 仍未驗證；歷史 source pin
+  已登記 drift）。
 - **gameplay model / roster / threshold（9）**：
   `native_championship_master_eligibility`、`championship_candidate_flow`、
   `native_main_peak_upgrade`、`cday_high_realm_lvup`、
