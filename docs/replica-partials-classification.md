@@ -40,7 +40,11 @@ node --test test/replica-partials-classification.test.mjs
   Phase 8（2026-12-11）已就其中 `native_ui_observation_20261029`
   一項登記三組證據 hash-pin 驗證與 focused test 補跑，見
   `docs/replica-ui-observation-evidence.md`（status 不變，money
-  trend arrow caller 仍未解）。
+  trend arrow caller 仍未解）。Phase 9（2026-12-11）再就其中
+  `native_equipment_soul_face_display` 一項登記報告 hash-pin
+  驗證與 focused tests 補跑，見
+  `docs/replica-equipment-soul-face-evidence.md`（status 不變，
+  pixel parity 仍未驗證；報告歷史 source pin 已登記 drift）。
 - **gameplay model / roster / threshold（9）**：
   `native_championship_master_eligibility`、`championship_candidate_flow`、
   `native_main_peak_upgrade`、`cday_high_realm_lvup`、
