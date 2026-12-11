@@ -56,6 +56,13 @@ node --test test/replica-partials-classification.test.mjs
   `docs/replica-overview-order-evidence.md`（status 不變，
   same-save / block0 位置仍未驗證；歷史 source pin 已登記
   drift；genuine_partial 登記進度 7/24，尚餘 17）。
+  Phase 12（2026-12-11）再就其中
+  `native_exile_shared_showask_ui_observation_20261029` 一項
+  登記截圖 hash-pin 驗證與 focused tests 補跑，見
+  `docs/replica-exile-showask-evidence.md`（status 不變，
+  exile-specific live behavior 仍未觸發；UnityFramework pin
+  為 repo 外部二進位只登記不查核；genuine_partial 登記
+  進度 8/24，尚餘 16）。
 - **gameplay model / roster / threshold（9）**：
   `native_championship_master_eligibility`、`championship_candidate_flow`、
   `native_main_peak_upgrade`、`cday_high_realm_lvup`、
