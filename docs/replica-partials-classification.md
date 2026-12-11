@@ -45,6 +45,9 @@ node --test test/replica-partials-classification.test.mjs
   `native_adday_no_partner_gate_analysis_20261101`、
   `native_persons_dictionary_insertion_chronology_20261111`。共同缺口：
   roster 列舉、門檻 reaching value、non-live/in-session 範圍等模型邊界。
+  Phase 6（2026-12-11）已就其中 event-148 兩項登記 hash-pin 驗證
+  與 focused tests 補跑，見 `docs/replica-event148-evidence.md`
+  （status 不變，D11 reaching value 仍未解）。
 
 ## 補證據登記（2026-12-10，可驗證子集）
 
