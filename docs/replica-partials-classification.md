@@ -37,6 +37,10 @@ node --test test/replica-partials-classification.test.mjs
   `prototype_native_overview_order_20261101`、
   `prototype_native_overview_visual_revision_20261101`。共同缺口：
   需受控原版 App 操作/同存檔對照，本 repo 測試無法單獨關閉。
+  Phase 8（2026-12-11）已就其中 `native_ui_observation_20261029`
+  一項登記三組證據 hash-pin 驗證與 focused test 補跑，見
+  `docs/replica-ui-observation-evidence.md`（status 不變，money
+  trend arrow caller 仍未解）。
 - **gameplay model / roster / threshold（9）**：
   `native_championship_master_eligibility`、`championship_candidate_flow`、
   `native_main_peak_upgrade`、`cday_high_realm_lvup`、
