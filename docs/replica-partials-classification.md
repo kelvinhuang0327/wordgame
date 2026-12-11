@@ -48,7 +48,15 @@ node --test test/replica-partials-classification.test.mjs
   `docs/replica-disstartgame-founder-face-evidence.md`（status
   不變，founder vector 來源 / missing-null lookup / queue
   flush-reload 仍未驗證；entry 歷史 report pin 已登記 drift；
-  genuine_partial 登記進度 12/24，尚餘 12）。
+  genuine_partial 登記進度 12/24，尚餘 12）。Phase 17
+  （2026-12-11）再就其中
+  `native_person_adday_existing_face_requeue` 一項登記四條
+  route 位址 hash-pin 驗證與 focused tests 補跑，見
+  `docs/replica-adday-existing-face-requeue-evidence.md`（status
+  不變，null/missing queue payload / order-multiplicity /
+  flush-reload 仍未建模；entry 歷史 report pin 已登記 drift；
+  entry `person.adday()` 與報告 `person.addday()` 拼寫差異
+  如實登記；genuine_partial 登記進度 13/24，尚餘 11）。
 - **UI / visual / 原版 runtime（7）**：
   `native_equipment_soul_face_display`、`native_ui_observation_20261029`、
   `native_live_ui_bundle_equivalence_20261029_followup`、
