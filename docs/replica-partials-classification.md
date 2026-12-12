@@ -10,6 +10,11 @@ python3 scripts/classify_replica_partials.py --json   # 機器可讀
 node --test test/replica-partials-classification.test.mjs
 ```
 
+2026-12-12 起：`replica-unknowns.md` 所有 entry（含全部 43 個 PARTIAL）
+引用的 repo 檔案，由 `test/replica-unknowns-references.test.mjs` 一次
+檢查是否存在。不再為單一 PARTIAL 項目新增專屬 verifier；要推進某一項，
+請直接補實作或原版驗證。
+
 ## 分類規則與統計（2026-12-10 解析 `main` 快照）
 
 | 類別 | 數量 | 判定 | 意義 |

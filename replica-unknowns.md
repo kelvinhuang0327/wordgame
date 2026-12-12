@@ -28074,7 +28074,7 @@
       "evidence": [
         "research/evidence/reports/20261111-sparse-repair-person-archive-candidate.md",
         "research/evidence/native-person-constructor-defaults-analysis.json",
-        "research/evidence/native-save-relationship-list-projection.md",
+        "research/evidence/reports/20261111-native-save-relationship-list-projection.md",
         "research/evidence/replica-matrix.csv",
         "src/native-archive-view.mjs",
         "test/native-save-import.test.mjs",
@@ -28287,7 +28287,6 @@
       "change": "Row 24 event-57 shared guest-event tail was revalidated through its pinned dispatch evidence and focused expiry/UI regressions.",
       "regression": "Event-57 expiry tests pass 2/2; UI test passes 1/1; event-56 analyzer confirms dispatch/shared-tail evidence.",
       "evidence": [
-        "research/evidence/reports/20261111-event57-revalidation.md",
         "research/evidence/native-guest-event57-expiry-disassembly.txt",
         "scripts/analyze_native_guest_event56_expiry.py",
         "research/evidence/native-guest-event56-expiry-analysis.json",
