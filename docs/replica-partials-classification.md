@@ -37,27 +37,27 @@ node --test test/replica-partials-classification.test.mjs
   Phase 14（2026-12-11）已就其中
   `native_person_adday_missing_face_route` 一項登記九個
   parent-gate 位址 hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-adday-missing-face-evidence.md`（status 不變，
+  `replica-adday-missing-face-evidence`（已退役，見 git 歷史）（status 不變，
   malformed vector / loadgame queue / RNG parity 仍未驗證；
   entry 歷史 report pin 已登記 drift；genuine_partial 登記
   進度 10/24，尚餘 14）。Phase 15（2026-12-11）再就其中
   `native_root_loadgame_face_restore_route` 一項登記六個
   callsite 位址 hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-loadgame-face-restore-evidence.md`（status
+  `replica-loadgame-face-restore-evidence`（已退役，見 git 歷史）（status
   不變，null/missing-key / queue flush-reload / 原版接受度
   仍未驗證；entry 歷史 report pin 已登記 drift；
   genuine_partial 登記進度 11/24，尚餘 13）。Phase 16
   （2026-12-11）再就其中
   `native_disstartgame_founder_face_route` 一項登記兩個
   callsite 位址 hash-pin 驗證與 focused test 補跑，見
-  `docs/replica-disstartgame-founder-face-evidence.md`（status
+  `replica-disstartgame-founder-face-evidence`（已退役，見 git 歷史）（status
   不變，founder vector 來源 / missing-null lookup / queue
   flush-reload 仍未驗證；entry 歷史 report pin 已登記 drift；
   genuine_partial 登記進度 12/24，尚餘 12）。Phase 17
   （2026-12-11）再就其中
   `native_person_adday_existing_face_requeue` 一項登記四條
   route 位址 hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-adday-existing-face-requeue-evidence.md`（status
+  `replica-adday-existing-face-requeue-evidence`（已退役，見 git 歷史）（status
   不變，null/missing queue payload / order-multiplicity /
   flush-reload 仍未建模；entry 歷史 report pin 已登記 drift；
   entry `person.adday()` 與報告 `person.addday()` 拼寫差異
@@ -72,27 +72,27 @@ node --test test/replica-partials-classification.test.mjs
   需受控原版 App 操作/同存檔對照，本 repo 測試無法單獨關閉。
   Phase 8（2026-12-11）已就其中 `native_ui_observation_20261029`
   一項登記三組證據 hash-pin 驗證與 focused test 補跑，見
-  `docs/replica-ui-observation-evidence.md`（status 不變，money
+  `replica-ui-observation-evidence`（已退役，見 git 歷史）（status 不變，money
   trend arrow caller 仍未解）。Phase 9（2026-12-11）再就其中
   `native_equipment_soul_face_display` 一項登記報告 hash-pin
   驗證與 focused tests 補跑，見
-  `docs/replica-equipment-soul-face-evidence.md`（status 不變，
+  `replica-equipment-soul-face-evidence`（已退役，見 git 歷史）（status 不變，
   pixel parity 仍未驗證；報告歷史 source pin 已登記 drift）。
   Phase 10（2026-12-11）再就其中
   `prototype_native_overview_visual_revision_20261101` 一項登記
   五組截圖 hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-overview-visual-revision-evidence.md`（status
+  `replica-overview-visual-revision-evidence`（已退役，見 git 歷史）（status
   不變，full gameplay / pixel parity 仍未驗證；歷史 source pin
   已登記 drift）。Phase 11（2026-12-11）再就其中
   `prototype_native_overview_order_20261101` 一項登記三組截圖
   hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-overview-order-evidence.md`（status 不變，
+  `replica-overview-order-evidence`（已退役，見 git 歷史）（status 不變，
   same-save / block0 位置仍未驗證；歷史 source pin 已登記
   drift；genuine_partial 登記進度 7/24，尚餘 17）。
   Phase 12（2026-12-11）再就其中
   `native_exile_shared_showask_ui_observation_20261029` 一項
   登記截圖 hash-pin 驗證與 focused tests 補跑，見
-  `docs/replica-exile-showask-evidence.md`（status 不變，
+  `replica-exile-showask-evidence`（已退役，見 git 歷史）（status 不變，
   exile-specific live behavior 仍未觸發；UnityFramework pin
   為 repo 外部二進位只登記不查核；genuine_partial 登記
   進度 8/24，尚餘 16）。
@@ -105,28 +105,28 @@ node --test test/replica-partials-classification.test.mjs
   `native_persons_dictionary_insertion_chronology_20261111`。共同缺口：
   roster 列舉、門檻 reaching value、non-live/in-session 範圍等模型邊界。
   Phase 6（2026-12-11）已就其中 event-148 兩項登記 hash-pin 驗證
-  與 focused tests 補跑，見 `docs/replica-event148-evidence.md`
+  與 focused tests 補跑，見 `replica-event148-evidence`（已退役，見 git 歷史）
   （status 不變，D11 reaching value 仍未解）。Phase 7（2026-12-11）
   再就 `native_main_peak_upgrade` 一項登記三組證據 hash-pin 驗證
-  與 focused tests 補跑，見 `docs/replica-main-peak-evidence.md`
+  與 focused tests 補跑，見 `replica-main-peak-evidence`（已退役，見 git 歷史）
   （status 不變，原版 App 對照仍 NOT RUN）。Phase 13（2026-12-11）
   再就其中 `native_sect_master_handover` 一項登記證據/analyzer
   hash-pin 驗證與 focused test 補跑，見
-  `docs/replica-sect-master-handover-evidence.md`（status 不變，
+  `replica-sect-master-handover-evidence`（已退役，見 git 歷史）（status 不變，
   dictionary slot 身分/enumeration order/dayevent 仍未解；
   `source_hashes` 為 repo 外部來源只登記不查核；
   genuine_partial 登記進度 9/24，尚餘 15）。Phase 18
   （2026-12-11）再就其中 `championship_candidate_flow` 一項
   登記 report/analyzer hash-pin、prize-selector dependency pin
   相符驗證與 focused tests 補跑，見
-  `docs/replica-championship-candidate-flow-evidence.md`（status
+  `replica-championship-candidate-flow-evidence`（已退役，見 git 歷史）（status
   不變，candidate field completeness / Unity RNG parity /
   setjobbts roster 仍未解；entry 歷史 report pin 已登記 drift；
   genuine_partial 登記進度 14/24，尚餘 10）。Phase 19
   （2026-12-11）再就其中 `cday_high_realm_lvup` 一項登記
   report/deadfly 分析/analyzer hash-pin、外部 pin 相符驗證與
   focused tests 補跑，見
-  `docs/replica-cday-high-realm-lvup-evidence.md`（status 不變，
+  `replica-cday-high-realm-lvup-evidence`（已退役，見 git 歷史）（status 不變，
   non-guest history/relationship tail / 原版對照 / `.sa` reload
   仍未解；報告歷史 source pin 已登記 drift；
   genuine_partial 登記進度 15/24，尚餘 9）。

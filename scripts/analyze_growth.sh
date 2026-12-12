@@ -24,6 +24,6 @@ sh "$project_root/scripts/run_cpp2il.sh" \
 
 python3 "$project_root/scripts/extract_static_game_data.py"
 
-.venv/bin/python "$project_root/scripts/extract_person_growth_evidence.py" \
+"$project_root/scripts/py" "$project_root/scripts/extract_person_growth_evidence.py" \
   --cpp2il-output "$output" \
   --declarations-output "$declarations"

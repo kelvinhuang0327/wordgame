@@ -1,0 +1,8 @@
+#!/bin/sh
+# One Python launcher for npm scripts: the project venv when it exists
+# (research deps such as UnityPy), otherwise python3 on PATH.
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -x "$root/.venv/bin/python" ]; then
+  exec "$root/.venv/bin/python" "$@"
+fi
+exec python3 "$@"
