@@ -32,8 +32,12 @@ if json.loads((report_root / "artifacts/http-check-final.json").read_text(encodi
     failures.append("HTTP evidence is not passing")
 if json.loads((report_root / "artifacts/syntax-check-final.json").read_text(encoding="utf-8"))["failures"]:
     failures.append("syntax evidence contains failures")
-if pathlib.Path("research/evidence/validation.json").read_bytes() != pathlib.Path("research/evidence/replica-unknowns.md").read_bytes():
-    failures.append("validation mirror differs from validation.json")
+# validation.json is the single source; the old research/evidence/replica-unknowns.md
+# byte-for-byte mirror was removed and its citations resolve to validation.json.
+if not isinstance(json.loads((project_root / "research/evidence/validation.json").read_text(encoding="utf-8")), dict):
+    failures.append("research/evidence/validation.json is not a JSON object")
+if (project_root / "research/evidence/replica-unknowns.md").exists():
+    failures.append("research/evidence/replica-unknowns.md duplicates validation.json; keep validation.json as the single source")
 if len(json.loads((report_root / "bugs.json").read_text(encoding="utf-8"))["resolved_validation_issues"]) != 7:
     failures.append("resolved validation issue triage is incomplete")
 

@@ -307,7 +307,6 @@ validation["latest_incremental_validation"] = {
 validation["incremental_validation_history"].append(validation["latest_incremental_validation"])
 rendered_validation = json.dumps(validation, ensure_ascii=False, indent=2) + "\n"
 validation_path.write_text(rendered_validation, encoding="utf-8")
-(project_root / "research/evidence/replica-unknowns.md").write_text(rendered_validation, encoding="utf-8")
 
 commands = f"""# Command ledger
 
