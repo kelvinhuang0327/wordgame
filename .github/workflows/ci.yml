@@ -32,5 +32,9 @@ jobs:
       # Tests use only Node built-ins, so no npm install is needed.
       - name: Test
         run: npm test
+      - name: Tests must not change the working tree
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
       - name: Scan tracked files for secrets
         run: python3 -B scripts/scan_secrets.py
