@@ -14,12 +14,18 @@ function* strings(value) {
   else if (value && typeof value === 'object') for (const item of Object.values(value)) yield* strings(item);
 }
 
+// Retired duplicate paths whose citations resolve to their single source.
+// research/evidence/replica-unknowns.md was a byte-for-byte copy of validation.json.
+const aliases = new Map([
+  ['research/evidence/replica-unknowns.md', 'research/evidence/validation.json'],
+]);
+
 const citedPaths = (entry) => {
   const paths = new Set();
   for (const text of strings(entry)) {
     for (const raw of text.split(/[\s,;()[\]|]+/)) {
       const token = raw.replace(/[`'"]/g, '').split('#')[0].replace(/\.+$/, '');
-      if (pathToken.test(token) && !token.startsWith('research/private/')) paths.add(token);
+      if (pathToken.test(token) && !token.startsWith('research/private/')) paths.add(aliases.get(token) ?? token);
     }
   }
   return paths;
@@ -53,6 +59,15 @@ test('path extraction handles the registry citation forms', () => {
     ['research/private/runtime/home.png', []],
     ['.research-cache/cpp2il-isil/root.txt', []],
     ['tools/call', []],
+    ['research/evidence/replica-unknowns.md', ['research/evidence/validation.json']],
+    ['research/evidence/replica-unknowns.md research/evidence/validation.json', ['research/evidence/validation.json']],
   ];
   for (const [text, expected] of cases) assert.deepEqual([...citedPaths({ text })], expected, text);
+});
+
+test('each retired duplicate is gone and its single source exists', () => {
+  for (const [retired, source] of aliases) {
+    assert.equal(existsSync(new URL(retired, root)), false, `${retired} must not be re-added as a copy of ${source}`);
+    assert.ok(existsSync(new URL(source, root)), `${source} is missing`);
+  }
 });
