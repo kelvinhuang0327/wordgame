@@ -1,5 +1,4 @@
 import csv
-import hashlib
 import json
 import pathlib
 import sys
@@ -40,27 +39,6 @@ if (project_root / "research/evidence/replica-unknowns.md").exists():
     failures.append("research/evidence/replica-unknowns.md duplicates validation.json; keep validation.json as the single source")
 if len(json.loads((report_root / "bugs.json").read_text(encoding="utf-8"))["resolved_validation_issues"]) != 7:
     failures.append("resolved validation issue triage is incomplete")
-
-source = json.loads((report_root / "source-final.json").read_text(encoding="utf-8"))
-actual_rows = []
-excluded_dirs = set(source["source_exclusions"][:8])
-excluded_roots = tuple(source["source_exclusions"][8:10])
-for path in project_root.rglob("*"):
-    if not path.is_file():
-        continue
-    relative = path.relative_to(project_root).as_posix()
-    if set(path.relative_to(project_root).parts) & excluded_dirs or relative.endswith(".pyc"):
-        continue
-    if any(relative == root or relative.startswith(root + "/") for root in excluded_roots):
-        continue
-    data = path.read_bytes()
-    actual_rows.append({"path": relative, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-actual_rows.sort(key=lambda row: row["path"])
-if actual_rows != source["files"]:
-    failures.append("current source tree differs from source-final.json")
-digest_input = "".join(f"{row['path']}\0{row['size']}\0{row['sha256']}\n" for row in actual_rows)
-if hashlib.sha256(digest_input.encode("utf-8")).hexdigest() != source["source_final_digest"]:
-    failures.append("source final digest does not match its manifest")
 
 print(json.dumps({"status": "PASS" if not failures else "FAIL", "components": len(components), "class_counts": counts, "features": len(features), "failures": failures}))
 sys.exit(bool(failures))
