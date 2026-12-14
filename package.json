@@ -134,6 +134,6 @@
     "analyze:startgame-static-consumers": "scripts/py -B scripts/analyze_native_person_constructor_defaults.py && python3 -B scripts/analyze_native_startgame_static_consumers.py"
   },
   "devDependencies": {
-    "rea-agents": "6.8.0"
+    "rea-agents": "7.1.0"
   }
 }
