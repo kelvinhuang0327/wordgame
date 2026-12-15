@@ -95,7 +95,6 @@ run-direct-scripts.mjs
 run-probes.mjs
 seal_report.py
 source-baseline.json
-source-final.json
 syntax-check.py
 test-matrix.csv
 test_native_save_directory.mjs

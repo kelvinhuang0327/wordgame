@@ -42,8 +42,6 @@ final_rows = scan_source()
 final_digest = manifest_digest(final_rows)
 old_by_path = {row["path"]: row for row in baseline_rows}
 new_by_path = {row["path"]: row for row in final_rows}
-added = sorted(new_by_path.keys() - old_by_path.keys())
-removed = sorted(old_by_path.keys() - new_by_path.keys())
 changed = sorted(path for path in old_by_path.keys() & new_by_path.keys()
                  if old_by_path[path]["sha256"] != new_by_path[path]["sha256"])
 
@@ -52,17 +50,6 @@ baseline["source_baseline_digest"] = baseline_digest
 baseline["digest_algorithm"] = manifest_algorithm
 baseline["source_file_count"] = len(baseline_rows)
 baseline_path.write_text(json.dumps(baseline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-(report_root / "source-final.json").write_text(json.dumps({
-    "source_root": str(project_root),
-    "source_file_count": len(final_rows),
-    "source_final_digest": final_digest,
-    "digest_algorithm": manifest_algorithm,
-    "source_exclusions": sorted(excluded_dirs) + list(excluded_roots) + ["*.pyc"],
-    "added_paths": added,
-    "removed_paths": removed,
-    "changed_paths": changed,
-    "files": final_rows,
-}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 environment_path = report_root / "environment.json"
 environment = json.loads(environment_path.read_text(encoding="utf-8"))
