@@ -131,7 +131,8 @@
     "analyze:overview-help": "scripts/py -B scripts/analyze_native_overview_help.py",
     "analyze:native-float-format": "python3 -B scripts/analyze_native_float_number_format.py",
     "analyze:root-effect": "python3 -B scripts/analyze_native_root_effect.py",
-    "analyze:startgame-static-consumers": "scripts/py -B scripts/analyze_native_person_constructor_defaults.py && python3 -B scripts/analyze_native_startgame_static_consumers.py"
+    "analyze:startgame-static-consumers": "scripts/py -B scripts/analyze_native_person_constructor_defaults.py && python3 -B scripts/analyze_native_startgame_static_consumers.py",
+    "seal:coverage": "python3 -B scripts/seal_report.py coverage"
   },
   "devDependencies": {
     "rea-agents": "7.1.0"

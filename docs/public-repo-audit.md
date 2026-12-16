@@ -61,3 +61,53 @@ credentials; the content scan above found no credential-shaped values.
 - Recommended going forward: run `npm run scan:secrets` before pushing
   new research evidence, and keep private fixtures under
   `research/private/` (already ignored).
+
+## Re-check 2026-12-16 (W3/W5/W6)
+
+Base: `main` at `fe67e95` (929 tracked files; visibility remains Public by
+owner decision, unchanged here).
+
+### W3 — sensitive-content re-scan
+
+Independent pattern scan of all 929 files (879 text, 50 binary skipped):
+private keys, AWS/GitHub/Slack/Google tokens, and JWTs: **0 findings**.
+One credential-assignment hit is the synthetic fixture in
+`test/secret-scan.test.mjs`. Non-credential exposure to be aware of, already
+public and not reproduced here: absolute local paths (`/Users/...`) appear
+281 times across 47 files (mostly research evidence), and 5 email-shaped
+strings at one consumer mail domain appear in 4 evidence JSON files
+(apparently third-party game metadata; owner to confirm they are not
+personal). Pattern scanning cannot prove absence; binary files and git
+history remain out of scope.
+
+### W5 — seal coverage inventory
+
+`research/evidence/reports/` has 120 entries: 118 loose `.md` reports
+(unsealed by design) and 2 sealed directories. Verify with the new
+general tool (below):
+
+- `20261023-validation-02`: 24 ok, 0 mismatch — seal intact.
+- `20261023-validation-01`: 101 ok, **2 mismatch**
+  (`finalize_report.py`, `verify_report.py` changed after sealing),
+  0 missing, 0 unlisted. This drift is surfaced, not resealed over:
+  resealing would legitimize unexplained changes. Owner should confirm
+  the script edits are intended, then reseal (W6).
+
+### W6 — reseal procedure
+
+`scripts/seal_report.py` generalizes the per-report seal scripts:
+
+```sh
+python3 -B scripts/seal_report.py coverage            # inventory + verify all
+python3 -B scripts/seal_report.py verify <report-dir> # check one seal
+python3 -B scripts/seal_report.py seal <report-dir>   # (re)write MANIFEST/SHA256SUMS
+# or: npm run seal:coverage
+```
+
+Procedure: (1) run `verify`/`coverage` first and explain every
+MISMATCH/MISSING/UNLISTED line — never reseal over unexplained drift;
+(2) once drift is confirmed intended, run `seal` (rewrites only
+`MANIFEST.txt`/`SHA256SUMS.txt`, never payload); (3) re-run `verify`
+and require exit 0; (4) commit payload and seal files together.
+New report directories should be sealed before commit; loose `.md`
+reports stay unsealed.
