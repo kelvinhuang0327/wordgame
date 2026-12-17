@@ -111,3 +111,58 @@ MISMATCH/MISSING/UNLISTED line — never reseal over unexplained drift;
 and require exit 0; (4) commit payload and seal files together.
 New report directories should be sealed before commit; loose `.md`
 reports stay unsealed.
+
+## W7/W8 re-check 2026-12-16 (seal negative drill + test baseline)
+
+Base: `main` at `69e4ab0`. Nothing was resealed in this re-check.
+
+Correction to W5 above: that section was written against `fe67e95`,
+before PR #37 (`607ed7c`) resealed `20261023-validation-01` and added
+the CI seal gate (`test/evidence-seals.test.mjs`). Current coverage:
+
+- `20261023-validation-01`: 102 ok, 0 mismatch, 0 missing, 0 unlisted.
+- `20261023-validation-02`: 24 ok, 0 mismatch, 0 missing, 0 unlisted.
+
+### W7 — seal negative drill
+
+One-byte / one-line tampering after sealing, automated table-driven in
+`test/seal-report.test.mjs` (14 drill cases; all must exit 1):
+
+| Tamper | Before | After |
+| --- | --- | --- |
+| 1-byte flip, text/binary payload (same length) | `MISMATCH`, exit 1 | same |
+| 1-byte flip in `MANIFEST.txt`; 1 hex digit in `SHA256SUMS.txt` | `MISMATCH`, exit 1 | same |
+| Payload line deleted from `SHA256SUMS.txt` | `UNLISTED`, exit 1 | same |
+| `MANIFEST.txt` line deleted from `SHA256SUMS.txt` | **exit 0 (hole)** | `UNLISTED MANIFEST.txt`, exit 1 |
+| Duplicate `SHA256SUMS.txt` line | **exit 0 (hole)** | `DUPLICATE`, exit 1 |
+| Malformed `SHA256SUMS.txt` line | traceback, exit 1 | `MALFORMED`, exit 1 |
+| `../` or absolute-path entry (hash correct) | **exit 0 (hole)** | `INVALID-PATH`, exit 1 |
+| Manifest listing edited to hide a payload file, manifest hash fixed up | **exit 0 (hole)** | `MANIFEST-DRIFT`, exit 1 |
+| Payload replaced by symlink to identical content | **exit 0 (hole)** | `SYMLINK`, exit 1 |
+| Empty directory / empty `SHA256SUMS.txt` (vacuous seal) | **exit 0 (hole)** | seal refused; `EMPTY`, exit 1 |
+| 1-byte flip in a copy of real `20261023-validation-02/report.md` | — | `23 ok, 1 mismatch`, exit 1; original untouched |
+
+Fix: `scripts/seal_report.py` `verify` is now fail-closed about the
+seal's own structure (strict line format, no duplicates, paths stay
+inside the report, `MANIFEST.txt` must be listed and its listing must
+equal the payload on disk, no symlinked payload, no vacuous seal);
+`seal` refuses empty or symlinked-payload directories. Both real seals
+still verify clean. Limit: the seal is tamper-evidence against the
+committed `SHA256SUMS.txt`, not a signature — rewriting payload and
+seal together is only caught by reviewing the diff.
+
+### W8 — test baseline
+
+`npm test` on Node v24.22.1, no `npm ci` (built-ins only):
+
+| Point | Tests | Pass | Fail | Skipped | Todo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P0 (as recorded in the 2026-12-16 re-analysis; total not recorded) | — | — | 13 | — | — |
+| `main` `69e4ab0`, before W7 | 1179 | 1172 | 0 | 7 | 0 |
+| After W7 drill (+14 tests) | 1193 | 1186 | 0 | 7 | 0 |
+
+The 13 P0 failures are gone: 0 fail at `69e4ab0` and after W7. The 7
+skips are unchanged and explicit: 6 need a private research sample and
+1 needs exported face assets, neither present in a public checkout.
+Full-suite duration ~24 s before W7. CI additionally requires a clean
+`git status --porcelain` after tests and a clean secret scan.
