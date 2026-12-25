@@ -135,6 +135,6 @@
     "seal:coverage": "python3 -B scripts/seal_report.py coverage"
   },
   "devDependencies": {
-    "rea-agents": "7.1.0"
+    "rea-agents": "7.2.0"
   }
 }
