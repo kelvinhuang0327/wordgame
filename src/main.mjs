@@ -95,6 +95,7 @@ import { createNativeTimeLoop } from './native-time-loop.mjs';
 import { nativeEvent51PromptDisplay } from './native-event51-display.mjs';
 import { nativeEvent71PromptDisplay } from './native-event71-display.mjs';
 import { nativeEvent81PromptDisplay, nativeEvent113PromptDisplay } from './native-event81-113-display.mjs';
+import { getNextStepAdvice, getStarterChecklist } from './next-step-advice.mjs';
 
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
@@ -110,7 +111,30 @@ const tabs = [
   { id: 'settings', label: '設置與存檔', navLabel: '設置', icon: '⚙' },
 ];
 
+// Display preference only: kept apart from the save so exports, imports and
+// save validation never see it.
+const STARTER_CHECKLIST_KEY = 'wordgame-ui-starter-checklist-v1';
+// Where a data-focus jump lands; the first visible match wins.
+const FOCUS_TARGETS = Object.freeze({
+  'book-writer': ['[data-book-writer]'],
+  'next-season': ['.app-header__mobile-action [data-action="next-season"]', '.time-control'],
+  'pending-choice': ['.native-choice-panel button', '.native-championship-entered'],
+  'next-steps': ['.next-step-panel'],
+  'starter-checklist-setting': ['[data-starter-checklist-setting]'],
+  'sect-master': ['[data-sect-master]'],
+  'exploration-team': ['.exploration-party'],
+  'market-goods': ['.native-market-groups'],
+  assignments: ['.assignment-panel'],
+  'main-peak': ['.native-main-peak-upgrade'],
+  gongde: ['.native-gongde-facilities'],
+  'work-unlock': ['.native-work-building-panel'],
+  'guard-formation': ['.guard-formation-panel'],
+  ...Object.fromEntries(['herbs', 'mining', 'alchemy', 'forge'].map((jobId) => [`work-manager-${jobId}`, [`[data-work-manager="${jobId}"]`]])),
+  ...Object.fromEntries(['guard', 'alchemy', 'forge'].map((jobId) => [`work-building-${jobId}`, [`[data-job-card="${jobId}"]`]])),
+});
+
 let game = loadSavedGame();
+let starterChecklistOpen = readStarterChecklistOpen();
 // The native main loop redraws the calendar before root.addday increments
 // ints["time"]. Keep the visible date separate from the committed save time.
 let displayedNativeDate = game ? currentSeasonLabel(game) : null;
@@ -422,6 +446,35 @@ function announce(message, kind = 'info') {
   toast.className = `toast toast--visible toast--${kind}`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3300);
+}
+
+function readStarterChecklistOpen() {
+  try {
+    return globalThis.localStorage?.getItem(STARTER_CHECKLIST_KEY) === 'open';
+  } catch {
+    return false;
+  }
+}
+
+function setStarterChecklistOpen(open) {
+  starterChecklistOpen = open;
+  try {
+    globalThis.localStorage?.setItem(STARTER_CHECKLIST_KEY, open ? 'open' : 'closed');
+  } catch {
+    // Storage is full or blocked: the choice still holds until the page reloads.
+  }
+}
+
+function focusTarget(name) {
+  for (const selector of FOCUS_TARGETS[name] ?? []) {
+    const node = app.querySelector(selector);
+    if (!node || node.offsetParent === null) continue;
+    // Panels are not focusable on their own; let keyboard users continue from here.
+    if (!(node.tabIndex >= 0)) node.tabIndex = -1;
+    node.focus();
+    node.scrollIntoView?.({ block: 'start' });
+    return;
+  }
 }
 
 function commit(message, kind = 'success') {
@@ -1874,13 +1927,34 @@ function overviewCombatPanel() {
   </section>`;
 }
 
+function nextStepButton({ tab, section, cta, title }) {
+  return `<button class="button button--quiet button--small" data-action="tab" data-tab="${tab}" data-focus="${section}" aria-label="${escapeHtml(`${cta}：${title}`)}">${escapeHtml(cta)} <span>→</span></button>`;
+}
+
+function nextStepPanel() {
+  const rows = getNextStepAdvice(game).map((advice) => `<li class="next-step" data-next-step="${advice.id}"><div><b>${escapeHtml(advice.title)}</b><p>${escapeHtml(advice.reason)}</p></div>${nextStepButton(advice)}</li>`).join('');
+  return `<section class="panel next-step-panel" aria-labelledby="next-step-title"><div class="panel-heading"><h2 id="next-step-title">接下來做什麼</h2></div><ol class="next-step-list">${rows}</ol></section>`;
+}
+
+function starterChecklistPanel() {
+  if (!starterChecklistOpen) return '';
+  const steps = getStarterChecklist(game);
+  const doneCount = steps.filter(({ done }) => done).length;
+  const rows = steps.map((step) => {
+    const state = step.done ? '已完成' : step.available ? '未完成' : '此存檔沒有這項資料';
+    return `<li class="next-step starter-step ${step.done ? 'is-done' : ''}" data-starter-step="${step.id}" data-done="${step.done}"><span class="starter-step__mark" aria-hidden="true">${step.done ? '✓' : '○'}</span><div><b>${escapeHtml(step.title)}<small>${state}</small></b><p>${escapeHtml(step.hint)}</p></div>${step.done || !step.available ? '' : nextStepButton(step)}</li>`;
+  }).join('');
+  return `<section class="panel starter-checklist" aria-labelledby="starter-checklist-title"><div class="panel-heading"><h2 id="starter-checklist-title">新手清單 ${doneCount} / ${steps.length}</h2><button class="button button--quiet button--small" data-action="starter-checklist-close" title="可在設置頁重新打開">關閉清單</button></div>${doneCount === steps.length ? '<p class="starter-checklist__done">五步都完成了，之後照「接下來做什麼」經營就好。</p>' : ''}<ol class="next-step-list">${rows}</ol></section>`;
+}
+
 function overviewPage() {
   const person = getDisciple(game, selectedId) ?? game.disciples[0];
   // The live native action capture begins with the leader, championship, and
   // hunt panels. The block0 main-peak panel was observed separately and its
   // exact position in this scroll is unknown, so it must not displace those
-  // confirmed first-screen sections.
-  return `<div class="page-stack page-stack--overview">${overviewMasterPanel()}${nativeChampionshipHomePanel()}${overviewCombatPanel()}${nativeActionScenePanel()}
+  // confirmed first-screen sections. The local next-step guidance sits above
+  // that native block and leaves its order unchanged.
+  return `<div class="page-stack page-stack--overview">${nextStepPanel()}${starterChecklistPanel()}${overviewMasterPanel()}${nativeChampionshipHomePanel()}${overviewCombatPanel()}${nativeActionScenePanel()}
     <section class="panel action-links"><div><span class="eyebrow">門派行動</span><h2>探索與磨練</h2><p>帶領門徒外出討伐，取得資源與修行機緣。</p></div><div class="action-links__actions"><button class="button button--small button--quiet" data-action="tab" data-tab="exploration">查看秘境 <span>◈</span></button><button class="button button--small button--quiet" data-action="tab" data-tab="market">前往百寶閣 <span>◈</span></button><button class="button button--small" data-action="tab" data-tab="battle">前往討伐 <span>→</span></button></div></section>
     <div class="overview-grid"><section class="panel roster-panel"><div class="panel-heading"><div><span class="eyebrow">山門名冊</span><h2>弟子近況</h2></div><button class="text-button" data-action="tab" data-tab="disciples">完整名冊 <span>→</span></button></div><div class="disciple-list">${game.disciples.filter((p) => p.alive && !p.leave).slice(0, 4).map((p) => discipleCard(p, p.id === person?.id)).join('')}</div><div class="roster-footer"><span><i class="online-dot"></i> ${game.disciples.filter((p) => p.alive && !p.leave).length} 位弟子在門中</span><span>點選弟子查看修行推演</span></div></section>
       ${ratePanel(person, true)}</div>
@@ -2793,7 +2867,7 @@ function productionPage() {
         : job.id === 'guard'
           ? `原生 helpw20 描述伏魔峰外門弟子每旬帶回靈石與庇護民眾；匯入存檔時可調整已知 ints.w2，cw2speed 每旬套用 work2_money/work2_people × w2 的 float32 帳本流。原作加號路徑會先更新外門名額，再依 work2lv×30 與剩餘名額閘門增加彙總 w2；已確認的增減回呼本身不會替弟子派職。探索隊長與副手由獨立 W2 名冊職務欄位保存；其他間接關聯，以及 floats.people 缺鍵時的畫面轉換仍未觀測。`
           : '';
-    return `<article class="job-card panel"><div class="job-card__top"><span class="job-icon">${job.icon}</span><span class="soft-count">${roleCount(job.id)} 位職務人員</span></div><h3>${escapeHtml(job.name)}</h3><p>${escapeHtml(job.description)}</p><div class="job-card__rate">${rate}</div>${workforceControl(job)}${job.nativeRule ? `<small class="job-card__native-rule">${escapeHtml(job.nativeRule)}</small>` : ''}${nativeRateNote ? `<small class="job-card__native-rule">${escapeHtml(nativeRateNote)}</small>` : ''}${teamRateNote}${productionTarget}${xunCostNote}${nativeWorkshopLedgerNote}${nativeAlchemyLedgerBoundaryNote}${managerSelect}${nativeWorkshopSlotControls(job)}
+    return `<article class="job-card panel" data-job-card="${job.id}"><div class="job-card__top"><span class="job-icon">${job.icon}</span><span class="soft-count">${roleCount(job.id)} 位職務人員</span></div><h3>${escapeHtml(job.name)}</h3><p>${escapeHtml(job.description)}</p><div class="job-card__rate">${rate}</div>${workforceControl(job)}${job.nativeRule ? `<small class="job-card__native-rule">${escapeHtml(job.nativeRule)}</small>` : ''}${nativeRateNote ? `<small class="job-card__native-rule">${escapeHtml(nativeRateNote)}</small>` : ''}${teamRateNote}${productionTarget}${xunCostNote}${nativeWorkshopLedgerNote}${nativeAlchemyLedgerBoundaryNote}${managerSelect}${nativeWorkshopSlotControls(job)}
       ${['alchemy', 'forge'].includes(job.id) && !importedNativeCwtime ? `<div class="meter job-meter"><i style="width:${Math.min(100, game.production[job.id])}%"></i></div>` : ''}</article>`;
   }).join('');
   return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">資源與工坊</span><h1>五峰營運</h1><p>匯入存檔時，w2 金錢／民眾流及 w3–w6 固定帳本流依原生旬順序更新；W2–W6 逐槽進度與目標帳本已接入 cwtime；W5 完成會增加丹藥，W2 獎勵抽樣與 W6 法器隨機結果仍為估算。新局延用標示清楚的原型產量模型。</p></div><button class="button button--gold" data-action="next-season" aria-pressed="${seasonAdvancePending}">${seasonAdvancePending ? '取消推演' : '推演一旬'} <span>→</span></button></div>${nativeWorkPageGuidePanel()}<section class="panel production-ledger-disclosure"><div class="panel-heading"><div><span class="eyebrow">原生 cw2speed・每旬一次</span><h2>w2 金錢與庇護民眾帳本</h2></div></div><p>${escapeHtml(nativeW2Disclosure)}</p></section>${nativeResourceLedgerPanel()}${mainPeakUpgradePanel}${nativeSaleBonusUpgradePanel}${nativeWorkBuildingsPanel}${peakMasterPanel()}<div class="jobs-grid">${jobCards}</div>
@@ -3621,6 +3695,7 @@ function settingsPage() {
       { mode: NATIVE_AUTOSELECT_MODE.countdown, label: `${NATIVE_RELATIONSHIP_CHOICE_COUNTDOWN_SECONDS} 秒後拒絕`, detail: '顯示逐秒倒數' },
       { mode: NATIVE_AUTOSELECT_MODE.immediate, label: '立即拒絕', detail: '不等待倒數' },
     ].map(({ mode, label, detail }) => `<button class="speed-option ${autoSelectMode === mode ? 'is-selected' : ''}" data-action="native-autoselect-mode" data-mode="${mode}" aria-pressed="${autoSelectMode === mode}"><b>${label}</b><small>${detail}</small></button>`).join('')}</div><small class="speed-note">新局的原生 ints["autoselect"] 預設為 1（立即拒絕）；值 0 對應 60 秒倒數。</small></section>
+    <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">新手引導</span><h2>新手清單</h2></div><button class="button button--small" data-action="starter-checklist-toggle" data-starter-checklist-setting aria-pressed="${starterChecklistOpen}">${starterChecklistOpen ? '隱藏清單' : '重新打開清單'}</button></div><p class="settings-panel__intro">在行動頁上方顯示開局五步，完成後自動打勾。這項設定只存在此瀏覽器，不會寫進遊戲存檔。</p></section>
     <section class="panel settings-panel"><div class="panel-heading"><div><span class="eyebrow">進度管理</span><h2>存檔操作</h2></div></div><div class="settings-actions">
       <article class="settings-action"><span class="settings-action__icon">▣</span><div><h3>儲存進度</h3><p>將目前門派狀態儲存在此瀏覽器。</p></div><button class="button button--small button--gold" data-action="save">儲存</button></article>
       <article class="settings-action"><span class="settings-action__icon">↻</span><div><h3>讀取本機存檔</h3><p>以最近一次儲存的進度取代目前狀態。</p></div><button class="button button--small" data-action="reload">讀取</button></article>
@@ -3881,6 +3956,7 @@ app.addEventListener('submit', async (event) => {
       founderSexCode: selectedFounderSexCode,
       founderAppearance: [...nativeStartAppearance],
     });
+    setStarterChecklistOpen(true);
     nativeExileConfirmation = null;
     displayedNativeDate = currentSeasonLabel(game);
     syncBattleTeamFromNative();
@@ -4423,10 +4499,20 @@ app.addEventListener('click', async (event) => {
     }
     activeTab = button.dataset.tab;
     if (activeTab === 'battle') syncBattleTeamFromNative();
+    // Going to a waiting choice also reopens it if it was set aside.
+    if (button.dataset.focus === 'pending-choice') nativeChoicePausedForInfoKey = null;
     render();
-    if (button.dataset.focus === 'book-writer') {
-      app.querySelector('[data-book-writer]')?.focus();
-    }
+    focusTarget(button.dataset.focus);
+  } else if (action === 'starter-checklist-close') {
+    setStarterChecklistOpen(false);
+    render();
+    focusTarget('next-steps');
+    announce('已關閉新手清單，可在設置頁重新打開。', 'info');
+  } else if (action === 'starter-checklist-toggle') {
+    setStarterChecklistOpen(!starterChecklistOpen);
+    render();
+    focusTarget('starter-checklist-setting');
+    announce(starterChecklistOpen ? '新手清單已放回行動頁。' : '已隱藏新手清單。', 'info');
   } else if (action === 'native-work-page-guide') {
     const pageIndex = Number(button.dataset.pageIndex);
     if (Number.isInteger(pageIndex) && pageIndex >= 0 && pageIndex < NATIVE_WORK_PAGE_GUIDES.length) {

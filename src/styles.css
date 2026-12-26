@@ -1207,6 +1207,24 @@ h1, h2, h3, .chance-orbit b, .resource-card b, .page-title__badge b {
 .event-sidebar--native .event-entry__text { color: #e2ddd4; font-size: 15px; line-height: 1.55; }
 .event-sidebar--native .event-sidebar__foot { display: flex; justify-content: flex-end; margin-top: 8px; }
 
+.next-step-panel, .starter-checklist { padding: 12px 16px; scroll-margin-top: 76px; }
+.next-step-panel .panel-heading, .starter-checklist .panel-heading { min-height: 0; }
+.next-step-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.next-step { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(204,207,208,.12); }
+.next-step > div { min-width: 0; overflow-wrap: anywhere; }
+.next-step b { color: #e8e5da; font-size: 13px; font-weight: 500; }
+.next-step b small { margin-left: 8px; color: #929eac; font-size: 10px; }
+.next-step p, .starter-checklist__done { margin: 4px 0 0; color: #a1a9b6; font-size: 11px; line-height: 1.6; }
+.starter-step { grid-template-columns: 18px minmax(0, 1fr) auto; }
+.starter-step__mark { color: var(--gold); font-size: 14px; }
+.starter-step.is-done .starter-step__mark, .starter-step.is-done b small { color: var(--good); }
+@media (max-width: 560px) {
+  .next-step { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .starter-step { grid-template-columns: 18px minmax(0, 1fr); }
+  .next-step .button { justify-self: start; max-width: 100%; }
+  .starter-step .button { grid-column: 2; }
+}
+
 @media (max-width: 1120px) and (min-width: 851px) {
   .app-layout { width: 100%; min-height: calc(100vh - 32px); grid-template-columns: minmax(205px, 22.3fr) minmax(0, 53.7fr) minmax(225px, 24fr); margin: 0; border-inline: 0; background: transparent; }
   .app-header { top: 0; width: 100%; margin: 0; padding-inline: 84px; border-radius: 8px 8px 0 0; }
@@ -1256,6 +1274,7 @@ h1, h2, h3, .chance-orbit b, .resource-card b, .page-title__badge b {
   .people-grid { grid-template-columns: minmax(220px, .68fr) minmax(0, 1.32fr); gap: 10px; }
   .exploration-grid { grid-template-columns: minmax(0,1fr); }
   .page-stack--overview { max-width: 450px; margin-inline: auto; padding-top: clamp(14px, 2.2vw, 24px); gap: 0; transform: translateX(9px); }
+  .next-step-panel, .starter-checklist { margin-bottom: 16px; }
   .home-master-overview, .native-championship-entry-panel, .home-combat-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
   .home-master-overview { min-height: 180px; display: grid; grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: 30px 1fr; gap: 8px 15px; padding: 0; }
   .home-master-overview__heading { grid-column: 1 / -1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 42px; border-bottom: 1px solid rgba(220, 216, 194, .58); transform: translateY(-5px); }
