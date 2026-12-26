@@ -911,14 +911,14 @@ export function hasPendingNativeChampionship(game) {
  * master's apprentices list without calling person.setmaster.
  */
 export function setNativeChampionshipMasterSelection(game, candidateId, masterId) {
-  const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === Number(candidateId));
+  const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === toPersonId(candidateId));
   const candidate = getDisciple(game, candidateId);
-  if (!event || !candidate || !Number.isSafeInteger(Number(masterId))) {
+  if (!event || !candidate) {
     return { ok: false, status: 'missing-pending-candidate' };
   }
   if (isResolvedNativeChampionship(event)) return { ok: false, status: 'decision-already-recorded' };
-  const selectedId = Number(masterId);
-  if (selectedId < 0) return { ok: false, status: 'invalid-master-id' };
+  const selectedId = toPersonId(masterId);
+  if (selectedId === null || selectedId < 0) return { ok: false, status: 'invalid-master-id' };
   const eligibility = getNativeChampionshipMasterEligibility(game, candidate);
   if (!eligibility.candidates.some((master) => master.id === selectedId)) {
     return {
@@ -948,7 +948,7 @@ export function setNativeChampionshipMasterSelection(game, candidateId, masterId
  * history and equipment writes while keeping remaining roster/UI effects partial.
  */
 export function resolveNativeChampionshipDecision(game, candidateId, decision) {
-  const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === Number(candidateId));
+  const event = game?.pendingNativeChampionships?.find((entry) => entry.candidateId === toPersonId(candidateId));
   const candidate = getDisciple(game, candidateId);
   if (!event || !candidate) return { ok: false, status: 'missing-pending-candidate' };
   if (isResolvedNativeChampionship(event)) return { ok: false, status: 'decision-already-recorded' };
@@ -1158,8 +1158,27 @@ function syncCalendarFromXunCount(game) {
   game.season = Math.floor((game.month - 1) / (MONTHS_PER_YEAR / SEASONS.length));
 }
 
+/**
+ * Whether a stored or selected person ID means "nobody". Person 0 is a real
+ * person: the founder of a new sect.
+ */
+export function isNoPerson(id) {
+  return id === null || id === undefined || id === '' || id === -1 || id === '-1';
+}
+
+/**
+ * Read a person ID that may be empty or come from the page as text. Use this
+ * instead of Number(), which turns null and '' into person 0.
+ */
+export function toPersonId(id) {
+  if (isNoPerson(id)) return null;
+  const value = typeof id === 'string' && /^-?\d+$/.test(id) ? Number(id) : id;
+  return Number.isSafeInteger(value) ? value : null;
+}
+
 export function getDisciple(game, id) {
-  return game.disciples.find((person) => person.id === Number(id));
+  const personId = toPersonId(id);
+  return personId === null ? undefined : game.disciples.find((person) => person.id === personId);
 }
 
 /** Fast allocator for an already validated Set of native dictionary keys. */
@@ -1533,8 +1552,8 @@ export function setNativeW2SlotRole(game, slotIndex, roleKind, deputySlotIndex, 
 
   const roleKey = decodeNativeWorkRoleCode(nativeJob)?.key;
   if (!roleKey) return { ok: false, message: '無法解析此 W2 職位存檔鍵。' };
-  const clearValue = discipleId === null || discipleId === undefined || discipleId === '';
-  const person = clearValue ? null : game.disciples.find((candidate) => String(candidate.id) === String(discipleId));
+  const clearValue = isNoPerson(discipleId);
+  const person = clearValue ? null : getDisciple(game, discipleId);
   if (!clearValue && (!person || !Number.isSafeInteger(person.nativeJob) || person.nativeJob < 1)) {
     return { ok: false, message: '候選人需符合目前已還原的原生 _job ≥ 1 條件。' };
   }
@@ -15967,7 +15986,7 @@ export function getNativeAssignedFightTeam(game) {
 }
 
 function isNativeFightSectMaster(game, person) {
-  return Boolean(person && Number(person.id) === Number(game?.sectMasterId)
+  return Boolean(person && person.id === toPersonId(game?.sectMasterId)
     && nativeFightRoleCode(person) === 1);
 }
 
@@ -16007,7 +16026,7 @@ export function getFightTeamStats(game, teamIds) {
   const leaderIds = leader && isNativeFightSectMaster(game, leader) && isNativeCheckliveEligible(leader, game)
     ? [leader.id]
     : [];
-  const members = [...new Set([...leaderIds, ...(Array.isArray(teamIds) ? teamIds : []).map(Number)])]
+  const members = [...new Set([...leaderIds, ...(Array.isArray(teamIds) ? teamIds : []).map(toPersonId)])]
     .map((id) => getDisciple(game, id))
     .filter((person) => isNativeFightSectMaster(game, person)
       ? isNativeCheckliveEligible(person, game)
@@ -17639,8 +17658,8 @@ export function getExplorationStatus(game) {
   if (SPECIAL_EXPLORATION_TARGETS.some((item) => item.id === target.id)) {
     const roster = getExplorationRosterOptions(game, target.id);
     const rosterById = new Map(roster.map((person) => [person.id, person]));
-    const leader = rosterById.get(Number(team.leaderId)) ?? null;
-    const deputyIds = [...new Set(team.deputyIds.map(Number).filter((id) => id >= 0 && id !== leader?.id))];
+    const leader = rosterById.get(toPersonId(team.leaderId)) ?? null;
+    const deputyIds = [...new Set(team.deputyIds.map(toPersonId).filter((id) => id !== null && id !== leader?.id))];
     const deputies = deputyIds.map((id) => rosterById.get(id)).filter(Boolean);
     return {
       target,
@@ -17679,11 +17698,11 @@ export function getExplorationStatus(game) {
   const leaderId = usesNativeW2Roster
     ? nativeW2RosterRoles.captainPersonId
     : nativeW2RosterSlotStale ? null : team.leaderId;
-  const leader = eligible.find((person) => person.id === Number(leaderId)) ?? null;
   const eligibleById = new Map(eligible.map((person) => [person.id, person]));
+  const leader = eligibleById.get(toPersonId(leaderId)) ?? null;
   const assignedDeputyIds = usesNativeW2Roster
     ? nativeW2RosterRoles.deputies.map(({ personId }) => personId).filter((id) => Number.isSafeInteger(id) && id >= 0)
-    : nativeW2RosterSlotStale ? [] : [...new Set(team.deputyIds.map(Number).filter((id) => id >= 0))];
+    : nativeW2RosterSlotStale ? [] : [...new Set(team.deputyIds.map(toPersonId).filter((id) => id !== null))];
   const deputies = assignedDeputyIds
     .filter((id) => id !== leader?.id)
     .map((id) => eligibleById.get(id))
@@ -17797,14 +17816,14 @@ export function setExplorationLeader(game, discipleId) {
         : `${person?.name ?? '弟子'}已派任為 W2 名冊槽 ${team.nativeW2RosterSlotIndex} 隊長。`,
     };
   }
-  if (discipleId === '' || discipleId === null || discipleId === undefined) {
+  if (isNoPerson(discipleId)) {
     team.leaderId = null;
     return {
       ok: true,
       message: selectionOnly ? '已清除鎖妖塔編組預覽隊長。' : '已清除探索隊長；隊伍目前停滯。',
     };
   }
-  const id = Number(discipleId);
+  const id = toPersonId(discipleId);
   const person = getExplorationRosterOptions(game, state.targetId).find((candidate) => candidate.id === id);
   if (!person) {
     return {
@@ -17813,7 +17832,10 @@ export function setExplorationLeader(game, discipleId) {
     };
   }
   team.leaderId = person.id;
-  team.deputyIds = team.deputyIds.map((deputyId) => Number(deputyId) === person.id ? -1 : Number(deputyId));
+  team.deputyIds = team.deputyIds.map((deputyId) => {
+    const existingId = toPersonId(deputyId);
+    return existingId === null || existingId === person.id ? -1 : existingId;
+  });
   return {
     ok: true,
     message: selectionOnly ? `${person.name}已加入鎖妖塔隊伍預覽；目前不會派遣。` : `${person.name}已擔任秘境探索隊長。`,
@@ -17824,7 +17846,7 @@ export function setExplorationDeputy(game, discipleId, selected) {
   const state = explorationStateFor(game);
   const team = explorationTeamFor(state);
   const selectionOnly = SPECIAL_EXPLORATION_TARGETS.some((target) => target.id === state.targetId);
-  const id = Number(discipleId);
+  const id = toPersonId(discipleId);
   if (!selectionOnly && Number.isSafeInteger(team.nativeW2RosterSlotIndex)) {
     const slotIndex = team.nativeW2RosterSlotIndex;
     const target = EXPLORATION_TARGETS.find(({ id: targetId }) => targetId === state.targetId);
@@ -17861,13 +17883,13 @@ export function setExplorationDeputy(game, discipleId, selected) {
       : result;
   }
   const person = getExplorationRosterOptions(game, state.targetId).find((candidate) => candidate.id === id);
-  if (!person || person.id === Number(team.leaderId)) {
+  if (!person || person.id === toPersonId(team.leaderId)) {
     return {
       ok: false,
       message: selectionOnly ? '預覽副手必須是另一名編組角色。' : '副手必須是可派遣的內門弟子，且不可與隊長重複。',
     };
   }
-  const existingSlot = team.deputyIds.findIndex((value) => Number(value) === id);
+  const existingSlot = team.deputyIds.findIndex((value) => toPersonId(value) === id);
   if (selected) {
     if (existingSlot !== -1) return { ok: true, message: `${person.name}已在${selectionOnly ? '鎖妖塔編組預覽' : '探索隊伍'}中。` };
     if (team.deputyIds.length >= NATIVE_WORK_MEMBER_SLOT_LIMIT) {
@@ -18662,7 +18684,7 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
   // Native guard is a combat role, not a source for these local income estimates.
   const estimatedGuardStoneIncome = hasNativeFloatLedgerSnapshot ? 0 : workers.guard.length * 2;
   const estimatedGuardPeopleIncome = hasNativeFloatLedgerSnapshot ? 0 : workers.guard.length * 5;
-  const hasManager = (jobId, targetIndex = 0) => Boolean(getWorkManager(game, jobId, targetIndex));
+  const hasManager = (jobId) => Boolean(getWorkManager(game, jobId));
   const targetUnlocked = (jobId, targetIndex) => getProductionTargetUnlock(game, jobId, targetIndex).unlocked;
 
   // Native ctoday calls cw2speed before cw3speed–cw6speed. Imported saves
@@ -18718,13 +18740,14 @@ export function advanceSeason(game, rng = nativeUnityRandom) {
       continue;
     }
     const targetId = game.productionTargets[jobId];
-    const activeWorkers = hasManager(jobId, targetId) && targetUnlocked(jobId, targetId)
+    const working = Boolean(getProductionManager(game, jobId, targetId)) && targetUnlocked(jobId, targetId);
+    const activeWorkers = working
       ? consumeProductionXunCosts(game, jobId, targetId, workforceCounts[jobId])
       : 0;
     syncChangedNativeFloatResource('stones', 'money');
     game.production[jobId] += activeWorkers * estimatedProgressPerWorker;
     game.productionByTarget[jobId][String(targetId)] = game.production[jobId];
-    while (hasManager(jobId, targetId) && targetUnlocked(jobId, targetId) && game.production[jobId] >= 100) {
+    while (working && game.production[jobId] >= 100) {
       game.production[jobId] -= 100;
       game.productionByTarget[jobId][String(targetId)] = game.production[jobId];
       if (jobId === 'alchemy') {
@@ -20051,7 +20074,7 @@ function appendNativeBookWritingHistory(game, author, bookId) {
 }
 
 function advanceSectBookWriting(game, rng = nativeUnityRandom) {
-  if (game.bookWriterId === null || game.bookWriterId === undefined) return null;
+  if (isNoPerson(game.bookWriterId)) return null;
   const writer = getDisciple(game, game.bookWriterId);
   if (!writer) {
     game.bookWriterId = null;
@@ -20139,7 +20162,7 @@ export function healDisciple(game, discipleId) {
 }
 
 export function healAll(game, discipleIds) {
-  const results = [...new Set((Array.isArray(discipleIds) ? discipleIds : []).map(Number))]
+  const results = [...new Set((Array.isArray(discipleIds) ? discipleIds : []).map(toPersonId))]
     .map((id) => healDisciple(game, id))
     .filter((result) => result.ok);
   // Native root.healall calls root.showfightatk after its loop, refreshing the
@@ -21020,7 +21043,7 @@ function appendNativeSectMasterChangeHistory(game, person) {
  */
 export function assignSectMaster(game, discipleId) {
   if (!isRecord(game) || !Array.isArray(game.disciples)) return false;
-  const person = getDisciple(game, Number(discipleId));
+  const person = getDisciple(game, discipleId);
   const age = getNativeKnownAge(person);
   if (!person || !isNativeCheckliveEligible(person, game) || age === null || age < 15) return false;
 
@@ -21074,7 +21097,7 @@ export function assignPeakMaster(game, nativeJob, discipleId) {
       ? null
       : game.disciples.find((person) => person.id === savedBossId))
       ?? getPeakMaster(game, nativeJob);
-    const clearSelection = discipleId === null || discipleId === undefined || discipleId === '';
+    const clearSelection = isNoPerson(discipleId);
 
     if (clearSelection) {
       if (current) {
@@ -21086,7 +21109,7 @@ export function assignPeakMaster(game, nativeJob, discipleId) {
       return true;
     }
 
-    const person = getDisciple(game, Number(discipleId));
+    const person = getDisciple(game, discipleId);
     if (!person?.alive || person.leave || !Number.isSafeInteger(person.nativeJob) || person.nativeJob < 1) return false;
     if (current?.id === person.id && person.nativeJob === nativeJob) {
       ints[roleKey] = person.id;
@@ -21114,7 +21137,7 @@ export function assignPeakMaster(game, nativeJob, discipleId) {
 
   const current = game.disciples.find((person) => person.alive && !person.leave
     && person.job === 'peak-master' && person.nativeJob === nativeJob);
-  if (discipleId === null || discipleId === undefined || discipleId === '') {
+  if (isNoPerson(discipleId)) {
     if (current) {
       current.job = 'cultivate';
       current.nativeJob = nativeJobCodeForAction('cultivate');
@@ -21122,7 +21145,7 @@ export function assignPeakMaster(game, nativeJob, discipleId) {
     }
     return true;
   }
-  const person = getDisciple(game, Number(discipleId));
+  const person = getDisciple(game, discipleId);
   if (!person?.alive || person.leave) return false;
   if (person.job === 'peak-master' && person.nativeJob === nativeJob) return true;
 
@@ -21615,6 +21638,21 @@ export function getWorkManager(game, jobId, targetIndex = 0) {
     && getNativeJobRole(person.nativeJob)?.id === roleFamily) ?? null;
 }
 
+/**
+ * The roster slot whose manager runs a classic workshop. Native role codes
+ * name a roster slot, not a product (work{type}tar{slot} stores the selected
+ * target separately), and the classic workshop has one slot: 0. Older local
+ * saves filed the manager under the target's own digit, so that seat still
+ * counts while someone holds it.
+ */
+export function getProductionManagerSlot(game, jobId, targetId = game?.productionTargets?.[jobId] ?? 0) {
+  return getWorkManager(game, jobId, targetId) ? targetId : 0;
+}
+
+export function getProductionManager(game, jobId, targetId = game?.productionTargets?.[jobId] ?? 0) {
+  return getWorkManager(game, jobId, getProductionManagerSlot(game, jobId, targetId));
+}
+
 export function getPeakMaster(game, nativeJob) {
   if (!isNativePeakMasterCode(nativeJob) || !Array.isArray(game?.disciples)) return null;
   return game.disciples.find((person) => person.alive && !person.leave
@@ -21967,9 +22005,8 @@ export function getProductionTargetUnlock(game, jobId, targetId) {
   if (requirement === null) return { unlocked: false, requirement: null, controller: null, controllerId: null };
   const controller = jobId === 'alchemy'
     ? getDisciple(game, game?.sectMasterId)
-    : getWorkManager(game, 'forge', targetId);
-  // The localized target gate calls these roles 掌門 and 樓主. Forge
-  // appointments now follow the target digit encoded by root.setjob.
+    : getProductionManager(game, 'forge', targetId);
+  // The localized target gate calls these roles 掌門 and 樓主.
   const controllerLabel = jobId === 'alchemy' ? '掌門' : '樓主';
   return {
     unlocked: requirement === 0 || Boolean(controller?.alive && controller.realm >= requirement),
@@ -21987,7 +22024,7 @@ export function setProductionTarget(game, jobId, targetId) {
   const access = getProductionTargetUnlock(game, jobId, id);
   if (!access.unlocked) {
     const realmName = REALMS[access.requirement] ?? '更高境界';
-    const message = jobId === 'forge' && !access.controllerId
+    const message = jobId === 'forge' && access.controllerId === null
       ? `先委任器閣閣主，再達到${realmName}，才能選擇此階法器。`
       : `${access.controller}需達到${realmName}，才能選擇此生產目標。`;
     return { ok: false, message, requirement: access.requirement };
@@ -22025,7 +22062,7 @@ export function assignWorkManager(game, jobId, discipleId, targetIndex = 0) {
       : game.disciples.find((person) => person.id === savedBossId))
       ?? game.disciples.find((person) => person.nativeJob === managerCode)
       ?? null;
-    const clearSelection = discipleId === '' || discipleId === null || discipleId === undefined;
+    const clearSelection = isNoPerson(discipleId);
 
     if (clearSelection) {
       if (current) {
@@ -22065,7 +22102,7 @@ export function assignWorkManager(game, jobId, discipleId, targetIndex = 0) {
   }
 
   const previous = getWorkManager(game, jobId, targetIndex);
-  if (discipleId === '' || discipleId === null || discipleId === undefined) {
+  if (isNoPerson(discipleId)) {
     if (previous) {
       const slot = appendNativeWorkMemberSlot(game, jobId, targetIndex);
       if (!slot) return false;
@@ -22614,12 +22651,12 @@ export function createTechnique(game) {
 }
 
 export function setBookWriter(game, writerId) {
-  if (writerId === null || writerId === undefined || writerId === '' || Number(writerId) === -1) {
+  if (isNoPerson(writerId)) {
     game.bookWriterId = null;
     setNativeBookWriterReference(game, null);
     return { ok: true, message: '已停止派遣撰寫者；各弟子的已累積進度會保留。' };
   }
-  const person = getDisciple(game, Number(writerId));
+  const person = getDisciple(game, writerId);
   if (!isNativeCheckliveEligible(person, game)) {
     return { ok: false, message: '請選擇一位符合原作在場條件的弟子。' };
   }
