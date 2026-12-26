@@ -25547,18 +25547,18 @@ export function createGamePersistenceSnapshot(game) {
 }
 
 const LARGE_SAVE_DATABASE = 'wordgame-local-save-v1';
-const LARGE_SAVE_STORE = 'saves';
-const NATIVE_ARCHIVE_STORE = 'native-archive';
-const LARGE_SAVE_ID = 'current';
+export const LARGE_SAVE_STORE = 'saves';
+export const NATIVE_ARCHIVE_STORE = 'native-archive';
+export const LARGE_SAVE_ID = 'current';
 const NEW_GAME_SNAPSHOT_ID = 'before-newgame';
 const NEW_GAME_SNAPSHOT_KEY = `${SAVE_KEY}-before-newgame`;
 const LOCALSTORAGE_COPY_LIMIT = 4_000_000;
-let largeSaveDatabasePromise;
+const largeSaveDatabasePromises = new WeakMap();
 
-function openLargeSaveDatabase(indexedDB = globalThis.indexedDB) {
+export function openLargeSaveDatabase(indexedDB = globalThis.indexedDB) {
   if (!indexedDB) return Promise.resolve(null);
-  if (!largeSaveDatabasePromise) {
-    largeSaveDatabasePromise = new Promise((resolve, reject) => {
+  if (!largeSaveDatabasePromises.has(indexedDB)) {
+    largeSaveDatabasePromises.set(indexedDB, new Promise((resolve, reject) => {
       const request = indexedDB.open(LARGE_SAVE_DATABASE, 2);
       request.onupgradeneeded = () => {
         const database = request.result;
@@ -25569,11 +25569,11 @@ function openLargeSaveDatabase(indexedDB = globalThis.indexedDB) {
       request.onerror = () => reject(request.error ?? new Error('Could not open local save database.'));
       request.onblocked = () => reject(new Error('Local save database upgrade is blocked.'));
     }).catch((error) => {
-      largeSaveDatabasePromise = null;
+      largeSaveDatabasePromises.delete(indexedDB);
       throw error;
-    });
+    }));
   }
-  return largeSaveDatabasePromise;
+  return largeSaveDatabasePromises.get(indexedDB);
 }
 
 function readLargeSave(database, storeName = LARGE_SAVE_STORE, recordId = LARGE_SAVE_ID) {
@@ -25621,15 +25621,64 @@ export async function loadSavedGameAsync(storage = globalThis.localStorage, inde
   return loadSavedGame(storage);
 }
 
-/** Read the full decoded native record archive, kept separately from playable state. */
-export async function loadNativeSaveArchiveAsync(indexedDB = globalThis.indexedDB) {
+const NATIVE_IMPORT_KEY_FIELDS = Object.freeze([
+  'sourceBuild', 'peopleImported', 'deadPeopleAvailable', 'booksImported', 'legacyRecordsImported',
+  'equipmentImported', 'equipmentAvailable', 'historyRecordsAvailable', 'decodedTables', 'archiveRecordCount',
+]);
+
+/**
+ * Tell native imports apart by the counts recorded when they were converted.
+ * Play never changes these fields, so a save and its archive keep the same key.
+ */
+export function nativeImportKey(game) {
+  const metadata = game?.nativeImportMetadata;
+  if (metadata?.archiveStored !== true) return null;
+  return JSON.stringify(NATIVE_IMPORT_KEY_FIELDS.map((field) => metadata[field] ?? null));
+}
+
+/** Wrap decoded native tables for storage, marked with the import they came from. */
+export function createNativeArchiveRecord(nativeArchive, game) {
+  return {
+    version: 1,
+    savedAt: Date.now(),
+    importKey: nativeImportKey(game),
+    serialized: JSON.stringify(nativeArchive),
+    tableNames: Object.keys(nativeArchive),
+    recordCounts: Object.fromEntries(Object.entries(nativeArchive).map(([name, table]) => [name, table?.records?.length ?? 0])),
+  };
+}
+
+/**
+ * Read the full decoded native record archive, kept separately from playable state.
+ * With a game, an archive that belongs to another native import counts as missing.
+ */
+export async function loadNativeSaveArchiveAsync(indexedDB = globalThis.indexedDB, game = null) {
   if (!indexedDB) return null;
   try {
     const database = await openLargeSaveDatabase(indexedDB);
     const record = database ? await readLargeSave(database, NATIVE_ARCHIVE_STORE) : null;
+    if (game && record?.importKey && record.importKey !== nativeImportKey(game)) return null;
     return typeof record?.serialized === 'string' ? JSON.parse(record.serialized) : null;
   } catch {
     return null;
+  }
+}
+
+/** Keep the localStorage copy in step with the current IndexedDB save. */
+export function mirrorCurrentSave(serialized, storage = globalThis.localStorage) {
+  const byteLength = new TextEncoder().encode(serialized).length;
+  if (byteLength <= LOCALSTORAGE_COPY_LIMIT) {
+    try {
+      storage?.setItem(SAVE_KEY, serialized);
+    } catch {
+      // IndexedDB remains the primary durable copy when the smaller mirror fills quota.
+    }
+  } else {
+    try {
+      storage?.setItem(SAVE_KEY, JSON.stringify({ version: SAVE_VERSION, persistenceStore: 'indexeddb' }));
+    } catch {
+      // The IndexedDB record remains authoritative if localStorage is full.
+    }
   }
 }
 
@@ -25639,30 +25688,11 @@ export async function saveGameAsync(game, storage = globalThis.localStorage, ind
   let serialized;
   try {
     serialized = JSON.stringify(createGamePersistenceSnapshot(game));
-    const byteLength = new TextEncoder().encode(serialized).length;
-    const nativeArchiveRecord = nativeArchive ? {
-      version: 1,
-      savedAt: Date.now(),
-      serialized: JSON.stringify(nativeArchive),
-      tableNames: Object.keys(nativeArchive),
-      recordCounts: Object.fromEntries(Object.entries(nativeArchive).map(([name, table]) => [name, table?.records?.length ?? 0])),
-    } : null;
+    const nativeArchiveRecord = nativeArchive ? createNativeArchiveRecord(nativeArchive, game) : null;
     const database = await openLargeSaveDatabase(indexedDB);
     if (!database) return nativeArchive ? false : saveGame(game, storage);
     await writeLargeSave(database, { version: SAVE_VERSION, savedAt: Date.now(), serialized }, nativeArchiveRecord);
-    if (byteLength <= LOCALSTORAGE_COPY_LIMIT) {
-      try {
-        storage?.setItem(SAVE_KEY, serialized);
-      } catch {
-        // IndexedDB remains the primary durable copy when the smaller mirror fills quota.
-      }
-    } else {
-      try {
-        storage?.setItem(SAVE_KEY, JSON.stringify({ version: SAVE_VERSION, persistenceStore: 'indexeddb' }));
-      } catch {
-        // The IndexedDB record remains authoritative if localStorage is full.
-      }
-    }
+    mirrorCurrentSave(serialized, storage);
     return true;
   } catch {
     if (nativeArchive) return false;
