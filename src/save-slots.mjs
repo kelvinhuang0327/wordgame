@@ -1,7 +1,7 @@
 import {
   createGamePersistenceSnapshot, createNativeArchiveRecord, currentSeasonLabel, isValidGameSave, LARGE_SAVE_ID,
-  LARGE_SAVE_STORE, migrateGameSave, mirrorCurrentSave, NATIVE_ARCHIVE_STORE, nativeImportKey, openLargeSaveDatabase,
-  SAVE_VERSION, saveGameAsync,
+  LARGE_SAVE_STORE, migrateGameSave, mirrorCurrentSave, NATIVE_ARCHIVE_STORE, nativeImportKey, nextSaveTime,
+  openLargeSaveDatabase, SAVE_VERSION, saveGameAsync,
 } from './game.mjs';
 
 /**
@@ -298,6 +298,7 @@ export async function clearSaveSlotAsync(slotId, seenSavedAt, indexedDB = global
  */
 async function replaceCurrent({ game, serialized, chooseArchive, outgoing, backup = true, note, storage, database }) {
   const outgoingText = backup && outgoing ? JSON.stringify(createGamePersistenceSnapshot(outgoing)) : null;
+  const currentSavedAt = nextSaveTime(storage);
   const result = await writeTransaction(database, (transaction) => {
     transaction.get(NATIVE_ARCHIVE_STORE, LARGE_SAVE_ID, (currentArchive) => {
       const archive = chooseArchive(currentArchive);
@@ -309,12 +310,12 @@ async function replaceCurrent({ game, serialized, chooseArchive, outgoing, backu
           game: outgoing, serialized: outgoingText, archive: currentArchive, note, savedAt,
         });
       }
-      transaction.put(LARGE_SAVE_STORE, { version: SAVE_VERSION, savedAt, serialized }, LARGE_SAVE_ID);
+      transaction.put(LARGE_SAVE_STORE, { version: SAVE_VERSION, savedAt: currentSavedAt, serialized }, LARGE_SAVE_ID);
       replaceArchive(transaction, LARGE_SAVE_ID, archive);
       transaction.finish({ ok: true, game, backedUp, archiveMissing: !archive && nativeImportKey(game) !== null });
     });
   });
-  mirrorCurrentSave(serialized, storage);
+  mirrorCurrentSave(serialized, storage, currentSavedAt);
   return result;
 }
 

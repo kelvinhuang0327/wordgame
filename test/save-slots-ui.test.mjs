@@ -263,3 +263,50 @@ test('without IndexedDB the page says why, and saving, importing and new sects s
     globalThis.indexedDB = db;
   }
 });
+
+test('a save that only reaches localStorage is announced once, and opens as the latest progress', async () => {
+  await open(main);
+  const fallback = /改存在備用位置/;
+  db.quota = 0;
+  await press('儲存');
+  assert.match(toast.textContent, /^宗門進度已儲存在此瀏覽器。瀏覽器的主要存檔區寫不進去/);
+  assert.match(toast.className, /toast--warning/);
+  await press('儲存');
+  assert.equal(toast.textContent, '宗門進度已儲存在此瀏覽器。', 'the same problem is not repeated');
+
+  await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'game-speed', speed: '0' }, disabled: false }) } });
+  await settle();
+  assert.doesNotMatch(toast.textContent, fallback);
+  const latest = storage.values.get(SAVE_KEY);
+  assert.equal(currentText() === latest, false, 'IndexedDB still holds the earlier progress');
+  await openTab('settings');
+  await press('讀取');
+  await openTab('settings');
+  db.quota = Infinity;
+  await press('儲存');
+  assert.equal(currentText() === latest, true, 'the latest progress was read, and is now in IndexedDB again');
+
+  db.quota = 0;
+  await press('儲存');
+  assert.match(toast.textContent, fallback, 'a new problem is announced again');
+});
+
+test('a save that fits nowhere is said not to be saved, every time', async () => {
+  await open(main);
+  const before = [currentText(), storage.values.get(SAVE_KEY)];
+  const { setItem } = storage;
+  db.quota = 0;
+  storage.setItem = () => { throw new DOMException('Out of space.', 'QuotaExceededError'); };
+  try {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      await press('儲存');
+      assert.match(toast.textContent, /^瀏覽器未能儲存進度。存檔太大，瀏覽器放不下，這次沒有存成功/);
+    }
+    await handlers.get('click')({ target: { closest: () => ({ dataset: { action: 'game-speed', speed: '0' }, disabled: false }) } });
+    await settle();
+    assert.match(toast.textContent, /^瀏覽器未能儲存進度；目前畫面仍保留。存檔太大/);
+  } finally {
+    storage.setItem = setItem;
+  }
+  assert.deepEqual([currentText(), storage.values.get(SAVE_KEY)], before);
+});

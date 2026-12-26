@@ -25531,8 +25531,48 @@ export function loadSavedGame(storage = globalThis.localStorage) {
   return null;
 }
 
+/**
+ * When the text under SAVE_KEY was saved. It has its own key because that text is a
+ * plain game, readable by every earlier version of the page.
+ */
+const SAVE_TIME_KEY = `${SAVE_KEY}-saved-at`;
+
+function readSmallSaveTime(storage) {
+  try {
+    return Number.parseInt(storage?.getItem(SAVE_TIME_KEY), 10);
+  } catch {
+    return NaN;
+  }
+}
+
+/** The time for the next save: always after the last one, even if the clock was set back. */
+export function nextSaveTime(storage = globalThis.localStorage) {
+  const last = readSmallSaveTime(storage);
+  return Number.isFinite(last) ? Math.max(Date.now(), last + 1) : Date.now();
+}
+
+/** Write the localStorage save. `timed` tells whether its save time was kept as well. */
+function writeSmallSave(serialized, storage, savedAt = nextSaveTime(storage)) {
+  try {
+    storage?.setItem(SAVE_KEY, serialized);
+  } catch (error) {
+    return { saved: false, timed: false, full: error?.name === 'QuotaExceededError' };
+  }
+  try {
+    storage?.setItem(SAVE_TIME_KEY, String(savedAt));
+    return { saved: Boolean(storage), timed: Boolean(storage), full: false };
+  } catch {
+    return { saved: Boolean(storage), timed: false, full: false };
+  }
+}
+
+/**
+ * Write a save of unknown age to localStorage, such as one brought forward from an older
+ * version. It gets no save time, so it is never taken to be newer than the IndexedDB one.
+ */
 export function saveGame(game, storage = globalThis.localStorage) {
   try {
+    storage?.removeItem?.(SAVE_TIME_KEY);
     storage?.setItem(SAVE_KEY, JSON.stringify(createGamePersistenceSnapshot(game)));
     return Boolean(storage);
   } catch {
@@ -25605,15 +25645,30 @@ function deleteLargeSave(database, recordId) {
   });
 }
 
-/** Load the IndexedDB copy first, falling back to the existing JSON saves. */
+/** The localStorage save, if it is valid and was saved after `savedAt`. */
+function loadNewerSmallSave(storage, savedAt) {
+  if (!(Number.isFinite(savedAt) && readSmallSaveTime(storage) > savedAt)) return null;
+  try {
+    const saved = JSON.parse(storage.getItem(SAVE_KEY));
+    return saved?.persistenceStore === 'indexeddb' ? null : migrateGameSave(saved);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Load the newer of the two current saves. A save whose IndexedDB write failed is only
+ * in localStorage, so the IndexedDB copy can be the older one. It is used when the two
+ * are equally old or either time is unknown, and otherwise stays until the next save.
+ */
 export async function loadSavedGameAsync(storage = globalThis.localStorage, indexedDB = globalThis.indexedDB) {
   if (!indexedDB) return loadSavedGame(storage);
   try {
     const database = await openLargeSaveDatabase(indexedDB);
     const record = database ? await readLargeSave(database) : null;
     if (typeof record?.serialized === 'string') {
-      const migrated = migrateGameSave(JSON.parse(record.serialized));
-      if (migrated) return migrated;
+      const saved = loadNewerSmallSave(storage, record.savedAt) ?? migrateGameSave(JSON.parse(record.serialized));
+      if (saved) return saved;
     }
   } catch {
     // IndexedDB can be unavailable in private or restricted browser contexts.
@@ -25664,41 +25719,53 @@ export async function loadNativeSaveArchiveAsync(indexedDB = globalThis.indexedD
   }
 }
 
-/** Keep the localStorage copy in step with the current IndexedDB save. */
-export function mirrorCurrentSave(serialized, storage = globalThis.localStorage) {
-  const byteLength = new TextEncoder().encode(serialized).length;
-  if (byteLength <= LOCALSTORAGE_COPY_LIMIT) {
-    try {
-      storage?.setItem(SAVE_KEY, serialized);
-    } catch {
-      // IndexedDB remains the primary durable copy when the smaller mirror fills quota.
-    }
-  } else {
-    try {
-      storage?.setItem(SAVE_KEY, JSON.stringify({ version: SAVE_VERSION, persistenceStore: 'indexeddb' }));
-    } catch {
-      // The IndexedDB record remains authoritative if localStorage is full.
-    }
-  }
+/** Keep the localStorage copy in step with the IndexedDB save written at `savedAt`. */
+export function mirrorCurrentSave(serialized, storage, savedAt) {
+  // IndexedDB remains the primary durable copy when the smaller mirror does not fit.
+  writeSmallSave(new TextEncoder().encode(serialized).length <= LOCALSTORAGE_COPY_LIMIT
+    ? serialized
+    : JSON.stringify({ version: SAVE_VERSION, persistenceStore: 'indexeddb' }), storage, savedAt);
 }
 
-/** Persist full native imports and their decoded table archive in IndexedDB. */
-export async function saveGameAsync(game, storage = globalThis.localStorage, indexedDB = globalThis.indexedDB, nativeArchive = null) {
-  if (!indexedDB) return nativeArchive ? false : saveGame(game, storage);
+/**
+ * Persist full native imports and their decoded table archive in IndexedDB.
+ * `usedFallback`: IndexedDB refused the write and the save is in localStorage only.
+ * `full`: nothing was saved because the save does not fit in either store.
+ */
+export async function storeCurrentGameAsync(game, storage = globalThis.localStorage, indexedDB = globalThis.indexedDB, nativeArchive = null) {
+  const failed = { saved: false, usedFallback: false, full: false };
   let serialized;
   try {
     serialized = JSON.stringify(createGamePersistenceSnapshot(game));
     const nativeArchiveRecord = nativeArchive ? createNativeArchiveRecord(nativeArchive, game) : null;
-    const database = await openLargeSaveDatabase(indexedDB);
-    if (!database) return nativeArchive ? false : saveGame(game, storage);
-    await writeLargeSave(database, { version: SAVE_VERSION, savedAt: Date.now(), serialized }, nativeArchiveRecord);
-    mirrorCurrentSave(serialized, storage);
-    return true;
+    // With no IndexedDB at all the save is written before this function first yields.
+    const database = indexedDB ? await openLargeSaveDatabase(indexedDB) : null;
+    if (database) {
+      const savedAt = nextSaveTime(storage);
+      await writeLargeSave(database, { version: SAVE_VERSION, savedAt, serialized }, nativeArchiveRecord);
+      mirrorCurrentSave(serialized, storage, savedAt);
+      return { ...failed, saved: true };
+    }
   } catch {
-    if (nativeArchive) return false;
-    if (serialized && new TextEncoder().encode(serialized).length <= LOCALSTORAGE_COPY_LIMIT) return saveGame(game, storage);
-    return false;
+    // Without IndexedDB the save can still go to localStorage.
   }
+  if (nativeArchive || !serialized) return failed;
+  if (indexedDB && new TextEncoder().encode(serialized).length > LOCALSTORAGE_COPY_LIMIT) return { ...failed, full: true };
+  const { saved, timed, full } = writeSmallSave(serialized, storage);
+  // Without its time, the older IndexedDB copy would be opened instead of this save.
+  if (indexedDB && !timed) return { ...failed, full };
+  return { saved, usedFallback: saved && Boolean(indexedDB), full };
+}
+
+export async function saveGameAsync(...args) {
+  return (await storeCurrentGameAsync(...args)).saved;
+}
+
+/** Whether no other game was saved, in either store, after this pre-new-game snapshot. */
+function isCurrentSnapshot(record, currentRecord, storage) {
+  if (!record) return false;
+  return !Number.isFinite(record.savedAt) || !Number.isFinite(currentRecord?.savedAt)
+    || (record.savedAt >= currentRecord.savedAt && !(readSmallSaveTime(storage) > record.savedAt));
 }
 
 /** Store the pre-new-game save separately so large native imports do not hit localStorage's quota. */
@@ -25717,7 +25784,7 @@ export async function saveNewGameSnapshotAsync(game, storage = globalThis.localS
     try {
       const database = await openLargeSaveDatabase(indexedDB);
       if (database) {
-        await writeLargeSave(database, { version: SAVE_VERSION, savedAt: Date.now(), serialized }, null, NEW_GAME_SNAPSHOT_ID);
+        await writeLargeSave(database, { version: SAVE_VERSION, savedAt: nextSaveTime(storage), serialized }, null, NEW_GAME_SNAPSHOT_ID);
         try {
           storage?.removeItem(NEW_GAME_SNAPSHOT_KEY);
           storage?.setItem(NEW_GAME_SNAPSHOT_KEY, JSON.stringify({ version: SAVE_VERSION, persistenceStore: 'indexeddb' }));
@@ -25751,8 +25818,7 @@ export async function loadNewGameSnapshotAsync(storage = globalThis.localStorage
           readLargeSave(database),
         ])
         : [null, null];
-      const snapshotIsCurrent = record && (!Number.isFinite(currentRecord?.savedAt)
-        || !Number.isFinite(record.savedAt) || record.savedAt >= currentRecord.savedAt);
+      const snapshotIsCurrent = isCurrentSnapshot(record, currentRecord, storage);
       if (typeof record?.serialized === 'string' && !snapshotIsCurrent) return null;
       if (snapshotIsCurrent && typeof record.serialized === 'string') {
         const migrated = migrateGameSave(JSON.parse(record.serialized));
@@ -25785,8 +25851,7 @@ export async function hasNewGameSnapshotAsync(storage = globalThis.localStorage,
           readLargeSave(database),
         ])
         : [null, null];
-      const snapshotIsCurrent = record && (!Number.isFinite(currentRecord?.savedAt)
-        || !Number.isFinite(record.savedAt) || record.savedAt >= currentRecord.savedAt);
+      const snapshotIsCurrent = isCurrentSnapshot(record, currentRecord, storage);
       if (typeof record?.serialized === 'string' && !snapshotIsCurrent) return false;
       if (snapshotIsCurrent && typeof record.serialized === 'string') return true;
     } catch {
