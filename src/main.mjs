@@ -3,7 +3,7 @@ import {
   advanceSeason, addNativeW2DeputySlot, addNativeWorkTargetSlot, adjustNativeWorkTargetSelection, adjustNativeW2WorkCount, adjustWorkforceCount, assignAutoFightTeam, assignJob, assignPeakMaster, assignSectMaster, assignWorkManager, applyNativeLoadRepairs, attemptBreakthrough, expelDisciple, isNativeBookWriterEligible, getNativeBookWritingCapacity, calculateNativeInitialGongdeTotal, calculateNativeInitialTraitGongdeAdjustment, resolveNativeBirthChoice, queueNativeMasterDeathPrompt, prepareNativeSectMasterReplacementCandidates,
   breakthroughRate, calculateNativeExplorationEfficiency, calculateNativeWorkEfficiency, calculateNativeWorkTeamRate, nativeBreakthroughDeathPreview, canBreakthrough, canCraftEquipment, canCraftPill, canRepairEquipment, craftPill, createEquipment, createGame, SAVE_KEY,
   currentSeasonLabel, equipItem, expThreshold, fight, acceptNativeChampionshipChallenge, NATIVE_CHAMPIONTIME_RESET_VALUE, getNativeAutoSaveInterval, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeAssignedFightTeam, getNativeFightPreviewTeam, getDisciple, getEquipmentEffectSummary, getEquipmentOwner, getNativeEquipmentSalePreview, getNativeEquipmentSoulProgress, getFightTeamStats, getNativeFightPreview, getNativeChallengeGateStatus, getNativeChampionshipPrizeCandidates, getNativeChampionshipMasterEligibility, hasPendingNativeChampionship, setNativeChampionshipMasterSelection, resolveNativeChampionshipDecision, getNativeW2LedgerDeltas, getNativeWorkLedgerDeltas, getNativeWorkshopLedgerDeltas, getGears, isNativeFightTeamSelectable, setNativeAutoSaveInterval, setNativeAutoSelectMode, setNativeFightTeamMember, syncNativeFightAttackLedger,
-  getEquipmentRecipe, getPillRecipe, getRepairRecipe, getTreatmentPreview, getWorkManager, getPeakMaster, healAll, isValidGameSave, loadSavedGame, migrateGameSave, passLegacy,
+  getEquipmentRecipe, getPillRecipe, getRepairRecipe, getTreatmentPreview, getWorkManager, getProductionManagerSlot, getPeakMaster, toPersonId, healAll, isValidGameSave, loadSavedGame, migrateGameSave, passLegacy,
   getProductionTargetUnlock, getProductionXunCosts, getNativeW2WorkCapacity, getNativeW2WorkCount, getNativeWorkCountCapacity, getNativeW2SlotRoleAssignments, getNativeW2RosterSlotsForTarget, getNativeWorkBuildingUnlock, getNativeMainPeakUpgrade, getNativeWorkMaterialUnlock, getNativeWorkTargetSelection, getNativeWorkTargetSlotExpansion, getWorkforceCount, NATIVE_WORK_COUNT_KEYS, getGameSpeed, getGameSpeedIndex, setGameSpeed, getGuardFormation, getGuardFormationRepairPreview,
   getExplorationEligibleDisciples, getExplorationRosterOptions, getExplorationStatus, setExplorationLeader, setExplorationDeputy, setExplorationTarget, setExplorationNativeW2RosterSlot,
   getGuardFormationUpgradePreview, maxAttackForDisciple, canUseNativeWashPill, pillInventoryCount, repairEquipment,
@@ -2791,7 +2791,7 @@ function productionPage() {
     const access = getProductionTargetUnlock(game, jobId, targetId);
     const selected = game.productionTargets[jobId] === targetId;
     const label = option.name ?? `${option.tier}階`;
-    const lockedHint = access.unlocked ? '' : `（需${access.controller}${access.controllerId ? `達到${REALMS[access.requirement]}` : `受任並達到${REALMS[access.requirement]}`}）`;
+    const lockedHint = access.unlocked ? '' : `（需${access.controller}${access.controllerId !== null ? `達到${REALMS[access.requirement]}` : `受任並達到${REALMS[access.requirement]}`}）`;
     return `<option value="${targetId}" ${selected ? 'selected' : ''} ${access.unlocked ? '' : 'disabled'}>${escapeHtml(label)}${lockedHint}</option>`;
   }).join('');
   const targetUnlockNote = (jobId) => {
@@ -2800,7 +2800,7 @@ function productionPage() {
     if (access.unlocked) return access.requirement === 0
       ? '原生境界門檻：已開放。'
       : `原生境界門檻：${access.controller}已達${REALMS[access.requirement]}。`;
-    return access.controllerId
+    return access.controllerId !== null
       ? `尚未開放：${access.controller}需達到${REALMS[access.requirement]}；目前進度會保留。`
       : `尚未開放：先委任${access.controller}，並達到${REALMS[access.requirement]}；目前進度會保留。`;
   };
@@ -2808,7 +2808,7 @@ function productionPage() {
     const managerRequirement = WORK_MANAGER_REQUIREMENTS[job.id];
     const importedNativeCwtime = ['alchemy', 'forge'].includes(job.id) && hasNativeWorkLedger && hasNativeW2CountMap;
     const selectedOutputTarget = ['alchemy', 'forge'].includes(job.id) ? game.productionTargets[job.id] : 0;
-    const workTargetIndex = 0;
+    const workTargetIndex = ['alchemy', 'forge'].includes(job.id) ? getProductionManagerSlot(game, job.id) : 0;
     const workTargetLabel = `角色名冊槽 ${workTargetIndex}`;
     const workTargetPathAvailable = true;
     const manager = managerRequirement ? getWorkManager(game, job.id, workTargetIndex) : null;
@@ -4097,7 +4097,7 @@ app.addEventListener('change', async (event) => {
   } else if (target.matches('[data-book-writer]')) {
     finishAction(setBookWriter(game, target.value === '-1' ? null : target.value));
   } else if (target.matches('[data-team]')) {
-    const id = Number(target.dataset.team);
+    const id = toPersonId(target.dataset.team);
     if (!setNativeFightTeamMember(game, id, target.checked)) {
       announce('無法調整此隊員；名冊只接受原生職務 0／-1 且年滿 15 歲的合格弟子。', 'warning');
       render();
@@ -4198,8 +4198,8 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'native-history-person') {
-    const personId = Number(button.dataset.personId);
-    const person = Number.isSafeInteger(personId) ? getDisciple(game, personId) : null;
+    const personId = toPersonId(button.dataset.personId);
+    const person = getDisciple(game, personId);
     if (!person) return;
     const choiceKey = button.dataset.choiceKey;
     const pendingChoice = choiceKey ? nativeRelationshipChoiceEvent() : null;
@@ -4435,7 +4435,7 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'championship-finish') {
-    const candidateId = Number(button.dataset.candidate);
+    const candidateId = toPersonId(button.dataset.candidate);
     const event = game?.pendingNativeChampionships?.find(({ candidateId: id }) => id === candidateId);
     if (!event || event.stage === 'dischampion-unmodeled' || event.stage === 'resolved-partial') return;
     if (event.masterId === -1) {
@@ -4460,7 +4460,7 @@ app.addEventListener('click', async (event) => {
   }
   if (action === 'championship-no-master-confirm') {
     const result = resolveNativeChampionshipDecision(
-      game, Number(button.dataset.candidate), 'no-master',
+      game, button.dataset.candidate, 'no-master',
     );
     nativeChampionshipNoMasterAskCandidateId = null;
     if (!result.ok) {
@@ -4474,7 +4474,7 @@ app.addEventListener('click', async (event) => {
   }
   if (action === 'championship-master-select') {
     const result = setNativeChampionshipMasterSelection(
-      game, Number(button.dataset.candidate), Number(button.dataset.master),
+      game, button.dataset.candidate, button.dataset.master,
     );
     if (!result.ok) {
       announce('此師父的原生資格資料不足或已不符合條件。', 'warning');
@@ -4594,7 +4594,7 @@ app.addEventListener('click', async (event) => {
     nativeArchiveSelectedIndex = null;
     render();
   } else if (action === 'select-person') {
-    selectedId = Number(button.dataset.id);
+    selectedId = toPersonId(button.dataset.id);
     const selectedPerson = getDisciple(game, selectedId);
     const previousBookEffects = Array.isArray(selectedPerson?.effects?.[0]) ? [...selectedPerson.effects[0]] : null;
     const bookRefresh = selectedPerson ? refreshNativeBookEffectsForPerson(game, selectedPerson) : null;
@@ -4612,7 +4612,7 @@ app.addEventListener('click', async (event) => {
       render();
     }
   } else if (action === 'focus-breakthrough') {
-    selectedId = Number(button.dataset.id);
+    selectedId = toPersonId(button.dataset.id);
     activeTab = 'overview';
     render();
     announce('已將弟子破境推演置於宗門總覽。');
@@ -4759,7 +4759,7 @@ app.addEventListener('click', async (event) => {
   } else if (action === 'heal-all') {
     finishAction(healAll(game, getNativeAssignedFightTeam(game)));
   } else if (action === 'battle-heal-person') {
-    finishAction(healDisciple(game, Number(button.dataset.id)));
+    finishAction(healDisciple(game, button.dataset.id));
   } else if (action === 'auto-team') {
     assignAutoFightTeam(game);
     syncBattleTeamFromNative();

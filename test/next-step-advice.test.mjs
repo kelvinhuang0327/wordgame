@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSeason, createGame, isValidGameSave, setBookWriter, upgradeNativeGongdeFacility, upgradeNativeMainPeak } from '../src/game.mjs';
+import { advanceSeason, createGame, isValidGameSave, setBookWriter, setExplorationLeader, upgradeNativeGongdeFacility, upgradeNativeMainPeak } from '../src/game.mjs';
 import { getNextStepAdvice, getStarterChecklist, MAX_NEXT_STEP_ADVICE } from '../src/next-step-advice.mjs';
 import { freshGame, SCENARIOS } from './helpers/next-step-scenarios.mjs';
 
@@ -92,6 +92,7 @@ test('each missing input only hides its own advice', () => {
   const cases = [
     ['low-stones', (game) => { delete game.resources; delete game.nativeFloats; delete game.nativeSaveMaps; }],
     ['pending-choice', (game) => { delete game.pendingNativeAutoRecruitments; }],
+    ['missing-leader', (game) => { delete game.exploration; }],
     ['missing-manager', (game) => { delete game.workforceCounts; game.disciples.forEach((person) => { delete person.job; }); }],
     ['short-materials', (game) => { delete game.productionTargets; delete game.workforceCounts; }],
     ['idle-disciples', (game) => { game.disciples.forEach((person) => { delete person.nativeJob; }); }],
@@ -122,6 +123,7 @@ test('starter checklist ticks off through real play in a fresh sect', () => {
   assert.equal(setBookWriter(game, 0).ok, true);
   assert.deepEqual(doneSteps(game), ['first-xun', 'first-merit', 'first-writer']);
 
+  assert.equal(setExplorationLeader(game, 0).ok, true, 'the checklist asks for a leader first');
   while (!doneSteps(game).includes('first-exploration') && game.seasonCount < 72) advanceSeason(game, rng);
   assert.ok(game.seasonCount <= 36, 'the first exploration pays out within the first year');
   while (!upgradeNativeMainPeak(game).ok && game.seasonCount < 180) advanceSeason(game, rng);
