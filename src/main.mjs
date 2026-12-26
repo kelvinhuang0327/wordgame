@@ -3,11 +3,11 @@ import {
   advanceSeason, addNativeW2DeputySlot, addNativeWorkTargetSlot, adjustNativeWorkTargetSelection, adjustNativeW2WorkCount, adjustWorkforceCount, assignAutoFightTeam, assignJob, assignPeakMaster, assignSectMaster, assignWorkManager, applyNativeLoadRepairs, attemptBreakthrough, expelDisciple, isNativeBookWriterEligible, getNativeBookWritingCapacity, calculateNativeInitialGongdeTotal, calculateNativeInitialTraitGongdeAdjustment, resolveNativeBirthChoice, queueNativeMasterDeathPrompt, prepareNativeSectMasterReplacementCandidates,
   breakthroughRate, calculateNativeExplorationEfficiency, calculateNativeWorkEfficiency, calculateNativeWorkTeamRate, nativeBreakthroughDeathPreview, canBreakthrough, canCraftEquipment, canCraftPill, canRepairEquipment, craftPill, createEquipment, createGame, SAVE_KEY,
   currentSeasonLabel, equipItem, expThreshold, fight, acceptNativeChampionshipChallenge, NATIVE_CHAMPIONTIME_RESET_VALUE, getNativeAutoSaveInterval, getNativeAutoSaveIntervalIndex, getNativeAutoSelectMode, getNativeAssignedFightTeam, getNativeFightPreviewTeam, getDisciple, getEquipmentEffectSummary, getEquipmentOwner, getNativeEquipmentSalePreview, getNativeEquipmentSoulProgress, getFightTeamStats, getNativeFightPreview, getNativeChallengeGateStatus, getNativeChampionshipPrizeCandidates, getNativeChampionshipMasterEligibility, hasPendingNativeChampionship, setNativeChampionshipMasterSelection, resolveNativeChampionshipDecision, getNativeW2LedgerDeltas, getNativeWorkLedgerDeltas, getNativeWorkshopLedgerDeltas, getGears, isNativeFightTeamSelectable, setNativeAutoSaveInterval, setNativeAutoSelectMode, setNativeFightTeamMember, syncNativeFightAttackLedger,
-  getEquipmentRecipe, getPillRecipe, getRepairRecipe, getTreatmentPreview, getWorkManager, getPeakMaster, healAll, isValidGameSave, loadSavedGame, migrateGameSave, passLegacy,
+  getEquipmentRecipe, getPillRecipe, getRepairRecipe, getTreatmentPreview, getWorkManager, getProductionManagerSlot, getPeakMaster, toPersonId, healAll, isValidGameSave, loadSavedGame, migrateGameSave, passLegacy,
   getProductionTargetUnlock, getProductionXunCosts, getNativeW2WorkCapacity, getNativeW2WorkCount, getNativeWorkCountCapacity, getNativeW2SlotRoleAssignments, getNativeW2RosterSlotsForTarget, getNativeWorkBuildingUnlock, getNativeMainPeakUpgrade, getNativeWorkMaterialUnlock, getNativeWorkTargetSelection, getNativeWorkTargetSlotExpansion, getWorkforceCount, NATIVE_WORK_COUNT_KEYS, getGameSpeed, getGameSpeedIndex, setGameSpeed, getGuardFormation, getGuardFormationRepairPreview,
   getExplorationEligibleDisciples, getExplorationRosterOptions, getExplorationStatus, setExplorationLeader, setExplorationDeputy, setExplorationTarget, setExplorationNativeW2RosterSlot,
   getGuardFormationUpgradePreview, maxAttackForDisciple, canUseNativeWashPill, pillInventoryCount, repairEquipment,
-  repairGuardFormation, saveGameAsync, loadSavedGameAsync, loadNativeSaveArchiveAsync, setBookWriter, setNativeFightTarget, setProductionTarget, upgradeBreakthroughMerit, upgradeGuardFormation,
+  repairGuardFormation, storeCurrentGameAsync, loadSavedGameAsync, loadNativeSaveArchiveAsync, setBookWriter, setNativeFightTarget, setProductionTarget, upgradeBreakthroughMerit, upgradeGuardFormation,
   unequipItem, unlockNativeWorkBuilding, upgradeNativeMainPeak, getNativeWorkBuildingUpgrade, upgradeNativeWorkBuilding, unlockNativeWorkMaterial, usePill, useLongevityPill, reviveSectMasterWithLongevityPill, nativeMaximumAgeForDisciple, getNativeKnownAge, getNativeDrugCount, isNativeDrugInventoryKnown, setNativeW2SlotRole,
   NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, healDisciple,
   NATIVE_ROOT_GUESTEVENT_UNRESOLVED_EVENT_IDS,
@@ -96,6 +96,10 @@ import { nativeEvent51PromptDisplay } from './native-event51-display.mjs';
 import { nativeEvent71PromptDisplay } from './native-event71-display.mjs';
 import { nativeEvent81PromptDisplay, nativeEvent113PromptDisplay } from './native-event81-113-display.mjs';
 import { getNextStepAdvice, getStarterChecklist } from './next-step-advice.mjs';
+import {
+  AUTO_BACKUP_ID, clearSaveSlotAsync, listSaveSlotsAsync, loadSaveSlotAsync, renameSaveSlotAsync,
+  replaceCurrentSaveAsync, SAVE_SLOT_IDS, SAVE_SLOT_NAME_LIMIT, writeSaveSlotAsync,
+} from './save-slots.mjs';
 
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
@@ -178,6 +182,12 @@ let nativeArchiveSelectedIndex = null;
 let nativeImportPreview = null;
 let nativeImportBusy = false;
 let nativeImportConfirmOpen = false;
+// Slot summaries for the settings page; null until they are first read.
+let saveSlots = null;
+let saveSlotsLoading = false;
+let saveSlotDialog = null;
+// The sect left behind by "new game", kept until the new one replaces its save.
+let gameBeforeNewGame = null;
 let nativeExileConfirmation = null;
 let nativeMasterDeathFlow = null;
 let nativeMasterReplacementSelectedId = null;
@@ -203,6 +213,9 @@ const nativeMainLoopScheduler = typeof window !== 'undefined' && window.document
 if (!loadingSavedGame) queueNativeMasterDeathCheckFromCurrentSave();
 let toastTimer;
 let saveQueue = Promise.resolve();
+// True while saves only reach localStorage because IndexedDB refuses them.
+let savingToFallback = false;
+let saveNotice = '';
 const NATIVE_NEWGAME_SNAPSHOT_KEY = `${SAVE_KEY}-before-newgame`;
 const nativeRelationshipChoiceRemaining = new Map();
 let nativeRelationshipChoiceTimer = null;
@@ -211,11 +224,30 @@ let nativeRelationshipImmediateTimeout = null;
 let nativeRelationshipImmediateTimeoutKey = null;
 let nativeChoicePausedForInfoKey = null;
 
-function persistGame(source = game, nativeArchive = null) {
-  if (!source) return Promise.resolve(false);
-  if (!globalThis.indexedDB) return saveGameAsync(source, globalThis.localStorage, undefined, nativeArchive);
-  saveQueue = saveQueue.catch(() => false).then(() => saveGameAsync(source, globalThis.localStorage, globalThis.indexedDB, nativeArchive));
-  return saveQueue;
+/** Run storage work after every earlier save, so writes never overtake each other. */
+function enqueueSave(work) {
+  const run = saveQueue.catch(() => false).then(work);
+  saveQueue = run;
+  return run;
+}
+
+async function persistGame(source = game, nativeArchive = null) {
+  if (!source) return false;
+  const store = () => storeCurrentGameAsync(source, globalThis.localStorage, globalThis.indexedDB, nativeArchive);
+  const { saved, usedFallback, full } = await (globalThis.indexedDB ? enqueueSave(store) : store());
+  if (full) queueSaveNotice('存檔太大，瀏覽器放不下，這次沒有存成功。請到「設置」匯出存檔留一份。');
+  else if (usedFallback && !savingToFallback) {
+    queueSaveNotice('瀏覽器的主要存檔區寫不進去，進度已改存在備用位置，下次打開仍會是最新進度。建議到「設置」匯出存檔留一份。');
+  }
+  // Warn once, and again only if saving works in between.
+  if (saved) savingToFallback = usedFallback;
+  return saved;
+}
+
+/** Show a storage warning together with whatever the current action announces next. */
+function queueSaveNotice(message) {
+  saveNotice = message;
+  setTimeout(() => { if (saveNotice) announce(saveNotice, 'warning'); }, 0);
 }
 
 function withNativeLoadEvent178(loadedGame) {
@@ -442,8 +474,10 @@ const layerName = (person) => REALM_STAGES[person?.realm]?.[person?.layer] ?? '�
 
 function announce(message, kind = 'info') {
   if (!message) return;
-  toast.textContent = message;
-  toast.className = `toast toast--visible toast--${kind}`;
+  const notice = saveNotice === message ? '' : saveNotice;
+  saveNotice = '';
+  toast.textContent = `${message}${notice}`;
+  toast.className = `toast toast--visible toast--${notice ? 'warning' : kind}`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3300);
 }
@@ -1806,7 +1840,7 @@ function resolveNativeRelationshipChoice(action, outcome) {
 }
 
 function layout(content) {
-  app.innerHTML = `${headerHtml()}<div class="app-layout">${statusSidebar()}<main class="main-content">${navHtml()}<div class="main-page">${nativeChoicePausedBanner()}${content}</div></main>${eventSidebar()}</div>${nativeAutoRecruitmentModal()}${nativeBirthChoiceModal()}${nativeGuestRelationshipProposalModal()}${nativeRelationshipProposalModal()}${nativeChampionshipNoMasterAskModal()}${nativeHelpOpen || nativeOverviewTooltipKey ? nativeOverviewHelpModal() : ''}${nativeEquipmentSoulFacePreviewModal()}${nativeMasterDeathModal()}${nativeLongevityPillPromptModal()}${nativeStoreNoticeModal()}${nativeImportConfirmationModal()}${nativeExileConfirmationModal()}`;
+  app.innerHTML = `${headerHtml()}<div class="app-layout">${statusSidebar()}<main class="main-content">${navHtml()}<div class="main-page">${nativeChoicePausedBanner()}${content}</div></main>${eventSidebar()}</div>${nativeAutoRecruitmentModal()}${nativeBirthChoiceModal()}${nativeGuestRelationshipProposalModal()}${nativeRelationshipProposalModal()}${nativeChampionshipNoMasterAskModal()}${nativeHelpOpen || nativeOverviewTooltipKey ? nativeOverviewHelpModal() : ''}${nativeEquipmentSoulFacePreviewModal()}${nativeMasterDeathModal()}${nativeLongevityPillPromptModal()}${nativeStoreNoticeModal()}${nativeImportConfirmationModal()}${nativeExileConfirmationModal()}${saveSlotDialogModal()}`;
 }
 
 async function openNativeArchive(view = 'deadPeople') {
@@ -1819,7 +1853,7 @@ async function openNativeArchive(view = 'deadPeople') {
   if (nativeArchiveCache || nativeArchiveLoading) return;
   nativeArchiveLoading = true;
   render();
-  nativeArchiveCache = await loadNativeSaveArchiveAsync();
+  nativeArchiveCache = await loadNativeSaveArchiveAsync(globalThis.indexedDB, game);
   nativeArchiveLoading = false;
   render();
   if (!nativeArchiveCache) announce('找不到本機原生封存；請先到「設置與存檔」匯入原生存檔。', 'warning');
@@ -2791,7 +2825,7 @@ function productionPage() {
     const access = getProductionTargetUnlock(game, jobId, targetId);
     const selected = game.productionTargets[jobId] === targetId;
     const label = option.name ?? `${option.tier}階`;
-    const lockedHint = access.unlocked ? '' : `（需${access.controller}${access.controllerId ? `達到${REALMS[access.requirement]}` : `受任並達到${REALMS[access.requirement]}`}）`;
+    const lockedHint = access.unlocked ? '' : `（需${access.controller}${access.controllerId !== null ? `達到${REALMS[access.requirement]}` : `受任並達到${REALMS[access.requirement]}`}）`;
     return `<option value="${targetId}" ${selected ? 'selected' : ''} ${access.unlocked ? '' : 'disabled'}>${escapeHtml(label)}${lockedHint}</option>`;
   }).join('');
   const targetUnlockNote = (jobId) => {
@@ -2800,7 +2834,7 @@ function productionPage() {
     if (access.unlocked) return access.requirement === 0
       ? '原生境界門檻：已開放。'
       : `原生境界門檻：${access.controller}已達${REALMS[access.requirement]}。`;
-    return access.controllerId
+    return access.controllerId !== null
       ? `尚未開放：${access.controller}需達到${REALMS[access.requirement]}；目前進度會保留。`
       : `尚未開放：先委任${access.controller}，並達到${REALMS[access.requirement]}；目前進度會保留。`;
   };
@@ -2808,7 +2842,7 @@ function productionPage() {
     const managerRequirement = WORK_MANAGER_REQUIREMENTS[job.id];
     const importedNativeCwtime = ['alchemy', 'forge'].includes(job.id) && hasNativeWorkLedger && hasNativeW2CountMap;
     const selectedOutputTarget = ['alchemy', 'forge'].includes(job.id) ? game.productionTargets[job.id] : 0;
-    const workTargetIndex = 0;
+    const workTargetIndex = ['alchemy', 'forge'].includes(job.id) ? getProductionManagerSlot(game, job.id) : 0;
     const workTargetLabel = `角色名冊槽 ${workTargetIndex}`;
     const workTargetPathAvailable = true;
     const manager = managerRequirement ? getWorkManager(game, job.id, workTargetIndex) : null;
@@ -3685,9 +3719,226 @@ function nativeImportConfirmationModal() {
   return `<div class="native-choice-modal native-import-confirm-modal"><button class="native-choice-backdrop" type="button" data-action="native-import-cancel" aria-label="取消原生存檔匯入"></button><section class="native-choice-panel native-import-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="native-import-confirm-title"><span class="sidebar-eyebrow">原生存檔・匯入確認</span><h2 id="native-import-confirm-title">取代目前瀏覽器存檔？</h2><p class="native-choice-prompt">完成後名冊 ${fmt(expectedPeople)} 人（存檔 ${fmt(summary.peopleImported)} 人）。${repairSentence}將匯入 ${fmt(summary.equipmentImported)} 件法器、${fmt(summary.booksImported)} 卷典籍及 ${fmt(summary.legacyRecordsImported)} 筆傳承。${faceInfo}逝者 ${fmt(summary.deadPeopleAvailable)} 位；${fmt(summary.historyRecordsAvailable)} 筆個人記事原始列會保留在唯讀封存，其中 ${fmt(summary.historyRecordsImported)} 筆可在人物詳情按記事年份範圍查看。${duplicateInfo}${unimportedInfo}${repairBlocked ? '缺號人物補建條件無法確認，不能安全匯入此存檔。' : ''}</p><small>確認後會取代目前瀏覽器存檔；原生 App 存檔保持唯讀。</small><footer class="native-choice-actions"><button class="button button--quiet" type="button" data-action="native-import-cancel">取消</button><button class="button button--gold" type="button" data-action="native-import-accept" ${repairBlocked ? 'disabled' : ''}>確認匯入</button></footer></section></div>`;
 }
 
+const saveSlotTitle = (slot) => (slot.id === AUTO_BACKUP_ID
+  ? '自動備份'
+  : slot.name || `存檔 ${SAVE_SLOT_IDS.indexOf(slot.id) + 1}`);
+const saveSlotTime = (slot) => (slot.savedAt > 0
+  ? new Date(slot.savedAt).toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' })
+  : '時間不明');
+const saveSlotProgress = (slot) => `${slot.sectName}・${slot.date}・在門 ${fmt(slot.people)} 人`;
+const findSaveSlot = (id) => [...(saveSlots?.slots ?? []), saveSlots?.backup].find((slot) => slot?.id === id) ?? null;
+
+function saveSlotDataLabel(slot) {
+  if (slot.native) return '含原生資料表';
+  return slot.nativeImport ? '原生匯入，缺原生資料表' : '不含原生資料';
+}
+
+function saveSlotRow(slot) {
+  const isBackup = slot.id === AUTO_BACKUP_ID;
+  const ready = slot.status === 'ready';
+  const lines = ready
+    ? [saveSlotProgress(slot), `${isBackup && slot.note ? `${slot.note}・` : ''}${saveSlotTime(slot)}・${saveSlotDataLabel(slot)}`]
+    : [slot.status === 'broken' ? '資料已損壞，無法讀取。' : isBackup ? '讀取欄位、匯入或開新局前，會自動存一份在這裡。' : '空的'];
+  const button = (action, label, { gold = false } = {}) => `<button class="button button--small${gold ? ' button--gold' : ''}" data-action="save-slot-${action}" data-slot="${slot.id}" aria-label="${escapeHtml(`${label}：${saveSlotTitle(slot)}`)}">${label}</button>`;
+  const buttons = isBackup
+    ? (ready ? button('restore', '還原', { gold: true }) : '')
+    : slot.status === 'empty'
+      ? button('store', '存入', { gold: true })
+      : `${ready ? button('load', '讀取', { gold: true }) : ''}${button('store', '覆蓋')}${ready ? button('rename', '改名') : ''}${button('clear', '清除')}`;
+  return `<article class="settings-action save-slot" data-save-slot="${slot.id}" data-status="${slot.status}"><span class="settings-action__icon">${isBackup ? '↺' : SAVE_SLOT_IDS.indexOf(slot.id) + 1}</span><div><h3>${escapeHtml(saveSlotTitle(slot))}</h3>${lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div><div class="save-slot__actions">${buttons}</div></article>`;
+}
+
+function saveSlotsPanel() {
+  const heading = '<div class="panel-heading"><div><span class="eyebrow">多份進度</span><h2>存檔欄位</h2></div></div>';
+  let content = '<p class="settings-panel__intro">正在讀取存檔欄位…</p>';
+  if (saveSlots?.ok) {
+    content = `<p class="settings-panel__intro">把目前的門派另存在三個欄位，隨時換回來。讀取欄位、匯入或開新局前，目前進度會先放進自動備份。</p><div class="settings-actions">${[...saveSlots.slots, saveSlots.backup].map(saveSlotRow).join('')}</div>`;
+  } else if (saveSlots) {
+    content = `<p class="settings-panel__intro" data-save-slots-unavailable>${escapeHtml(saveSlots.message)}。目前進度照常儲存；要保留多份進度，請用「匯出存檔」。</p>`;
+  }
+  return `<section class="panel settings-panel save-slots-panel">${heading}${content}</section>`;
+}
+
+async function refreshSaveSlots() {
+  if (saveSlotsLoading) return;
+  saveSlotsLoading = true;
+  try {
+    // Wait for queued writes, so the list never shows an older slot.
+    saveSlots = await enqueueSave(() => listSaveSlotsAsync());
+  } finally {
+    saveSlotsLoading = false;
+  }
+  if (game && activeTab === 'settings' && !secondaryRoute && !saveSlotDialog && !nativeImportBusy) render();
+}
+
+function saveSlotDialogModal() {
+  if (!saveSlotDialog || !game) return '';
+  const { kind, slotId } = saveSlotDialog;
+  const slot = findSaveSlot(slotId);
+  const title = slot ? saveSlotTitle(slot) : '';
+  const stored = slot?.status === 'ready' ? `「${saveSlotProgress(slot)}」（${saveSlotTime(slot)}）` : '損壞的資料';
+  const current = `「${game.sectName}・${currentSeasonLabel(game)}」`;
+  const oldBackup = saveSlots?.backup?.status === 'ready'
+    ? `自動備份原有的「${saveSlotProgress(saveSlots.backup)}」會被取代。`
+    : '';
+  const dialog = {
+    store: {
+      heading: `覆蓋「${title}」？`, confirm: '覆蓋',
+      body: `這一格的${stored}會被目前進度${current}取代，之後無法復原。`,
+    },
+    load: {
+      heading: `讀取「${title}」？`, confirm: '讀取',
+      body: `會換成${stored}。目前進度${current}會先放進自動備份，可以一鍵還原。${oldBackup}`,
+    },
+    clear: {
+      heading: `清除「${title}」？`, confirm: '清除',
+      body: `這一格的${stored}會從此瀏覽器刪除，之後無法復原。目前進度不受影響。`,
+    },
+    rename: { heading: `「${title}」改名`, confirm: '改名' },
+    'replace-without-backup': {
+      heading: '無法自動備份，仍要繼續？', confirm: '不備份，直接取代',
+      body: `${saveSlotDialog.message}，沒辦法先備份。繼續的話，目前進度${current}會被取代，之後無法復原。建議先取消，再用「匯出存檔」留一份。`,
+    },
+  }[kind];
+  const actions = `<footer class="native-choice-actions"><button class="button button--quiet" type="button" data-action="save-slot-cancel">取消</button><button class="button button--gold" type="${kind === 'rename' ? 'submit' : 'button'}"${kind === 'rename' ? '' : ' data-action="save-slot-confirm"'}>${dialog.confirm}</button></footer>`;
+  const body = kind === 'rename'
+    ? `<form id="save-slot-rename-form" class="save-slot-rename"><label class="field-label" for="save-slot-name">欄位名稱（最多 ${SAVE_SLOT_NAME_LIMIT} 字）</label><input id="save-slot-name" class="select-control" name="slotName" maxlength="${SAVE_SLOT_NAME_LIMIT * 2}" value="${escapeHtml(saveSlotDialog.value ?? title)}" autocomplete="off" />${saveSlotDialog.message ? `<p class="native-import-error" role="alert">${escapeHtml(saveSlotDialog.message)}</p>` : ''}${actions}</form>`
+    : `<p class="native-choice-prompt">${escapeHtml(dialog.body)}</p>${actions}`;
+  return `<div class="native-choice-modal save-slot-modal" data-save-slot-dialog="${kind}"><button class="native-choice-backdrop" type="button" data-action="save-slot-cancel" aria-label="取消"></button><section class="native-choice-panel native-import-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="save-slot-dialog-title"><span class="sidebar-eyebrow">存檔欄位</span><h2 id="save-slot-dialog-title">${escapeHtml(dialog.heading)}</h2>${body}</section></div>`;
+}
+
+/** Hold every other action and timer while saves are being moved around. */
+async function runSaveTask(work) {
+  nativeImportBusy = true;
+  stopNativeRelationshipChoiceTimer();
+  syncNativeMainLoopScheduler();
+  try {
+    return await enqueueSave(work);
+  } finally {
+    nativeImportBusy = false;
+  }
+}
+
+/** Show a different save: clear everything on screen that belonged to the previous one. */
+function enterReplacedGame(nextGame, nativeArchive = null) {
+  clearNativeLongevityPillPrompt();
+  stopNativeRelationshipChoiceTimer();
+  nativeRelationshipChoiceRemaining.clear();
+  nativeChoicePausedForInfoKey = null;
+  nativeMasterDeathFlow = null;
+  nativeMasterReplacementSelectedId = null;
+  nativeStoreNoticeOpen = false;
+  nativeChampionshipDialogOpen = false;
+  nativeChampionshipEntered = false;
+  nativeChampionshipPrizeId = null;
+  nativeExileConfirmation = null;
+  nativeImportPreview = null;
+  saveSlotDialog = null;
+  saveSlots = null;
+  cancelPendingSeasonAdvance();
+  game = withNativeLoadEvent178(nextGame);
+  displayedNativeDate = currentSeasonLabel(game);
+  queueNativeMasterDeathCheckFromCurrentSave();
+  syncBattleTeamFromNative();
+  nativeArchiveCache = nativeArchive;
+  secondaryRoute = null;
+  selectedId = game.disciples[0]?.id ?? 1;
+  activeRosterPage = 0;
+  departedRosterPage = 0;
+  equipmentInventoryPage = 0;
+  activeTab = 'overview';
+  render();
+}
+
+/**
+ * Replace the current save with an imported one after backing it up. When the
+ * backup cannot be made nothing changes, and the player decides whether to go on.
+ */
+async function importGameWithBackup(incoming, { backup = true } = {}) {
+  const result = await runSaveTask(() => replaceCurrentSaveAsync(incoming.game, game, {
+    backup, note: incoming.note, nativeArchive: incoming.nativeArchive ?? null,
+  }));
+  if (result.ok) {
+    incoming.onStored?.();
+    enterReplacedGame(incoming.game, incoming.nativeArchive ?? null);
+    announce(`${incoming.message}${result.archiveMissing ? '檔案不含原生資料表，原生封存與原生匯出不能使用。' : ''}${result.backedUp ? '原本的進度在「設置」的自動備份，可以一鍵還原。' : ''}`);
+    return;
+  }
+  cancelPendingSeasonAdvance();
+  saveSlotDialog = backup ? { kind: 'replace-without-backup', message: result.message, incoming } : null;
+  render();
+  announce(`${result.message}，未替換目前進度。`, 'warning');
+}
+
+async function switchToSaveSlot(slot) {
+  const isBackup = slot.id === AUTO_BACKUP_ID;
+  const title = saveSlotTitle(slot);
+  const result = await runSaveTask(() => loadSaveSlotAsync(slot.id, game, {
+    note: isBackup ? '還原前的進度' : `讀取「${title}」前的進度`,
+  }));
+  if (!result.ok) {
+    saveSlotDialog = null;
+    render();
+    announce(`${result.message}；目前進度與存檔欄位都沒有變更。`, 'warning');
+    return;
+  }
+  enterReplacedGame(result.game);
+  announce(`已${isBackup ? '還原自動備份' : `讀取「${title}」`}：${game.sectName}。${result.archiveMissing ? '這份存檔缺少原生資料表。' : ''}${result.backedUp ? '換下來的進度在自動備份，可以再換回來。' : ''}`);
+}
+
+/** Store, rename or clear one slot, then show what is really stored. */
+async function changeSaveSlot(work, message) {
+  const result = await runSaveTask(work);
+  if (!result.ok && result.reason === 'name') {
+    saveSlotDialog = { ...saveSlotDialog, message: result.message };
+    render();
+    return;
+  }
+  saveSlotDialog = null;
+  render();
+  await refreshSaveSlots();
+  announce(result.ok ? message : `${result.message}；這一格保持原樣。`, result.ok ? 'success' : 'warning');
+}
+
+function storeInSaveSlot(slot) {
+  return changeSaveSlot(() => writeSaveSlotAsync(slot.id, game, slot.savedAt ?? null), `目前進度已存入「${saveSlotTitle(slot)}」。`);
+}
+
+async function handleSaveSlotAction(action, slotId) {
+  if (action === 'cancel') {
+    saveSlotDialog = null;
+    render();
+    return;
+  }
+  if (action === 'confirm') {
+    if (!saveSlotDialog) return;
+    const { kind, incoming } = saveSlotDialog;
+    if (kind === 'replace-without-backup') {
+      await importGameWithBackup(incoming, { backup: false });
+      return;
+    }
+    const target = findSaveSlot(saveSlotDialog.slotId);
+    if (!target) return;
+    if (kind === 'store') await storeInSaveSlot(target);
+    else if (kind === 'load') await switchToSaveSlot(target);
+    else if (kind === 'clear') await changeSaveSlot(() => clearSaveSlotAsync(target.id, target.savedAt ?? null), `「${saveSlotTitle(target)}」已清除。`);
+    return;
+  }
+  const slot = findSaveSlot(slotId);
+  if (!slot) return;
+  if (action === 'restore') await switchToSaveSlot(slot);
+  else if (action === 'store' && slot.status === 'empty') await storeInSaveSlot(slot);
+  else if (['store', 'load', 'clear', 'rename'].includes(action)) {
+    saveSlotDialog = { kind: action, slotId };
+    render();
+    if (action === 'rename') app.querySelector('#save-slot-name')?.focus?.();
+  }
+}
+
 function settingsPage() {
   const autoSaveIndex = getNativeAutoSaveIntervalIndex(game);
   const autoSelectMode = getNativeAutoSelectMode(game);
+  const backsUp = saveSlots?.ok !== false;
   return `<div class="page-stack"><div class="page-title"><div><span class="eyebrow">本機資料</span><h1>設置與存檔</h1><p>管理目前瀏覽器中的門派進度，或匯出檔案以備份與轉移。</p></div><div class="page-title__badge"><span>儲存位置</span><b>此瀏覽器</b></div></div>
     <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">推演節奏</span><h2>時間速度</h2></div><span class="speed-current">目前：${escapeHtml(gameSpeedText())}</span></div><p class="settings-panel__intro">原作會依所選速度輪詢一次旬推演旗標；推演一旬後會自動停止。選擇速度只影響下一次時間檢查。</p><div class="speed-options" role="group" aria-label="推演速度">${NATIVE_GAME_SPEEDS.map((speed) => `<button class="speed-option ${getGameSpeedIndex(game) === speed.index ? 'is-selected' : ''}" data-action="game-speed" data-speed="${speed.index}" aria-pressed="${getGameSpeedIndex(game) === speed.index}"><b>${speed.label}</b><small>${speed.waitSeconds} 秒</small></button>`).join('')}</div><small class="speed-note">原作新局預設「普通」；四種速度對應 0.5、1、2、4 秒。</small><small class="speed-note">startgame9 與 newgame 兩條新局候選路徑都會經 startgame 重建時間字典；缺鍵回傳 0，因此日期初值推得「第 1 年 1 月上旬」。場景進入回呼仍未映射。</small></section>
     <section class="panel settings-panel time-speed-panel"><div class="panel-heading"><div><span class="eyebrow">原生存檔設定</span><h2>存檔時間</h2></div><span class="speed-current">${autoSaveIndex === null ? '原生索引未解析' : `目前：${escapeHtml(getNativeAutoSaveInterval(game).displayLabel)}`}</span></div><p class="settings-panel__intro">原作以 savetime 選項設定 savegameloop 倒數；每年推演 36 次，倒數在 root.dayevent 呼叫時遞減，歸零後排入快速存檔。</p><div class="speed-options" role="group" aria-label="存檔時間">${NATIVE_AUTO_SAVE_INTERVALS.map((interval) => `<button class="speed-option ${autoSaveIndex === interval.index ? 'is-selected' : ''}" data-action="native-autosave-interval" data-index="${interval.index}" aria-pressed="${autoSaveIndex === interval.index}"><b>${interval.displayLabel}</b><small>${interval.dayEventCalls} 次推演</small></button>`).join('')}</div><small class="speed-note">新局預設索引 1，即每5年（180次 root.dayevent 呼叫）。此原型仍在每次狀態變化後儲存瀏覽器存檔；此選項還原原生設定與匯入值。</small></section>
@@ -3700,9 +3951,9 @@ function settingsPage() {
       <article class="settings-action"><span class="settings-action__icon">▣</span><div><h3>儲存進度</h3><p>將目前門派狀態儲存在此瀏覽器。</p></div><button class="button button--small button--gold" data-action="save">儲存</button></article>
       <article class="settings-action"><span class="settings-action__icon">↻</span><div><h3>讀取本機存檔</h3><p>以最近一次儲存的進度取代目前狀態。</p></div><button class="button button--small" data-action="reload">讀取</button></article>
       <article class="settings-action"><span class="settings-action__icon">⇩</span><div><h3>匯出存檔</h3><p>下載 JSON 備份，可在其他瀏覽器匯入。</p></div><button class="button button--small" data-action="export">匯出</button></article>
-      <article class="settings-action"><span class="settings-action__icon">⇧</span><div><h3>匯入存檔</h3><p>從有效的門派 JSON 存檔載入進度。</p></div><button class="button button--small" data-action="import">選擇檔案</button></article>
-      <article class="settings-action"><span class="settings-action__icon">✦</span><div><h3>建立新門派</h3><p>目前門派會先封存；建立新局前仍可從起始畫面繼續原有進度。</p></div><button class="button button--small" data-action="new-game-start">建立</button></article>
-    </div><input id="import-save" type="file" accept="application/json,.json" hidden /></section>${nativeImportPanel()}
+      <article class="settings-action"><span class="settings-action__icon">⇧</span><div><h3>匯入存檔</h3><p>從有效的門派 JSON 存檔載入進度${backsUp ? '；目前進度會先放進自動備份' : ''}。</p></div><button class="button button--small" data-action="import">選擇檔案</button></article>
+      <article class="settings-action"><span class="settings-action__icon">✦</span><div><h3>建立新門派</h3><p>目前門派會先封存；建立新局前仍可從起始畫面繼續原有進度${backsUp ? '，建立後移到自動備份' : ''}。</p></div><button class="button button--small" data-action="new-game-start">建立</button></article>
+    </div><input id="import-save" type="file" accept="application/json,.json" hidden /></section>${saveSlotsPanel()}${nativeImportPanel()}
     <p class="prototype-note"><span>i</span>存檔資料只存於本機瀏覽器，不會上傳伺服器。</p></div>`;
 }
 
@@ -3747,6 +3998,7 @@ function render() {
   syncNativeRelationshipChoiceTimer();
   syncNativeLongevityPillPromptTimer();
   if (hadLiveAscendedDisciple) persistGame(game);
+  if (activeTab === 'settings' && !saveSlots) void refreshSaveSlots();
 }
 
 function finishAction(result, successMessage) {
@@ -3765,7 +4017,7 @@ function exportSave() {
 }
 
 async function exportNativeArchive() {
-  const sourceArchive = await loadNativeSaveArchiveAsync();
+  const sourceArchive = await loadNativeSaveArchiveAsync(globalThis.indexedDB, game);
   if (!sourceArchive) {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
     return;
@@ -3800,7 +4052,7 @@ async function exportNativeArchive() {
 }
 
 async function exportNativeSaveZip() {
-  const sourceArchive = await loadNativeSaveArchiveAsync();
+  const sourceArchive = await loadNativeSaveArchiveAsync(globalThis.indexedDB, game);
   if (!sourceArchive) {
     announce('找不到原生資料封存，請重新匯入原生存檔。', 'warning');
     return;
@@ -3927,6 +4179,19 @@ app.addEventListener('scroll', (event) => {
 }, true);
 
 app.addEventListener('submit', async (event) => {
+  if (nativeImportBusy) {
+    event.preventDefault();
+    return;
+  }
+  if (event.target.id === 'save-slot-rename-form') {
+    event.preventDefault();
+    const slot = findSaveSlot(saveSlotDialog?.slotId);
+    if (!slot) return;
+    const value = String(event.target.querySelector('[name="slotName"]')?.value ?? '');
+    saveSlotDialog = { ...saveSlotDialog, value };
+    await changeSaveSlot(() => renameSaveSlotAsync(slot.id, value), '欄位名稱已更新。');
+    return;
+  }
   if (event.target.id === 'native-archive-search') {
     event.preventDefault();
     nativeArchiveQuery = String(event.target.querySelector('[name="query"]')?.value ?? '').trim();
@@ -3968,10 +4233,16 @@ app.addEventListener('submit', async (event) => {
     selectedId = game.disciples[0].id;
     activeTab = 'overview';
     const createdGame = game;
+    const outgoing = gameBeforeNewGame;
+    gameBeforeNewGame = null;
+    saveSlots = null;
     render();
     let saved = false;
+    let backup = null;
     try {
-      saved = await persistGame(createdGame);
+      // The old sect moves to the automatic backup as the new one takes its place.
+      if (outgoing) backup = await enqueueSave(() => replaceCurrentSaveAsync(createdGame, outgoing, { note: '開新局前的進度' }));
+      saved = backup?.ok || await persistGame(createdGame);
     } catch {
       saved = false;
     }
@@ -3984,7 +4255,12 @@ app.addEventListener('submit', async (event) => {
       return;
     }
     archivedNewGameSnapshotAvailable = false;
-    announce(`${createdGame.sectName}已立下山門並儲存。`);
+    saveSlots = null;
+    if (activeTab === 'settings') void refreshSaveSlots();
+    const backupMessage = backup?.ok
+      ? '上一個門派在「設置」的自動備份，可以一鍵還原。'
+      : backup ? `${backup.message}，上一個門派沒有自動備份。` : '';
+    announce(`${createdGame.sectName}已立下山門並儲存。${backupMessage}`);
   }
   if (event.target.id === 'legacy-form') {
     event.preventDefault();
@@ -3994,6 +4270,7 @@ app.addEventListener('submit', async (event) => {
 });
 
 app.addEventListener('change', async (event) => {
+  if (nativeImportBusy) return;
   const target = event.target;
   if (target.matches('[data-native-start-sex]')) {
     if (!target.checked) return;
@@ -4097,7 +4374,7 @@ app.addEventListener('change', async (event) => {
   } else if (target.matches('[data-book-writer]')) {
     finishAction(setBookWriter(game, target.value === '-1' ? null : target.value));
   } else if (target.matches('[data-team]')) {
-    const id = Number(target.dataset.team);
+    const id = toPersonId(target.dataset.team);
     if (!setNativeFightTeamMember(game, id, target.checked)) {
       announce('無法調整此隊員；名冊只接受原生職務 0／-1 且年滿 15 歲的合格弟子。', 'warning');
       render();
@@ -4171,6 +4448,7 @@ app.addEventListener('click', async (event) => {
         game = archivedGame;
       }
     }
+    gameBeforeNewGame = null;
     game ??= await loadSavedGameAsync();
     game = withNativeLoadEvent178(game);
     nativeChoicePausedForInfoKey = null;
@@ -4198,8 +4476,8 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'native-history-person') {
-    const personId = Number(button.dataset.personId);
-    const person = Number.isSafeInteger(personId) ? getDisciple(game, personId) : null;
+    const personId = toPersonId(button.dataset.personId);
+    const person = getDisciple(game, personId);
     if (!person) return;
     const choiceKey = button.dataset.choiceKey;
     const pendingChoice = choiceKey ? nativeRelationshipChoiceEvent() : null;
@@ -4273,6 +4551,7 @@ app.addEventListener('click', async (event) => {
       return;
     }
     archivedNewGameSnapshotAvailable = true;
+    gameBeforeNewGame = game;
     game = null;
     nativeExileConfirmation = null;
     displayedNativeDate = null;
@@ -4283,7 +4562,9 @@ app.addEventListener('click', async (event) => {
     selectedId = 1;
     activeTab = 'overview';
     render();
-    announce('上一輪已封存；建立新門派後才會取代目前存檔。');
+    announce(saveSlots?.ok === false
+      ? '上一輪已封存；這個瀏覽器不能自動備份，建立新門派後舊進度會被取代。要保留請先按「繼續上次修行」再匯出存檔。'
+      : '上一輪已封存；建立新門派後才會取代目前存檔。');
     return;
   }
   if (action === 'native-master-item-confirm') {
@@ -4435,7 +4716,7 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'championship-finish') {
-    const candidateId = Number(button.dataset.candidate);
+    const candidateId = toPersonId(button.dataset.candidate);
     const event = game?.pendingNativeChampionships?.find(({ candidateId: id }) => id === candidateId);
     if (!event || event.stage === 'dischampion-unmodeled' || event.stage === 'resolved-partial') return;
     if (event.masterId === -1) {
@@ -4460,7 +4741,7 @@ app.addEventListener('click', async (event) => {
   }
   if (action === 'championship-no-master-confirm') {
     const result = resolveNativeChampionshipDecision(
-      game, Number(button.dataset.candidate), 'no-master',
+      game, button.dataset.candidate, 'no-master',
     );
     nativeChampionshipNoMasterAskCandidateId = null;
     if (!result.ok) {
@@ -4474,7 +4755,7 @@ app.addEventListener('click', async (event) => {
   }
   if (action === 'championship-master-select') {
     const result = setNativeChampionshipMasterSelection(
-      game, Number(button.dataset.candidate), Number(button.dataset.master),
+      game, button.dataset.candidate, button.dataset.master,
     );
     if (!result.ok) {
       announce('此師父的原生資格資料不足或已不符合條件。', 'warning');
@@ -4502,6 +4783,8 @@ app.addEventListener('click', async (event) => {
     // Going to a waiting choice also reopens it if it was set aside.
     if (button.dataset.focus === 'pending-choice') nativeChoicePausedForInfoKey = null;
     render();
+    // Another tab may have changed the slots since they were last read.
+    if (activeTab === 'settings') void refreshSaveSlots();
     focusTarget(button.dataset.focus);
   } else if (action === 'starter-checklist-close') {
     setStarterChecklistOpen(false);
@@ -4594,7 +4877,7 @@ app.addEventListener('click', async (event) => {
     nativeArchiveSelectedIndex = null;
     render();
   } else if (action === 'select-person') {
-    selectedId = Number(button.dataset.id);
+    selectedId = toPersonId(button.dataset.id);
     const selectedPerson = getDisciple(game, selectedId);
     const previousBookEffects = Array.isArray(selectedPerson?.effects?.[0]) ? [...selectedPerson.effects[0]] : null;
     const bookRefresh = selectedPerson ? refreshNativeBookEffectsForPerson(game, selectedPerson) : null;
@@ -4612,7 +4895,7 @@ app.addEventListener('click', async (event) => {
       render();
     }
   } else if (action === 'focus-breakthrough') {
-    selectedId = Number(button.dataset.id);
+    selectedId = toPersonId(button.dataset.id);
     activeTab = 'overview';
     render();
     announce('已將弟子破境推演置於宗門總覽。');
@@ -4759,7 +5042,7 @@ app.addEventListener('click', async (event) => {
   } else if (action === 'heal-all') {
     finishAction(healAll(game, getNativeAssignedFightTeam(game)));
   } else if (action === 'battle-heal-person') {
-    finishAction(healDisciple(game, Number(button.dataset.id)));
+    finishAction(healDisciple(game, button.dataset.id));
   } else if (action === 'auto-team') {
     assignAutoFightTeam(game);
     syncBattleTeamFromNative();
@@ -4818,6 +5101,8 @@ app.addEventListener('click', async (event) => {
     if (!Number.isInteger(page) || page < 0) return;
     equipmentInventoryPage = page;
     render();
+  } else if (action.startsWith('save-slot-')) {
+    await handleSaveSlotAction(action.slice('save-slot-'.length), button.dataset.slot);
   } else if (action === 'import') {
     document.querySelector('#import-save')?.click();
   } else if (action === 'native-import-preview') {
@@ -4884,42 +5169,21 @@ app.addEventListener('click', async (event) => {
         archiveStored: Boolean(payload.archive),
       };
       payload.report = { ...payload.report, ...payload.game.nativeImportMetadata };
-      const stored = await persistGame(payload.game, payload.archive ?? null);
-      if (!stored) throw new Error('The browser could not store the imported save.');
-      if (repairResult.rngStateAfter) {
-        getNativeUnityRandom().setState(repairResult.rngStateAfter);
-      }
-      clearNativeLongevityPillPrompt();
-      stopNativeRelationshipChoiceTimer();
-      nativeRelationshipChoiceRemaining.clear();
-      nativeChoicePausedForInfoKey = null;
-      nativeMasterDeathFlow = null;
-      nativeMasterReplacementSelectedId = null;
-      nativeStoreNoticeOpen = false;
-      nativeChampionshipDialogOpen = false;
-      nativeChampionshipEntered = false;
-      nativeChampionshipPrizeId = null;
-      game = withNativeLoadEvent178(payload.game);
-      nativeExileConfirmation = null;
-      displayedNativeDate = currentSeasonLabel(game);
-      nativeArchiveCache = payload.archive ?? null;
-      secondaryRoute = null;
-      cancelPendingSeasonAdvance();
-      selectedId = game.disciples[0]?.id ?? 1;
-      activeRosterPage = 0;
-      departedRosterPage = 0;
-      equipmentInventoryPage = 0;
-      activeTab = 'overview';
-      nativeImportPreview = null;
-      render();
       const repairedPeople = payload.report.peopleLoadRepairApplied ?? 0;
-      announce(`已載入 ${fmt(payload.game.disciples.length)} 位人物${repairedPeople ? `，其中 ${fmt(repairedPeople)} 位依已映射的原生補建切片建立` : ''}、還原 ${fmt(payload.report.historyRecordsImported)} 筆個人記事；宗門記事未從存檔匯入，原生存檔未修改。${repairedPeople ? '補建人物的原生亂數起點、次級欄位與臉部快取重鍵仍未確認。' : ''}`);
+      const message = `已載入 ${fmt(payload.game.disciples.length)} 位人物${repairedPeople ? `，其中 ${fmt(repairedPeople)} 位依已映射的原生補建切片建立` : ''}、還原 ${fmt(payload.report.historyRecordsImported)} 筆個人記事；宗門記事未從存檔匯入，原生存檔未修改。${repairedPeople ? '補建人物的原生亂數起點、次級欄位與臉部快取重鍵仍未確認。' : ''}`;
+      await importGameWithBackup({
+        game: payload.game,
+        nativeArchive: payload.archive ?? null,
+        note: '匯入原生存檔前的進度',
+        message,
+        onStored() {
+          if (repairResult.rngStateAfter) getNativeUnityRandom().setState(repairResult.rngStateAfter);
+        },
+      });
     } catch (error) {
       nativeImportBusy = false;
       render();
-      announce(error.message === 'The browser could not store the imported save.'
-        ? '瀏覽器儲存空間不足，未替換目前進度。'
-        : error.message.startsWith('native-load-repair-')
+      announce(error.message.startsWith('native-load-repair-')
           ? '原生人物缺號補建所需資料無法確認；目前瀏覽器進度未變更。'
           : '原生存檔匯入失敗；目前瀏覽器進度未變更。', 'warning');
       return;
@@ -4936,19 +5200,7 @@ document.addEventListener('change', async (event) => {
   try {
     const imported = migrateGameSave(JSON.parse(await event.target.files[0].text()));
     if (!imported || !isValidGameSave(imported)) throw new Error('save shape mismatch');
-    const stored = await persistGame(imported);
-    if (!stored) throw new Error('browser storage unavailable');
-    game = imported;
-    nativeExileConfirmation = null;
-    displayedNativeDate = currentSeasonLabel(game);
-    syncBattleTeamFromNative();
-    nativeArchiveCache = null;
-    secondaryRoute = null;
-    cancelPendingSeasonAdvance();
-    selectedId = game.disciples[0]?.id ?? 1;
-    activeTab = 'overview';
-    render();
-    announce('存檔已匯入並載入。');
+    await importGameWithBackup({ game: imported, note: '匯入檔案前的進度', message: '存檔已匯入並載入。' });
   } catch {
     announce('檔案不是有效的門派存檔。', 'warning');
   } finally {
