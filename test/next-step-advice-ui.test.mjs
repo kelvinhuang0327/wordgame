@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SAVE_KEY } from '../src/game.mjs';
+import { advanceSeason, assignJob, createGame, SAVE_KEY } from '../src/game.mjs';
 import { getNextStepAdvice, getStarterChecklist } from '../src/next-step-advice.mjs';
 import { freshGame, SCENARIOS } from './helpers/next-step-scenarios.mjs';
 
@@ -63,6 +63,20 @@ await import('../src/main.mjs');
 const click = (dataset) => handlers.get('click')({ target: { closest: () => ({ dataset, disabled: false }) } });
 const settle = () => new Promise((resolve) => { setTimeout(resolve, 0); });
 const savedText = () => storage.get(SAVE_KEY);
+
+/** Picks an option in the rendered select that carries `attribute`. */
+async function choose(attribute, value) {
+  const tag = app.innerHTML.match(new RegExp(`<select[^>]*\\sdata-${attribute}[^>]*>`))?.[0];
+  assert.ok(tag, `a select with data-${attribute} is rendered`);
+  const dataset = Object.fromEntries([...tag.matchAll(/\sdata-([\w-]+)(?:="([^"]*)")?/g)]
+    .map(([, name, text]) => [name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()), text ?? '']));
+  await handlers.get('change')({ target: { dataset, value: String(value), matches: (selector) => selector === `[data-${attribute.replace(/=.*/, '')}]` } });
+  await settle();
+}
+
+const selectedIn = (attribute) => app.innerHTML
+  .match(new RegExp(`<select[^>]*\\sdata-${attribute}[^>]*>[\\s\\S]*?</select>`))?.[0]
+  .match(/<option value="([^"]*)" selected\s*>/)?.[1];
 
 async function load(game) {
   storage.set(SAVE_KEY, JSON.stringify(game));
@@ -185,3 +199,49 @@ test('blocked browser storage does not break closing the list', async () => {
     globalThis.localStorage.setItem = setItem;
   }
 });
+
+test('a new sect is led to name its exploration leader', async () => {
+  storage.clear();
+  await load(freshGame());
+  await startNewSect();
+  const step = panel('starter-checklist').match(/<li[^>]*data-starter-step="first-exploration"[\s\S]*?<\/li>/)[0];
+  assert.match(step, /先指定隊長/);
+  await click(buttonIn(step, /data-action="tab"/));
+  assert.equal(selectedIn('exploration-leader'), '', 'nobody is preselected');
+  assert.match(app.innerHTML, /尚未指定隊長，探索停滯/);
+
+  await choose('exploration-leader', 0);
+  assert.equal(selectedIn('exploration-leader'), '0', 'the founder is person 0 and can lead');
+  assert.doesNotMatch(app.innerHTML, /尚未指定隊長/);
+  await click({ action: 'tab', tab: 'overview' });
+  assert.doesNotMatch(panel('next-step-panel'), /missing-leader/);
+  await click({ action: 'tab', tab: 'exploration' });
+  await choose('exploration-leader', '');
+  assert.equal(selectedIn('exploration-leader'), '');
+  assert.match(app.innerHTML, /尚未指定隊長/);
+});
+
+for (const [jobId, lastTarget] of [['alchemy', 10], ['forge', 7]]) {
+  test(`the workshop page appoints a manager who works on any ${jobId} target`, async () => {
+    for (const targetId of [0, 1, lastTarget]) {
+      const game = createGame('工坊宗');
+      for (const person of game.disciples.slice(0, 2)) Object.assign(person, { realm: 9, layer: 0 });
+      assignJob(game, 2, jobId);
+      game.workforceCounts[jobId] = 1;
+      Object.assign(game.resources, { stones: 9999, herbs: 9999, ore: 9999 });
+      for (let id = 0; id < 64; id += 1) game.resources.nativeItems[id] = 9999;
+      await load(game);
+      await click({ action: 'tab', tab: 'production' });
+      const manager = `work-manager="${jobId}"`;
+      assert.equal(selectedIn(manager), '');
+      await choose(manager, 2);
+      await choose(`production-target="${jobId}"`, targetId);
+      assert.equal(selectedIn(`production-target="${jobId}"`), String(targetId));
+      assert.equal(selectedIn(manager), '2', 'changing the target keeps the manager');
+
+      const saved = JSON.parse(savedText());
+      advanceSeason(saved, () => 0.99);
+      assert.ok(saved.production[jobId] > 0, `target ${targetId} makes progress`);
+    }
+  });
+}
