@@ -41,6 +41,7 @@
     "analyze:work-resource-keys": "python3 scripts/decode_native_work_resource_keys.py",
     "export:assets": "scripts/py scripts/export_app_assets.py",
     "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser/play-through.mjs",
     "scan:secrets": "python3 scripts/scan_secrets.py",
     "analyze:combat-gofight": "python3 scripts/decode_native_combat_gofight.py",
     "analyze:combat-fightbar-layout": "scripts/py scripts/analyze_native_fightbar_layout.py",

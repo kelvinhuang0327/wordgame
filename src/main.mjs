@@ -7,7 +7,7 @@ import {
   getProductionTargetUnlock, getProductionXunCosts, getNativeW2WorkCapacity, getNativeW2WorkCount, getNativeWorkCountCapacity, getNativeW2SlotRoleAssignments, getNativeW2RosterSlotsForTarget, getNativeWorkBuildingUnlock, getNativeMainPeakUpgrade, getNativeWorkMaterialUnlock, getNativeWorkTargetSelection, getNativeWorkTargetSlotExpansion, getWorkforceCount, NATIVE_WORK_COUNT_KEYS, getGameSpeed, getGameSpeedIndex, setGameSpeed, getGuardFormation, getGuardFormationRepairPreview,
   getExplorationEligibleDisciples, getExplorationRosterOptions, getExplorationStatus, setExplorationLeader, setExplorationDeputy, setExplorationTarget, setExplorationNativeW2RosterSlot,
   getGuardFormationUpgradePreview, maxAttackForDisciple, canUseNativeWashPill, pillInventoryCount, repairEquipment,
-  repairGuardFormation, saveGameAsync, loadSavedGameAsync, loadNativeSaveArchiveAsync, setBookWriter, setNativeFightTarget, setProductionTarget, upgradeBreakthroughMerit, upgradeGuardFormation,
+  repairGuardFormation, storeCurrentGameAsync, loadSavedGameAsync, loadNativeSaveArchiveAsync, setBookWriter, setNativeFightTarget, setProductionTarget, upgradeBreakthroughMerit, upgradeGuardFormation,
   unequipItem, unlockNativeWorkBuilding, upgradeNativeMainPeak, getNativeWorkBuildingUpgrade, upgradeNativeWorkBuilding, unlockNativeWorkMaterial, usePill, useLongevityPill, reviveSectMasterWithLongevityPill, nativeMaximumAgeForDisciple, getNativeKnownAge, getNativeDrugCount, isNativeDrugInventoryKnown, setNativeW2SlotRole,
   NATIVE_ADDAY_GUEST_RESOLUTION_EVENTS, NATIVE_ADDAY_GUEST_FOLLOWUP_EVENT, healDisciple,
   NATIVE_ROOT_GUESTEVENT_UNRESOLVED_EVENT_IDS,
@@ -213,6 +213,9 @@ const nativeMainLoopScheduler = typeof window !== 'undefined' && window.document
 if (!loadingSavedGame) queueNativeMasterDeathCheckFromCurrentSave();
 let toastTimer;
 let saveQueue = Promise.resolve();
+// True while saves only reach localStorage because IndexedDB refuses them.
+let savingToFallback = false;
+let saveNotice = '';
 const NATIVE_NEWGAME_SNAPSHOT_KEY = `${SAVE_KEY}-before-newgame`;
 const nativeRelationshipChoiceRemaining = new Map();
 let nativeRelationshipChoiceTimer = null;
@@ -228,10 +231,23 @@ function enqueueSave(work) {
   return run;
 }
 
-function persistGame(source = game, nativeArchive = null) {
-  if (!source) return Promise.resolve(false);
-  if (!globalThis.indexedDB) return saveGameAsync(source, globalThis.localStorage, undefined, nativeArchive);
-  return enqueueSave(() => saveGameAsync(source, globalThis.localStorage, globalThis.indexedDB, nativeArchive));
+async function persistGame(source = game, nativeArchive = null) {
+  if (!source) return false;
+  const store = () => storeCurrentGameAsync(source, globalThis.localStorage, globalThis.indexedDB, nativeArchive);
+  const { saved, usedFallback, full } = await (globalThis.indexedDB ? enqueueSave(store) : store());
+  if (full) queueSaveNotice('存檔太大，瀏覽器放不下，這次沒有存成功。請到「設置」匯出存檔留一份。');
+  else if (usedFallback && !savingToFallback) {
+    queueSaveNotice('瀏覽器的主要存檔區寫不進去，進度已改存在備用位置，下次打開仍會是最新進度。建議到「設置」匯出存檔留一份。');
+  }
+  // Warn once, and again only if saving works in between.
+  if (saved) savingToFallback = usedFallback;
+  return saved;
+}
+
+/** Show a storage warning together with whatever the current action announces next. */
+function queueSaveNotice(message) {
+  saveNotice = message;
+  setTimeout(() => { if (saveNotice) announce(saveNotice, 'warning'); }, 0);
 }
 
 function withNativeLoadEvent178(loadedGame) {
@@ -458,8 +474,10 @@ const layerName = (person) => REALM_STAGES[person?.realm]?.[person?.layer] ?? '�
 
 function announce(message, kind = 'info') {
   if (!message) return;
-  toast.textContent = message;
-  toast.className = `toast toast--visible toast--${kind}`;
+  const notice = saveNotice === message ? '' : saveNotice;
+  saveNotice = '';
+  toast.textContent = `${message}${notice}`;
+  toast.className = `toast toast--visible toast--${notice ? 'warning' : kind}`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3300);
 }

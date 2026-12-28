@@ -15,7 +15,8 @@
 
 - 測試：`npm test`（`node --test test/*.test.mjs`；只用 Node 內建模組，不需 `npm ci`）
 - Secret scan：`python3 -B scripts/scan_secrets.py`（掃所有追蹤檔，有發現即失敗）
-- 沒有 build、lint、typecheck、e2e 或測試資料庫。`npm ci` 只在需要研究工具鏈時才用。
+- 瀏覽器流程：`npm run test:browser`（用系統已裝的 Chrome 開遊戲玩一小段；沒有 Chrome 會失敗，CI 以外可設 `WORDGAME_BROWSER_TEST=skip`，會印出 NOT RUN）
+- 沒有 build、lint、typecheck 或測試資料庫。`npm ci` 只在需要研究工具鏈時才用。
 
 ## 必知事項
 

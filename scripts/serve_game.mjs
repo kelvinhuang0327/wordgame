@@ -242,5 +242,5 @@ const server = createServer(async (request, response) => {
 
 const port = Number(process.env.PORT ?? 4174);
 server.listen(port, '127.0.0.1', () => {
-  process.stdout.write(`門派復刻原型已啟動：http://127.0.0.1:${port}\n`);
+  process.stdout.write(`門派復刻原型已啟動：http://127.0.0.1:${server.address().port}\n`);
 });

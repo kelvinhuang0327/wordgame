@@ -39,10 +39,11 @@ npm start         # node scripts/serve_game.mjs
 ## 測試
 
 ```sh
-npm test          # node --test test/*.test.mjs
+npm test              # node --test test/*.test.mjs
+npm run test:browser  # 用系統已裝的 Chrome 開遊戲玩一小段
 ```
 
-每個 PR 與 main 的推送都會由 GitHub Actions 跑 `npm test` 和
+每個 PR 與 main 的推送都會由 GitHub Actions 跑這兩項和
 `python3 scripts/scan_secrets.py`。
 
 測試狀態（2026-12-10，Phase 2 修復後）：1151 個測試中 1144 通過、
