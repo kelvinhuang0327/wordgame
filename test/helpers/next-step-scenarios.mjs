@@ -1,4 +1,4 @@
-import { createGame } from '../../src/game.mjs';
+import { createGame, setExplorationLeader, setExplorationTarget } from '../../src/game.mjs';
 
 /** The start screen's founder-only sect. */
 export function freshGame(name = '建議測試宗') {
@@ -11,7 +11,7 @@ export function freshGame(name = '建議測試宗') {
 }
 
 /** A native-ledger sect with settled combat stats, no merit left and stones in hand. */
-function settled({ stones = 60, ints = {}, floats = {}, flags = {}, exploring = false } = {}) {
+function settled({ stones = 60, ints = {}, floats = {}, flags = {}, exploring = false, leader = 0 } = {}) {
   const game = freshGame();
   const [founder] = game.disciples;
   founder.attack = founder.maxAttack = 40;
@@ -23,7 +23,9 @@ function settled({ stones = 60, ints = {}, floats = {}, flags = {}, exploring = 
   game.nativeFloats = { money: stones, ...floats };
   game.nativeSaveMaps.floats = { ...game.nativeFloats };
   game.resources.stones = stones;
-  if (!exploring) game.exploration.targetId = 'realm-7';
+  // The founder cannot lead the last realm, so that team is staffed but not on its way.
+  if (!exploring) setExplorationTarget(game, 'realm-7');
+  setExplorationLeader(game, leader);
   return game;
 }
 
@@ -34,9 +36,10 @@ function addDisciple(game, overrides = {}) {
   return person;
 }
 
-/** The older starter roster without native ledgers, with both field managers in place. */
-function classic({ managed = true } = {}) {
+/** The older starter roster without native ledgers, with both field managers and a leader in place. */
+function classic({ managed = true, leader = 2 } = {}) {
   const game = createGame('舊制測試宗');
+  setExplorationLeader(game, leader);
   if (managed) {
     game.disciples[1].nativeJob = 30;
     game.disciples[3].nativeJob = 40;
@@ -50,9 +53,47 @@ function classic({ managed = true } = {}) {
  */
 export const SCENARIOS = [
   {
-    name: '剛開局：武力尚未結算，不誤報靈石',
+    name: '剛開局：還沒有人帶隊去秘境',
     build: freshGame,
+    expect: ['missing-leader', 'upgrade-available'], first: { tab: 'exploration', section: 'exploration-team', title: /還沒有隊長/ },
+  },
+  {
+    name: '剛指定隊長：武力尚未結算，不誤報靈石',
+    build: () => {
+      const game = freshGame();
+      setExplorationLeader(game, 0);
+      return game;
+    },
     expect: ['upgrade-available'], first: { tab: 'production', section: 'gongde', title: /功德設施/ },
+  },
+  {
+    name: '旬費快付不出來又沒有隊長，只提醒一次',
+    build: () => {
+      const game = settled({ stones: 50, exploring: true, leader: null });
+      addDisciple(game, { nativeLevelL: 2 });
+      return game;
+    },
+    expect: ['low-stones', 'idle-disciples'], first: { tab: 'exploration', section: 'exploration-team', reason: /還沒有隊長/ },
+  },
+  {
+    name: '隊長離宗後需要重新指定',
+    build: () => {
+      const game = settled({ stones: 60, exploring: true, leader: null });
+      addDisciple(game, { job: 'guard', nativeJob: -1 });
+      setExplorationLeader(game, 1);
+      game.disciples[1].leave = true;
+      return game;
+    },
+    expect: ['missing-leader'], first: { tab: 'exploration', section: 'exploration-team', title: /還沒有隊長/ },
+  },
+  {
+    name: '原生名冊槽已有領隊，不再要求指定隊長',
+    build: () => {
+      const game = settled({ exploring: true, leader: null, ints: { work21lv: 1, work2tar0: 0, work2tar0boss: 0 } });
+      game.disciples[0].nativeJob = 20;
+      return game;
+    },
+    expect: ['all-clear'], first: { tab: 'overview', section: 'next-season' },
   },
   {
     name: '沒有急事',
@@ -113,7 +154,7 @@ export const SCENARIOS = [
   },
   {
     name: '舊制：主管都在任就不再提醒',
-    build: classic,
+    build: () => classic(),
     expect: ['all-clear'], first: { tab: 'overview', section: 'next-season' },
   },
   {

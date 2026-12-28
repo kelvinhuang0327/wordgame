@@ -6,11 +6,12 @@ import {
   NATIVE_MARKET_CATALOG, NATIVE_RESOURCE_LABELS, NATIVE_STATIC_FIELD_CANDIDATES,
 } from './data.mjs';
 import {
-  getDisciple, getExplorationStatus, getGuardFormationUpgradePreview, getNativeGongdeFacilityStatus,
-  getNativeMainPeakUpgrade, getNativeMarketPreview, getNativeW2LedgerDeltas, getNativeWorkBuildingUnlock,
-  getNativeWorkBuildingUpgrade, getNativeWorkshopLedgerDeltas, getNativeWorkTargetSelection,
-  getNativeWorkTargetSlotExpansion, getProductionTargetUnlock, getProductionXunCosts, getWorkforceCount,
-  getWorkManager, hasPendingNativeChampionship,
+  getDisciple, getExplorationEligibleDisciples, getExplorationStatus, getGuardFormationUpgradePreview,
+  getNativeGongdeFacilityStatus, getNativeMainPeakUpgrade, getNativeMarketPreview, getNativeW2LedgerDeltas,
+  getNativeW2SlotRoleAssignments, getNativeWorkBuildingUnlock, getNativeWorkBuildingUpgrade,
+  getNativeWorkshopLedgerDeltas, getNativeWorkTargetSelection, getNativeWorkTargetSlotExpansion,
+  getProductionManager, getProductionTargetUnlock, getProductionXunCosts, getWorkforceCount, getWorkManager,
+  hasPendingNativeChampionship,
 } from './game.mjs';
 
 export const MAX_NEXT_STEP_ADVICE = 3;
@@ -59,12 +60,22 @@ function readExploration(game) {
   return getExplorationStatus({ ...game, exploration: structuredClone(game.exploration) });
 }
 
+/** Nobody leads an expedition, though someone in the sect could. */
+function lacksExplorationLeader(game, exploration) {
+  if (!exploration || exploration.selectionOnly || exploration.leader) return false;
+  // Imported saves can already have captains out under their own roster slots.
+  const slots = getNativeWorkTargetSlotExpansion(game, 2)?.count ?? 0;
+  const captained = Array.from({ length: slots }, (_, slot) => getNativeW2SlotRoleAssignments(game, slot))
+    .some((slot) => Boolean(getDisciple(game, slot?.captainPersonId)));
+  return !captained && getExplorationEligibleDisciples(game).length > 0;
+}
+
 /** Next xun's workshop bill in a save without native ledgers, as advanceSeason charges it. */
 function classicWorkshopCosts(game) {
   return ['alchemy', 'forge'].flatMap((jobId) => {
     const target = game.productionTargets?.[jobId];
     const workers = getWorkforceCount(game, jobId);
-    if (workers < 1 || !getWorkManager(game, jobId, target)
+    if (workers < 1 || !getProductionManager(game, jobId, target)
       || !getProductionTargetUnlock(game, jobId, target).unlocked) return [];
     return (getProductionXunCosts(jobId, target)?.costs ?? [])
       .map(({ resourceId, amount }) => ({ resourceId, amount: amount * workers }));
@@ -124,11 +135,18 @@ function lowStonesAdvice(game) {
   const exploring = exploration?.running === true || awaitingFirstXun;
   // With nothing to pay, a team already on its way is all that is needed.
   if (drain === 0 && exploring) return null;
+  // Without a leader that is the whole problem, and missing-leader says so.
+  const leaderless = lacksExplorationLeader(game, exploration);
+  if (drain === 0 && leaderless) return null;
   const reason = drain > 0
     ? `剩 ${Math.floor(balance)} 枚，照目前開銷${runway >= 1 ? `約撐 ${runway} 旬` : '撐不過下一旬'}。`
     : `剩 ${Math.floor(balance)} 枚，而且目前沒有固定進帳。`;
   if (!exploring) {
-    return { title: '靈石快用完', reason: `${reason}派隊伍去秘境可以帶回靈石。`, tab: 'exploration', section: 'exploration-team', cta: '安排秘境隊伍' };
+    return {
+      title: '靈石快用完',
+      reason: `${reason}${leaderless ? '秘境隊伍還沒有隊長，指定後就能去帶回靈石。' : '派隊伍去秘境可以帶回靈石。'}`,
+      tab: 'exploration', section: 'exploration-team', cta: leaderless ? '指定隊長' : '安排秘境隊伍',
+    };
   }
   const canSell = NATIVE_MARKET_CATALOG.some(({ group, index }) => getNativeMarketPreview(game, group, index).maxSellAmount > 0);
   return canSell
@@ -145,7 +163,7 @@ function lacksManager(game, { jobId, workType }) {
   }
   const staffed = getWorkforceCount(game, jobId) > 0
     || people(game).some((person) => inSect(person) && person.job === jobId);
-  return staffed && !getWorkManager(game, jobId, 0) && !getWorkManager(game, jobId, game.productionTargets?.[jobId]);
+  return staffed && !getProductionManager(game, jobId);
 }
 
 function missingManagerAdvice(game) {
@@ -155,6 +173,16 @@ function missingManagerAdvice(game) {
     title: `${joinNames(vacant.map(({ name }) => name))}沒有主管`,
     reason: '要有主管在任才會開工，從弟子裡委任一位。',
     tab: 'production', section: `work-manager-${vacant[0].jobId}`, cta: '委任主管',
+  };
+}
+
+function missingLeaderAdvice(game) {
+  // The low-stones row already points at the empty seat when both apply.
+  if (!lacksExplorationLeader(game, readExploration(game)) || lowStonesAdvice(game)) return null;
+  return {
+    title: '秘境隊伍還沒有隊長',
+    reason: '沒有隊長就不會出發。指定一位後，每旬推演都會累積探索進度。',
+    tab: 'exploration', section: 'exploration-team', cta: '指定隊長',
   };
 }
 
@@ -246,6 +274,7 @@ function upgradeAdvice(game) {
 const RULES = Object.freeze([
   ['pending-choice', pendingChoiceAdvice],
   ['low-stones', lowStonesAdvice],
+  ['missing-leader', missingLeaderAdvice],
   ['missing-manager', missingManagerAdvice],
   ['short-materials', shortMaterialsAdvice],
   ['idle-disciples', idleDisciplesAdvice],
@@ -288,6 +317,7 @@ const hasPositive = (record, keys) => isRecord(record) && keys.some((key) => Num
 export function getStarterChecklist(game) {
   if (!isRecord(game)) return [];
   const { nativeSaveMaps: maps, exploration, bookWriterId, techniques } = game;
+  const leaderless = lacksExplorationLeader(game, readExploration(game));
   return [
     {
       id: 'first-xun', title: '推演第一旬', hint: '時間往前走，弟子才會修煉、隊伍才會前進。',
@@ -307,8 +337,10 @@ export function getStarterChecklist(game) {
         || (Array.isArray(techniques) && techniques.some((technique) => technique?.nativeWritten === true)),
     },
     {
-      id: 'first-exploration', title: '完成一次秘境探索', hint: '最早的靈石來源；隊伍編好後，推演到進度滿就有收穫。',
-      tab: 'exploration', section: 'exploration-team', cta: '看秘境隊伍',
+      id: 'first-exploration', title: '完成一次秘境探索', hint: leaderless
+        ? '最早的靈石來源。先指定隊長，隊伍才會出發。'
+        : '最早的靈石來源；推演到進度滿就有收穫。',
+      tab: 'exploration', section: 'exploration-team', cta: leaderless ? '指定隊長' : '看秘境隊伍',
       available: isRecord(exploration), done: hasPositive(exploration?.completionsByTarget, EXPLORATION_TARGETS.map(({ id }) => id)),
     },
     {
