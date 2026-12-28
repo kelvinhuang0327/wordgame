@@ -1169,6 +1169,16 @@ h1, h2, h3, .chance-orbit b, .resource-card b, .page-title__badge b {
 .settings-action__icon { display: grid; place-items: center; width: 30px; height: 30px; color: #d2c58e; border: 1px solid rgba(209,187,127,.22); border-radius: 50%; font-size: 14px; }
 .settings-action h3 { margin: 0 0 4px; color: #e0ded3; font-size: 11px; font-weight: 500; }
 .settings-action p { margin: 0; color: #929eac; font-size: 9px; }
+.save-slot > div { min-width: 0; }
+.save-slot h3, .save-slot p { overflow-wrap: anywhere; }
+.save-slot p + p { margin-top: 3px; }
+.save-slot__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.save-slot-rename { display: grid; gap: 10px; }
+.save-slot-rename .select-control { cursor: text; font-size: 13px; }
+@media (max-width: 560px) {
+  .save-slot { grid-template-columns: 34px minmax(0, 1fr); }
+  .save-slot__actions { grid-column: 1 / -1; }
+}
 .time-speed-panel { display: grid; gap: 10px; }
 .time-speed-panel .panel-heading { margin-bottom: 0; }
 .speed-current { color: #d7c78d; font-size: 10px; }
